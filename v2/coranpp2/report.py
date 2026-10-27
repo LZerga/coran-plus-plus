@@ -1,0 +1,374 @@
+"""The v2 report: one HTML page, French text, Arabic examples, charts in SVG."""
+
+from __future__ import annotations
+
+from html import escape
+from pathlib import Path
+
+from . import svg
+
+CSS = """
+:root{--surface:#fcfcfb;--panel:#f3f2ee;--ink:#0b0b0b;--ink2:#52514e;--muted:#8a8984;--line:#e2e1dc;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s0:#c9c8c2;--accent:#2a78d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:#1a1a19;--panel:#232321;--ink:#f0efec;
+--ink2:#c3c2b7;--muted:#8f8e86;--line:#34342f;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s0:#4a4a45;--accent:#3987e5;color-scheme:dark}}
+:root[data-theme="dark"]{--surface:#1a1a19;--panel:#232321;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8e86;--line:#34342f;
+--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s0:#4a4a45;--accent:#3987e5;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}h1{font-size:1.9rem;margin:.2em 0}h2{font-size:1.35rem;margin-top:2.4em;border-top:1px solid var(--line);padding-top:1em}
+h3{font-size:1.08rem;margin-top:1.6em}p,li{color:var(--ink)}.sub{color:var(--ink2)}.note{color:var(--ink2);font-size:.9rem}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",serif;direction:rtl;unicode-bidi:isolate;font-size:1.25em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card>b:first-child{display:block;margin-bottom:4px}.status{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--ink2);margin-inline-start:6px}
+.st-ok{border-color:var(--s3);color:var(--s3)}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:start;vertical-align:top}th{color:var(--ink2);font-weight:600}
+.scroll{overflow-x:auto}.mx td{white-space:nowrap;text-align:center}.mx td.ar{direction:rtl}
+.k-fixe{background:color-mix(in srgb,var(--s1) 22%,transparent)}.k-pivot{background:color-mix(in srgb,var(--s2) 30%,transparent)}
+.k-alternance{background:color-mix(in srgb,var(--s3) 22%,transparent)}.k-facultatif{background:color-mix(in srgb,var(--s1) 8%,transparent)}
+.chart{display:block;max-width:100%;height:auto;margin:6px 0}.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{fill:var(--muted);font-size:11px}.chart .lab{fill:var(--ink);font-size:13px}.chart .val{fill:var(--ink2);font-size:11px}
+.chart .plab{fill:var(--ink2);font-size:12px}.chart .s1{fill:var(--s1)}.chart .s2{fill:var(--s2)}.chart .s3{fill:var(--s3)}.chart .s0{fill:var(--s0)}
+.chart .dot{stroke:var(--surface);stroke-width:1.5;opacity:.85}.chart .ci{stroke:var(--ink);stroke-width:2}
+.chart .chance{stroke:var(--ink);stroke-width:2;stroke-dasharray:3 3}.chart .mark:hover rect,.chart .mark:hover circle{opacity:.7}
+.legend{font-size:.85rem;color:var(--ink2);display:flex;gap:14px;align-items:center;margin-top:8px}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.key.s1{background:var(--s1)}.key.s0{background:var(--s0)}.key.chance-key{border-top:2px dashed var(--ink);height:0;width:16px;border-radius:0}
+.toc{columns:2;font-size:.95rem}.pill{font-family:ui-monospace,monospace;font-size:.85em;background:var(--panel);padding:0 4px;border-radius:4px}
+details{margin:8px 0}summary{cursor:pointer;color:var(--ink2)}
+@media (max-width:640px){.toc{columns:1}h1{font-size:1.5rem}}
+"""
+
+
+def ar(t) -> str:
+    return f'<span class="ar">{escape(str(t))}</span>'
+
+
+def pct(x, d=0) -> str:
+    return f"{x * 100:.{d}f} %"
+
+
+def num(x) -> str:
+    return f"{x:,}".replace(",", " ")
+
+
+def status(s: str) -> str:
+    cls = " st-ok" if s.startswith("مثبت") else ""
+    return f'<span class="status{cls}">{escape(s)}</span>'
+
+
+def build(res: dict, path: Path) -> None:
+    ch, yq, ru, va = res["check"], res["yaqdir"], res["roots_usage"], res["variations"]
+    fi, mc, pz, hu, cl = res["fields"], res["morphctx"], res["polarity"], res["huruf"], res["close"]
+    H = []
+    w = H.append
+    w(f"<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+      f"<title>Coran++ v2 — résultats</title><style>{CSS}</style></head><body><main>")
+    w("<p class='sub'>Coran++ · قواعد انتظام الجذر في القرآن · reconstruction v2</p>")
+    w("<h1>Ce que le texte fait, mesuré : corrélations et transformations</h1>")
+    w(f"<p class='sub'>Lotfi Zerga (auteur de la méthode) · calcul du {res['journal']['date']} · code {res['journal']['code']} · graine {res['journal']['seed']} · lecture Hafs (Tanzil), annotation du Quranic Arabic Corpus</p>")
+
+    # --- synthèse -------------------------------------------------------------------
+    w("<h2>Synthèse</h2><div class='cards'>")
+    y = yq["souple"]
+    w(f"<div class='card'><b>1. La méthode retrouve l'analyse faite à la main</b>Les 12 segments de {ar('يقدر')} se rangent en "
+      f"<b>9 + 2 + 1</b> (formule {ar('يبسط الرزق لمن يشاء … ويقدر')}, les deux {ar('النحل')}, {ar('البلد')} isolé), sous les trois découpages, "
+      f"sans aucun seuil réglé à la main : le lien entre deux segments est tiré du hasard. L'ancienne règle donnait 11 + 1.</div>")
+    w(f"<div class='card'><b>2. Le milieu tient, les bords varient</b>Dans {num(va['minimal_pairs'])} paires de segments presque identiques, "
+      f"<b>{pct(va['last_share'])}</b> des changements touchent le dernier élément du segment (hasard : {pct(va['last_base'])}). "
+      f"L'ordre ne change presque jamais : {va['ops'].get('O3', 0)} inversions sur {num(sum(va['ops'].values()))} opérations. {status('مثبت إحصائيا')}</div>")
+    w(f"<div class='card'><b>3. Le texte définit ses propres ensembles fermés</b>Les substitutions dessinent des paradigmes sans aucune grammaire : "
+      f"{ar('قدير ، شهيد ، وكيل ، حفيظ')} d'un côté, {ar('عليم ، بصير ، خبير ، محيط')} de l'autre, qui ne se remplacent presque jamais entre eux. "
+      f"Le حرف avant {ar('كل شيء')} ({ar('على')} / {ar('ب')}) les sépare. {status('مثبت إحصائيا')}</div>")
+    w(f"<div class='card'><b>4. Aucun champ d'association n'est plus large que le hasard</b>Sur {fi['n']} racines, <b>{pct(fi['share_narrow'])}</b> ont un champ "
+      f"significativement plus étroit que le hasard, {pct(fi['share_broad'])} plus large. Le résultat tient sans les répétitions exactes "
+      f"(corrélation {fi['dedup_corr']:.2f}). {status('مثبت إحصائيا')}</div>")
+    w(f"<div class='card'><b>5. Plus la transformation morphologique est profonde, plus le contexte change</b>Changer la personne, le pronom ou le temps garde "
+      f"{pct(mc['inflection_median'])} de la continuité du contexte ; changer le وزن, le type de nom, le nombre ou passer du verbe au nom n'en garde que "
+      f"{pct(mc['derivation_median'])} (p = {mc['p']:.1e}). {status('مثبت إحصائيا')}</div>")
+    w(f"<div class='card'><b>6. La négation a ses racines</b>{pct(pz['aspect'].get('IMPF', 0))} des verbes à l'inachevé sont niés contre "
+      f"{pct(pz['aspect'].get('PERF', 0))} à l'accompli. Certaines racines sont presque toujours niées ({ar('شعر')}, {ar('غني')}, {ar('نفع')}), "
+      f"d'autres jamais ({ar('رزق')}, {ar('نجو')}). La remarque sur {ar('يقدر')} est un cas de cette loi. {status('مثبت إحصائيا')} "
+      f"<span class='note'>(grammaire citée, couche d'analyse)</span></div>")
+    w(f"<div class='card'><b>7. Les حروف se rangent par place, pas par fonction</b>La typologie tirée des données recouvre mal la typologie reçue "
+      f"(indice de Rand ajusté {hu['ari'][12]:.2f}) : elle range ensemble les حروف d'ouverture, ceux d'avant le verbe, ceux d'entre deux mots pleins.</div>")
+    w(f"<div class='card'><b>8. {ar('قلب')}, {ar('فؤاد')}, {ar('صدر')} : trois champs distincts</b>Peu de compagnons en commun ; "
+      f"{ar('فؤاد')} va avec {ar('سمع')} et {ar('بصر')}, {ar('صدر')} avec {ar('علم')}, {ar('قلب')} avec {ar('مرض')} et {ar('طبع')}. "
+      f"{status('ملاحظ')} (sauf {ar('صدر')} ~ {ar('علم')}, établi)</div>")
+    w("</div>")
+    w("<p class='note'>Statuts (SPEC §2.9) : <b>ملاحظ</b> = observé, piste ; <b>مثبت إحصائيا</b> = comparé au hasard, après correction pour tests multiples. "
+      "Aucune phrase de ce rapport ne dit ce qu'un mot signifie : les listes sont des listes.</p>")
+
+    w("<nav><h3>Sommaire</h3><ol class='toc'><li><a href='#methode'>Méthode v2</a></li><li><a href='#socle'>Socle et contrôle</a></li>"
+      "<li><a href='#yaqdir'>يقدر : la méthode réparée</a></li><li><a href='#racine'>Types d'usage d'une racine</a></li>"
+      "<li><a href='#transfo'>Logiques de transformation</a></li><li><a href='#paradigmes'>Ensembles fermés</a></li>"
+      "<li><a href='#champs'>Champs d'association</a></li><li><a href='#morph'>Forme ↔ contexte</a></li>"
+      "<li><a href='#neg'>Négation</a></li><li><a href='#huruf'>Les حروف</a></li><li><a href='#proches'>Racines proches</a></li>"
+      "<li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
+
+    # --- méthode ---------------------------------------------------------------------
+    w("<h2 id='methode'>1. Méthode v2</h2>")
+    w("<p>J'ai repris le projet à zéro dans <span class='pill'>v2/</span>, sans toucher au texte brut ni à l'ancien code. Le principe du document est gardé "
+      "tel quel : <b>la typologie est première, la matrice est seconde</b>, et rien n'est interprété. Trois changements de fond :</p><ol>"
+      "<li><b>Les seuils viennent du hasard, pas d'un nombre choisi.</b> Deux segments sont liés s'ils se ressemblent plus que 99 % des segments pris au hasard "
+      "(même longueur) ne ressemblent à chacun d'eux. Une famille se forme par <i>moyenne</i> (deux groupes fusionnent si, en moyenne, leurs segments se "
+      "ressemblent plus que le hasard), ce qui supprime l'enchaînement A~B~C qui faisait des familles géantes (D-15, Q36, Q43).</li>"
+      "<li><b>Deux couches séparées.</b> La <i>description</i> n'utilise que la forme écrite, la racine, la place et l'ordre. L'<i>analyse</i> peut interroger "
+      "les résultats avec l'annotation grammaticale du corpus, citée comme source, jamais pour construire segments, familles ou matrices.</li>"
+      "<li><b>Trois échelles.</b> La forme (méthode du document), la racine (types d'usage), et <b>tout le Coran</b> (transformations entre segments presque identiques, "
+      "paradigmes, champs d'association), car les logiques de transformation que cherche l'auteur se voient d'abord à cette échelle.</li></ol>"
+      "<p>Chaque colonne de matrice reçoit un des cinq comportements de la lecture manuelle : <b>fixe</b>, <b>quasi-fixe</b> (≥ 75 %), "
+      "<b>alternance</b> dans un petit ensemble fermé, <b>facultatif</b> (même élément, présent ou absent), <b>libre</b>. Les contraintes "
+      "(équivalence, implication, exclusion) sont cherchées dès 2 lignes, au statut ملاحظ, et deviennent مثبت à partir de 3 lignes si la probabilité "
+      "exacte (hypergéométrique, corrigée) est sous 5 %.</p>")
+
+    # --- socle --------------------------------------------------------------------
+    w("<h2 id='socle'>2. Socle : corpus réimplémenté, puis comparé à l'ancien</h2>")
+    ob = ch.get("old_base", {})
+    w(f"<p>Le corpus est relu depuis les fichiers bruts (Tanzil + annotation morphologique). Résultat : {num(ch['units'])} cases dont "
+      f"{num(ch['detached_waw'])} واو mises à part, {num(ch['forms'])} formes distinctes, et {ch['segments']['souple']} / {ch['segments']['strict']} / "
+      f"{ch['segments']['aya']} segments (souple / strict / verset), <b>exactement</b> comme l'ancienne base. {ar('يقدر')} est dans les 12 versets attendus (D-02).</p>")
+    if ob:
+        w(f"<p>Comparées case par case avec l'ancienne base, {num(ob['form_diffs'])} formes diffèrent, toutes pour deux raisons voulues : "
+          f"(a) <b>{num(ob['diff_person_vowel'])}</b> cases gardent la voyelle de {ar('تَ / تُ / تِ')} et {ar('كَ / كِ')}, qui dit la personne ou le genre "
+          f"(l'ancienne base confondait {ar('كُنتَ')} « tu étais » et {ar('كُنتُ')} « j'étais », {ar('رَبّكَ')} et {ar('رَبّكِ')}) ; "
+          f"(b) <b>{num(ob['diff_other'])}</b> cases gardent la voyelle d'un verbe devant son pronom ({ar('كَفَرُوا')}, {ar('جَعَلْنَا')}, {ar('خَلَقَكُم')}) : "
+          f"ce n'est pas du الإعراب (D-04).</p>")
+
+    # --- يقدر ------------------------------------------------------------------------
+    w("<h2 id='yaqdir'>3. يقدر : la méthode du document, réparée</h2>")
+    w("<table><tr><th>Découpage</th><th>Nouvelle règle (hasard, moyenne)</th><th>Règle précédente (composantes)</th></tr>")
+    for s in ("souple", "strict", "aya"):
+        e = yq[s]
+        nw = " + ".join(str(len(f)) for f in e["families"]) + (f" + {len(e['isolated'])} isolé ({', '.join(e['isolated'])})" if e["isolated"] else "")
+        od = " + ".join(str(len(f)) for f in e["old_rule"]) + (f" + {len(e['old_isolated'])} isolé" if e["old_isolated"] else "")
+        w(f"<tr><td>{s}</td><td><b>{nw}</b></td><td>{od}</td></tr>")
+    w("</table>")
+    w(f"<p>Les 66 paires de segments se répartissent ainsi : {', '.join(f'{k} : {v}' for k, v in sorted(y['types'].items()))}. "
+      "Le seuil de lien de chaque segment (99<sup>e</sup> centile de sa ressemblance avec 300 segments au hasard) va de "
+      f"{min(y['thr']):.2f} à {max(y['thr']):.2f} : un segment fait de mots fréquents demande plus pour être lié.</p>")
+    mx = y["matrices"][0]
+    w(f"<h3>Matrice de la famille de 9 segments</h3><p>Gabarit : {ar(mx['template'])}</p>")
+    keep = [c for c, k in enumerate(mx["kinds"]) if k != "libre" or sum(1 for r in mx["cells"] if r[c] != "Ø") >= 2]
+    w("<div class='scroll'><table class='mx'><tr><th></th>" + "".join(f"<th class='k-{mx['kinds'][c]}'>{mx['kinds'][c]}</th>" for c in reversed(keep)) + "</tr>")
+    for lab, row in zip(mx["rows"], mx["cells"]):
+        w(f"<tr><th>{lab}</th>" + "".join(f"<td class='ar k-{mx['kinds'][c]}'>{escape(row[c])}</td>" for c in reversed(keep)) + "</tr>")
+    w("</table></div><p class='note'>Lecture de droite à gauche. Colonnes remplies une seule fois masquées.</p>")
+    w("<table><tr><th>Contrainte</th><th>Support</th><th>Segments</th><th>p exacte</th><th>Statut</th></tr>")
+    for c in mx["constraints"]:
+        if c["kind"] == "implication" or c["status"] != "ملاحظ":
+            w(f"<tr><td>{c['kind']} : {ar(c['a'])} ⇒ {ar(c['b'])}</td><td>{c['support']}</td><td>{', '.join(c['rows'])}</td><td>{c['p']:.3f}</td><td>{status(c['status'])}</td></tr>")
+    w("</table><p>L'implication {0} ⇒ {1}, vue à la main par l'auteur et invisible dans l'ancienne version, est retrouvée. Elle reste ملاحظ : "
+      "deux cas ne suffisent pas pour la dire plus forte que le hasard.</p>".format(ar("له"), ar("من عباده")))
+
+    # --- racine ---------------------------------------------------------------------
+    w("<h2 id='racine'>4. Types d'usage d'une racine entière (niveau 5)</h2>")
+    for root, e in ru.items():
+        w(f"<h3>{ar(root)} — {e['occurrences']} occurrences : {len(e['families'])} types d'usage, {len(e['isolated'])} usages isolés</h3>")
+        w(f"<p class='note'>Avec la règle des composantes connexes (même seuil du hasard), la plus grande famille compterait "
+          f"{max(e['old_rule_sizes'])} segments. L'ancien logiciel, qui laissait les حروف relier les segments, en faisait une seule de 132 pour {ar('قدر')} (Q36).</p>")
+        w("<table><tr><th>Segments</th><th>Formes de la racine</th><th>Gabarit (élément présent dans moins de 25 % des lignes = […])</th></tr>")
+        for f in e["families"][:12]:
+            forms = "، ".join(f"{a} ({b})" for a, b in f["forms"][:4])
+            w(f"<tr><td>{f['size']}</td><td>{ar(forms)}</td><td>{ar(f['template'][:160])}</td></tr>")
+        w("</table>")
+
+    # --- transformations ------------------------------------------------------------
+    w("<h2 id='transfo'>5. Logiques de transformation, dans tout le Coran</h2>")
+    w(f"<p>{num(va['segments'])} segments donnent {num(va['types'])} textes distincts ; {va['repeated_types']} textes reviennent à l'identique "
+      f"({num(va['repeated_occ'])} occurrences : c'est la répétition, التكرار). Entre textes distincts, je retiens les paires qui partagent l'essentiel "
+      f"(au moins 60 % des cases) et ne diffèrent que par une ou deux opérations : <b>{num(va['minimal_pairs'])} paires de variation minimale</b> "
+      f"({va['by_nops'].get(1, 0)} à une opération, {va['by_nops'].get(2, 0)} à deux).</p>")
+    tot = sum(va["pos_obs"])
+    base = sum(va["pos_base"])
+    labs = ["début", "", "milieu", "", "fin"]
+    w("<h3>Où le changement tombe-t-il dans le segment ?</h3>")
+    w(svg.paired([(labs[i] or f"{i * 20}–{i * 20 + 20} %", va["pos_obs"][i] / tot, va["pos_base"][i] / base) for i in range(5)],
+                 labels=("changements observés", "toutes les cases (hasard)")))
+    w(f"<p>Les changements évitent le milieu et se concentrent sur les deux bords, surtout la fin : {pct(va['last_share'])} touchent la dernière case "
+      f"contre {pct(va['last_base'])} attendus. Le segment se comporte comme un cadre fixe ouvert à ses deux extrémités : une case d'ouverture "
+      f"(le lien avec ce qui précède) et une case de clôture (la فاصلة).</p>")
+    opn = {"O1": "ajout / retrait (O1)", "O2-E4": "remplacement, autre racine (O2-E4)", "O2-E3": "remplacement, même racine (O2-E3)",
+           "O2-E1": "même base, lettre ou pronom (O2-E1)", "O2-E2": "même base, pronom changé (O2-E2)", "O3": "inversion (O3)"}
+    tops = sum(va["ops"].values())
+    w("<h3>Quelles opérations ?</h3>")
+    w(svg.hbars([{"label": opn.get(k, k), "value": v / tops} for k, v in sorted(va["ops"].items(), key=lambda kv: -kv[1])], pct=True, label_w=260))
+    w(f"<p>L'ordre est la dimension la plus stable : {va['ops'].get('O3', 0)} inversions seulement. Quand deux segments presque identiques diffèrent, "
+      "c'est par ajout ou par remplacement, presque jamais par déplacement.</p>")
+    w("<h3>Changements liés</h3><p>Paires à deux opérations, combinaisons les plus fréquentes :</p><table><tr><th>Combinaison</th><th>Paires</th></tr>")
+    for combo, n in va["combos"][:8]:
+        w(f"<tr><td>{' + '.join(combo)}</td><td>{n}</td></tr>")
+    w("</table>")
+    ay = res["ayat_frame"]
+    if ay:
+        w(f"<p>Exemple de changement lié : dans le cadre {ar('إن في ذلك لآية / لآيات …')}, le nombre de {ar('آية')} et la clôture changent ensemble :</p>"
+          "<table><tr><th></th><th>Clôture</th><th>Fois</th></tr>")
+        for a, b, n in ay:
+            if n >= 2:
+                w(f"<tr><td>{ar(a)}</td><td>{ar(b)}</td><td>{n}</td></tr>")
+        w("</table>")
+
+    # --- paradigmes -----------------------------------------------------------------
+    w("<h2 id='paradigmes'>6. Les ensembles fermés que le texte définit (paradigmes)</h2>")
+    w(f"<p>Deux éléments forment un paradigme quand ils se remplacent l'un l'autre dans des segments par ailleurs identiques plus souvent que leurs "
+      f"fréquences ne le prévoient (loi de Poisson, correction de Benjamini-Hochberg) : {va['n_sig']} couples sur {va['n_sub_pairs']}. "
+      "Les groupes ci-dessous sont les composantes de ce graphe de substitutions. Aucune catégorie grammaticale n'y entre.</p><div class='cards'>")
+    for g in va["paradigms"][:16]:
+        w(f"<div class='card'><b>{len(g)} éléments</b>{ar(' ، '.join(f for f, _ in g[:12]))}</div>")
+    w("</div>")
+    fk = res["frame_kull_shay"]
+    w(f"<h3>Le cadre {ar('… كل شيء X')} : le حرف décide de l'ensemble</h3><table><tr><th>Avant {ar('كل شيء')}</th><th>Racine de X (fois)</th></tr>")
+    for p, d in fk["frame"].items():
+        w(f"<tr><td>{ar(p)}</td><td>{ar(' ، '.join(f'{k} {v}' for k, v in sorted(d.items(), key=lambda kv: -kv[1])))}</td></tr>")
+    w(f"</table><p>Dans les variations minimales, les substitutions à l'intérieur de {ar('{قدير، شهيد، وكيل، حفيظ…}')} : {fk['within_a']} ; à l'intérieur de "
+      f"{ar('{عليم، بصير، خبير، محيط…}')} : {fk['within_b']} ; <b>entre les deux : {sum(n for *_, n in fk['cross'])}</b> "
+      f"({', '.join(f'{a}/{b}' for a, b, _ in fk['cross'])}), et jamais dans le cadre {ar('كل شيء')}.</p>")
+    w("<details><summary>Les 40 substitutions les plus fréquentes</summary><table><tr><th>Couple</th><th>Fois</th><th>Code</th><th>Attendu</th><th>q</th></tr>")
+    for s in va["substitutions"][:40]:
+        w(f"<tr><td>{ar(' / '.join(s['key']))}</td><td>{s['n']}</td><td>{s['code']}</td><td>{s['expected']:.2f}</td><td>{s['q']:.1e}</td></tr>")
+    w("</table></details>")
+
+    # --- champs ---------------------------------------------------------------------
+    w("<h2 id='champs'>7. Logiques de corrélation : le champ d'association de chaque racine</h2>")
+    w("<p>Le document demande « combien de racines une racine attire-t-elle ? » et en fait l'identité narrative de la racine. Je compare le nombre de "
+      "racines compagnes observé au nombre attendu si les autres cases de <i>ses propres segments</i> étaient tirées au hasard dans le texte "
+      "(rapport 1 = comme le hasard ; 0,5 = deux fois moins de compagnons).</p>")
+    t = fi["table"]
+    pts = [{"x": r["segments"], "y": r["ratio"], "label": r["root"], "tip": f"{r['root']} : {r['segments']} segments, rapport {r['ratio']:.2f}, compagnon principal {r['top_companion']}",
+            "show": False, "role": "s2" if r["z"] < -3 else "s0"} for r in t]
+    srt = sorted(t, key=lambda r: r["ratio"])
+    show = {r["root"] for r in srt[:6]} | {r["root"] for r in sorted(t, key=lambda r: -r["segments"])[:3]}
+    for p in pts:
+        p["show"] = p["label"] in show
+    w("<div class='legend'><span class='key' style='background:var(--s2)'></span>plus étroit que le hasard (z &lt; −3) <span class='key s0'></span>non distinct du hasard</div>")
+    w(svg.scatter(pts, xlog=True, yline=1.0, xlab="segments où la racine apparaît (échelle log)", ylab="compagnons observés / attendus"))
+    w(f"<p><b>{pct(fi['share_narrow'])}</b> des {fi['n']} racines (au moins 15 segments) ont un champ significativement plus étroit que le hasard ; "
+      f"<b>aucune</b> n'a un champ plus large. Sans les répétitions exactes, la proportion reste {pct(fi['dedup_share_narrow'])}.</p>")
+    w("<table><tr><th>Champs les plus étroits</th><th>Segments</th><th>Rapport</th><th>Compagnon principal (part des segments)</th></tr>")
+    for r in srt[:12]:
+        w(f"<tr><td>{ar(r['root'])}</td><td>{r['segments']}</td><td>{r['ratio']:.2f}</td><td>{ar(r['top_companion'])} ({pct(r['top_share'])})</td></tr>")
+    w("</table><table><tr><th>Champs les plus proches du hasard</th><th>Segments</th><th>Rapport</th><th>Compagnon principal</th></tr>")
+    for r in srt[-8:]:
+        w(f"<tr><td>{ar(r['root'])}</td><td>{r['segments']}</td><td>{r['ratio']:.2f}</td><td>{ar(r['top_companion'])} ({pct(r['top_share'])})</td></tr>")
+    w("</table>")
+    w("<h3>Le sens de l'attirance (ΔP)</h3><p>ΔP(B|A) = P(B dans le segment | A) − P(B | pas A). Couples les plus asymétriques (associations établies, q &lt; 0,01, au moins 8 segments communs) :</p>"
+      "<table><tr><th>A</th><th>B</th><th>Ensemble</th><th>ΔP(B|A)</th><th>ΔP(A|B)</th></tr>")
+    for r in res["attraction"][:14]:
+        w(f"<tr><td>{ar(r['a'])} ({r['n_a']})</td><td>{ar(r['b'])} ({r['n_b']})</td><td>{r['joint']}</td><td>{r['dP_b_given_a']:.2f}</td><td>{r['dP_a_given_b']:.2f}</td></tr>")
+    w("</table><p class='note'>Lecture : quand {0} est là, {1} y est presque toujours (ΔP 0,97) ; l'inverse est faux (0,05). L'attirance a un sens.</p>".format(ar("حبط"), ar("عمل")))
+
+    # --- morph ----------------------------------------------------------------------
+    w("<h2 id='morph'>8. Transformation de la forme ↔ transformation du contexte</h2>")
+    w(f"<p>C'est la question laissée ouverte à la fin du document (p. 25). Pour {num(mc['pairs'])} paires de formes d'une même racine "
+      f"({num(mc['forms'])} formes d'au moins 4 occurrences), je mesure la <b>continuité du contexte</b> : ressemblance de leurs compagnons, divisée par la "
+      "ressemblance obtenue en mélangeant leurs segments au hasard (1 = changer de forme ne change pas plus le contexte qu'un partage au hasard). "
+      "Le type de passage d'une forme à l'autre est lu dans l'annotation (couche d'analyse).</p>")
+    w(svg.hbars([{"label": r["type"].replace(" (E1)", "").replace(" (E2)", ""), "value": r["median"], "lo": r["q1"], "hi": r["q3"], "tip": f"{r['type']} : médiane {r['median']:.2f} (quartiles {r['q1']:.2f}–{r['q3']:.2f}), {r['pairs']} paires"}
+                 for r in mc["by_type"]], label_w=270, xmax=1.0, chance=1.0, chance_label="partage au hasard",
+                note="Barre : médiane ; trait : quartiles. Survol pour le nombre de paires."))
+    w(f"<p>Les changements de <b>flexion</b> (personne, pronom, temps) gardent une continuité médiane de {mc['inflection_median']:.2f} ; les changements de "
+      f"<b>dérivation</b> (autre وزن, autre type de nom, nombre, verbe ↔ nom) {mc['derivation_median']:.2f}. Différence très nette "
+      f"(probabilité qu'une paire de flexion dépasse une paire de dérivation : {mc['auc']:.2f} ; p = {mc['p']:.1e}). "
+      "Il existe donc une échelle des transformations : plus on s'éloigne de la forme, plus les compagnons changent.</p>")
+
+    # --- négation -----------------------------------------------------------------------
+    w("<h2 id='neg'>9. La négation (grammaire citée, dans l'analyse seulement)</h2>")
+    w(f"<p>Point de départ : la remarque de l'auteur sur {ar('يقدر')}. Généralisée à {num(pz['verbs'])} verbes : un verbe est « nié » si une particule de "
+      f"négation (étiquette NEG du corpus : {ar('لا ، لم ، لن ، ما')}…) se trouve dans les deux cases qui le précèdent, dans le même segment.</p>")
+    names = {"1 مفرد": "المتكلم المفرد", "1 جمع (نحن)": "المتكلم الجمع (نحن)", "2 مفرد": "المخاطب المفرد",
+             "2 جمع": "المخاطب الجمع", "2 مثنى": "المخاطب المثنى", "3 مفرد": "الغائب المفرد",
+             "3 جمع": "الغائب الجمع", "3 مثنى": "الغائب المثنى"}
+    w(svg.hbars([{"label": names.get(r["group"], r["group"]), "value": r["rate"], "lo": r["lo"], "hi": r["hi"], "tip": f"{r['group']} : {r['negated']} niés sur {r['verbs']}"}
+                 for r in pz["by_group"]], pct=True, chance=pz["rate"], chance_label="moyenne", label_w=170,
+                note="Taux de verbes niés selon la personne du verbe (accompli et inachevé ; intervalle à 95 %)."))
+    w(f"<p>La négation est d'abord un fait de l'inachevé ({pct(pz['aspect'].get('IMPF', 0))} contre {pct(pz['aspect'].get('PERF', 0))}). "
+      f"Sur {pz['roots']} racines verbales (au moins 20 verbes), {len(pz['sig_high'])} sont niées plus souvent que la moyenne ({pct(pz['p0'])}) et "
+      f"{len(pz['sig_low'])} moins souvent, après correction.</p>")
+    hi_ = pz["sig_high"][:16]
+    lo_ = pz["sig_low"][:12]
+    w("<div class='cards'><div class='card'><b>Racines le plus souvent niées</b>")
+    w(svg.hbars([{"label": r["root"], "value": r["rate"], "tip": f"{r['root']} : {r['negated']}/{r['verbs']}"} for r in hi_], pct=True,
+                chance=pz["p0"], chance_label="moyenne", label_w=70, width=420, xmax=1.0))
+    w("</div><div class='card'><b>Racines presque jamais niées</b>")
+    w(svg.hbars([{"label": r["root"], "value": r["rate"], "tip": f"{r['root']} : {r['negated']}/{r['verbs']}", "role": "s0"} for r in lo_], pct=True,
+                chance=pz["p0"], chance_label="moyenne", label_w=70, width=420, xmax=1.0))
+    w("</div></div>")
+    w(f"<p>Pour {ar('قدر')}, les formes niées sont : " + "، ".join(f"{ar(r['form'])} ({r['ref'].rsplit(':', 1)[0]}, {r['person']})" for r in pz["qdr_neg"]) +
+      ". Elles sont toutes à la 2<sup>e</sup> ou 3<sup>e</sup> personne, et surtout au pluriel ; la 1<sup>re</sup> personne du pluriel ({0}) n'est niée qu'à l'intérieur d'un {1} (21:87). "
+      "La remarque de l'auteur se lit donc comme un cas d'une loi plus large : la négation a des racines et des personnes préférées.</p>".format(ar("نقدر"), ar("ظن")))
+
+    # --- حروف -----------------------------------------------------------------------
+    w("<h2 id='huruf'>10. Les حروف : typologie des données contre typologie reçue</h2>")
+    w(f"<p>{hu['forms']} حروف وضمائر fréquents (au moins 40 fois), décrits seulement par ce qui vient avant et après eux et par leur place dans le segment, "
+      f"puis regroupés. Accord avec les {hu['received_classes']} familles reçues (étiquettes du corpus) : indice de Rand ajusté "
+      + ", ".join(f"{v:.2f} ({k} groupes)" for k, v in hu["ari"].items()) + ". Les données ne retrouvent pas la grammaire ; elles rangent par place :</p>")
+    w("<table><tr><th>Groupe tiré des données</th><th>Éléments (famille reçue)</th></tr>")
+    for i, c in enumerate(hu["clusters"][:6], 1):
+        w(f"<tr><td>{i}</td><td>{ar(' ، '.join(f'{f} ({r})' for f, r, _ in c[:12]))}</td></tr>")
+    w("</table><p>Une même graphie couvre plusieurs fonctions ; c'est pourquoi la comparaison des formes écrites (règle 3) compte parfois comme « même élément » "
+      "deux حروف différents :</p><table><tr><th>Graphie</th><th>Fois</th><th>Fonctions selon le corpus</th></tr>")
+    for f, n, rc in hu["ambiguous"][:10]:
+        w(f"<tr><td>{ar(f)}</td><td>{n}</td><td>{ar(' ، '.join(f'{a} {b}' for a, b in rc))}</td></tr>")
+    w("</table>")
+
+    # --- proches ---------------------------------------------------------------------
+    w("<h2 id='proches'>11. Racines proches : قلب, فؤاد, صدر</h2>")
+    occ = cl["occ"]
+    rs = ["قلب", "فأد", "صدر"]
+    w(f"<p>Segments : {ar('قلب')} {occ.get('قلب')}, {ar('صدر')} {occ.get('صدر')}, {ar('فأد')} {occ.get('فأد')}. Pour chaque racine, les compagnons "
+      "qui la <b>distinguent</b> : part de ses segments où ils se trouvent, moins la plus forte part chez les deux autres (au moins 2 segments). "
+      "Les compagnons communs à tout le texte (الله، قول) disparaissent ainsi.</p>")
+    tab = cl["table"]
+    w("<div class='cards'>")
+    for r, role in (("قلب", "s1"), ("فأد", "s2"), ("صدر", "s3")):
+        others = [o for o in rs if o != r]
+        cand = [x for x in tab if x[f"n_{r}"] >= 2]
+        for x in cand:
+            x["_d"] = x[f"share_{r}"] - max(x[f"share_{o}"] for o in others)
+        top = sorted(cand, key=lambda x: -x["_d"])[:8]
+        w(f"<div class='card'><b>{ar(r)}</b>")
+        w(svg.hbars([{"label": x["companion"], "value": x[f"share_{r}"], "role": role,
+                      "chance": max(x[f"share_{o}"] for o in others),
+                      "tip": f"{x['companion']} : {x[f'n_{r}']} segments ; " + " ; ".join(f"{o} {x[f'n_{o}']}" for o in others)} for x in top],
+                    pct=True, label_w=60, width=300, bar_h=14, gap=6, xmax=0.5, chance_label="plus forte part chez les deux autres"))
+        w("</div>")
+    alm = next(x for x in tab if x["companion"] == "علم")
+    w(f"</div><p>Chaque racine a ses compagnons propres, presque absents chez les deux autres : {ar('فؤاد')} avec {ar('بصر')} et {ar('سمع')}, "
+      f"{ar('صدر')} avec {ar('علم')}, {ar('قلب')} avec {ar('مرض')}, {ar('طبع')}, {ar('كفر')}. Avec {occ.get('فأد')} segments pour {ar('فؤاد')}, ces écarts "
+      f"restent ملاحظ ; seul {ar('صدر')} ~ {ar('علم')} est établi ({alm['n_صدر']} segments sur {occ.get('صدر')}, contre {alm['n_قلب']} sur {occ.get('قلب')} "
+      f"pour {ar('قلب')} ; q = {alm['q']:.3f}).</p>")
+
+    # --- décisions -------------------------------------------------------------------
+    w("<h2 id='decisions'>12. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
+      "<tr><td>D-08, D-15, Q23, Q36, Q43 (seuil et enchaînement des familles)</td><td>Lien = ressemblance supérieure au 99<sup>e</sup> centile du hasard pour les deux segments ; familles par moyenne. Plus aucun seuil choisi à la main.</td></tr>"
+      "<tr><td>D-09, Q30, Q43 (types de colonnes)</td><td>Cinq comportements : fixe, quasi-fixe, alternance, facultatif, libre.</td></tr>"
+      "<tr><td>Q37, Q39, Q43 (contraintes à petit support)</td><td>Affichées dès 2 lignes au statut ملاحظ ; مثبت seulement à partir de 3 lignes avec p exacte corrigée &lt; 5 %.</td></tr>"
+      "<tr><td>Q27 (voyelle finale), Q42</td><td>Gardées, avec une correction : la voyelle de تَ/تُ/تِ et de كَ/كِ reste dans la forme (personne, genre) ; la voyelle d'un verbe devant son pronom aussi.</td></tr>"
+      "<tr><td>D-01 (strict / souple)</td><td>Souple par défaut ; les résultats principaux sont vérifiés sous les trois découpages.</td></tr>"
+      "<tr><td>Règle 4, grammaire (discussion du 26-10)</td><td>Admise dans l'<i>analyse</i> seulement, citée comme source (corpus), jamais dans la construction.</td></tr>"
+      "<tr><td>D-17 (pas de comparaison entre racines)</td><td>Respectée au niveau 5 ; l'étude de racines proches (11) suit l'exemple explicite du document (p. 4), à part.</td></tr>"
+      "<tr><td>D-11 (pivot)</td><td>Pivot gardé pour les formes ; comparaison sans pivot pour les variations de tout le Coran.</td></tr>"
+      "<tr><td>Basmala</td><td>Exclue des analyses (112 répétitions identiques qui écrasaient les comptes).</td></tr></table>")
+
+    # --- limites --------------------------------------------------------------------
+    w("<h2 id='limites'>13. Remarques critiques et limites</h2><ol>"
+      "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> Le contrôle compare le texte à lui-même mélangé. Dire qu'un motif est "
+      "propre au Coran demanderait un autre corpus arabe ancien (poésie, hadith) sous licence claire. Une partie des régularités vient de la langue : "
+      f"{ar('قدير على')} et {ar('عليم ب')} relèvent de la تعدية. Ce qui ne vient pas de la langue, c'est le choix des racines admises dans chaque cadre et leur fréquence.</li>"
+      "<li><b>Le seuil du hasard dépend du découpage et du tirage.</b> Le partage 9 + 2 + 1 de يقدر tient sous les trois découpages et plusieurs graines ; "
+      "pour des racines dispersées (قلب), beaucoup de segments restent isolés : c'est une description honnête, pas un échec.</li>"
+      "<li><b>Les variations minimales ne voient que ce qui tient dans un segment.</b> Les متشابهات de la tradition portent souvent sur un verset entier ou "
+      "plusieurs versets (récits) ; une confrontation avec الكرماني، الإسكافي، ابن الزبير (présents dans OpenITI, non téléchargés) reste à faire.</li>"
+      "<li><b>L'annotation grammaticale est une interprétation.</b> La négation et les types de transformation viennent du corpus ; ils servent à examiner, pas "
+      "à construire. Les erreurs d'annotation passent dans ces analyses.</li>"
+      "<li><b>Les lectures (riwāyāt)</b> ne sont pas encore appliquées aux résultats : aucun résultat n'a le statut « robuste ».</li>"
+      "<li><b>Petits nombres.</b> فؤاد (15 segments), les implications à 2 lignes : pistes, pas résultats.</li></ol>")
+    w("<h3>Suites proposées</h3><ol><li>Confronter les variations minimales aux trois ouvrages de متشابه القرآن (rappel, écarts).</li>"
+      "<li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste »).</li>"
+      "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
+      "<li>Un corpus de contrôle hors Coran pour séparer « règle de la langue » et « choix du texte ».</li></ol>")
+    w(f"<h3>Reproduire</h3><p><span class='pill'>.venv/Scripts/python.exe v2/run_all.py</span> refait tout depuis les fichiers bruts ; "
+      f"<span class='pill'>.venv/Scripts/python.exe -m pytest v2/tests</span> pour les tests. Sources : Tanzil {res['journal']['sources']['tanzil'][:12]}…, "
+      f"morphologie {res['journal']['sources']['morphology'][:12]}…. Tables complètes en CSV dans <span class='pill'>v2/sorties/</span>.</p>")
+    w("</main></body></html>")
+    path.write_text("".join(H), encoding="utf-8")

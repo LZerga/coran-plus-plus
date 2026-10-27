@@ -39,6 +39,7 @@ résultat sous chaque réglage, côte à côte, sans en choisir un.
 | Q26 | باب du ثلاثي مجرد et وزن des noms (niveau 0) | lu sur le الشكل, sinon « non déterminé » | ouverte |
 | Q27 | Ce qui compte comme « voyelle finale » (D-04) | signes de la dernière lettre, et voyelle de cas avant un pronom collé | confirmée par l'utilisateur (2026-10-12) |
 | Q42 | Voyelle du pronom collé en ه (هُم / هِم) : dans la forme ou à part ? | à part (réunit قُلُوبهُم / قُلُوبهِم) | appliqué, **à réfléchir** |
+| Q43 | يقدر : les deux groupes de l'analyse manuelle réunis en un seul type d'usage | aucun changement (constat) | ouverte |
 | Q28 | Types de noms que le corpus ne donne pas (niveau 0) | seuls les cas écrits dans le SPEC ; sinon « نوع غير محدد » | ouverte |
 
 **Mise à jour du 2026-10-12 (spécification v12).** Le tableau ci-dessus et le détail
@@ -619,6 +620,14 @@ Aucun réglage ne donne ce chiffre. Comptages de l'index (lecture Hafs) :
 Les mots écrits `قوم` (79) et `ٱلقوم` (62) font 141 à eux deux, ce qui s'approche de
 150, mais rien ne dit que c'est le compte visé. Que compte exactement le document ?
 Conformément au SPEC, l'écart est noté ici et aucun résultat n'a été forcé.
+
+**Constat du 2026-10-27, avec les règles actuelles (D-02, code 0.10.0)** : seule la واو
+de conjonction est séparée. Les cases dont le squelette est `قوم` sont alors 87
+(dans 79 versets : les 79 mots écrits `قوم` et les 8 `وقوم`), et celles dont le squelette
+est `ٱلقوم` sont 62 (dans 60 versets). **Ensemble : 149**, soit « environ 150 ». C'est
+peut-être le compte du document (`قوم` avec ou sans l'article, conjonction séparée),
+mais rien ne le confirme : à vérifier auprès de l'auteur. Le compte des seules cases
+`قوم` (87) reste loin de 150.
 
 ---
 
@@ -1293,3 +1302,57 @@ Questions à réfléchir :
   concernés : ce sont des mots, pas des pronoms collés) ?
 - Le réglage permet de revenir à l'état précédent (`pronoun_vowel_in_form: true`).
 
+### Q43 — يقدر : l'outil réunit les deux groupes que l'analyse manuelle séparait (constat, 2026-10-26)
+**Rien n'est changé.** Constat tiré de la toute première discussion de l'utilisateur (claude.ai,
+« avis sur une idée de projet »), comparée à `sorties/قدر/2026-10-19_souple_stats_3d796338e5`.
+
+L'analyse manuelle range les 12 segments de يقدر en deux groupes : A, 9 segments autour de
+« يبسط الرزق لمن يشاء … ويقدر » ; B, 3 segments (16:75, 16:76, 90:5). L'outil n'en fait
+qu'un seul type d'usage (12 lignes, cohésion 86 %) : avec `link_min_common: 1`, un seul mot
+commun en plus du pivot (ٱللَّه pour 16:75 et 16:76) suffit à relier B à A.
+
+Conséquences observées dans la matrice :
+- des colonnes mêlent les deux groupes (colonne 19 : لَهُ pour A, عَلَىٰ / عَلَيْهِ pour B) ;
+- l'implication visible à l'œil dans A, « لَهُ ⇒ مِنْ عِبَادِهِ » (29:62 et 34:39 ont les deux ;
+  28:82 a مِنْ عِبَادِهِ sans لَهُ), n'apparaît pas : son support (2) est sous `min_cooccurrence`
+  et, la colonne étant mêlée, l'outil trouve à la place « عَلَىٰ… ⇒ مِنْ… عِبَادِهِۦ… » (support 5),
+  qui mélange A et B ;
+- la contrainte établie « يَبْسُطُ ٱلرِّزْقَ / شَىْءٍ… (تمانع) » ne fait que redire la séparation A / B.
+
+Questions : le partage A / B peut-il servir de cas de test (comme SPEC §2.11) pour le seuil
+des familles (solution 2 en attente) ? Faut-il montrer, au statut ملاحظ, les implications de
+support 2 à l'intérieur d'une famille homogène ?
+
+---
+
+## Reconstruction v2 (2026-10-27) — décisions prises sur délégation de l'utilisateur
+
+L'utilisateur m'a confié le projet entier (« tu prends toutes les décisions, tu traites les
+questions comme tu veux »). Le travail est dans `v2/` (prompt-cadre : `v2/PROMPT.md` ; rapport :
+`v2/sorties/rapport.html`). Rien n'est changé dans `src/`, `data/raw/`, `SPEC.md`, `DECISIONS.md`,
+`CHANGELOG.md`. Les décisions ci-dessous valent pour `v2/` ; elles restent révisables par l'auteur.
+
+| Question | Décision v2 | Effet mesuré |
+|---|---|---|
+| D-08, D-15, Q23, Q36, Q43 — seuil et enchaînement des familles | Deux segments sont liés si leur ressemblance (Dice sur les mots pleins, pivot exclu, E0 = 1, E1/E2 = 0,75, E3 = 0,5) dépasse le 99ᵉ centile de leur ressemblance avec 300 segments au hasard de même longueur, **pour les deux** ; familles par regroupement **en moyenne** contre ce seuil. | يقدر : 9 + 2 + 1 (partage manuel de l'auteur) sous les trois découpages ; l'ancienne règle donne 11 + 1. قدر : 19 types d'usage au lieu d'une famille de 47. **Q43 close.** |
+| D-09, Q30 — types de colonnes | Cinq comportements : fixe, quasi-fixe (≥ 75 %), alternance (≥ 75 % des lignes, 2 ou 3 formes, au moins 3 lignes), facultatif (même forme, ≥ 2 lignes), libre. | Gabarit de يقدر : `{ٱللَّه|رَبّى|رَبّكَ} يَبْسُط ٱلرِّزْق لِمَن يَشَاء [مِن عِبَاده] و يَقْدِر [لَه]`. |
+| Q37, Q39, Q43 — contraintes à petit support | Montrées dès 2 lignes (ملاحظ) ; مثبت à partir de 3 lignes si p hypergéométrique corrigée (BH) < 0,05. | `لَه ⇒ مِن عِبَاده` retrouvée (support 2, ملاحظ). |
+| Q27 — voyelle finale | Correction : la voyelle de تَ / تُ / تِ et de كَ / كِ reste dans la forme (elle dit la personne ou le genre) ; la voyelle d'un verbe devant son pronom aussi (pas du الإعراب). Le reste de Q27 et Q42 est gardé. | L'ancienne base confondait كُنتَ / كُنتُ, رَبّكَ / رَبّكِ (1 463 cases). 14 357 formes au lieu de 14 320. |
+| Q42 | Gardée ; limitée aux pronoms collés (suffixe, ou pronom après préposition : لَهُ، بِهِم). Le pronom indépendant après فَ / وَ / لَ (فَهُم، لَهُوَ) garde sa voyelle. | — |
+| D-01, Q1 | Souple par défaut ; chaque résultat principal vérifié sous souple, strict et verset. | — |
+| Règle 4 — grammaire (discussion du 2026-10-26) | Admise dans l'**analyse** seulement, comme source citée (annotation du corpus) ; jamais pour construire segments, paires, familles, matrices. | Négation, types de transformation morphologique, typologie reçue des حروف. |
+| Typologie des حروف (discussion du 2026-10-26) | Deux typologies comparées : reçue (étiquettes du corpus) et tirée des données (voisins, place). | Accord faible (ARI ≈ 0,25) : les données rangent par place, pas par fonction. |
+| D-11 — pivot | Gardé pour l'étude d'une forme ; sans pivot pour les variations minimales de tout le Coran. | 2 079 paires de variation minimale entre textes distincts. |
+| D-17 — comparaison entre racines | Respectée au niveau 5. L'étude قلب / فؤاد / صدر suit l'exemple explicite du document (p. 4) et reste à part. | — |
+| Basmala | Exclue des analyses (112 répétitions identiques). | — |
+
+### Q44 — Ce que le contrôle aléatoire ne dit pas (constat)
+Tous les contrôles comparent le Coran à lui-même mélangé. « Plus étroit que le hasard » ne veut
+pas dire « propre au Coran » : une partie des régularités vient de la langue (تعدية : قدير على،
+عليم ب). Séparer règle de la langue et choix du texte demande un corpus arabe ancien hors Coran,
+sous licence claire. **Défaut** : aucun résultat n'est présenté comme propre au Coran.
+
+### Q45 — Confrontation avec la tradition des متشابهات (à faire)
+Les trois ouvrages (الإسكافي، الكرماني، ابن الزبير) sont dans OpenITI (identifiants notés dans la
+session « Variations minimales »), non téléchargés. **Défaut** : la confrontation n'est pas faite ;
+les variations minimales restent au niveau du segment.
