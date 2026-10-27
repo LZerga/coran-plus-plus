@@ -278,6 +278,13 @@ def main():
     res["close"] = {"occ": cr.attrs["occ"], "table": cr.to_dict("records")}
     done()
 
+    # --- confrontation with the متشابه tradition (Q45) ------------------------------
+    done = step("confrontation avec الإسكافي، الكرماني، ابن الزبير", log)
+    import run_tradition as RT
+    res["tradition"] = RT.compute(u, segs, types, occ_t, mini)
+    RT.write_tables(res["tradition"])
+    done(pairs=len(res["tradition"]["pairs"]), treated=res["tradition"]["treated"])
+
     # --- journal -------------------------------------------------------------------
     code_hash = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((Path(__file__).parent / "coranpp2").glob("*.py")))).hexdigest()[:12]
     res["journal"] = {"date": time.strftime("%Y-%m-%d %H:%M"), "seed": SEED, "code": code_hash,

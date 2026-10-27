@@ -369,6 +369,60 @@ sources:
     license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
     retrieved: 2026-10-18
 
+  - id: openiti-durrat-tanzil
+    path: data/raw/openiti/0420IbnCabdAllahKhatibIskafi.DurratTanzil.Shamela0001340-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0420IbnCabdAllahKhatibIskafi/0420IbnCabdAllahKhatibIskafi.DurratTanzil/0420IbnCabdAllahKhatibIskafi.DurratTanzil.Shamela0001340-ara1
+    sha256: 4c0f88789c7b3a0b2bded2f04788ce1e14c0ce0d5b55913ea7877f9fabcc1e32
+    size: 1010888
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-10-27
+
+  - id: openiti-durrat-tanzil-yml
+    path: data/raw/openiti/0420IbnCabdAllahKhatibIskafi.DurratTanzil.Shamela0001340-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0420IbnCabdAllahKhatibIskafi/0420IbnCabdAllahKhatibIskafi.DurratTanzil/0420IbnCabdAllahKhatibIskafi.DurratTanzil.Shamela0001340-ara1.yml
+    sha256: 006b0f03353717813c5146a78cb90082509670d393c3ffe503cfaaf2048860d9
+    size: 884
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-10-27
+
+  - id: openiti-asrar-tikrar
+    path: data/raw/openiti/0505IbnHamzaTajQurraKirmani.AsrarTikrar.Shamela0003580-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0505IbnHamzaTajQurraKirmani/0505IbnHamzaTajQurraKirmani.AsrarTikrar/0505IbnHamzaTajQurraKirmani.AsrarTikrar.Shamela0003580-ara1
+    sha256: dfab41b44e8d602a42884d466123d57fe71b2843ed0ee9875a525561d0c9a312
+    size: 332360
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-10-27
+
+  - id: openiti-asrar-tikrar-yml
+    path: data/raw/openiti/0505IbnHamzaTajQurraKirmani.AsrarTikrar.Shamela0003580-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0505IbnHamzaTajQurraKirmani/0505IbnHamzaTajQurraKirmani.AsrarTikrar/0505IbnHamzaTajQurraKirmani.AsrarTikrar.Shamela0003580-ara1.yml
+    sha256: 917f36e2ae93d20d19a9969f38f9f50a1e92ef0762e4fce51394d54ab14e5f81
+    size: 871
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-10-27
+
+  - id: openiti-malak-tawil
+    path: data/raw/openiti/0708IbnIbrahimAbuJacfarGharnati.MalakTawilQatic.Shamela0001419-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0708IbnIbrahimAbuJacfarGharnati/0708IbnIbrahimAbuJacfarGharnati.MalakTawilQatic/0708IbnIbrahimAbuJacfarGharnati.MalakTawilQatic.Shamela0001419-ara1
+    sha256: b78aa7f231986d2968cd7de8814e83362f4060751457177fd85a5db7d75fc050
+    size: 1700432
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-10-27
+
+  - id: openiti-malak-tawil-yml
+    path: data/raw/openiti/0708IbnIbrahimAbuJacfarGharnati.MalakTawilQatic.Shamela0001419-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0708IbnIbrahimAbuJacfarGharnati/0708IbnIbrahimAbuJacfarGharnati.MalakTawilQatic/0708IbnIbrahimAbuJacfarGharnati.MalakTawilQatic.Shamela0001419-ara1.yml
+    sha256: d95fa2fc4ff683ce2a033ea891bcccba6e7dcc8d2423b45de77391d7616c3162
+    size: 905
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-10-27
+
   - id: lisan345-readme
     path: data/raw/lisan345/README.md
     url: https://raw.githubusercontent.com/git85hub/lisan345/013c33d389c2c42f62dfeed3beaafcf7d5aad952/README.md

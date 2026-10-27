@@ -1352,7 +1352,36 @@ pas dire « propre au Coran » : une partie des régularités vient de la langue
 عليم ب). Séparer règle de la langue et choix du texte demande un corpus arabe ancien hors Coran,
 sous licence claire. **Défaut** : aucun résultat n'est présenté comme propre au Coran.
 
-### Q45 — Confrontation avec la tradition des متشابهات (à faire)
-Les trois ouvrages (الإسكافي، الكرماني، ابن الزبير) sont dans OpenITI (identifiants notés dans la
-session « Variations minimales »), non téléchargés. **Défaut** : la confrontation n'est pas faite ;
-les variations minimales restent au niveau du segment.
+### Q45 — Confrontation avec la tradition des متشابهات (faite le 2026-10-27)
+Les trois ouvrages (الإسكافي، الكرماني، ابن الزبير) sont téléchargés depuis OpenITI 2025.1.9
+(`data/SOURCES.md`, lot G). Code : `v2/coranpp2/tradition.py`, `v2/run_tradition.py` ;
+résultats : rapport v2, section 12 ; tables `tradition_paires.csv`, `variations_traitees.csv`.
+
+Choix faits (sur délégation) :
+- **Paire « rapprochée »** = deux versets situés dans la même entrée d'un ouvrage et partageant
+  une suite d'au moins 3 cases. Contrôle : 1 % des paires au hasard (mêmes sourates) passent ce
+  seuil, contre 16 % des paires citées ensemble ; environ 80 faux parallèles attendus sur 1 208.
+  Le constat ne change pas avec un seuil de 4 cases.
+- **Localisation** des citations par une clé de consonnes (pas de comparaison de formes) ; une
+  citation présente dans plusieurs versets n'est gardée que si les sourates nommées dans l'entrée
+  la situent. Les fautes de saisie des éditions numériques ne sont pas corrigées.
+- **Statuts** d'une paire : répétition exacte, variation minimale retrouvée par le balayage,
+  minimale seulement dans le passage cité, insertion longue, plus de deux opérations.
+
+Constats :
+- Le balayage des segments retrouve 33 % des 1 208 paires ; 18 % de plus ne diffèrent que d'une ou
+  deux opérations **dans le passage cité**, plus court qu'un segment ou à cheval sur deux. La
+  tradition compare des passages, pas des segments (voir Q48).
+- La tradition traite 249 des 2 079 variations minimales (12 %), surtout les petites opérations
+  de construction (حرف ajouté 28 %, lettre collée ou pronom 24 %, inversion 3 sur 4), peu les mots
+  pleins (8 à 11 %) et moins les changements de la dernière case (10 % contre 15 %). Statut :
+  مثبت إحصائيا (permutation, p < 0,001), sous réserve des biais d'extraction.
+- Variations dans une même sourate deux fois plus traitées qu'entre sourates : ملاحظ, peut venir
+  de l'extraction (une citation se situe plus facilement dans la sourate de l'entrée).
+
+### Q48 — Variations minimales à fenêtre libre (proposé)
+La confrontation (Q45) montre que l'unité de comparaison des savants est le passage, quelle que
+soit la ponctuation des pauses. **Défaut prudent** : les variations minimales restent calculées
+sur les segments (D-01) ; une recherche sur fenêtres libres (alignement local entre versets) est
+proposée comme étape suivante, à valider par l'auteur car elle s'écarte du segment du document.
+

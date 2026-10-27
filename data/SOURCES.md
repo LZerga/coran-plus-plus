@@ -1,6 +1,6 @@
 # SOURCES.md — Provenance des données
 
-Dernière mise à jour : 2026-10-18 (lot F : dictionnaires classiques).
+Dernière mise à jour : 2026-10-27 (lot G : trois ouvrages de متشابه القرآن).
 Règle : tout fichier de `data/raw/` est en lecture seule et figure ici avec URL, date,
 licence et SHA-256 (CLAUDE.md, règle 7). Le manifeste lu par le code est
 `data/sources.yaml` ; il contient les URL exactes et les empreintes de chaque fichier.
@@ -26,6 +26,7 @@ Retélécharger : `uv run python -m quran_harness sources fetch --accept-terms`
 | Mufahras (المعجم المفهرس) | Pas de version numérique ; à reconstruire (étape 3) | — | — |
 | Dix dictionnaires classiques de D-25 (OpenITI 2025.1.9) | Extraits de l'archive, vérifiés | `data/raw/openiti/` | CC BY-NC-SA 4.0 |
 | Racines de لسان العرب (lisan345) | Téléchargé, vérifié | `data/raw/lisan345/` | **non déclarée** (accord de l'utilisateur) |
+| Trois ouvrages de متشابه القرآن (OpenITI 2025.1.9) | Extraits de l'archive, vérifiés | `data/raw/openiti/` | CC BY-NC-SA 4.0 |
 
 ## Comptages à la réception
 
@@ -277,3 +278,28 @@ Constats à la réception :
   l'écriture des racines à dernière lettre faible (OpenITI `أتى`, `أخا` ; lisan345 `أتي`,
   `أخو`). Non corrigé : constat seulement.
 
+## 9. متشابه القرآن — OpenITI (lot G)
+
+- **Notice** : même archive que le lot F (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721),
+  même méthode d'extraction (lecture partielle HTTP, CRC-32 contrôlé par `zipfile`, SHA-256
+  noté dans `data/sources.yaml`). Version marquée `PRIMARY_VERSION` pour chaque ouvrage.
+- **Licence** : CC BY-NC-SA 4.0. Compatible avec le cadre d'usage du projet.
+- **Téléchargé le** : 2026-10-27, à la demande de l'utilisateur (confrontation Q45).
+- **Usage** : `v2/coranpp2/tradition.py` (lecture seule) ; résultats dans
+  `v2/sorties/rapport.html`, section 12.
+
+| Ouvrage | Auteur (m.) | Fichier OpenITI | Mots (notice) | Édition (notice) |
+|---|---|---|---|---|
+| درة التنزيل وغرة التأويل | الخطيب الإسكافي (420) | `0420IbnCabdAllahKhatibIskafi.DurratTanzil.Shamela0001340-ara1` | 100 289 | محمد مصطفى آيدين، جامعة أم القرى |
+| أسرار التكرار في القرآن (البرهان في توجيه متشابه القرآن) | الكرماني (505) | `0505IbnHamzaTajQurraKirmani.AsrarTikrar.Shamela0003580-ara1` | 33 316 | عبد القادر أحمد عطا، دار الفضيلة |
+| ملاك التأويل القاطع بذوي الإلحاد والتعطيل | ابن الزبير الغرناطي (708) | `0708IbnIbrahimAbuJacfarGharnati.MalakTawilQatic.Shamela0001419-ara1` | 169 625 | دار الكتب العلمية |
+
+Constats à la réception :
+- Textes sans الشكل, saisis d'après des éditions imprimées (origine شاملة), avec des
+  fautes de saisie dans les citations (ex. `اذكلوا` pour `اذكروا` chez الإسكافي) : elles
+  ne sont pas corrigées ; les citations concernées restent « non situées ».
+- Chaque auteur marque les citations à sa façon : `{…}` (الكرماني), `(…)` (الإسكافي),
+  `"…"` (ابن الزبير). Les titres d'entrées sont irréguliers (« الآية … », « مسألة … »,
+  numéros) : le découpage en entrées est large, voir `tradition.entries`.
+- Autre ouvrage disponible dans l'archive, non téléchargé : ابن جماعة، كشف المعاني في
+  المتشابه من المثاني (`0733IbnJamacaBadrDinHamawi.KashfMacani.Shamela0001403-ara1`).

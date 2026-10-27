@@ -33,7 +33,7 @@ th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:start;verti
 .chart .chance{stroke:var(--ink);stroke-width:2;stroke-dasharray:3 3}.chart .mark:hover rect,.chart .mark:hover circle{opacity:.7}
 .legend{font-size:.85rem;color:var(--ink2);display:flex;gap:14px;align-items:center;margin-top:8px}
 .key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
-.key.s1{background:var(--s1)}.key.s0{background:var(--s0)}.key.chance-key{border-top:2px dashed var(--ink);height:0;width:16px;border-radius:0}
+.key.s1{background:var(--s1)}.key.s2{background:var(--s2)}.key.s3{background:var(--s3)}.key.s0{background:var(--s0)}.chart .ln-s1{stroke:var(--s1)}.chart .ln-s2{stroke:var(--s2)}.chart .ln-s3{stroke:var(--s3)}.key.chance-key{border-top:2px dashed var(--ink);height:0;width:16px;border-radius:0}
 .toc{columns:2;font-size:.95rem}.pill{font-family:ui-monospace,monospace;font-size:.85em;background:var(--panel);padding:0 4px;border-radius:4px}
 details{margin:8px 0}summary{cursor:pointer;color:var(--ink2)}
 @media (max-width:640px){.toc{columns:1}h1{font-size:1.5rem}}
@@ -45,7 +45,7 @@ def ar(t) -> str:
 
 
 def pct(x, d=0) -> str:
-    return f"{x * 100:.{d}f} %"
+    return f"{x * 100:.{d}f} %".replace(".", ",")
 
 
 def num(x) -> str:
@@ -55,6 +55,135 @@ def num(x) -> str:
 def status(s: str) -> str:
     cls = " st-ok" if s.startswith("مثبت") else ""
     return f'<span class="status{cls}">{escape(s)}</span>'
+
+
+TR_ORDER = [("répétition exacte", "s3"), ("variation minimale retrouvée", "s3"), ("minimale dans le passage cité", "s1"),
+            ("insertion longue", "s0"), ("plus de deux opérations", "s0")]
+
+
+def _found(tr) -> tuple[int, int, int]:
+    st, n = tr["status"], len(tr["pairs"])
+    return st.get("répétition exacte", 0) + st.get("variation minimale retrouvée", 0), st.get("minimale dans le passage cité", 0), n
+
+
+def _tradition(w, tr) -> None:
+    bk, P, n = tr["books"], tr["pairs"], len(tr["pairs"])
+    found, passage, _ = _found(tr)
+    w("<h2 id='tradition'>12. Confrontation avec la tradition du متشابه اللفظي</h2>")
+    w("<p>Trois ouvrages lus dans OpenITI 2025.1.9 (CC BY-NC-SA 4.0, voir <span class='pill'>data/SOURCES.md</span>) : "
+      + " ; ".join(f"{ar(b['author'])} (m. {b['died']}), {ar(b['title'])}" for b in bk.values())
+      + ". Rien n'est repris de mémoire : chaque paire vient d'une citation retrouvée mot pour mot dans le texte Hafs.</p>")
+    w("<h3>Comment les passages rapprochés sont extraits</h3><ol>"
+      "<li>Chaque ouvrage est coupé en entrées (titre de sourate, numéro, « الآية … », « مسألة … »).</li>"
+      f"<li>Les citations sont prises entre les marques propres à chaque auteur ({ar('{…}')} chez الكرماني, {ar('(…)')} chez الإسكافي, "
+      "« … » chez ابن الزبير), coupées aux points de suspension.</li>"
+      "<li>Chaque fragment est cherché dans le texte uthmani par une clé de consonnes (alif et supports de hamza retirés, "
+      f"{ar('ى')} lu comme {ar('ي')}, {ar('ة')} comme {ar('ه')}, lettre doublée écrite une fois ; en second recours sans {ar('و')} ni {ar('ي')}), aux frontières de mots. "
+      "Un fragment trouvé dans plusieurs versets n'est gardé que si les sourates nommées dans l'entrée n'en laissent qu'un, ou deux ou trois quand "
+      "l'auteur cite une même phrase pour plusieurs endroits.</li>"
+      f"<li>Deux versets situés dans la même entrée sont <b>rapprochés</b> s'ils partagent une suite d'au moins {tr['min_run']} cases. Sinon, le second verset "
+      "est un argument, pas un parallèle.</li></ol>")
+    w("<div class='scroll'><table><tr><th>Ouvrage</th><th>Entrées</th><th>Citations</th><th>Situées</th><th>Paires citées ensemble</th>"
+      "<th>Paires rapprochées</th></tr>")
+    short = {"iskafi": "الإسكافي", "kirmani": "الكرماني", "zubayr": "ابن الزبير"}
+    for b in bk.values():
+        w(f"<tr><td>{ar(b['author'])}</td><td>{num(b['entries'])}</td><td>{num(b['fragments'])}</td>"
+          f"<td>{num(b['located'])} ({pct(b['located'] / b['fragments'])})</td><td>{num(b['cited_pairs'])}</td><td>{num(b['parallels'])}</td></tr>")
+    w(f"<tr><td><b>Ensemble</b> (sans doublons)</td><td></td><td></td><td></td><td>{num(tr['n_cited'])}</td><td><b>{num(n)}</b></td></tr></table></div>")
+    w("<p class='note'>Citations non situées : fautes de saisie de l'édition numérique, citations hors Coran (hadith, سيبويه, chez ابن الزبير surtout), "
+      "mots isolés trop fréquents pour être situés.</p>")
+    cal = [c for c in tr["calibration"] if c[0] <= 6]
+    w("<h3>Le seuil « rapproché » contre le hasard</h3>")
+    w(svg.paired([(f"≥ {r} cases", o, e) for r, o, e in cal], labels=("versets cités ensemble", "versets tirés au hasard dans les mêmes sourates")))
+    c3 = next(c for c in tr["calibration"] if c[0] == tr["min_run"])
+    w(f"<p>Une suite commune de {tr['min_run']} cases se trouve dans {pct(c3[1])} des paires citées ensemble et dans {pct(c3[2], 1)} des paires au hasard. "
+      f"Faux parallèles attendus : environ {tr['false_parallels']:.0f} sur {num(n)} ({pct(tr['false_parallels'] / n)}).</p>")
+
+    w("<h3>Rappel : que retrouvent nos variations minimales ?</h3>")
+    st = tr["status"]
+    w(svg.hbars([{"label": lab, "value": st.get(lab, 0) / n, "role": role, "tip": f"{lab} : {st.get(lab, 0)} paires sur {n}"}
+                 for lab, role in TR_ORDER], pct=True, label_w=250, xmax=0.6))
+    w(f"<p>Sur {num(n)} paires rapprochées par la tradition, notre balayage des segments en retrouve <b>{pct(found / n)}</b> "
+      f"(répétition exacte ou variation minimale). Pour <b>{pct(passage / n)}</b> de plus, la différence est bien minimale (une ou deux opérations, "
+      "au moins 60 % de cases communes), mais <i>à l'échelle du passage cité</i> : le passage est plus court que le segment, ou à cheval sur deux. "
+      f"Exemple : 2:61 {ar('ويقتلون النبيين بغير الحق')} et 3:21 {ar('ويقتلون النبيين بغير حق')}, une opération dans le passage, "
+      "quatre entre les segments qui le contiennent. Le reste demande plus de deux opérations : la tradition rapproche aussi des passages "
+      "nettement reformulés.</p>")
+    p4 = [r for r in P if r["run"] >= 4]
+    if p4:
+        f4 = sum(r["status"] in ("répétition exacte", "variation minimale retrouvée") for r in p4) / len(p4)
+        g4 = sum(r["status"] == "minimale dans le passage cité" for r in p4) / len(p4)
+        w(f"<p class='note'>Avec un seuil plus strict (suite commune d'au moins 4 cases, {num(len(p4))} paires), le balayage en retrouve {pct(f4)} "
+          f"et {pct(g4)} de plus sont minimales dans le passage : le constat ne dépend pas du seuil.</p>")
+    w("<h3>Combien d'opérations séparent les passages rapprochés ?</h3>")
+    w(svg.lines([("passage cité", "s1", [(k, a) for k, a, _, _ in tr["curve"]]),
+                 ("segments", "s2", [(k, b) for k, _, b, _ in tr["curve"]]),
+                 ("versets entiers", "s3", [(k, c) for k, _, _, c in tr["curve"]])],
+                xlab="au plus k opérations (part des paires de la tradition)"))
+    w("<p>Plus l'unité comparée est grande, plus il faut d'opérations pour passer d'un parallèle à l'autre. À deux opérations, le passage cité "
+      f"couvre {pct(tr['curve'][2][1])} des paires, le segment {pct(tr['curve'][2][2])}, le verset {pct(tr['curve'][2][3])}. "
+      "La courbe du passage plafonne parce qu'une partie des passages cités ne sont pas comparables entre eux (moins de 60 % de cases communes : "
+      "l'auteur cite le mot qui diffère, seul).</p>")
+    w("<div class='scroll'><table><tr><th>Ouvrage</th>" + "".join(f"<th>{lab}</th>" for lab, _ in TR_ORDER) + "</tr>")
+    for k, b in bk.items():
+        sb = tr["status_by_book"][k]
+        tb = sum(sb.values())
+        w(f"<tr><td>{ar(b['author'])}</td>" + "".join(f"<td>{pct(sb.get(lab, 0) / tb)}</td>" for lab, _ in TR_ORDER) + "</tr>")
+    w("</table></div>")
+    ov = tr["overlap"]
+    three = ov.get("iskafi kirmani zubayr", 0)
+    two = sum(v for k2, v in ov.items() if len(k2.split()) == 2)
+    w(f"<p>Les trois auteurs se recoupent peu : {three} paires sont chez les trois, {two} chez deux, {n - three - two} chez un seul. "
+      "Chacun a son propre corpus de متشابهات.</p>")
+    w("<h3>Écarts côté tradition : rapprochés par plusieurs auteurs, manqués par le balayage</h3>"
+      "<p class='note'>Texte des passages tel qu'il est dans le mushaf (cases du corpus), retrouvé à partir des citations des auteurs.</p>"
+      "<div class='scroll'><table><tr><th>Versets</th><th>Passage (verset 1)</th><th>Passage (verset 2)</th><th>Opérations (passage / segments)</th><th>Auteurs</th></tr>")
+    gap = [r for r in P if r["n_books"] >= 2 and r["status"] in ("minimale dans le passage cité", "plus de deux opérations")]
+    gap.sort(key=lambda r: (-r["n_books"], r["status"] != "minimale dans le passage cité"))
+    for r in gap[:12]:
+        fo = "—" if r["frag_ops"] is None else r["frag_ops"]
+        so = "—" if r["seg_ops"] >= 99 else r["seg_ops"]
+        w(f"<tr><td>{r['a']} / {r['b']}</td><td>{ar(r.get('text_a', r['frag_a']))}</td><td>{ar(r.get('text_b', r['frag_b']))}</td><td>{fo} / {so}</td>"
+          f"<td>{ar(' ، '.join(short.get(x, x) for x in r['books'].split()))}</td></tr>")
+    w("</table></div>")
+
+    V = tr["variations"]
+    tot = tr["treated"] / tr["n_variations"]
+    w("<h3>Écarts côté corpus : quelles variations minimales la tradition traite-t-elle ?</h3>")
+    w(f"<p>Une variation minimale est dite <b>traitée</b> si deux de ses occurrences sont citées dans une même entrée d'un des trois ouvrages. "
+      f"C'est le cas de <b>{tr['treated']} sur {num(tr['n_variations'])}</b> ({pct(tot)}). Le taux change nettement selon l'opération "
+      f"(test par permutation des étiquettes : G² = {tr['by_category']['g2']:.0f}, p = {tr['by_category']['p']:.4f}) :</p>")
+    w(svg.hbars([{"label": r["label"], "value": r["rate"], "lo": r["lo"], "hi": r["hi"], "tip": f"{r['label']} : {r['k']} traitées sur {r['n']}"}
+                 for r in tr["by_category"]["rows"]], pct=True, label_w=230, chance=tot, chance_label="taux de toutes les variations",
+                xmax=1.0))
+    ce = {r["label"]: r for r in tr["by_end"]["rows"]}
+    cc = {r["label"]: r for r in tr["by_cross"]["rows"]}
+    w(svg.hbars([{"label": "touche la fin du segment", "value": ce["True"]["rate"], "lo": ce["True"]["lo"], "hi": ce["True"]["hi"]},
+                 {"label": "ne touche pas la fin", "value": ce["False"]["rate"], "lo": ce["False"]["lo"], "hi": ce["False"]["hi"]},
+                 {"label": "entre deux sourates", "value": cc["True"]["rate"], "lo": cc["True"]["lo"], "hi": cc["True"]["hi"]},
+                 {"label": "dans une même sourate", "value": cc["False"]["rate"], "lo": cc["False"]["lo"], "hi": cc["False"]["hi"]}],
+                pct=True, label_w=230, chance=tot, chance_label="taux de toutes les variations", xmax=0.4))
+    w(f"<p>La tradition s'attache surtout aux <b>petites opérations de construction</b> : un حرف ajouté ou retiré "
+      f"({ar('وسنزيد / سنزيد')}), une lettre collée ou un pronom ({ar('يستمع / يستمعون')}), une autre forme de la même racine, l'inversion "
+      "(3 cas sur 4). Elle traite beaucoup moins les remplacements d'un mot plein et les ajouts de mots pleins, et moins les changements "
+      f"de la dernière case (p = {tr['by_end']['p']:.3f}), c'est-à-dire justement la logique de transformation la plus massive du texte (section 5). "
+      f"Les variations dans une même sourate sont deux fois plus traitées que les variations entre sourates (p = {tr['by_cross']['p']:.4f}) ; "
+      "cet écart peut venir en partie de l'extraction (une citation se situe plus facilement dans la sourate de l'entrée) : "
+      f"{status('ملاحظ')}</p>")
+    w("<p>Les grandes séries de formules de clôture restent presque hors du champ de la tradition :</p>"
+      "<div class='scroll'><table><tr><th>Variation minimale</th><th></th><th>Paires de versets</th><th>Opération</th></tr>")
+    for r in sorted([v for v in V if not v["treated"]], key=lambda v: -v["repeats"])[:8]:
+        w(f"<tr><td>{ar(r['a'])}</td><td>{ar(r['b'])}</td><td>{r['repeats']}</td><td>{r['category']}</td></tr>")
+    w("</table></div>")
+    w("<h3>Ce que la confrontation apprend</h3><ol>"
+      "<li><b>L'unité de comparaison de la tradition est le passage, pas le segment.</b> Les savants comparent la portion qui diffère, quelle que soit "
+      "la ponctuation des pauses. Les variations minimales devraient être cherchées aussi sur des fenêtres libres.</li>"
+      "<li><b>La tradition et le balayage ne regardent pas les mêmes choses.</b> Le balayage voit d'abord les formules de clôture, répétées en série ; "
+      "la tradition voit d'abord les petites différences de construction entre deux passages longs et presque identiques, souvent dans un récit.</li>"
+      "<li><b>Ce que la tradition traite et que le balayage confirme</b> est un noyau commun : "
+      f"{found} paires retrouvées, dont les inversions et les حروف ajoutés. C'est ce noyau qui peut servir de référence pour régler la méthode.</li></ol>"
+      "<p class='note'>Tables complètes : <span class='pill'>v2/sorties/tradition_paires.csv</span> (chaque paire, ses passages cités, son statut) et "
+      "<span class='pill'>v2/sorties/variations_traitees.csv</span> (chaque variation minimale, traitée ou non, par qui).</p>")
 
 
 def build(res: dict, path: Path) -> None:
@@ -95,6 +224,16 @@ def build(res: dict, path: Path) -> None:
     w(f"<div class='card'><b>8. {ar('قلب')}, {ar('فؤاد')}, {ar('صدر')} : trois champs distincts</b>Peu de compagnons en commun ; "
       f"{ar('فؤاد')} va avec {ar('سمع')} et {ar('بصر')}, {ar('صدر')} avec {ar('علم')}, {ar('قلب')} avec {ar('مرض')} et {ar('طبع')}. "
       f"{status('ملاحظ')} (sauf {ar('صدر')} ~ {ar('علم')}, établi)</div>")
+    tr = res.get("tradition")
+    if tr:
+        found, passage, n = _found(tr)
+        cat = {r["label"]: r["rate"] for r in tr["by_category"]["rows"]}
+        r_harf, r_pron, r_full = cat["ajout d'un حرف"], cat["lettre collée ou pronom"], cat["ajout d'un mot plein"]
+        w(f"<div class='card'><b>9. La tradition compare des passages, pas des segments</b>{ar('الإسكافي، الكرماني، ابن الزبير')} rapprochent "
+          f"{num(n)} paires de versets. Le balayage en retrouve {pct(found / n)} ; {pct(passage / n)} de plus ne diffèrent que d'une ou deux opérations "
+          f"<i>dans le passage cité</i>. En retour, ils traitent {pct(tr['treated'] / tr['n_variations'])} de nos variations minimales, surtout "
+          f"un حرف ajouté ({pct(r_harf)}) ou une lettre collée ({pct(r_pron)}), "
+          f"peu les mots pleins ({pct(r_full)}). {status('مثبت إحصائيا')}</div>")
     w("</div>")
     w("<p class='note'>Statuts (SPEC §2.9) : <b>ملاحظ</b> = observé, piste ; <b>مثبت إحصائيا</b> = comparé au hasard, après correction pour tests multiples. "
       "Aucune phrase de ce rapport ne dit ce qu'un mot signifie : les listes sont des listes.</p>")
@@ -104,7 +243,7 @@ def build(res: dict, path: Path) -> None:
       "<li><a href='#transfo'>Logiques de transformation</a></li><li><a href='#paradigmes'>Ensembles fermés</a></li>"
       "<li><a href='#champs'>Champs d'association</a></li><li><a href='#morph'>Forme ↔ contexte</a></li>"
       "<li><a href='#neg'>Négation</a></li><li><a href='#huruf'>Les حروف</a></li><li><a href='#proches'>Racines proches</a></li>"
-      "<li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
+      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
 
     # --- méthode ---------------------------------------------------------------------
     w("<h2 id='methode'>1. Méthode v2</h2>")
@@ -338,8 +477,12 @@ def build(res: dict, path: Path) -> None:
       f"restent ملاحظ ; seul {ar('صدر')} ~ {ar('علم')} est établi ({alm['n_صدر']} segments sur {occ.get('صدر')}, contre {alm['n_قلب']} sur {occ.get('قلب')} "
       f"pour {ar('قلب')} ; q = {alm['q']:.3f}).</p>")
 
+    # --- tradition -------------------------------------------------------------------
+    if res.get("tradition"):
+        _tradition(w, res["tradition"])
+
     # --- décisions -------------------------------------------------------------------
-    w("<h2 id='decisions'>12. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
+    w("<h2 id='decisions'>13. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
       "<tr><td>D-08, D-15, Q23, Q36, Q43 (seuil et enchaînement des familles)</td><td>Lien = ressemblance supérieure au 99<sup>e</sup> centile du hasard pour les deux segments ; familles par moyenne. Plus aucun seuil choisi à la main.</td></tr>"
       "<tr><td>D-09, Q30, Q43 (types de colonnes)</td><td>Cinq comportements : fixe, quasi-fixe, alternance, facultatif, libre.</td></tr>"
       "<tr><td>Q37, Q39, Q43 (contraintes à petit support)</td><td>Affichées dès 2 lignes au statut ملاحظ ; مثبت seulement à partir de 3 lignes avec p exacte corrigée &lt; 5 %.</td></tr>"
@@ -351,19 +494,20 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>Basmala</td><td>Exclue des analyses (112 répétitions identiques qui écrasaient les comptes).</td></tr></table>")
 
     # --- limites --------------------------------------------------------------------
-    w("<h2 id='limites'>13. Remarques critiques et limites</h2><ol>"
+    w("<h2 id='limites'>14. Remarques critiques et limites</h2><ol>"
       "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> Le contrôle compare le texte à lui-même mélangé. Dire qu'un motif est "
       "propre au Coran demanderait un autre corpus arabe ancien (poésie, hadith) sous licence claire. Une partie des régularités vient de la langue : "
       f"{ar('قدير على')} et {ar('عليم ب')} relèvent de la تعدية. Ce qui ne vient pas de la langue, c'est le choix des racines admises dans chaque cadre et leur fréquence.</li>"
       "<li><b>Le seuil du hasard dépend du découpage et du tirage.</b> Le partage 9 + 2 + 1 de يقدر tient sous les trois découpages et plusieurs graines ; "
       "pour des racines dispersées (قلب), beaucoup de segments restent isolés : c'est une description honnête, pas un échec.</li>"
-      "<li><b>Les variations minimales ne voient que ce qui tient dans un segment.</b> Les متشابهات de la tradition portent souvent sur un verset entier ou "
-      "plusieurs versets (récits) ; une confrontation avec الكرماني، الإسكافي، ابن الزبير (présents dans OpenITI, non téléchargés) reste à faire.</li>"
+      "<li><b>Les variations minimales ne voient que ce qui tient dans un segment.</b> La confrontation avec الإسكافي، الكرماني، ابن الزبير (section 12) "
+      "le mesure : la tradition compare des <i>passages</i>, souvent plus courts qu'un segment ou à cheval sur deux, et accepte des écarts de plus de deux opérations.</li>"
       "<li><b>L'annotation grammaticale est une interprétation.</b> La négation et les types de transformation viennent du corpus ; ils servent à examiner, pas "
       "à construire. Les erreurs d'annotation passent dans ces analyses.</li>"
       "<li><b>Les lectures (riwāyāt)</b> ne sont pas encore appliquées aux résultats : aucun résultat n'a le statut « robuste ».</li>"
       "<li><b>Petits nombres.</b> فؤاد (15 segments), les implications à 2 lignes : pistes, pas résultats.</li></ol>")
-    w("<h3>Suites proposées</h3><ol><li>Confronter les variations minimales aux trois ouvrages de متشابه القرآن (rappel, écarts).</li>"
+    w("<h3>Suites proposées</h3><ol><li>Chercher les variations minimales sur des <b>passages à fenêtre libre</b> (et non plus sur des segments), "
+      "puisque c'est l'unité de comparaison de la tradition (section 12).</li>"
       "<li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste »).</li>"
       "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
       "<li>Un corpus de contrôle hors Coran pour séparer « règle de la langue » et « choix du texte ».</li></ol>")

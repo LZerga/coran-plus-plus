@@ -51,7 +51,10 @@ def hbars(items, *, width=640, bar_h=18, gap=8, label_w=200, xmax=None, pct=Fals
         if c is not None:
             xc = x0 + plot_w * c / xmax
             out.append(f'<line x1="{xc:.1f}" y1="{y - 2}" x2="{xc:.1f}" y2="{y + bar_h + 2}" class="chance"><title>{escape(chance_label)} : {_fmt(c, pct)}</title></line>')
-        xv = x0 + plot_w * max(it["value"], it.get("hi", 0)) / xmax
+        end = max(it["value"], it.get("hi", 0))
+        if c is not None and 0 <= c - end < xmax * 0.06:   # keep the value label clear of the chance line
+            end = c
+        xv = x0 + plot_w * end / xmax
         out.append(f'<text x="{xv + 6:.1f}" y="{y + bar_h * 0.72:.1f}" class="val">{_fmt(it["value"], pct)}</text>')
     out.append("</svg>")
     leg = ""
@@ -80,6 +83,35 @@ def paired(groups, *, width=640, height=240, pct=True, labels=("observé", "hasa
             out.append(f'<g class="mark"><title>{escape(lab)} — {nm} : {_fmt(v, pct)}</title>'
                        f'<rect x="{cx + dx - w / 2:.1f}" y="{y0 + ph - hh:.1f}" width="{w:.1f}" height="{hh:.1f}" rx="3" class="{cls}"/></g>')
         out.append(f'<text x="{cx:.1f}" y="{height - 22}" class="axis" text-anchor="middle">{escape(lab)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def lines(series, *, width=640, height=280, xlab="", pct=True) -> str:
+    """series: list of (name, role, [(x, y), …]) on a shared x axis; each line is
+    labelled at its end (direct label) and in the legend."""
+    xs = sorted({x for _, _, pts in series for x, _ in pts})
+    top = nice(max(y for _, _, pts in series for _, y in pts) * 1.05) if not pct else 1.0
+    x0, y0, pw, ph = 46, 10, width - 190, height - 50
+    sx = lambda v: x0 + pw * (v - xs[0]) / ((xs[-1] - xs[0]) or 1)  # noqa: E731
+    sy = lambda v: y0 + ph - ph * v / top  # noqa: E731
+    out = ['<div class="legend">' + " ".join(f'<span class="key {r}"></span>{escape(n)}' for n, r, _ in series) + "</div>",
+           f'<svg class="chart" viewBox="0 0 {width} {height}" width="100%" role="img">']
+    for k in range(5):
+        yv = top * k / 4
+        out.append(f'<line x1="{x0}" y1="{sy(yv):.1f}" x2="{x0 + pw}" y2="{sy(yv):.1f}" class="grid"/>')
+        out.append(f'<text x="{x0 - 6}" y="{sy(yv) + 4:.1f}" class="axis" text-anchor="end">{_fmt(yv, pct)}</text>')
+    for x in xs:
+        out.append(f'<text x="{sx(x):.1f}" y="{height - 24}" class="axis" text-anchor="middle">{x}</text>')
+    for name, role, pts in series:
+        d = " ".join(f"{'M' if i == 0 else 'L'}{sx(x):.1f},{sy(y):.1f}" for i, (x, y) in enumerate(pts))
+        out.append(f'<path d="{d}" fill="none" class="ln-{role}" stroke-width="2"/>')
+        for x, y in pts:
+            out.append(f'<g class="mark"><title>{escape(name)} — {x} : {_fmt(y, pct)}</title>'
+                       f'<circle cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="4" class="{role} dot"/></g>')
+        lx, ly = pts[-1]
+        out.append(f'<text x="{sx(lx) + 8:.1f}" y="{sy(ly) + 4:.1f}" class="plab">{escape(name)} {_fmt(ly, pct)}</text>')
+    out.append(f'<text x="{x0 + pw / 2}" y="{height - 6}" class="axis" text-anchor="middle">{escape(xlab)}</text>')
     out.append("</svg>")
     return "".join(out)
 
