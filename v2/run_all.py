@@ -292,6 +292,13 @@ def main():
     RW.write_tables(res["windows"])
     done(windows=res["windows"]["windows"])
 
+    # --- parallel passages and the rhyme of the closings (Q49) ------------------------
+    done = step("récits parallèles et rime", log)
+    import run_recits as RR
+    res["recits"] = RR.compute(res["windows"], res["tradition"], u)
+    RR.write_tables(res["recits"])
+    done(recits=res["recits"]["recits"])
+
     # --- journal -------------------------------------------------------------------
     code_hash = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((Path(__file__).parent / "coranpp2").glob("*.py")))).hexdigest()[:12]
     res["journal"] = {"date": time.strftime("%Y-%m-%d %H:%M"), "seed": SEED, "code": code_hash,

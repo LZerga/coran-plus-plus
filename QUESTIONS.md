@@ -1409,3 +1409,31 @@ Constats :
 
 Reste ouvert : passages à cheval sur deux versets ; regrouper les variations d'une même paire de
 récits.
+
+### Q49 — Récits parallèles et rime de la clôture (fait le 2026-10-29, à valider)
+Choisi sur délégation (« tu choisis ») après Q48. Code : `v2/coranpp2/recits.py`,
+`v2/run_recits.py` ; rapport v2, section 14 ; table `recits_paralleles.csv`.
+
+**Nouvelle notion à valider par l'auteur : la rime.** Elle est lue sur la forme écrite du dernier
+mot d'un verset (dernière lettre et type de la lettre précédente : و ou ي, ا, autre). C'est une
+propriété de la forme, pas une catégorie grammaticale ; elle sert dans l'analyse seulement.
+**Défaut** : gardée telle quelle ; une définition plus fine (rime avec la voyelle de pause) peut
+la remplacer.
+
+Choix faits :
+- Bloc = paires de versets consécutives (pas de 1 ou 2 versets de chaque côté) qui partagent
+  chacune une suite de 3 cases. Récit parallèle = bloc qui partage au moins 40 % de son texte
+  (récits connus : 40 à 84 % ; blocs de formules : moins de 30 %). 281 récits ; 501 au seuil de
+  30 %, 186 à 50 %.
+- Rime d'une sourate = rime la plus fréquente de ses versets, **le verset testé mis à part**.
+
+Constats :
+- Les récits parallèles gardent le même découpage en versets : 9 variations sur 241 enjambent
+  une limite.
+- Deux versets de sourates différentes qui partagent leur cadre jusqu'au dernier mot changent ce
+  mot dans 51 % des cas si les sourates riment différemment, 35 % si elles riment pareil ; compté
+  par couple de sourates : 56 % contre 35 % (1 424 couples, permutation p < 0,001).
+  Statut : مثبت إحصائيا.
+- Une partie de l'adaptation passe par la construction (إن الله … قدير / كان الله … قديرا) : la
+  part de la grammaire et celle du choix du mot restent à séparer.
+- Robustesse sur les riwāyāt : non faite, en attente de Q47.

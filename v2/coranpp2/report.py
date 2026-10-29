@@ -260,6 +260,75 @@ def _windows(w, wr, tr) -> None:
       "traitée ou non par la tradition).</p>")
 
 
+KNOWN_RECITS = [("15:28-40", "38:71-83", "إبليس والسجود"), ("7:106-111", "26:31-36", "موسى وفرعون : العصا"),
+                ("7:121-125", "26:47-50", "إيمان السحرة"), ("2:57-59", "7:160-163", "بنو إسرائيل : القرية"),
+                ("27:7-12", "28:29-32", "موسى والنار"), ("7:73-74", "11:84-85", "صالح / شعيب")]
+
+
+def _recits(w, rc) -> None:
+    w("<h2 id='recits'>14. Récits parallèles et rime de la clôture</h2>")
+    w("<p>Les fenêtres libres restent à l'intérieur d'un verset. Pour voir les récits, je regroupe les paires de versets qui se suivent : "
+      "deux paires (a, b) et (a′, b′) vont ensemble si a′ suit a d'un ou deux versets dans la même sourate, b′ suit b de même, et si chaque paire "
+      "partage au moins 3 cases de suite. Chaque bloc est ensuite aligné d'un seul tenant (versets mis bout à bout), ce qui permet à une variation "
+      "d'enjamber une limite de verset.</p>")
+    rows = {(r["a"], r["b"]): r for r in rc["rows"]}
+    w("<h3>Quand un bloc est-il un récit ?</h3><p>Deux versets qui partagent une formule de 3 cases ne font pas un récit. Je mesure la part du texte "
+      "partagée (cases des ancres / côté le plus court) sur des récits connus :</p><div class='scroll'><table><tr><th>Bloc</th><th></th><th>Part partagée</th></tr>")
+    for a, b, name in KNOWN_RECITS:
+        r = rows.get((a, b)) or rows.get((b, a))
+        if r:
+            w(f"<tr><td>{a} / {b}</td><td>{ar(name)}</td><td>{pct(r['cover'])}</td></tr>")
+    w("</table></div>")
+    w(f"<p>Les récits connus partagent de 40 à 85 % de leur texte ; les blocs de formules restent sous 30 %. Seuil retenu : "
+      f"<b>{pct(rc['min_cover'])}</b>, soit <b>{rc['recits']} récits parallèles</b> sur {num(rc['blocks'])} blocs "
+      f"({rc['sensitivity'][0.3]} au seuil de 30 %, {rc['sensitivity'][0.5]} à 50 %).</p>")
+    w(svg.hbars([{"label": b["label"], "value": b["treated"], "tip": f"{b['label']} : {b['n']} blocs"} for b in rc["cover_bins"]],
+                pct=True, label_w=150, xmax=0.25))
+    w("<p class='note'>Part des blocs dont au moins une paire de versets est rapprochée par la tradition, selon la part de texte partagée. "
+      f"{status('ملاحظ')}</p>")
+    w(f"<p>Plus deux passages se ressemblent, plus la tradition les rapproche, jusqu'à un palier vers 40 % de texte partagé. "
+      f"Les {rc['recits']} récits contiennent {rc['recit_variations']} variations minimales ; <b>{rc['recit_straddling']} seulement</b> enjambent une "
+      "limite de verset. Les récits parallèles gardent le même découpage en versets : la différence se loge à l'intérieur du verset, "
+      "presque jamais à la jointure.</p>")
+    w("<div class='scroll'><table><tr><th>Récit</th><th>Cases partagées</th><th>Part</th><th>Variations</th><th>Tradition</th></tr>")
+    for r in rc["top"][:12]:
+        w(f"<tr><td>{r['a']} / {r['b']}</td><td>{r['shared']}</td><td>{pct(r['cover'])}</td><td>{r['variations']}</td>"
+          f"<td>{'rapproché' if r['treated'] else '—'}</td></tr>")
+    w(f"</table></div><p class='note'>Les blocs 26:103-109, 26:121-127… (sourate {ar('الشعراء')}) sont les récits des prophètes, construits sur le même "
+      f"patron ; ceux de la sourate 55 ({ar('الرحمن')}) sont des suites de refrains.</p>")
+
+    fe, sp = rc["frame_end"], rc["frame_end"]["by_sura_pair"]
+    c = fe["counts"]
+    w("<h3>Pourquoi la clôture change-t-elle ? La rime de la sourate</h3>")
+    w(f"<p>La rime d'un verset est lue sur la forme écrite de son dernier mot : sa dernière lettre et la lettre qui la précède ({ar('و')} ou {ar('ي')}, {ar('ا')}, autre). "
+      f"La rime d'une sourate est la rime la plus fréquente de ses versets, le verset testé mis à part ; elle couvre en médiane {pct(rc['sura_rhyme_share'])} "
+      "des versets d'une sourate. Le test : deux versets de sourates différentes partagent leur cadre jusqu'au dernier mot. Ce mot est-il gardé ou changé ?</p>")
+    w(svg.paired([("sourates de même rime", c["same"][0] / c["same"][1], sp["same_mean"]),
+                  ("sourates de rimes différentes", c["diff"][0] / c["diff"][1], sp["diff_mean"])],
+                 labels=("par paire de versets", "par couple de sourates")))
+    w(f"<p>Le dernier mot change dans <b>{pct(c['diff'][0] / c['diff'][1])}</b> des paires quand les sourates riment différemment, contre "
+      f"{pct(c['same'][0] / c['same'][1])} quand elles riment pareil ({num(c['same'][1] + c['diff'][1])} paires de versets ; permutation : "
+      f"p = {fe['p']:.4f}). Compté une fois par couple de sourates, pour qu'une formule répétée ne pèse pas plusieurs fois : "
+      f"{pct(sp['diff_mean'])} contre {pct(sp['same_mean'])} ({sp['pairs']} couples, p = {sp['p']:.4f}). {status('مثبت إحصائيا')}</p>")
+    rh = rc["rhyme"]
+    w(f"<p>Quand le mot change entre deux sourates de rimes différentes, chaque forme suit la rime de <i>sa</i> sourate dans "
+      f"{rh['own']} cas, celle de l'autre dans {rh['swap']} ({rh['tie']} cas indécis). La rime n'explique pas tout : un tiers des clôtures changent "
+      "aussi entre sourates de même rime, et c'est là que jouent les paradigmes de la section 6.</p>")
+    w("<div class='scroll'><table><tr><th>Versets</th><th>Dernier mot</th><th></th></tr>")
+    seen = set()
+    for a, b, x, y in fe["examples"]:
+        if (x, y) in seen:
+            continue
+        seen.add((x, y))
+        w(f"<tr><td>{a} / {b}</td><td>{ar(x)}</td><td>{ar(y)}</td></tr>")
+        if len(seen) >= 8:
+            break
+    w("</table></div>")
+    w(f"<p class='note'>Remarque : une partie de l'adaptation passe par la construction ({ar('إن الله … قدير')} / {ar('كان الله … قديرا')}) : la forme en "
+      "ـا vient avec كان. Le texte décrit ici ce qui change ensemble ; il ne dit pas lequel des deux entraîne l'autre. Table : "
+      "<span class='pill'>v2/sorties/recits_paralleles.csv</span>.</p>")
+
+
 def build(res: dict, path: Path) -> None:
     ch, yq, ru, va = res["check"], res["yaqdir"], res["roots_usage"], res["variations"]
     fi, mc, pz, hu, cl = res["fields"], res["morphctx"], res["polarity"], res["huruf"], res["close"]
@@ -321,6 +390,14 @@ def build(res: dict, path: Path) -> None:
           f"{pct(wr['recall']['segments'])} à {pct(wr['recall']['union_cited'])}. Les <b>formules</b> changent leur clôture ; les <b>récits</b> "
           f"parallèles changent à l'intérieur, et c'est eux que la tradition traite ({pct(bl[1]['treated'])} → {pct(bl[-1]['treated'])} quand le "
           f"passage commun s'allonge). {status('مثبت إحصائيا')}</div>")
+    rc = res.get("recits")
+    if rc:
+        fe = rc["frame_end"]["by_sura_pair"]
+        w(f"<div class='card'><b>11. La clôture suit la rime de la sourate</b>Deux versets de sourates différentes qui partagent leur cadre "
+          f"jusqu'au dernier mot changent ce mot dans <b>{pct(fe['diff_mean'])}</b> des cas quand les deux sourates riment différemment, "
+          f"contre {pct(fe['same_mean'])} quand elles riment pareil ({fe['pairs']} couples de sourates). Les {rc['recits']} récits parallèles, eux, "
+          f"gardent le même découpage en versets : {rc['recit_straddling']} variations sur {rc['recit_variations']} enjambent une limite. "
+          f"{status('مثبت إحصائيا')}</div>")
     w("</div>")
     w("<p class='note'>Statuts (SPEC §2.9) : <b>ملاحظ</b> = observé, piste ; <b>مثبت إحصائيا</b> = comparé au hasard, après correction pour tests multiples. "
       "Aucune phrase de ce rapport ne dit ce qu'un mot signifie : les listes sont des listes.</p>")
@@ -330,7 +407,7 @@ def build(res: dict, path: Path) -> None:
       "<li><a href='#transfo'>Logiques de transformation</a></li><li><a href='#paradigmes'>Ensembles fermés</a></li>"
       "<li><a href='#champs'>Champs d'association</a></li><li><a href='#morph'>Forme ↔ contexte</a></li>"
       "<li><a href='#neg'>Négation</a></li><li><a href='#huruf'>Les حروف</a></li><li><a href='#proches'>Racines proches</a></li>"
-      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
+      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#recits'>Récits et rime</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
 
     # --- méthode ---------------------------------------------------------------------
     w("<h2 id='methode'>1. Méthode v2</h2>")
@@ -570,9 +647,11 @@ def build(res: dict, path: Path) -> None:
         _tradition(w, res["tradition"])
     if res.get("windows"):
         _windows(w, res["windows"], res.get("tradition"))
+    if res.get("recits"):
+        _recits(w, res["recits"])
 
     # --- décisions -------------------------------------------------------------------
-    w("<h2 id='decisions'>14. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
+    w("<h2 id='decisions'>15. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
       "<tr><td>D-08, D-15, Q23, Q36, Q43 (seuil et enchaînement des familles)</td><td>Lien = ressemblance supérieure au 99<sup>e</sup> centile du hasard pour les deux segments ; familles par moyenne. Plus aucun seuil choisi à la main.</td></tr>"
       "<tr><td>D-09, Q30, Q43 (types de colonnes)</td><td>Cinq comportements : fixe, quasi-fixe, alternance, facultatif, libre.</td></tr>"
       "<tr><td>Q37, Q39, Q43 (contraintes à petit support)</td><td>Affichées dès 2 lignes au statut ملاحظ ; مثبت seulement à partir de 3 lignes avec p exacte corrigée &lt; 5 %.</td></tr>"
@@ -583,10 +662,11 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>D-11 (pivot)</td><td>Pivot gardé pour les formes ; comparaison sans pivot pour les variations de tout le Coran.</td></tr>"
       "<tr><td>Basmala</td><td>Exclue des analyses (112 répétitions identiques qui écrasaient les comptes).</td></tr>"
       "<tr><td>Q45 (tradition)</td><td>Paire rapprochée = deux versets cités dans la même entrée et partageant au moins 3 cases de suite (contrôlé contre le hasard).</td></tr>"
-      "<tr><td>Q48 (fenêtres libres)</td><td>Couche d'analyse à côté des segments, qui ne changent pas : une différence de 1 ou 2 opérations entourée de contexte commun.</td></tr></table>")
+      "<tr><td>Q48 (fenêtres libres)</td><td>Couche d'analyse à côté des segments, qui ne changent pas : une différence de 1 ou 2 opérations entourée de contexte commun.</td></tr>"
+      "<tr><td>Q49 (récits, rime)</td><td>Récit parallèle = bloc de paires de versets consécutives partageant au moins 40 % du texte ; rime = dernière lettre et lettre précédente de la forme écrite (notion dérivée de la forme, à valider).</td></tr></table>")
 
     # --- limites --------------------------------------------------------------------
-    w("<h2 id='limites'>15. Remarques critiques et limites</h2><ol>"
+    w("<h2 id='limites'>16. Remarques critiques et limites</h2><ol>"
       "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> Le contrôle compare le texte à lui-même mélangé. Dire qu'un motif est "
       "propre au Coran demanderait un autre corpus arabe ancien (poésie, hadith) sous licence claire. Une partie des régularités vient de la langue : "
       f"{ar('قدير على')} et {ar('عليم ب')} relèvent de la تعدية. Ce qui ne vient pas de la langue, c'est le choix des racines admises dans chaque cadre et leur fréquence.</li>"
@@ -598,9 +678,9 @@ def build(res: dict, path: Path) -> None:
       "à construire. Les erreurs d'annotation passent dans ces analyses.</li>"
       "<li><b>Les lectures (riwāyāt)</b> ne sont pas encore appliquées aux résultats : aucun résultat n'a le statut « robuste ».</li>"
       "<li><b>Petits nombres.</b> فؤاد (15 segments), les implications à 2 lignes : pistes, pas résultats.</li></ol>")
-    w("<h3>Suites proposées</h3><ol><li>Étendre les fenêtres libres aux passages à cheval sur deux versets (récits), "
-      "et regrouper les variations d'une même paire de récits (section 13).</li>"
-      "<li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste »).</li>"
+    w("<h3>Suites proposées</h3><ol><li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste ») : "
+      "à faire après la décision sur les écarts entre lectures (QUESTIONS.md, Q47).</li>"
+      "<li>Rime : distinguer ce qui vient de la grammaire (forme en ـا après كان) de ce qui vient du choix du mot (section 14).</li>"
       "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
       "<li>Un corpus de contrôle hors Coran pour séparer « règle de la langue » et « choix du texte ».</li></ol>")
     w(f"<h3>Reproduire</h3><p><span class='pill'>.venv/Scripts/python.exe v2/run_all.py</span> refait tout depuis les fichiers bruts ; "
