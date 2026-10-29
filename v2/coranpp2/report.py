@@ -18,7 +18,7 @@ CSS = """
 main{max-width:980px;margin:0 auto;padding:24px 16px 80px}h1{font-size:1.9rem;margin:.2em 0}h2{font-size:1.35rem;margin-top:2.4em;border-top:1px solid var(--line);padding-top:1em}
 h3{font-size:1.08rem;margin-top:1.6em}p,li{color:var(--ink)}.sub{color:var(--ink2)}.note{color:var(--ink2);font-size:.9rem}
 .ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",serif;direction:rtl;unicode-bidi:isolate;font-size:1.25em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:16px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin:16px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .card>b:first-child{display:block;margin-bottom:4px}.status{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--ink2);margin-inline-start:6px}
 .st-ok{border-color:var(--s3);color:var(--s3)}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem}
@@ -186,6 +186,80 @@ def _tradition(w, tr) -> None:
       "<span class='pill'>v2/sorties/variations_traitees.csv</span> (chaque variation minimale, traitée ou non, par qui).</p>")
 
 
+def _windows(w, wr, tr) -> None:
+    rc = wr["recall"]
+    w("<h2 id='fenetres'>13. Variations minimales à fenêtre libre</h2>")
+    w("<p>La confrontation (section 12) montre que la tradition compare des <i>passages</i>, quelle que soit la place des pauses. "
+      "J'ai donc cherché les variations minimales sans découper le texte en segments. L'unité est la paire de versets, alignée localement :</p><ol>"
+      "<li>les <b>ancres</b> sont les suites d'au moins 2 formes identiques communes aux deux versets, enchaînées dans l'ordre ;</li>"
+      "<li>entre deux ancres, l'écart (au plus 4 cases de chaque côté) est mesuré avec les opérations du document (O1, O2-E1 à E4, O3) ; "
+      "un écart plus grand coupe la chaîne ; le début et la fin du verset comptent comme contexte commun ;</li>"
+      "<li>une <b>variation à fenêtre libre</b> est une différence d'une ou deux opérations entourée de contexte commun, qui s'étend jusqu'à la "
+      "différence voisine (au moins 3 cases communes et 60 % de la fenêtre) ;</li>"
+      f"<li>un parallèle qui s'arrête sur une variante du même mot ({ar('بغير الحق / بغير حق')}, {ar('معدودة / معدودات')}) compte aussi, "
+      "avec un contexte d'un seul côté ; s'il s'arrête sur deux mots sans rapport, c'est la fin du parallèle, pas une variation.</li></ol>"
+      "<p>Seules la forme écrite et la racine servent. Les segments du document ne sont pas touchés : les fenêtres sont une couche d'analyse à côté d'eux.</p>")
+    seen = wr["seen"]
+    w(f"<p>{num(wr['candidates'])} paires de versets partagent au moins 3 cases de suite. Elles donnent <b>{num(wr['windows'])} variations</b> "
+      f"dans {num(wr['verse_pairs'])} paires de versets ({num(wr['distinct'])} textes distincts). <b>{pct(seen.get('nouvelle', 0) / wr['windows'])}</b> "
+      f"étaient invisibles au balayage par segments : {num(wr['cross_pause'])} enjambent une pause, {num(wr['open'])} sont au bord d'un parallèle, "
+      "les autres sont dans des segments trop différents par ailleurs.</p>")
+    w("<h3>Rappel des paires de la tradition</h3>")
+    w(svg.hbars([{"label": "segments (section 12)", "value": rc["segments"], "role": "s0"},
+                 {"label": "fenêtres sur le passage cité", "value": rc["windows_cited"]},
+                 {"label": "segments ou fenêtres", "value": rc["union_cited"], "role": "s3"}], pct=True, label_w=230, xmax=1.0))
+    bs = rc["by_status"]
+    mp, pl = bs.get("minimale dans le passage cité", (0, 1)), bs.get("plus de deux opérations", (0, 1))
+    w(f"<p>Le rappel passe de {pct(rc['segments'])} à <b>{pct(rc['union_cited'])}</b>. Les fenêtres retrouvent {mp[0]} des {mp[1]} paires "
+      f"« minimales dans le passage cité » et {pl[0]} des {pl[1]} paires « à plus de deux opérations » : une paire de versets éloignés "
+      "contient souvent une ou plusieurs variations minimales locales, que la tradition traite une à une. Exemples retrouvés : "
+      f"{ar('نجّيناكم / أنجاكم')} (2:49 / 14:6), {ar('النصارى والصابئين / الصابئون والنصارى')} (2:62 / 5:69, inversion), "
+      f"{ar('فلأقطعن / فلسوف تعلمون لأقطعن')} (20:71 / 26:49).</p>")
+
+    w("<h3>Où tombe le changement, mesuré sans découpage</h3>")
+    pos = wr["positions"]
+    w(svg.paired([(p["label"], p["obs"], p["null"]) for p in pos], labels=("changements observés", "case tirée au hasard dans les mêmes versets")))
+    po = {p["label"]: p for p in pos}
+    w(f"<p>Le segment n'est plus l'unité de comparaison, mais on peut encore demander où tombe le changement. <b>{pct(po['clôture']['obs'])}</b> "
+      f"des changements ferment un segment (hasard : {pct(po['clôture']['null'])}), {pct(po['ouverture']['obs'])} en ouvrent un "
+      f"(hasard : {pct(po['ouverture']['null'])}), {pct(po['milieu']['obs'])} sont au milieu (hasard : {pct(po['milieu']['null'])}). "
+      "La clôture (la فاصلة) est le lieu de transformation ; l'ouverture est à peine au-dessus du hasard. Cela corrige la section 5, "
+      "où le bord d'ouverture semblait aussi variable : c'était en partie un effet de la coupe en segments. "
+      f"{status('مثبت إحصائيا')}</p>")
+    bl = wr["by_left"]
+    w("<h3>Deux régimes : les formules et les récits</h3>")
+    w(svg.lines([("ferme un segment", "s1", [(i, b["closes_segment"]) for i, b in enumerate(bl)]),
+                 ("traitée (tradition)", "s2", [(i, b["treated"]) for i, b in enumerate(bl)])],
+                xlab="cases communes avant le changement", xlabels=[b["label"] for b in bl]))
+    w("<p>Quand les deux versets partagent un début (contexte à gauche), le changement ferme le segment dans 70 à 78 % des cas, "
+      "quelle que soit la longueur du contexte : c'est la logique des <b>formules</b>, un cadre commun qui change sa clôture "
+      f"({ar('عزيز حكيم / سميع عليم')}, {ar('لآية / لآيات')}). Plus le passage commun est long, plus la tradition s'y intéresse : "
+      f"{pct(bl[1]['treated'])} des variations avec 1 à 3 cases de contexte sont traitées, {pct(bl[-2]['treated'])} de 7 à 10 cases "
+      f"({bl[-2]['n']} variations), {pct(bl[-1]['treated'])} au-delà ({bl[-1]['n']} variations seulement). "
+      "La tradition traite les <b>récits</b> parallèles (longs passages presque identiques) et laisse de côté la masse des formules.</p>")
+    tp = {r["label"]: r for r in wr["treat_by_position"]["rows"]}
+    tc = wr["treat_by_category"]
+    w(svg.hbars([{"label": r["label"], "value": r["rate"], "lo": r["lo"], "hi": r["hi"], "tip": f"{r['label']} : {r['k']} sur {r['n']}"}
+                 for r in tc["rows"] if r["n"] >= 30], pct=True, label_w=230, chance=wr["treated"] / wr["windows"],
+                chance_label="taux de toutes les variations", xmax=0.25))
+    w(f"<p>Par opération (permutation : p = {tc['p']:.3f}), la tradition retient d'abord les doubles changements liés, les حروف ajoutés, "
+      f"les mots pleins ajoutés et les lettres collées ; elle traite moins les remplacements d'un mot, d'une forme ou d'un groupe. "
+      f"Par place : milieu {pct(tp['milieu']['rate'], 1)}, ouverture {pct(tp['ouverture']['rate'], 1)}, clôture {pct(tp['clôture']['rate'], 1)}.</p>")
+    ks = wr["kull_sets"]
+    w(f"<p><b>Les paradigmes tiennent.</b> Sur les fenêtres, {ks['within_a']} substitutions se font à l'intérieur de "
+      f"{ar('{قدير، شهيد، وكيل، حفيظ…}')}, {ks['within_b']} à l'intérieur de {ar('{عليم، بصير، خبير، محيط…}')}, et "
+      f"{sum(n for *_, n in ks['cross'])} seulement entre les deux. Les ensembles fermés de la section 6 ne dépendaient pas de la coupe en segments.</p>")
+    rows = [r for r in wr["rows"] if r["seen"] == "nouvelle" and r["treated"]]
+    rows.sort(key=lambda r: -r["common"])
+    w("<details><summary>Variations nouvelles (invisibles aux segments) que la tradition traite</summary><div class='scroll'><table>"
+      "<tr><th>Versets</th><th>Change</th><th></th><th>Opération</th></tr>")
+    for r in rows[:25]:
+        w(f"<tr><td>{r['a']} / {r['b']}</td><td>{ar(r['change_a'] or '∅')}</td><td>{ar(r['change_b'] or '∅')}</td><td>{r['category']}</td></tr>")
+    w("</table></div></details>")
+    w("<p class='note'>Table complète : <span class='pill'>v2/sorties/variations_fenetres.csv</span> (chaque variation, son contexte, sa place, "
+      "traitée ou non par la tradition).</p>")
+
+
 def build(res: dict, path: Path) -> None:
     ch, yq, ru, va = res["check"], res["yaqdir"], res["roots_usage"], res["variations"]
     fi, mc, pz, hu, cl = res["fields"], res["morphctx"], res["polarity"], res["huruf"], res["close"]
@@ -203,8 +277,14 @@ def build(res: dict, path: Path) -> None:
     w(f"<div class='card'><b>1. La méthode retrouve l'analyse faite à la main</b>Les 12 segments de {ar('يقدر')} se rangent en "
       f"<b>9 + 2 + 1</b> (formule {ar('يبسط الرزق لمن يشاء … ويقدر')}, les deux {ar('النحل')}, {ar('البلد')} isolé), sous les trois découpages, "
       f"sans aucun seuil réglé à la main : le lien entre deux segments est tiré du hasard. L'ancienne règle donnait 11 + 1.</div>")
-    w(f"<div class='card'><b>2. Le milieu tient, les bords varient</b>Dans {num(va['minimal_pairs'])} paires de segments presque identiques, "
-      f"<b>{pct(va['last_share'])}</b> des changements touchent le dernier élément du segment (hasard : {pct(va['last_base'])}). "
+    wr = res.get("windows")
+    close = ""
+    if wr:
+        po = {p["label"]: p for p in wr["positions"]}
+        close = (f" Mesuré sans découpage (fenêtres libres), {pct(po['clôture']['obs'])} des changements ferment un segment "
+                 f"(hasard : {pct(po['clôture']['null'])}) ; l'ouverture reste proche du hasard.")
+    w(f"<div class='card'><b>2. Le milieu tient, la clôture varie</b>Dans {num(va['minimal_pairs'])} paires de segments presque identiques, "
+      f"<b>{pct(va['last_share'])}</b> des changements touchent le dernier élément du segment (hasard : {pct(va['last_base'])}).{close} "
       f"L'ordre ne change presque jamais : {va['ops'].get('O3', 0)} inversions sur {num(sum(va['ops'].values()))} opérations. {status('مثبت إحصائيا')}</div>")
     w(f"<div class='card'><b>3. Le texte définit ses propres ensembles fermés</b>Les substitutions dessinent des paradigmes sans aucune grammaire : "
       f"{ar('قدير ، شهيد ، وكيل ، حفيظ')} d'un côté, {ar('عليم ، بصير ، خبير ، محيط')} de l'autre, qui ne se remplacent presque jamais entre eux. "
@@ -234,6 +314,13 @@ def build(res: dict, path: Path) -> None:
           f"<i>dans le passage cité</i>. En retour, ils traitent {pct(tr['treated'] / tr['n_variations'])} de nos variations minimales, surtout "
           f"un حرف ajouté ({pct(r_harf)}) ou une lettre collée ({pct(r_pron)}), "
           f"peu les mots pleins ({pct(r_full)}). {status('مثبت إحصائيا')}</div>")
+    if wr:
+        bl = wr["by_left"]
+        w(f"<div class='card'><b>10. Fenêtres libres : deux régimes de transformation</b>Sans découpage, {num(wr['windows'])} variations minimales "
+          f"(dont {pct(wr['seen'].get('nouvelle', 0) / wr['windows'])} invisibles aux segments) ; le rappel de la tradition passe de "
+          f"{pct(wr['recall']['segments'])} à {pct(wr['recall']['union_cited'])}. Les <b>formules</b> changent leur clôture ; les <b>récits</b> "
+          f"parallèles changent à l'intérieur, et c'est eux que la tradition traite ({pct(bl[1]['treated'])} → {pct(bl[-1]['treated'])} quand le "
+          f"passage commun s'allonge). {status('مثبت إحصائيا')}</div>")
     w("</div>")
     w("<p class='note'>Statuts (SPEC §2.9) : <b>ملاحظ</b> = observé, piste ; <b>مثبت إحصائيا</b> = comparé au hasard, après correction pour tests multiples. "
       "Aucune phrase de ce rapport ne dit ce qu'un mot signifie : les listes sont des listes.</p>")
@@ -243,7 +330,7 @@ def build(res: dict, path: Path) -> None:
       "<li><a href='#transfo'>Logiques de transformation</a></li><li><a href='#paradigmes'>Ensembles fermés</a></li>"
       "<li><a href='#champs'>Champs d'association</a></li><li><a href='#morph'>Forme ↔ contexte</a></li>"
       "<li><a href='#neg'>Négation</a></li><li><a href='#huruf'>Les حروف</a></li><li><a href='#proches'>Racines proches</a></li>"
-      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
+      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
 
     # --- méthode ---------------------------------------------------------------------
     w("<h2 id='methode'>1. Méthode v2</h2>")
@@ -326,7 +413,8 @@ def build(res: dict, path: Path) -> None:
                  labels=("changements observés", "toutes les cases (hasard)")))
     w(f"<p>Les changements évitent le milieu et se concentrent sur les deux bords, surtout la fin : {pct(va['last_share'])} touchent la dernière case "
       f"contre {pct(va['last_base'])} attendus. Le segment se comporte comme un cadre fixe ouvert à ses deux extrémités : une case d'ouverture "
-      f"(le lien avec ce qui précède) et une case de clôture (la فاصلة).</p>")
+      f"(le lien avec ce qui précède) et une case de clôture (la فاصلة). Mesuré sur des fenêtres libres (section 13), seule la clôture "
+      f"reste nettement au-dessus du hasard : le bord d'ouverture tient en partie à la coupe en segments.</p>")
     opn = {"O1": "ajout / retrait (O1)", "O2-E4": "remplacement, autre racine (O2-E4)", "O2-E3": "remplacement, même racine (O2-E3)",
            "O2-E1": "même base, lettre ou pronom (O2-E1)", "O2-E2": "même base, pronom changé (O2-E2)", "O3": "inversion (O3)"}
     tops = sum(va["ops"].values())
@@ -480,9 +568,11 @@ def build(res: dict, path: Path) -> None:
     # --- tradition -------------------------------------------------------------------
     if res.get("tradition"):
         _tradition(w, res["tradition"])
+    if res.get("windows"):
+        _windows(w, res["windows"], res.get("tradition"))
 
     # --- décisions -------------------------------------------------------------------
-    w("<h2 id='decisions'>13. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
+    w("<h2 id='decisions'>14. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
       "<tr><td>D-08, D-15, Q23, Q36, Q43 (seuil et enchaînement des familles)</td><td>Lien = ressemblance supérieure au 99<sup>e</sup> centile du hasard pour les deux segments ; familles par moyenne. Plus aucun seuil choisi à la main.</td></tr>"
       "<tr><td>D-09, Q30, Q43 (types de colonnes)</td><td>Cinq comportements : fixe, quasi-fixe, alternance, facultatif, libre.</td></tr>"
       "<tr><td>Q37, Q39, Q43 (contraintes à petit support)</td><td>Affichées dès 2 lignes au statut ملاحظ ; مثبت seulement à partir de 3 lignes avec p exacte corrigée &lt; 5 %.</td></tr>"
@@ -491,10 +581,12 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>Règle 4, grammaire (discussion du 26-10)</td><td>Admise dans l'<i>analyse</i> seulement, citée comme source (corpus), jamais dans la construction.</td></tr>"
       "<tr><td>D-17 (pas de comparaison entre racines)</td><td>Respectée au niveau 5 ; l'étude de racines proches (11) suit l'exemple explicite du document (p. 4), à part.</td></tr>"
       "<tr><td>D-11 (pivot)</td><td>Pivot gardé pour les formes ; comparaison sans pivot pour les variations de tout le Coran.</td></tr>"
-      "<tr><td>Basmala</td><td>Exclue des analyses (112 répétitions identiques qui écrasaient les comptes).</td></tr></table>")
+      "<tr><td>Basmala</td><td>Exclue des analyses (112 répétitions identiques qui écrasaient les comptes).</td></tr>"
+      "<tr><td>Q45 (tradition)</td><td>Paire rapprochée = deux versets cités dans la même entrée et partageant au moins 3 cases de suite (contrôlé contre le hasard).</td></tr>"
+      "<tr><td>Q48 (fenêtres libres)</td><td>Couche d'analyse à côté des segments, qui ne changent pas : une différence de 1 ou 2 opérations entourée de contexte commun.</td></tr></table>")
 
     # --- limites --------------------------------------------------------------------
-    w("<h2 id='limites'>14. Remarques critiques et limites</h2><ol>"
+    w("<h2 id='limites'>15. Remarques critiques et limites</h2><ol>"
       "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> Le contrôle compare le texte à lui-même mélangé. Dire qu'un motif est "
       "propre au Coran demanderait un autre corpus arabe ancien (poésie, hadith) sous licence claire. Une partie des régularités vient de la langue : "
       f"{ar('قدير على')} et {ar('عليم ب')} relèvent de la تعدية. Ce qui ne vient pas de la langue, c'est le choix des racines admises dans chaque cadre et leur fréquence.</li>"
@@ -506,8 +598,8 @@ def build(res: dict, path: Path) -> None:
       "à construire. Les erreurs d'annotation passent dans ces analyses.</li>"
       "<li><b>Les lectures (riwāyāt)</b> ne sont pas encore appliquées aux résultats : aucun résultat n'a le statut « robuste ».</li>"
       "<li><b>Petits nombres.</b> فؤاد (15 segments), les implications à 2 lignes : pistes, pas résultats.</li></ol>")
-    w("<h3>Suites proposées</h3><ol><li>Chercher les variations minimales sur des <b>passages à fenêtre libre</b> (et non plus sur des segments), "
-      "puisque c'est l'unité de comparaison de la tradition (section 12).</li>"
+    w("<h3>Suites proposées</h3><ol><li>Étendre les fenêtres libres aux passages à cheval sur deux versets (récits), "
+      "et regrouper les variations d'une même paire de récits (section 13).</li>"
       "<li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste »).</li>"
       "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
       "<li>Un corpus de contrôle hors Coran pour séparer « règle de la langue » et « choix du texte ».</li></ol>")

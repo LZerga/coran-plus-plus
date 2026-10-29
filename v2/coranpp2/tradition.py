@@ -613,7 +613,9 @@ def analyse(units, segs, types, occ, mini, rng, P, books=None) -> dict:
                      "frag_ops": fo, "seg_ops": m.best_ops,
                      "share": round(m.best_share, 2), "ops": m.ops, "verse_ops": vops,
                      "same_sura": p[0][0] == p[1][0], "frag_a": fa, "frag_b": fb,
-                     "text_a": " ".join(e.form for e in span_els(spa)), "text_b": " ".join(e.form for e in span_els(spb))})
+                     "text_a": " ".join(e.form for e in span_els(spa)), "text_b": " ".join(e.form for e in span_els(spb)),
+                     "words_a": [q.words[i][2] for i in range(spa[0], spa[1] + 1) if q.words[i][:2] == p[0]],
+                     "words_b": [q.words[i][2] for i in range(spb[0], spb[1] + 1) if q.words[i][:2] == p[1]]})
 
     # reverse direction: which minimal variations does the tradition treat?
     vrows = []
@@ -650,6 +652,7 @@ def analyse(units, segs, types, occ, mini, rng, P, books=None) -> dict:
                           "died": BOOKS[b]["died"], "file": BOOKS[b]["file"],
                           "sha256": hashlib.sha256((OPENITI / BOOKS[b]["file"]).read_bytes()).hexdigest()} for b in books},
             "calibration": calib, "min_run": 3, "n_cited": len(cited_set),
+            "cited": sorted((f"{a[0]}:{a[1]}", f"{b[0]}:{b[1]}") for a, b in cited_set),
             "false_parallels": (len(cited_set) - len(par)) * null[3],
             "pairs": rows, "status": dict(collections.Counter(r["status"] for r in rows)),
             "status_by_book": {b: dict(collections.Counter(r["status"] for r in rows if b in r["books"].split()))

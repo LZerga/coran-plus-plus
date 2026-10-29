@@ -87,7 +87,7 @@ def paired(groups, *, width=640, height=240, pct=True, labels=("observé", "hasa
     return "".join(out)
 
 
-def lines(series, *, width=640, height=280, xlab="", pct=True) -> str:
+def lines(series, *, width=640, height=280, xlab="", pct=True, xlabels=None) -> str:
     """series: list of (name, role, [(x, y), …]) on a shared x axis; each line is
     labelled at its end (direct label) and in the legend."""
     xs = sorted({x for _, _, pts in series for x, _ in pts})
@@ -102,7 +102,8 @@ def lines(series, *, width=640, height=280, xlab="", pct=True) -> str:
         out.append(f'<line x1="{x0}" y1="{sy(yv):.1f}" x2="{x0 + pw}" y2="{sy(yv):.1f}" class="grid"/>')
         out.append(f'<text x="{x0 - 6}" y="{sy(yv) + 4:.1f}" class="axis" text-anchor="end">{_fmt(yv, pct)}</text>')
     for x in xs:
-        out.append(f'<text x="{sx(x):.1f}" y="{height - 24}" class="axis" text-anchor="middle">{x}</text>')
+        lab = xlabels[x] if xlabels else x
+        out.append(f'<text x="{sx(x):.1f}" y="{height - 24}" class="axis" text-anchor="middle">{escape(str(lab))}</text>')
     for name, role, pts in series:
         d = " ".join(f"{'M' if i == 0 else 'L'}{sx(x):.1f},{sy(y):.1f}" for i, (x, y) in enumerate(pts))
         out.append(f'<path d="{d}" fill="none" class="ln-{role}" stroke-width="2"/>')

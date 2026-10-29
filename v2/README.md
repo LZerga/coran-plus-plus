@@ -19,10 +19,12 @@ dans [../QUESTIONS.md](../QUESTIONS.md) (section « Reconstruction v2 ») ; les 
 | `coranpp2/huruf.py` | typologie des حروف : données contre typologie reçue |
 | `coranpp2/close_roots.py` | racines proches (قلب / فؤاد / صدر) |
 | `coranpp2/tradition.py` | confrontation avec الإسكافي، الكرماني، ابن الزبير (OpenITI) : passages rapprochés, rappel, écarts |
+| `coranpp2/windows.py` | variations minimales à fenêtre libre (alignement local des versets), deux régimes |
 | `coranpp2/report.py`, `svg.py` | rapport HTML et figures |
 
 ```bash
 .venv/Scripts/python.exe v2/run_all.py
 .venv/Scripts/python.exe v2/run_tradition.py   # la confrontation seule, puis v2/rebuild_report.py
+.venv/Scripts/python.exe v2/run_windows.py      # les fenêtres libres seules (après run_tradition)
 .venv/Scripts/python.exe -m pytest v2/tests -q
 ```

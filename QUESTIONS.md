@@ -1379,9 +1379,33 @@ Constats :
 - Variations dans une même sourate deux fois plus traitées qu'entre sourates : ملاحظ, peut venir
   de l'extraction (une citation se situe plus facilement dans la sourate de l'entrée).
 
-### Q48 — Variations minimales à fenêtre libre (proposé)
+### Q48 — Variations minimales à fenêtre libre (faite le 2026-10-29)
 La confrontation (Q45) montre que l'unité de comparaison des savants est le passage, quelle que
-soit la ponctuation des pauses. **Défaut prudent** : les variations minimales restent calculées
-sur les segments (D-01) ; une recherche sur fenêtres libres (alignement local entre versets) est
-proposée comme étape suivante, à valider par l'auteur car elle s'écarte du segment du document.
+soit la ponctuation des pauses. Fait à la demande de l'auteur (« Oui, fenêtres libres »), comme
+**couche d'analyse à côté des segments** : les segments du document (D-01) ne changent pas.
+Code : `v2/coranpp2/windows.py`, `v2/run_windows.py` ; rapport v2, section 13 ;
+table `variations_fenetres.csv`.
 
+Choix faits :
+- Ancres = suites d'au moins 2 formes identiques ; écart entre ancres d'au plus 4 cases de chaque
+  côté, mesuré avec les opérations du document ; une fenêtre = une différence de 1 ou 2
+  opérations, avec au moins 3 cases communes et 60 % de la fenêtre.
+- Un parallèle qui s'arrête sur une variante du même mot (même base ou même racine, E1 à E3)
+  compte comme variation, avec un contexte d'un seul côté ; sinon c'est la fin du parallèle.
+- Paires candidates : les 61 751 paires de versets qui partagent au moins 3 cases de suite.
+
+Constats :
+- 16 147 variations dans 15 259 paires de versets ; 79 % invisibles au balayage par segments.
+- Rappel des paires de la tradition : 33 % (segments) → 64 % (segments ou fenêtres sur le
+  passage cité).
+- Place du changement, sans découpage : 44 % ferment un segment (hasard 19 %), 23 % en ouvrent
+  un (hasard 19 %). **Correction** de la section 5 : le bord d'ouverture tenait en partie à la
+  coupe en segments ; seule la clôture est un lieu de transformation (مثبت إحصائيا).
+- Deux régimes : avec un contexte commun à gauche, le changement ferme le segment dans 70 à
+  78 % des cas (formules) ; la tradition traite surtout les longs passages parallèles (taux de
+  3 % avec 1–3 cases de contexte, 32 % avec 7–10 cases ; 59 % au-delà, sur 27 cas seulement).
+- Les paradigmes de la section 6 tiennent : 835 substitutions à l'intérieur des deux ensembles,
+  13 entre eux.
+
+Reste ouvert : passages à cheval sur deux versets ; regrouper les variations d'une même paire de
+récits.

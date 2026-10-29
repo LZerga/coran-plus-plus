@@ -285,6 +285,13 @@ def main():
     RT.write_tables(res["tradition"])
     done(pairs=len(res["tradition"]["pairs"]), treated=res["tradition"]["treated"])
 
+    # --- minimal variations on free windows (Q48) ------------------------------------
+    done = step("variations à fenêtre libre", log)
+    import run_windows as RW
+    res["windows"] = RW.compute(res["tradition"], u, types, occ_t, mini)
+    RW.write_tables(res["windows"])
+    done(windows=res["windows"]["windows"])
+
     # --- journal -------------------------------------------------------------------
     code_hash = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((Path(__file__).parent / "coranpp2").glob("*.py")))).hexdigest()[:12]
     res["journal"] = {"date": time.strftime("%Y-%m-%d %H:%M"), "seed": SEED, "code": code_hash,
