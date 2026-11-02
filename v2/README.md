@@ -21,6 +21,10 @@ dans [../QUESTIONS.md](../QUESTIONS.md) (section « Reconstruction v2 ») ; les 
 | `coranpp2/tradition.py` | confrontation avec الإسكافي، الكرماني، ابن الزبير (OpenITI) : passages rapprochés, rappel, écarts |
 | `coranpp2/windows.py` | variations minimales à fenêtre libre (alignement local des versets), deux régimes |
 | `coranpp2/recits.py` | récits parallèles (blocs de versets) et rime de la clôture |
+| `coranpp2/ordre.py` | lois d'ordre (« X و Y », hiérarchie) et exclusions |
+| `coranpp2/foncteur.py` | la transformation comme opérateur ; part propre à la racine |
+| `coranpp2/cloture.py` | ce qui décide le dernier mot d'un verset |
+| `coranpp2/identite.py` | identité formelle et identité narrative ; lettres |
 | `coranpp2/report.py`, `svg.py` | rapport HTML et figures |
 
 ```bash
@@ -28,5 +32,6 @@ dans [../QUESTIONS.md](../QUESTIONS.md) (section « Reconstruction v2 ») ; les 
 .venv/Scripts/python.exe v2/run_tradition.py   # la confrontation seule, puis v2/rebuild_report.py
 .venv/Scripts/python.exe v2/run_windows.py      # les fenêtres libres seules (après run_tradition)
 .venv/Scripts/python.exe v2/run_recits.py       # récits et rime (après run_windows)
+.venv/Scripts/python.exe v2/run_explorations.py # ordre, opérateurs, clôture, identité
 .venv/Scripts/python.exe -m pytest v2/tests -q
 ```

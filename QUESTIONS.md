@@ -1437,3 +1437,57 @@ Constats :
 - Une partie de l'adaptation passe par la construction (إن الله … قدير / كان الله … قديرا) : la
   part de la grammaire et celle du choix du mot restent à séparer.
 - Robustesse sur les riwāyāt : non faite, en attente de Q47.
+
+### Q50 — Lois d'ordre et exclusions (fait le 2026-11-02)
+Autorisé par l'auteur le 2026-11-02 : « creuser de plus en plus … corrélations, transformations …
+fidèle au projet, esprit novateur et explorateur ». Part du document : « في أي ترتيب ؟ » et la
+نظرية القيود. Code : `v2/coranpp2/ordre.py`, `v2/run_explorations.py` ; rapport v2, section 15.
+
+Choix : ordre mesuré sur les textes de segment distincts ; couple compté si chaque racine y est une
+seule fois ; le tirage à pile ou face est le contrôle (mélanger un segment donne 1/2 à chaque ordre) ;
+« exclusion » = attendu ≥ 5 fois, sourate par sourate, jamais observé.
+
+Constats : dans « X و Y », où la grammaire permet les deux ordres, 77 couples sur 100 sont figés (5,6
+attendus) ; hiérarchie à 1 % de cycles (25 % au hasard) ; environ 250 couples ont un ordre que la place
+habituelle n'explique pas ; 7 exclusions, 0 dans le contrôle mélangé.
+Rejeté : la fréquence et la longueur n'expliquent pas l'ordre ; les exceptions ne servent la rime
+qu'une fois sur 25 ; la tradition ne s'attache pas aux exceptions.
+**Reste ouvert** : pourquoi ces 7 couples ne se rencontrent pas. Liste donnée sans commentaire.
+
+### Q51 — La transformation comme opérateur (fait le 2026-11-02)
+Part de la dernière page du document (تحويل صيغة ↔ منطق إرتباط, زيادة / نقصان). Code :
+`v2/coranpp2/foncteur.py` ; rapport v2, section 16.
+
+Choix : huit transformations dirigées, nommées avec l'annotation du corpus (couche d'analyse) ; une
+racine compte une fois ; mesure « propre / commun » faite sur les حروف, classe fermée commune à toutes
+les racines (sur les mots pleins, la comparaison serait presque automatique) ; contrôle = « monde de la
+règle », où les segments sont redistribués entre racines de chaque côté de la transformation.
+
+Constats : la part commune à toutes les racines va de 0,1 % à 13 % (57 à 95 % dans le monde de la
+règle). Petit opérateur général pour l'inflexion ; rien sur les mots pleins pour وزن augmenté, nom
+d'action, pluriel des noms.
+Rejeté : la composition par addition n'est pas démontrée ; زيادة المبنى ne change pas la largeur du
+champ ; l'opérateur ne prédit pas les mots pleins.
+**Limite** : huit transformations seulement ; les racines à peu de formes en sont absentes.
+
+### Q52 — Ce qui décide la clôture (fait le 2026-11-02)
+Code : `v2/coranpp2/cloture.py` ; rapport v2, section 17.
+
+Choix : versets distincts à clôture récurrente (au moins 8 fois) ; apprentissage et test sur des
+sourates différentes ; poids choisis sur les sourates d'entraînement ; contrôle du corps = corps
+échangés à l'intérieur de la sourate.
+
+Constats (bits gagnés sur environ 7) : unité juste avant +2,1 ; corps +0,3 ; rime +0,1 ; les trois
++2,5 ; il reste environ 4,5 bits inexpliqués. Écho : la racine de la clôture est déjà dans le corps
+dans 7 % des cas (2,4 % au hasard).
+**Limite** : modèle volontairement simple (Bayes naïf) : les 4,5 bits sont une borne de ce modèle,
+pas une mesure de ce que le texte laisse libre. Le niveau du récit et les cadres longs ne sont pas
+testés.
+
+### Q53 — Identité formelle et identité narrative (fait le 2026-11-02)
+Code : `v2/coranpp2/identite.py` ; rapport v2, section 18. Exception de la règle 4 : le profil de formes
+utilise les catégories du الصرف, comme le niveau 0, dans la couche d'analyse.
+
+Constats : lien réel mais minuscule (Mantel r = 0,03, p entre 0,008 et 0,014 selon le tirage, fréquence retirée).
+Rejeté : les lettres partagées (الاشتقاق الكبير, notion hors du document, testée par exploration) ne
+rapprochent pas les compagnons ; le nombre de formes ne dit rien de la largeur du champ.

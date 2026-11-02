@@ -329,6 +329,200 @@ def _recits(w, rc) -> None:
       "<span class='pill'>v2/sorties/recits_paralleles.csv</span>.</p>")
 
 
+def _key(k) -> str:
+    return k.replace("اسم:", "")
+
+
+def _ordre(w, o) -> None:
+    c, tr = o["coordinated"], o["transitivity"]
+    w("<h2 id='ordre'>15. Lois d'ordre et exclusions : ce que la machine ne fait pas</h2>")
+    w("<p>Le document demande « في أي ترتيب ؟ » et cite la نظرية القيود : les liens « qui ne peuvent être qu'ainsi ». Jusqu'ici, je n'avais mesuré "
+      "que ce qui arrive. Ici, je mesure l'<b>ordre</b> entre racines et ce qui <b>n'arrive jamais</b>.</p>")
+    w("<h3>L'ordre dans « X و Y » : là où la grammaire laisse le choix</h3>")
+    w(f"<p>Quand deux mots pleins sont reliés par {ar('و')}, la grammaire autorise les deux ordres. Si un ordre domine, ce n'est donc pas elle qui le décide. "
+      f"Sur {c['n']} couples de racines vus au moins 4 fois ({num(c['tokens'])} occurrences, textes distincts), l'ordre majoritaire couvre "
+      f"<b>{pct(c['mean_share'])}</b> des occurrences, contre {pct(c['mean_share_null'])} si chaque ordre avait une chance sur deux. "
+      f"<b>{c['fixed']} couples sont strictement figés</b> ({c['expected_fixed']:.1f} attendus au hasard). {status('مثبت إحصائيا')}</p>")
+    w(svg.paired(c["hist"], labels=("couples observés", "si chaque ordre avait une chance sur deux")))
+    w("<p class='note'>Part de l'ordre majoritaire, couple par couple.</p>")
+    w("<div class='scroll'><table><tr><th>Ordre majoritaire</th><th>Fois</th><th>Dans cet ordre</th><th>Exceptions</th></tr>")
+    for r in c["pairs"][:16]:
+        ex = " ; ".join(f"{s}:{a}" for _, _, s, a in r["exc"][:4]) or "aucune"
+        w(f"<tr><td>{ar(_key(r['first']))} puis {ar(_key(r['second']))}</td><td>{r['n']}</td><td>{pct(r['share'])}</td><td>{ex}</td></tr>")
+    w("</table></div>")
+    wd, er = o["what_decides"], o["exc_rhyme"]
+    w(f"<p><b>Qu'est-ce qui décide cet ordre ?</b> Pas la fréquence : le mot le plus fréquent passe d'abord dans {wd['more_frequent_first']} couples sur "
+      f"{wd['n_freq']} (p = {wd['p_freq']:.2f}). Pas la longueur : le plus court passe d'abord dans {wd['shorter_first']} sur {wd['n_len']} (p = {wd['p_len']:.2f}). "
+      f"Pas la rime pour les exceptions : sur {er['exc']} exceptions, {er['exc_final']} ferment le verset et {er['served']} seule sert la rime de la sourate "
+      f"({ar('هارون و موسى')}, 20:70). Je m'attendais au contraire ; le cas de 20:70 est frappant mais isolé. L'ordre figé reste sans explication simple.</p>")
+    w("<h3>Une hiérarchie presque sans cycle</h3>")
+    w(f"<p>Dans tous les segments, {o['sig']} couples de racines sur {num(o['pairs'])} ont un ordre significatif. Ces ordres forment une <b>hiérarchie</b> : "
+      f"sur {tr['triads']} triplets, {tr['cyclic']} seulement sont cycliques (A avant B, B avant C, C avant A), soit {pct(tr['cyclic_share'], 1)} contre "
+      f"{pct(tr['null_cyclic_share'])} si les ordres étaient tirés au hasard. {status('مثبت إحصائيا')}</p>")
+    w(f"<div class='cards'><div class='card'><b>Racines qui passent tôt</b>{ar(' ، '.join(_key(x) for x in tr['early'][:10]))}</div>"
+      f"<div class='card'><b>Racines qui passent tard</b>{ar(' ، '.join(_key(x) for x in tr['late'][:10]))}</div></div>")
+    w(f"<p>Une hiérarchie pourrait n'être que la place habituelle de chaque racine. Contrôle : je prédis l'ordre d'un couple à partir de la place de ses deux racines "
+      f"dans les segments où elles ne se rencontrent pas. <b>{o['own_order']} couples ont un ordre que la place n'explique pas</b>, et pour {o['against_place']} d'entre eux, "
+      "la place prédirait plutôt l'inverse. Une partie vient de la syntaxe (nom puis adjectif) ; le cas de la coordination, ci-dessus, n'en vient pas.</p>")
+    w("<div class='scroll'><table><tr><th>Ordre</th><th>Fois</th><th>Observé</th><th>Prédit par la place</th></tr>")
+    for r in o["own_top"][:10]:
+        w(f"<tr><td>{ar(_key(r['first']))} puis {ar(_key(r['second']))}</td><td>{r['n']}</td><td>{pct(r['share'])}</td><td>{pct(r['pred'])}</td></tr>")
+    w("</table></div>")
+    ec, xc = o["exc_compared"], o["exc_cited"]
+    w(f"<p><b>La tradition s'intéresse-t-elle aux exceptions ?</b> Je m'y attendais ; ce n'est pas le cas. Les versets qui brisent un ordre rigide sont cités aussi souvent ou moins "
+      f"({pct(xc['exc_cited'] / xc['exc_n'])} contre {pct(xc['reg_cited'] / xc['reg_n'])}), et un verset d'exception est moins souvent mis en regard d'un verset régulier "
+      f"({pct(ec['exc_hits'] / ec['exc_n'], 2)} des paires) que deux versets réguliers entre eux ({pct(ec['reg_hits'] / ec['reg_n'], 2)}).</p>")
+    x = o["exclusions"]
+    w("<h3>Les exclusions : ce qui n'arrive jamais alors que ça devrait</h3>")
+    w(f"<p>Pour {x['roots']} racines fréquentes, je calcule combien de fois deux racines devraient se rencontrer dans un segment, <b>sourate par sourate</b> "
+      "(une racine absente d'une sourate ne peut pas y exclure une autre). Une exclusion est un couple attendu au moins 5 fois et jamais rencontré. "
+      f"{x['under']} couples se rencontrent nettement moins qu'attendu, dont {len(x['exclusions'])} jamais. Avec les mots mélangés à l'intérieur de chaque sourate, "
+      f"la même méthode en trouve {x['false_under']} et {x['false_exclusions']}. {status('مثبت إحصائيا')}</p>")
+    w("<div class='scroll'><table><tr><th>Racines</th><th>Rencontres attendues</th><th>Observées</th></tr>")
+    for a, b, e, ob, q in x["exclusions"]:
+        w(f"<tr><td>{ar(a)} et {ar(b)}</td><td>{e:.1f}</td><td>{ob}</td></tr>")
+    w("</table></div><p class='note'>Une liste, sans commentaire : pourquoi ces couples ne se rencontrent pas reste à examiner, cas par cas. "
+      "Tables : <span class='pill'>ordre_coordination.csv</span>, <span class='pill'>exclusions.csv</span>.</p>")
+
+
+def _foncteur(w, f) -> None:
+    from .foncteur import OPS_FR
+    w("<h2 id='foncteur'>16. La transformation comme opérateur : l'idée finale du document</h2>")
+    w(f"<p>La dernière page du document propose de relier le {ar('تحويل')} d'une forme à l'autre et la {ar('منطق إرتباط')} de chacune, avec {ar('زيادة')} et {ar('نقصان')}, "
+      f"et une page plus haut cite la théorie des catégories. La section 8 mesurait la <i>force</i> du changement. "
+      "Ici, je mesure sa <b>régularité</b> : une même transformation déplace-t-elle les compagnons de la même façon, quelle que soit la racine ?</p>")
+    own = f["own"]
+    w("<h3>Part générale, part propre à la racine</h3>")
+    w("<p>Je coupe au hasard les segments de chaque racine en deux moitiés, ce qui donne deux estimations indépendantes de son déplacement. Si une racine se répète elle-même "
+      "bien mieux qu'elle ne ressemble aux autres, son déplacement lui est propre. La mesure est faite sur les <b>حروف</b>, classe fermée commune à toutes les racines : "
+      "c'est la seule comparaison équitable, car deux racines n'ont pas les mêmes compagnons pleins. Contrôle : un <b>monde où la transformation serait une pure règle</b>, "
+      "construit en redistribuant les segments entre racines de chaque côté de la transformation.</p>")
+    short = {"نكرة → معرفة": "indéf. → déf.", "مفرد → جمع (اسم)": "sing. → plur. (n.)", "ماض → مضارع": "passé → prés.",
+             "مفرد → جمع (فعل)": "sing. → plur. (v.)", "غائب → مخاطب": "3e → 2e pers.", "فعل → اسم فاعل": "v. → participe",
+             "وزن مجرد → مزيد": "simple → augm.", "فعل → مصدر": "v. → n. d'action"}
+    w(svg.paired([(short.get(r["op"], r["op"]), r["common"], f["rule"][r["op"]]["common"]) for r in own],
+                 width=900, labels=("part commune, dans le texte", "part commune, monde de la règle")))
+    lo, hi = min(r["common"] for r in own), max(r["common"] for r in own)
+    wmin = min(f["rule"][r["op"]]["common"] for r in own)
+    w(f"<p>La part commune à toutes les racines va de <b>{pct(lo, 1)} à {pct(hi)}</b> ; dans le monde de la règle, elle ne descend jamais sous {pct(wmin)}. "
+      f"Le déplacement est donc reproductible, mais pour l'essentiel <b>propre à chaque racine</b>. La méthode pouvait trouver le contraire : c'est ce que montre le contrôle. "
+      f"Le document le pose en principe (« {ar('لكل مجال إستعمال للجذر المرجع منطقه الخاص')} ») ; voici une mesure. {status('مثبت إحصائيا')}</p>")
+    w("<div class='scroll'><table><tr><th>Transformation</th><th>Racines</th><th>Répétition de soi</th><th>Ressemblance aux autres</th><th>Racines où soi l'emporte</th></tr>")
+    for r in own:
+        w(f"<tr><td>{OPS_FR.get(r['op'], r['op'])}</td><td>{r['roots']}</td><td>{r['within']:.2f}</td><td>{r['between']:.3f}</td><td>{r['wins']} / {r['roots']}</td></tr>")
+    w("</table></div>")
+    w("<h3>Reste-t-il un opérateur général ?</h3><p>Oui, petit, surtout pour l'inflexion. Régularité = cosinus moyen entre les déplacements de racines différentes ; "
+      "contrôle : direction de chaque racine tirée à pile ou face. Compagnons que la transformation apporte (+) ou retire (−) d'une racine à l'autre :</p>")
+    w("<div class='scroll'><table><tr><th>Transformation</th><th>Racines</th><th>Mots pleins</th><th>حروف</th><th>Signature</th></tr>")
+    for r in f["ops"]:
+        c, h = r["content"], r["harf"]
+        sig = []
+        for lab, part in (("+", h["brings"]), ("−", h["removes"]), ("+", c["brings"]), ("−", c["removes"])):
+            if part:
+                sig.append(f"{lab} {ar(' ، '.join(_key(x[0]) for x in part[:5]))}")
+        w(f"<tr><td>{OPS_FR.get(r['op'], r['op'])}</td><td>{r['roots']}</td><td>{c['regularity']:.4f} (p = {c['p']:.3f})</td><td>{h['regularity']:.4f} (p = {h['p']:.3f})</td>"
+          f"<td>{' '.join(sig) or '—'}</td></tr>")
+    w("</table></div>")
+    pg = min(r["content"]["p_gain"] for r in f["ops"])
+    pl = next(r for r in f["ops"] if r["op"] == "مفرد → جمع (اسم)")
+    w(f"<p>L'inflexion verbale (temps, personne, nombre) et le passage au participe ont une direction commune. Le passage au <b>وزن augmenté</b>, au <b>nom d'action</b> et au "
+      f"<b>pluriel des noms</b> n'en ont pas sur les mots pleins, malgré {pl['roots']} racines pour le dernier. Apprendre l'opérateur sur d'autres racines ne prédit pas mieux les mots pleins "
+      f"d'une racine qu'un opérateur de direction aléatoire (meilleur p = {pg:.2f}) : un opérateur général existe, mais il ne permet pas de deviner les compagnons.</p>")
+    cp, z = f["composition"], f["ziyada"]
+    w("<h3>Deux tests qui échouent</h3><ul>"
+      f"<li><b>Composition.</b> Sur {cp['n']} racines, le double changement (passé 3MS → présent 3MP) est comparé à la somme de deux opérateurs appris sur d'<i>autres</i> racines "
+      f"(sinon l'égalité serait automatique). Le cosinus de la somme est {cp['cos_sum']:.2f}, mais le pluriel seul donne déjà {cp['cos_b']:.2f} : le passé n'ajoute rien. "
+      "La composition n'est pas démontrée.</li>"
+      f"<li><b>{ar('زيادة المبنى')}.</b> Ajouter des lettres élargit-il ou rétrécit-il le champ de compagnons (à nombre de segments égal) ? Même base : {z['même base']['wider']} racines "
+      f"s'élargissent, {z['même base']['narrower']} rétrécissent. Autre base : {z['autre base']['wider']} contre {z['autre base']['narrower']} (p = {z['autre base']['p']:.2f}). Aucun effet.</li></ul>")
+
+
+def _cloture(w, k) -> None:
+    e = k["eval"]
+    w("<h2 id='decide'>17. Qu'est-ce qui décide le dernier mot d'un verset ?</h2>")
+    w(f"<p>La clôture est le lieu de transformation (section 13). Reste à savoir ce qui la décide. Je prends les {num(k['in_classes'])} versets distincts dont le dernier mot est récurrent "
+      f"({k['classes']} mots possibles) et je demande à un modèle simple de le deviner, à partir de trois sources : la <b>rime</b> de la sourate, le <b>cadre</b> (l'unité juste avant) et le "
+      "<b>corps</b> du verset (ses racines, loin de la clôture). Le modèle apprend sur certaines sourates et prédit sur les autres : ce qui compte voyage d'une sourate à l'autre. "
+      "Le document compare cette idée à la prédiction du mot suivant, « pas seulement le mot juste après, mais ce qui lui est lié ».</p>")
+    b = e["bits"]
+    base = e["base"]
+    lab = {("rhyme",): "rime de la sourate", ("body",): "corps du verset", ("frame",): "unité juste avant", ("frame", "rhyme"): "unité + rime",
+           ("body", "frame"): "unité + corps", ("body", "frame", "rhyme"): "les trois"}
+    w(svg.hbars([{"label": lab[x], "value": b[x] - base, "tip": f"{lab[x]} : {b[x] - base:.2f} bit ; devine juste {pct(e['top1'][x])}"} for x in lab],
+                label_w=170, xmax=3.0))
+    full = ("body", "frame", "rhyme")
+    w(f"<p class='note'>Bits gagnés sur les {-base:.2f} bits à deviner avec les seules fréquences.</p>")
+    w(f"<p>Avec les seules fréquences, le modèle trouve le mot du premier coup dans {pct(e['top1'][()])} des cas ; avec les trois sources, dans <b>{pct(e['top1'][full])}</b>. "
+      f"L'unité juste avant apporte l'essentiel ({b[('frame',)] - base:.2f} bits), le corps {b[('body',)] - base:.2f}, la rime {b[('rhyme',)] - base:.2f}. "
+      f"Il reste <b>{-b[full]:.1f} bits</b> que ces trois sources n'expliquent pas. {status('مثبت إحصائيا')}</p>")
+    ec = k["echo"]
+    w(f"<p><b>Le corps annonce la clôture, modestement.</b> Quand j'échange les corps entre versets d'une même sourate, en gardant la rime et le cadre, le score tombe de {b[full]:.2f} à "
+      f"{e['null_body']:.2f} bits (p = {e['p_body']:.3f}, plus petite valeur possible avec ce nombre de tirages). La corrélation à longue distance existe donc à l'intérieur de la sourate. "
+      f"<b>L'écho :</b> la racine de la clôture se trouve déjà dans le corps du verset dans {pct(ec['obs'], 1)} des cas, contre {pct(ec['null'], 1)} si les clôtures sont échangées "
+      f"dans la sourate (p = {ec['p']:.3f}).</p>")
+    w("<h3>Les signatures : racines du corps qui distinguent chaque clôture</h3><p>Comparaison faite à l'intérieur des sourates où la clôture se trouve, avec correction pour tests multiples. "
+      "Des listes, sans commentaire.</p><div class='scroll'><table><tr><th>Clôture</th><th>Versets</th><th>Racines du corps (observé / attendu)</th></tr>")
+    for s in k["signatures"][:16]:
+        w(f"<tr><td>{ar(s['closing'])}</td><td>{s['n']}</td><td>" + " ، ".join(f"{ar(_key(x['root']))} {x['obs']} / {x['expected']}" for x in s["roots"][:6]) + "</td></tr>")
+    w("</table></div><p class='note'>Table complète : <span class='pill'>cloture_signatures.csv</span>.</p>")
+
+
+def _identite(w, i) -> None:
+    w("<h2 id='identite'>18. Identité formelle et identité narrative</h2>")
+    w("<p>Le document décrit d'abord l'identité de la racine (ses formes réalisées), puis son « هوية سردية » (ses associations). Vont-elles ensemble ? Pour "
+      f"{i['roots']} racines, je compare deux tableaux de distances (test de Mantel, étiquettes des racines permutées) : profil de formes contre profil de compagnons pleins.</p>")
+    a, pa, v, n = i["all"], i["all_partial"], i["verbal"], i["nominal"]
+    w(f"<p>Le lien est <b>réel mais minuscule</b> : r = {pa['r']:.3f} (p = {pa['p']:.3f}, écart de fréquence retiré) ; à l'intérieur des racines surtout nominales, r = {n['r']:.3f} "
+      f"(p = {n['p']:.3f}, {n['n']} racines) ; surtout verbales, r = {v['r']:.3f} (p = {v['p']:.3f}, {v['n']} racines). Deux racines de formes semblables n'ont presque pas plus de compagnons "
+      f"communs que deux autres. Le document le note sur un cas ({ar('قوم')} et {ar('قوما')}, proches en forme, disjoints en usage) ; cela vaut pour l'ensemble. "
+      f"{status('ملاحظ')} pour la force du lien</p>")
+    fb = i["forms_breadth"]
+    w(f"<p>Le nombre de formes réalisées ne dit rien non plus de la largeur du champ, fréquence retirée (r = {fb['r']:.2f}, p = {fb['p']:.2f}).</p>")
+    w("<h3>Les lettres portent-elles quelque chose ?</h3>")
+    w(svg.hbars([{"label": l["relation"], "value": l["similarity"], "chance": l["null"], "tip": f"{l['pairs']} couples ; p = {l['p']:.2f}"} for l in i["letters"]],
+                label_w=230, xmax=0.12, chance_label="mêmes couples, racines permutées"))
+    ls = {l["relation"]: l for l in i["letters"]}
+    w(f"<p>Exploration hors du document : deux racines qui partagent des lettres ont-elles des compagnons plus proches (le الاشتقاق الكبير de la tradition) ? Non : mêmes lettres dans un autre ordre, "
+      f"p = {ls['mêmes lettres, autre ordre']['p']:.2f} ; deux lettres à la même place, p = {ls['deux lettres à la même place']['p']:.2f}.</p>")
+
+
+def _bilan(w, r) -> None:
+    o, f, k, i = r["ordre"], r["foncteur"], r["cloture"], r["identite"]
+    c, e = o["coordinated"], k["eval"]
+    lo, hi = min(x["common"] for x in f["own"]), max(x["common"] for x in f["own"])
+    full = ("body", "frame", "rhyme")
+    w("<h2 id='bilan'>19. Bilan : ce qui tient, ce qui tombe</h2>")
+    w("<p>Les trois colonnes sont à lire ensemble : les hypothèses rejetées sont des résultats au même titre que les autres, et plusieurs étaient les miennes.</p>")
+    w("<div class='scroll'><table><tr><th>Idée testée</th><th>Mesure</th><th>Verdict</th></tr>")
+    rows = [
+        ("L'ordre de « X و Y » est figé alors que la grammaire laisse le choix", f"{c['fixed']} couples figés sur {c['n']} ({c['expected_fixed']:.1f} attendus)", "tient"),
+        ("Les ordres entre racines forment une hiérarchie", f"{pct(o['transitivity']['cyclic_share'], 1)} de cycles ({pct(o['transitivity']['null_cyclic_share'])} au hasard)", "tient"),
+        ("Une transformation de la forme est surtout propre à la racine", f"part commune {pct(lo, 1)} à {pct(hi)}", "tient"),
+        ("Certains couples fréquents ne se rencontrent jamais", f"{len(o['exclusions']['exclusions'])} exclusions, 0 dans le contrôle", "tient"),
+        ("La clôture dépend de l'unité juste avant", f"+{e['bits'][('frame',)] - e['base']:.2f} bits", "tient"),
+        ("La racine de la clôture revient du corps du verset", f"{pct(k['echo']['obs'], 1)} contre {pct(k['echo']['null'], 1)}", "tient"),
+        ("Le corps du verset annonce la clôture", f"+{e['bits'][('body',)] - e['base']:.2f} bit", "modeste"),
+        ("La rime décide la clôture", f"+{e['bits'][('rhyme',)] - e['base']:.2f} bit ; {pct(r['recits']['frame_end']['by_sura_pair']['diff_mean'])} contre {pct(r['recits']['frame_end']['by_sura_pair']['same_mean'])} (section 14)", "modeste"),
+        ("Il existe un opérateur général pour l'inflexion", "petit, ne prédit pas les mots pleins", "modeste"),
+        ("Identité formelle et identité narrative vont ensemble", f"r = {i['all_partial']['r']:.3f}", "modeste"),
+        ("Le mot le plus fréquent ou le plus court passe d'abord", f"p = {o['what_decides']['p_freq']:.2f} et {o['what_decides']['p_len']:.2f}", "rejetée"),
+        ("Les exceptions d'ordre servent la rime", f"{o['exc_rhyme']['served']} cas sur {o['exc_rhyme']['exc']}", "rejetée"),
+        ("La tradition s'attache aux exceptions d'ordre", "moins citées, moins comparées", "rejetée"),
+        ("Les opérateurs se composent par addition", "le pluriel seul fait aussi bien", "rejetée"),
+        ("Ajouter des lettres change la largeur du champ (زيادة المبنى)", "aucun effet", "rejetée"),
+        ("Partager des lettres rapproche les compagnons", "aucun effet", "rejetée"),
+        ("Plus de formes réalisées, champ plus large", f"p = {i['forms_breadth']['p']:.2f}", "rejetée"),
+    ]
+    for a, b, v in rows:
+        cls = " st-ok" if v == "tient" else ""
+        w(f"<tr><td>{a}</td><td>{b}</td><td><span class='status{cls}'>{v}</span></td></tr>")
+    w("</table></div>")
+    w("<h3>L'image d'ensemble</h3><p>La « machine » du document apparaît à deux étages. Un étage <b>général</b>, très rigide : un ordre presque sans cycle, des couples figés, des exclusions, "
+      "un lieu de transformation (la clôture), une dépendance forte au voisin immédiat. Un étage <b>propre à chaque racine</b>, qui porte l'essentiel de ce que fait une transformation de la forme, "
+      "et que ni la forme, ni la fréquence, ni les lettres ne laissent deviner. "
+      f"Ce que la grammaire peut décrire tient surtout au premier étage, et encore : l'ordre figé de « X و Y » lui échappe. Une grande part reste inexpliquée : {-e['bits'][full]:.1f} bits sur {-e['base']:.1f} pour la clôture.</p>")
+
+
 def build(res: dict, path: Path) -> None:
     ch, yq, ru, va = res["check"], res["yaqdir"], res["roots_usage"], res["variations"]
     fi, mc, pz, hu, cl = res["fields"], res["morphctx"], res["polarity"], res["huruf"], res["close"]
@@ -390,6 +584,20 @@ def build(res: dict, path: Path) -> None:
           f"{pct(wr['recall']['segments'])} à {pct(wr['recall']['union_cited'])}. Les <b>formules</b> changent leur clôture ; les <b>récits</b> "
           f"parallèles changent à l'intérieur, et c'est eux que la tradition traite ({pct(bl[1]['treated'])} → {pct(bl[-1]['treated'])} quand le "
           f"passage commun s'allonge). {status('مثبت إحصائيا')}</div>")
+    if res.get("ordre"):
+        oo, ff, kk = res["ordre"], res["foncteur"], res["cloture"]["eval"]
+        cc = oo["coordinated"]
+        lo_, hi_ = min(x["common"] for x in ff["own"]), max(x["common"] for x in ff["own"])
+        fl = ("body", "frame", "rhyme")
+        w(f"<div class='card'><b>12. L'ordre échappe à la grammaire</b>Dans « X و Y », où les deux ordres sont permis, {cc['fixed']} couples sur {cc['n']} sont strictement figés "
+          f"({cc['expected_fixed']:.1f} attendus). Les ordres entre racines forment une hiérarchie : {pct(oo['transitivity']['cyclic_share'], 1)} de cycles ({pct(oo['transitivity']['null_cyclic_share'])} au hasard). "
+          f"Ni la fréquence ni la longueur ne l'expliquent. {status('مثبت إحصائيا')}</div>")
+        w(f"<div class='card'><b>13. Une transformation est surtout propre à la racine</b>Quand la forme change, le déplacement des حروف se reproduit, mais la part commune à toutes les racines "
+          f"ne dépasse pas {pct(hi_)} (de {pct(lo_, 1)} à {pct(hi_)}). Dans un monde de pure règle, construit comme contrôle, elle serait bien plus haute. {status('مثبت إحصائيا')}</div>")
+        w(f"<div class='card'><b>14. Ce qui décide la clôture</b>Sur {-kk['base']:.1f} bits à deviner, appris sur d'autres sourates : unité juste avant +{kk['bits'][('frame',)] - kk['base']:.2f}, "
+          f"corps du verset +{kk['bits'][('body',)] - kk['base']:.2f}, rime +{kk['bits'][('rhyme',)] - kk['base']:.2f}. Il reste {-kk['bits'][fl]:.1f} bits inexpliqués. {status('مثبت إحصائيا')}</div>")
+        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Sept hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
+          f"les exceptions au service de la rime… Voir le <a href='#bilan'>bilan</a>.</div>")
     rc = res.get("recits")
     if rc:
         fe = rc["frame_end"]["by_sura_pair"]
@@ -407,7 +615,7 @@ def build(res: dict, path: Path) -> None:
       "<li><a href='#transfo'>Logiques de transformation</a></li><li><a href='#paradigmes'>Ensembles fermés</a></li>"
       "<li><a href='#champs'>Champs d'association</a></li><li><a href='#morph'>Forme ↔ contexte</a></li>"
       "<li><a href='#neg'>Négation</a></li><li><a href='#huruf'>Les حروف</a></li><li><a href='#proches'>Racines proches</a></li>"
-      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#recits'>Récits et rime</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
+      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#recits'>Récits et rime</a></li><li><a href='#ordre'>Ordre et exclusions</a></li><li><a href='#foncteur'>La transformation comme opérateur</a></li><li><a href='#decide'>Ce qui décide la clôture</a></li><li><a href='#identite'>Identité formelle et narrative</a></li><li><a href='#bilan'>Bilan</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
 
     # --- méthode ---------------------------------------------------------------------
     w("<h2 id='methode'>1. Méthode v2</h2>")
@@ -649,9 +857,15 @@ def build(res: dict, path: Path) -> None:
         _windows(w, res["windows"], res.get("tradition"))
     if res.get("recits"):
         _recits(w, res["recits"])
+    if res.get("ordre"):
+        _ordre(w, res["ordre"])
+        _foncteur(w, res["foncteur"])
+        _cloture(w, res["cloture"])
+        _identite(w, res["identite"])
+        _bilan(w, res)
 
     # --- décisions -------------------------------------------------------------------
-    w("<h2 id='decisions'>15. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
+    w("<h2 id='decisions'>20. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
       "<tr><td>D-08, D-15, Q23, Q36, Q43 (seuil et enchaînement des familles)</td><td>Lien = ressemblance supérieure au 99<sup>e</sup> centile du hasard pour les deux segments ; familles par moyenne. Plus aucun seuil choisi à la main.</td></tr>"
       "<tr><td>D-09, Q30, Q43 (types de colonnes)</td><td>Cinq comportements : fixe, quasi-fixe, alternance, facultatif, libre.</td></tr>"
       "<tr><td>Q37, Q39, Q43 (contraintes à petit support)</td><td>Affichées dès 2 lignes au statut ملاحظ ; مثبت seulement à partir de 3 lignes avec p exacte corrigée &lt; 5 %.</td></tr>"
@@ -663,10 +877,11 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>Basmala</td><td>Exclue des analyses (112 répétitions identiques qui écrasaient les comptes).</td></tr>"
       "<tr><td>Q45 (tradition)</td><td>Paire rapprochée = deux versets cités dans la même entrée et partageant au moins 3 cases de suite (contrôlé contre le hasard).</td></tr>"
       "<tr><td>Q48 (fenêtres libres)</td><td>Couche d'analyse à côté des segments, qui ne changent pas : une différence de 1 ou 2 opérations entourée de contexte commun.</td></tr>"
+      "<tr><td>Q50 à Q53 (ordre, opérateur, clôture, identité)</td><td>Couche d'analyse : annotation citée comme source pour nommer les transformations et les profils de formes ; la description reste faite sur les formes et les racines. Voir QUESTIONS.md.</td></tr>"
       "<tr><td>Q49 (récits, rime)</td><td>Récit parallèle = bloc de paires de versets consécutives partageant au moins 40 % du texte ; rime = dernière lettre et lettre précédente de la forme écrite (notion dérivée de la forme, à valider).</td></tr></table>")
 
     # --- limites --------------------------------------------------------------------
-    w("<h2 id='limites'>16. Remarques critiques et limites</h2><ol>"
+    w("<h2 id='limites'>21. Remarques critiques et limites</h2><ol>"
       "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> Le contrôle compare le texte à lui-même mélangé. Dire qu'un motif est "
       "propre au Coran demanderait un autre corpus arabe ancien (poésie, hadith) sous licence claire. Une partie des régularités vient de la langue : "
       f"{ar('قدير على')} et {ar('عليم ب')} relèvent de la تعدية. Ce qui ne vient pas de la langue, c'est le choix des racines admises dans chaque cadre et leur fréquence.</li>"
@@ -681,6 +896,7 @@ def build(res: dict, path: Path) -> None:
     w("<h3>Suites proposées</h3><ol><li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste ») : "
       "à faire après la décision sur les écarts entre lectures (QUESTIONS.md, Q47).</li>"
       "<li>Rime : distinguer ce qui vient de la grammaire (forme en ـا après كان) de ce qui vient du choix du mot (section 14).</li>"
+      "<li>Examiner une à une les exclusions (section 15) et les 4 bits non expliqués de la clôture (section 17) : niveau de la sourate, du récit, du cadre plus long.</li>"
       "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
       "<li>Un corpus de contrôle hors Coran pour séparer « règle de la langue » et « choix du texte ».</li></ol>")
     w(f"<h3>Reproduire</h3><p><span class='pill'>.venv/Scripts/python.exe v2/run_all.py</span> refait tout depuis les fichiers bruts ; "

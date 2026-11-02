@@ -299,6 +299,14 @@ def main():
     RR.write_tables(res["recits"])
     done(recits=res["recits"]["recits"])
 
+    # --- order, operators, closing, identity (Q50–Q53) --------------------------------
+    done = step("ordre, opérateurs, clôture, identité", log)
+    import run_explorations as RX
+    ex = RX.compute(res["tradition"], u)
+    res.update(ex)
+    RX.write_tables(ex)
+    done()
+
     # --- journal -------------------------------------------------------------------
     code_hash = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((Path(__file__).parent / "coranpp2").glob("*.py")))).hexdigest()[:12]
     res["journal"] = {"date": time.strftime("%Y-%m-%d %H:%M"), "seed": SEED, "code": code_hash,
