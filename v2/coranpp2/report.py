@@ -467,6 +467,31 @@ def _cloture(w, k) -> None:
     for s in k["signatures"][:16]:
         w(f"<tr><td>{ar(s['closing'])}</td><td>{s['n']}</td><td>" + " ، ".join(f"{ar(_key(x['root']))} {x['obs']} / {x['expected']}" for x in s["roots"][:6]) + "</td></tr>")
     w("</table></div><p class='note'>Table complète : <span class='pill'>cloture_signatures.csv</span>.</p>")
+    d = k.get("decompose")
+    if d:
+        order = ["fréquences", "sourate", "1 unité avant", "2 unités avant", "3 unités avant"]
+        lab = {"fréquences": "fréquences seules", "sourate": "+ la sourate", "1 unité avant": "+ 1 unité avant", "2 unités avant": "+ 2 unités avant", "3 unités avant": "+ 3 unités avant"}
+        w("<h3>Ce qui reste, à l'intérieur du Coran</h3>")
+        w(f"<p>Le calcul ci-dessus apprend sur d'<i>autres</i> sourates. Ici, chaque verset est deviné à partir de <i>tous les autres</i> versets du Coran, sans lui-même : c'est ce que le texte dit de lui-même. "
+          f"Sur les {num(d['verses'])} versets à clôture récurrente ({d['classes']} mots possibles) :</p>")
+        w(svg.hbars([{"label": lab[x], "value": -d["bits"][x], "chance": -d["null"][x], "tip": f"{lab[x]} : {-d['bits'][x]:.2f} bits restants"} for x in order],
+                    label_w=170, xmax=10.0, chance_label="même calcul, clôtures échangées dans la sourate"))
+        w(f"<p>Bits restants à deviner : de {-d['bits']['fréquences']:.2f} à <b>{-d['bits']['3 unités avant']:.2f}</b>. L'essentiel vient de la première unité avant ; la troisième n'ajoute presque rien. "
+          f"<b>La sourate seule n'apporte rien.</b> Avec ces trois unités, le dernier mot est prévu avec au moins une chance sur deux dans <b>{pct(d['determined'])}</b> des versets ; il reste presque imprévisible (moins de 2 %) dans {pct(d['open'])}. "
+          f"Quand les clôtures sont échangées dans la sourate, ces unités n'apportent plus rien. Le chiffre de {-b[full]:.1f} bits donné plus haut mesure ce qui voyage d'une sourate à l'autre ; celui-ci inclut les formules de la même sourate. {status('مثبت إحصائيا')}</p>")
+    rl = k.get("root_laws")
+    if rl:
+        w("<h3>La loi de clôture de chaque racine</h3>")
+        w(f"<p>Les versets qui ont une racine dans leur corps ferment-ils sur moins de mots différents que des versets tirés au hasard dans les mêmes sourates ? C'est une mesure directe des {ar('قواعد انتظام الجذر')}. "
+          f"Sur {rl['roots']} racines, <b>{rl['tighter']} ont une clôture nettement plus resserrée, et {rl['looser']} plus dispersée</b> (correction pour tests multiples). {status('مثبت إحصائيا')}</p>")
+        top = rl["table"][:12]
+        w(svg.hbars([{"label": x["root"], "value": x["gain"], "tip": f"{x['root']} : {x['verses']} versets ; " + " ، ".join(f"{a} {n}" for a, n in x["top"])} for x in top],
+                    label_w=70, xmax=1.5))
+        w("<p class='note'>Bits de moins que des versets tirés au hasard dans les mêmes sourates.</p>")
+        w("<div class='scroll'><table><tr><th>Racine dans le corps</th><th>Versets</th><th>Clôtures les plus fréquentes (fois)</th></tr>")
+        for x in top:
+            w(f"<tr><td>{ar(x['root'])}</td><td>{x['verses']}</td><td>" + " ، ".join(f"{ar(a)} {n}" for a, n in x["top"]) + "</td></tr>")
+        w("</table></div><p class='note'>Des listes, sans commentaire. Une part de ces lois vient de formules répétées. Table complète : <span class='pill'>lois_cloture_racines.csv</span>.</p>")
 
 
 def _identite(w, i) -> None:
@@ -522,7 +547,7 @@ def _bilan(w, r) -> None:
     w("<h3>L'image d'ensemble</h3><p>La « machine » du document apparaît à deux étages. Un étage <b>général</b>, très rigide : un ordre presque sans cycle, des couples figés, des exclusions, "
       "un lieu de transformation (la clôture), une dépendance forte au voisin immédiat. Un étage <b>propre à chaque racine</b>, qui porte l'essentiel de ce que fait une transformation de la forme, "
       "et que ni la forme, ni la fréquence, ni les lettres ne laissent deviner. "
-      f"Ce que la grammaire peut décrire tient surtout au premier étage, et encore : l'ordre figé de « X و Y » lui échappe. Une grande part reste inexpliquée : {-e['bits'][full]:.1f} bits sur {-e['base']:.1f} pour la clôture.</p>"
+      f"Ce que la grammaire peut décrire tient surtout au premier étage, et encore : l'ordre figé de « X و Y » lui échappe. Pour la clôture, il reste {-e['bits'][full]:.1f} bits sur {-e['base']:.1f} de ce qui voyage d'une sourate à l'autre, et {-k['decompose']['bits']['3 unités avant']:.1f} quand tout le Coran est connu.</p>"
       "<p><b>À lire avec la section 20</b> : une bonne part de ces deux étages se retrouve hors du Coran. Ce bilan dit ce que fait le texte, pas ce qui n'appartiendrait qu'à lui.</p>")
 
 
@@ -1004,9 +1029,9 @@ def build(res: dict, path: Path) -> None:
     w("<h3>Suites proposées</h3><ol><li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste ») : "
       "à faire après la décision sur les écarts entre lectures (QUESTIONS.md, Q47).</li>"
       "<li>Rime : distinguer ce qui vient de la grammaire (forme en ـا après كان) de ce qui vient du choix du mot (section 14).</li>"
-      "<li>Examiner une à une les exclusions (section 15) et les 4 bits non expliqués de la clôture (section 17) : niveau de la sourate, du récit, du cadre plus long.</li>"
+      "<li>Examiner une à une les exclusions (section 15), et les versets dont la clôture reste imprévisible (section 17).</li>"
       "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
-      "<li>Hors Coran : ajouter des textes plus proches (سجع attribué aux كهّان, sermons anciens), et lemmatiser les textes de contrôle pour tester les racines.</li></ol>")
+      "</ol><p class='note'>Décision de l'auteur : l'étude reste dans le Coran ; la comparaison de la section 20 ne sera pas étendue.</p>")
     w(f"<h3>Reproduire</h3><p><span class='pill'>.venv/Scripts/python.exe v2/run_all.py</span> refait tout depuis les fichiers bruts ; "
       f"<span class='pill'>.venv/Scripts/python.exe -m pytest v2/tests</span> pour les tests. Sources : Tanzil {res['journal']['sources']['tanzil'][:12]}…, "
       f"morphologie {res['journal']['sources']['morphology'][:12]}…. Tables complètes en CSV dans <span class='pill'>v2/sorties/</span>.</p>")

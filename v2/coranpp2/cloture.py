@@ -44,7 +44,7 @@ def verses(units) -> list[dict]:
         body = {(r.root if isinstance(r.root, str) else "اسم:" + r.form) for r in rows[:-2] if r.kind != "harf"}
         last = rows[-1]
         out.append({"v": (s, a), "sura": s, "close": last.form, "close_root": last.root if isinstance(last.root, str) else None,
-                    "prev": rows[-2].form, "body": body, "rhyme": vr[(s, a)]})
+                    "prev": rows[-2].form, "body": body, "rhyme": vr[(s, a)], "forms": forms})
     return out
 
 
@@ -294,3 +294,109 @@ def analyse(units, rng, min_closing: int = 8) -> dict:
     ev = evaluate(kept, sr, classes, class_rhyme, feats, rng)
     return {"verses": len(rows), "classes": len(classes), "in_classes": len(kept),
             "eval": ev, "echo": echo(rows, rng), "signatures": signatures(kept, classes, sr)}
+
+
+# --- what remains of the closing, inside the Quran only --------------------------------
+
+LAMBDAS = (0.25, 0.5, 1.0, 2.0, 5.0)
+
+
+def _chain_scores(rows, levels, classes, alpha: float = 0.5) -> dict:
+    """Leave-one-verse-out probability of the true closing, level by level. Each level backs off
+    on the previous one: P(w | ctx) = (c(ctx, w) + λ P_previous(w)) / (c(ctx) + λ), the tested
+    verse being taken out of the counts; λ is the best of LAMBDAS for each level."""
+    n = collections.Counter(r["cls"] for r in rows)
+    N, V = len(rows), len(classes)
+    p = np.array([(n[r["cls"]] - 1 + alpha) / (N - 1 + alpha * V) for r in rows])
+    out = {"fréquences": p.copy()}
+    for name, ctx in levels:
+        keys = [ctx(r) for r in rows]
+        c = collections.Counter(keys)
+        cw = collections.Counter(zip(keys, (r["cls"] for r in rows)))
+        cnt = np.array([c[k] - 1 for k in keys], dtype=float)
+        same = np.array([cw[(k, r["cls"])] - 1 for k, r in zip(keys, rows)], dtype=float)
+        best, bp = -1e18, p
+        for lam in LAMBDAS:
+            q = (same + lam * p) / (cnt + lam)
+            sc = np.log2(q).mean()
+            if sc > best:
+                best, bp = sc, q
+        p = bp
+        out[name] = p.copy()
+    return out
+
+
+def decompose(units, rng, min_closing: int = 8, shuffles: int = 20) -> dict:
+    """How far can the closing be told from the Quran itself? Sura, then the 1, 2, 3 units before
+    it. Control: closings exchanged inside each sura, which leaves the sura level and removes the
+    link with the units before."""
+    rows = verses(units)
+    cnt = collections.Counter(r["close"] for r in rows)
+    rows = [dict(r, cls=r["close"]) for r in rows if cnt[r["close"]] >= min_closing]
+    classes = sorted({r["cls"] for r in rows})
+    levels = [("sourate", lambda r: r["sura"]), ("1 unité avant", lambda r: tuple(r["forms"][-2:-1])),
+              ("2 unités avant", lambda r: tuple(r["forms"][-3:-1])), ("3 unités avant", lambda r: tuple(r["forms"][-4:-1]))]
+    sc = _chain_scores(rows, levels, classes)
+    bits = {k: float(np.log2(v).mean()) for k, v in sc.items()}
+    last = sc["3 unités avant"]
+    by = collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        by[r["sura"]].append(i)
+    null = collections.defaultdict(list)
+    for _ in range(shuffles):
+        sh = [dict(r) for r in rows]
+        for ids in by.values():
+            perm = rng.permutation(len(ids))
+            for a, b in zip(ids, perm):
+                sh[a]["cls"] = rows[ids[int(b)]]["cls"]
+        z = _chain_scores(sh, levels, classes)
+        for k, v in z.items():
+            null[k].append(float(np.log2(v).mean()))
+    return {"verses": len(rows), "classes": len(classes), "bits": bits,
+            "null": {k: float(np.mean(v)) for k, v in null.items()},
+            "determined": float((last >= 0.5).mean()), "open": float((last < 0.02).mean()),
+            "median_p": float(np.median(last))}
+
+
+def _entropy(c: collections.Counter) -> float:
+    t = sum(c.values())
+    return -sum(v / t * math.log2(v / t) for v in c.values())
+
+
+def root_laws(units, rng, min_verses: int = 15, draws: int = 500) -> dict:
+    """The closing law of each root (قواعد انتظام الجذر): do the verses holding a root in their body
+    close on fewer different words than verses drawn at random in the same suras? All distinct
+    verses of the sura count (closings with their own forms). p by these draws, corrected."""
+    from .ordre import _bh
+    rows = verses(units)
+    by_sura = collections.defaultdict(list)
+    for r in rows:
+        by_sura[r["sura"]].append(r["close"])
+    roots = collections.defaultdict(list)
+    for r in rows:
+        for k in r["body"]:
+            roots[k].append(r)
+    out = []
+    for k, vs in roots.items():
+        if len(vs) < min_verses or k.startswith("اسم:"):
+            continue
+        obs = _entropy(collections.Counter(r["close"] for r in vs))
+        ns = collections.Counter(r["sura"] for r in vs)
+        null = np.zeros(draws)
+        for d in range(draws):
+            c = collections.Counter()
+            for s_, m in ns.items():
+                pool = by_sura[s_]
+                for i in rng.integers(len(pool), size=m):
+                    c[pool[int(i)]] += 1
+            null[d] = _entropy(c)
+        top = collections.Counter(r["close"] for r in vs).most_common(3)
+        out.append({"root": k, "verses": len(vs), "entropy": obs, "null": float(null.mean()),
+                    "gain": float(null.mean() - obs), "p": float((np.sum(null <= obs) + 1) / (draws + 1)),
+                    "p_high": float((np.sum(null >= obs) + 1) / (draws + 1)),
+                    "top": [(w, n) for w, n in top], "top_share": top[0][1] / len(vs)})
+    for r, q, qh in zip(out, _bh([r["p"] for r in out]), _bh([r["p_high"] for r in out])):
+        r["q"], r["q_high"] = q, qh
+    out.sort(key=lambda r: -r["gain"])
+    return {"roots": len(out), "tighter": sum(r["q"] < 0.05 for r in out), "looser": sum(r["q_high"] < 0.05 for r in out),
+            "median_gain": float(np.median([r["gain"] for r in out])), "table": out}

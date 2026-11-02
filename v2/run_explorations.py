@@ -37,6 +37,9 @@ def compute(tradition: dict, windows: dict, u=None) -> dict:
     lg = L.analyse(u, rng)
     lg["rhyme_dose"] = L.rhyme_dose(windows["rows"], u, rng)
     out["langue"] = lg
+    rng2 = np.random.default_rng(SEED + 1)   # its own stream: the numbers above do not move
+    out["cloture"]["decompose"] = K.decompose(u, rng2)
+    out["cloture"]["root_laws"] = K.root_laws(u, rng2)
     return out
 
 
@@ -50,6 +53,9 @@ def write_tables(ex: dict) -> None:
     rows = [{"cloture": s["closing"], "versets": s["n"], "racine_du_corps": x["root"], "observe": x["obs"], "attendu": x["expected"], "q": x["q"]}
             for s in ex["cloture"]["signatures"] for x in s["roots"]]
     pd.DataFrame(rows).to_csv(OUT / "cloture_signatures.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame([{"racine": r["root"], "versets": r["verses"], "entropie": r["entropy"], "hasard": r["null"], "gain": r["gain"], "q": r["q"],
+                   "clotures": " ".join(f"{w}:{n}" for w, n in r["top"])} for r in ex["cloture"]["root_laws"]["table"]]).to_csv(
+        OUT / "lois_cloture_racines.csv", index=False, encoding="utf-8-sig")
     lg = ex["langue"]
     table = []
     for k, m in lg["measures"].items():

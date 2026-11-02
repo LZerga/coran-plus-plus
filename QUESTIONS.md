@@ -1485,6 +1485,11 @@ dans 7 % des cas (2,4 % au hasard).
 pas une mesure de ce que le texte laisse libre. Le niveau du récit et les cadres longs ne sont pas
 testés.
 
+**Suite du 2026-11-02, dans le Coran seul** (verset deviné à partir de tous les autres) : de 6,9 bits à 2,7
+avec les 3 unités d'avant ; la sourate seule n'apporte rien ; le dernier mot est prévu avec au moins une
+chance sur deux dans 49 % des versets. **Loi de clôture de la racine** : 129 racines sur 377 ferment sur
+nettement moins de mots que des versets tirés au hasard dans les mêmes sourates, aucune sur davantage.
+
 ### Q53 — Identité formelle et identité narrative (fait le 2026-11-02)
 Code : `v2/coranpp2/identite.py` ; rapport v2, section 18. Exception de la règle 4 : le profil de formes
 utilise les catégories du الصرف, comme le niveau 0, dans la couche d'analyse.
@@ -1521,6 +1526,10 @@ Constats :
   rime des sourates (p ≈ 0,001).
 - Distingue le Coran parmi ces sept textes : la **combinaison** de la rime et des formules, et le
   niveau de prévisibilité du dernier mot par l'avant-dernier. Statut : ملاحظ (sept textes seulement).
+
+**Décision de l'auteur (2026-11-02) : « on ne sort pas du Coran ».** Aucun autre travail hors Coran n'est
+prévu. Les contrôles restent internes (mélanges, tronçons arbitraires, sourates mises à part). La section
+20 du rapport et `data/raw/openiti_controle/` restent en place, en attente de sa décision.
 
 **Non testé** : exclusions, paradigmes, négation, racines proches (il faudrait des racines dans les
 textes de contrôle).
