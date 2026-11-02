@@ -123,3 +123,31 @@ def test_letter_relations():
     rel = I.letter_relations(["قلب", "قبل", "قدر", "عمل"])
     assert (0, 1) in rel["mêmes lettres, autre ordre"]
     assert collections.Counter(len(v) > 0 for v in rel.values())[True] >= 1
+
+
+def test_exclusions_meet_across_a_pause(u):
+    r = O.exclusions_in_verses(u, [("حسن", "علم")])[0]
+    assert r["same_verse"] > 0 and r["same_verse"] < r["expected"]
+
+
+def test_thin_parallels_keeps_no_shared_run(u):
+    rows = K.verses(u)
+    sub = K.thin_parallels(rows, np.random.default_rng(7), run=5)
+    seen = set()
+    for r in sub:
+        grams = {tuple(r["forms"][i:i + 5]) for i in range(len(r["forms"]) - 4)}
+        assert not (grams & seen)
+        seen |= grams
+
+
+def test_sura_map_length_goes_with_recurrence(u):
+    m = K.sura_map(u, np.random.default_rng(8), n_perm=100)
+    assert m["rho"] > 0.5
+
+
+def test_pause_is_a_real_boundary(u):
+    from coranpp2 import pause as PA
+    r = PA.analyse(u, np.random.default_rng(9), draws=10)
+    first = r["by_distance"][0]
+    assert first["cross"] < first["cross_null"] < first["inside"] + 0.2
+    assert first["cross"] < 0.7 * first["inside"]

@@ -226,8 +226,17 @@ def _windows(w, wr, tr) -> None:
       f"(hasard : {pct(po['ouverture']['null'])}), {pct(po['milieu']['obs'])} sont au milieu (hasard : {pct(po['milieu']['null'])}). "
       "La clôture (la فاصلة) est le lieu de transformation ; l'ouverture est à peine au-dessus du hasard. Cela corrige la section 5, "
       "où le bord d'ouverture semblait aussi variable : c'était en partie un effet de la coupe en segments. "
-      f"{status('مثبت إحصائيا')}</p><p class='note'><b>Correction (section 20) :</b> une case tirée au hasard est une référence trop basse, car la méthode elle-même avantage les bords. "
-      "Mesurés contre le même texte coupé arbitrairement, les écarts sont plus petits, mais le sens reste le même : la clôture monte, l'ouverture descend.</p>")
+      f"{status('مثبت إحصائيا')}</p>")
+    ck = wr.get("chunks")
+    if ck:
+        w("<h3>Un contrôle qui corrige ces chiffres</h3>"
+          f"<p>Une case tirée au hasard est une référence trop basse, car la méthode elle-même avantage les bords : une limite compte comme contexte commun. Pour le mesurer, je coupe le Coran tous les {ck['size']} unités, "
+          f"sans tenir compte des versets. Dans ces tronçons arbitraires, {pct(ck['chunks']['close'])} des changements tombent en fin de tronçon et {pct(ck['chunks']['open'])} en début : <b>cet excès vient de la méthode</b>, pas du texte. "
+          f"La bonne référence est donc ce tronçon arbitraire.</p>")
+        w(svg.paired([("ferme l'unité", ck["verses"]["close"], ck["chunks"]["close"]), ("ouvre l'unité", ck["verses"]["open"], ck["chunks"]["open"]),
+                      ("au milieu", ck["verses"]["mid"], ck["chunks"]["mid"])], labels=("versets", "tronçons arbitraires du même texte")))
+        w(f"<p>Contre cette référence, une vraie limite de verset attire les changements de clôture ({100 * ck['d_close']:+.0f} points) et repousse ceux d'ouverture ({100 * ck['d_open']:+.0f} points). "
+          f"Compté une fois par couple de textes changés, pour qu'une formule répétée ne pèse pas plusieurs fois : {100 * ck['d_close_type']:+.0f} et {100 * ck['d_open_type']:+.0f}. {status('مثبت إحصائيا')}</p>")
     bl = wr["by_left"]
     w("<h3>Deux régimes : les formules et les récits</h3>")
     w(svg.lines([("ferme un segment", "s1", [(i, b["closes_segment"]) for i, b in enumerate(bl)]),
@@ -326,6 +335,13 @@ def _recits(w, rc) -> None:
         if len(seen) >= 8:
             break
     w("</table></div>")
+    d = rc.get("rhyme_dose")
+    if d:
+        w("<p><b>La rime et la place du changement.</b> Plus une sourate rime de façon régulière, plus la clôture l'emporte sur l'ouverture "
+          f"(permutation : p = {d['p']:.3f}).</p><div class='scroll'><table><tr><th>Rime des sourates</th><th>Part des versets sur la rime dominante</th><th>Ferme</th><th>Ouvre</th><th>Milieu</th></tr>")
+        for x in d["groups"]:
+            w(f"<tr><td>{x['label']}</td><td>{pct(x['low'])} à {pct(x['high'])}</td><td>{pct(x['close'])}</td><td>{pct(x['open'])}</td><td>{pct(x['mid'])}</td></tr>")
+        w("</table></div>")
     w(f"<p class='note'>Remarque : une partie de l'adaptation passe par la construction ({ar('إن الله … قدير')} / {ar('كان الله … قديرا')}) : la forme en "
       "ـا vient avec كان. Le texte décrit ici ce qui change ensemble ; il ne dit pas lequel des deux entraîne l'autre. Table : "
       "<span class='pill'>v2/sorties/recits_paralleles.csv</span>.</p>")
@@ -333,6 +349,25 @@ def _recits(w, rc) -> None:
 
 def _key(k) -> str:
     return k.replace("اسم:", "")
+
+
+def _pause(w, pa) -> None:
+    w("<h2 id='pause'>19. La pause est-elle une vraie frontière ?</h2>")
+    w(f"<p>Le document pose que « {ar('المقطع هو البنية وهو وحدة التحليل')} ». Toute la méthode repose sur cette coupe, et elle n'avait jamais été testée. Deux mots pleins à la même distance dans un verset, "
+      "avec ou sans pause entre eux : se retrouvent-ils ensemble ailleurs dans le Coran aussi souvent ? La référence est une <b>fausse coupure</b> : autant de coupures que le verset a de pauses, placées au hasard. "
+      f"Mêmes versets, mêmes mots, mêmes distances ; seule change la place de la frontière ({num(pa['verses'])} versets d'au moins deux segments).</p>")
+    rows = pa["by_distance"]
+    w(svg.paired([(f"{x['d']} mot{'s' if x['d'] > 1 else ''}", x["cross"], x["cross_null"]) for x in rows],
+                 pct=False, labels=("à travers une vraie pause", "à travers une fausse coupure")))
+    w("<p class='note'>Association : log2 du nombre d'autres versets où les deux racines se retrouvent, rapporté à ce que leurs fréquences donnent. Plus c'est haut, plus le couple revient.</p>")
+    w("<div class='scroll'><table><tr><th>Distance</th><th>Vraie pause</th><th>Fausse coupure</th><th>Sans coupure</th><th>Paires à travers une pause</th></tr>")
+    for x in rows:
+        w(f"<tr><td>{x['d']}</td><td>{x['cross']:.2f}</td><td>{x['cross_null']:.2f}</td><td>{x['inside']:.2f}</td><td>{num(x['n_cross'])}</td></tr>")
+    w("</table></div>")
+    a = rows[0]
+    w(f"<p>À une distance d'un mot, l'association vaut {a['cross']:.2f} à travers une pause, {a['cross_null']:.2f} à travers une fausse coupure et {a['inside']:.2f} sans coupure : <b>franchir une pause la divise par deux</b>. "
+      f"L'écart diminue avec la distance mais reste de même sens jusqu'à 6 mots (permutation sur toutes les distances : p = {pa['p']:.3f}). <b>La pause délimite bien les associations</b> : le choix du {ar('مقطع')} comme unité reçoit ici une mesure. "
+      f"{status('مثبت إحصائيا')}</p><p class='note'>Limite : les pauses tombent souvent en fin de proposition. Une partie de l'effet vient donc de la syntaxe ; le test ne les sépare pas.</p>")
 
 
 def _ordre(w, o) -> None:
@@ -383,7 +418,15 @@ def _ordre(w, o) -> None:
     w("<div class='scroll'><table><tr><th>Racines</th><th>Rencontres attendues</th><th>Observées</th></tr>")
     for a, b, e, ob, q in x["exclusions"]:
         w(f"<tr><td>{ar(a)} et {ar(b)}</td><td>{e:.1f}</td><td>{ob}</td></tr>")
-    w("</table></div><p class='note'>Une liste, sans commentaire : pourquoi ces couples ne se rencontrent pas reste à examiner, cas par cas. "
+    iv = x.get("in_verses")
+    if iv:
+        w("</table></div>")
+        w("<p>Ces racines s'évitent-elles aussi dans le verset ? Non : elles s'y rencontrent, de part et d'autre d'une pause.</p><div class='scroll'><table><tr><th>Racines</th><th>Même verset</th><th>Attendu</th><th>Segments voisins</th><th>Versets</th></tr>")
+        for r in iv:
+            w(f"<tr><td>{ar(r['a'])} et {ar(r['b'])}</td><td>{r['same_verse']}</td><td>{r['expected']:.1f}</td><td>{r['adjacent']}</td><td>{' ; '.join(r['refs'])}</td></tr>")
+        tot, te = sum(r["same_verse"] for r in iv), sum(r["expected"] for r in iv)
+        w(f"</table></div><p>{tot} rencontres dans le verset pour {te:.0f} attendues : l'évitement existe aussi à cette échelle, mais il n'est pas total. Ces couples ont été choisis parce qu'ils ne se rencontrent jamais dans un segment : que leurs rencontres soient toutes de part et d'autre d'une pause est donc en partie automatique. Le test général est en section 19.</p>")
+        w("<p class='note'>Pourquoi ces couples ne se rencontrent pas reste à examiner, cas par cas. "
       "Tables : <span class='pill'>ordre_coordination.csv</span>, <span class='pill'>exclusions.csv</span>.</p>")
 
 
@@ -482,7 +525,7 @@ def _cloture(w, k) -> None:
     rl = k.get("root_laws")
     if rl:
         w("<h3>La loi de clôture de chaque racine</h3>")
-        w(f"<p>Les versets qui ont une racine dans leur corps ferment-ils sur moins de mots différents que des versets tirés au hasard dans les mêmes sourates ? C'est une mesure directe des {ar('قواعد انتظام الجذر')}. "
+        w(f"<p>Les versets qui ont une racine dans leur corps ferment-ils sur moins de mots différents que des versets tirés au hasard dans les mêmes sourates ? "
           f"Sur {rl['roots']} racines, <b>{rl['tighter']} ont une clôture nettement plus resserrée, et {rl['looser']} plus dispersée</b> (correction pour tests multiples). {status('مثبت إحصائيا')}</p>")
         top = rl["table"][:12]
         w(svg.hbars([{"label": x["root"], "value": x["gain"], "tip": f"{x['root']} : {x['verses']} versets ; " + " ، ".join(f"{a} {n}" for a, n in x["top"])} for x in top],
@@ -491,7 +534,29 @@ def _cloture(w, k) -> None:
         w("<div class='scroll'><table><tr><th>Racine dans le corps</th><th>Versets</th><th>Clôtures les plus fréquentes (fois)</th></tr>")
         for x in top:
             w(f"<tr><td>{ar(x['root'])}</td><td>{x['verses']}</td><td dir='rtl'>" + " ، ".join(f"{ar(a)} ({n})" for a, n in x["top"]) + "</td></tr>")
-        w("</table></div><p class='note'>Des listes, sans commentaire. Une part de ces lois vient de formules répétées. Table complète : <span class='pill'>lois_cloture_racines.csv</span>.</p>")
+        w("</table></div><p class='note'>Des listes, sans commentaire. Table complète : <span class='pill'>lois_cloture_racines.csv</span>.</p>")
+        wf = k.get("without_formulas")
+        if wf:
+            w("<h3>Que reste-t-il de ces lois sans les formules répétées ?</h3>")
+            w(f"<p>Je ne garde qu'un verset par groupe de versets parallèles (reliés par une suite commune), puis je refais le test.</p>")
+            w(svg.hbars([{"label": "tous les versets distincts", "value": rl["tighter"] / rl["roots"], "tip": f"{rl['tighter']} racines sur {rl['roots']}"}] +
+                        [{"label": f"sans suite commune de {x['run']} formes", "value": x["tighter"] / x["roots"], "tip": f"{x['tighter']} racines sur {x['roots']} ; {x['verses']} versets"} for x in wf],
+                        pct=True, label_w=240, xmax=0.5))
+            w("<p class='note'>Part des racines dont la clôture est nettement plus resserrée qu'au hasard.</p>")
+            detail = " ; ".join(f"suite de {x['run']} formes : {x['tighter']} sur {x['roots']}" for x in wf)
+            w(f"<p><b>Ces lois sont surtout portées par la répétition</b> : {rl['tighter']} racines sur {rl['roots']} au départ ; {detail}. Aucune racine n'a jamais une clôture plus dispersée. "
+              f"Le test perd de la puissance à mesure qu'il perd des versets, mais l'effet médian baisse lui aussi. Ce résultat rejoint le document, qui fait du {ar('التكرار')} la catégorie première : ce qui ressemble à une règle de la racine passe par la formule répétée. {status('مثبت إحصائيا')}</p>")
+        sm = k.get("sura_map")
+        if sm:
+            big = sm["suras"]
+            ext = sorted(big, key=lambda x: x["recurrent"])
+            show = {x["sura"] for x in ext[:3] + ext[-3:]}
+            w("<h3>Carte des sourates : clôture récurrente ou clôture unique</h3>")
+            w(svg.scatter([{"x": x["length"], "y": x["recurrent"], "label": str(x["sura"]), "show": x["sura"] in show,
+                            "tip": f"Sourate {x['sura']} : {x['verses']} versets, {x['length']:.1f} unités par verset, {pct(x['recurrent'])} à clôture récurrente"} for x in big],
+                          xlab="Unités par verset (moyenne)", ylab="Versets à clôture récurrente", height=340))
+            w(f"<p>Plus les versets d'une sourate sont longs, plus ils ferment sur un mot récurrent (ρ = {sm['rho']:.2f}, p = {sm['p']:.4f}, {len(big)} sourates d'au moins 20 versets). "
+              "Deux régimes de clôture se dessinent : les longs versets ferment sur des mots qui reviennent, les versets courts sur des mots presque uniques. Le numéro est celui de la sourate.</p>")
 
 
 def _identite(w, i) -> None:
@@ -518,7 +583,7 @@ def _bilan(w, r) -> None:
     c, e = o["coordinated"], k["eval"]
     lo, hi = min(x["common"] for x in f["own"]), max(x["common"] for x in f["own"])
     full = ("body", "frame", "rhyme")
-    w("<h2 id='bilan'>19. Bilan : ce qui tient, ce qui tombe</h2>")
+    w("<h2 id='bilan'>20. Bilan : ce qui tient, ce qui tombe</h2>")
     w("<p>Les trois colonnes sont à lire ensemble : les hypothèses rejetées sont des résultats au même titre que les autres, et plusieurs étaient les miennes.</p>")
     w("<div class='scroll'><table><tr><th>Idée testée</th><th>Mesure</th><th>Verdict</th></tr>")
     rows = [
@@ -526,9 +591,11 @@ def _bilan(w, r) -> None:
         ("Les ordres entre racines forment une hiérarchie", f"{pct(o['transitivity']['cyclic_share'], 1)} de cycles ({pct(o['transitivity']['null_cyclic_share'])} au hasard)", "tient"),
         ("Une transformation de la forme est surtout propre à la racine", f"part commune {pct(lo, 1)} à {pct(hi)}", "tient"),
         ("Certains couples fréquents ne se rencontrent jamais", f"{len(o['exclusions']['exclusions'])} exclusions, 0 dans le contrôle", "tient"),
+        ("La pause délimite les associations (le مقطع est une vraie unité)", f"{r['pause']['by_distance'][0]['cross']:.2f} contre {r['pause']['by_distance'][0]['cross_null']:.2f} à un mot de distance", "tient"),
         ("La clôture dépend de l'unité juste avant", f"+{e['bits'][('frame',)] - e['base']:.2f} bits", "tient"),
         ("La racine de la clôture revient du corps du verset", f"{pct(k['echo']['obs'], 1)} contre {pct(k['echo']['null'], 1)}", "tient"),
         ("Le corps du verset annonce la clôture", f"+{e['bits'][('body',)] - e['base']:.2f} bit", "modeste"),
+        ("Chaque racine a sa loi de clôture, hors formules répétées", f"{k['root_laws']['tighter']} racines, {k['without_formulas'][-1]['tighter']} sans les parallèles", "rejetée"),
         ("La rime décide la clôture", f"+{e['bits'][('rhyme',)] - e['base']:.2f} bit ; {pct(r['recits']['frame_end']['by_sura_pair']['diff_mean'])} contre {pct(r['recits']['frame_end']['by_sura_pair']['same_mean'])} (section 14)", "modeste"),
         ("Il existe un opérateur général pour l'inflexion", "petit, ne prédit pas les mots pleins", "modeste"),
         ("Identité formelle et identité narrative vont ensemble", f"r = {i['all_partial']['r']:.3f}", "modeste"),
@@ -548,98 +615,7 @@ def _bilan(w, r) -> None:
       "un lieu de transformation (la clôture), une dépendance forte au voisin immédiat. Un étage <b>propre à chaque racine</b>, qui porte l'essentiel de ce que fait une transformation de la forme, "
       "et que ni la forme, ni la fréquence, ni les lettres ne laissent deviner. "
       f"Ce que la grammaire peut décrire tient surtout au premier étage, et encore : l'ordre figé de « X و Y » lui échappe. Pour la clôture, il reste {-e['bits'][full]:.1f} bits sur {-e['base']:.1f} de ce qui voyage d'une sourate à l'autre, et {-k['decompose']['bits']['3 unités avant']:.1f} quand tout le Coran est connu.</p>"
-      "<p><b>À lire avec la section 20</b> : une bonne part de ces deux étages se retrouve hors du Coran. Ce bilan dit ce que fait le texte, pas ce qui n'appartiendrait qu'à lui.</p>")
-
-
-def _langue(w, g) -> None:
-    info, me, ac, rh = g["info"], g["measures"], g["against_chunks"], g["rhyme"]
-    keys = list(info)
-    name = lambda k: info[k]["name"]  # noqa: E731
-    w("<h2 id='langue'>20. Coran ou langue ? La comparaison hors Coran</h2>")
-    w(f"<p>Tous les contrôles précédents comparent le Coran à lui-même mélangé : ils ne disent pas ce qui lui est propre (Q44). C'est pourtant le problème de départ du document, "
-      f"qui reproche à l'analyse classique de ne pas distinguer {ar('لغة العرب')} et {ar('لغة القرآن')}. Je compare donc le Coran à six ensembles de textes arabes (OpenITI, 36 ouvrages).</p>")
-    w("<div class='scroll'><table><tr><th>Texte</th><th>Unité</th><th>Unités distinctes</th><th>Mots</th><th>Citations du Coran retirées</th></tr>")
-    unit = {"coran": "verset", "jahili": "بيت", "omeyyade": "بيت", "recit": "phrase", "hadith": "phrase", "adab": "phrase", "saj": "phrase (coupée à la rime par l'éditeur)"}
-    for k in keys:
-        i = info[k]
-        w(f"<tr><td>{name(k)}</td><td>{unit[k]}</td><td>{num(i['units'])}</td><td>{num(i['words'])}</td><td>{i['quotes']}</td></tr>")
-    w("</table></div>")
-    w(f"<p><b>Une comparaison loyale impose de descendre au niveau commun.</b> Ces textes n'ont ni voyelles ni racines annotées. Le Coran est donc ramené au même état : texte sans signes, mots écrits, "
-      f"une seule fonction pour tous (seule la liste fermée des حروف vient du corpus). Mesures faites sur des échantillons de {num(g['sample_words'])} mots, 5 tirages. "
-      "Les chiffres diffèrent donc de ceux des sections précédentes : ils se lisent d'une ligne à l'autre, pas avec le reste du rapport.</p>")
-
-    w("<h3>Ce que j'avais cru propre au texte et qui ne l'est pas</h3>")
-    w("<div class='scroll'><table><tr><th>Texte</th><th>Ordre de « X و Y » : part majoritaire (hasard)</th><th>Couples récurrents</th><th>Cycles dans la hiérarchie</th><th>Champs étroits</th></tr>")
-    for k in keys:
-        c, h, f = me[k]["coordination"], me[k]["hierarchy"], me[k]["fields"]
-        cyc = pct(h["cyclic"], 1) if h["triads"] >= 5 else "trop peu"
-        order = f"{pct(c['share'])} ({pct(c['null'])})" if c["pairs"] >= 10 else "trop peu"
-        w(f"<tr><td>{name(k)}</td><td>{order}</td><td>{c['pairs']:.0f}</td><td>{cyc}</td><td>{pct(f['narrow'])}</td></tr>")
-    w("</table></div>")
-    ag = g["agreement"]
-    same = sum(a["same"] for a in ag.values())
-    diff = sum(a["diff"] for a in ag.values())
-    w(f"<p><b>L'ordre figé de « X و Y » et la hiérarchie sans cycle se retrouvent dans toute la prose</b> (sections 15 et 19 à relire ainsi) : ils ne sont pas propres au Coran. Quand un couple se trouve "
-      f"à la fois dans le Coran et dans un autre texte, il garde le même ordre dans {same} cas sur {same + diff}. Mais cette prose est postérieure au Coran : hériter de lui et hériter de la langue ne se "
-      "distinguent pas ici, et la poésie antéislamique, seule antérieure, a trop peu de couples récurrents pour trancher. Les champs étroits sont un trait des textes à formules (récit, hadith, Coran) ; la poésie n'en a pas.</p>")
-
-    w("<h3>Un contrôle négatif qui corrige la section 13</h3>")
-    co = ac["coran"]
-    w(f"<p>Je coupe chaque texte en tronçons arbitraires de 14 mots, sans tenir compte de ses unités. Si les changements tombaient aux bords à cause du texte, l'effet devrait disparaître. Or dans le Coran ainsi coupé, "
-      f"{pct(co['chunk_close'])} des changements tombent en fin de tronçon et {pct(co['chunk_open'])} en début, bien au-dessus d'une case tirée au hasard. <b>Cet excès vient de ma méthode</b> : un bord compte comme contexte commun, ce qui avantage les changements qui s'y trouvent. "
-      "La comparaison à une case tirée au hasard (section 13) surestime donc l'effet. La bonne référence est le même texte coupé arbitrairement.</p>")
-    w("<h3>Ce que fait une vraie frontière d'unité</h3>")
-    w(svg.signed([(name(k), 100 * ac[k]["d_close"], 100 * ac[k]["d_open"]) for k in keys],
-                 labels=("changements qui ferment l'unité", "changements qui ouvrent l'unité"), span=60))
-    hd = ac["hadith"]
-    w("<p class='note'>Écart en points avec le même texte coupé en tronçons arbitraires. Les deux poésies reposent sur peu de cas (environ 130 changements par échantillon) et varient beaucoup d'un tirage à l'autre. "
-      f"Compté par couple de textes distinct, pour qu'une formule répétée pèse une fois, le sens est le même partout sauf pour le hadith, où l'écart s'efface (fermeture {100 * hd['d_close_type']:+.0f}, ouverture {100 * hd['d_open_type']:+.0f}).</p>")
-    sj = ac["saj"]
-    w(f"<p>Dans la prose non rimée, une frontière attire les changements d'<b>ouverture</b>. Dans le Coran, c'est l'inverse : fermeture {100 * co['d_close']:+.0f} points, ouverture {100 * co['d_open']:+.0f}. "
-      f"J'ai d'abord cru tenir là un trait propre au Coran. <b>La prose rimée fait tomber cette idée</b> : les مقامات donnent fermeture {100 * sj['d_close']:+.0f}, ouverture {100 * sj['d_open']:+.0f}. "
-      f"La domination de la clôture accompagne la <b>rime</b>. {status('مثبت إحصائيا')} pour le Coran et la prose rimée ; {status('ملاحظ')} pour la poésie.</p>")
-    d = g["rhyme_dose"]
-    w("<p>La même chose se vérifie à l'intérieur du Coran : plus une sourate rime de façon régulière, plus la clôture l'emporte sur l'ouverture "
-      f"(permutation : p = {d['p']:.3f}).</p><div class='scroll'><table><tr><th>Rime des sourates</th><th>Part des versets sur la rime dominante</th><th>Ferme</th><th>Ouvre</th><th>Milieu</th></tr>")
-    for x in d["groups"]:
-        w(f"<tr><td>{x['label']}</td><td>{pct(x['low'])} à {pct(x['high'])}</td><td>{pct(x['close'])}</td><td>{pct(x['open'])}</td><td>{pct(x['mid'])}</td></tr>")
-    w("</table></div>")
-
-    w("<h3>Ce qui distingue vraiment le Coran : une combinaison</h3>")
-    # two couples of texts fall on the same place: one label for each couple
-    lab_ = {"recit": "Récit et hadith", "hadith": "", "jahili": "", "omeyyade": "Les deux poésies", "coran": "Coran", "saj": "Prose rimée", "adab": "Prose littéraire"}
-    pts = [{"x": rh[k]["excess"], "y": me[k]["variations"]["touched"], "label": lab_[k], "show": bool(lab_[k]), "role": "s2" if k == "coran" else "s1",
-            "anchor": "end" if k in ("jahili", "omeyyade") else "",
-            "tip": f"{name(k)} : rime {rh[k]['excess']:.2f} ; {pct(me[k]['variations']['touched'])} des unités ont un parallèle proche"} for k in keys]
-    w(svg.scatter(pts, xlab="Rime : une unité finit comme la précédente (excès sur le hasard)", ylab="Unités ayant un parallèle proche", height=380))
-    wr = lambda k: me[k]["variations"]["touched"]  # noqa: E731
-    w(f"<p>Sur cette carte, la poésie a la rime sans les formules, le récit et le hadith ont les formules sans la rime, la prose rimée a la rime et peu de formules ({pct(wr('saj'))} des unités ont un parallèle proche). "
-      f"<b>Le Coran est le seul des sept à combiner les deux</b> : rime {rh['coran']['excess']:.2f}, parallèles {pct(wr('coran'))}. La combinaison éclaire un autre résultat : le dernier mot y est le plus prévisible par l'avant-dernier.</p>")
-    w(svg.hbars([{"label": name(k), "value": me[k]["closing"]["share"], "role": "s2" if k == "coran" else "s1",
-                  "tip": f"{name(k)} : {me[k]['closing']['verses']:.0f} unités à clôture récurrente"} for k in sorted(keys, key=lambda k: -me[k]["closing"]["share"])],
-                pct=True, label_w=190, xmax=0.6))
-    w("<p class='note'>Part de l'incertitude sur le dernier mot levée par le mot d'avant, sur des unités non vues. Dans les deux poésies, très peu d'unités finissent sur un mot récurrent (environ 100 sur 5 000) : le chiffre y porte sur une petite minorité.</p>")
-    w("<h3>Et la part propre à chaque mot ?</h3>")
-    w("<div class='scroll'><table><tr><th>Texte</th><th>X → الX : mots</th><th>Répétition de soi</th><th>Ressemblance aux autres</th></tr>")
-    for k in keys:
-        o = me[k]["operators"].get("X → الX")
-        if o:
-            w(f"<tr><td>{name(k)}</td><td>{o['roots']}</td><td>{o['within']:.3f}</td><td>{o['between']:.3f}</td></tr>")
-    w("</table></div><p>Le test de la section 16, refait sans annotation sur une transformation écrite (ajouter ال) : dans tous les textes, la ressemblance entre mots reste très faible. Ce qui varie, c'est la répétition de soi : "
-      "forte dans le Coran et les textes à formules, faible en poésie. Le résultat de la section 16 n'est donc pas propre au Coran ; il est le plus net là où les formules abondent.</p>")
-    w("<h3>Bilan et limites de cette comparaison</h3><div class='scroll'><table><tr><th>Résultat</th><th>Ailleurs ?</th></tr>"
-      "<tr><td>Ordre figé de « X و Y », hiérarchie sans cycle</td><td>Oui, dans toute la prose (poésie : trop peu de couples)</td></tr>"
-      "<tr><td>Champs étroits</td><td>Oui, dans les textes à formules</td></tr>"
-      "<tr><td>Transformation surtout propre au mot</td><td>Oui, partout</td></tr>"
-      "<tr><td>Clôture dominante, liée à la rime</td><td>Oui, en prose rimée</td></tr>"
-      "<tr><td>Prévisibilité du dernier mot</td><td>En partie : le Coran a le niveau le plus haut</td></tr>"
-      "<tr><td><b>Rime et formules réunies</b></td><td><b>Non, dans aucun des six autres ensembles</b></td></tr>"
-      "<tr><td>Exclusions, paradigmes, négation, racines proches</td><td>Non testé : demandent des racines annotées</td></tr></table></div><ul>"
-      "<li><b>Sept textes ne font pas « l'arabe ».</b> « Seul des sept » ne veut pas dire unique : le سجع des كهّان, les sermons anciens, d'autres textes oraux ne sont pas dans ce corpus.</li>"
-      "<li><b>La prose est postérieure au Coran</b> et les مقامات l'imitent souvent consciemment. Seule la poésie antéislamique lui est antérieure, et son attribution est discutée.</li>"
-      "<li><b>Les unités ne sont pas de même nature</b> : verset, vers, phrase ponctuée par un éditeur moderne. Avec des phrases plus longues, ou sans isnad, le tableau d'ensemble ne change pas pour la prose non rimée, mais les valeurs bougent.</li>"
-      "<li><b>Sans annotation</b>, le découpage de la واو fait des erreurs (les mêmes pour tous).</li></ul>"
-      "<p class='note'>Table : <span class='pill'>coran_et_langue.csv</span>. Ces comparaisons décrivent des textes ; elles ne disent rien de leur origine ni de leur valeur.</p>")
+      "<p>Ce bilan dit ce que fait le texte, comparé à lui-même. Il ne dit pas ce qui n'appartiendrait qu'à lui.</p>")
 
 
 def build(res: dict, path: Path) -> None:
@@ -664,10 +640,10 @@ def build(res: dict, path: Path) -> None:
     if wr:
         po = {p["label"]: p for p in wr["positions"]}
         close = (f" Mesuré sans découpage (fenêtres libres), {pct(po['clôture']['obs'])} des changements ferment un segment.")
-        if res.get("langue"):
-            ac_ = res["langue"]["against_chunks"]["coran"]
-            close += (f" Par rapport au même texte coupé arbitrairement (section 20) : fermeture {100 * ac_['d_close']:+.0f} points, "
-                      f"ouverture {100 * ac_['d_open']:+.0f}.")
+        if wr.get("chunks"):
+            ck_ = wr["chunks"]
+            close += (f" Par rapport au même texte coupé arbitrairement : fermeture {100 * ck_['d_close']:+.0f} points, "
+                      f"ouverture {100 * ck_['d_open']:+.0f}.")
     w(f"<div class='card'><b>2. Le milieu tient, la clôture varie</b>Dans {num(va['minimal_pairs'])} paires de segments presque identiques, "
       f"<b>{pct(va['last_share'])}</b> des changements touchent le dernier élément du segment (hasard : {pct(va['last_base'])}).{close} "
       f"L'ordre ne change presque jamais : {va['ops'].get('O3', 0)} inversions sur {num(sum(va['ops'].values()))} opérations. {status('مثبت إحصائيا')}</div>")
@@ -713,21 +689,20 @@ def build(res: dict, path: Path) -> None:
         fl = ("body", "frame", "rhyme")
         w(f"<div class='card'><b>12. L'ordre échappe à la grammaire</b>Dans « X و Y », où les deux ordres sont permis, {cc['fixed']} couples sur {cc['n']} sont strictement figés "
           f"({cc['expected_fixed']:.1f} attendus). Les ordres entre racines forment une hiérarchie : {pct(oo['transitivity']['cyclic_share'], 1)} de cycles ({pct(oo['transitivity']['null_cyclic_share'])} au hasard). "
-          f"Ni la fréquence ni la longueur ne l'expliquent. {status('مثبت إحصائيا')} <b>Pas propre au Coran</b> : la prose fait de même (section 20).</div>")
+          f"Ni la fréquence ni la longueur ne l'expliquent. {status('مثبت إحصائيا')}</div>")
         w(f"<div class='card'><b>13. Une transformation est surtout propre à la racine</b>Quand la forme change, le déplacement des حروف se reproduit, mais la part commune à toutes les racines "
-          f"ne dépasse pas {pct(hi_)} (de {pct(lo_, 1)} à {pct(hi_)}). Dans un monde de pure règle, construit comme contrôle, elle serait bien plus haute. {status('مثبت إحصائيا')} "
-          f"Vrai aussi hors Coran (section 20).</div>")
+          f"ne dépasse pas {pct(hi_)} (de {pct(lo_, 1)} à {pct(hi_)}). Dans un monde de pure règle, construit comme contrôle, elle serait bien plus haute. {status('مثبت إحصائيا')}</div>")
         w(f"<div class='card'><b>14. Ce qui décide la clôture</b>Sur {-kk['base']:.1f} bits à deviner, appris sur d'autres sourates : unité juste avant +{kk['bits'][('frame',)] - kk['base']:.2f}, "
           f"corps du verset +{kk['bits'][('body',)] - kk['base']:.2f}, rime +{kk['bits'][('rhyme',)] - kk['base']:.2f}. Il reste {-kk['bits'][fl]:.1f} bits inexpliqués. {status('مثبت إحصائيا')}</div>")
-        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Sept hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
+        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Huit hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
           f"les exceptions au service de la rime… Voir le <a href='#bilan'>bilan</a>.</div>")
-        lg_ = res.get("langue")
-        if lg_:
-            rh_, me_ = lg_["rhyme"], lg_["measures"]
-            sj_ = lg_["against_chunks"]["saj"]
-            w(f"<div class='card'><b>16. Coran ou langue ?</b>Comparé à six ensembles de textes arabes : l'ordre figé, la hiérarchie et la part propre au mot <b>ne lui sont pas propres</b> ; "
-              f"la clôture dominante accompagne la rime (prose rimée : {100 * sj_['d_close']:+.0f} points). Ce qui le distingue parmi ces sept textes, c'est la <b>combinaison</b> : rime {rh_['coran']['excess']:.2f} "
-              f"et {pct(me_['coran']['variations']['touched'])} d'unités à parallèle proche. {status('ملاحظ')}</div>")
+    if res.get("pause"):
+        pa_ = res["pause"]["by_distance"][0]
+        w(f"<div class='card'><b>16. La pause est une vraie frontière</b>À distance égale, deux mots séparés par une pause se retrouvent ensemble ailleurs bien moins que deux mots séparés par une coupure placée au hasard "
+          f"({pa_['cross']:.2f} contre {pa_['cross_null']:.2f} à un mot de distance). Le choix du {ar('مقطع')} comme unité reçoit une mesure. {status('مثبت إحصائيا')}</div>")
+        lw = res["cloture"]
+        w(f"<div class='card'><b>17. La loi de clôture passe par la formule</b>{lw['root_laws']['tighter']} racines sur {lw['root_laws']['roots']} ferment sur moins de mots qu'au hasard, aucune sur davantage. "
+          f"Sans les versets parallèles, il n'en reste que {lw['without_formulas'][-1]['tighter']}. Ce qui ressemble à une règle de la racine passe par le {ar('التكرار')}. {status('مثبت إحصائيا')}</div>")
     rc = res.get("recits")
     if rc:
         fe = rc["frame_end"]["by_sura_pair"]
@@ -745,7 +720,7 @@ def build(res: dict, path: Path) -> None:
       "<li><a href='#transfo'>Logiques de transformation</a></li><li><a href='#paradigmes'>Ensembles fermés</a></li>"
       "<li><a href='#champs'>Champs d'association</a></li><li><a href='#morph'>Forme ↔ contexte</a></li>"
       "<li><a href='#neg'>Négation</a></li><li><a href='#huruf'>Les حروف</a></li><li><a href='#proches'>Racines proches</a></li>"
-      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#recits'>Récits et rime</a></li><li><a href='#ordre'>Ordre et exclusions</a></li><li><a href='#foncteur'>La transformation comme opérateur</a></li><li><a href='#decide'>Ce qui décide la clôture</a></li><li><a href='#identite'>Identité formelle et narrative</a></li><li><a href='#bilan'>Bilan</a></li><li><a href='#langue'>Coran ou langue ?</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
+      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#recits'>Récits et rime</a></li><li><a href='#ordre'>Ordre et exclusions</a></li><li><a href='#foncteur'>La transformation comme opérateur</a></li><li><a href='#decide'>Ce qui décide la clôture</a></li><li><a href='#identite'>Identité formelle et narrative</a></li><li><a href='#pause'>La pause, vraie frontière</a></li><li><a href='#bilan'>Bilan</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
 
     # --- méthode ---------------------------------------------------------------------
     w("<h2 id='methode'>1. Méthode v2</h2>")
@@ -992,9 +967,9 @@ def build(res: dict, path: Path) -> None:
         _foncteur(w, res["foncteur"])
         _cloture(w, res["cloture"])
         _identite(w, res["identite"])
+        if res.get("pause"):
+            _pause(w, res["pause"])
         _bilan(w, res)
-    if res.get("langue"):
-        _langue(w, res["langue"])
 
     # --- décisions -------------------------------------------------------------------
     w("<h2 id='decisions'>21. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
@@ -1009,14 +984,13 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>Basmala</td><td>Exclue des analyses (112 répétitions identiques qui écrasaient les comptes).</td></tr>"
       "<tr><td>Q45 (tradition)</td><td>Paire rapprochée = deux versets cités dans la même entrée et partageant au moins 3 cases de suite (contrôlé contre le hasard).</td></tr>"
       "<tr><td>Q48 (fenêtres libres)</td><td>Couche d'analyse à côté des segments, qui ne changent pas : une différence de 1 ou 2 opérations entourée de contexte commun.</td></tr>"
-      "<tr><td>Q54 (corpus hors Coran)</td><td>Six ensembles de textes OpenITI, comparés au Coran ramené au même niveau (mots écrits sans signes) ; référence pour la place des changements : le même texte coupé arbitrairement.</td></tr>"
       "<tr><td>Q50 à Q53 (ordre, opérateur, clôture, identité)</td><td>Couche d'analyse : annotation citée comme source pour nommer les transformations et les profils de formes ; la description reste faite sur les formes et les racines. Voir QUESTIONS.md.</td></tr>"
       "<tr><td>Q49 (récits, rime)</td><td>Récit parallèle = bloc de paires de versets consécutives partageant au moins 40 % du texte ; rime = dernière lettre et lettre précédente de la forme écrite (notion dérivée de la forme, à valider).</td></tr></table>")
 
     # --- limites --------------------------------------------------------------------
     w("<h2 id='limites'>22. Remarques critiques et limites</h2><ol>"
-      "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> Les sections 1 à 19 comparent le texte à lui-même mélangé. La section 20 le compare à d'autres textes, "
-      "sur un seul niveau commun, sans racines : les résultats fondés sur les racines n'y sont pas testés. Une partie des régularités vient de la langue : "
+      "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> L'étude reste dans le Coran (décision de l'auteur) : tous les contrôles comparent le texte à lui-même. "
+      "Aucun résultat de ce rapport n'est présenté comme propre au Coran. Une partie des régularités vient de la langue : "
       f"{ar('قدير على')} et {ar('عليم ب')} relèvent de la تعدية. Ce qui ne vient pas de la langue, c'est le choix des racines admises dans chaque cadre et leur fréquence.</li>"
       "<li><b>Le seuil du hasard dépend du découpage et du tirage.</b> Le partage 9 + 2 + 1 de يقدر tient sous les trois découpages et plusieurs graines ; "
       "pour des racines dispersées (قلب), beaucoup de segments restent isolés : c'est une description honnête, pas un échec.</li>"
@@ -1031,7 +1005,7 @@ def build(res: dict, path: Path) -> None:
       "<li>Rime : distinguer ce qui vient de la grammaire (forme en ـا après كان) de ce qui vient du choix du mot (section 14).</li>"
       "<li>Examiner une à une les exclusions (section 15), et les versets dont la clôture reste imprévisible (section 17).</li>"
       "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
-      "</ol><p class='note'>Décision de l'auteur : l'étude reste dans le Coran ; la comparaison de la section 20 ne sera pas étendue.</p>")
+      "</ol>")
     w(f"<h3>Reproduire</h3><p><span class='pill'>.venv/Scripts/python.exe v2/run_all.py</span> refait tout depuis les fichiers bruts ; "
       f"<span class='pill'>.venv/Scripts/python.exe -m pytest v2/tests</span> pour les tests. Sources : Tanzil {res['journal']['sources']['tanzil'][:12]}…, "
       f"morphologie {res['journal']['sources']['morphology'][:12]}…. Tables complètes en CSV dans <span class='pill'>v2/sorties/</span>.</p>")

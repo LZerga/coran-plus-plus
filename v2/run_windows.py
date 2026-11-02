@@ -31,7 +31,9 @@ def compute(tradition: dict, u=None, types=None, occ=None, mini=None) -> dict:
         types, occ = V.segment_types(V.load_segments(u))
         _, mini = V.scan(types)
     cited = {tuple(p) for p in tradition["cited"]}
-    return W.analyse(u, types, occ, mini, tradition["pairs"], cited, P, np.random.default_rng(SEED))
+    res = W.analyse(u, types, occ, mini, tradition["pairs"], cited, P, np.random.default_rng(SEED))
+    res["chunks"] = W.chunks_control(u, P)
+    return res
 
 
 def write_tables(wr: dict) -> None:

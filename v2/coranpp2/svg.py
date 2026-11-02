@@ -117,35 +117,6 @@ def lines(series, *, width=640, height=280, xlab="", pct=True, xlabels=None) -> 
     return "".join(out)
 
 
-def signed(groups, *, width=720, label_w=190, bar_h=14, gap=16, labels=("a", "b"), span=None) -> str:
-    """groups: list of (label, a, b), values in points of percentage, positive or negative,
-    drawn from a central zero: two bars per group, with a text value."""
-    m = span or max(abs(x) for _, a, b in groups for x in (a, b)) * 1.1
-    pw = width - label_w - 50
-    x0 = label_w + pw / 2
-    h = len(groups) * (2 * bar_h + 3 + gap) + 26
-    sx = lambda v: x0 + pw / 2 * v / m  # noqa: E731
-    out = [f'<div class="legend"><span class="key s1"></span>{escape(labels[0])} <span class="key s2"></span>{escape(labels[1])}</div>',
-           f'<svg class="chart" viewBox="0 0 {width} {h}" width="100%" role="img">',
-           f'<line x1="{x0:.1f}" y1="2" x2="{x0:.1f}" y2="{h - 20}" class="zero"/>']
-    for k in (-1, -0.5, 0.5, 1):
-        xg = sx(m * k)
-        out.append(f'<line x1="{xg:.1f}" y1="2" x2="{xg:.1f}" y2="{h - 20}" class="grid"/>')
-        out.append(f'<text x="{xg:.1f}" y="{h - 6}" class="axis" text-anchor="middle">{m * k:+.0f}</text>')
-    for n, (lab, a, b) in enumerate(groups):
-        y = 4 + n * (2 * bar_h + 3 + gap)
-        out.append(f'<text x="{label_w - 8}" y="{y + bar_h + 5:.1f}" class="lab" text-anchor="end">{escape(lab)}</text>')
-        for v, role, dy, nm in ((a, "s1", 0, labels[0]), (b, "s2", bar_h + 3, labels[1])):
-            xa, xb = sorted((x0, sx(v)))
-            out.append(f'<g class="mark"><title>{escape(lab)} — {escape(nm)} : {v:+.0f} points</title>'
-                       f'<rect x="{xa:.1f}" y="{y + dy}" width="{max(xb - xa, 1.5):.1f}" height="{bar_h}" rx="3" class="{role}"/></g>')
-            tx = xb + 5 if v >= 0 else xa - 5
-            anchor = "start" if v >= 0 else "end"
-            out.append(f'<text x="{tx:.1f}" y="{y + dy + bar_h - 3}" class="val" text-anchor="{anchor}">{v:+.0f}</text>')
-    out.append("</svg>")
-    return "".join(out)
-
-
 def scatter(points, *, width=640, height=360, xlab="", ylab="", xlog=False, yline=None, label_key="label") -> str:
     """points: dicts {x, y, label, show (bool), role}."""
     import math
@@ -173,10 +144,7 @@ def scatter(points, *, width=640, height=360, xlab="", ylab="", xlog=False, ylin
         out.append(f'<g class="mark"><title>{escape(p.get("tip", p[label_key]))}</title>'
                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.5" class="{p.get("role", "s1")} dot"/></g>')
         if p.get("show"):
-            if p.get("anchor") == "end":      # label on the left of a point near the right edge
-                out.append(f'<text x="{cx - 7:.1f}" y="{cy + 4:.1f}" class="plab" text-anchor="end">{escape(p[label_key])}</text>')
-            else:
-                out.append(f'<text x="{cx + 7:.1f}" y="{cy + 4:.1f}" class="plab">{escape(p[label_key])}</text>')
+            out.append(f'<text x="{cx + 7:.1f}" y="{cy + 4:.1f}" class="plab">{escape(p[label_key])}</text>')
     out.append(f'<text x="{x0 + pw / 2}" y="{height - 6}" class="axis" text-anchor="middle">{escape(xlab)}</text>')
     out.append(f'<text x="12" y="{y0 + ph / 2}" class="axis" transform="rotate(-90 12 {y0 + ph / 2})" text-anchor="middle">{escape(ylab)}</text>')
     out.append("</svg>")

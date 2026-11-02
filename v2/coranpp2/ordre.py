@@ -506,8 +506,38 @@ def analyse(units, cited_pairs: set, rng) -> dict:
     own = sorted((r for r in rows if r["q_place"] < 0.05 and r.get("pred") is not None), key=lambda r: -r["n"])
     slim = lambda r: {k: r[k] for k in ("first", "second", "n", "k", "share", "q", "pred", "q_place")}  # noqa: E731
     xc = exclusions(segs, rng)
+    xc["in_verses"] = exclusions_in_verses(units, [(a, b) for a, b, *_ in xc["exclusions"]])
     return {"segments": len(segs), "pairs": len(rows), "sig": sum(r["q"] < 0.05 for r in rows),
             "own_order": len(own), "against_place": sum(r["pred"] < 0.5 for r in own), "own_top": [slim(r) for r in own[:30]],
             "transitivity": tr, "exc_cited": ex, "exc_compared": cmp_,
             "coordinated": coord, "what_decides": what_decides(coord, units), "exc_rhyme": exceptions_and_rhyme(coord, units),
             "exclusions": xc}
+
+
+def exclusions_in_verses(units, pairs: list[tuple]) -> list[dict]:
+    """The excluded couples never meet inside a segment. Do they meet in the verse, across a pause?
+    Expected from the verses holding each root, sura by sura."""
+    u = units[~units.basmala]
+    verse = collections.defaultdict(list)
+    for _, g in u.groupby("seg_souple", sort=True):
+        verse[(int(g.sura.iat[0]), int(g.aya.iat[0]))].append(set(g.root.dropna()))
+    out = []
+    for a, b in pairs:
+        same, adj, refs, exp = 0, 0, [], 0.0
+        by = collections.defaultdict(lambda: [0, 0, 0])
+        for v, ss in verse.items():
+            ia = [i for i, x in enumerate(ss) if a in x]
+            ib = [i for i, x in enumerate(ss) if b in x]
+            c = by[v[0]]
+            c[0] += 1
+            c[1] += bool(ia)
+            c[2] += bool(ib)
+            if ia and ib:
+                same += 1
+                adj += min(abs(x - y) for x in ia for y in ib) == 1
+                refs.append(f"{v[0]}:{v[1]}")
+        for n, na, nb in by.values():
+            exp += na * nb / n
+        out.append({"a": a, "b": b, "same_verse": same, "expected": exp, "adjacent": adj, "refs": refs[:5]})
+    return out
+

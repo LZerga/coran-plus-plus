@@ -363,12 +363,37 @@ def _entropy(c: collections.Counter) -> float:
     return -sum(v / t * math.log2(v / t) for v in c.values())
 
 
-def root_laws(units, rng, min_verses: int = 15, draws: int = 500) -> dict:
+def thin_parallels(rows, rng, run: int = 5) -> list[dict]:
+    """One verse per cluster of parallel verses (linked by a shared run of `run` forms, chains
+    included): what is left cannot repeat a formula of that length."""
+    idx = collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        f = r["forms"]
+        for j in range(len(f) - run + 1):
+            idx[tuple(f[j:j + run])].append(i)
+    par = list(range(len(rows)))
+
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+
+    for vs in idx.values():
+        for b in vs[1:]:
+            par[find(vs[0])] = find(b)
+    groups = collections.defaultdict(list)
+    for i in range(len(rows)):
+        groups[find(i)].append(i)
+    return [rows[g[int(rng.integers(len(g)))]] for g in groups.values()]
+
+
+def root_laws(units, rng, min_verses: int = 15, draws: int = 500, rows: list | None = None) -> dict:
     """The closing law of each root (قواعد انتظام الجذر): do the verses holding a root in their body
     close on fewer different words than verses drawn at random in the same suras? All distinct
     verses of the sura count (closings with their own forms). p by these draws, corrected."""
     from .ordre import _bh
-    rows = verses(units)
+    rows = verses(units) if rows is None else rows
     by_sura = collections.defaultdict(list)
     for r in rows:
         by_sura[r["sura"]].append(r["close"])
@@ -400,3 +425,41 @@ def root_laws(units, rng, min_verses: int = 15, draws: int = 500) -> dict:
     out.sort(key=lambda r: -r["gain"])
     return {"roots": len(out), "tighter": sum(r["q"] < 0.05 for r in out), "looser": sum(r["q_high"] < 0.05 for r in out),
             "median_gain": float(np.median([r["gain"] for r in out])), "table": out}
+
+
+def laws_without_formulas(units, rng, runs=(6, 5, 4), draws: int = 300) -> list[dict]:
+    """The root laws again, with one verse per cluster of parallels, for shorter and shorter
+    shared runs: what remains of them when formulas cannot repeat?"""
+    rows = verses(units)
+    out = []
+    for run in runs:
+        sub = thin_parallels(rows, rng, run=run)
+        r = root_laws(units, rng, draws=draws, rows=sub)
+        out.append({"run": run, "verses": len(sub), "roots": r["roots"], "tighter": r["tighter"], "looser": r["looser"], "median_gain": r["median_gain"],
+                    "top": [{"root": x["root"], "verses": x["verses"], "gain": x["gain"], "q": x["q"], "top": x["top"]} for x in r["table"] if x["q"] < 0.05][:10]})
+    return out
+
+
+def sura_map(units, rng, min_closing: int = 8, min_verses: int = 20, n_perm: int = 2000) -> dict:
+    """Where is the closing a recurrent word? For each sura: share of distinct verses closing on a
+    word seen at least `min_closing` times, and mean length of its verses."""
+    rows = verses(units)
+    cnt = collections.Counter(r["close"] for r in rows)
+    by = collections.defaultdict(list)
+    for r in rows:
+        by[r["sura"]].append(r)
+    tab = [{"sura": s_, "verses": len(v), "recurrent": sum(cnt[r["close"]] >= min_closing for r in v) / len(v),
+            "length": float(np.mean([len(r["forms"]) for r in v]))} for s_, v in by.items()]
+    big = [t for t in tab if t["verses"] >= min_verses]
+
+    def rank(x):
+        o = np.argsort(x)
+        r_ = np.empty(len(x))
+        r_[o] = np.arange(len(x))
+        return r_
+
+    a, b = rank(np.array([t["recurrent"] for t in big])), rank(np.array([t["length"] for t in big]))
+    rho = float(np.corrcoef(a, b)[0, 1])
+    null = [float(np.corrcoef(rng.permutation(a), b)[0, 1]) for _ in range(n_perm)]
+    return {"suras": big, "rho": rho, "p": (sum(abs(x) >= abs(rho) for x in null) + 1) / (n_perm + 1)}
+

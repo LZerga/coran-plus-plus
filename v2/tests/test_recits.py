@@ -51,3 +51,11 @@ def test_closing_follows_the_rhyme(ctx):
     same, diff = r["counts"]["same"], r["counts"]["diff"]
     assert diff[0] / diff[1] > same[0] / same[1] + 0.1
     assert r["by_sura_pair"]["p"] < 0.01
+
+
+def test_rhyme_dose_runs_on_window_rows(ctx):
+    rows = [{"a": f"{s_}:1", "b": f"{s_ + 1}:1", "position": ("clôture", "ouverture", "milieu")[s_ % 3]} for s_ in range(2, 62)]
+    d = RC.rhyme_dose(rows, ctx["u"], np.random.default_rng(3))
+    assert [g["label"] for g in d["groups"]] == ["faible", "moyenne", "forte"]
+    assert sum(g["n"] for g in d["groups"]) == len(rows)
+

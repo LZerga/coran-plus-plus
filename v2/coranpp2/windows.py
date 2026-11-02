@@ -456,3 +456,65 @@ def _positions(rows, seg, rng, k: int = 20) -> list[dict]:
             null[position(o, c)] += 1
     n, m = len(real), sum(null.values())
     return [{"label": p, "obs": obs[p] / n, "null": null[p] / m, "k": obs[p], "n": n} for p in POSITIONS]
+
+
+# --- negative control: the Quran cut at arbitrary places ---------------------------------
+
+def _place_counts(units: list[list], P, cap: int = 150) -> dict:
+    """Where the changes fall in the unit (both sides written). A run of 3 forms found in more
+    than `cap` units is left out."""
+    fr = [[e.form for e in u] for u in units]
+    idx = collections.defaultdict(set)
+    for i, f in enumerate(fr):
+        for j in range(len(f) - 2):
+            idx[tuple(f[j:j + 3])].add(i)
+    pairs = set()
+    for vs in idx.values():
+        if len(vs) > cap:
+            continue
+        vs = sorted(vs)
+        for a in range(len(vs)):
+            for b in range(a + 1, len(vs)):
+                pairs.add((vs[a], vs[b]))
+    obs = collections.Counter()
+    types = {}
+
+    def place(i, j, la, lb):
+        o, c = i == 0 or j == 0, i == la - 1 or j == lb - 1
+        return "les deux" if o and c else "ouverture" if o else "clôture" if c else "milieu"
+
+    for a, b in sorted(pairs):
+        A, B = units[a], units[b]
+        for w in windows(A, B, a, b, P):
+            g = w.gaps[0]
+            if g.a[1] > g.a[0] and g.b[1] > g.b[0]:
+                la, lb = len(A), len(B)
+                pl = place(g.a[1] - 1, g.b[1] - 1, la, lb) if g.a[1] == la or g.b[1] == lb else place(g.a[0], g.b[0], la, lb)
+                obs[pl] += 1
+                ta, tb = " ".join(fr[a][g.a[0]:g.a[1]]), " ".join(fr[b][g.b[0]:g.b[1]])
+                types[(min(ta, tb), max(ta, tb), pl)] = pl
+    n, t = sum(obs.values()), collections.Counter(types.values())
+    nt = sum(t.values())
+    return {"n": n, "close": obs["clôture"] / max(n, 1), "open": obs["ouverture"] / max(n, 1), "mid": obs["milieu"] / max(n, 1),
+            "n_types": nt, "type_close": t["clôture"] / max(nt, 1), "type_open": t["ouverture"] / max(nt, 1)}
+
+
+def chunks_control(units, P, size: int = 14) -> dict:
+    """A verse boundary against an arbitrary boundary. A boundary counts as shared context, which
+    favours the changes that touch it, whatever the text; so a word drawn at random is too low a
+    reference. The same Quran cut every `size` units (about one mean verse) shows what the method
+    alone gives. Distinct verses against distinct chunks."""
+    u = units[~units.basmala]
+    seen, verses_ = set(), []
+    stream = []
+    for _, g in u.groupby(["sura", "aya"], sort=False):
+        els = P.els_from(g)
+        stream += els
+        key = tuple(e.form for e in els)
+        if key not in seen:
+            seen.add(key)
+            verses_.append(els)
+    chunks = [stream[i:i + size] for i in range(0, len(stream) - size + 1, size)]
+    real, cut = _place_counts(verses_, P), _place_counts(chunks, P)
+    return {"verses": real, "chunks": cut, "size": size, "d_close": real["close"] - cut["close"], "d_open": real["open"] - cut["open"],
+            "d_close_type": real["type_close"] - cut["type_close"], "d_open_type": real["type_open"] - cut["type_open"]}

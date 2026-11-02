@@ -22,6 +22,8 @@ import collections
 import math
 from dataclasses import dataclass
 
+import numpy as np
+
 from . import text as T
 from . import windows as W
 
@@ -328,3 +330,24 @@ def _by_sura_pair(cands, vf, vr, sr, rng, k: int = 2000) -> dict:
     return {"pairs": len(keys), "diff_mean": sum(r for r, s in zip(rate, same) if not s) / max(same.count(False), 1),
             "same_mean": sum(r for r, s in zip(rate, same) if s) / max(same.count(True), 1),
             "n_diff": same.count(False), "n_same": same.count(True), "p": (ge + 1) / (k + 1)}
+
+
+def rhyme_dose(window_rows, units, rng) -> dict:
+    """Do the most rhymed suras have the most dominant closing? Each window variation gets the
+    mean rhyme share of its two suras (share of the verses of a sura on its most frequent rhyme);
+    three equal groups. Permutation of the labels."""
+    from .tradition import permutation_p
+    sr = sura_rhymes(verse_rhymes(units))
+    share = {s_: c.most_common(1)[0][1] / sum(c.values()) for s_, c in sr.items()}
+    rows = [r for r in window_rows if r.get("position") in ("clôture", "ouverture", "milieu")]
+    x = np.array([(share[int(r["a"].split(":")[0])] + share[int(r["b"].split(":")[0])]) / 2 for r in rows])
+    cuts = np.quantile(x, [1 / 3, 2 / 3])
+    labels = ["faible" if v <= cuts[0] else "moyenne" if v <= cuts[1] else "forte" for v in x]
+    out = []
+    for lab in ("faible", "moyenne", "forte"):
+        ids = [i for i, l in enumerate(labels) if l == lab]
+        c = collections.Counter(rows[i]["position"] for i in ids)
+        out.append({"label": lab, "n": len(ids), "close": c["clôture"] / len(ids), "open": c["ouverture"] / len(ids), "mid": c["milieu"] / len(ids),
+                    "low": float(x[ids].min()), "high": float(x[ids].max())})
+    g, p_ = permutation_p(labels, [r["position"] == "clôture" for r in rows], rng, k=1000)
+    return {"groups": out, "g2": g, "p": p_}

@@ -1351,7 +1351,7 @@ Tous les contrôles comparent le Coran à lui-même mélangé. « Plus étroit q
 pas dire « propre au Coran » : une partie des régularités vient de la langue (تعدية : قدير على،
 عليم ب). Séparer règle de la langue et choix du texte demande un corpus arabe ancien hors Coran,
 sous licence claire. **Défaut** : aucun résultat n'est présenté comme propre au Coran.
-**Réglée en partie par Q54 (2026-11-02)** : comparaison à six ensembles de textes, sans racines.
+**Décision de l'auteur (2026-11-02) : on ne sort pas du Coran.** La question reste ouverte et hors du projet (voir Q54).
 
 ### Q45 — Confrontation avec la tradition des متشابهات (faite le 2026-10-27)
 Les trois ouvrages (الإسكافي، الكرماني، ابن الزبير) sont téléchargés depuis OpenITI 2025.1.9
@@ -1487,7 +1487,7 @@ testés.
 
 **Suite du 2026-11-02, dans le Coran seul** (verset deviné à partir de tous les autres) : de 6,9 bits à 2,7
 avec les 3 unités d'avant ; la sourate seule n'apporte rien ; le dernier mot est prévu avec au moins une
-chance sur deux dans 49 % des versets. **Loi de clôture de la racine** : 129 racines sur 377 ferment sur
+chance sur deux dans 49 % des versets. **Loi de clôture de la racine** : 128 racines sur 377 ferment sur
 nettement moins de mots que des versets tirés au hasard dans les mêmes sourates, aucune sur davantage.
 
 ### Q53 — Identité formelle et identité narrative (fait le 2026-11-02)
@@ -1498,41 +1498,24 @@ Constats : lien réel mais minuscule (Mantel r = 0,03, p entre 0,008 et 0,014 se
 Rejeté : les lettres partagées (الاشتقاق الكبير, notion hors du document, testée par exploration) ne
 rapprochent pas les compagnons ; le nombre de formes ne dit rien de la largeur du champ.
 
-### Q54 — Coran ou langue : la comparaison hors Coran (fait le 2026-11-02)
-Répond à Q44. Décidé par Claude sur délégation de l'auteur (« tu prends tes décisions tout seul »).
-Code : `v2/coranpp2/langue.py` ; rapport v2, section 20 ; table `coran_et_langue.csv`. Corpus :
-`data/raw/openiti_controle/` (SOURCES.md, lot H).
+### Q54 — Comparaison hors Coran (faite puis retirée le 2026-11-02)
+Essai décidé par Claude sur délégation, pour répondre à Q44 : six ensembles de textes arabes, sur un niveau
+commun sans racines. **L'auteur a décidé : « on ne sort pas du Coran ».** Section du rapport, code, tests et
+textes sont retirés ; le code et les chiffres restent dans l'historique git (commit `4bd694b`). Aucun
+résultat de ce rapport n'est présenté comme propre au Coran.
 
-Choix faits :
-- Six ensembles : poésie antéislamique, poésie omeyyade, récit (ابن إسحاق), hadith (موطأ), prose
-  littéraire (ابن المقفع), prose rimée (الهمذاني، الحريري، الزمخشري). La prose rimée a été ajoutée
-  après coup, comme adversaire de ma propre hypothèse.
-- **Niveau commun** : texte sans signes, mots écrits, même fonction pour tous, y compris le Coran.
-  Seule la liste fermée des حروف vient de l'annotation. Pas de racines.
-- Unités : verset, vers, phrase ponctuée par l'éditeur. Unités distinctes ; citations du Coran
-  retirées (suite de 5 mots) ; échantillons de 50 000 mots, 5 tirages.
-- **Référence pour la place des changements : le même texte coupé en tronçons arbitraires de 14 mots**,
-  et non plus une case tirée au hasard.
+Reste du travail ce qui est interne au Coran : le contrôle par **tronçons arbitraires** (`windows.chunks_control`,
+rapport section 13), qui corrige un biais de méthode (une limite compte comme contexte commun), et le lien entre
+la rime des sourates et la place du changement (`recits.rhyme_dose`, section 14).
 
-Constats :
-- **Correction de ma méthode** : dans des tronçons arbitraires, les changements tombent déjà aux bords
-  (Coran : 36 à 41 % selon le tirage). Le bord compte comme contexte commun, ce qui l'avantage. Le « 44 %
-  contre 19 % » de la section 13 surestimait donc l'effet. Le sens reste : contre les tronçons, le Coran
-  donne fermeture environ +20 points, ouverture environ −15 (selon le tirage).
-- Pas propres au Coran : ordre figé de « X و Y » et hiérarchie sans cycle (toute la prose) ; champs
-  étroits (textes à formules) ; part commune faible des transformations (partout).
-- **Hypothèse rejetée** : « la clôture dominante est propre au Coran ». La prose rimée donne environ +50 et −1.
-  La clôture dominante accompagne la rime ; à l'intérieur du Coran, elle croît avec la régularité de la
-  rime des sourates (p ≈ 0,001).
-- Distingue le Coran parmi ces sept textes : la **combinaison** de la rime et des formules, et le
-  niveau de prévisibilité du dernier mot par l'avant-dernier. Statut : ملاحظ (sept textes seulement).
+### Q55 — La pause est-elle une vraie frontière ? (fait le 2026-11-02)
+Le document pose le مقطع comme unité d'analyse ; cela n'avait jamais été testé. Code : `v2/coranpp2/pause.py` ;
+rapport v2, section 19. Mêmes versets, mêmes mots, même distance : une vraie pause contre autant de coupures placées
+au hasard. À un mot de distance, l'association est de 0,40 à travers une pause, 0,85 à travers une fausse coupure,
+0,93 sans coupure ; l'écart baisse avec la distance et garde son sens jusqu'à 6 mots. Statut : مثبت إحصائيا.
+**Limite** : les pauses tombent souvent en fin de proposition ; le test ne sépare pas la syntaxe.
 
-**Décision de l'auteur (2026-11-02) : « on ne sort pas du Coran ».** Aucun autre travail hors Coran n'est
-prévu. Les contrôles restent internes (mélanges, tronçons arbitraires, sourates mises à part). La section
-20 du rapport et `data/raw/openiti_controle/` restent en place, en attente de sa décision.
-
-**Non testé** : exclusions, paradigmes, négation, racines proches (il faudrait des racines dans les
-textes de contrôle).
-**Limites** : la prose est postérieure au Coran et a pu en hériter ; la poésie antéislamique, seule
-antérieure, a trop peu de couples récurrents pour trancher, et son attribution est discutée ; les
-unités ne sont pas de même nature. « Seul des sept » ne veut pas dire unique.
+**Correction à Q52** : les lois de clôture des racines sont surtout portées par les formules répétées (voir
+`cloture.laws_without_formulas`) : 128 racines sur 377, puis 46 sur 307 sans suites communes de 6 formes, 23 sur
+257 sans suites de 5 formes, 0 sur 176 sans suites de 4 formes. Le test perd de la puissance en perdant des versets. Aucune racine n'a jamais une
+clôture plus dispersée. Carte des sourates : plus les versets sont longs, plus la clôture est un mot récurrent.

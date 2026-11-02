@@ -13,6 +13,11 @@ from coranpp2 import windows as W  # noqa: E402
 
 
 @pytest.fixture(scope="module")
+def u_all():
+    return C.load()
+
+
+@pytest.fixture(scope="module")
 def ve():
     u = C.load()
     u = u[~u.basmala]
@@ -63,3 +68,10 @@ def test_windows_need_shared_context(ve):
             assert w.common >= W.MIN_COMMON
             assert w.common >= 0.6 * max(w.a[1] - w.a[0], w.b[1] - w.b[0])
             assert w.n_ops <= W.MAX_OPS
+
+
+def test_arbitrary_chunks_remove_the_asymmetry(u_all):
+    c = W.chunks_control(u_all, P)
+    assert c["verses"]["close"] > 1.5 * c["verses"]["open"]
+    assert 0.7 < c["chunks"]["close"] / c["chunks"]["open"] < 1.4
+    assert c["d_close"] > 0 > c["d_open"]

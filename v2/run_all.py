@@ -302,7 +302,7 @@ def main():
     # --- order, operators, closing, identity (Q50–Q53) --------------------------------
     done = step("ordre, opérateurs, clôture, identité", log)
     import run_explorations as RX
-    ex = RX.compute(res["tradition"], res["windows"], u)
+    ex = RX.compute(res["tradition"], u)
     res.update(ex)
     RX.write_tables(ex)
     done()

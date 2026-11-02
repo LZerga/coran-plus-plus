@@ -1,6 +1,6 @@
 # SOURCES.md — Provenance des données
 
-Dernière mise à jour : 2026-11-02 (lot H : corpus de contrôle hors Coran).
+Dernière mise à jour : 2026-10-27 (lot G : trois ouvrages de متشابه القرآن).
 Règle : tout fichier de `data/raw/` est en lecture seule et figure ici avec URL, date,
 licence et SHA-256 (CLAUDE.md, règle 7). Le manifeste lu par le code est
 `data/sources.yaml` ; il contient les URL exactes et les empreintes de chaque fichier.
@@ -27,7 +27,6 @@ Retélécharger : `uv run python -m quran_harness sources fetch --accept-terms`
 | Dix dictionnaires classiques de D-25 (OpenITI 2025.1.9) | Extraits de l'archive, vérifiés | `data/raw/openiti/` | CC BY-NC-SA 4.0 |
 | Racines de لسان العرب (lisan345) | Téléchargé, vérifié | `data/raw/lisan345/` | **non déclarée** (accord de l'utilisateur) |
 | Trois ouvrages de متشابه القرآن (OpenITI 2025.1.9) | Extraits de l'archive, vérifiés | `data/raw/openiti/` | CC BY-NC-SA 4.0 |
-| Corpus de contrôle hors Coran, 36 ouvrages (OpenITI 2025.1.9) | Extraits de l'archive, vérifiés | `data/raw/openiti_controle/` | CC BY-NC-SA 4.0 |
 
 ## Comptages à la réception
 
@@ -304,60 +303,3 @@ Constats à la réception :
   numéros) : le découpage en entrées est large, voir `tradition.entries`.
 - Autre ouvrage disponible dans l'archive, non téléchargé : ابن جماعة، كشف المعاني في
   المتشابه من المثاني (`0733IbnJamacaBadrDinHamawi.KashfMacani.Shamela0001403-ara1`).
-
-## 10. Corpus de contrôle hors Coran — OpenITI (lot H)
-
-- **Notice** : même archive et même méthode que les lots F et G. Version marquée `PRIMARY_VERSION` 
-  sauf absence ; fiche `.yml` gardée. Empreintes dans `data/sources.yaml`.
-- **Licence** : CC BY-NC-SA 4.0.
-- **Téléchargé le** : 2026-11-02, sur décision de Claude (délégation de l'utilisateur :
-  « tu travailles et tu prends tes décisions tout seul »)  pour répondre à Q44.
-- **Usage** : `v2/coranpp2/langue.py` (lecture seule) ; rapport v2  section 20.
-- **Total** : 6 525 737 octets.
-
-| Groupe | Ouvrage | Fichier | Mots (notice) |
-|---|---|---|---|
-| Poésie antéislamique | ديوان أوس بن حجر | `0001AwsIbnHajar.Diwan.JK007502-ara1` | 5 743 |
-| Poésie antéislamique | ديوان علقمة الفحل | `0001CalqamaFahl.Diwan.JK007522-ara1` | 2 299 |
-| Poésie antéislamique | ديوان عمرو بن كلثوم | `0001CamrIbnKulthum.Diwan.JK007524-ara1` | 76 |
-| Poésie antéislamique | ديوان عمرو بن مالك | `0001CamrIbnMalik.Diwan.JK007525-ara1` | 1 607 |
-| Poésie antéislamique | ديوان عمرو بن قميئة | `0001CamrIbnQumaya.Diwan.JK007523-ara1` | 2 462 |
-| Poésie antéislamique | ديوان عنترة بن شداد | `0001CantaraIbnShaddad.Diwan.JK007526-ara1` | 18 366 |
-| Poésie antéislamique | ديوان عروة بن الورد | `0001CurwaIbnWard.Diwan.JK007521-ara1` | 2 623 |
-| Poésie antéislamique | ديوان حاجب بن حبيب | `0001HajibIbnMudallil.Diwan.JK007515-ara1` | 227 |
-| Poésie antéislamique | ديوان الحارث بن حلزة | `0001HarithIbnHilliza.Diwan.JK007505-ara1` | 1 767 |
-| Poésie antéislamique | ديوان حاتم الطائي | `0001HatimTai.Diwan.JK007514-ara1` | 4 152 |
-| Poésie antéislamique | ديوان امرؤ القيس | `0001ImruQaysIbnHujr.Diwan.JK007512-ara1` | 6 009 |
-| Poésie antéislamique | ديوان لقيط بن يعمر الإيادي | `0001LaqitIbnYacmur.Diwan.JK007528-ara1` | 688 |
-| Poésie antéislamique | ديوان مهلهل بن ربيعة | `0001MuhalhilIbnRabica.Diwan.JK007529-ara1` | 3 884 |
-| Poésie antéislamique | ديوان المثقب العبدي | `0001MuthaqqibCabdi.Diwan.JK007510-ara1` | 1 632 |
-| Poésie antéislamique | ديوان النابغة الذبياني | `0001NabighaDhubyani.Diwan.JK007511-ara1` | 7 618 |
-| Poésie antéislamique | ديوان قيس بن الخطيم | `0001QaysIbnKhatim.Diwan.JK007527-ara1` | 3 406 |
-| Poésie antéislamique | ديوان سلامة بن جندل | `0001SalamaIbnJandal.Diwan.JK007517-ara1` | 2 253 |
-| Poésie antéislamique | ديوان السموأل | `0001SamawalIbnCadiya.Diwan.JK007508-ara1` | 1 089 |
-| Poésie antéislamique | ديوان الشنفرى  :: ديوان الشنفرى | `0001Shanfara.Diwan.ShamAY0037893-ara1` | 2 164 |
-| Poésie antéislamique | ديوان السليك بن عمرو | `0001SulaykIbnSulaka.Diwan.JK007507-ara1` | 133 |
-| Poésie antéislamique | ديوان ثابت بن جابر | `0001TaabbataSharran.Diwan.JK007513-ara1` | 3 451 |
-| Poésie antéislamique | ديوان طرفة بن العبد | `0001TarafaIbnCabd.Diwan.JK007518-ara2` | 4 596 |
-| Poésie antéislamique | ديوان طفيل الغنوي | `0001TufaylGhanawi.Diwan.JK007519-ara1` | 4 354 |
-| Poésie antéislamique | ديوان زهير بن أبي سلمى | `0001ZuhayrIbnAbiSulma.Diwan.JK007516-ara1` | 4 894 |
-| Poésie antéislamique | ديوان الحادرة | `0005Hadira.Diwan.JK007504-ara1` | 990 |
-| Poésie antéislamique | ديوان الأعشى | `0007MaymunIbnQaysAcsha.Diwan.JK007503-ara1.completed` | 21 547 |
-| Poésie antéislamique | ديوان عامر بن الطفيل | `0011CamirIbnTufayl.Diwan.JK007520-ara1` | 3 880 |
-| Poésie omeyyade | ديوان الأخطل | `0090AkhtalShacir.Diwan.JK007544-ara1` | 24 207 |
-| Poésie omeyyade | ديوان جرير | `0110JarirShacir.Diwan.JK007549-ara1` | 57 778 |
-| Prose littéraire | كتاب الأدب الكبير | `0139IbnMuqaffac.AdabKabir.Shamela0007528BK2-ara2` | 9 504 |
-| Prose littéraire | كليلة ودمنة | `0139IbnMuqaffac.KalilaWaDimna.LAL2022011101-ara2` | 52 721 |
-| Récit | سيرة  ابن اسحاق | `0151IbnIshaq.Sira.Shamela0009862-ara2.mARkdown` | 70 453 |
-| Hadith | الموطأ | `0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.completed` | 245 646 |
-| Prose rimée | مقامات بديع الزمان الهمذاني | `0398BadicZamanHamadhani.Maqamat.JK009269-ara1.completed` | 20 751 |
-| Prose rimée | المقامات "شرح مقامات الحريري" :: مقامات  | `0516IbnCaliHariri.Maqamat.JK009202-ara1` | 48 202 |
-| Prose rimée | مقامات الزمخشري | `0538JarAllahZamakhshari.Maqamat.JK009308-ara1` | 13 816 |
-
-Constats à la réception :
-- `ديوان أبي طالب` est écarté : la notice le marque `GAL@pseudo-calid`. L'attribution de toute la poésie
-  antéislamique reste débattue ; la datation « 0001 » de la notice signifie seulement « avant l'islam ».
-- Le موطأ de cette édition contient une longue préface moderne et un index de transmetteurs en fin de
-  volume : seul le texte entre `2 - وقوت الصلاة` et `[التذكرة:` est lu.
-- Textes sans الشكل, ponctuation des éditeurs modernes : les unités de prose en dépendent.
-

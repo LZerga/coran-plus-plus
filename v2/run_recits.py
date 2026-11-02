@@ -27,7 +27,10 @@ SEED = 20261027
 def compute(windows: dict, tradition: dict, u=None) -> dict:
     u = C.load() if u is None else u
     cited = {tuple(p) for p in tradition["cited"]}
-    return RC.analyse(u, windows["rows"], cited, P, np.random.default_rng(SEED))
+    rng = np.random.default_rng(SEED)
+    rc = RC.analyse(u, windows["rows"], cited, P, rng)
+    rc["rhyme_dose"] = RC.rhyme_dose(windows["rows"], u, rng)
+    return rc
 
 
 def write_tables(rc: dict) -> None:
