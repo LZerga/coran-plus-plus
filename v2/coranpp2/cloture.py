@@ -399,7 +399,7 @@ def root_laws(units, rng, min_verses: int = 15, draws: int = 500, rows: list | N
         by_sura[r["sura"]].append(r["close"])
     roots = collections.defaultdict(list)
     for r in rows:
-        for k in r["body"]:
+        for k in sorted(r["body"]):      # sorted: the order of the draws must not depend on the session
             roots[k].append(r)
     out = []
     for k, vs in roots.items():

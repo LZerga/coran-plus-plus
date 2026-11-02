@@ -1487,7 +1487,7 @@ testés.
 
 **Suite du 2026-11-02, dans le Coran seul** (verset deviné à partir de tous les autres) : de 6,9 bits à 2,7
 avec les 3 unités d'avant ; la sourate seule n'apporte rien ; le dernier mot est prévu avec au moins une
-chance sur deux dans 49 % des versets. **Loi de clôture de la racine** : 128 racines sur 377 ferment sur
+chance sur deux dans 49 % des versets. **Loi de clôture de la racine** : 127 racines sur 377 ferment sur
 nettement moins de mots que des versets tirés au hasard dans les mêmes sourates, aucune sur davantage.
 
 ### Q53 — Identité formelle et identité narrative (fait le 2026-11-02)
@@ -1516,6 +1516,17 @@ au hasard. À un mot de distance, l'association est de 0,40 à travers une pause
 **Limite** : les pauses tombent souvent en fin de proposition ; le test ne sépare pas la syntaxe.
 
 **Correction à Q52** : les lois de clôture des racines sont surtout portées par les formules répétées (voir
-`cloture.laws_without_formulas`) : 128 racines sur 377, puis 46 sur 307 sans suites communes de 6 formes, 23 sur
+`cloture.laws_without_formulas`) : 127 racines sur 377, puis 49 sur 307 sans suites communes de 6 formes, 26 sur
 257 sans suites de 5 formes, 0 sur 176 sans suites de 4 formes. Le test perd de la puissance en perdant des versets. Aucune racine n'a jamais une
 clôture plus dispersée. Carte des sourates : plus les versets sont longs, plus la clôture est un mot récurrent.
+
+### Q56 — Les signes de pause ont-ils une force ? Éléments pour D-01 (fait le 2026-11-02)
+Code : `pause.scale` ; rapport v2, section 19. Hypothèse (la mienne) : l'effet suit l'échelle لا < صلى < ج < قلى < م.
+**Rejetée** : صلى, ج et قلى coupent autant (perte d'environ 0,14), لا au moins autant (0,21), م 0,21 sur 22 cas ; la fin de
+verset forme un niveau au-dessus (0,32). Les signes marquent une jointure, sans que leur force compte.
+**Pour D-01** (ouverte, à trancher par l'auteur) : c'est un argument pour le découpage souple. Rappel : le strict
+ne garde que م et قلى, le souple ajoute ج et صلى. v2 utilise déjà le souple par défaut.
+
+**Correction à Q55** : à même mot écrit après la frontière, l'écart passe de 0,48 à 0,35 à un mot de distance, de
+0,19 à 0,08 à deux mots, et n'est plus net à quatre. L'effet de la pause est réel surtout au contact ; le contrôle reste
+partiel (un même mot peut relier deux mots ou deux propositions).

@@ -1,5 +1,5 @@
 """Order and exclusions, transformation as an operator, what decides the closing, formal and
-narrative identity, the pause as a boundary (Q50–Q55): adds five keys to sorties/resultats.pkl (needs res["tradition"]);
+narrative identity, the pause as a boundary (Q50–Q56): adds five keys to sorties/resultats.pkl (needs res["tradition"]);
 then rebuild_report.py.
 
     .venv/Scripts/python.exe v2/run_explorations.py
@@ -7,6 +7,7 @@ then rebuild_report.py.
 
 from __future__ import annotations
 
+import hashlib
 import pickle
 import sys
 import time
@@ -40,6 +41,7 @@ def compute(tradition: dict, u=None) -> dict:
     out["cloture"]["without_formulas"] = K.laws_without_formulas(u, rng2)
     out["cloture"]["sura_map"] = K.sura_map(u, rng2)
     out["pause"] = PA.analyse(u, rng2)
+    out["pause"]["scale"] = PA.scale(u, rng2)
     return out
 
 
@@ -64,5 +66,9 @@ if __name__ == "__main__":
     ex = compute(res["tradition"])
     res.update(ex)
     write_tables(ex)
+    # every number must point at the code that made it (rule 6)
+    code = sorted((Path(__file__).parent / "coranpp2").glob("*.py"))
+    res["journal"]["code"] = hashlib.sha256(b"".join(f.read_bytes() for f in code)).hexdigest()[:12]
+    res["journal"]["date"] = time.strftime("%Y-%m-%d %H:%M")
     (OUT / "resultats.pkl").write_bytes(pickle.dumps(res))
     print(f"explorations : {time.time() - t:.0f} s")

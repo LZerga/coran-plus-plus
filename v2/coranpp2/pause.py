@@ -115,3 +115,145 @@ def analyse(units, rng, max_d: int = 6, draws: int = 200) -> dict:
              "z": float((real[d] - null[:, d].mean()) / (null[:, d].std() + 1e-9))} for d in range(max_d)]
     return {"verses": len(vs), "by_distance": rows, "gap": obs_all - float(nul_all.mean()), "observed": obs_all, "null": float(nul_all.mean()),
             "p": float((np.sum(nul_all <= obs_all) + 1) / (draws + 1))}
+
+
+# --- the scale of the pause marks, and the same place without a mark ---------------------------
+
+SCALE = ["sans signe", "la", "sala", "jaiz", "qala", "lazim", "fin de verset"]
+
+
+def _rows(units, max_d: int = 6):
+    """One row per pair of content units crossing a boundary: verse, distance, kind of boundary,
+    form written just after the boundary, association. A marked pair crosses exactly one sign and
+    no other; an unmarked pair crosses no sign at all, and counts once per boundary it spans."""
+    u = units[~units.basmala]
+    seen = set()
+    verses_, sets_ = [], []
+    for (s_, a), g in u.groupby(["sura", "aya"], sort=False):
+        forms = tuple(g.form)
+        keep = forms not in seen
+        seen.add(forms)
+        keys, marks, nexts = [], {}, {}
+        for r in g.itertuples(index=False):
+            if r.kind != "harf":
+                keys.append(r.root if isinstance(r.root, str) else "اسم:" + r.form)
+                if len(keys) >= 2 and len(keys) - 1 not in nexts:
+                    nexts[len(keys) - 1] = r.form
+            if isinstance(r.pause, str) and r.part != 1:
+                marks[len(keys)] = r.pause        # the boundary before content unit number len(keys)
+            elif len(keys) not in nexts and keys:
+                pass
+        # the form just after each boundary: first unit after the content unit before it
+        rows_ = list(g.itertuples(index=False))
+        c = 0
+        after = {}
+        for k, r in enumerate(rows_):
+            if r.kind != "harf":
+                c += 1
+                if k + 1 < len(rows_):
+                    after[c] = rows_[k + 1].form
+        sets_.append(set(keys))
+        verses_.append({"v": (int(s_), int(a)), "keys": keys, "marks": marks, "after": after, "keep": keep, "set": len(sets_) - 1})
+    occ, pair = _together(sets_)
+    n = len(sets_)
+
+    def lift(x, y, same_verse=True):
+        if x == y:
+            return None
+        k = (x, y) if x < y else (y, x)
+        d = 1 if same_verse else 0
+        ox, oy = occ[x] - d, occ[y] - d
+        if ox < 3 or oy < 3:
+            return None
+        return math.log2((pair[k] - d + 0.5) / (ox * oy / (n - d) + 0.5))
+
+    vi, ds, kinds, nx, vals = [], [], [], [], []
+    for iv, v in enumerate(verses_):
+        if not v["keep"]:
+            continue
+        ks, marks = v["keys"], v["marks"]
+        L = len(ks)
+        for i in range(L):
+            for j in range(i + 1, min(i + max_d + 1, L)):
+                crossed = [b for b in marks if i < b <= j]
+                if len(crossed) > 1:
+                    continue
+                val = lift(ks[i], ks[j])
+                if val is None:
+                    continue
+                if crossed:
+                    b = crossed[0]
+                    vi.append(iv); ds.append(j - i); kinds.append(marks[b]); nx.append(v["after"].get(b, "")); vals.append(val)
+                else:
+                    for b in range(i + 1, j + 1):
+                        vi.append(iv); ds.append(j - i); kinds.append("sans signe"); nx.append(v["after"].get(b, "")); vals.append(val)
+        # across the end of the verse, into the next verse of the sura
+        if iv + 1 < len(verses_) and verses_[iv + 1]["v"] == (v["v"][0], v["v"][1] + 1) and verses_[iv + 1]["keep"]:
+            nk = verses_[iv + 1]["keys"]
+            for i in range(max(L - max_d, 0), L):
+                if any(b > i for b in marks):
+                    continue
+                for j in range(len(nk)):
+                    d = (L - i) + j
+                    if d > max_d or any(b <= j for b in verses_[iv + 1]["marks"]):
+                        break
+                    val = lift(ks[i], nk[j], same_verse=False)
+                    if val is not None:
+                        vi.append(iv); ds.append(d); kinds.append("fin de verset"); nx.append(""); vals.append(val)
+    return np.array(vi), np.array(ds), np.array(kinds), np.array(nx), np.array(vals), len(verses_)
+
+
+def scale(units, rng, max_d: int = 6, boots: int = 300, boots_matched: int = 100) -> dict:
+    """Each kind of boundary against no sign at all, at the same distance: mean over distances
+    (each counts the same) of the difference, with a bootstrap on the verses. Then the same place:
+    a boundary followed by the same written form, with and without a sign."""
+    vi, ds, kinds, nx, vals, nv = _rows(units, max_d)
+    idx = {k: [np.where((kinds == k) & (ds == d))[0] for d in range(1, max_d + 1)] for k in SCALE}
+
+    def table(w):
+        return {k: np.array([np.average(vals[ix], weights=w[ix]) if len(ix) and w[ix].sum() > 0 else np.nan for ix in idx[k]]) for k in SCALE}
+
+    base = table(np.ones(len(vals)))
+    effect = {k: float(np.nanmean(base[k] - base["sans signe"])) for k in SCALE}
+    boot = {k: [] for k in SCALE}
+    for _ in range(boots):
+        wv = np.bincount(rng.integers(nv, size=nv), minlength=nv)
+        t = table(wv[vi].astype(float))
+        for k in SCALE:
+            boot[k].append(float(np.nanmean(t[k] - t["sans signe"])))
+    rows = [{"mark": k, "pairs": int((kinds == k).sum()), "by_d": [None if np.isnan(x) else float(x) for x in base[k]], "effect": effect[k],
+             "lo": float(np.nanpercentile(boot[k], 2.5)), "hi": float(np.nanpercentile(boot[k], 97.5))} for k in SCALE]
+    signs = ("sala", "jaiz", "qala", "lazim")
+    is_sign = np.isin(kinds, signs)
+    none = kinds == "sans signe"
+    matched = []
+    for d in range(1, 5):
+        md = ds == d
+        c = collections.Counter(nx[is_sign & md])
+        groups = []
+        for f, n_ in c.items():
+            if n_ < 10 or not f:
+                continue
+            a_ = np.where(is_sign & md & (nx == f))[0]
+            b_ = np.where(none & md & (nx == f))[0]
+            if len(b_) >= 10:
+                groups.append((f, a_, b_))
+
+        def diff(w):
+            tot, weight = 0.0, 0.0
+            for _, a_, b_ in groups:
+                wa, wb = w[a_].sum(), w[b_].sum()
+                if wa > 0 and wb > 0:
+                    tot += len(a_) * (np.average(vals[a_], weights=w[a_]) - np.average(vals[b_], weights=w[b_]))
+                    weight += len(a_)
+            return tot / weight if weight else float("nan")
+
+        bs = []
+        for _ in range(boots_matched):
+            wv = np.bincount(rng.integers(nv, size=nv), minlength=nv)
+            bs.append(diff(wv[vi].astype(float)))
+        matched.append({"d": d, "forms": len(groups), "pairs": int(sum(len(g[1]) for g in groups)),
+                        "raw": float(vals[is_sign & md].mean() - vals[none & md].mean()), "diff": float(diff(np.ones(len(vals)))),
+                        "lo": float(np.nanpercentile(bs, 2.5)), "hi": float(np.nanpercentile(bs, 97.5)),
+                        "top": [g[0] for g in sorted(groups, key=lambda g: -len(g[1]))[:6]]})
+    return {"rows": rows, "matched": matched}

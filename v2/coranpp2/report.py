@@ -366,8 +366,32 @@ def _pause(w, pa) -> None:
     w("</table></div>")
     a = rows[0]
     w(f"<p>À une distance d'un mot, l'association vaut {a['cross']:.2f} à travers une pause, {a['cross_null']:.2f} à travers une fausse coupure et {a['inside']:.2f} sans coupure : <b>franchir une pause la divise par deux</b>. "
-      f"L'écart diminue avec la distance mais reste de même sens jusqu'à 6 mots (permutation sur toutes les distances : p = {pa['p']:.3f}). <b>La pause délimite bien les associations</b> : le choix du {ar('مقطع')} comme unité reçoit ici une mesure. "
-      f"{status('مثبت إحصائيا')}</p><p class='note'>Limite : les pauses tombent souvent en fin de proposition. Une partie de l'effet vient donc de la syntaxe ; le test ne les sépare pas.</p>")
+      f"L'écart diminue avec la distance mais reste de même sens jusqu'à 6 mots (permutation sur toutes les distances : p = {pa['p']:.3f}). {status('مثبت إحصائيا')}</p>")
+    sc = pa.get("scale")
+    if not sc:
+        return
+    fr = {"la": "ne pas s'arrêter", "sala": "liaison préférable", "jaiz": "arrêt permis", "qala": "arrêt préférable", "lazim": "arrêt obligatoire", "fin de verset": "fin de verset"}
+    sign = {"la": "لا", "sala": "صلى", "jaiz": "ج", "qala": "قلى", "lazim": "م", "fin de verset": "—"}
+    rows_ = [r for r in sc["rows"] if r["mark"] != "sans signe"]
+    by = {r["mark"]: r for r in rows_}
+    w("<h3>Les signes ont-ils une force ? Non, mais la fin de verset en a une</h3>")
+    w("<p>Les signes de pause forment une échelle dans le texte, du plus faible au plus fort. Chaque frontière est comparée à l'absence de tout signe, à la même distance.</p>")
+    w(svg.hbars([{"label": fr[r["mark"]], "value": -r["effect"], "lo": -r["hi"], "hi": -r["lo"], "tip": f"{fr[r['mark']]} : {r['pairs']} paires"} for r in rows_], label_w=170, xmax=0.5))
+    w("<p class='note'>Perte d'association par rapport à l'absence de signe (moyenne sur 1 à 6 mots de distance), avec son intervalle à 95 % (tirage des versets).</p>")
+    w("<div class='scroll'><table><tr><th>Frontière</th><th>Signe</th><th>Paires</th><th>Perte</th></tr>")
+    for r in rows_:
+        w(f"<tr><td>{fr[r['mark']]}</td><td>{ar(sign[r['mark']])}</td><td>{num(r['pairs'])}</td><td>{-r['effect']:.2f} ({-r['hi']:.2f} à {-r['lo']:.2f})</td></tr>")
+    w("</table></div>")
+    w(f"<p><b>J'attendais une échelle ; il n'y en a pas.</b> {ar('صلى')}, {ar('ج')} et {ar('قلى')} coupent autant ({-by['sala']['effect']:.2f}, {-by['jaiz']['effect']:.2f}, {-by['qala']['effect']:.2f}), et même {ar('لا')}, qui demande de ne pas s'arrêter, coupe au moins autant. "
+      f"Les signes marquent une <b>jointure</b> du texte, quelle que soit la consigne de lecture qu'ils portent. Seule la <b>fin de verset</b> forme un niveau au-dessus ({-by['fin de verset']['effect']:.2f}). "
+      f"Pour la question ouverte D-01 (découpage strict ou souple), c'est un argument pour le découpage <b>souple</b> : {ar('صلى')} et {ar('ج')}, que le strict ignore, coupent autant que {ar('قلى')}. La décision reste celle de l'auteur. {status('مثبت إحصائيا')}</p>")
+    m = sc["matched"]
+    w("<h3>Que doit cet effet à la syntaxe ?</h3><p>Les pauses tombent souvent en fin de proposition. Pour m'en approcher sans grammaire, je compare des frontières suivies <b>du même mot écrit</b> (" + ar(" ، ".join(m[0]["top"][:4])) + "…), avec et sans signe.</p>")
+    w(svg.paired([(f"{x['d']} mot{'s' if x['d'] > 1 else ''}", -x["raw"], -x["diff"]) for x in m], pct=False,
+                 labels=("écart brut", "même mot écrit après la frontière")))
+    w(f"<p>L'écart baisse nettement : de {-m[0]['raw']:.2f} à <b>{-m[0]['diff']:.2f}</b> à un mot de distance, de {-m[1]['raw']:.2f} à {-m[1]['diff']:.2f} à deux mots, et il n'est plus net à quatre mots ({m[3]['lo']:.2f} à {m[3]['hi']:.2f}). "
+      f"<b>L'effet est donc réel surtout au contact</b> : deux mots voisins séparés par un signe restent bien moins liés que deux mots voisins non séparés, même devant le même mot. À plus grande distance, l'essentiel vient de la nature de la jointure. "
+      f"Ce contrôle reste partiel : un même mot, {ar('و')} par exemple, peut relier deux mots ou deux propositions. Le choix du {ar('مقطع')} comme unité reçoit donc un appui, à cette échelle-là. {status('مثبت إحصائيا')}</p>")
 
 
 def _ordre(w, o) -> None:
@@ -595,6 +619,7 @@ def _bilan(w, r) -> None:
         ("La clôture dépend de l'unité juste avant", f"+{e['bits'][('frame',)] - e['base']:.2f} bits", "tient"),
         ("La racine de la clôture revient du corps du verset", f"{pct(k['echo']['obs'], 1)} contre {pct(k['echo']['null'], 1)}", "tient"),
         ("Le corps du verset annonce la clôture", f"+{e['bits'][('body',)] - e['base']:.2f} bit", "modeste"),
+        ("Les signes de pause coupent selon leur force", "صلى، ج، قلى coupent autant, لا aussi", "rejetée"),
         ("Chaque racine a sa loi de clôture, hors formules répétées", f"{k['root_laws']['tighter']} racines, {k['without_formulas'][-1]['tighter']} sans les parallèles", "rejetée"),
         ("La rime décide la clôture", f"+{e['bits'][('rhyme',)] - e['base']:.2f} bit ; {pct(r['recits']['frame_end']['by_sura_pair']['diff_mean'])} contre {pct(r['recits']['frame_end']['by_sura_pair']['same_mean'])} (section 14)", "modeste"),
         ("Il existe un opérateur général pour l'inflexion", "petit, ne prédit pas les mots pleins", "modeste"),
@@ -694,12 +719,12 @@ def build(res: dict, path: Path) -> None:
           f"ne dépasse pas {pct(hi_)} (de {pct(lo_, 1)} à {pct(hi_)}). Dans un monde de pure règle, construit comme contrôle, elle serait bien plus haute. {status('مثبت إحصائيا')}</div>")
         w(f"<div class='card'><b>14. Ce qui décide la clôture</b>Sur {-kk['base']:.1f} bits à deviner, appris sur d'autres sourates : unité juste avant +{kk['bits'][('frame',)] - kk['base']:.2f}, "
           f"corps du verset +{kk['bits'][('body',)] - kk['base']:.2f}, rime +{kk['bits'][('rhyme',)] - kk['base']:.2f}. Il reste {-kk['bits'][fl]:.1f} bits inexpliqués. {status('مثبت إحصائيا')}</div>")
-        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Huit hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
+        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Neuf hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
           f"les exceptions au service de la rime… Voir le <a href='#bilan'>bilan</a>.</div>")
     if res.get("pause"):
         pa_ = res["pause"]["by_distance"][0]
         w(f"<div class='card'><b>16. La pause est une vraie frontière</b>À distance égale, deux mots séparés par une pause se retrouvent ensemble ailleurs bien moins que deux mots séparés par une coupure placée au hasard "
-          f"({pa_['cross']:.2f} contre {pa_['cross_null']:.2f} à un mot de distance). Le choix du {ar('مقطع')} comme unité reçoit une mesure. {status('مثبت إحصائيا')}</div>")
+          f"({pa_['cross']:.2f} contre {pa_['cross_null']:.2f} à un mot de distance). L'effet tient surtout au contact ; tous les signes coupent autant, seule la fin de verset coupe davantage. {status('مثبت إحصائيا')}</div>")
         lw = res["cloture"]
         w(f"<div class='card'><b>17. La loi de clôture passe par la formule</b>{lw['root_laws']['tighter']} racines sur {lw['root_laws']['roots']} ferment sur moins de mots qu'au hasard, aucune sur davantage. "
           f"Sans les versets parallèles, il n'en reste que {lw['without_formulas'][-1]['tighter']}. Ce qui ressemble à une règle de la racine passe par le {ar('التكرار')}. {status('مثبت إحصائيا')}</div>")

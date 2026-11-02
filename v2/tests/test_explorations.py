@@ -151,3 +151,15 @@ def test_pause_is_a_real_boundary(u):
     first = r["by_distance"][0]
     assert first["cross"] < first["cross_null"] < first["inside"] + 0.2
     assert first["cross"] < 0.7 * first["inside"]
+
+
+def test_scale_of_the_pause_marks(u):
+    from coranpp2 import pause as PA
+    r = PA.scale(u, np.random.default_rng(10), boots=5, boots_matched=3)
+    by = {x["mark"]: x for x in r["rows"]}
+    assert by["sans signe"]["effect"] == 0
+    assert by["fin de verset"]["effect"] < by["qala"]["effect"] < 0
+    assert abs(by["sala"]["effect"] - by["qala"]["effect"]) < 0.05
+    assert r["matched"][0]["diff"] < -0.2
+    assert r["matched"][0]["raw"] < r["matched"][0]["diff"]
+
