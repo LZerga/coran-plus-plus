@@ -490,7 +490,7 @@ def _cloture(w, k) -> None:
         w("<p class='note'>Bits de moins que des versets tirés au hasard dans les mêmes sourates.</p>")
         w("<div class='scroll'><table><tr><th>Racine dans le corps</th><th>Versets</th><th>Clôtures les plus fréquentes (fois)</th></tr>")
         for x in top:
-            w(f"<tr><td>{ar(x['root'])}</td><td>{x['verses']}</td><td>" + " ، ".join(f"{ar(a)} {n}" for a, n in x["top"]) + "</td></tr>")
+            w(f"<tr><td>{ar(x['root'])}</td><td>{x['verses']}</td><td dir='rtl'>" + " ، ".join(f"{ar(a)} ({n})" for a, n in x["top"]) + "</td></tr>")
         w("</table></div><p class='note'>Des listes, sans commentaire. Une part de ces lois vient de formules répétées. Table complète : <span class='pill'>lois_cloture_racines.csv</span>.</p>")
 
 
