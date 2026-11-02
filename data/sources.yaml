@@ -454,3 +454,651 @@ sources:
     size: 12128
     license: non déclarée (accord de l'utilisateur le 2026-10-18 ; citer Elmaz 2026)
     retrieved: 2026-10-18
+
+  - id: openiti-ctrl-0001awsibnhajar-diwan
+    path: data/raw/openiti_controle/0001AwsIbnHajar.Diwan.JK007502-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001AwsIbnHajar/0001AwsIbnHajar.Diwan/0001AwsIbnHajar.Diwan.JK007502-ara1
+    sha256: 50bb93f6cc78b88954f0bdace5426587463bcd004201b24308f59857dfa5dc8f
+    size: 57610
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001awsibnhajar-diwan-yml
+    path: data/raw/openiti_controle/0001AwsIbnHajar.Diwan.JK007502-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001AwsIbnHajar/0001AwsIbnHajar.Diwan/0001AwsIbnHajar.Diwan.JK007502-ara1.yml
+    sha256: d4a80f82302728da9e535b3ad79faae08f30d515e1898df17e99a252ad3350e5
+    size: 967
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001calqamafahl-diwan
+    path: data/raw/openiti_controle/0001CalqamaFahl.Diwan.JK007522-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CalqamaFahl/0001CalqamaFahl.Diwan/0001CalqamaFahl.Diwan.JK007522-ara1
+    sha256: b1d51220eac6643e9d3188261e8cf26fdac41a8ee3ce8482ef99739f209f215c
+    size: 24056
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001calqamafahl-diwan-yml
+    path: data/raw/openiti_controle/0001CalqamaFahl.Diwan.JK007522-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CalqamaFahl/0001CalqamaFahl.Diwan/0001CalqamaFahl.Diwan.JK007522-ara1.yml
+    sha256: ab756c07e3bfe34c911ac14788205d6202cf0b64d263b6a77ff75d8086cb1825
+    size: 1128
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001camribnkulthum-diwan
+    path: data/raw/openiti_controle/0001CamrIbnKulthum.Diwan.JK007524-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CamrIbnKulthum/0001CamrIbnKulthum.Diwan/0001CamrIbnKulthum.Diwan.JK007524-ara1
+    sha256: 16822f8afce7a718b65f6bd75787274cf80bd39422ae70546261da8f20a348a7
+    size: 1921
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001camribnkulthum-diwan-yml
+    path: data/raw/openiti_controle/0001CamrIbnKulthum.Diwan.JK007524-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CamrIbnKulthum/0001CamrIbnKulthum.Diwan/0001CamrIbnKulthum.Diwan.JK007524-ara1.yml
+    sha256: 61348472e2f06b46daf2de7071ca7294096d8bd6305221c40d71d76c645b851e
+    size: 799
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001camribnmalik-diwan
+    path: data/raw/openiti_controle/0001CamrIbnMalik.Diwan.JK007525-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CamrIbnMalik/0001CamrIbnMalik.Diwan/0001CamrIbnMalik.Diwan.JK007525-ara1
+    sha256: 9460a32f143e00b2c7ee37bc162682b19d3bc4488c558ac6ee6b4b629c5335cf
+    size: 16791
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001camribnmalik-diwan-yml
+    path: data/raw/openiti_controle/0001CamrIbnMalik.Diwan.JK007525-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CamrIbnMalik/0001CamrIbnMalik.Diwan/0001CamrIbnMalik.Diwan.JK007525-ara1.yml
+    sha256: b62ff538e34235f53fcb59da130608c056061bb69db6f4a4029547bb7e1b672e
+    size: 794
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001camribnqumaya-diwan
+    path: data/raw/openiti_controle/0001CamrIbnQumaya.Diwan.JK007523-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CamrIbnQumaya/0001CamrIbnQumaya.Diwan/0001CamrIbnQumaya.Diwan.JK007523-ara1
+    sha256: 5ad6b8144dddbb858ad88d26ab0320a78498eaa09aeaaa62e8a7be1c4d99f9b1
+    size: 25956
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001camribnqumaya-diwan-yml
+    path: data/raw/openiti_controle/0001CamrIbnQumaya.Diwan.JK007523-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CamrIbnQumaya/0001CamrIbnQumaya.Diwan/0001CamrIbnQumaya.Diwan.JK007523-ara1.yml
+    sha256: 2c6810dc2a24579d25dd9e9091966fba9ddacee563bd2fe316cd141181b021e7
+    size: 798
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001cantaraibnshaddad-diwan
+    path: data/raw/openiti_controle/0001CantaraIbnShaddad.Diwan.JK007526-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CantaraIbnShaddad/0001CantaraIbnShaddad.Diwan/0001CantaraIbnShaddad.Diwan.JK007526-ara1
+    sha256: 9ccb17e720229ba44978d50250804bab33a2514784d6fbc0aa7df6617140aae8
+    size: 183276
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001cantaraibnshaddad-diwan-yml
+    path: data/raw/openiti_controle/0001CantaraIbnShaddad.Diwan.JK007526-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CantaraIbnShaddad/0001CantaraIbnShaddad.Diwan/0001CantaraIbnShaddad.Diwan.JK007526-ara1.yml
+    sha256: b5aec5a5e733545c0c1e597c3dbe4919e19eb0ec6175bdcdc1955ea860647850
+    size: 816
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001curwaibnward-diwan
+    path: data/raw/openiti_controle/0001CurwaIbnWard.Diwan.JK007521-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1
+    sha256: 4f3cab4a6059f229da032cfe8869efae90c521a5412dfaf6c6654c7ee2400762
+    size: 27499
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001curwaibnward-diwan-yml
+    path: data/raw/openiti_controle/0001CurwaIbnWard.Diwan.JK007521-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1.yml
+    sha256: 12f86413221022cad76bcd9a7c32485a7667b791bd42b72a4f91f341ec43b9a2
+    size: 795
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001hajibibnmudallil-diwan
+    path: data/raw/openiti_controle/0001HajibIbnMudallil.Diwan.JK007515-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001HajibIbnMudallil/0001HajibIbnMudallil.Diwan/0001HajibIbnMudallil.Diwan.JK007515-ara1
+    sha256: c171a940f31ce66c8ddf30b7b51bcfe71cef84c0bcb4cf3480113751774d3305
+    size: 3420
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001hajibibnmudallil-diwan-yml
+    path: data/raw/openiti_controle/0001HajibIbnMudallil.Diwan.JK007515-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001HajibIbnMudallil/0001HajibIbnMudallil.Diwan/0001HajibIbnMudallil.Diwan.JK007515-ara1.yml
+    sha256: 78d700c07e10c96fa3da37cc43f69430898b941082b163647ade27687e9d3279
+    size: 808
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001harithibnhilliza-diwan
+    path: data/raw/openiti_controle/0001HarithIbnHilliza.Diwan.JK007505-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001HarithIbnHilliza/0001HarithIbnHilliza.Diwan/0001HarithIbnHilliza.Diwan.JK007505-ara1
+    sha256: 929f39187406be946b484522b9d99f6669729e7bab38d547cac18ac1ad950d74
+    size: 18264
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001harithibnhilliza-diwan-yml
+    path: data/raw/openiti_controle/0001HarithIbnHilliza.Diwan.JK007505-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001HarithIbnHilliza/0001HarithIbnHilliza.Diwan/0001HarithIbnHilliza.Diwan.JK007505-ara1.yml
+    sha256: d63a02ef3992c6605c07fa292eef31840958c67fbef421c57714807be189e4ac
+    size: 810
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001hatimtai-diwan
+    path: data/raw/openiti_controle/0001HatimTai.Diwan.JK007514-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001HatimTai/0001HatimTai.Diwan/0001HatimTai.Diwan.JK007514-ara1
+    sha256: 35b7af350dcfa1a97cfc8134b00468c1463383d3c898b46529a014b46df40f87
+    size: 43822
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001hatimtai-diwan-yml
+    path: data/raw/openiti_controle/0001HatimTai.Diwan.JK007514-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001HatimTai/0001HatimTai.Diwan/0001HatimTai.Diwan.JK007514-ara1.yml
+    sha256: 5c4989d5423f8debe1906af441ac1de3724724172fc8aabdcda35a27944313f1
+    size: 779
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001imruqaysibnhujr-diwan
+    path: data/raw/openiti_controle/0001ImruQaysIbnHujr.Diwan.JK007512-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001ImruQaysIbnHujr/0001ImruQaysIbnHujr.Diwan/0001ImruQaysIbnHujr.Diwan.JK007512-ara1
+    sha256: 7236a43a2309e92f556f6347d3b2279100eab606405563b2f07e9c54d1bd04d7
+    size: 60731
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001imruqaysibnhujr-diwan-yml
+    path: data/raw/openiti_controle/0001ImruQaysIbnHujr.Diwan.JK007512-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001ImruQaysIbnHujr/0001ImruQaysIbnHujr.Diwan/0001ImruQaysIbnHujr.Diwan.JK007512-ara1.yml
+    sha256: b3dda36ee841b8452ee22ae9fc92ec1abdb90e62c626b0be76330ed564e90086
+    size: 807
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001laqitibnyacmur-diwan
+    path: data/raw/openiti_controle/0001LaqitIbnYacmur.Diwan.JK007528-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001LaqitIbnYacmur/0001LaqitIbnYacmur.Diwan/0001LaqitIbnYacmur.Diwan.JK007528-ara1
+    sha256: e8b1d48c3e09ccf5f2c180161083dc3fa627fb360b487c4d86409bcbb18f669f
+    size: 7961
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001laqitibnyacmur-diwan-yml
+    path: data/raw/openiti_controle/0001LaqitIbnYacmur.Diwan.JK007528-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001LaqitIbnYacmur/0001LaqitIbnYacmur.Diwan/0001LaqitIbnYacmur.Diwan.JK007528-ara1.yml
+    sha256: b50264a46462d871e0e3a7fd5e1018f46e285a27cdd93f93bbd2bb6ba1e63378
+    size: 801
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001muhalhilibnrabica-diwan
+    path: data/raw/openiti_controle/0001MuhalhilIbnRabica.Diwan.JK007529-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1
+    sha256: 5117cb62da1ff6eb7d2157001dd1b06af80c37cf0036bdf8e915cd182fc6cba3
+    size: 37991
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001muhalhilibnrabica-diwan-yml
+    path: data/raw/openiti_controle/0001MuhalhilIbnRabica.Diwan.JK007529-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1.yml
+    sha256: c86f19044059d07e104089b6d57eab5913b6aa1457731e94575b34172afd712b
+    size: 815
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001muthaqqibcabdi-diwan
+    path: data/raw/openiti_controle/0001MuthaqqibCabdi.Diwan.JK007510-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1
+    sha256: 68c8d44640da350076be2fde70128130eb56b2d7fc90bab3f8fcdee95bc75865
+    size: 17731
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001muthaqqibcabdi-diwan-yml
+    path: data/raw/openiti_controle/0001MuthaqqibCabdi.Diwan.JK007510-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1.yml
+    sha256: aa0553a8dc2ffbf3be964a6159f668608246785850cef1e24b7195836189c321
+    size: 802
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001nabighadhubyani-diwan
+    path: data/raw/openiti_controle/0001NabighaDhubyani.Diwan.JK007511-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001NabighaDhubyani/0001NabighaDhubyani.Diwan/0001NabighaDhubyani.Diwan.JK007511-ara1
+    sha256: 8c3ddf06368369be35d619d9d11b4a56d16e620171bf8953666d824f04535445
+    size: 79084
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001nabighadhubyani-diwan-yml
+    path: data/raw/openiti_controle/0001NabighaDhubyani.Diwan.JK007511-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001NabighaDhubyani/0001NabighaDhubyani.Diwan/0001NabighaDhubyani.Diwan.JK007511-ara1.yml
+    sha256: 4bc38ca401540d15573ac2708a92ea974e2afba315ac6bbd74a0e13d9092712f
+    size: 807
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001qaysibnkhatim-diwan
+    path: data/raw/openiti_controle/0001QaysIbnKhatim.Diwan.JK007527-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001QaysIbnKhatim/0001QaysIbnKhatim.Diwan/0001QaysIbnKhatim.Diwan.JK007527-ara1
+    sha256: 5282f6feb803e56f83eaf81268b989dc301ae6e9cfdef7fc0b5feb7e66d27183
+    size: 35265
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001qaysibnkhatim-diwan-yml
+    path: data/raw/openiti_controle/0001QaysIbnKhatim.Diwan.JK007527-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001QaysIbnKhatim/0001QaysIbnKhatim.Diwan/0001QaysIbnKhatim.Diwan.JK007527-ara1.yml
+    sha256: 1cbbe2d6a90f13efc35f0fb849b6ca01ee4ea97a1ab655a33b6d36760074f8ac
+    size: 799
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001salamaibnjandal-diwan
+    path: data/raw/openiti_controle/0001SalamaIbnJandal.Diwan.JK007517-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001SalamaIbnJandal/0001SalamaIbnJandal.Diwan/0001SalamaIbnJandal.Diwan.JK007517-ara1
+    sha256: 6021a855aed24283a57ccd5938cf3f4aa2cab8e20890e7c075b0b90aaa75995d
+    size: 24417
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001salamaibnjandal-diwan-yml
+    path: data/raw/openiti_controle/0001SalamaIbnJandal.Diwan.JK007517-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001SalamaIbnJandal/0001SalamaIbnJandal.Diwan/0001SalamaIbnJandal.Diwan.JK007517-ara1.yml
+    sha256: 5d3a79a435ddf8b82c76c0a16d396120e393cf2cfdb7d2b79cacb8d65511a50d
+    size: 806
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001samawalibncadiya-diwan
+    path: data/raw/openiti_controle/0001SamawalIbnCadiya.Diwan.JK007508-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1
+    sha256: bbaaeea8f44b789ac5e244421ca6a26b0437ea1355beafd426081170d002944b
+    size: 11390
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001samawalibncadiya-diwan-yml
+    path: data/raw/openiti_controle/0001SamawalIbnCadiya.Diwan.JK007508-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1.yml
+    sha256: efbc28151e2fed40ff517ad26bcd364d006623e93fbef09e7d92f041baa0b66c
+    size: 810
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001shanfara-diwan
+    path: data/raw/openiti_controle/0001Shanfara.Diwan.ShamAY0037893-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.ShamAY0037893-ara1
+    sha256: 15b8e1f679b852003ac7b84dd073eef4572bae8bd5203d27dc61fab89c27a57f
+    size: 23721
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001shanfara-diwan-yml
+    path: data/raw/openiti_controle/0001Shanfara.Diwan.ShamAY0037893-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.ShamAY0037893-ara1.yml
+    sha256: a2627c72b8f55fa9843dcc5e0a69af4ff0fdfa147e20050226898d9d52eb32fb
+    size: 788
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001sulaykibnsulaka-diwan
+    path: data/raw/openiti_controle/0001SulaykIbnSulaka.Diwan.JK007507-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001SulaykIbnSulaka/0001SulaykIbnSulaka.Diwan/0001SulaykIbnSulaka.Diwan.JK007507-ara1
+    sha256: 73e13d7e8a4ba25f1c35a16935f33c4f1f4ef71ec2a85da2d1fad7d00ec63df2
+    size: 2588
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001sulaykibnsulaka-diwan-yml
+    path: data/raw/openiti_controle/0001SulaykIbnSulaka.Diwan.JK007507-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001SulaykIbnSulaka/0001SulaykIbnSulaka.Diwan/0001SulaykIbnSulaka.Diwan.JK007507-ara1.yml
+    sha256: 888a196877350becb8595f823b6fc1a6c1acd321bf6820bc87ccad879606358d
+    size: 804
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001taabbatasharran-diwan
+    path: data/raw/openiti_controle/0001TaabbataSharran.Diwan.JK007513-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001TaabbataSharran/0001TaabbataSharran.Diwan/0001TaabbataSharran.Diwan.JK007513-ara1
+    sha256: 3abf2d824269c6c779b28d29377765f2ec8617e93db014461f7af23550cd979e
+    size: 34469
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001taabbatasharran-diwan-yml
+    path: data/raw/openiti_controle/0001TaabbataSharran.Diwan.JK007513-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001TaabbataSharran/0001TaabbataSharran.Diwan/0001TaabbataSharran.Diwan.JK007513-ara1.yml
+    sha256: 80fdc3634bd009ddcd7223c89780fc4670db3a9fd3da348a14995942b385aa4a
+    size: 807
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001tarafaibncabd-diwan
+    path: data/raw/openiti_controle/0001TarafaIbnCabd.Diwan.JK007518-ara2
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001TarafaIbnCabd/0001TarafaIbnCabd.Diwan/0001TarafaIbnCabd.Diwan.JK007518-ara2
+    sha256: bde2655e74a09670c78decab34573e2913f2ba9e90b04438fc65410a49aedf38
+    size: 47045
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001tarafaibncabd-diwan-yml
+    path: data/raw/openiti_controle/0001TarafaIbnCabd.Diwan.JK007518-ara2.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001TarafaIbnCabd/0001TarafaIbnCabd.Diwan/0001TarafaIbnCabd.Diwan.JK007518-ara2.yml
+    sha256: afd2f66dad458f42dc7e57e51c81acf25752645736de235e3018fee914eaa846
+    size: 799
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001tufaylghanawi-diwan
+    path: data/raw/openiti_controle/0001TufaylGhanawi.Diwan.JK007519-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001TufaylGhanawi/0001TufaylGhanawi.Diwan/0001TufaylGhanawi.Diwan.JK007519-ara1
+    sha256: da5866b958ddd19f73e9cbcd369c810af8f7cc15555babfa29b1b554e4ad4518
+    size: 43460
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001tufaylghanawi-diwan-yml
+    path: data/raw/openiti_controle/0001TufaylGhanawi.Diwan.JK007519-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001TufaylGhanawi/0001TufaylGhanawi.Diwan/0001TufaylGhanawi.Diwan.JK007519-ara1.yml
+    sha256: 11b315fb60042cd9291279b1ee343608cad55441cea7b7fbd20662a55a59c212
+    size: 799
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001zuhayribnabisulma-diwan
+    path: data/raw/openiti_controle/0001ZuhayrIbnAbiSulma.Diwan.JK007516-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001ZuhayrIbnAbiSulma/0001ZuhayrIbnAbiSulma.Diwan/0001ZuhayrIbnAbiSulma.Diwan.JK007516-ara1
+    sha256: fd85ac078ca57ecd83eeb288e94be54dc80b56bf01a4e151ad904e6a170ccf6f
+    size: 50602
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0001zuhayribnabisulma-diwan-yml
+    path: data/raw/openiti_controle/0001ZuhayrIbnAbiSulma.Diwan.JK007516-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0001ZuhayrIbnAbiSulma/0001ZuhayrIbnAbiSulma.Diwan/0001ZuhayrIbnAbiSulma.Diwan.JK007516-ara1.yml
+    sha256: 82e0ca6adea3404b11db58f9fa561ddca3feb13658fa6036f69e05dced151b55
+    size: 815
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0005hadira-diwan
+    path: data/raw/openiti_controle/0005Hadira.Diwan.JK007504-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0005Hadira/0005Hadira.Diwan/0005Hadira.Diwan.JK007504-ara1
+    sha256: ad4200cec54b014bf87cec6fefb1f8b14961d8ea6a227a318a42cd794676a738
+    size: 10934
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0005hadira-diwan-yml
+    path: data/raw/openiti_controle/0005Hadira.Diwan.JK007504-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0005Hadira/0005Hadira.Diwan/0005Hadira.Diwan.JK007504-ara1.yml
+    sha256: 20e80371e0521151089d8dd248c1cb1ebf79c8df0d8b5caefe2e844482982aa0
+    size: 769
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0007maymunibnqaysacsha-diwan
+    path: data/raw/openiti_controle/0007MaymunIbnQaysAcsha.Diwan.JK007503-ara1.completed
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0007MaymunIbnQaysAcsha/0007MaymunIbnQaysAcsha.Diwan/0007MaymunIbnQaysAcsha.Diwan.JK007503-ara1.completed
+    sha256: 9c16c59dcd1d3733207c06890b859141de2a79dbc987e3b5e9c3f33b1a0947ca
+    size: 217458
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0007maymunibnqaysacsha-diwan-yml
+    path: data/raw/openiti_controle/0007MaymunIbnQaysAcsha.Diwan.JK007503-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0007MaymunIbnQaysAcsha/0007MaymunIbnQaysAcsha.Diwan/0007MaymunIbnQaysAcsha.Diwan.JK007503-ara1.yml
+    sha256: 28e6e4e11ea972350ff6c93c737b3a9815ce241444368d21b12248f52540a85f
+    size: 911
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0011camiribntufayl-diwan
+    path: data/raw/openiti_controle/0011CamirIbnTufayl.Diwan.JK007520-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1
+    sha256: 5e5191a36f4e1c299d3f48d75c6e4315bc5e514a2e4032918712cb6c2dddc59b
+    size: 39638
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0011camiribntufayl-diwan-yml
+    path: data/raw/openiti_controle/0011CamirIbnTufayl.Diwan.JK007520-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1.yml
+    sha256: 7578d420d0f82f2cdd5337384371ee49213c3b8d0374c4585d7a91ebdadb7db0
+    size: 803
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0090akhtalshacir-diwan
+    path: data/raw/openiti_controle/0090AkhtalShacir.Diwan.JK007544-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0090AkhtalShacir/0090AkhtalShacir.Diwan/0090AkhtalShacir.Diwan.JK007544-ara1
+    sha256: 9d79be0df9cdf30124632fb4c498a64008319ac598e567e0eb3af538060c9794
+    size: 245940
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0090akhtalshacir-diwan-yml
+    path: data/raw/openiti_controle/0090AkhtalShacir.Diwan.JK007544-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0090AkhtalShacir/0090AkhtalShacir.Diwan/0090AkhtalShacir.Diwan.JK007544-ara1.yml
+    sha256: 771f2218208a12974c41cbed6834b5aac17fd03ad2edc5b131760f10b4be8c67
+    size: 796
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0110jarirshacir-diwan
+    path: data/raw/openiti_controle/0110JarirShacir.Diwan.JK007549-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0110JarirShacir/0110JarirShacir.Diwan/0110JarirShacir.Diwan.JK007549-ara1
+    sha256: 92a624f094c5dd14f2a84c0416e4398b4a4aa94ebda85909b5ff7d14a3030c34
+    size: 566892
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0110jarirshacir-diwan-yml
+    path: data/raw/openiti_controle/0110JarirShacir.Diwan.JK007549-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0110JarirShacir/0110JarirShacir.Diwan/0110JarirShacir.Diwan.JK007549-ara1.yml
+    sha256: a03f15f4c71098eca86553e015301848484ac3ed40cfa7f06a7f67bf885d47be
+    size: 793
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0139ibnmuqaffac-adabkabir
+    path: data/raw/openiti_controle/0139IbnMuqaffac.AdabKabir.Shamela0007528BK2-ara2
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0139IbnMuqaffac/0139IbnMuqaffac.AdabKabir/0139IbnMuqaffac.AdabKabir.Shamela0007528BK2-ara2
+    sha256: e2250389dd769e42a9582de36f1a3ee0e88d77fec35016ddf4aef688fc95b07c
+    size: 94671
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0139ibnmuqaffac-adabkabir-yml
+    path: data/raw/openiti_controle/0139IbnMuqaffac.AdabKabir.Shamela0007528BK2-ara2.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0139IbnMuqaffac/0139IbnMuqaffac.AdabKabir/0139IbnMuqaffac.AdabKabir.Shamela0007528BK2-ara2.yml
+    sha256: 9341a2c44c901d20bdc7153f410ba680f5338e40787854e8415b2af5d64a09bf
+    size: 665
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0139ibnmuqaffac-kalilawadimna
+    path: data/raw/openiti_controle/0139IbnMuqaffac.KalilaWaDimna.LAL2022011101-ara2
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0139IbnMuqaffac/0139IbnMuqaffac.KalilaWaDimna/0139IbnMuqaffac.KalilaWaDimna.LAL2022011101-ara2
+    sha256: 21320c5cc5b939e73bc0e5b336e7685c4809bcea94dc757ce0a1a9b6aee941a4
+    size: 512992
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0139ibnmuqaffac-kalilawadimna-yml
+    path: data/raw/openiti_controle/0139IbnMuqaffac.KalilaWaDimna.LAL2022011101-ara2.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0139IbnMuqaffac/0139IbnMuqaffac.KalilaWaDimna/0139IbnMuqaffac.KalilaWaDimna.LAL2022011101-ara2.yml
+    sha256: 8317900fb758b7fd57121a2ed3d39de8be66b30ad6afa584ced55e826b528842
+    size: 1655
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0151ibnishaq-sira
+    path: data/raw/openiti_controle/0151IbnIshaq.Sira.Shamela0009862-ara2.mARkdown
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0151IbnIshaq/0151IbnIshaq.Sira/0151IbnIshaq.Sira.Shamela0009862-ara2.mARkdown
+    sha256: 19bc6dfe0bfbc9ab1ce01ad7d0c4097bb006aad25941eca1bed086a8427ac3a1
+    size: 659564
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0151ibnishaq-sira-yml
+    path: data/raw/openiti_controle/0151IbnIshaq.Sira.Shamela0009862-ara2.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0151IbnIshaq/0151IbnIshaq.Sira/0151IbnIshaq.Sira.Shamela0009862-ara2.yml
+    sha256: 2d2758f9d0efbc8696533ca5e11498e5e5d56e78660b09e6ff5b32b5f1757b1c
+    size: 1021
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0179malikibnanas-muwatta
+    path: data/raw/openiti_controle/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.completed
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.completed
+    sha256: 1304b951c657f5f69b66051fd9d60be0faafed9d47a9c49da650c7ae629ca34b
+    size: 2400174
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0179malikibnanas-muwatta-yml
+    path: data/raw/openiti_controle/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.yml
+    sha256: 30d3c265596fce9fc8aedbdb9b5982f0ba216687bc01cf6fd38f7b8ce5718078
+    size: 630
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0398badiczamanhamadhani-maqamat
+    path: data/raw/openiti_controle/0398BadicZamanHamadhani.Maqamat.JK009269-ara1.completed
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0398BadicZamanHamadhani/0398BadicZamanHamadhani.Maqamat/0398BadicZamanHamadhani.Maqamat.JK009269-ara1.completed
+    sha256: 90f829a9f7e249aedc1bb3a5df7827e54682d3e1b91fed8c437e538b9c91ef3d
+    size: 220424
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0398badiczamanhamadhani-maqamat-yml
+    path: data/raw/openiti_controle/0398BadicZamanHamadhani.Maqamat.JK009269-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0398BadicZamanHamadhani/0398BadicZamanHamadhani.Maqamat/0398BadicZamanHamadhani.Maqamat.JK009269-ara1.yml
+    sha256: fabd3bd9e7c4cfe2d303449ac441fd9d66830cd8d14018b902e005954d726dcf
+    size: 1314
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0516ibncalihariri-maqamat
+    path: data/raw/openiti_controle/0516IbnCaliHariri.Maqamat.JK009202-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0516IbnCaliHariri/0516IbnCaliHariri.Maqamat/0516IbnCaliHariri.Maqamat.JK009202-ara1
+    sha256: 7d6e3a89d9baf10b27883dc8558258168138c7ff1815471de86156f4d030f173
+    size: 503391
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0516ibncalihariri-maqamat-yml
+    path: data/raw/openiti_controle/0516IbnCaliHariri.Maqamat.JK009202-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0516IbnCaliHariri/0516IbnCaliHariri.Maqamat/0516IbnCaliHariri.Maqamat.JK009202-ara1.yml
+    sha256: 600f2dc198079adb77d0a4bc569c7140d0b4883f6c15c30762c2f6c642879fff
+    size: 807
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0538jarallahzamakhshari-maqamat
+    path: data/raw/openiti_controle/0538JarAllahZamakhshari.Maqamat.JK009308-ara1
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0538JarAllahZamakhshari/0538JarAllahZamakhshari.Maqamat/0538JarAllahZamakhshari.Maqamat.JK009308-ara1
+    sha256: dc0bfddc001537471b5a9b4f986a6479e09d0be43ab0297f60f83a93c65d3201
+    size: 143842
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02
+
+  - id: openiti-ctrl-0538jarallahzamakhshari-maqamat-yml
+    path: data/raw/openiti_controle/0538JarAllahZamakhshari.Maqamat.JK009308-ara1.yml
+    url: https://zenodo.org/records/17767721/files/OpenITI_data_2025-1-9.zip?download=1
+    archive_member: 0538JarAllahZamakhshari/0538JarAllahZamakhshari.Maqamat/0538JarAllahZamakhshari.Maqamat.JK009308-ara1.yml
+    sha256: 5b9573751a5c26fd2c22d17cf20de92cede135b98b7a136cf46395f0b2ccc5fc
+    size: 830
+    license: CC BY-NC-SA 4.0 (OpenITI 2025.1.9, DOI 10.5281/zenodo.17767721)
+    retrieved: 2026-11-02

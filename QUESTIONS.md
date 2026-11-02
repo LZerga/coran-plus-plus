@@ -1351,6 +1351,7 @@ Tous les contrôles comparent le Coran à lui-même mélangé. « Plus étroit q
 pas dire « propre au Coran » : une partie des régularités vient de la langue (تعدية : قدير على،
 عليم ب). Séparer règle de la langue et choix du texte demande un corpus arabe ancien hors Coran,
 sous licence claire. **Défaut** : aucun résultat n'est présenté comme propre au Coran.
+**Réglée en partie par Q54 (2026-11-02)** : comparaison à six ensembles de textes, sans racines.
 
 ### Q45 — Confrontation avec la tradition des متشابهات (faite le 2026-10-27)
 Les trois ouvrages (الإسكافي، الكرماني، ابن الزبير) sont téléchargés depuis OpenITI 2025.1.9
@@ -1491,3 +1492,38 @@ utilise les catégories du الصرف, comme le niveau 0, dans la couche d'analy
 Constats : lien réel mais minuscule (Mantel r = 0,03, p entre 0,008 et 0,014 selon le tirage, fréquence retirée).
 Rejeté : les lettres partagées (الاشتقاق الكبير, notion hors du document, testée par exploration) ne
 rapprochent pas les compagnons ; le nombre de formes ne dit rien de la largeur du champ.
+
+### Q54 — Coran ou langue : la comparaison hors Coran (fait le 2026-11-02)
+Répond à Q44. Décidé par Claude sur délégation de l'auteur (« tu prends tes décisions tout seul »).
+Code : `v2/coranpp2/langue.py` ; rapport v2, section 20 ; table `coran_et_langue.csv`. Corpus :
+`data/raw/openiti_controle/` (SOURCES.md, lot H).
+
+Choix faits :
+- Six ensembles : poésie antéislamique, poésie omeyyade, récit (ابن إسحاق), hadith (موطأ), prose
+  littéraire (ابن المقفع), prose rimée (الهمذاني، الحريري، الزمخشري). La prose rimée a été ajoutée
+  après coup, comme adversaire de ma propre hypothèse.
+- **Niveau commun** : texte sans signes, mots écrits, même fonction pour tous, y compris le Coran.
+  Seule la liste fermée des حروف vient de l'annotation. Pas de racines.
+- Unités : verset, vers, phrase ponctuée par l'éditeur. Unités distinctes ; citations du Coran
+  retirées (suite de 5 mots) ; échantillons de 50 000 mots, 5 tirages.
+- **Référence pour la place des changements : le même texte coupé en tronçons arbitraires de 14 mots**,
+  et non plus une case tirée au hasard.
+
+Constats :
+- **Correction de ma méthode** : dans des tronçons arbitraires, les changements tombent déjà aux bords
+  (Coran : 36 à 41 % selon le tirage). Le bord compte comme contexte commun, ce qui l'avantage. Le « 44 %
+  contre 19 % » de la section 13 surestimait donc l'effet. Le sens reste : contre les tronçons, le Coran
+  donne fermeture environ +20 points, ouverture environ −15 (selon le tirage).
+- Pas propres au Coran : ordre figé de « X و Y » et hiérarchie sans cycle (toute la prose) ; champs
+  étroits (textes à formules) ; part commune faible des transformations (partout).
+- **Hypothèse rejetée** : « la clôture dominante est propre au Coran ». La prose rimée donne environ +50 et −1.
+  La clôture dominante accompagne la rime ; à l'intérieur du Coran, elle croît avec la régularité de la
+  rime des sourates (p ≈ 0,001).
+- Distingue le Coran parmi ces sept textes : la **combinaison** de la rime et des formules, et le
+  niveau de prévisibilité du dernier mot par l'avant-dernier. Statut : ملاحظ (sept textes seulement).
+
+**Non testé** : exclusions, paradigmes, négation, racines proches (il faudrait des racines dans les
+textes de contrôle).
+**Limites** : la prose est postérieure au Coran et a pu en hériter ; la poésie antéislamique, seule
+antérieure, a trop peu de couples récurrents pour trancher, et son attribution est discutée ; les
+unités ne sont pas de même nature. « Seul des sept » ne veut pas dire unique.

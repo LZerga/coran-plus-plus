@@ -292,7 +292,7 @@ def composition(prof: dict, rng, n_boot: int = 500) -> dict:
             "null": null, "ci": (float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5)))}
 
 
-def own_vs_common(prof: dict, rng, min_roots: int = 12, splits: int = 40, which: int = 1, world_of_rule: bool = False) -> list[dict]:
+def own_vs_common(prof: dict, rng, min_roots: int = 12, splits: int = 40, which: int = 1, world_of_rule: bool = False, ops: dict | None = None) -> list[dict]:
     """Is the displacement of a root its own, or noise around a common operator? The segments
     of f and of g are split at random in two halves, which gives two independent estimates
     of the displacement of each root. Then:
@@ -308,7 +308,7 @@ def own_vs_common(prof: dict, rng, min_roots: int = 12, splits: int = 40, which:
     `world_of_rule`: control. On each side of the transformation, the segments are dealt out
     again among the roots: the transformation is kept, the identity of the root is removed.
     In that world the transformation is a pure general rule."""
-    ops = collect(prof)
+    ops = collect(prof) if ops is None else ops
     voc = {}
     for p_ in prof.values():
         for c in p_["ctx"]:
