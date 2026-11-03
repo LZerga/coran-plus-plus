@@ -26,25 +26,27 @@ import itertools
 
 import numpy as np
 
+from . import corpus as C
+
 _FEATS = ["PERF", "IMPF", "IMPV", "PASS", "ACT_PCPL", "PASS_PCPL", "VN", "DET", "ADJ"]
 
 
 def formal_vector(feats: str, tag: str, has_pron: bool) -> list[str]:
-    fs = feats.split("|")
-    out = [f for f in _FEATS if f in fs]
+    fs = C.stem_feats(feats)
+    out = [f for f in _FEATS if f in fs or (f == "DET" and f in feats.split("|"))]  # ال is a prefix
     out.append("V" if tag == "V" else "N")
     if tag == "V":
         out.append(next((x for x in fs if x.startswith("VF:")), "VF:1"))
-    for x in fs:
-        if x[:1] in "123" and len(x) <= 3:
-            out.append("p" + x[0])
-            if x[-1] in "SDP":
-                out.append("n" + x[-1])
-            break
+        for x in fs:
+            if x[:1] in "123" and len(x) <= 3:
+                out.append("p" + x[0])
+                if x[-1] in "SDP":
+                    out.append("n" + x[-1])
+                break
     else:
-        num = next((x for x in fs if x in ("MS", "FS", "MD", "FD", "MP", "FP", "M", "F", "D", "P", "S")), "")
+        num = C.noun_number(feats)
         if num:
-            out.append("n" + ("P" if "P" in num else "D" if "D" in num else "S"))
+            out.append("n" + num)
     if has_pron:
         out.append("PRON")
     return out

@@ -29,6 +29,7 @@ import math
 
 import numpy as np
 
+from . import corpus as C
 from . import text as T
 
 
@@ -75,8 +76,7 @@ def _d(p) -> dict:
     else:
         d["ntype"] = next((x for x in ("ACT_PCPL", "PASS_PCPL", "VN") if x in fs), "N")
         d["vf"] = next((x for x in fs if x.startswith("VF:")), "")
-        num = next((x for x in p["feats"].split("|") if x in ("MS", "FS", "MD", "FD", "MP", "FP", "M", "F", "D", "P", "S")), "")
-        d["number"] = "P" if "P" in num else ("D" if "D" in num else "S")
+        d["number"] = C.noun_number(p["feats"]) or "S"
         d["det"] = "DET" in fs
     return d
 

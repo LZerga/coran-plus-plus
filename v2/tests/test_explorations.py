@@ -163,3 +163,41 @@ def test_scale_of_the_pause_marks(u):
     assert r["matched"][0]["diff"] < -0.2
     assert r["matched"][0]["raw"] < r["matched"][0]["diff"]
 
+
+def test_dimensions_of_a_form():
+    from coranpp2 import choix as X
+    assert X.dims("IMPF|VF:1|ROOT:قدر|3MS|MOOD:IND", "V") == {"nature": "verbe", "temps": "IMPF", "voix": "actif", "wazn": "VF:1", "personne": "3", "nombre": "S"}
+    assert X.dims("DET|ROOT:كفر|MP|GEN|ACT_PCPL", "N")["nombre"] == "P"
+    assert X.dims("DET|ROOT:كفر|MP|GEN|ACT_PCPL", "N")["défini"] == "défini"
+    # a preposition is not a plural, a suffixed pronoun is not the number of the noun
+    assert X.dims("P|PREF|LEM:ل|ROOT:قوم|LEM:قَوْم|M|GEN", "N")["nombre"] == "S"
+    assert X.dims("DET|PREF|LEM:ال|ROOT:أرض|LEM:أَرْض|F|GEN", "N")["défini"] == "défini"
+    assert X.dims("ROOT:كتب|LEM:كِتَاب|M|GEN|PRON|SUFF|3MP", "N")["nombre"] == "S"
+    assert "défini" not in X.dims("PN|ROOT:أله|LEM:اللَّه|NOM", "N", closed=True)
+    assert "nombre" not in X.dims("LOC|ROOT:عند|LEM:عِند|ACC", "N", closed=True)
+    from coranpp2 import identite as I
+    assert "IMPV" not in I.formal_vector("IMPV|PREF|LEM:ل|IMPF|VF:1|ROOT:صوم|3MS|MOOD:JUS", "V", False)
+    noun = I.formal_vector("DET|PREF|LEM:ال|ROOT:كتب|M|GEN", "N", False)
+    assert "DET" in noun and "nS" in noun
+    assert "nP" not in I.formal_vector("P|PREF|LEM:ل|ROOT:كتب|M|GEN|PRON|SUFF|3MP", "N", True)
+
+
+def test_form_choices_are_real_and_the_control_is_empty(u):
+    from coranpp2 import choix as X
+    toks = X.only_open(X.tokens(u))
+    r = X.scan(toks)
+    found = {(x["root"], x["dim"], x["value"]) for x in r["forbidden"]}
+    assert ("جيأ", "temps", "IMPF") in found
+    assert ("أرض", "nombre", "P") in found
+    assert ("كون", "voix", "passif") in found
+    assert not any(x["root"] == "أله" and x["value"] == "sans ال" and x["n"] > 500 for x in r["obliged"])  # الله is closed
+    n = X.scan(X.shuffled(toks, np.random.default_rng(11)))
+    assert len(n["forbidden"]) == 0 and len(n["obliged"]) == 0 and n["sig"] < 10
+
+
+def test_form_preferences_repeat_between_groups_of_suras(u):
+    from coranpp2 import choix as X
+    s = X.split_half(X.only_open(X.tokens(u)), np.random.default_rng(12), splits=3)
+    assert min(x["r"] for x in s) > 0.5
+    assert max(x["null"] for x in s) < 0.2
+

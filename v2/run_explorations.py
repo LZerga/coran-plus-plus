@@ -1,5 +1,5 @@
 """Order and exclusions, transformation as an operator, what decides the closing, formal and
-narrative identity, the pause as a boundary (Q50–Q57): adds five keys to sorties/resultats.pkl (needs res["tradition"]);
+narrative identity, the pause as a boundary (Q50–Q58): adds six keys to sorties/resultats.pkl (needs res["tradition"]);
 then rebuild_report.py.
 
     .venv/Scripts/python.exe v2/run_explorations.py
@@ -18,6 +18,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from coranpp2 import choix as X  # noqa: E402
 from coranpp2 import cloture as K  # noqa: E402
 from coranpp2 import corpus as C  # noqa: E402
 from coranpp2 import foncteur as Fo  # noqa: E402
@@ -44,6 +45,7 @@ def compute(tradition: dict, u=None) -> dict:
     out["cloture"]["two_ways"] = K.two_ways(u, rng2)
     out["pause"] = PA.analyse(u, rng2)
     out["pause"]["scale"] = PA.scale(u, rng2)
+    out["choix"] = X.analyse(u, rng2)
     return out
 
 
@@ -57,6 +59,8 @@ def write_tables(ex: dict) -> None:
     rows = [{"cloture": s["closing"], "versets": s["n"], "racine_du_corps": x["root"], "observe": x["obs"], "attendu": x["expected"], "q": x["q"]}
             for s in ex["cloture"]["signatures"] for x in s["roots"]]
     pd.DataFrame(rows).to_csv(OUT / "cloture_signatures.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame([dict(x, genre="interdit") for x in ex["choix"]["forbidden"]] + [dict(x, genre="obligation") for x in ex["choix"]["obliged"]]).to_csv(
+        OUT / "choix_formes.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame([{"racine": r["root"], "versets": r["verses"], "entropie": r["entropy"], "hasard": r["null"], "gain": r["gain"], "q": r["q"],
                    "clotures": " ".join(f"{w}:{n}" for w, n in r["top"])} for r in ex["cloture"]["root_laws"]["table"]]).to_csv(
         OUT / "lois_cloture_racines.csv", index=False, encoding="utf-8-sig")

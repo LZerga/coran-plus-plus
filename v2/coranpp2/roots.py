@@ -15,6 +15,11 @@ import numpy as np
 import pandas as pd
 
 
+def _top(counts: collections.Counter) -> tuple[str, int]:
+    """The most frequent companion; a tie goes to the first in text order, whatever the run."""
+    return min(counts.items(), key=lambda x: (-x[1], x[0])) if counts else ("", 0)
+
+
 def segment_sets(units: pd.DataFrame, scheme: str = "souple") -> list[list[str]]:
     u = units[(~units.basmala) & (units.kind != "harf")]
     keys = np.where(u.root.notna(), u.root.astype(str), "اسم:" + u.form)
@@ -56,7 +61,7 @@ def fields(sets: list[list[str]], min_segments: int = 15, n_perm: int = 40, seed
     for r in roots:
         obs = len(comp[r]) / occ[r]
         mu, sd = float(np.mean(null[r])), float(np.std(null[r]) or 1e-9)
-        first, n1 = top[r].most_common(1)[0] if top[r] else ("", 0)
+        first, n1 = _top(top[r])
         rows.append({"root": r, "segments": occ[r], "companions": len(comp[r]),
                      "breadth": obs, "breadth_null": mu, "ratio": obs / mu, "z": (obs - mu) / sd,
                      "top_companion": first, "top_share": n1 / occ[r]})
@@ -131,7 +136,7 @@ def fields_exact(sets: list[list[str]], min_segments: int = 15) -> pd.DataFrame:
         exp = float(np.sum(1 - (1 - p) ** m))
         var = float(np.sum((1 - p) ** m * (1 - (1 - p) ** m)))  # independence approximation
         obs = len(comp[r])
-        top, k = comp[r].most_common(1)[0] if comp[r] else ("", 0)
+        top, k = _top(comp[r])
         rows.append({"root": r, "segments": n, "slots": m, "companions": obs, "expected": exp,
                      "ratio": obs / exp if exp else float("nan"), "z": (obs - exp) / math.sqrt(var or 1),
                      "top_companion": top, "top_share": k / n})

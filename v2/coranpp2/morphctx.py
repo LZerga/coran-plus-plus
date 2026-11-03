@@ -19,6 +19,7 @@ import random
 import numpy as np
 import pandas as pd
 
+from . import corpus as C
 from . import pairs as P
 
 
@@ -83,8 +84,7 @@ def _dims(feats: str, tag: str) -> dict:
     else:
         d["ntype"] = next((x for x in ("ACT_PCPL", "PASS_PCPL", "VN") if x in fs), "N")
         d["vf"] = next((x for x in fs if x.startswith("VF:")), "")
-        num = next((x for x in fs if x in ("MS", "FS", "MD", "FD", "MP", "FP", "M", "F", "D", "P", "S")), "")
-        d["number"] = "P" if "P" in num else ("D" if "D" in num else "S")
+        d["number"] = C.noun_number(feats) or "S"
     return d
 
 

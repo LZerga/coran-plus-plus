@@ -25,7 +25,7 @@ def compare(sets: list[list[str]], roots: list[str], min_joint: int = 2) -> pd.D
                 comp[r].update(uniq - set(roots))
     allc = set().union(*[set(c) for c in comp.values()])
     rows = []
-    for c in allc:
+    for c in sorted(allc):
         row = {"companion": c}
         for r in roots:
             row[f"n_{r}"] = comp[r][c]

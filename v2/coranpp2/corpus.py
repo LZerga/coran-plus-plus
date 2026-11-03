@@ -289,6 +289,20 @@ def _unit_row(w: Word, ref: str, part: int, raw: str, pieces, basmala: bool = Fa
     }
 
 
+def stem_feats(feats: str) -> list[str]:
+    """The features of the stem alone. `ann_feats` joins prefix, stem and suffixes: in « P|PREF|LEM:ل|…|M|GEN »
+    the first P is the preposition, not a plural, and in « …|PRON|SUFF|3MP » the 3MP is the pronoun's."""
+    fs = feats.split("|")
+    fs = fs[max((i + 1 for i, f in enumerate(fs) if f == "PREF"), default=0):]
+    return fs[:fs.index("SUFF") - 1] if "SUFF" in fs else fs
+
+
+def noun_number(feats: str) -> str:
+    """S, D or P for a noun, "" when its stem does not say."""
+    num = next((x for x in stem_feats(feats) if x in ("MS", "FS", "MD", "FD", "MP", "FP", "M", "F", "D", "P", "S")), "")
+    return ("P" if "P" in num else "D" if "D" in num else "S") if num else ""
+
+
 def add_segments(units: pd.DataFrame) -> pd.DataFrame:
     """One column per scheme: segment number. A segment closes at the end of an aya and
     after a word carrying a pause mark of the scheme. The basmala is a segment of its own."""

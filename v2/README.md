@@ -25,6 +25,8 @@ dans [../QUESTIONS.md](../QUESTIONS.md) (section « Reconstruction v2 ») ; les 
 | `coranpp2/foncteur.py` | la transformation comme opérateur ; part propre à la racine |
 | `coranpp2/cloture.py` | ce qui décide le dernier mot d'un verset |
 | `coranpp2/identite.py` | identité formelle et identité narrative ; lettres |
+| `coranpp2/pause.py` | la pause comme frontière, force des signes |
+| `coranpp2/choix.py` | obligations et interdits de formes de chaque racine |
 | `coranpp2/report.py`, `svg.py` | rapport HTML et figures |
 
 ```bash

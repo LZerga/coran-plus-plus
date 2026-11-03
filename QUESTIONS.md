@@ -1494,7 +1494,7 @@ nettement moins de mots que des versets tirés au hasard dans les mêmes sourate
 Code : `v2/coranpp2/identite.py` ; rapport v2, section 18. Exception de la règle 4 : le profil de formes
 utilise les catégories du الصرف, comme le niveau 0, dans la couche d'analyse.
 
-Constats : lien réel mais minuscule (Mantel r = 0,03, p entre 0,008 et 0,014 selon le tirage, fréquence retirée).
+Constats : **aucun lien établi** (Mantel r = 0,019, p = 0,096, fréquence retirée). Le « lien réel mais minuscule » noté d'abord (r = 0,03, p entre 0,008 et 0,014) venait d'une erreur de lecture : voir Q59.
 Rejeté : les lettres partagées (الاشتقاق الكبير, notion hors du document, testée par exploration) ne
 rapprochent pas les compagnons ; le nombre de formes ne dit rien de la largeur du champ.
 
@@ -1549,3 +1549,33 @@ rime : la formule et la rime se complètent, verset par verset. Vérifié avec u
 Rejetés : les clôtures imprévisibles ne forment pas de passages ; une sourate à formules n'a pas moins de rime ; « plus le mot est
 rare, plus il suit la rime » n'est pas régulier.
 **Limite** : la clé de rime reste grossière (ـة compte selon la lettre d'avant) ; voir Q49, à valider par l'auteur.
+
+### Q58 — Obligations et interdits de formes (fait le 2026-11-03)
+Part du document (« هذه الصيغ فقط مضارعة … هذه الكلمة بالضرورة في المفرد وتلك في الجمع ») ; niveau 0, catégories du الصرف permises.
+Code : `v2/coranpp2/choix.py` ; rapport v2, section 20 ; table `choix_formes.csv`.
+
+Choix faits : dimensions ouvertes à tout verbe ou tout nom (temps, voix, personne, nombre, défini) ; « verbe ou nom » et le وزن sont écartés
+car ils relèvent surtout du lexique ; valeur attendue calculée sourate par sourate, à partie du discours égale ; segments distincts.
+Nombre et ال ne sont testés que pour les mots qui y sont ouverts : un lemme marqué au moins une fois nom propre, adverbe de lieu ou de temps, interrogatif, conditionnel, relatif (`choix.CLOSED`) est écarté. C'est prudent : cela retire aussi يوم.
+
+Constats (les valeurs exactes sont dans le rapport) : une centaine d'interdits et d'obligations, aucun quand les racines sont redistribuées
+dans chaque sourate. Ils se répètent d'un groupe de sourates à l'autre (r de 0,78 à 0,91) et survivent sans les parallèles, contrairement
+aux lois de clôture. Rejeté : deux racines aux mêmes compagnons ne prennent pas les mêmes temps ; جاء et أتى ne se partagent pas les temps.
+**Limite** : on ne sait pas ce qui vient de la langue (beaucoup de ces choix relèvent sans doute du lexique de l'arabe) ; l'étude restant dans le
+Coran, cela ne peut pas être séparé.
+
+### Q59 — Trois erreurs de lecture de l'annotation, et un résultat retiré (corrigé le 2026-11-03)
+`ann_feats` met bout à bout préfixes, radical et suffixes. Trois lectures étaient fausses :
+1. `P|PREF|LEM:ل` (préposition) était lu comme un pluriel : 2 416 noms sur les 8 470 comptés au pluriel (`choix`, `foncteur`, `identite`, `morphctx`).
+2. Dans `identite`, le pronom suffixe d'un nom (`PRON|SUFF|3MP`) passait pour le nombre et la personne du nom.
+3. Dans `identite`, 78 verbes à لام الأمر (`IMPV|PREF` + `IMPF`) comptaient à la fois comme inachevés et impératifs.
+`corpus.stem_feats` et `corpus.noun_number` sont désormais la seule lecture ; test ajouté. Tout est recalculé depuis les fichiers bruts.
+
+**Résultat retiré** : le lien entre identité formelle et identité narrative (Q53) n'existait que par ces erreurs : r = 0,033, p = 0,014 avant ;
+r = 0,019, p = 0,096 après. Il est rejeté dans le bilan du rapport.
+**Résultats qui tiennent** : section 16, la part commune va de 0,2 % à 13 % (0,1 % à 13 % avant) et la conclusion ne change pas ; section 8 (`morphctx`), écarts inférieurs à 0,01 ;
+la clôture bouge de moins de 0,15 bit, car elle partage son flux aléatoire avec `foncteur`, qui en consomme autrement.
+
+**Reproductibilité** : à code de calcul égal, deux exécutions donnent les mêmes résultats pour le choix de formes, l'identité, la transformation et l'ordre. Les ex æquo dépendaient de
+l'ordre des ensembles Python : compagnon principal (`roots._top`) et table des compagnons (`close_roots`) sont corrigés. **Reste** dans la clôture un ordre d'ex æquo
+dans `signatures` et un écart de 0,0004 sur un taux de la section 17, sans effet sur les conclusions.

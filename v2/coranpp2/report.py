@@ -258,7 +258,7 @@ def _windows(w, wr, tr) -> None:
     w(svg.hbars([{"label": r["label"], "value": r["rate"], "lo": r["lo"], "hi": r["hi"], "tip": f"{r['label']} : {r['k']} sur {r['n']}"}
                  for r in tc["rows"] if r["n"] >= 30], pct=True, label_w=230, chance=wr["treated"] / wr["windows"],
                 chance_label="taux de toutes les variations", xmax=0.25))
-    w(f"<p>Par opération (permutation : p = {tc['p']:.3f}), la tradition retient d'abord les doubles changements liés, les حروف ajoutés, "
+    w(f"<p>Par opération (permutation : {pval(tc['p'])}), la tradition retient d'abord les doubles changements liés, les حروف ajoutés, "
       f"les mots pleins ajoutés et les lettres collées ; elle traite moins les remplacements d'un mot, d'une forme ou d'un groupe. "
       f"Par place : milieu {pct(tp['milieu']['rate'], 1)}, ouverture {pct(tp['ouverture']['rate'], 1)}, clôture {pct(tp['clôture']['rate'], 1)}.</p>")
     ks = wr["kull_sets"]
@@ -624,10 +624,11 @@ def _identite(w, i) -> None:
     w("<p>Le document décrit d'abord l'identité de la racine (ses formes réalisées), puis son « هوية سردية » (ses associations). Vont-elles ensemble ? Pour "
       f"{i['roots']} racines, je compare deux tableaux de distances (test de Mantel, étiquettes des racines permutées) : profil de formes contre profil de compagnons pleins.</p>")
     a, pa, v, n = i["all"], i["all_partial"], i["verbal"], i["nominal"]
-    w(f"<p>Le lien est <b>réel mais minuscule</b> : r = {pa['r']:.3f} (p = {pa['p']:.3f}, écart de fréquence retiré) ; à l'intérieur des racines surtout nominales, r = {n['r']:.3f} "
+    linked = pa["p"] < 0.05
+    w(f"<p>{'Le lien est <b>réel mais minuscule</b>' if linked else '<b>Aucun lien établi</b>'} : r = {pa['r']:.3f} (p = {pa['p']:.3f}, écart de fréquence retiré) ; à l'intérieur des racines surtout nominales, r = {n['r']:.3f} "
       f"(p = {n['p']:.3f}, {n['n']} racines) ; surtout verbales, r = {v['r']:.3f} (p = {v['p']:.3f}, {v['n']} racines). Deux racines de formes semblables n'ont presque pas plus de compagnons "
       f"communs que deux autres. Le document le note sur un cas ({ar('قوم')} et {ar('قوما')}, proches en forme, disjoints en usage) ; cela vaut pour l'ensemble. "
-      f"{status('ملاحظ')} pour la force du lien</p>")
+      + (f"{status('ملاحظ')} pour la force du lien" if linked else "") + "</p>")
     fb = i["forms_breadth"]
     w(f"<p>Le nombre de formes réalisées ne dit rien non plus de la largeur du champ, fréquence retirée (r = {fb['r']:.2f}, p = {fb['p']:.2f}).</p>")
     w("<h3>Les lettres portent-elles quelque chose ?</h3>")
@@ -638,12 +639,61 @@ def _identite(w, i) -> None:
       f"p = {ls['mêmes lettres, autre ordre']['p']:.2f} ; deux lettres à la même place, p = {ls['deux lettres à la même place']['p']:.2f}.</p>")
 
 
+def _choix(w, c) -> None:
+    w("<h2 id='choix'>20. Les choix de la machine : obligations et interdits de formes</h2>")
+    w(f"<p>Le document écrit que la machine « choisit » : « {ar('هذه الصيغ فقط مضارعة')} … {ar('هذه الكلمة بالضرورة في المفرد وتلك في الجمع')} ». C'est le niveau 0 de la méthode, où les catégories du {ar('الصرف')} sont permises. "
+      "Pour chaque racine, je compare chaque valeur d'une dimension (temps, voix, personne, nombre, défini) à ce que font les mêmes parties du discours <b>dans les mêmes sourates</b>. "
+      "Seules les dimensions ouvertes à tout verbe ou à tout nom sont gardées : que <span class='ar'>الله</span> ne soit jamais un verbe relève du lexique, pas d'un choix. "
+      f"De même, les noms propres, les adverbes de lieu et de temps et les interrogatifs ({ar('آدم')}, {ar('عند')}, {ar('فوق')}, {ar('حيث')}, {ar('كيف')}) sont écartés du nombre et de ال : dire qu'ils ne le prennent jamais ne ferait que répéter ce qu'ils sont. "
+      "Un <b>interdit</b> est une valeur attendue au moins 5 fois et jamais vue ; une <b>obligation</b> est une valeur qui couvre au moins 90 % des occurrences alors que le taux habituel est sous 70 %.</p>")
+    ct = c["control"]
+    mx = max(x["sig"] for x in ct)
+    w("<div class='scroll'><table><tr><th></th><th>Écarts significatifs</th><th>Interdits</th><th>Obligations</th></tr>"
+      f"<tr><td><b>Texte</b> ({num(c['tests'])} tests, {c['roots']} racines)</td><td>{num(c['sig'])}</td><td>{len(c['forbidden'])}</td><td>{len(c['obliged'])}</td></tr>"
+      f"<tr><td>Racines redistribuées dans chaque sourate ({len(ct)} tirages)</td><td>{mx} au plus</td><td>{max(x['forbidden'] for x in ct)}</td><td>{max(x['obliged'] for x in ct)}</td></tr>")
+    for t in c["thin"]:
+        w(f"<tr><td>Sans suite commune de {t['run']} formes ({num(t['verses'])} versets)</td><td>{num(t['sig'])}</td><td>{t['forbidden']}</td><td>{t['obliged']}</td></tr>")
+    w("</table></div>")
+    fr = {"PERF": "accompli", "IMPF": "inachevé", "IMPV": "impératif", "passif": "passif", "actif": "actif", "1": "1re personne", "2": "2e personne", "3": "3e personne", "S": "singulier", "D": "duel", "P": "pluriel", "défini": "défini (ال)", "sans ال": "sans ال"}
+    stable = {x["dim"]: x for x in c["stable"]}
+    t4 = c["thin"][-1]
+    w(f"<p><b>Contrairement aux lois de clôture (section 17), ces choix survivent sans les formules</b> : sans suites communes de {t4['run']} formes, il reste {t4['forbidden']} interdits et {t4['obliged']} obligations, là où il ne restait aucune loi de clôture. {status('مثبت إحصائيا')}</p>")
+    w("<h3>Une préférence qui se répète d'un groupe de sourates à l'autre</h3>")
+    lab = {"temps": "temps", "voix": "voix", "personne": "personne", "nombre": "nombre", "défini": "défini"}
+    w(svg.paired([(lab[k], stable[k]["r"], stable[k]["null"]) for k in ("temps", "voix", "personne", "nombre", "défini")], pct=False,
+                 labels=("corrélation entre deux groupes de sourates", "mêmes racines, étiquettes permutées")))
+    lo = min(x["r"] for x in c["stable"])
+    hi = max(x["r"] for x in c["stable"])
+    w(f"<p>Les sourates sont coupées au hasard en deux groupes (20 coupes). L'écart d'une racine au taux habituel dans un groupe prédit celui de l'autre groupe : <b>r = {lo:.2f} à {hi:.2f}</b>, contre environ 0 quand les racines sont permutées. "
+      "Une racine garde ses préférences de forme où qu'elle se trouve. C'est le résultat le plus stable de ce rapport sur l'identité de la racine. " + status("مثبت إحصائيا") + "</p>")
+    def table(rows, title, cols):
+        w(f"<h3>{title}</h3><div class='scroll'><table><tr>" + "".join(f"<th>{x}</th>" for x in cols) + "</tr>")
+        for x in rows:
+            yield x
+        w("</table></div>")
+    verbs = [x for x in c["forbidden"] if x["dim"] in ("temps", "voix", "personne")][:10]
+    for x in table(verbs, "Interdits, verbes", ("Racine", "Jamais", "Occurrences", "Attendu")):
+        w(f"<tr><td>{ar(x['root'])}</td><td>{fr[x['value']]}</td><td>{x['n']}</td><td>{x['exp']:.0f}</td></tr>")
+    noun = [x for x in c["forbidden"] if x["dim"] in ("nombre", "défini")][:10]
+    for x in table(noun, "Interdits, noms", ("Racine", "Jamais", "Occurrences", "Attendu")):
+        w(f"<tr><td>{ar(x['root'])}</td><td>{fr[x['value']]}</td><td>{x['n']}</td><td>{x['exp']:.0f}</td></tr>")
+    ob = [x for x in c["obliged"] if x["share"] >= 0.9][:14]
+    for x in table(ob, "Obligations", ("Racine", "Presque toujours", "Occurrences", "Part", "Taux habituel")):
+        w(f"<tr><td>{ar(x['root'])}</td><td>{fr[x['value']]}</td><td>{x['n']}</td><td>{pct(x['share'])}</td><td>{pct(x['usual'])}</td></tr>")
+    tc = c["tense_companions"]
+    st = c["sample_tenses"]
+    w(f"<h3>Choix de forme et compagnons</h3><p>Deux racines aux mêmes compagnons prennent-elles les mêmes temps ? Non : sur {tc['verbs']} verbes, r = {tc['r']:.2f} (p = {tc['p']:.2f}). J'imaginais des paires se partageant les temps, comme {ar('جاء')} et {ar('أتى')} : "
+      f"{ar('جاء')} n'a que l'accompli ({st['جيأ'].get('PERF', 0)} fois), mais {ar('أتى')} a les trois ({st['أتي'].get('PERF', 0)}, {st['أتي'].get('IMPF', 0)}, {st['أتي'].get('IMPV', 0)}) : ce n'est pas un partage. Le choix de forme et le champ d'association sont deux choses séparées, comme en section 18.</p>")
+    w(f"<p class='note'>Limites : ces mesures ne disent pas si un choix vient de la langue ou du texte, et beaucoup relèvent sans doute du lexique de l'arabe ; l'étude reste dans le Coran et ne peut pas les séparer. Un mot marqué une seule fois comme nom propre, adverbe ou interrogatif est écarté partout : c'est prudent, mais cela retire aussi des mots comme {ar('يوم')}. L'annotation grammaticale du corpus est citée comme source (niveau 0). "
+      "Table : <span class='pill'>choix_formes.csv</span>.</p>")
+
+
 def _bilan(w, r) -> None:
     o, f, k, i = r["ordre"], r["foncteur"], r["cloture"], r["identite"]
     c, e = o["coordinated"], k["eval"]
     lo, hi = min(x["common"] for x in f["own"]), max(x["common"] for x in f["own"])
     full = ("body", "frame", "rhyme")
-    w("<h2 id='bilan'>20. Bilan : ce qui tient, ce qui tombe</h2>")
+    w("<h2 id='bilan'>21. Bilan : ce qui tient, ce qui tombe</h2>")
     w("<p>Les trois colonnes sont à lire ensemble : les hypothèses rejetées sont des résultats au même titre que les autres, et plusieurs étaient les miennes.</p>")
     w("<div class='scroll'><table><tr><th>Idée testée</th><th>Mesure</th><th>Verdict</th></tr>")
     rows = [
@@ -651,18 +701,21 @@ def _bilan(w, r) -> None:
         ("Les ordres entre racines forment une hiérarchie", f"{pct(o['transitivity']['cyclic_share'], 1)} de cycles ({pct(o['transitivity']['null_cyclic_share'])} au hasard)", "tient"),
         ("Une transformation de la forme est surtout propre à la racine", f"part commune {pct(lo, 1)} à {pct(hi)}", "tient"),
         ("Certains couples fréquents ne se rencontrent jamais", f"{len(o['exclusions']['exclusions'])} exclusions, 0 dans le contrôle", "tient"),
+        ("Une racine garde ses préférences de forme d'un groupe de sourates à l'autre", f"r = {min(x['r'] for x in r['choix']['stable']):.2f} à {max(x['r'] for x in r['choix']['stable']):.2f}", "tient"),
+        ("Une racine a des interdits et des obligations de forme, même sans formules", f"{len(r['choix']['forbidden'])} et {len(r['choix']['obliged'])} ; {r['choix']['thin'][-1]['forbidden']} et {r['choix']['thin'][-1]['obliged']} sans parallèles", "tient"),
         ("La pause délimite les associations (le مقطع est une vraie unité)", f"{r['pause']['by_distance'][0]['cross']:.2f} contre {r['pause']['by_distance'][0]['cross_null']:.2f} à un mot de distance", "tient"),
         ("La clôture dépend de l'unité juste avant", f"+{e['bits'][('frame',)] - e['base']:.2f} bits", "tient"),
         ("La racine de la clôture revient du corps du verset", f"{pct(k['echo']['obs'], 1)} contre {pct(k['echo']['null'], 1)}", "tient"),
         ("Le corps du verset annonce la clôture", f"+{e['bits'][('body',)] - e['base']:.2f} bit", "modeste"),
         ("Formule et rime se complètent, verset par verset, dans une même sourate", f"{pct(k['two_ways']['told_vs_not']['told'])} contre {pct(k['two_ways']['told_vs_not']['not_told'])} sur la rime", "tient"),
         ("Les clôtures imprévisibles forment des passages", f"p = {k['open']['p_gather']:.2f}", "rejetée"),
+        ("Des racines aux mêmes compagnons prennent les mêmes temps", f"r = {r['choix']['tense_companions']['r']:.2f}", "rejetée"),
         ("Une sourate à formules a moins de rime", f"ρ = {k['two_ways']['rho']:.2f}", "rejetée"),
         ("Les signes de pause coupent selon leur force", "صلى، ج، قلى coupent autant, لا aussi", "rejetée"),
         ("Chaque racine a sa loi de clôture, hors formules répétées", f"{k['root_laws']['tighter']} racines, {k['without_formulas'][-1]['tighter']} sans les parallèles", "rejetée"),
         ("La rime décide la clôture", f"+{e['bits'][('rhyme',)] - e['base']:.2f} bit ; {pct(r['recits']['frame_end']['by_sura_pair']['diff_mean'])} contre {pct(r['recits']['frame_end']['by_sura_pair']['same_mean'])} (section 14)", "modeste"),
         ("Il existe un opérateur général pour l'inflexion", "petit, ne prédit pas les mots pleins", "modeste"),
-        ("Identité formelle et identité narrative vont ensemble", f"r = {i['all_partial']['r']:.3f}", "modeste"),
+        ("Identité formelle et identité narrative vont ensemble", f"r = {i['all_partial']['r']:.3f}, p = {i['all_partial']['p']:.2f}", "modeste" if i["all_partial"]["p"] < 0.05 else "rejetée"),
         ("Le mot le plus fréquent ou le plus court passe d'abord", f"p = {o['what_decides']['p_freq']:.2f} et {o['what_decides']['p_len']:.2f}", "rejetée"),
         ("Les exceptions d'ordre servent la rime", f"{o['exc_rhyme']['served']} cas sur {o['exc_rhyme']['exc']}", "rejetée"),
         ("La tradition s'attache aux exceptions d'ordre", "moins citées, moins comparées", "rejetée"),
@@ -758,7 +811,7 @@ def build(res: dict, path: Path) -> None:
           f"ne dépasse pas {pct(hi_)} (de {pct(lo_, 1)} à {pct(hi_)}). Dans un monde de pure règle, construit comme contrôle, elle serait bien plus haute. {status('مثبت إحصائيا')}</div>")
         w(f"<div class='card'><b>14. Ce qui décide la clôture</b>Sur {-kk['base']:.1f} bits à deviner, appris sur d'autres sourates : unité juste avant +{kk['bits'][('frame',)] - kk['base']:.2f}, "
           f"corps du verset +{kk['bits'][('body',)] - kk['base']:.2f}, rime +{kk['bits'][('rhyme',)] - kk['base']:.2f}. Il reste {-kk['bits'][fl]:.1f} bits inexpliqués. {status('مثبت إحصائيا')}</div>")
-        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Onze hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
+        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Douze hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
           f"les exceptions au service de la rime… Voir le <a href='#bilan'>bilan</a>.</div>")
     if res.get("pause"):
         pa_ = res["pause"]["by_distance"][0]
@@ -767,6 +820,10 @@ def build(res: dict, path: Path) -> None:
         lw = res["cloture"]
         w(f"<div class='card'><b>17. La loi de clôture passe par la formule</b>{lw['root_laws']['tighter']} racines sur {lw['root_laws']['roots']} ferment sur moins de mots qu'au hasard, aucune sur davantage. "
           f"Sans les versets parallèles, il n'en reste que {lw['without_formulas'][-1]['tighter']}. Ce qui ressemble à une règle de la racine passe par le {ar('التكرار')}. {status('مثبت إحصائيا')}</div>")
+    if res.get("choix"):
+        ch_ = res["choix"]
+        w(f"<div class='card'><b>19. La racine choisit ses formes</b>{len(ch_['forbidden'])} interdits et {len(ch_['obliged'])} obligations de forme, aucun dans le contrôle ({ar('جاء')} jamais à l'inachevé, {ar('أرض')} toujours au singulier). "
+          f"Ils se répètent d'un groupe de sourates à l'autre (r = {min(x['r'] for x in ch_['stable']):.2f} à {max(x['r'] for x in ch_['stable']):.2f}) et survivent sans les formules. {status('مثبت إحصائيا')}</div>")
     if res.get("cloture", {}).get("two_ways"):
         tw_ = res["cloture"]["two_ways"]["told_vs_not"]
         w(f"<div class='card'><b>18. La clôture : la formule ou la rime</b>À l'intérieur d'une même sourate, les versets dont la clôture est prévue par les unités d'avant suivent moins la rime ({pct(tw_['told'])} contre {pct(tw_['not_told'])}). "
@@ -788,7 +845,7 @@ def build(res: dict, path: Path) -> None:
       "<li><a href='#transfo'>Logiques de transformation</a></li><li><a href='#paradigmes'>Ensembles fermés</a></li>"
       "<li><a href='#champs'>Champs d'association</a></li><li><a href='#morph'>Forme ↔ contexte</a></li>"
       "<li><a href='#neg'>Négation</a></li><li><a href='#huruf'>Les حروف</a></li><li><a href='#proches'>Racines proches</a></li>"
-      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#recits'>Récits et rime</a></li><li><a href='#ordre'>Ordre et exclusions</a></li><li><a href='#foncteur'>La transformation comme opérateur</a></li><li><a href='#decide'>Ce qui décide la clôture</a></li><li><a href='#identite'>Identité formelle et narrative</a></li><li><a href='#pause'>La pause, vraie frontière</a></li><li><a href='#bilan'>Bilan</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
+      "<li><a href='#tradition'>Confrontation avec la tradition</a></li><li><a href='#fenetres'>Fenêtres libres</a></li><li><a href='#recits'>Récits et rime</a></li><li><a href='#ordre'>Ordre et exclusions</a></li><li><a href='#foncteur'>La transformation comme opérateur</a></li><li><a href='#decide'>Ce qui décide la clôture</a></li><li><a href='#identite'>Identité formelle et narrative</a></li><li><a href='#pause'>La pause, vraie frontière</a></li><li><a href='#choix'>Obligations et interdits de formes</a></li><li><a href='#bilan'>Bilan</a></li><li><a href='#decisions'>Décisions prises</a></li><li><a href='#limites'>Remarques et limites</a></li></ol></nav>")
 
     # --- méthode ---------------------------------------------------------------------
     w("<h2 id='methode'>1. Méthode v2</h2>")
@@ -1037,10 +1094,12 @@ def build(res: dict, path: Path) -> None:
         _identite(w, res["identite"])
         if res.get("pause"):
             _pause(w, res["pause"])
+        if res.get("choix"):
+            _choix(w, res["choix"])
         _bilan(w, res)
 
     # --- décisions -------------------------------------------------------------------
-    w("<h2 id='decisions'>21. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
+    w("<h2 id='decisions'>22. Décisions prises au nom de l'auteur</h2><table><tr><th>Question</th><th>Décision v2</th></tr>"
       "<tr><td>D-08, D-15, Q23, Q36, Q43 (seuil et enchaînement des familles)</td><td>Lien = ressemblance supérieure au 99<sup>e</sup> centile du hasard pour les deux segments ; familles par moyenne. Plus aucun seuil choisi à la main.</td></tr>"
       "<tr><td>D-09, Q30, Q43 (types de colonnes)</td><td>Cinq comportements : fixe, quasi-fixe, alternance, facultatif, libre.</td></tr>"
       "<tr><td>Q37, Q39, Q43 (contraintes à petit support)</td><td>Affichées dès 2 lignes au statut ملاحظ ; مثبت seulement à partir de 3 lignes avec p exacte corrigée &lt; 5 %.</td></tr>"
@@ -1053,10 +1112,11 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>Q45 (tradition)</td><td>Paire rapprochée = deux versets cités dans la même entrée et partageant au moins 3 cases de suite (contrôlé contre le hasard).</td></tr>"
       "<tr><td>Q48 (fenêtres libres)</td><td>Couche d'analyse à côté des segments, qui ne changent pas : une différence de 1 ou 2 opérations entourée de contexte commun.</td></tr>"
       "<tr><td>Q50 à Q53 (ordre, opérateur, clôture, identité)</td><td>Couche d'analyse : annotation citée comme source pour nommer les transformations et les profils de formes ; la description reste faite sur les formes et les racines. Voir QUESTIONS.md.</td></tr>"
+      "<tr><td>D-01 (découpage)</td><td>Tranché par l'auteur le 2026-11-02 : découpage souple.</td></tr>"
       "<tr><td>Q49 (récits, rime)</td><td>Récit parallèle = bloc de paires de versets consécutives partageant au moins 40 % du texte ; rime = dernière lettre et lettre précédente de la forme écrite (notion dérivée de la forme, à valider).</td></tr></table>")
 
     # --- limites --------------------------------------------------------------------
-    w("<h2 id='limites'>22. Remarques critiques et limites</h2><ol>"
+    w("<h2 id='limites'>23. Remarques critiques et limites</h2><ol>"
       "<li><b>« Plus étroit que le hasard » ne veut pas dire « propre au Coran ».</b> L'étude reste dans le Coran (décision de l'auteur) : tous les contrôles comparent le texte à lui-même. "
       "Aucun résultat de ce rapport n'est présenté comme propre au Coran. Une partie des régularités vient de la langue : "
       f"{ar('قدير على')} et {ar('عليم ب')} relèvent de la تعدية. Ce qui ne vient pas de la langue, c'est le choix des racines admises dans chaque cadre et leur fréquence.</li>"
