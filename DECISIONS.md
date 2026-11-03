@@ -13,14 +13,15 @@ Statuts : **ouverte** · **tranchée** (noter la décision et la date).
 
 ## A. Le texte et la forme
 
-**D-01 — Définition du segment (المقطع)** · ouverte
+**D-01 — Définition du segment (المقطع)** · **tranchée (2026-11-02)** pour le niveau des marques ; un point reste ouvert
 Décidé (2026-10-12) : les segments sont ceux du **mushaf Hafs** (marques de pause du
-texte Tanzil) et servent pour **toutes** les riwāyāt. Reste ouvert : le niveau des marques
-(strict ou souple) et le traitement des extraits du document qui ne correspondent à
-aucune marque (34:36 mots 1-8 ; 16:75 mots 4-9).
-Quelles marques de وقف terminent un segment ?
-Défaut : `pause_level = strict` (pauses principales + fin de verset). Le réglage `souple`
-(toutes les marques) est disponible pour comparer.
+texte Tanzil) et servent pour **toutes** les riwāyāt.
+Décision de l'auteur (2026-11-02) : découpage **souple**. Les marques م, قلى, ج, صلى et la
+fin de verset terminent un segment (`pause_level = souple`). Le réglage `strict` (م, قلى et
+fin de verset) reste disponible pour comparer. Reporté ici par Claude Code le 2026-11-03,
+à la demande de l'auteur.
+Reste ouvert : le traitement des extraits du document qui ne correspondent à aucune
+marque (34:36 mots 1-8 ; 16:75 mots 4-9).
 
 **D-02 — Forme du texte ou forme du mufahras** · **tranchée (2026-10-12)**
 Décision de l'auteur : la forme est prise **telle qu'écrite**, pronoms et lettres collés
@@ -187,7 +188,7 @@ Claude Code note dans `QUESTIONS.md` lesquels sont introuvables.
 ## E. Correspondance avec le journal de développement (QUESTIONS.md)
 | Décision | Question du journal | Note |
 |---|---|---|
-| D-01 Segment | Q1, Q16 | Constat de Claude Code : le réglage **souple** fait coïncider 5 des 7 phrases du document avec un segment ; le réglage strict, une seule. |
+| D-01 Segment | Q1, Q16, Q56 | **Souple** retenu par l'auteur (2026-11-02). Constat de Claude Code : le réglage **souple** fait coïncider 5 des 7 phrases du document avec un segment ; le réglage strict, une seule. |
 | D-02 Forme du texte / mufahras | Q2, Q14 | Réglage « sans clitiques » de Q2 **écarté** (il retire aussi les pronoms). Nouvelle règle : seule la واو de conjonction est séparée. |
 | D-03 الشكل, D-04 voyelle finale | Q7, Q12 | Le الشكل intérieur distingue يَقْدِرُ (قَدَرَ) de يُقَدِّرُ (قَدَّرَ) **sans recours au lemme**. |
 | D-06 codes E | Q3, Q4 | Le code actuel utilise le lemme (niveaux 0 à 2) : à remplacer par les codes E de SPEC §2.2. |

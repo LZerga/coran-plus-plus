@@ -389,7 +389,7 @@ def _pause(w, pa) -> None:
     w("</table></div>")
     w(f"<p><b>J'attendais une échelle ; il n'y en a pas.</b> {ar('صلى')}, {ar('ج')} et {ar('قلى')} coupent autant ({-by['sala']['effect']:.2f}, {-by['jaiz']['effect']:.2f}, {-by['qala']['effect']:.2f}), et même {ar('لا')}, qui demande de ne pas s'arrêter, coupe au moins autant. "
       f"Les signes marquent une <b>jointure</b> du texte, quelle que soit la consigne de lecture qu'ils portent. Seule la <b>fin de verset</b> forme un niveau au-dessus ({-by['fin de verset']['effect']:.2f}). "
-      f"Pour la question ouverte D-01 (découpage strict ou souple), c'est un argument pour le découpage <b>souple</b> : {ar('صلى')} et {ar('ج')}, que le strict ignore, coupent autant que {ar('قلى')}. La décision reste celle de l'auteur. {status('مثبت إحصائيا')}</p>")
+      f"C'est un argument pour le découpage <b>souple</b>, celui que l'auteur a retenu (D-01) : {ar('صلى')} et {ar('ج')}, que le strict ignore, coupent autant que {ar('قلى')}. {status('مثبت إحصائيا')}</p>")
     m = sc["matched"]
     w("<h3>Que doit cet effet à la syntaxe ?</h3><p>Les pauses tombent souvent en fin de proposition. Pour m'en approcher sans grammaire, je compare des frontières suivies <b>du même mot écrit</b> (" + ar(" ، ".join(m[0]["top"][:4])) + "…), avec et sans signe.</p>")
     w(svg.paired([(f"{x['d']} mot{'s' if x['d'] > 1 else ''}", -x["raw"], -x["diff"]) for x in m], pct=False,
@@ -635,7 +635,7 @@ def _identite(w, i) -> None:
     w(svg.hbars([{"label": l["relation"], "value": l["similarity"], "chance": l["null"], "tip": f"{l['pairs']} couples ; p = {l['p']:.2f}"} for l in i["letters"]],
                 label_w=230, xmax=0.12, chance_label="mêmes couples, racines permutées"))
     ls = {l["relation"]: l for l in i["letters"]}
-    w(f"<p>Exploration hors du document : deux racines qui partagent des lettres ont-elles des compagnons plus proches (le الاشتقاق الكبير de la tradition) ? Non : mêmes lettres dans un autre ordre, "
+    w(f"<p>Exploration hors du document, validée par l'auteur : deux racines qui partagent des lettres ont-elles des compagnons plus proches (le الاشتقاق الكبير de la tradition) ? Non : mêmes lettres dans un autre ordre, "
       f"p = {ls['mêmes lettres, autre ordre']['p']:.2f} ; deux lettres à la même place, p = {ls['deux lettres à la même place']['p']:.2f}.</p>")
 
 
@@ -1104,7 +1104,7 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>D-09, Q30, Q43 (types de colonnes)</td><td>Cinq comportements : fixe, quasi-fixe, alternance, facultatif, libre.</td></tr>"
       "<tr><td>Q37, Q39, Q43 (contraintes à petit support)</td><td>Affichées dès 2 lignes au statut ملاحظ ; مثبت seulement à partir de 3 lignes avec p exacte corrigée &lt; 5 %.</td></tr>"
       "<tr><td>Q27 (voyelle finale), Q42</td><td>Gardées, avec une correction : la voyelle de تَ/تُ/تِ et de كَ/كِ reste dans la forme (personne, genre) ; la voyelle d'un verbe devant son pronom aussi.</td></tr>"
-      "<tr><td>D-01 (strict / souple)</td><td>Souple par défaut ; les résultats principaux sont vérifiés sous les trois découpages.</td></tr>"
+      "<tr><td>D-01 (strict / souple)</td><td>Souple ; les résultats principaux sont vérifiés sous les trois découpages.</td></tr>"
       "<tr><td>Règle 4, grammaire (discussion du 26-10)</td><td>Admise dans l'<i>analyse</i> seulement, citée comme source (corpus), jamais dans la construction.</td></tr>"
       "<tr><td>D-17 (pas de comparaison entre racines)</td><td>Respectée au niveau 5 ; l'étude de racines proches (11) suit l'exemple explicite du document (p. 4), à part.</td></tr>"
       "<tr><td>D-11 (pivot)</td><td>Pivot gardé pour les formes ; comparaison sans pivot pour les variations de tout le Coran.</td></tr>"
@@ -1112,8 +1112,8 @@ def build(res: dict, path: Path) -> None:
       "<tr><td>Q45 (tradition)</td><td>Paire rapprochée = deux versets cités dans la même entrée et partageant au moins 3 cases de suite (contrôlé contre le hasard).</td></tr>"
       "<tr><td>Q48 (fenêtres libres)</td><td>Couche d'analyse à côté des segments, qui ne changent pas : une différence de 1 ou 2 opérations entourée de contexte commun.</td></tr>"
       "<tr><td>Q50 à Q53 (ordre, opérateur, clôture, identité)</td><td>Couche d'analyse : annotation citée comme source pour nommer les transformations et les profils de formes ; la description reste faite sur les formes et les racines. Voir QUESTIONS.md.</td></tr>"
-      "<tr><td>D-01 (découpage)</td><td>Tranché par l'auteur le 2026-11-02 : découpage souple.</td></tr>"
-      "<tr><td>Q49 (récits, rime)</td><td>Récit parallèle = bloc de paires de versets consécutives partageant au moins 40 % du texte ; rime = dernière lettre et lettre précédente de la forme écrite (notion dérivée de la forme, à valider).</td></tr></table>")
+      "<tr><td>D-01 (découpage)</td><td>Tranché par l'auteur le 2026-11-02 : découpage souple, reporté dans DECISIONS.md. Restent ouverts les extraits sans marque.</td></tr>"
+      "<tr><td>Q49 (récits, rime)</td><td>Récit parallèle = bloc de paires de versets consécutives partageant au moins 40 % du texte ; rime = dernière lettre et lettre précédente de la forme écrite (notion dérivée de la forme, validée par l'auteur le 2026-11-03).</td></tr></table>")
 
     # --- limites --------------------------------------------------------------------
     w("<h2 id='limites'>23. Remarques critiques et limites</h2><ol>"
@@ -1126,11 +1126,9 @@ def build(res: dict, path: Path) -> None:
       "le mesure : la tradition compare des <i>passages</i>, souvent plus courts qu'un segment ou à cheval sur deux, et accepte des écarts de plus de deux opérations.</li>"
       "<li><b>L'annotation grammaticale est une interprétation.</b> La négation et les types de transformation viennent du corpus ; ils servent à examiner, pas "
       "à construire. Les erreurs d'annotation passent dans ces analyses.</li>"
-      "<li><b>Les lectures (riwāyāt)</b> ne sont pas encore appliquées aux résultats : aucun résultat n'a le statut « robuste ».</li>"
+      "<li><b>Les lectures (riwāyāt)</b> ne sont pas appliquées aux résultats, l'auteur gardant cette question pour plus tard (Q47) : aucun résultat n'a le statut « robuste ».</li>"
       "<li><b>Petits nombres.</b> فؤاد (15 segments), les implications à 2 lignes : pistes, pas résultats.</li></ol>")
-    w("<h3>Suites proposées</h3><ol><li>Passer les résultats principaux sur les 8 riwāyāt (statut « robuste ») : "
-      "à faire après la décision sur les écarts entre lectures (QUESTIONS.md, Q47).</li>"
-      "<li>Rime : distinguer ce qui vient de la grammaire (forme en ـا après كان) de ce qui vient du choix du mot (section 14).</li>"
+    w("<h3>Suites proposées</h3><ol><li>Rime : distinguer ce qui vient de la grammaire (forme en ـا après كان) de ce qui vient du choix du mot (section 14).</li>"
       "<li>Examiner une à une les exclusions (section 15), et les versets dont la clôture reste imprévisible (section 17).</li>"
       "<li>Étendre les types d'usage (niveau 5) à 20 racines de tailles variées et comparer leurs profils.</li>"
       "</ol>")

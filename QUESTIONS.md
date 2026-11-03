@@ -48,7 +48,7 @@ ci-dessous décrivent le code 0.9.0, bâti sur la spécification v0. Corresponda
 
 | Question | Réglée ou reprise par | Conséquence |
 |---|---|---|
-| Q1, Q16 | D-01 (ouverte) | segments du mushaf Hafs pour toutes les riwāyāt ; strict / souple reste à décider |
+| Q1, Q16 | **D-01 (tranchée pour le niveau des marques)** | segments du mushaf Hafs pour toutes les riwāyāt ; découpage souple ; restent ouverts les extraits sans marque |
 | Q2 | **D-02 (tranchée)** | `match_level: 1` écarté ; seule la واو de conjonction est à part |
 | Q3, Q4 | SPEC §2.2 et §2.3, D-06 | échelle 0 à 3 remplacée par E0–E4 ; le pivot ne compte plus parmi les éléments communs (voir Q23) |
 | Q5 | D-13, D-17, D-19 | comparaison des formes d'une même racine seulement |
@@ -1411,11 +1411,11 @@ Constats :
 Reste ouvert : passages à cheval sur deux versets ; regrouper les variations d'une même paire de
 récits.
 
-### Q49 — Récits parallèles et rime de la clôture (fait le 2026-10-29, à valider)
+### Q49 — Récits parallèles et rime de la clôture (fait le 2026-10-29, validé par l'auteur le 2026-11-03)
 Choisi sur délégation (« tu choisis ») après Q48. Code : `v2/coranpp2/recits.py`,
 `v2/run_recits.py` ; rapport v2, section 14 ; table `recits_paralleles.csv`.
 
-**Nouvelle notion à valider par l'auteur : la rime.** Elle est lue sur la forme écrite du dernier
+**Nouvelle notion, validée par l'auteur le 2026-11-03 : la rime.** Elle est lue sur la forme écrite du dernier
 mot d'un verset (dernière lettre et type de la lettre précédente : و ou ي, ا, autre). C'est une
 propriété de la forme, pas une catégorie grammaticale ; elle sert dans l'analyse seulement.
 **Défaut** : gardée telle quelle ; une définition plus fine (rime avec la voyelle de pause) peut
@@ -1437,7 +1437,7 @@ Constats :
   Statut : مثبت إحصائيا.
 - Une partie de l'adaptation passe par la construction (إن الله … قدير / كان الله … قديرا) : la
   part de la grammaire et celle du choix du mot restent à séparer.
-- Robustesse sur les riwāyāt : non faite, en attente de Q47.
+- Robustesse sur les riwāyāt : non faite, Q47 étant reportée par l'auteur (voir Q60).
 
 ### Q50 — Lois d'ordre et exclusions (fait le 2026-11-02)
 Autorisé par l'auteur le 2026-11-02 : « creuser de plus en plus … corrélations, transformations …
@@ -1495,7 +1495,7 @@ Code : `v2/coranpp2/identite.py` ; rapport v2, section 18. Exception de la règl
 utilise les catégories du الصرف, comme le niveau 0, dans la couche d'analyse.
 
 Constats : **aucun lien établi** (Mantel r = 0,019, p = 0,096, fréquence retirée). Le « lien réel mais minuscule » noté d'abord (r = 0,03, p entre 0,008 et 0,014) venait d'une erreur de lecture : voir Q59.
-Rejeté : les lettres partagées (الاشتقاق الكبير, notion hors du document, testée par exploration) ne
+Rejeté : les lettres partagées (الاشتقاق الكبير, notion hors du document, testée par exploration, test validé par l'auteur le 2026-11-03) ne
 rapprochent pas les compagnons ; le nombre de formes ne dit rien de la largeur du champ.
 
 ### Q54 — Comparaison hors Coran (faite puis retirée le 2026-11-02)
@@ -1528,7 +1528,7 @@ verset forme un niveau au-dessus (0,32). Les signes marquent une jointure, sans 
 ne garde que م et قلى, le souple ajoute ج et صلى. v2 utilise déjà le souple par défaut.
 
 **Décision de l'auteur (2026-11-02) : D-01 = découpage souple.** Toutes les marques م, قلى, ج, صلى ferment un segment, plus
-la fin de verset. `DECISIONS.md` vient de la conception et n'est pas modifié ici : à y reporter par l'auteur. La v2 utilisait
+la fin de verset. Reporté dans `DECISIONS.md` le 2026-11-03, à la demande de l'auteur. La v2 utilisait
 déjà ce découpage par défaut : aucun résultat ne change. Reste ouvert dans D-01 : les extraits du document qui ne
 correspondent à aucune marque (34:36 mots 1-8 ; 16:75 mots 4-9).
 
@@ -1579,3 +1579,9 @@ la clôture bouge de moins de 0,15 bit, car elle partage son flux aléatoire ave
 **Reproductibilité** : à code de calcul égal, deux exécutions donnent les mêmes résultats pour le choix de formes, l'identité, la transformation et l'ordre. Les ex æquo dépendaient de
 l'ordre des ensembles Python : compagnon principal (`roots._top`) et table des compagnons (`close_roots`) sont corrigés. **Reste** dans la clôture un ordre d'ex æquo
 dans `signatures` et un écart de 0,0004 sur un taux de la section 17, sans effet sur les conclusions.
+
+### Q60 — Validations de l'auteur (2026-11-03)
+- **Q49 validée** : la rime, lue sur la forme écrite du dernier mot d'un verset, est admise dans l'analyse.
+- **Q53 validée** : le test des lettres partagées (الاشتقاق الكبير) est admis, à titre d'exploration.
+- **D-01** : découpage souple reporté dans `DECISIONS.md`, à la demande de l'auteur. Q1 et Q16 sont réglées sur ce point. Reste ouvert : les deux extraits sans marque.
+- **Q47 reportée** : l'auteur garde la question des riwāyāt pour plus tard et demande de ne pas l'intégrer à l'analyse. Rien n'est calculé sur les riwāyāt, aucun résultat n'a le statut « robuste ».
