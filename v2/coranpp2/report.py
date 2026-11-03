@@ -49,6 +49,11 @@ def pct(x, d=0) -> str:
     return f"{x * 100:.{d}f} %".replace(".", ",")
 
 
+def pval(x) -> str:
+    """A permutation p is never 0: below the resolution of the draws it is only « < 0.001 »."""
+    return "p < 0,001" if x < 0.001 else f"p = {x:.3f}".replace(".", ",")
+
+
 def num(x) -> str:
     return f"{x:,}".replace(",", " ")
 
@@ -167,8 +172,8 @@ def _tradition(w, tr) -> None:
     w(f"<p>La tradition s'attache surtout aux <b>petites opérations de construction</b> : un حرف ajouté ou retiré "
       f"({ar('وسنزيد / سنزيد')}), une lettre collée ou un pronom ({ar('يستمع / يستمعون')}), une autre forme de la même racine, l'inversion "
       "(3 cas sur 4). Elle traite beaucoup moins les remplacements d'un mot plein et les ajouts de mots pleins, et moins les changements "
-      f"de la dernière case (p = {tr['by_end']['p']:.3f}), c'est-à-dire justement la logique de transformation la plus massive du texte (section 5). "
-      f"Les variations dans une même sourate sont deux fois plus traitées que les variations entre sourates (p = {tr['by_cross']['p']:.4f}) ; "
+      f"de la dernière case ({pval(tr['by_end']['p'])}), c'est-à-dire justement la logique de transformation la plus massive du texte (section 5). "
+      f"Les variations dans une même sourate sont deux fois plus traitées que les variations entre sourates ({pval(tr['by_cross']['p'])}) ; "
       "cet écart peut venir en partie de l'extraction (une citation se situe plus facilement dans la sourate de l'entrée) : "
       f"{status('ملاحظ')}</p>")
     w("<p>Les grandes séries de formules de clôture restent presque hors du champ de la tradition :</p>"
@@ -338,7 +343,7 @@ def _recits(w, rc) -> None:
     d = rc.get("rhyme_dose")
     if d:
         w("<p><b>La rime et la place du changement.</b> Plus une sourate rime de façon régulière, plus la clôture l'emporte sur l'ouverture "
-          f"(permutation : p = {d['p']:.3f}).</p><div class='scroll'><table><tr><th>Rime des sourates</th><th>Part des versets sur la rime dominante</th><th>Ferme</th><th>Ouvre</th><th>Milieu</th></tr>")
+          f"(permutation : {pval(d['p'])}).</p><div class='scroll'><table><tr><th>Rime des sourates</th><th>Part des versets sur la rime dominante</th><th>Ferme</th><th>Ouvre</th><th>Milieu</th></tr>")
         for x in d["groups"]:
             w(f"<tr><td>{x['label']}</td><td>{pct(x['low'])} à {pct(x['high'])}</td><td>{pct(x['close'])}</td><td>{pct(x['open'])}</td><td>{pct(x['mid'])}</td></tr>")
         w("</table></div>")
@@ -366,7 +371,7 @@ def _pause(w, pa) -> None:
     w("</table></div>")
     a = rows[0]
     w(f"<p>À une distance d'un mot, l'association vaut {a['cross']:.2f} à travers une pause, {a['cross_null']:.2f} à travers une fausse coupure et {a['inside']:.2f} sans coupure : <b>franchir une pause la divise par deux</b>. "
-      f"L'écart diminue avec la distance mais reste de même sens jusqu'à 6 mots (permutation sur toutes les distances : p = {pa['p']:.3f}). {status('مثبت إحصائيا')}</p>")
+      f"L'écart diminue avec la distance mais reste de même sens jusqu'à 6 mots (permutation sur toutes les distances : {pval(pa['p'])}). {status('مثبت إحصائيا')}</p>")
     sc = pa.get("scale")
     if not sc:
         return
@@ -592,8 +597,8 @@ def _cloture(w, k) -> None:
             tv, ts, rr, bo = tw["told_vs_not"], tw["told_vs_not_share"], tw["rare_vs_common"], tw["both"]
             w("<h3>Deux façons de régler la clôture : la formule ou la rime</h3>")
             w(f"<p>Le tableau montre que les clôtures imprévisibles suivent <i>davantage</i> la rime. Comme une sourate qui rime beaucoup et a peu de formules suffirait à produire cet effet, le test est fait <b>à l'intérieur de chaque sourate</b>, sur les {num(tv['n'])} versets à clôture récurrente. "
-              f"Les versets dont la clôture est prévue par les unités d'avant suivent la rime dans {pct(tv['told'])} des cas, les autres dans {pct(tv['not_told'])} : écart de <b>{100 * tv['diff']:+.0f} points</b> à sourate égale (permutation : p = {tv['p']:.3f}). "
-              f"Avec une mesure qui ne suppose aucune rime dominante (part des autres versets de la sourate ayant la même rime) : {pct(ts['told'])} contre {pct(ts['not_told'])}, écart de {100 * ts['diff']:+.0f} points (p = {ts['p']:.3f}). "
+              f"Les versets dont la clôture est prévue par les unités d'avant suivent la rime dans {pct(tv['told'])} des cas, les autres dans {pct(tv['not_told'])} : écart de <b>{100 * tv['diff']:+.0f} points</b> à sourate égale (permutation : {pval(tv['p'])}). "
+              f"Avec une mesure qui ne suppose aucune rime dominante (part des autres versets de la sourate ayant la même rime) : {pct(ts['told'])} contre {pct(ts['not_told'])}, écart de {100 * ts['diff']:+.0f} points ({pval(ts['p'])}). "
               f"La formule et la rime se complètent. {status('مثبت إحصائيا')}</p>")
             w(svg.hbars([{"label": "rime seule", "value": bo["rhyme_only"]}, {"label": "formule et rime", "value": bo["told_rhyme"]},
                          {"label": "formule seule", "value": bo["told_only"]}, {"label": "ni l'une ni l'autre", "value": bo["neither"], "role": "s0"}], pct=True, label_w=170, xmax=0.75))
