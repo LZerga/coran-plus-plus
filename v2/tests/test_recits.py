@@ -29,9 +29,31 @@ def test_rhyme_key():
     assert RC.rhyme("حَكِيمًا") == "·+ا"
 
 
-def test_dominant_leaves_the_verse_out():
-    c = collections.Counter({"a": 2, "b": 2})
-    assert RC.dominant(c, "a") == "b"
+def test_dominant_seen_from_a_verse():
+    assert RC.dominant(collections.Counter({"a": 3, "b": 2}), "b") == "a"
+    assert RC.dominant(collections.Counter({"a": 3, "b": 2}), "a") == "a"
+    # a tie does not turn every verse of the sura off rhyme
+    assert RC.dominant(collections.Counter({"a": 3, "b": 3}), "a") == "a"
+    assert RC.dominant(collections.Counter({"a": 3, "b": 3}), "b") == "b"
+    # a rhyme found on this verse alone does not count
+    assert RC.dominant(collections.Counter({"a": 1, "b": 1, "c": 2}), "a") == "c"
+    assert RC.dominant(collections.Counter({"a": 1, "b": 1}), "a") == "b"
+
+
+def test_no_long_sura_is_entirely_off_rhyme(ctx):
+    vr, sr = ctx["vr"], ctx["sr"]
+    by = collections.Counter()
+    tot = collections.Counter()
+    for v, k in vr.items():
+        tot[v[0]] += 1
+        by[v[0]] += k == RC.dominant(sr[v[0]], k)
+    assert all(by[s] > 0 for s, n in tot.items() if n >= 20)
+
+
+def test_same_rhyme_share():
+    c = collections.Counter({"a": 3, "b": 1})
+    assert RC.same_rhyme_share(c, "a") == 2 / 3
+    assert RC.same_rhyme_share(c, "b") == 0.0
 
 
 def test_known_narratives_form_blocks(ctx):

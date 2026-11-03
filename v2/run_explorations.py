@@ -1,5 +1,5 @@
 """Order and exclusions, transformation as an operator, what decides the closing, formal and
-narrative identity, the pause as a boundary (Q50–Q56): adds five keys to sorties/resultats.pkl (needs res["tradition"]);
+narrative identity, the pause as a boundary (Q50–Q57): adds five keys to sorties/resultats.pkl (needs res["tradition"]);
 then rebuild_report.py.
 
     .venv/Scripts/python.exe v2/run_explorations.py
@@ -40,6 +40,8 @@ def compute(tradition: dict, u=None) -> dict:
     out["cloture"]["root_laws"] = K.root_laws(u, rng2)
     out["cloture"]["without_formulas"] = K.laws_without_formulas(u, rng2)
     out["cloture"]["sura_map"] = K.sura_map(u, rng2)
+    out["cloture"]["open"] = K.open_closings(u, rng2)
+    out["cloture"]["two_ways"] = K.two_ways(u, rng2)
     out["pause"] = PA.analyse(u, rng2)
     out["pause"]["scale"] = PA.scale(u, rng2)
     return out

@@ -56,11 +56,24 @@ def sura_rhymes(vr: dict) -> dict[int, collections.Counter]:
 
 
 def dominant(counts: collections.Counter, leave_out: str | None = None) -> str:
-    """Most frequent rhyme of a sura, the tested verse left out (no self-confirmation)."""
-    c = counts.copy()
+    """Most frequent rhyme of a sura, seen from a verse of rhyme `leave_out`. A verse whose rhyme
+    leads, ties included, stays on it if at least one other verse shares it: otherwise, taking the
+    verse out would make the other rhyme lead each time, and in a sura with two tied rhymes every
+    verse would be « off rhyme ». A rhyme found on this verse alone never counts."""
     if leave_out is not None:
+        if counts[leave_out] >= 2 and counts[leave_out] == max(counts.values()):
+            return leave_out
+        c = counts.copy()
         c[leave_out] -= 1
-    return c.most_common(1)[0][0] if c else ""
+        return c.most_common(1)[0][0] if c else ""
+    return counts.most_common(1)[0][0] if counts else ""
+
+
+def same_rhyme_share(counts: collections.Counter, own: str) -> float:
+    """Part of the OTHER verses of the sura that have the rhyme of this verse. No dominant rhyme is
+    needed: the measure used to check the results that rest on one."""
+    n = sum(counts.values())
+    return (counts[own] - 1) / (n - 1) if n > 1 else 0.0
 
 
 def _sign_p(k: int, n: int) -> float:

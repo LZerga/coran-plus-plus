@@ -570,6 +570,37 @@ def _cloture(w, k) -> None:
             detail = " ; ".join(f"suite de {x['run']} formes : {x['tighter']} sur {x['roots']}" for x in wf)
             w(f"<p><b>Ces lois sont surtout portées par la répétition</b> : {rl['tighter']} racines sur {rl['roots']} au départ ; {detail}. Aucune racine n'a jamais une clôture plus dispersée. "
               f"Le test perd de la puissance à mesure qu'il perd des versets, mais l'effet médian baisse lui aussi. Ce résultat rejoint le document, qui fait du {ar('التكرار')} la catégorie première : ce qui ressemble à une règle de la racine passe par la formule répétée. {status('مثبت إحصائيا')}</p>")
+        op = k.get("open")
+        if op:
+            fn = {"length": ("unités par verset", 1), "closing_freq": ("fréquence du mot de clôture", 1), "prev_freq": ("fréquence de l'unité d'avant", 1),
+                  "on_rhyme": ("suit la rime de la sourate", 100), "echo": ("racine de la clôture déjà dans le corps", 100), "parallel": ("a un parallèle (suite de 4 formes)", 100)}
+            w("<h3>Les clôtures que rien ne prévoit</h3>")
+            w(f"<p>Parmi ces versets, {op['n_free']} ont une clôture presque imprévisible à partir des unités d'avant (moins de 2 %) et {op['n_told']} une clôture prévue (au moins une chance sur deux). En quoi diffèrent-ils ?</p>"
+              "<div class='scroll'><table><tr><th>Trait</th><th>Imprévisible</th><th>Prévue</th><th>q</th></tr>")
+            for x in op["features"]:
+                nm, m_ = fn[x["feature"]]
+                u_ = " %" if m_ == 100 else ""
+                w(f"<tr><td>{nm}</td><td>{x['free'] * m_:.1f}{u_}</td><td>{x['told'] * m_:.1f}{u_}</td><td>{x['q']:.3f}</td></tr>")
+            w("</table></div>")
+            top_ = op["suras"][:5]
+            low_ = op["suras"][-3:]
+            w(f"<p>Ces versets <b>ne forment pas de passages</b> : après un verset imprévisible, le suivant l'est dans {pct(op['after_free'])} des cas, autant que si les versets étaient mélangés dans leur sourate ({pct(op['after_free_null'])} ; p = {op['p_gather']:.2f}). "
+              "En revanche, la sourate compte : part de ces versets, de "
+              + " ; ".join(f"sourate {x['sura']} : {pct(x['free'])}" for x in top_) + " à " + " ; ".join(f"sourate {x['sura']} : {pct(x['free'])}" for x in low_) + ".</p>")
+        tw = k.get("two_ways")
+        if tw:
+            tv, ts, rr, bo = tw["told_vs_not"], tw["told_vs_not_share"], tw["rare_vs_common"], tw["both"]
+            w("<h3>Deux façons de régler la clôture : la formule ou la rime</h3>")
+            w(f"<p>Le tableau montre que les clôtures imprévisibles suivent <i>davantage</i> la rime. Comme une sourate qui rime beaucoup et a peu de formules suffirait à produire cet effet, le test est fait <b>à l'intérieur de chaque sourate</b>, sur les {num(tv['n'])} versets à clôture récurrente. "
+              f"Les versets dont la clôture est prévue par les unités d'avant suivent la rime dans {pct(tv['told'])} des cas, les autres dans {pct(tv['not_told'])} : écart de <b>{100 * tv['diff']:+.0f} points</b> à sourate égale (permutation : p = {tv['p']:.3f}). "
+              f"Avec une mesure qui ne suppose aucune rime dominante (part des autres versets de la sourate ayant la même rime) : {pct(ts['told'])} contre {pct(ts['not_told'])}, écart de {100 * ts['diff']:+.0f} points (p = {ts['p']:.3f}). "
+              f"La formule et la rime se complètent. {status('مثبت إحصائيا')}</p>")
+            w(svg.hbars([{"label": "rime seule", "value": bo["rhyme_only"]}, {"label": "formule et rime", "value": bo["told_rhyme"]},
+                         {"label": "formule seule", "value": bo["told_only"]}, {"label": "ni l'une ni l'autre", "value": bo["neither"], "role": "s0"}], pct=True, label_w=170, xmax=0.75))
+            w(f"<p class='note'>Sur les {num(tw['verses'])} versets distincts. « Formule » : clôture récurrente prévue par les unités d'avant avec au moins une chance sur deux. Un verset à clôture rare ne peut pas compter comme « formule » ici.</p>")
+            freq_ = " ; ".join(f"{x['label']} : {pct(x['rate'])}" for x in tw["by_frequency"])
+            w(f"<p>Ces deux façons n'épuisent pas tout : {pct(bo['neither'])} des versets n'ont ni l'une ni l'autre. Et l'idée simple « plus le mot est rare, plus il suit la rime » ne se vérifie pas : le lien avec la fréquence du mot n'est pas régulier ({freq_}). "
+              f"À l'échelle des sourates, il n'y a pas non plus de compensation : une sourate qui a plus de formules n'a pas moins de rime (ρ = {tw['rho']:.2f}, p = {tw['p_rho']:.2f}). Le lien vaut verset par verset, dans une même sourate.</p>")
         sm = k.get("sura_map")
         if sm:
             big = sm["suras"]
@@ -619,6 +650,9 @@ def _bilan(w, r) -> None:
         ("La clôture dépend de l'unité juste avant", f"+{e['bits'][('frame',)] - e['base']:.2f} bits", "tient"),
         ("La racine de la clôture revient du corps du verset", f"{pct(k['echo']['obs'], 1)} contre {pct(k['echo']['null'], 1)}", "tient"),
         ("Le corps du verset annonce la clôture", f"+{e['bits'][('body',)] - e['base']:.2f} bit", "modeste"),
+        ("Formule et rime se complètent, verset par verset, dans une même sourate", f"{pct(k['two_ways']['told_vs_not']['told'])} contre {pct(k['two_ways']['told_vs_not']['not_told'])} sur la rime", "tient"),
+        ("Les clôtures imprévisibles forment des passages", f"p = {k['open']['p_gather']:.2f}", "rejetée"),
+        ("Une sourate à formules a moins de rime", f"ρ = {k['two_ways']['rho']:.2f}", "rejetée"),
         ("Les signes de pause coupent selon leur force", "صلى، ج، قلى coupent autant, لا aussi", "rejetée"),
         ("Chaque racine a sa loi de clôture, hors formules répétées", f"{k['root_laws']['tighter']} racines, {k['without_formulas'][-1]['tighter']} sans les parallèles", "rejetée"),
         ("La rime décide la clôture", f"+{e['bits'][('rhyme',)] - e['base']:.2f} bit ; {pct(r['recits']['frame_end']['by_sura_pair']['diff_mean'])} contre {pct(r['recits']['frame_end']['by_sura_pair']['same_mean'])} (section 14)", "modeste"),
@@ -719,7 +753,7 @@ def build(res: dict, path: Path) -> None:
           f"ne dépasse pas {pct(hi_)} (de {pct(lo_, 1)} à {pct(hi_)}). Dans un monde de pure règle, construit comme contrôle, elle serait bien plus haute. {status('مثبت إحصائيا')}</div>")
         w(f"<div class='card'><b>14. Ce qui décide la clôture</b>Sur {-kk['base']:.1f} bits à deviner, appris sur d'autres sourates : unité juste avant +{kk['bits'][('frame',)] - kk['base']:.2f}, "
           f"corps du verset +{kk['bits'][('body',)] - kk['base']:.2f}, rime +{kk['bits'][('rhyme',)] - kk['base']:.2f}. Il reste {-kk['bits'][fl]:.1f} bits inexpliqués. {status('مثبت إحصائيا')}</div>")
-        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Neuf hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
+        w(f"<div class='card'><b>15. Ce qui ne marche pas</b>Onze hypothèses rejetées, dont plusieurs à moi : les lettres partagées, زيادة المبنى, la composition des opérateurs, "
           f"les exceptions au service de la rime… Voir le <a href='#bilan'>bilan</a>.</div>")
     if res.get("pause"):
         pa_ = res["pause"]["by_distance"][0]
@@ -728,6 +762,10 @@ def build(res: dict, path: Path) -> None:
         lw = res["cloture"]
         w(f"<div class='card'><b>17. La loi de clôture passe par la formule</b>{lw['root_laws']['tighter']} racines sur {lw['root_laws']['roots']} ferment sur moins de mots qu'au hasard, aucune sur davantage. "
           f"Sans les versets parallèles, il n'en reste que {lw['without_formulas'][-1]['tighter']}. Ce qui ressemble à une règle de la racine passe par le {ar('التكرار')}. {status('مثبت إحصائيا')}</div>")
+    if res.get("cloture", {}).get("two_ways"):
+        tw_ = res["cloture"]["two_ways"]["told_vs_not"]
+        w(f"<div class='card'><b>18. La clôture : la formule ou la rime</b>À l'intérieur d'une même sourate, les versets dont la clôture est prévue par les unités d'avant suivent moins la rime ({pct(tw_['told'])} contre {pct(tw_['not_told'])}). "
+          f"Les deux façons de régler la clôture se complètent, verset par verset. {status('مثبت إحصائيا')}</div>")
     rc = res.get("recits")
     if rc:
         fe = rc["frame_end"]["by_sura_pair"]

@@ -49,3 +49,19 @@ def test_root_laws_only_tighten(u):
     assert by["كثر"]["top"][0][0] == "يَعْلَمُون"
     assert by["كثر"]["gain"] > 0.5
     assert np.median([x["gain"] for x in r["table"]]) > 0
+
+
+def test_formula_and_rhyme_complement_each_other(u):
+    r = K.two_ways(u, np.random.default_rng(3), n_perm=50)
+    assert r["told_vs_not"]["diff"] < -0.1
+    assert r["told_vs_not_share"]["diff"] < -0.03
+    assert abs(sum(r["both"].values()) - 1) < 1e-9
+
+
+def test_open_closings_compare_two_groups(u):
+    r = K.open_closings(u, np.random.default_rng(4), n_perm=50)
+    by = {x["feature"]: x for x in r["features"]}
+    assert r["n_free"] > 100 and r["n_told"] > 100
+    assert by["parallel"]["free"] < by["parallel"]["told"]
+    assert by["on_rhyme"]["free"] > by["on_rhyme"]["told"]
+

@@ -1527,6 +1527,25 @@ verset forme un niveau au-dessus (0,32). Les signes marquent une jointure, sans 
 **Pour D-01** (ouverte, à trancher par l'auteur) : c'est un argument pour le découpage souple. Rappel : le strict
 ne garde que م et قلى, le souple ajoute ج et صلى. v2 utilise déjà le souple par défaut.
 
+**Décision de l'auteur (2026-11-02) : D-01 = découpage souple.** Toutes les marques م, قلى, ج, صلى ferment un segment, plus
+la fin de verset. `DECISIONS.md` vient de la conception et n'est pas modifié ici : à y reporter par l'auteur. La v2 utilisait
+déjà ce découpage par défaut : aucun résultat ne change. Reste ouvert dans D-01 : les extraits du document qui ne
+correspondent à aucune marque (34:36 mots 1-8 ; 16:75 mots 4-9).
+
 **Correction à Q55** : à même mot écrit après la frontière, l'écart passe de 0,48 à 0,35 à un mot de distance, de
 0,19 à 0,08 à deux mots, et n'est plus net à quatre. L'effet de la pause est réel surtout au contact ; le contrôle reste
 partiel (un même mot peut relier deux mots ou deux propositions).
+
+### Q57 — Formule et rime ; un défaut corrigé dans la rime dominante (fait le 2026-11-02)
+Code : `cloture.open_closings`, `cloture.two_ways` ; rapport v2, section 17.
+
+**Défaut corrigé** : la rime dominante était calculée sans le verset testé. Dans une sourate à deux rimes à égalité, c'était donc
+toujours l'autre qui menait, et tous les versets passaient « hors rime » (0 % aux sourates 57, 69, 75, 88). `recits.dominant` est
+corrigé : une rime en tête, égalité comprise, reste la rime du verset si un autre verset la partage. Les sections 14 et 17 sont
+recalculées ; le calcul par couple de sourates, qui ne retirait pas le verset, n'est pas touché.
+
+Constats : à l'intérieur d'une même sourate, les versets dont la clôture est prévue par les unités d'avant suivent moins la
+rime : la formule et la rime se complètent, verset par verset. Vérifié avec une mesure sans rime dominante (`same_rhyme_share`).
+Rejetés : les clôtures imprévisibles ne forment pas de passages ; une sourate à formules n'a pas moins de rime ; « plus le mot est
+rare, plus il suit la rime » n'est pas régulier.
+**Limite** : la clé de rime reste grossière (ـة compte selon la lettre d'avant) ; voir Q49, à valider par l'auteur.

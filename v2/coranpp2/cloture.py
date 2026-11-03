@@ -463,3 +463,186 @@ def sura_map(units, rng, min_closing: int = 8, min_verses: int = 20, n_perm: int
     null = [float(np.corrcoef(rng.permutation(a), b)[0, 1]) for _ in range(n_perm)]
     return {"suras": big, "rho": rho, "p": (sum(abs(x) >= abs(rho) for x in null) + 1) / (n_perm + 1)}
 
+
+def _wilson(k, n, z=1.96):
+    if not n:
+        return 0.0, 0.0
+    q = k / n
+    d = 1 + z * z / n
+    c = (q + z * z / (2 * n)) / d
+    h = z * math.sqrt(q * (1 - q) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def open_closings(units, rng, min_closing: int = 8, n_perm: int = 1000) -> dict:
+    """The verses whose closing stays hard to tell (P < 0.02 from all the other verses) against
+    those where it is told (P ≥ 0.5). What do they have in common, and do they gather in the text?
+    Differences tested by permuting the two labels; gathering by shuffling inside each sura."""
+    from . import recits as RC
+    from .ordre import _bh
+    rows = verses(units)
+    cnt = collections.Counter(r["close"] for r in rows)
+    vr = RC.verse_rhymes(units)
+    sr = RC.sura_rhymes(vr)
+    prev_n = collections.Counter(r["forms"][-2] for r in rows)
+    kept = [dict(r, cls=r["close"]) for r in rows if cnt[r["close"]] >= min_closing]
+    classes = sorted({r["cls"] for r in kept})
+    levels = [("1", lambda r: tuple(r["forms"][-2:-1])), ("2", lambda r: tuple(r["forms"][-3:-1])), ("3", lambda r: tuple(r["forms"][-4:-1]))]
+    p = _chain_scores(kept, levels, classes)["3"]
+    grams = collections.Counter()
+    for r in rows:
+        f = r["forms"]
+        for g in {tuple(f[i:i + 4]) for i in range(len(f) - 3)}:
+            grams[g] += 1
+
+    def features(r):
+        f = r["forms"]
+        dom = RC.dominant(sr[r["sura"]], vr[r["v"]])
+        return {"length": float(len(f)), "closing_freq": float(cnt[r["close"]]), "prev_freq": float(prev_n[f[-2]]),
+                "on_rhyme": float(vr[r["v"]] == dom), "echo": float(r["close_root"] in r["body"]) if r["close_root"] else 0.0,
+                "parallel": float(any(grams[tuple(f[i:i + 4])] > 1 for i in range(len(f) - 3)))}
+
+    F = [features(r) for r in kept]
+    names = list(F[0])
+    told = p >= 0.5
+    free = p < 0.02
+    res = []
+    for nm in names:
+        x = np.array([q[nm] for q in F])
+        a, b = x[free], x[told]
+        obs = float(a.mean() - b.mean())
+        pool = np.concatenate([a, b])
+        ge = 0
+        for _ in range(n_perm):
+            rng.shuffle(pool)
+            ge += abs(pool[: len(a)].mean() - pool[len(a):].mean()) >= abs(obs)
+        res.append({"feature": nm, "free": float(a.mean()), "told": float(b.mean()), "p": (ge + 1) / (n_perm + 1)})
+    for r_, q in zip(res, _bh([x["p"] for x in res])):
+        r_["q"] = q
+    # do they gather? consecutive kept verses of a sura
+    by = collections.defaultdict(list)
+    for i, r in enumerate(kept):
+        by[r["sura"]].append((r["v"][1], i))
+    seqs = [[i for _, i in sorted(v)] for v in by.values() if len(v) >= 10]
+
+    def same(lbl):
+        n_ = m = 0
+        for s_ in seqs:
+            ll = lbl[s_]
+            n_ += int((ll[1:] & ll[:-1]).sum())
+            m += int(ll[:-1].sum())
+        return n_ / max(m, 1)
+
+    obs = same(free)
+    null = []
+    for _ in range(n_perm):
+        lbl = free.copy()
+        for s_ in seqs:
+            lbl[s_] = rng.permutation(lbl[s_])
+        null.append(same(lbl))
+    su = collections.defaultdict(lambda: [0, 0, 0])
+    for r, q in zip(kept, p):
+        c = su[r["sura"]]
+        c[0] += 1
+        c[1] += q < 0.02
+        c[2] += q >= 0.5
+    table = [{"sura": s_, "verses": c[0], "free": c[1] / c[0], "told": c[2] / c[0]} for s_, c in su.items() if c[0] >= 15]
+    closings = collections.Counter(r["close"] for r, q in zip(kept, p) if q < 0.02)
+    ex = sorted(zip(p.tolist(), range(len(kept))))[:12]
+    return {"verses": len(kept), "n_free": int(free.sum()), "n_told": int(told.sum()), "features": res,
+            "after_free": float(obs), "after_free_null": float(np.mean(null)), "p_gather": (sum(x >= obs for x in null) + 1) / (n_perm + 1),
+            "base_free": float(free.mean()), "suras": sorted(table, key=lambda x: -x["free"]),
+            "closings_free": closings.most_common(15), "shares_free": {w: closings[w] / cnt[w] for w in closings if cnt[w] >= 15},
+            "examples": [{"ref": f"{kept[i]['v'][0]}:{kept[i]['v'][1]}", "prev": kept[i]["forms"][-2], "close": kept[i]["close"], "p": q} for q, i in ex]}
+
+
+def two_ways(units, rng, min_closing: int = 8, n_perm: int = 2000) -> dict:
+    """Is the closing settled in two complementary ways, by the formula or by the rhyme? Inside
+    each sura (so that a sura with more rhyme and fewer formulas proves nothing): do the verses whose
+    closing is told by the units before follow the rhyme less, and do rare closings follow it more?
+    Statistic: difference of the rates, sura by sura, weighted; labels permuted inside each sura."""
+    from . import recits as RC
+    rows = verses(units)
+    vr = RC.verse_rhymes(units)
+    sr = RC.sura_rhymes(vr)
+    cnt = collections.Counter(r["close"] for r in rows)
+    for r in rows:
+        r["on_rhyme"] = vr[r["v"]] == RC.dominant(sr[r["sura"]], vr[r["v"]])
+        r["same_share"] = RC.same_rhyme_share(sr[r["sura"]], vr[r["v"]])
+
+    def stratified(items, label):
+        """items: (sura, on_rhyme), label: bool array. Mean difference on_rhyme(label) - on_rhyme(not)."""
+        by = collections.defaultdict(list)
+        for i, (s_, _) in enumerate(items):
+            by[s_].append(i)
+        y = np.array([x[1] for x in items], dtype=float)
+        groups = [np.array(v) for v in by.values()]
+
+        def stat(lab):
+            tot = w_ = 0.0
+            for g in groups:
+                a, n_ = lab[g].sum(), len(g)
+                if 0 < a < n_:
+                    wt = a * (n_ - a) / n_
+                    tot += wt * (y[g][lab[g]].mean() - y[g][~lab[g]].mean())
+                    w_ += wt
+            return tot / w_ if w_ else float("nan")
+
+        obs = stat(label)
+        ge = 0
+        lab = label.copy()
+        for _ in range(n_perm):
+            for g in groups:
+                lab[g] = rng.permutation(lab[g])
+            ge += abs(stat(lab)) >= abs(obs)
+        return obs, (ge + 1) / (n_perm + 1), float(y[label].mean()), float(y[~label].mean())
+
+    # 1. told by the formula against not told (verses closing on a recurrent word)
+    kept = [dict(r, cls=r["close"]) for r in rows if cnt[r["close"]] >= min_closing]
+    classes = sorted({r["cls"] for r in kept})
+    levels = [("1", lambda r: tuple(r["forms"][-2:-1])), ("2", lambda r: tuple(r["forms"][-3:-1])), ("3", lambda r: tuple(r["forms"][-4:-1]))]
+    p_ = _chain_scores(kept, levels, classes)["3"]
+    d1, p1, r1, r0 = stratified([(r["sura"], r["on_rhyme"]) for r in kept], p_ >= 0.5)
+    ds, ps, s1, s0 = stratified([(r["sura"], r["same_share"]) for r in kept], p_ >= 0.5)
+    # 2. rare closings against frequent closings, on all the verses
+    allv = [(r["sura"], r["on_rhyme"]) for r in rows]
+    rare = np.array([cnt[r["close"]] <= 3 for r in rows])
+    d2, p2, q1, q0 = stratified(allv, rare)
+    # 3. rate by frequency of the closing word
+    bins = [(1, 1, "une seule fois"), (2, 3, "2 ou 3 fois"), (4, 7, "4 à 7"), (8, 20, "8 à 20"), (21, 10**6, "21 et plus")]
+    freq = []
+    for lo, hi, lab in bins:
+        sub = [r for r in rows if lo <= cnt[r["close"]] <= hi]
+        k = sum(r["on_rhyme"] for r in sub)
+        a, b = _wilson(k, len(sub))
+        freq.append({"label": lab, "n": len(sub), "rate": k / max(len(sub), 1), "lo": a, "hi": b})
+    # 4. map of the suras
+    by = collections.defaultdict(list)
+    for r in rows:
+        by[r["sura"]].append(r)
+    kept_by = collections.defaultdict(list)
+    for r, t in zip(kept, (p_ >= 0.5).tolist()):
+        kept_by[r["sura"]].append(t)
+    suras = [{"sura": s_, "verses": len(v), "rhyme": sum(r["on_rhyme"] for r in v) / len(v), "told": sum(kept_by[s_]) / len(v)} for s_, v in by.items() if len(v) >= 20]
+
+    def rank(x):
+        o = np.argsort(x)
+        q = np.empty(len(x))
+        q[o] = np.arange(len(x))
+        return q
+
+    a_, b_ = rank(np.array([x["rhyme"] for x in suras])), rank(np.array([x["told"] for x in suras]))
+    rho = float(np.corrcoef(a_, b_)[0, 1])
+    null = [float(np.corrcoef(rng.permutation(a_), b_)[0, 1]) for _ in range(n_perm)]
+    cov = sum(1 for x in rows if x["on_rhyme"]) / len(rows)
+    both = {"told_rhyme": 0, "told_only": 0, "rhyme_only": 0, "neither": 0}
+    kv = {r["v"]: t for r, t in zip(kept, (p_ >= 0.5).tolist())}
+    for r in rows:
+        t = kv.get(r["v"], False)
+        both["told_rhyme" if t and r["on_rhyme"] else "told_only" if t else "rhyme_only" if r["on_rhyme"] else "neither"] += 1
+    return {"verses": len(rows), "told_vs_not": {"diff": d1, "p": p1, "told": r1, "not_told": r0, "n": len(kept)},
+            "told_vs_not_share": {"diff": ds, "p": ps, "told": s1, "not_told": s0},
+            "rare_vs_common": {"diff": d2, "p": p2, "rare": q1, "common": q0, "n": len(rows)},
+            "by_frequency": freq, "suras": suras, "rho": rho, "p_rho": (sum(abs(x) >= abs(rho) for x in null) + 1) / (n_perm + 1),
+            "on_rhyme": cov, "both": {k: v / len(rows) for k, v in both.items()}}
+
