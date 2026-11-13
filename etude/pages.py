@@ -1,0 +1,199 @@
+"""Pages HTML de l'étude (sans serveur ; l'arabe est mis en forme par le navigateur)."""
+
+from __future__ import annotations
+
+import html
+import json
+
+from .recensement import Recensement
+
+E = html.escape
+NOMS = {"souple": "segment souple", "aya": "verset"}
+OPS = ["O1", "O2-E4", "O2-E3", "O2-E1", "O2-E2", "O3"]
+OPS_NOMS = {"O1": "ajout / retrait", "O2-E4": "remplacement, autre racine", "O2-E3": "remplacement, même racine",
+            "O2-E1": "lettre ou pronom ajouté", "O2-E2": "pronom changé", "O3": "inversion"}
+OPS_COURTS = {"O1": "ajout", "O2-E4": "autre racine", "O2-E3": "même racine", "O2-E1": "lettre +",
+              "O2-E2": "pronom", "O3": "inversion"}
+
+CSS = """
+:root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#e4e3de;--soft:#f0efec;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--grey:#b4b2aa;--hl:#fde7c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#383835;--soft:#262624;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--grey:#6b6a65;--hl:#5a4316}}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,'Segoe UI',Arial,sans-serif;margin:0 auto;padding:16px;max-width:1150px}
+h1{font-size:21px}h2{font-size:16px;margin-top:30px}p,li{color:var(--ink2);font-size:14px;line-height:1.55}
+a{color:var(--s1)}nav a{margin-right:14px;font-size:14px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;font-size:14px}
+td,th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{font-size:12px;color:var(--ink2);font-weight:500;text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ar{direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:18px;line-height:1.7}
+.ch{background:var(--hl);border-radius:3px;padding:0 2px}
+.refs{font-size:12px;color:var(--ink2);direction:ltr;max-width:220px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px;margin:1px;white-space:nowrap}
+.niv-A{color:var(--s1)}.niv-B{color:var(--s2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.filters select,.filters input{font-size:14px;padding:3px}
+.chart text{font-size:11px;fill:var(--ink2)}.chart .t{font-size:12px;fill:var(--ink)}
+.small{font-size:12px;color:var(--ink2)}
+"""
+
+
+def page(titre: str, corps: str) -> str:
+    nav = ("<nav><a href='index.html'>Accueil</a><a href='paires_souple.html'>Paires (segments)</a>"
+           "<a href='paires_aya.html'>Paires (versets)</a><a href='repetitions.html'>Répétitions</a></nav>")
+    return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
+            f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
+            f"<style>{CSS}</style></head><body>{nav}{corps}</body></html>")
+
+
+def barres(cats: list[str], series: list[tuple[str, list[float], str]], titre: str,
+           fmt=lambda v: f"{v:.0f}", hauteur: int = 190, notes: list[str] | None = None) -> str:
+    """Barres groupées en SVG ; une seule échelle ; valeur écrite au-dessus de chaque barre."""
+    W, H, top, bottom, left = 560, hauteur, 28, 34, 8
+    vmax = max(max(v) for _, v, _ in series) or 1
+    gw = (W - left) / len(cats)
+    bw = min(34, (gw - 16) / len(series))
+    out = [f"<svg class='chart' width='{W}' height='{H}' role='img' aria-label='{E(titre)}' viewBox='0 0 {W} {H}'>",
+           f"<text class='t' x='0' y='14'>{E(titre)}</text>"]
+    base = H - bottom
+    for i, c in enumerate(cats):
+        x0 = left + i * gw + (gw - bw * len(series)) / 2
+        for s, (_, vals, col) in enumerate(series):
+            v = vals[i]
+            h = (base - top) * v / vmax
+            x = x0 + s * bw
+            out.append(f"<rect x='{x + 1:.1f}' y='{base - h:.1f}' width='{bw - 2:.1f}' height='{max(h, 0.5):.1f}' rx='3' style='fill:{col}'><title>{E(c)} · {fmt(v)}</title></rect>")
+            out.append(f"<text x='{x + bw / 2:.1f}' y='{base - h - 4:.1f}' text-anchor='middle'>{fmt(v)}</text>")
+        out.append(f"<text x='{left + i * gw + gw / 2:.1f}' y='{base + 14}' text-anchor='middle'>{E(c)}</text>")
+        if notes:
+            out.append(f"<text x='{left + i * gw + gw / 2:.1f}' y='{base + 27}' text-anchor='middle'>{E(notes[i])}</text>")
+    out.append(f"<line x1='0' x2='{W}' y1='{base}' y2='{base}' style='stroke:var(--line)'/>")
+    leg = "".join(f"<span style='display:inline-block;width:10px;height:10px;background:{col};margin:0 4px 0 12px;border-radius:2px'></span>{E(n)}"
+                  for n, _, col in series)
+    out.append("</svg>")
+    return f"<div class='wrap'>{''.join(out)}</div><div class='small'>{leg}</div>"
+
+
+def texte_marque(forms: list[str], marques: set[int]) -> str:
+    return " ".join(f"<span class='ch'>{E(f)}</span>" if k in marques else E(f) for k, f in enumerate(forms))
+
+
+def page_paires(r: Recensement) -> str:
+    rows = []
+    for i, p in enumerate(r.paires, 1):
+        ta, tb = r.textes[p.a], r.textes[p.b]
+        ma = {k for o in p.ops for k in o.pos_a}
+        mb = {k for o in p.ops for k in o.pos_b}
+        ops = "".join(f"<span class='tag'>{E(o.nom)}</span>" for o in p.ops)
+        pid = f"{'S' if r.decoupage == 'souple' else 'V'}{i:04d}"
+        rows.append(
+            f"<tr data-n='{p.niveau}' data-o='{E(' '.join(o.nom for o in p.ops))}' data-k='{len(p.ops)}'>"
+            f"<td class='small'>{pid}</td><td class='niv-{p.niveau}'><b>{p.niveau}</b></td><td>{ops}</td>"
+            f"<td class='ar'>{texte_marque(ta.forms, ma)}</td><td class='refs'>{E(', '.join(ta.refs))}</td>"
+            f"<td class='ar'>{texte_marque(tb.forms, mb)}</td><td class='refs'>{E(', '.join(tb.refs))}</td>"
+            f"<td class='n'>{p.poids}</td></tr>")
+    opts = "".join(f"<option value='{o}'>{o} — {OPS_NOMS[o]}</option>" for o in OPS)
+    corps = f"""
+<h1>Paires de variation minimale — {NOMS[r.decoupage]}</h1>
+<p>Chaque ligne compare deux textes distincts qui ne diffèrent que par 1 ou 2 opérations. Les cases
+touchées sont surlignées. Niveau A : le plus court des deux a 5 cases ou plus ; B : 4 cases. Les
+paires de niveau C (3 cases ou moins) ne sont pas listées : elles relèvent des cadres (lot 4).
+Poids : sourates du premier × sourates du second (un texte compte une fois par sourate).</p>
+<div class='filters'>
+<label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option></select></label>
+<label>Opération <select id='fo'><option value=''>toutes</option>{opts}</select></label>
+<label>Nombre <select id='fk'><option value=''>1 ou 2</option><option>1</option><option>2</option></select></label>
+<label>Chercher <input id='fq' placeholder='mot ou référence'></label>
+<span id='cnt' class='small'></span></div>
+<div class='wrap'><table id='t'><tr><th>id</th><th>niv.</th><th>opérations</th><th>texte 1</th><th>réf.</th><th>texte 2</th><th>réf.</th><th>poids</th></tr>
+{''.join(rows)}</table></div>
+<script>
+const f=()=>{{const n=fn.value,o=fo.value,k=fk.value,q=fq.value.trim();let c=0;
+for(const tr of document.querySelectorAll('#t tr[data-n]')){{
+ const ok=(!n||tr.dataset.n===n)&&(!o||tr.dataset.o.split(' ').includes(o))&&(!k||tr.dataset.k===k)&&(!q||tr.textContent.includes(q));
+ tr.style.display=ok?'':'none';if(ok)c++;}}cnt.textContent=c+' paires';}};
+for(const el of [fn,fo,fk]) el.onchange=f; fq.oninput=f; f();
+</script>"""
+    return page(f"Paires — {NOMS[r.decoupage]}", corps)
+
+
+def page_repetitions(r: Recensement) -> str:
+    rep = sorted((t for t in r.textes if t.n_occ > 1), key=lambda t: (-t.n_occ, -len(t.suras)))
+    rows = "".join(
+        f"<tr><td class='n'>{t.n_occ}</td><td class='n'>{len(t.suras)}</td><td>{t.sorte}</td>"
+        f"<td class='ar'>{E(' '.join(t.forms))}</td><td class='refs'>{E(', '.join(t.refs))}</td></tr>" for t in rep)
+    corps = f"""
+<h1>Répétitions — {NOMS[r.decoupage]}</h1>
+<p>Textes de segment qui reviennent à l'identique. <b>Refrain</b> : il reste dans une seule sourate ;
+<b>formule</b> : il passe d'une sourate à l'autre. Dans les comptes de l'étude, un texte compte une
+fois par sourate (M-04) ; le nombre d'occurrences est donné ici.</p>
+<div class='wrap'><table><tr><th>fois</th><th>sourates</th><th>sorte</th><th>texte</th><th>références</th></tr>{rows}</table></div>"""
+    return page("Répétitions", corps)
+
+
+def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict) -> str:
+    def chiffre(d, cle):
+        return res[d][cle]
+    lignes = [
+        ("Segments (basmala exclue)", "segments"), ("Textes distincts", "textes"),
+        ("Textes répétés (refrains / formules)", None), ("Paires niveau A", None), ("Paires niveau B", None),
+        ("Paires niveau C (renvoyées au lot 4)", "paires_c"), ("Poids A + B (un texte par sourate)", None)]
+    trs = []
+    for lab, cle in lignes:
+        cells = []
+        for d in ("souple", "aya"):
+            r = res[d]
+            if cle:
+                v = f"{r[cle]:,}"
+            elif lab.startswith("Textes répétés"):
+                v = f"{r['repetes']:,} ({r['refrains']} / {r['formules']})"
+            elif lab.endswith(" A"):
+                v = f"{r['paires']['A']:,} <span class='small'>dont {r['une_operation']['A']} à 1 opération</span>"
+            elif lab.endswith(" B"):
+                v = f"{r['paires']['B']:,} <span class='small'>dont {r['une_operation']['B']} à 1 opération</span>"
+            else:
+                v = f"{r['poids']['A'] + r['poids']['B']:,}"
+            cells.append(f"<td class='n'>{v.replace(',', ' ')}</td>")
+        trs.append(f"<tr><th>{lab}</th>{''.join(cells)}</tr>")
+    table = f"<table><tr><th></th><th>segment souple</th><th>verset</th></tr>{''.join(trs)}</table>"
+
+    graph_hasard = []
+    for d in ("souple", "aya"):
+        reel = [res[d]["paires"]["A"], res[d]["paires"]["B"], res[d]["paires_c"]]
+        moy = [hasard[d][n]["moyenne"] for n in "ABC"]
+        notes = [f"hasard {hasard[d][n]['min']}–{hasard[d][n]['max']}" for n in "ABC"]
+        graph_hasard.append(barres(["A (5+)", "B (4)", "C (≤ 3)"],
+                                   [("texte réel", reel, "var(--s1)"), ("mots mélangés (moyenne)", moy, "var(--grey)")],
+                                   f"Paires par niveau — {NOMS[d]}", notes=notes))
+
+    def parts(d, n):
+        tot = sum(v for k, v in res[d]["operations"].items() if k.startswith(n + "|")) or 1
+        return [100 * res[d]["operations"].get(f"{n}|{o}", 0) / tot for o in OPS]
+    graph_ops = barres(OPS, [("niveau A", parts("souple", "A"), "var(--s1)"), ("niveau B", parts("souple", "B"), "var(--s2)")],
+                       "Part de chaque opération (segments souples, % des opérations)", fmt=lambda v: f"{v:.0f}",
+                       notes=[OPS_COURTS[o] for o in OPS])
+    rv = recouv
+    graph_rec = barres(["paires de versets", "paires de segments"],
+                       [("retrouvées dans l'autre découpage", [rv["versets_avec_paire_de_segments"], rv["segments_dans_paire_de_versets"]], "var(--s3)"),
+                        ("total", [rv["paires_versets"], rv["paires_segments"]], "var(--grey)")],
+                       "Segment souple et verset : qui voit quoi ?")
+    corps = f"""
+<h1>Étude des المتشابهات — lot 1 : le recensement</h1>
+<p>Toutes les paires de textes presque identiques dans tout le Coran : 1 ou 2 opérations, sans forme de
+référence, toutes racines (M-01 à M-04). Calcul du {E(journal['date'])}, code {E(journal['code'])},
+réglages <code>{E(journal['parametres_empreinte'])}</code>.</p>
+<h2>Chiffres</h2><div class='wrap'>{table}</div>
+<h2>Le texte réel contre le hasard</h2>
+<p>Même recherche sur un texte où les mots sont mélangés entre segments (longueurs gardées,
+{journal['tirages']} tirages) : ce que le hasard produit seul. Niveau C : le hasard fait autant ou plus que
+le texte réel, d'où le renvoi aux cadres.</p>{''.join(graph_hasard)}
+<h2>Quelles opérations ?</h2><p>Une paire peut porter deux opérations ; chaque opération compte une fois.</p>{graph_ops}
+<h2>Segment et verset</h2>
+<p>Une paire de versets presque identiques porte presque toujours une paire de segments ; l'inverse est
+rare : la plupart des variations entre segments se trouvent dans des versets qui diffèrent davantage
+ailleurs. Le segment voit beaucoup plus de variations que le verset.</p>{graph_rec}
+<h2>Pages</h2><ul>
+<li><a href='paires_souple.html'>Paires de segments</a> et <a href='paires_aya.html'>paires de versets</a> (filtres par niveau, opération, mot)</li>
+<li><a href='repetitions.html'>Répétitions : refrains et formules</a></li>
+<li><a href='2026-11-13_exemple_inna_fi_dhalika.html'>Exemple travaillé : <span class='ar'>إِنّ فِى ذَٰلِك لَـ…</span></a> (avant le lot 1)</li></ul>
+<p class='small'>Tables : <code>tables/</code> (CSV). Journal du calcul : <code>journal_calcul.json</code>.
+Statut des chiffres de cette page : ملاحظ (observé). Les règles et leurs tests viennent au lot 3.</p>
+<script type='application/json' id='journal'>{E(json.dumps(journal, ensure_ascii=False))}</script>"""
+    return page("Étude des المتشابهات", corps)

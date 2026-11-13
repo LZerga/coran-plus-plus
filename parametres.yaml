@@ -1,0 +1,18 @@
+# parametres.yaml — Réglages de l'étude des المتشابهات. Chaque valeur renvoie à sa décision (JOURNAL.md).
+
+decoupages: [souple, aya]     # segment souple, puis le verset comme second découpage (M-01)
+
+variation:
+  max_operations: 2           # 1 ou 2 opérations (M-01) ; E3 compte pour une (M-02)
+  part_commune_min: 0.6       # au moins 60 % des cases du plus long segment en commun (socle v2)
+
+niveaux:                      # longueur du plus court des deux segments, en cases (M-03)
+  A: 5                        # 5 cases et plus : catalogue principal
+  B: 4                        # 4 cases : gardé, marqué
+                              # moins de 4 : niveau C, traité par les cadres (lot 4), pas par paires
+
+comptage: texte_par_sourate   # un texte compte une fois par sourate (M-04)
+
+hasard:                       # contrôle : mots mélangés entre segments, longueurs gardées (M-03)
+  graine: 20261113
+  tirages: 10

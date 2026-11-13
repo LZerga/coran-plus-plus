@@ -13,11 +13,13 @@ seront refaites par le code de l'étude au lot 1.
 
 | N° | Sujet | État |
 |---|---|---|
-| M-01 | Cadre de l'étude (segment souple, verset en second ; sans pivot, hors racine ; 1 ou 2 opérations ; voyelle finale et basmala écartées) | réglée ; à coder (lot 1) |
+| M-01 | Cadre de l'étude (segment souple, verset en second ; sans pivot, hors racine ; 1 ou 2 opérations ; voyelle finale et basmala écartées) | réglée ; faite (lot 1) |
 | M-02 | Le changement de forme dans la même racine compte pour une opération (O2-E3) | réglée ; déjà dans le socle |
-| M-03 | Seuil de longueur dégradé A / B / C et règle des croisements | réglée ; à coder (lots 1 et 2) |
-| M-04 | Un texte compte une fois par sourate ; exemple `إِنّ فِى ذَٰلِك لَـ…` | réglée ; à coder (lot 1) |
+| M-03 | Seuil de longueur dégradé A / B / C et règle des croisements | réglée ; niveaux faits (lot 1), groupes A / A + B au lot 2 |
+| M-04 | Un texte compte une fois par sourate ; exemple `إِنّ فِى ذَٰلِك لَـ…` | réglée ; faite (lot 1) |
 | M-05 | Organisation : étude indépendante (dossier, branche, journal, pages) | réglée ; faite (lot 0) |
+| M-06 | Lot 1 : le recensement | fait |
+| M-07 | Part commune minimale de 60 % (héritée de la v2) | **ouverte** (défaut 60 %) |
 
 ---
 
@@ -162,4 +164,46 @@ Mise en place (lot 0) :
   distincts, 2 079 paires de variation minimale dont 951 à une opération) ; `tests/test_socle.py`.
 - **Pages** : produites par le code dans `sorties/` (non versionné), à ouvrir d'un double-clic ;
   pas de serveur.
+
+### M-06 — Lot 1 : le recensement (2026-11-13, fait)
+Code : `etude/recensement.py`, `etude/pages.py`, `python -m etude` (ou `lancer.bat`) ; réglages
+`parametres.yaml` ; tests `tests/test_recensement.py`. Sorties : `sorties/index.html` (accueil),
+`paires_souple.html`, `paires_aya.html`, `repetitions.html`, tables CSV, `journal_calcul.json`
+(date, version du code, réglages, empreintes des sources).
+
+| | segment souple | verset |
+|---|---|---|
+| Segments (basmala exclue) | 10 515 | 6 236 |
+| Textes distincts | 9 567 | 6 056 |
+| Textes répétés (refrains / formules) | 499 (77 / 422) | 96 (24 / 72) |
+| Paires A (dont 1 opération) | 1 435 (505) | 267 (120) |
+| Paires B (dont 1 opération) | 498 (303) | 64 (44) |
+| Paires C (renvoyées au lot 4) | 146 | 23 |
+| Hasard, moyenne A / B / C (min–max, 10 tirages) | 18.3 / 44.3 / 282.3 | 1.7 / 6.9 / 38.6 |
+
+Constats (statut ملاحظ) :
+- Le hasard fait environ 1 % des paires A, 9 % des paires B, et **plus** que le réel au niveau C :
+  le seuil dégradé de M-03 se confirme sur 10 tirages.
+- **Segment et verset ne voient pas la même chose.** 306 des 331 paires de versets
+  portent aussi une paire de segments ; mais 303 seulement des 1 933 paires de segments
+  se trouvent dans deux versets presque identiques. La plupart des variations entre segments ont lieu
+  dans des versets qui diffèrent davantage ailleurs.
+- Opérations (segments, niveau A) : l'ajout (O1) domine, puis le remplacement par une autre racine ;
+  l'inversion reste rare (voir le graphique de l'accueil).
+- Le cas du document : en découpage souple, 34:39 forme une paire avec 29:62, mais pas avec 34:36,
+  dont le segment continue jusqu'à `و لكن أكثر الناس لا يعلمون` (effet connu du découpage, Q25 du projet).
+
+Incertain :
+- **M-07** : la part commune minimale (60 % des cases du plus long texte) vient de la v2 et n'a pas
+  été décidée par l'auteur ; elle change le nombre de paires.
+- Le contrôle au hasard varie beaucoup d'un tirage à l'autre au niveau A (de 7 à 43) ; la conclusion ne
+  change pas, mais 10 tirages restent peu.
+- La page des paires de segments pèse environ 1 Mo : elle s'ouvre dans un navigateur, pas dans
+  l'aperçu de l'application.
+
+### M-07 — Part commune minimale (2026-11-13, ouverte)
+Une paire n'est retenue que si les cases appariées couvrent au moins 60 % du plus long des deux
+textes. Ce seuil vient de la v2 (choix sur délégation). Il écarte deux textes qui ne diffèrent que
+par une ou deux opérations mais dont une opération porte sur un long bloc (ajout de 4 cases dans
+un texte de 6, par exemple). **Défaut : 60 %**, gardé en attendant l'avis de l'auteur.
 

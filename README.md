@@ -25,11 +25,17 @@ règles du projet.
 | Lot | Contenu | État |
 |---|---|---|
 | 0 | Mise en place : dossier, branche, socle, contrôle (2 079 paires) | fait |
-| 1 | Recensement selon M-01 à M-04 (niveaux A/B/C, un texte par sourate, verset) | à faire |
+| 1 | Recensement selon M-01 à M-04 (niveaux A/B/C, un texte par sourate, verset) | fait |
 | 2 | Groupes, matrices, gabarits ; toutes les occurrences de chaque cadre | à faire |
 | 3 | Règles : ce qui accompagne chaque remplissage, contrôle aléatoire, domaine | à faire |
 | 4 | Cadres courts (niveau C) dans tout le Coran | à faire |
 | 5 | Catalogue, invariants, changements liés ; confrontation avec la tradition | à faire |
+
+## Recalculer et voir les pages
+Double-clic sur `lancer.bat`, ou :
+```bash
+../.venv/Scripts/python.exe -m etude --ouvrir
+```
 
 ## Lancer les tests
 ```bash

@@ -3,9 +3,11 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-13.
 
-## À trancher (0)
+## À trancher (1)
 
-Aucune question pour l'instant.
+| N° | Question | Défaut appliqué en attendant |
+|---|---|---|
+| M-07 | Une paire minimale doit-elle partager au moins 60 % des cases du plus long texte ? (seuil hérité de la v2) | oui, 60 % |
 
 ## Décidé, reste à coder
-- **M-01, M-03, M-04** : recensement selon vos décisions (lot 1), groupes A seul / A + B (lot 2).
+- **M-03** : groupes calculés sur A seul et sur A + B (lot 2).
