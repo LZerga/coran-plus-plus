@@ -1,0 +1,37 @@
+# Étude des المتشابهات dans tout le Coran
+
+On recense, dans tout le Coran, les segments presque identiques : ceux qui ne diffèrent que
+par une ou deux opérations (ajout, remplacement, inversion). On les range selon les
+opérations O1 à O5 du document, on les réunit en groupes, et on en tire un **catalogue des
+règles de variation** : quel élément varie, dans quel cadre, et lequel ne varie jamais. On
+compare enfin ce catalogue avec ce que la tradition a relevé (الإسكافي، الكرماني، ابن الزبير).
+
+Cette étude est indépendante du projet initial (`../src/`) et de la reconstruction v2
+(`../v2/`) : elle a son dossier, sa branche git (`mutashabihat`), son code, son journal et
+ses pages. Elle partage avec eux les données brutes (`../data/raw/`, en lecture seule) et les
+règles du projet.
+
+## Fichiers
+| Fichier | Rôle |
+|---|---|
+| `A_TRANCHER.md` | ce qui attend votre décision, pour cette étude seulement |
+| `JOURNAL.md` | décisions et questions de l'étude (M-01, M-02…) |
+| `CLAUDE.md` | consignes de travail pour Claude Code dans ce dossier |
+| `etude/` | le code (socle copié de la v2, commit b3b6884) |
+| `tests/` | les tests |
+| `sorties/` | les pages et graphiques produits (non versionnés) |
+
+## Avancement
+| Lot | Contenu | État |
+|---|---|---|
+| 0 | Mise en place : dossier, branche, socle, contrôle (2 079 paires) | fait |
+| 1 | Recensement selon M-01 à M-04 (niveaux A/B/C, un texte par sourate, verset) | à faire |
+| 2 | Groupes, matrices, gabarits ; toutes les occurrences de chaque cadre | à faire |
+| 3 | Règles : ce qui accompagne chaque remplissage, contrôle aléatoire, domaine | à faire |
+| 4 | Cadres courts (niveau C) dans tout le Coran | à faire |
+| 5 | Catalogue, invariants, changements liés ; confrontation avec la tradition | à faire |
+
+## Lancer les tests
+```bash
+../.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests
+```

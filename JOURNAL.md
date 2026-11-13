@@ -1,0 +1,165 @@
+# JOURNAL.md — Décisions et questions de l'étude des المتشابهات
+
+Journal propre à cette étude (identifiants **M-01, M-02…**). Le journal du projet
+(`../QUESTIONS.md`, identifiants Qn) et la liste `../A_TRANCHER.md` ne la suivent plus.
+Ce qui attend votre décision pour cette étude est dans `A_TRANCHER.md` (ce dossier).
+
+Les quatre premières entrées viennent du journal du projet (Q63 à Q66, 2026-11-13), copiées
+mot pour mot ; seuls les titres et les chemins des graphiques ont changé. Les mesures de ces
+entrées ont été faites avec des scripts de travail, avant la création de ce dossier ; elles
+seront refaites par le code de l'étude au lot 1.
+
+États : **ouverte** · **réglée** (décision de l'auteur) · **à coder** · **faite**.
+
+| N° | Sujet | État |
+|---|---|---|
+| M-01 | Cadre de l'étude (segment souple, verset en second ; sans pivot, hors racine ; 1 ou 2 opérations ; voyelle finale et basmala écartées) | réglée ; à coder (lot 1) |
+| M-02 | Le changement de forme dans la même racine compte pour une opération (O2-E3) | réglée ; déjà dans le socle |
+| M-03 | Seuil de longueur dégradé A / B / C et règle des croisements | réglée ; à coder (lots 1 et 2) |
+| M-04 | Un texte compte une fois par sourate ; exemple `إِنّ فِى ذَٰلِك لَـ…` | réglée ; à coder (lot 1) |
+| M-05 | Organisation : étude indépendante (dossier, branche, journal, pages) | réglée ; faite (lot 0) |
+
+---
+
+### M-01 (ex-Q63) — Décisions de l'auteur sur le cadre de l'étude (2026-11-13)
+L'auteur reprend le plan de travail proposé le 2026-10-25 (variations minimales entre segments
+presque identiques, rangées selon O1 à O5, puis catalogue des règles de variation et
+confrontation avec la tradition) et le juge « dans l'ensemble bon ». Décisions :
+- **Ouvrages de la tradition** : à télécharger, pour comparer avec ce que fait l'outil, sans
+  préjuger de leur utilité. *Déjà fait* : الإسكافي، الكرماني، ابن الزبير sont dans
+  `data/raw/openiti/` depuis le 2026-10-27 (`data/SOURCES.md`, lot G ; Q45). Rien à retélécharger.
+- **Unité de comparaison** : le segment **souple** ; le **verset** comme second découpage.
+- **Sans pivot** (conforme à D-11) et **hors racine** : toutes les paires de segments de tout le
+  Coran, quelles que soient leurs racines. Ce n'est pas une comparaison de racines au sens de
+  D-17 (niveau 5) ; les remplacements entre racines (E4) sont seulement décrits.
+- **Variation minimale** : la paire diffère par **1 ou 2 opérations**.
+- **Voyelle finale** : ses variations ne sont pas prises en compte (D-04).
+- **Basmala exclue** ; un **refrain** (texte de segment répété à l'identique) ne compte
+  **qu'une fois** : le balayage porte sur les textes distincts, la répétition forme un
+  catalogue à part avec son nombre d'occurrences.
+- **Riwāyāt** : la phase « lectures » du plan de 2026-10-25 est retirée, Q47 étant reportée
+  par l'auteur (Q60).
+
+Ces choix coïncident en grande partie avec ceux de la v2 faits sur délégation
+(`v2/coranpp2/variations.py` : souple, sans pivot, au plus 2 opérations, basmala exclue,
+textes distincts) ; ils sont désormais **décidés par l'auteur**. Écarts avec la v2 à régler :
+le seuil de longueur (la v2 n'a pas de nombre minimal de mots, seulement 60 % de cases
+communes ; voir Q65) et le verset comme second découpage complet (la v2 ne s'en sert que
+comme vérification).
+
+Restaient ouverts ce jour-là : Q64 (changement de forme dans la même racine),
+Q65 (seuil de longueur) et la suite de l'analyse des variations (le catalogue), que l'auteur
+trouve floue.
+
+### M-02 (ex-Q64) — Compter le changement de forme dans la même racine (E3) ? (tranchée le 2026-11-13)
+Crainte de l'auteur : compter تغير الصيغ داخل نفس الجذر parmi les opérations ferait exploser
+le nombre de paires. Mesure (découpage souple, textes distincts, basmala exclue, au plus
+2 opérations, 60 % de cases communes ; script dans le dossier de travail de la session) :
+| Règle | Paires (souple) | Paires (verset) |
+|---|---|---|
+| E3 compté comme une opération (O2-E3), règle actuelle | 2 079 | 354 |
+| E3 non reconnu (traité comme une autre racine, O2-E4) | 2 081 | 357 |
+| E3 non compté (comme une voyelle finale) | 2 236 (+7,5 %) | 373 |
+Le nombre ne dépend presque pas de l'étiquette : un remplacement compte pour une opération,
+qu'il soit E3 ou E4. Il n'augmente (un peu) que si E3 n'est **pas** compté. 158 paires
+contiennent un E3, 51 ne diffèrent **que** par E3 (`يَعْمَلُون / تَعْمَلُون`, `ٱلْفَسَاد /
+ٱلْمُفْسِدِين`, `ذِكْرَى / ذِكْر`, `نُزِّل / أُنزِل`, `ءَايَة / ءَايَٰت`).
+Constat à part : quelques E3 sont deux écritures du même mot (`بِظَلَّام / بِظَلَّٰم`,
+`عَامِل / عَٰمِل`) ; selon la règle 3, ce sont deux formes.
+**Recommandation** : compter E3 comme une opération, avec son étiquette propre (O2-E3).
+**Décision de l'auteur (2026-11-13)** : E3 compte pour une opération (O2-E3), comme prévu.
+C'est déjà la règle du code v2 ; rien ne change.
+
+### M-03 (ex-Q65) — Longueur minimale des segments comparés (tranchée le 2026-11-13)
+Proposition de l'auteur : 3 mots et plus, ou un seuil dégradé (5 et plus, puis 4, puis 3).
+Mesure : paires de variation minimale selon la longueur du plus court des deux segments
+(en cases, la واو mise à part compte pour une case), dans le texte réel et dans le texte aux
+mots mélangés entre segments (longueurs gardées, 3 tirages) :
+| Longueur | 2 | 3 | 4 | 5-6 | 7-9 | 10+ |
+|---|---|---|---|---|---|---|
+| Texte réel | 19 | 127 | 498 | 957 | 350 | 128 |
+| Hasard (moyenne) | 81 | 176 | 38 | 21 | 0 | 0 |
+À 2 et 3 cases, le texte mélangé donne **autant ou plus** de « variations minimales » que
+le texte réel : le critère ne distingue plus une variation d'une rencontre de mots
+fréquents. À 4 cases, le hasard fait 8 % du réel ; à 5-6, 2 % ; au-delà, rien.
+Graphique : `sorties/2026-11-13_seuil_longueur.png`.
+**Recommandation** : seuil dégradé à trois niveaux. 5 cases et plus : catalogue principal.
+4 cases : gardé, marqué (bruit de l'ordre de 8 %). 3 cases et moins : pas de paires une à
+une ; ces segments courts (`أُولَٰئِك هُم ___`, `و بِئْس ___`) passent par l'étude des
+cadres et des cases, où c'est la répétition du cadre qui est comparée au hasard.
+**Décision de l'auteur (2026-11-13)** : seuil dégradé. Niveau A = 5 cases et plus ; niveau B =
+4 cases ; niveau C = 3 cases et moins.
+
+Question de l'auteur : que faire quand les niveaux se croisent ? Mesure (souple) :
+| Paire (plus court × plus long) | A × A | B × A | B × B | C × C | C × A ou C × B |
+|---|---|---|---|---|---|
+| Paires | 1 435 | 249 | 249 | 146 | 0 |
+Groupes de segments reliés (589) : 365 tout en A, 89 mêlant A et B, 62 tout en B, 73 tout
+en C. Le niveau C ne se croise jamais avec les autres : avec au plus 2 opérations et 60 %
+de cases communes, un segment de 3 cases ne peut ressembler qu'à un segment de 3 cases au
+plus (ou 4 ou 5 en théorie, jamais observé).
+Règle des croisements, **validée par l'auteur le 2026-11-13** :
+1. une paire prend le niveau de son **plus court** segment (B × A → B) ;
+2. un groupe garde tous ses segments, chacun avec son niveau ; tout résultat de groupe
+   (gabarit, case variable, règle) est calculé deux fois, **A seul** puis **A + B**, côte à
+   côte ; un résultat qui tient sur A seul est le plus sûr, un résultat qui n'existe
+   qu'avec B est marqué ;
+3. le niveau C est une étude à part (cadres et cases) ; le cadre est compté partout où il
+   apparaît, y compris à l'intérieur des segments plus longs, avec un renvoi vers le
+   groupe A ou B où il se trouve ; il n'est jamais compté deux fois dans un même test.
+
+### M-04 (ex-Q66) — Exemple travaillé : le cadre `إِنّ فِى ذَٰلِك لَـ…` (2026-11-13, tranchée le même jour)
+Fait à la demande de l'auteur, pour juger les étages 2 et 3 sur pièce avant de coder. Page :
+`sorties/2026-11-13_exemple_inna_fi_dhalika.html` (scripts dans le dossier de
+travail de la session ; rien n'est ajouté au code du projet).
+- **Étage 2** : les paires minimales (niveaux A et B) relient 21 textes distincts ; le cadre
+  lui-même apparaît 51 fois (25 textes distincts), toujours en tête de segment. Les 4 textes
+  manquants (`لِكُلّ صَبَّار شَكُور`, `لِمَن خَاف عَذَاب ٱلْـَٔاخِرَة`…) diffèrent de 3 opérations.
+  Constat de méthode : le groupe se trouve par les paires, mais les règles se comptent mieux
+  sur **toutes les occurrences du cadre**.
+- **Étage 3, règle 1** : dans ce cadre, quand la clôture porte la racine أمن, `لَـَٔايَٰت` va
+  avec `لِقَوْم يُؤْمِنُون` (6 sur 6) et `لَـَٔايَة` avec `لِلْمُؤْمِنِين` / `إِن كُنتُم مُؤْمِنِين`
+  (4 sur 4). Fisher, p = 0,005. مثبت إحصائيا dans ce cadre, test unique et exploratoire. Hors
+  du cadre, contre-exemple `لَـَٔايَٰت لِلْمُؤْمِنِين` (45:3) : une règle a un **domaine**, son cadre.
+- **Étage 3, règle 2, rejetée** : le choix آية / آيات suit-il la sourate ? Un texte par
+  sourate : 17 sur 23 suivent la majorité, hasard 17,0, p = 0,64. Chaque occurrence comptée :
+  28 sur 34, hasard 23,5, p = 0,017. L'effet venait du refrain de الشعراء (8 fois).
+
+**Question pour l'auteur** : quelle unité pour « compter le refrain une fois » ? J'ai pris
+**un texte par sourate** : le refrain de الشعراء compte une fois, mais
+`إِنّ فِى ذَٰلِك لَـَٔايَٰت لِقَوْم يُؤْمِنُون`, présent dans 6 sourates, compte 6 fois.
+L'autre choix, **un texte pour tout le Coran**, le compterait une fois, et la règle 1
+tomberait à 1 contre 2 (aucun test possible). Défaut proposé : un texte par sourate
+(répété dans une sourate = refrain ; présent dans plusieurs sourates = formule).
+Complément (2026-11-13), à la question de l'auteur « et si on comptait tous les refrains ? » :
+499 textes de segment reviennent à l'identique (1 447 occurrences) ; 77 seulement restent dans
+une sourate (refrains au sens strict), 422 passent d'une sourate à l'autre (formules :
+`و ٱللَّه غَفُور رَحِيم` 13 fois dans 11 sourates). Paires de variation minimale : 2 079 (un texte
+une fois), 4 247 (une fois par sourate), 5 453 (chaque occurrence). Compté à chaque
+occurrence, une paire entre deux formules répétées pèse le produit de leurs nombres
+(`و ٱللَّه عَلَى كُلّ شَىْء قَدِير` 9 fois × `إِنّ ٱللَّه عَلَى كُلّ شَىْء قَدِير` 8 fois = 72) ; la
+part des remplacements entre racines passe de 30 % à 36 %. Graphique :
+`sorties/2026-11-13_comptage_refrains.png`.
+**Décision de l'auteur (2026-11-13)** : un texte compte **une fois par sourate** (tests et
+comptes du catalogue). Le nombre d'occurrences reste affiché à côté de chaque texte ; les
+répétitions forment leur propre catalogue.
+
+### M-05 — Organisation de l'étude (2026-11-13, réglée et faite)
+Demande de l'auteur : que l'étude soit indépendante, dans sa forme et ses discussions, du projet
+initial (`src/`) et de la reconstruction v2 (`v2/`) ; le contenu, lui, se croise.
+Mise en place (lot 0) :
+- **Dossier** `mutashabihat/` à la racine du projet ; c'est un *worktree* git sur la branche
+  **`mutashabihat`**, créée sans histoire commune (orpheline) : ses commits ne se mêlent ni à
+  `main` ni à `v2-reconstruction`. Le dossier est ignoré par le dépôt principal
+  (`.git/info/exclude`, réglage local).
+- **Code** dans `etude/` : socle copié de `v2/coranpp2/` (commit b3b6884) — text, corpus,
+  pairs, families, matrix, variations, tradition. Seuls les chemins changent (`chemins.py`).
+  Les deux copies évoluent séparément.
+- **Données** : celles du projet (`../data/raw/`), en lecture seule ; provenance et licences
+  dans `../data/SOURCES.md`. Rien n'est retéléchargé.
+- **Environnement** : celui du projet (`../.venv`).
+- **Contrôle** : le socle redonne les chiffres de la v2 (10 515 segments, 9 567 textes
+  distincts, 2 079 paires de variation minimale dont 951 à une opération) ; `tests/test_socle.py`.
+- **Pages** : produites par le code dans `sorties/` (non versionné), à ouvrir d'un double-clic ;
+  pas de serveur.
+
