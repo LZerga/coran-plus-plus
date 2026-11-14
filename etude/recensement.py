@@ -4,7 +4,9 @@ Pour un découpage (segment souple ou verset) :
 - les segments sont réunis en *textes* distincts (mêmes formes, dans le même ordre) ; chaque
   texte garde toutes ses occurrences (références) et ses sourates ;
 - deux textes forment une *paire de variation minimale* s'ils ne diffèrent que par 1 ou 2
-  opérations et partagent au moins 60 % des cases (comparaison sans pivot, socle v2) ;
+  opérations (comparaison sans pivot, socle v2) et si, en plus, soit ils partagent au moins
+  60 % des cases du plus long, soit le plus court est contenu en entier dans le long
+  (*inclusion*, niveaux A et B seulement) (M-07) ;
 - une paire prend le *niveau* de son plus court texte : A (5 cases et plus), B (4), C (moins) ;
   les paires C ne vont pas au catalogue (elles relèvent des cadres, lot 4) ;
 - le *poids* d'une paire compte chaque texte une fois par sourate : nombre de sourates du
@@ -67,6 +69,7 @@ class Paire:
     commun: int                 # cases appariées
     poids: int                  # sourates(a) × sourates(b) (M-04)
     meme_sourate: bool          # les deux textes se trouvent dans une même sourate
+    admise: str = "part"        # "part" (≥ 60 % du plus long) ou "inclusion" (M-07)
 
 
 @dataclass
@@ -90,10 +93,21 @@ def nom_op(op: P.Op) -> str:
     return op.kind + (f"-E{op.code}" if op.code is not None else "")
 
 
-def chercher(types: list[V.Seg], params: dict) -> list[V.Variation]:
+def chercher(types: list[V.Seg], params: dict) -> list[tuple[V.Variation, str]]:
+    """Paires à 1 ou 2 opérations, chacune avec sa raison d'admission (M-07) :
+    "part" si les cases communes couvrent au moins `part_commune_min` du plus long texte,
+    "inclusion" sinon, si le plus court est apparié en entier et que la paire est de niveau A ou B."""
     v = params["variation"]
-    _, minimal = V.scan(types, max_ops=v["max_operations"], min_share=v["part_commune_min"])
-    return minimal
+    seuils = params["niveaux"]
+    _, toutes = V.scan(types, max_ops=v["max_operations"], min_share=0.0)
+    out = []
+    for var in toutes:
+        la, lb = len(types[var.a].els), len(types[var.b].els)
+        if var.res.common >= max(2, v["part_commune_min"] * max(la, lb)):
+            out.append((var, "part"))
+        elif v.get("inclusions") and var.res.common == min(la, lb) and niveau(min(la, lb), seuils) != "C":
+            out.append((var, "inclusion"))
+    return out
 
 
 def recenser(units: pd.DataFrame, decoupage: str, params: dict) -> Recensement:
@@ -102,35 +116,43 @@ def recenser(units: pd.DataFrame, decoupage: str, params: dict) -> Recensement:
     seuils = params["niveaux"]
     textes = [Texte(k, s, occ[k], niveau(len(s.els), seuils)) for k, s in enumerate(types)]
     out = Recensement(decoupage, len(segs), textes, [])
-    for var in chercher(types, params):
+    for var, admise in chercher(types, params):
         ta, tb = textes[var.a], textes[var.b]
         ops = [Operation(nom_op(o), tuple(o.a), tuple(o.b)) for o in var.ops]
         p = Paire(var.a, var.b, niveau(min(len(ta.forms), len(tb.forms)), seuils), ops,
-                  var.res.common, len(ta.suras) * len(tb.suras), bool(set(ta.suras) & set(tb.suras)))
+                  var.res.common, len(ta.suras) * len(tb.suras), bool(set(ta.suras) & set(tb.suras)), admise)
         (out.paires_c if p.niveau == "C" else out.paires).append(p)
     return out
 
 
 def hasard(r: Recensement, params: dict) -> dict:
     """Paires de variation minimale par niveau dans un texte aux mots mélangés entre segments,
-    longueurs gardées (M-03). Rend, par niveau : moyenne, minimum et maximum des tirages."""
+    longueurs gardées (M-03). Rend, par niveau : moyenne, minimum et maximum des tirages ;
+    sous "inclusion", la même chose pour les seules paires admises par inclusion (M-07)."""
     h = params["hasard"]
     rng = random.Random(h["graine"])
     seuils = params["niveaux"]
     types = [t.seg for t in r.textes]
     pool = [e for t in types for e in t.els]
     counts: dict[str, list[int]] = {n: [] for n in "ABC"}
+    incl: dict[str, list[int]] = {n: [] for n in "AB"}
     for _ in range(h["tirages"]):
         rng.shuffle(pool)
         pos, mel = 0, []
         for t in types:
             mel.append(V.Seg(t.sid, t.label, pool[pos:pos + len(t.els)], t.aya_end))
             pos += len(t.els)
-        c = collections.Counter(niveau(min(len(mel[v.a].els), len(mel[v.b].els)), seuils)
-                                for v in chercher(mel, params))
+        trouve = [(niveau(min(len(mel[v.a].els), len(mel[v.b].els)), seuils), adm) for v, adm in chercher(mel, params)]
+        c = collections.Counter(n for n, _ in trouve)
+        ci = collections.Counter(n for n, adm in trouve if adm == "inclusion")
         for n in counts:
             counts[n].append(c[n])
-    return {n: {"moyenne": sum(v) / len(v), "min": min(v), "max": max(v)} for n, v in counts.items()}
+        for n in incl:
+            incl[n].append(ci[n])
+    stat = lambda v: {"moyenne": sum(v) / len(v), "min": min(v), "max": max(v)}  # noqa: E731
+    out = {n: stat(v) for n, v in counts.items()}
+    out["inclusion"] = {n: stat(v) for n, v in incl.items()}
+    return out
 
 
 def _paires_de_versets(r: Recensement, paires: list[Paire]) -> set[frozenset]:
@@ -166,7 +188,7 @@ def table_paires(r: Recensement, paires: list[Paire] | None = None) -> pd.DataFr
             "operations": " + ".join(o.nom for o in p.ops), "n_operations": len(p.ops),
             "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs), "sourates_a": len(ta.suras),
             "texte_b": " ".join(tb.forms), "refs_b": " ".join(tb.refs), "sourates_b": len(tb.suras),
-            "poids": p.poids, "meme_sourate": p.meme_sourate,
+            "poids": p.poids, "meme_sourate": p.meme_sourate, "admise": p.admise,
             "elements_a": " | ".join(" ".join(ta.forms[k] for k in o.pos_a) or "Ø" for o in p.ops),
             "elements_b": " | ".join(" ".join(tb.forms[k] for k in o.pos_b) or "Ø" for o in p.ops),
         })
@@ -193,6 +215,7 @@ def resume(r: Recensement) -> dict:
         "paires": par(lambda p: True), "paires_c": len(r.paires_c),
         "poids": {n: sum(p.poids for p in r.paires if p.niveau == n) for n in "AB"},
         "une_operation": par(lambda p: len(p.ops) == 1),
+        "inclusions": par(lambda p: p.admise == "inclusion"),
         "meme_sourate": par(lambda p: p.meme_sourate),
         "operations": {f"{n}|{o}": c for (n, o), c in sorted(ops.items())},
     }

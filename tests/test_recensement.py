@@ -28,7 +28,8 @@ def test_niveaux():
 
 def test_chiffres_souple(souple):
     res = R.resume(souple)
-    assert res["paires"] == {"A": 1435, "B": 498}
+    assert res["paires"] == {"A": 1504, "B": 609}
+    assert res["inclusions"] == {"A": 69, "B": 111}
     assert res["paires_c"] == 146
     assert (res["refrains"], res["formules"]) == (77, 422)
 
@@ -79,4 +80,22 @@ def test_hasard_reproductible(souple):
 
 def test_verset(units):
     v = R.recenser(units, "aya", PARAMS)
-    assert R.resume(v)["paires"] == {"A": 267, "B": 64}
+    assert R.resume(v)["paires"] == {"A": 277, "B": 76}
+
+
+def test_inclusions(souple):
+    """M-07 : le plus court contenu en entier dans le long, niveaux A et B seulement."""
+    incl = [p for p in souple.paires if p.admise == "inclusion"]
+    for p in incl:
+        la, lb = len(souple.textes[p.a].forms), len(souple.textes[p.b].forms)
+        assert p.commun == min(la, lb) and p.commun < 0.6 * max(la, lb)
+    assert all(p.admise == "part" for p in souple.paires_c)
+    # 2:208 / 24:21 : ٱدْخُلُوا فِى ٱلسِّلْم كَافَّة و ajouté, admise par inclusion
+    assert any(p.admise == "inclusion" for p in _paires_entre(souple, "2:208", "24:21"))
+    # 5:106 / 66:6 : seuls les trois premiers mots en commun, toujours écartée
+    assert not list(_paires_entre(souple, "5:106", "66:6"))
+
+
+def test_sans_inclusions(units):
+    p = dict(PARAMS, variation=dict(PARAMS["variation"], inclusions=False))
+    assert R.resume(R.recenser(units, "souple", p))["paires"] == {"A": 1435, "B": 498}

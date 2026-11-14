@@ -83,9 +83,10 @@ def page_paires(r: Recensement) -> str:
         mb = {k for o in p.ops for k in o.pos_b}
         ops = "".join(f"<span class='tag'>{E(o.nom)}</span>" for o in p.ops)
         pid = f"{'S' if r.decoupage == 'souple' else 'V'}{i:04d}"
+        incl = "<br><span class='small' title='le plus court est contenu en entier dans le long (M-07)'>incl.</span>" if p.admise == "inclusion" else ""
         rows.append(
-            f"<tr data-n='{p.niveau}' data-o='{E(' '.join(o.nom for o in p.ops))}' data-k='{len(p.ops)}'>"
-            f"<td class='small'>{pid}</td><td class='niv-{p.niveau}'><b>{p.niveau}</b></td><td>{ops}</td>"
+            f"<tr data-n='{p.niveau}' data-o='{E(' '.join(o.nom for o in p.ops))}' data-k='{len(p.ops)}' data-a='{p.admise}'>"
+            f"<td class='small'>{pid}</td><td class='niv-{p.niveau}'><b>{p.niveau}</b>{incl}</td><td>{ops}</td>"
             f"<td class='ar'>{texte_marque(ta.forms, ma)}</td><td class='refs'>{E(', '.join(ta.refs))}</td>"
             f"<td class='ar'>{texte_marque(tb.forms, mb)}</td><td class='refs'>{E(', '.join(tb.refs))}</td>"
             f"<td class='n'>{p.poids}</td></tr>")
@@ -95,11 +96,14 @@ def page_paires(r: Recensement) -> str:
 <p>Chaque ligne compare deux textes distincts qui ne diffèrent que par 1 ou 2 opérations. Les cases
 touchées sont surlignées. Niveau A : le plus court des deux a 5 cases ou plus ; B : 4 cases. Les
 paires de niveau C (3 cases ou moins) ne sont pas listées : elles relèvent des cadres (lot 4).
-Poids : sourates du premier × sourates du second (un texte compte une fois par sourate).</p>
+Poids : sourates du premier × sourates du second (un texte compte une fois par sourate).
+Admission (M-07) : les deux textes partagent au moins 60 % des cases du plus long, ou bien le plus
+court est contenu en entier dans le long (marqué <i>incl.</i>).</p>
 <div class='filters'>
 <label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option></select></label>
 <label>Opération <select id='fo'><option value=''>toutes</option>{opts}</select></label>
 <label>Nombre <select id='fk'><option value=''>1 ou 2</option><option>1</option><option>2</option></select></label>
+<label>Admise <select id='fa'><option value=''>toutes</option><option value='part'>60 % du plus long</option><option value='inclusion'>inclusion</option></select></label>
 <label>Chercher <input id='fq' placeholder='mot ou référence'></label>
 <span id='cnt' class='small'></span></div>
 <div class='wrap'><table id='t'><tr><th>id</th><th>niv.</th><th>opérations</th><th>texte 1</th><th>réf.</th><th>texte 2</th><th>réf.</th><th>poids</th></tr>
@@ -107,9 +111,9 @@ Poids : sourates du premier × sourates du second (un texte compte une fois par 
 <script>
 const f=()=>{{const n=fn.value,o=fo.value,k=fk.value,q=fq.value.trim();let c=0;
 for(const tr of document.querySelectorAll('#t tr[data-n]')){{
- const ok=(!n||tr.dataset.n===n)&&(!o||tr.dataset.o.split(' ').includes(o))&&(!k||tr.dataset.k===k)&&(!q||tr.textContent.includes(q));
+ const ok=(!n||tr.dataset.n===n)&&(!o||tr.dataset.o.split(' ').includes(o))&&(!k||tr.dataset.k===k)&&(!fa.value||tr.dataset.a===fa.value)&&(!q||tr.textContent.includes(q));
  tr.style.display=ok?'':'none';if(ok)c++;}}cnt.textContent=c+' paires';}};
-for(const el of [fn,fo,fk]) el.onchange=f; fq.oninput=f; f();
+for(const el of [fn,fo,fk,fa]) el.onchange=f; fq.oninput=f; f();
 </script>"""
     return page(f"Paires — {NOMS[r.decoupage]}", corps)
 
@@ -133,7 +137,7 @@ def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict) -> str:
         return res[d][cle]
     lignes = [
         ("Segments (basmala exclue)", "segments"), ("Textes distincts", "textes"),
-        ("Textes répétés (refrains / formules)", None), ("Paires niveau A", None), ("Paires niveau B", None),
+        ("Textes répétés (refrains / formules)", None), ("Paires niveau A", None), ("Paires niveau B", None), ("dont admises par inclusion (A / B)", None),
         ("Paires niveau C (renvoyées au lot 4)", "paires_c"), ("Poids A + B (un texte par sourate)", None)]
     trs = []
     for lab, cle in lignes:
@@ -148,6 +152,8 @@ def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict) -> str:
                 v = f"{r['paires']['A']:,} <span class='small'>dont {r['une_operation']['A']} à 1 opération</span>"
             elif lab.endswith(" B"):
                 v = f"{r['paires']['B']:,} <span class='small'>dont {r['une_operation']['B']} à 1 opération</span>"
+            elif lab.startswith("dont admises"):
+                v = f"{r['inclusions']['A']} / {r['inclusions']['B']}"
             else:
                 v = f"{r['poids']['A'] + r['poids']['B']:,}"
             cells.append(f"<td class='n'>{v.replace(',', ' ')}</td>")
@@ -162,6 +168,12 @@ def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict) -> str:
         graph_hasard.append(barres(["A (5+)", "B (4)", "C (≤ 3)"],
                                    [("texte réel", reel, "var(--s1)"), ("mots mélangés (moyenne)", moy, "var(--grey)")],
                                    f"Paires par niveau — {NOMS[d]}", notes=notes))
+
+    graph_incl = barres([f"{NOMS[d]} — {n}" for d in ("souple", "aya") for n in "AB"],
+                        [("texte réel", [res[d]["inclusions"][n] for d in ("souple", "aya") for n in "AB"], "var(--s1)"),
+                         ("mots mélangés (moyenne)", [hasard[d]["inclusion"][n]["moyenne"] for d in ("souple", "aya") for n in "AB"], "var(--grey)")],
+                        "Paires admises par inclusion", notes=[f"hasard {hasard[d]['inclusion'][n]['min']}–{hasard[d]['inclusion'][n]['max']}"
+                                                               for d in ("souple", "aya") for n in "AB"])
 
     def parts(d, n):
         tot = sum(v for k, v in res[d]["operations"].items() if k.startswith(n + "|")) or 1
@@ -184,6 +196,10 @@ réglages <code>{E(journal['parametres_empreinte'])}</code>.</p>
 <p>Même recherche sur un texte où les mots sont mélangés entre segments (longueurs gardées,
 {journal['tirages']} tirages) : ce que le hasard produit seul. Niveau C : le hasard fait autant ou plus que
 le texte réel, d'où le renvoi aux cadres.</p>{''.join(graph_hasard)}
+<h3>Les inclusions (M-07)</h3>
+<p>Une opération n'a pas de taille : un ajout d'un mot ou de vingt compte pour une. Une paire est donc
+admise si les deux textes partagent au moins 60 % des cases du plus long, ou si le plus court est
+contenu en entier dans le long (ex. 2:208 / 24:21). Ces inclusions, comparées au hasard :</p>{graph_incl}
 <h2>Quelles opérations ?</h2><p>Une paire peut porter deux opérations ; chaque opération compte une fois.</p>{graph_ops}
 <h2>Segment et verset</h2>
 <p>Une paire de versets presque identiques porte presque toujours une paire de segments ; l'inverse est

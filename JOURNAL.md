@@ -19,7 +19,7 @@ seront refaites par le code de l'étude au lot 1.
 | M-04 | Un texte compte une fois par sourate ; exemple `إِنّ فِى ذَٰلِك لَـ…` | réglée ; faite (lot 1) |
 | M-05 | Organisation : étude indépendante (dossier, branche, journal, pages) | réglée ; faite (lot 0) |
 | M-06 | Lot 1 : le recensement | fait |
-| M-07 | Part commune minimale de 60 % (héritée de la v2) | **ouverte** (défaut 60 %) |
+| M-07 | Admission d'une paire : 60 % du plus long, ou inclusion | réglée (2026-11-14) ; faite |
 
 ---
 
@@ -201,9 +201,46 @@ Incertain :
 - La page des paires de segments pèse environ 1 Mo : elle s'ouvre dans un navigateur, pas dans
   l'aperçu de l'application.
 
-### M-07 — Part commune minimale (2026-11-13, ouverte)
+### M-07 — Part commune minimale (2026-11-13, réglée le 2026-11-14)
 Une paire n'est retenue que si les cases appariées couvrent au moins 60 % du plus long des deux
 textes. Ce seuil vient de la v2 (choix sur délégation). Il écarte deux textes qui ne diffèrent que
 par une ou deux opérations mais dont une opération porte sur un long bloc (ajout de 4 cases dans
 un texte de 6, par exemple). **Défaut : 60 %**, gardé en attendant l'avis de l'auteur.
 
+
+**Mesure du 2026-11-14** (segment souple, niveaux A et B, code 1fcd693). Une opération n'a pas de
+taille : un ajout (O1) d'un mot ou de vingt mots compte pour une. Sans part commune minimale,
+5:106 et 66:6 (3 cases communes sur 27, seulement يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا) formeraient une
+paire à deux opérations. Paires retenues selon le seuil (part du plus long) :
+
+| seuil | 0 | 40 % | 50 % | **60 %** | 70 % | 80 % |
+|---|---|---|---|---|---|---|
+| A | 5 295 | 3 108 | 2 409 | **1 435** | 814 | 575 |
+| B | 917 | 775 | 656 | **498** | 297 | 60 |
+
+Juste sous 60 % (58 %), le seuil écarte des paires où le texte court est contenu en entier dans le
+long : 2:208 / 24:21 (ٱدْخُلُوا فِى ٱلسِّلْم كَافَّة ajouté), 2:255 / 20:110 (و لَا يُحِيطُون بِه
+عِلْما ajouté). 69 paires A et 111 paires B de ce genre (inclusion) sont écartées. Mesure
+alternative, part du plus *court* : 60 % → A 2 931, B 917 ; 100 % (inclusion) → A 404, B 220.
+
+**Décision de l'auteur (2026-11-14) : 60 % + inclusions.** Une paire à 1 ou 2 opérations est
+admise si les cases communes couvrent au moins 60 % du plus long texte, **ou** si le plus court est
+apparié en entier (inclusion), pour les niveaux A et B seulement (le niveau C reste aux cadres).
+Paramètre `variation.inclusions` ; chaque paire porte sa raison d'admission (`admise` : part /
+inclusion), filtrable dans les pages.
+
+Résultat (calcul du 2026-11-14) :
+
+| | segment souple | verset |
+|---|---|---|
+| Paires A (dont par inclusion) | 1 504 (69) | 277 (10) |
+| Paires B (dont par inclusion) | 609 (111) | 76 (12) |
+| Inclusions au hasard, moyenne (min–max), A / B | 0,2 (0–1) / 2,2 (0–5) | 0 (0–0) / 0,7 (0–3) |
+
+Statut ملاحظ. Les inclusions sont presque absentes du texte aux mots mélangés : ce ne sont pas des
+rencontres fortuites. Incertitudes :
+- « contenu en entier » tolère, comme la règle des 60 %, un changement de forme sur une case
+  appariée : 44 des 180 inclusions en segments portent aussi un O2-E1, E2, E3 ou un O3
+  (ex. شَهِيد / شَهِيدا, 6:19 / 17:96) ;
+- en B, beaucoup d'inclusions sont une formule courte prise dans un texte plus long
+  (لَا إِلَٰه إِلَّا هُو dans 40:65) : elles touchent aux cadres du lot 4.

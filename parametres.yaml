@@ -4,7 +4,8 @@ decoupages: [souple, aya]     # segment souple, puis le verset comme second déc
 
 variation:
   max_operations: 2           # 1 ou 2 opérations (M-01) ; E3 compte pour une (M-02)
-  part_commune_min: 0.6       # au moins 60 % des cases du plus long segment en commun (socle v2)
+  part_commune_min: 0.6       # au moins 60 % des cases du plus long segment en commun (M-07)
+  inclusions: true            # … ou le plus court contenu en entier dans le long, niveaux A et B (M-07)
 
 niveaux:                      # longueur du plus court des deux segments, en cases (M-03)
   A: 5                        # 5 cases et plus : catalogue principal

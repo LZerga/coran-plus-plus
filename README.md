@@ -25,7 +25,7 @@ règles du projet.
 | Lot | Contenu | État |
 |---|---|---|
 | 0 | Mise en place : dossier, branche, socle, contrôle (2 079 paires) | fait |
-| 1 | Recensement selon M-01 à M-04 (niveaux A/B/C, un texte par sourate, verset) | fait |
+| 1 | Recensement selon M-01 à M-04 et M-07 (niveaux A/B/C, un texte par sourate, verset, inclusions) | fait |
 | 2 | Groupes, matrices, gabarits ; toutes les occurrences de chaque cadre | à faire |
 | 3 | Règles : ce qui accompagne chaque remplissage, contrôle aléatoire, domaine | à faire |
 | 4 | Cadres courts (niveau C) dans tout le Coran | à faire |
