@@ -262,6 +262,12 @@ découpés ; 598 noyaux en tout (segments).
 Autres choix possibles : garder les groupes entiers (matrices illisibles pour une dizaine de groupes) ;
 couper les groupes au hasard près (méthode des familles de la v2, liens plus forts que le hasard) ;
 ou des noyaux qui se recouvrent (un texte dans plusieurs noyaux, au risque de compter deux fois).
+Exemple (2026-11-14, à la demande de l'auteur) : `sorties/2026-11-14_exemple_noyaux.html` (script dans
+le dossier de travail de la session). Groupe de 20 textes `… لَا يَهْدِى ٱلْقَوْم …` / `… لَا يُحِبّ …` :
+une seule matrice garde 1 colonne fixe sur 7 ; trois noyaux (`لَا يَهْدِى ٱلْقَوْم`, `ٱللَّه لَا يُحِبّ`,
+`إِنّه لَا يُحِبّ`), reliés par 3 paires seulement. Point faible : le noyau `ٱللَّه لَا يُحِبّ` prend aussi
+`لَا يُخْلِف ٱلْمِيعَاد` et `لَا يُصْلِح عَمَل ٱلْمُفْسِدِين` (en paire avec son centre), et son cadre tombe à
+`ٱللَّه لَا` (2 cases). Groupe de 80 textes : une matrice, 0 colonne fixe sur 21 ; 13 noyaux.
 
 ### M-09 — Lot 2 : groupes, matrices, gabarits, cadres (2026-11-14, fait)
 Code : `etude/groupes.py`, `etude/pages_groupes.py` ; réglages `groupes:` dans `parametres.yaml` ;
