@@ -37,7 +37,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
 def page(titre: str, corps: str) -> str:
     nav = ("<nav><a href='index.html'>Accueil</a><a href='paires_souple.html'>Paires (segments)</a>"
-           "<a href='paires_aya.html'>Paires (versets)</a><a href='repetitions.html'>Répétitions</a></nav>")
+           "<a href='paires_aya.html'>Paires (versets)</a><a href='repetitions.html'>Répétitions</a>"
+           "<a href='groupes_souple.html'>Groupes</a><a href='cadres_souple.html'>Cadres</a></nav>")
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
             f"<style>{CSS}</style></head><body>{nav}{corps}</body></html>")
@@ -132,7 +133,7 @@ fois par sourate (M-04) ; le nombre d'occurrences est donné ici.</p>
     return page("Répétitions", corps)
 
 
-def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict) -> str:
+def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict, lot2: str = "") -> str:
     def chiffre(d, cle):
         return res[d][cle]
     lignes = [
@@ -187,7 +188,8 @@ def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict) -> str:
                         ("total", [rv["paires_versets"], rv["paires_segments"]], "var(--grey)")],
                        "Segment souple et verset : qui voit quoi ?")
     corps = f"""
-<h1>Étude des المتشابهات — lot 1 : le recensement</h1>
+<h1>Étude des المتشابهات — lots 1 et 2</h1>
+<h2>Lot 1 : le recensement</h2>
 <p>Toutes les paires de textes presque identiques dans tout le Coran : 1 ou 2 opérations, sans forme de
 référence, toutes racines (M-01 à M-04). Calcul du {E(journal['date'])}, code {E(journal['code'])},
 réglages <code>{E(journal['parametres_empreinte'])}</code>.</p>
@@ -205,9 +207,12 @@ contenu en entier dans le long (ex. 2:208 / 24:21). Ces inclusions, comparées a
 <p>Une paire de versets presque identiques porte presque toujours une paire de segments ; l'inverse est
 rare : la plupart des variations entre segments se trouvent dans des versets qui diffèrent davantage
 ailleurs. Le segment voit beaucoup plus de variations que le verset.</p>{graph_rec}
+{lot2}
 <h2>Pages</h2><ul>
 <li><a href='paires_souple.html'>Paires de segments</a> et <a href='paires_aya.html'>paires de versets</a> (filtres par niveau, opération, mot)</li>
 <li><a href='repetitions.html'>Répétitions : refrains et formules</a></li>
+<li><a href='groupes_souple.html'>Groupes et noyaux : matrices et gabarits</a> (<a href='groupes_aya.html'>versets</a>)</li>
+<li><a href='cadres_souple.html'>Cadres retrouvés dans tout le Coran</a> (<a href='cadres_aya.html'>versets</a>)</li>
 <li><a href='2026-11-13_exemple_inna_fi_dhalika.html'>Exemple travaillé : <span class='ar'>إِنّ فِى ذَٰلِك لَـ…</span></a> (avant le lot 1)</li></ul>
 <p class='small'>Tables : <code>tables/</code> (CSV). Journal du calcul : <code>journal_calcul.json</code>.
 Statut des chiffres de cette page : ملاحظ (observé). Les règles et leurs tests viennent au lot 3.</p>

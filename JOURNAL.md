@@ -15,11 +15,13 @@ seront refaites par le code de l'étude au lot 1.
 |---|---|---|
 | M-01 | Cadre de l'étude (segment souple, verset en second ; sans pivot, hors racine ; 1 ou 2 opérations ; voyelle finale et basmala écartées) | réglée ; faite (lot 1) |
 | M-02 | Le changement de forme dans la même racine compte pour une opération (O2-E3) | réglée ; déjà dans le socle |
-| M-03 | Seuil de longueur dégradé A / B / C et règle des croisements | réglée ; niveaux faits (lot 1), groupes A / A + B au lot 2 |
+| M-03 | Seuil de longueur dégradé A / B / C et règle des croisements | réglée ; faite (lots 1 et 2) |
 | M-04 | Un texte compte une fois par sourate ; exemple `إِنّ فِى ذَٰلِك لَـ…` | réglée ; faite (lot 1) |
 | M-05 | Organisation : étude indépendante (dossier, branche, journal, pages) | réglée ; faite (lot 0) |
 | M-06 | Lot 1 : le recensement | fait |
 | M-07 | Admission d'une paire : 60 % du plus long, ou inclusion | réglée (2026-11-14) ; faite |
+| M-08 | Découper un groupe trop étendu en noyaux | **ouverte** (défaut : noyaux autour d'un centre) |
+| M-09 | Lot 2 : groupes, matrices, gabarits, cadres | fait |
 
 ---
 
@@ -244,3 +246,77 @@ rencontres fortuites. Incertitudes :
   (ex. شَهِيد / شَهِيدا, 6:19 / 17:96) ;
 - en B, beaucoup d'inclusions sont une formule courte prise dans un texte plus long
   (لَا إِلَٰه إِلَّا هُو dans 40:65) : elles touchent aux cadres du lot 4.
+
+### M-08 — Découper un groupe trop étendu en noyaux (2026-11-14, ouverte)
+Les paires A et B relient les textes de proche en proche. La plupart des groupes sont petits
+(346 de 2 textes sur 551), mais quelques-uns s'étendent par chaînes : le plus grand (80 textes)
+va de `و ٱللَّه غَفُور حَلِيم` à `و ٱعْلَمُوا أَنّ ٱللَّه شَدِيد ٱلْعِقَاب`, chaque maillon ne différant du
+suivant que par une ou deux opérations. Une seule matrice pour un tel groupe n'a aucune colonne fixe :
+elle ne dit rien.
+**Défaut appliqué** : le groupe reste entier (règle M-03), mais il est découpé en **noyaux**. On prend
+pour centre le texte qui a le plus de voisins non encore placés (voisin = texte en paire avec lui,
+pondéré par ses sourates) ; le noyau est ce centre et ses voisins ; on recommence avec le reste. Un
+texte dont tous les voisins sont déjà placés rejoint le noyau de son premier voisin. Chaque ligne d'un
+noyau est donc à une ou deux opérations du texte central (sauf ces rattachés). 23 groupes sont
+découpés ; 598 noyaux en tout (segments).
+Autres choix possibles : garder les groupes entiers (matrices illisibles pour une dizaine de groupes) ;
+couper les groupes au hasard près (méthode des familles de la v2, liens plus forts que le hasard) ;
+ou des noyaux qui se recouvrent (un texte dans plusieurs noyaux, au risque de compter deux fois).
+
+### M-09 — Lot 2 : groupes, matrices, gabarits, cadres (2026-11-14, fait)
+Code : `etude/groupes.py`, `etude/pages_groupes.py` ; réglages `groupes:` dans `parametres.yaml` ;
+tests `tests/test_groupes.py`. Pages : `groupes_souple.html`, `groupes_aya.html` (matrice de chaque
+noyau, gabarit A + B et A seul, filtres), `cadres_souple.html`, `cadres_aya.html` ; section « Lot 2 » de
+l'accueil (graphiques) ; tables `noyaux_*.csv`, `cadres_*.csv`.
+
+Méthode :
+- **Matrice** : chaque texte du noyau est aligné sur le texte qui partage le plus de cases avec les
+  autres (pas forcément le centre du noyau : un texte court contenu dans tous les autres en est le
+  centre, mais alignerait mal les clôtures). Entre deux cases appariées, les cases restantes se
+  remplacent de gauche à droite ; en fin de texte, depuis la droite (les clôtures s'alignent). Les
+  ajouts de même forme partagent une colonne ; sinon, par rang. L'ordre des mots de chaque ligne est
+  gardé (vérifié par les tests).
+- **Sortes de colonnes** (chaque ligne pèse le nombre de sourates de son texte, M-04) : fixe,
+  quasi-fixe (75 %), alternance (2 ou 3 formes, présente dans 75 % des lignes), facultatif, libre.
+- **Gabarit** calculé sur A + B et sur A seul (M-03).
+- **Cadre** : les colonnes fixes, en chaîne (au plus 2 cases d'écart entre deux formes fixes) ; on le
+  cherche dans tous les textes du Coran. Un cadre de moins de 3 cases relève du lot 4.
+
+| | segment souple | verset |
+|---|---|---|
+| Groupes (textes) | 551 (1 782) | 184 (439) |
+| Plus grand groupe | 80 textes | 13 textes |
+| Groupes découpés → noyaux | 23 → 598 noyaux | 2 → 186 noyaux |
+| Noyaux avec au moins deux textes A | 461 | 145 |
+| … même gabarit sur A seul / même cadre | 407 / 426 | 136 / 138 |
+| Noyaux qui n'existent qu'avec B | 137 | 41 |
+| Cadres de 3 cases et plus (plus courts, lot 4) | 533 (56) | 184 (2) |
+| Textes distincts retrouvés par un cadre seulement (aucune paire) | 465 | 227 |
+| Cadres au-dessus du maximum du hasard | 531 sur 533 | 183 sur 184 |
+
+Constats (statut ملاحظ) :
+- **L'exemple est retrouvé.** Le noyau `إِنّ فِى ذَٰلِك …` (22 textes) donne la matrice faite à la main
+  le 2026-11-13 : `إِنّ فِى ذَٰلِك*` puis l'alternance `{لَـَٔايَٰت|لَـَٔايَة|لَرَحْمَة}`, puis le
+  destinataire (`لِقَوْم`…), puis la clôture. Le cadre `إِنّ فِى ذَٰلِك` porte 25 textes distincts dans
+  le Coran, comme à la main.
+- Les matrices sont faites surtout de **colonnes fixes** (59 %) et de **cases facultatives** (21 %,
+  les ajouts) ; les alternances (12 %) sont les cases où une forme en remplace une autre.
+- **A seul change peu** : 88 % des noyaux qui ont deux textes A gardent le même gabarit.
+- **Les cadres retrouvent ce que les paires manquent** : 465 textes, reliés à aucun autre par une
+  paire, portent pourtant le cadre d'un noyau (trop d'opérations ou trop peu de cases communes pour
+  former une paire). Les cadres les plus étendus sont des formules : `ٱلسَّمَٰوَٰت و ٱلْأَرْض`
+  (120 textes), `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` (89).
+
+Incertain :
+- **M-08** (le découpage en noyaux) attend l'avis de l'auteur.
+- Le contrôle au hasard des cadres est faible : il montre que le cadre est une vraie suite de mots, pas
+  une rencontre de mots fréquents ; presque tous le passent. Deux cadres ne le passent pas
+  (`و إِلَى ٱللَّه`, `و ٱلسَّمَاء و`), faits de mots très fréquents. Le vrai test viendra avec les
+  règles (lot 3).
+- Le cadre ne prend que les colonnes **fixes** : une colonne quasi fixe (`ذَٰلِك` / `ذَٰلِكُم` en 6:99)
+  le coupe. Le noyau `إِنّ فِى ذَٰلِك لَـَٔايَٰت…` a ainsi pour cadre `إِنّ فِى` (2 cases, renvoyé au lot 4) ;
+  c'est le petit noyau voisin (`لَعِبْرَة` / `لَذِكْرَى`) qui donne `إِنّ فِى ذَٰلِك`.
+- L'alignement est une heuristique : quand plusieurs mots différents tombent dans le même écart, leur
+  colonne est choisie par rang ; une case « libre » peut ainsi mêler deux fonctions.
+- Les grands cadres-formules (`ٱلسَّمَٰوَٰت و ٱلْأَرْض`) touchent des textes très divers : ils relèvent
+  peut-être plus des répétitions et des cadres courts (lot 4) que des règles de variation.

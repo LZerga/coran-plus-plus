@@ -7,6 +7,11 @@ variation:
   part_commune_min: 0.6       # au moins 60 % des cases du plus long segment en commun (M-07)
   inclusions: true            # … ou le plus court contenu en entier dans le long, niveaux A et B (M-07)
 
+groupes:                      # lot 2 : groupes, noyaux, matrices, cadres (M-03, M-08)
+  regularite: 0.75            # colonne quasi-fixe / alternance : 75 % des lignes (pondérées par sourate)
+  cadre_min: 3                # un cadre de moins de 3 cases relève du lot 4 (niveau C)
+  ecart_max: 2                # dans un cadre, au plus 2 cases entre deux formes fixes consécutives
+
 niveaux:                      # longueur du plus court des deux segments, en cases (M-03)
   A: 5                        # 5 cases et plus : catalogue principal
   B: 4                        # 4 cases : gardé, marqué
