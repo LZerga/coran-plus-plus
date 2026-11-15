@@ -374,5 +374,7 @@ tout le Coran, sans filtre ; 20 000 tirages, graine 20261113) :
 La clôture ne vient donc pas seulement de la répétition des formules. Points à fixer avant tout usage :
 l'unité ; le choix des remplissages comparés (après `لَا يُحِبّ` on trouve aussi `كُلّ`, `مَن`, `ٱللَّه`) ;
 la correction sur tout le catalogue et la confirmation sur l'autre moitié des sourates.
-Par ailleurs, `جزء` dans SPEC.md est le **bloc identique** (2 mots consécutifs au moins, répétés) ; la « zone de
-différence » proposée par Fable en est le complément (ce qui sépare deux blocs), pas le جزء lui-même.
+Par ailleurs, `جزء` dans SPEC.md est le **bloc identique** (2 mots consécutifs au moins, répétés).
+**Précision de l'auteur (2026-11-15)** : dans son document, الجزء peut être le bloc identique, le bloc différent
+ou le bloc المتشابه ; « c'est juste une façon de voir », dont il ne sait pas si elle est pertinente. La « zone
+de différence » proposée par Fable est donc un جزء au sens de l'auteur (le bloc différent).
