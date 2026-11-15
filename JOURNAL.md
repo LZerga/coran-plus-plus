@@ -23,7 +23,8 @@ seront refaites par le code de l'étude au lot 1.
 | M-08 | Découper un groupe trop étendu en noyaux | **ouverte** (défaut : noyaux autour d'un centre) |
 | M-09 | Lot 2 : groupes, matrices, gabarits, cadres | fait |
 | M-10 | Mesure des carrés (réseau de variations), proposition pour M-08 | mesuré ; à discuter |
-| M-11 | Compter les changements (zones) au lieu des opérations | **ouverte** (mesurée ; défaut : opérations) |
+| M-11 | Compter les changements (zones) au lieu des opérations | zones « milieu » : réglée (2026-11-15) ; critère d'admission **ouvert** |
+| M-12 | Filtre « la grammaire décide » | réglée (2026-11-15) : marquer, ne pas retirer |
 
 ---
 
@@ -415,3 +416,15 @@ Constats (statut ملاحظ) :
 (2) garder une limite de longueur, ou la remplacer par une règle explicite sur les inclusions (par exemple :
 inclusion admise seulement si le texte court a au moins 5 cases, ou si la zone ajoutée est plus courte que
 le texte commun) ? **Défaut en attendant** : rien ne change (opérations, filtre de 6 cases).
+
+**Décision de l'auteur (2026-11-15)** : on compte les changements par **zones « milieu »**. Reste ouvert : le
+critère d'admission d'une paire (60 % + inclusion + filtre de longueur aujourd'hui ; proposition de Fable :
+« la partie commune au moins aussi longue que ce qui change » ; l'auteur doute qu'un critère de longueur soit
+bon et demande si le critère principal peut être l'existence d'une partie commune).
+
+### M-12 — Filtre « la grammaire décide » (2026-11-15, réglée)
+Proposé dans `../docs/CONCEPTION_2026-11-14.md` (étape 5) : quand l'annotation montre que la langue impose
+l'option (`كَان … شَهِيدا`), la règle serait marquée مفسر نحويا et sortie du compte des choix.
+**Décision de l'auteur** : ces liens sont **marqués**, pas retirés ; les comptes sont donnés avec et sans eux
+(règle 4 : aucune catégorie grammaticale n'entre dans l'analyse des niveaux 1 à 5 ; la marque est une
+information à côté, pas un filtre). À coder au lot 3.
