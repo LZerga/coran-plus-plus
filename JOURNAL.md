@@ -22,6 +22,7 @@ seront refaites par le code de l'étude au lot 1.
 | M-07 | Admission d'une paire : 60 % du plus long, ou inclusion | réglée (2026-11-14) ; faite |
 | M-08 | Découper un groupe trop étendu en noyaux | **ouverte** (défaut : noyaux autour d'un centre) |
 | M-09 | Lot 2 : groupes, matrices, gabarits, cadres | fait |
+| M-10 | Mesure des carrés (réseau de variations), proposition pour M-08 | mesuré ; à discuter |
 
 ---
 
@@ -326,3 +327,40 @@ Incertain :
   colonne est choisie par rang ; une case « libre » peut ainsi mêler deux fonctions.
 - Les grands cadres-formules (`ٱلسَّمَٰوَٰت و ٱلْأَرْض`) touchent des textes très divers : ils relèvent
   peut-être plus des répétitions et des cadres courts (lot 4) que des règles de variation.
+
+### M-10 — Mesure des carrés : le réseau de variations (2026-11-15)
+Origine : deux propositions faites hors de cette session (Claude Fable) pour M-08. D'abord des « concepts »
+définis par le cadre (treillis des cadres) ; puis, plus loin, **ne pas découper** : lire le groupe comme un
+réseau dont les paires sont les flèches (étiquetées par leur case et leur changement), un **axe** étant
+l'ensemble des flèches qui touchent la même case, et un **carré** deux flèches parties du même texte sur deux
+axes : si le quatrième coin existe dans le Coran, les deux changements sont libres ; s'il manque, ils sont
+peut-être liés (changement indépendant / changement lié). L'auteur a demandé la mesure avant de décider.
+Page : `sorties/2026-11-15_mesure_carres.html` ; scripts dans le dossier de travail de la session (rien
+n'est ajouté au code de l'étude). Segments souples, code 5ea88a3.
+
+Méthode : un coin est construit en appliquant au texte une seule des deux opérations (vérifié : les deux
+ensemble redonnent l'autre texte dans 100 % des cas). Il « existe » s'il est un texte de segment, ou une suite
+contiguë d'un verset ailleurs que dans les textes de départ. Un coin manquant n'est jamais écrit comme une
+phrase : il est décrit par ses deux changements et leurs références. Test d'un couple d'axes dans un groupe :
+khi-deux de la table des remplissages, permutation (2 000 tirages, graine 20261113), un texte par sourate.
+
+Résultats (statut ملاحظ) :
+- **Deux paires « à deux opérations » sur trois ne portent qu'un seul changement** (796 sur 1 195) : un mot
+  remplacé par deux (`ٱلْمُفْلِحُون → وَقُود ٱلنَّار`), un remplacement avec un retrait collé
+  (`إِنّ ٱللَّه → إِنّكَ`). Le compte d'opérations du socle surestime le nombre de changements ; cela touche
+  aussi la lecture des chiffres du lot 1 (paires « à 2 opérations »).
+- Vrais carrés (diagonales) : 383 — fermés 30, à moitié 130, ouverts 223. Exemple ouvert :
+  `إِنّ ٱللَّه عَلَى كُلّ شَىْء قَدِير` / `إِنّ ٱللَّه كَان عَلَى كُلّ شَىْء شَهِيدا` (`كَان` et la clôture
+  changent toujours ensemble) ; 2:12 / 2:13 (`ٱلْمُفْسِدُون … يَشْعُرُون` / `ٱلسُّفَهَاء … يَعْلَمُون`).
+- Réseau : 3 416 flèches (dont 1 587 blocs), 974 carrés, 158 fermés, 816 ouverts. Groupe 6 : 8 axes, 42
+  carrés (12 fermés) ; groupe de 80 : 24 axes, 128 carrés (26 fermés).
+- **Le test ne trouve pas de lien au-delà du hasard** : 1 couple d'axes sur 141 sous p = 0,05 (le hasard en
+  donnerait environ 7). Mais il a **peu de puissance** : 98 couples ont p ≥ 0,8, les tables (4 à 30 unités)
+  sont trop petites. Exemple : verbe × objet dans le groupe 6 (`يَهْدِى ٱلْقَوْم` ne prend que trois objets,
+  `يُحِبّ` beaucoup) : p = 0,18 sur 19 unités. On ne peut ni affirmer ni exclure un lien à l'échelle d'un
+  groupe.
+
+Ce que cela suggère (à discuter avec l'auteur) : le carré est un outil sûr et sans grammaire ; mais pour
+qu'il parle, il faut réunir les unités d'un même cadre dans tout le Coran (dans tout le Coran,
+`لَا يَهْدِى ٱلْقَوْم` est suivi de 3 objets en 17 unités, `لَا يُحِبّ` de 12 en 22), et fixer d'avance la
+statistique. M-08 reste ouverte.
