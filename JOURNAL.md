@@ -428,3 +428,19 @@ l'option (`كَان … شَهِيدا`), la règle serait marquée مفسر ن�
 **Décision de l'auteur** : ces liens sont **marqués**, pas retirés ; les comptes sont donnés avec et sans eux
 (règle 4 : aucune catégorie grammaticale n'entre dans l'analyse des niveaux 1 à 5 ; la marque est une
 information à côté, pas un filtre). À coder au lot 3.
+
+Mesure du critère d'admission (2026-11-15, segments souples, zones « milieu », hasard 10 tirages, graine 20261113 ;
+scripts dans le dossier de travail de la session) :
+
+| Critère | Paires A (hasard) | Paires B (hasard) | 7:185 / 42:49 | 13:16 / 17:55 | 16:11 / 13:3 |
+|---|---|---|---|---|---|
+| actuel : 60 % ou inclusion | 2 546 (52) | 794 (80) | gardée | gardée | gardée |
+| Fable : commun ≥ ce qui change (= 50 % du plus long) | 4 982 (202) | 670 (87) | écartée | gardée | gardée |
+| auteur : un bloc commun ≥ 4 mots, rien sur la différence | 7 234 (55) | 211 (2) | écartée | écartée | écartée |
+| bloc ≥ 4 (≥ 3 en B) + Fable | 2 658 (6) | 670 (87) | écartée | écartée | **écartée** |
+
+Partie commune seule, sans zones : paires de textes qui partagent une suite identique d'au moins 2 mots :
+653 490 (hasard 509 468, 78 %) ; 3 mots : 45 690 (6 515, 14 %) ; 4 mots : 10 417 (51, 0,5 %) ; 5 mots : 4 071 (2).
+Constat : la partie commune n'a de sens qu'à partir de 4 mots ; elle prouve alors que le partage n'est pas
+fortuit, mais pas que les textes se ressemblent (`و قَال ٱلَّذِين كَفَرُوا …` suivi de deux suites sans rapport).
+Le bloc de 4 mots écarte aussi l'exemple du document 16:11 / 13:3 (le changement au milieu coupe le bloc en 3 + 2).
