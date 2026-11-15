@@ -23,6 +23,7 @@ seront refaites par le code de l'étude au lot 1.
 | M-08 | Découper un groupe trop étendu en noyaux | **ouverte** (défaut : noyaux autour d'un centre) |
 | M-09 | Lot 2 : groupes, matrices, gabarits, cadres | fait |
 | M-10 | Mesure des carrés (réseau de variations), proposition pour M-08 | mesuré ; à discuter |
+| M-11 | Compter les changements (zones) au lieu des opérations | **ouverte** (mesurée ; défaut : opérations) |
 
 ---
 
@@ -378,3 +379,39 @@ Par ailleurs, `جزء` dans SPEC.md est le **bloc identique** (2 mots consécuti
 **Précision de l'auteur (2026-11-15)** : dans son document, الجزء peut être le bloc identique, le bloc différent
 ou le bloc المتشابه ; « c'est juste une façon de voir », dont il ne sait pas si elle est pertinente. La « zone
 de différence » proposée par Fable est donc un جزء au sens de l'auteur (le bloc différent).
+
+### M-11 — Compter les changements (zones) au lieu des opérations (2026-11-15, ouverte)
+Origine : la mesure des carrés (M-10) a montré que deux paires « à deux opérations » sur trois ne portent qu'un
+seul changement ; Fable propose de compter des zones de différence (un جزء différent, au sens de l'auteur).
+Une paire est minimale aujourd'hui si elle a 1 ou 2 **opérations** (M-01) ; or un seul changement peut faire
+plusieurs opérations (`لَهم أَجْر غَيْر مَمْنُون → أُولَٰئِك هُم خَيْر ٱلْبَرِيَّة`, 41:8 / 98:7 : 4 opérations, 1 bloc,
+paire exclue). Mesure à la demande de l'auteur ; page `sorties/2026-11-15_M-11_zones.html` ; scripts dans le
+dossier de travail de la session ; segments souples ; mêmes règles d'admission (60 % ou inclusion) ; hasard :
+10 tirages, graine 20261113.
+
+Deux façons de compter les zones : **milieu** (un ajout ou un retrait collé à un autre changement fait une seule
+zone ; deux remplacements sur deux cases voisines restent deux zones) ; **stricte** (tout ce qu'aucune case
+fixe ne sépare fait une seule zone).
+
+| | lot 1 (actuel) | sans filtre de longueur | zones (milieu) | zones (stricte) |
+|---|---|---|---|---|
+| Paires A (hasard, moyenne) | 1 504 (18,5) | 1 626 (18,7) | 2 546 (51,9) | 2 610 (52,5) |
+| Paires B (hasard, moyenne) | 609 (46,5) | 742 (51,4) | 794 (80,0) | 794 (80,0) |
+
+Constats (statut ملاحظ) :
+- **Un second filtre caché**, hérité de la v2 : une paire est écartée si ses deux textes diffèrent de plus de
+  6 cases en longueur (`variations.scan`, `max_ops × 3`), même avec une seule opération. Le lever fait entrer
+  122 paires A et 133 B, presque toutes des formules courtes prises dans un long texte
+  (`و أُولَٰئِك هُم ٱلْمُفْلِحُون` dans 7:157) : ce filtre protégeait, sans le dire, contre ces inclusions.
+- Avec les zones (milieu), 972 paires de plus (3 à 8 opérations, en 1 ou 2 zones), et le hasard reste bas
+  (2,0 % en A, 10,1 % en B). Des متشابهات connues entrent : 41:8 / 98:7, 14:21 / 40:47 ; avec les zones strictes
+  aussi 2:35 / 7:19 et 2:57 / 7:160.
+- Mais une zone n'a pas de taille, comme une opération (M-07) : avec l'admission par inclusion, une formule
+  courte dans un long texte entre aussi (7:185 / 42:49 ; 13:16 / 17:55).
+- Strict et milieu diffèrent peu (64 paires A) ; strict fond deux cases voisines en un seul changement, ce
+  qui fait disparaître les carrés verbe × objet (`لَا يُحِبّ ٱلظَّٰلِمِين`).
+
+**Question pour l'auteur** : (1) compter les changements par zones, et lesquelles (milieu ou strictes) ?
+(2) garder une limite de longueur, ou la remplacer par une règle explicite sur les inclusions (par exemple :
+inclusion admise seulement si le texte court a au moins 5 cases, ou si la zone ajoutée est plus courte que
+le texte commun) ? **Défaut en attendant** : rien ne change (opérations, filtre de 6 cases).
