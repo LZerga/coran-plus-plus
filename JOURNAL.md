@@ -364,3 +364,15 @@ Ce que cela suggère (à discuter avec l'auteur) : le carré est un outil sûr e
 qu'il parle, il faut réunir les unités d'un même cadre dans tout le Coran (dans tout le Coran,
 `لَا يَهْدِى ٱلْقَوْم` est suivi de 3 objets en 17 unités, `لَا يُحِبّ` de 12 en 22), et fixer d'avance la
 statistique. M-08 reste ouverte.
+
+Complément (2026-11-15) : test de **raréfaction** proposé par Fable, essayé sur le seul exemple du groupe 6
+(choisi parce qu'il paraissait fermé : test exploratoire, biais de sélection). Objets après
+`لَا يَهْدِى ٱلْقَوْم` tirés au hasard parmi les objets réunis de `لَا يَهْدِى ٱلْقَوْم` et `لَا يُحِبّ` (dans
+tout le Coran, sans filtre ; 20 000 tirages, graine 20261113) :
+- unité texte × sourate (M-04) : 17 tirés sur 39, 3 objets distincts observés, 8,9 attendus, p < 0,001 ;
+- unité texte distinct : 7 tirés sur 27, 3 observés, 5,7 attendus, p = 0,006.
+La clôture ne vient donc pas seulement de la répétition des formules. Points à fixer avant tout usage :
+l'unité ; le choix des remplissages comparés (après `لَا يُحِبّ` on trouve aussi `كُلّ`, `مَن`, `ٱللَّه`) ;
+la correction sur tout le catalogue et la confirmation sur l'autre moitié des sourates.
+Par ailleurs, `جزء` dans SPEC.md est le **bloc identique** (2 mots consécutifs au moins, répétés) ; la « zone de
+différence » proposée par Fable en est le complément (ce qui sépare deux blocs), pas le جزء lui-même.
