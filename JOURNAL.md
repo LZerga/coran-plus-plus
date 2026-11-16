@@ -575,3 +575,29 @@ de la session ; statut ملاحظ) :
 **Question pour l'auteur** : adopter comme porte d'entrée « 4 mots comptés, les حروف et les mots fréquents (2 %) ne
 comptant que dans une structure commune » (R 2 %) ? Et mesurer un seuil de 3 pour les textes courts ?
 **Défaut en attendant** : rien ne change dans le code de l'étude.
+
+### M-15 — Seconde porte, mots sans racine seuls, blocs, vues, moitiés (2026-11-16, protocole fixé avant calcul)
+Origine : vision d'ensemble de Fable (`VISION_PAIRES_2026-11-16`, trois étages : porte, fiche, vues) et constat
+vérifié : la porte M-14 (seuil 2 %) ne garde que 1 213 des 2 113 paires du lot 1 (B : 115 sur 609) ; elle perd
+les clôtures courtes (`و هُو ٱلسَّمِيع ٱلْعَلِيم / … ٱلْبَصِير`, 3 mots comptés). Précision de vocabulaire : ce que
+M-14 appelait حرف est le **mot sans racine** dans l'annotation (ذَٰلِك، ٱلَّذِين، هُم en font partie). L'auteur
+demande si les chiffres portent sur tout le Coran : oui, tous les chiffres de M-10 à M-14 portent sur les 114
+sourates ; aucune moitié n'a encore été mise à part.
+
+**Protocole, fixé avant le calcul** (segments souples ; hasard : mots mélangés entre les textes, longueurs
+gardées, graine 20261113, 10 tirages) :
+1. **Porte 2** : le texte le plus court a au moins 4 mots ; l'alignement du comparateur donne **une seule zone**
+   (« milieu »), sans déplacement (O3), et au moins 3 mots identiques ; tout le reste est donc identique et à
+   la même place. Réel et hasard par tranche de longueur du plus court texte (4, 5, 6, 7–10, 11 et plus).
+2. **Porte 1, variante « mots sans racine seuls »** (aucun seuil de fréquence ; ٱللَّه compte librement),
+   comparée à la variante M-14 « mots sans racine + mots présents dans 2 % des textes ».
+3. **Blocs de mots surveillés** : parmi les paires de la porte 1 (2 %), celles qui n'atteignent plus 4 mots si
+   l'on ne compte un mot surveillé que dans une suite commune contenant au moins un mot non surveillé ; réel et
+   hasard. Elles restent dans la porte ; elles reçoivent une marque.
+4. **Union des portes 1 (2 %) et 2** : ce qu'elle garde du catalogue du lot 1, par niveau et longueur.
+5. **Fiche et vue « variation d'un même texte »** sur l'union : part des mots identiques (E0) du plus long texte
+   ≥ 50 % ; nombre de zones ; réel et hasard ; recouvrement avec la même vue en M-13 (3 191 paires).
+6. **Moitiés** : les 114 sourates tirées en deux moitiés de 57 (graine 20261113) ; un texte appartient à une
+   moitié s'il y a au moins une occurrence. Dans chaque moitié, refaire 1, 4 (sans le lot 1) et 5 avec son propre
+   hasard. Les seuils (4 mots, 2 %, 50 %) ont été choisis sur tout le Coran : c'est une vérification de
+   stabilité, pas une confirmation à l'aveugle.
