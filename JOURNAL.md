@@ -601,3 +601,32 @@ gardées, graine 20261113, 10 tirages) :
    moitié s'il y a au moins une occurrence. Dans chaque moitié, refaire 1, 4 (sans le lot 1) et 5 avec son propre
    hasard. Les seuils (4 mots, 2 %, 50 %) ont été choisis sur tout le Coran : c'est une vérification de
    stabilité, pas une confirmation à l'aveugle.
+
+**Résultats** (page `sorties/2026-11-16_M-15_portes.html` ; scripts `m15.py`, `m15b.py` dans le dossier de travail
+de la session ; statut ملاحظ) :
+1. **Porte 2** (une zone, le reste identique) : 9 461 paires, hasard 391 (4,1 %). Par longueur du plus court :
+   4 mots 1 197 (9,9 %), 5 : 2 155 (4,7 %), 6 : 1 652 (4,1 %), 7–10 : 3 261 (2,7 %), 11 et plus : 1 196 (1,4 %). Elle
+   fait aussi entrer des cadres à grand trou (`قُل … إِن كُنتُم صَٰدِقِين`, 3:168 / 10:38), que le degré met en bas.
+2. **Mots sans racine seuls** (sans seuil de fréquence) : 23 621 paires, hasard 960 (**4,1 %**), contre 18 232 et
+   1,3 % avec la liste à 2 %. Le résultat n'est pas égal : les mots à racine fréquents (ٱللَّه…) font monter le
+   hasard surtout dans les textes longs (16–25 mots : 4,0 % contre 1,4 %). La liste à 2 % reste meilleure.
+3. **Blocs de mots surveillés** : 6 867 des 18 232 paires de la porte 1 n'atteignent 4 mots que par des suites
+   faites seulement de mots surveillés ; elles portent presque tout le hasard de la porte (232 sur 237). Hors
+   d'elles : 11 365 paires, hasard 5. La réserve de Fable est fondée : la marque est nécessaire.
+4. **Catalogue du lot 1** (2 113 paires) : porte 1 1 213, porte 2 1 710, **union 1 975** (A 5 mots 591 / 654,
+   A 6 : 314 / 362, A 7 + : 487 / 488, B : 583 / 609). Restent dehors surtout des paires courtes à deux zones
+   (`إِنّ ٱللَّه بِمَا تَعْمَلُون بَصِير / و ٱللَّه بِمَا تَعْمَلُون عَلِيم`, `و ٱللَّه لَا يُحِبّ ٱلْفَسَاد / إِنّ ٱللَّه لَا يُحِبّ ٱلْمُفْسِدِين`).
+5. **Union et vue** : 25 100 paires, hasard 628 (2,5 %). Part des mots identiques : < 25 % 6 078 (3,8 %), 25–50 %
+   13 846 (2,3 %), 50–75 % 4 203 (1,8 %), ≥ 75 % 973 (0,9 %). Avec la porte 2, le hasard baisse régulièrement : il
+   n'y a plus de coupure nette à 50 % (en M-13 : 4,7 % puis 0,5 %). Vue « variation » (≥ 50 %) : 5 176 paires,
+   hasard 84 (1,6 %) ; 1 zone 3 082, 2 zones 1 451, 3 zones 504, 4 et plus 139 ; elle garde 2 877 des 3 191 paires
+   de la vue M-13.
+6. **Moitiés** (A : 5 315 textes, B : 4 526) : hasard de la porte 1 1,5 % / 1,0 % (tout : 1,3 %) ; porte 2 3,8 % /
+   3,7 % (4,1 %) ; vue ≥ 50 % 1,4 % / 1,6 % (1,6 %). Les taux tiennent dans chaque moitié.
+
+**Questions pour l'auteur** : (1) adopter les trois étages (porte, fiche, vues) ; (2) porte = union de la porte 1
+(4 mots comptés ; mots sans racine et mots présents dans 2 % des textes comptés seulement dans une suite commune)
+et de la porte 2 (une zone, le reste identique, plus court ≥ 4 mots) ; marques sur la fiche : « par des suites de
+mots surveillés seulement », niveau B ; (3) les paires courtes à deux zones (138 paires du lot 1 hors de l'union) :
+les laisser dehors, ou ouvrir la porte 2 à deux zones (à mesurer) ; (4) M-08 : réseau, noyaux pour l'affichage.
+**Défaut en attendant** : rien ne change dans le code de l'étude.
