@@ -444,3 +444,36 @@ Partie commune seule, sans zones : paires de textes qui partagent une suite iden
 Constat : la partie commune n'a de sens qu'à partir de 4 mots ; elle prouve alors que le partage n'est pas
 fortuit, mais pas que les textes se ressemblent (`و قَال ٱلَّذِين كَفَرُوا …` suivi de deux suites sans rapport).
 Le bloc de 4 mots écarte aussi l'exemple du document 16:11 / 13:3 (le changement au milieu coupe le bloc en 3 + 2).
+
+### M-13 — Le sac de mots : partage, ordre, dispersion, zones (2026-11-16, protocole fixé avant calcul)
+Origine : discussion de l'auteur avec Fable sur le critère d'admission (M-11). L'auteur propose de partir des
+**mots communs, quelle que soit leur place** (au moins 4 mots, « 4 et plus »), puis de regarder leur ordre et
+leur distribution dans les deux textes, puis la logique de variation, sans comparer d'avance le commun et le
+différent. Fable ajoute : poids selon la rareté, noter un degré au lieu d'admettre, commun compté en mots
+identiques seulement. Mesure à la demande de l'auteur (« oui tu mesures »), hors du code de l'étude.
+
+Constat préalable (vérifié dans `etude/pairs.py`) : le « commun » du comparateur compte aussi les mots
+semblables (E1–E3), déjà comptés comme changements. Recompté en mots identiques (E0) seulement :
+16:11 / 13:3 garde 5 sur 6, 13:16 / 17:55 tombe à 3 sur 8 (moins que ce qui change).
+
+**Protocole, fixé avant le calcul** (segments souples ; unité = texte distinct, 9 567 textes ; hasard : mots
+mélangés entre les textes, longueurs gardées, graine 20261113, 10 tirages) :
+1. **Partage** : S = formes distinctes communes aux deux textes ; paire retenue si |S| ≥ 4. Deux versions : avec
+   et sans la واو de conjonction (forme prise dans les données, mot à part par D-02). Comptes réels et hasard par
+   tranche de longueur du plus long texte : 4–6, 7–10, 11–15, 16–25, 26 et plus.
+2. **Rareté** : poids d'une forme = −log2(ses occurrences / toutes les occurrences du Coran) ; score d'une paire
+   = somme des poids de S. Pour chaque tranche, seuil = le plus petit score entier où le hasard ne dépasse pas
+   5 % du réel (on donne aussi 1 %).
+3. **Ordre et dispersion** (sur les paires retenues sans واو ; échantillon fixe de 50 000 paires si elles sont
+   plus nombreuses) : chaque texte est réduit aux mots de S ; part dans le même ordre = plus longue sous-suite
+   commune / Σ min(occurrences dans A, dans B) ; « même ordre » si cette part vaut 1. Les mots de S sont
+   **groupés** dans un texte si rien d'autre ne s'intercale entre le premier et le dernier, **dispersés**
+   sinon ; trois cas : groupés dans les deux, dispersés dans un seul, dispersés dans les deux. Deux contrôles,
+   un mélange par paire : (a) mots mélangés dans chaque texte ; (b) mélange par couples de mots voisins (le
+   texte coupé en morceaux de deux mots depuis le début, les morceaux mélangés). Résultat : part « même ordre »
+   selon |S| (4, 5, 6, 7, 8 et plus) et selon le cas.
+4. **Degré et zones** (même échantillon) : alignement du comparateur ; commun = mots identiques (E0) ; zones
+   « milieu » (M-11) ; degré = commun / plus long texte (et / plus court : 1 = inclusion). Hasard : jusqu'à
+   5 000 paires retenues par tirage, comptes ramenés au total. Tableau par degré (0–0,25, 0,25–0,5, 0,5–0,75,
+   0,75–1) × zones (1, 2, 3, 4 et plus).
+On suit à chaque étape 16:11 / 13:3, 13:16 / 17:55, 41:8 / 98:7, 7:185 / 42:49, 14:21 / 40:47, 2:35 / 7:19.
