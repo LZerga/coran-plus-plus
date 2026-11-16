@@ -541,3 +541,37 @@ textes, graine 20261113, 10 tirages ; la واو est traitée comme les autres ح
 - **Repère** : la porte M-13 (rareté, sans واو : 10 974 paires à hasard ≤ 5 %) ; recouvrement des paires gardées.
 - **Ordre et dispersion** (paires gardées, mots comptés) : mêmes définitions et contrôles qu'en M-13.
 - Paires suivies : 16:11 / 13:3, 41:8 / 98:7, 14:21 / 40:47, 2:35 / 7:19, 2:136 / 3:84, 13:16 / 17:55, 7:185 / 42:49.
+
+**Résultats** (page `sorties/2026-11-16_M-14_structure.html` ; scripts `m14.py`, `m14b.py` dans le dossier de travail
+de la session ; statut ملاحظ) :
+
+| Variante (mots surveillés) | Paires, 4 mots comptés ou plus (hasard) | Gardées à hasard ≤ 5 % | Nombre requis par tranche |
+|---|---|---|---|
+| R 5 % (462) | 19 900 (413 ; 2,1 %) | 17 997 | 4 / 4 / 4 / 4 / 5 |
+| **R 2 % (472)** | **18 232 (237 ; 1,3 %)** | **18 232** | **4 partout** |
+| R 1 % (495) | 17 690 (189 ; 1,1 %) | 17 690 | 4 partout |
+| F 5 % (12) | 23 372 (1 352 ; 5,8 %) | 13 571 | 4 / 4 / 4 / 5 / 6 |
+| F 2 % (41) | 19 068 (368 ; 1,9 %) | 17 166 | 4 / 4 / 4 / 4 / 5 |
+| F 1 % (88) | 17 976 (217 ; 1,2 %) | 17 976 | 4 partout |
+| repère M-13 (rareté, sans واو) | — | 10 974 | seuils en bits |
+
+- La règle de l'auteur sépare mieux du hasard que la rareté : plus de paires (18 232 contre 10 974) avec moins de
+  hasard (1,3 % contre 5 %), et le seuil de 4 mots tient dans toutes les tranches (R 2 %, R 1 %, F 1 %) : ni bits ni
+  seuil par longueur. R 2 %, tranche par tranche : 0 %, 0,2 %, 0,6 %, 1,4 %, 3,6 %.
+- R et F donnent presque la même chose à 1–2 % (presque tous les حروف sont fréquents) ; à 5 %, F laisse passer les
+  mots à racine assez fréquents (قَال، ٱلْأَرْض…) et le hasard monte.
+- Ordre (R 2 %) : même ordre — groupés dans les deux 98 % (mélange 3 %, couples 22 %), dispersés dans un seul 88 %
+  (5 %, 18 %), dispersés dans les deux 66 % (5 %, 12 %) ; 10 479 paires dispersées dans les deux.
+- Paires suivies : 16:11 / 13:3 (5 mots comptés, grâce au bloc `إِنّ فِى ذَٰلِك`), 41:8 / 98:7, 14:21 / 40:47,
+  2:35 / 7:19, 2:136 / 3:84 entrent dans les six variantes ; 13:16 / 17:55 et 7:185 / 42:49 restent dehors (3).
+- Ce qui entre en plus : surtout des formules prises dans des textes différents (`يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا لَا`,
+  `مُلْك ٱلسَّمَٰوَٰت و ٱلْأَرْض`), que le degré (M-13) sépare des variations.
+- **Ce qui sort, à regarder** : des متشابهات courtes où un mot surveillé a changé de voisin et ne compte plus :
+  `إِنّ ٱللَّه لَا يُحِبّ مَن …` / `إِنّ ٱللَّه لَا يَهْدِى مَن …` (4:107 / 40:28 : مَن isolé, 3 mots comptés),
+  `ٱللَّه يَبْدَؤُا ٱلْخَلْق ثُمّ يُعِيده` / `يُبْدِئ ٱللَّه ٱلْخَلْق ثُمّ يُعِيده` (10:34 / 29:19). Pour les textes courts,
+  le hasard est nul à 4 mots (0 en 4–6, 5 sur 2 448 en 7–10) : un seuil de 3 y serait peut-être possible ; non
+  mesuré (hors protocole), à fixer d'avance si l'auteur le demande.
+
+**Question pour l'auteur** : adopter comme porte d'entrée « 4 mots comptés, les حروف et les mots fréquents (2 %) ne
+comptant que dans une structure commune » (R 2 %) ? Et mesurer un seuil de 3 pour les textes courts ?
+**Défaut en attendant** : rien ne change dans le code de l'étude.
