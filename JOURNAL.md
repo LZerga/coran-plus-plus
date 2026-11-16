@@ -477,3 +477,44 @@ mélangés entre les textes, longueurs gardées, graine 20261113, 10 tirages) :
    5 000 paires retenues par tirage, comptes ramenés au total. Tableau par degré (0–0,25, 0,25–0,5, 0,5–0,75,
    0,75–1) × zones (1, 2, 3, 4 et plus).
 On suit à chaque étape 16:11 / 13:3, 13:16 / 17:55, 41:8 / 98:7, 7:185 / 42:49, 14:21 / 40:47, 2:35 / 7:19.
+
+Précisions de l'auteur (2026-11-16) : « 4 mots et plus » ; « dispersés » s'entend dans les deux textes, pas dans
+un seul ; demande s'il faut mettre la واو hors du compte, ce que devient لَآيَة / لَآيَات et ce que devient
+l'inclusion. Les trois cas (groupés dans les deux, dispersés dans un seul, dispersés dans les deux) sont donnés
+séparément, et la واو est mesurée avec et sans.
+
+**Résultats** (page `sorties/2026-11-16_M-13_sac.html` ; scripts `sac1.py`, `sac1b.py`, `sac2.py`, `page_m13.py` dans
+le dossier de travail de la session ; statut ملاحظ) :
+1. Partage de 4 mots ou plus, réel (hasard, moyenne) par longueur du plus long texte :
+
+   | | 4–6 | 7–10 | 11–15 | 16–25 | 26 + |
+   |---|---|---|---|---|---|
+   | avec واو | 646 (5,6) | 5 699 (623) | 26 260 (8 134) | 70 086 (36 307) | 35 465 (31 282) |
+   | sans واو | 373 (0,6) | 2 089 (40) | 6 575 (837) | 17 253 (5 413) | 10 705 (8 028) |
+
+   Avec la واو, le partage ne dit plus rien au-delà de 10 mots ; sans elle, il reste parlant jusqu'à 10 mots,
+   puis le hasard monte avec la longueur (mots fréquents).
+2. Rareté (sans واو) : seuils trouvés 0, 0, 29, 36, 51 bits ; **10 974 paires** gardées à hasard ≤ 5 %, contre
+   5 035 avec le compte simple (seuils 4, 4, 5, 6, 9 mots ; le compte avance par mots entiers, son hasard au
+   seuil est souvent sous 5 %). La rareté sépare mieux, surtout pour les textes longs.
+3. Ordre (10 974 paires) : tous les mots communs dans le même ordre — groupés dans les deux 96 % (mélange 4 %,
+   couples 17 %), dispersés dans un seul 81 % (3 %, 10 %), **dispersés dans les deux 62 % (2 %, 7 %)** ; 6 234 paires
+   dispersées dans les deux. Un ordre différent vient le plus souvent d'un mot fréquent placé ailleurs (مِن),
+   rarement de l'inversion d'un bloc.
+4. Part des mots identiques (du plus long) : < 25 % : 602 (hasard 64) ; 25–50 % : 7 181 (338) ; **50 % et plus :
+   3 191 (17)**. Au-dessus de 50 %, des variations d'un même texte ; au-dessous, des formules partagées par des
+   textes différents (`ٱلَّذِين ءَامَنُوا و عَمِلُوا ٱلصَّٰلِحَٰت` dans 18:30 / 22:14). Parmi les 3 191 : 1 zone 1 252,
+   2 zones 1 237, 3 zones 553, 4 et plus 149, hasard presque nul partout ; des paires connues ont 3 ou 4 zones
+   (2:35 / 7:19, 2:136 / 3:84).
+5. Inclusions : 525 paires où tout le texte court est dans le long (part du plus court = 100 %), dont 378 d'un
+   seul bloc : un cas du degré, sans règle à part.
+6. Paires suivies : 16:11 / 13:3 entre (5 mots communs, dispersés dans les deux, même ordre, 83 %, 1 zone) ;
+   41:8 / 98:7, 14:21 / 40:47, 2:35 / 7:19 entrent ; 13:16 / 17:55 et 7:185 / 42:49 n'entrent pas (2 mots communs
+   hors واو). لَآيَة / لَآيَات n'est pas un mot commun : c'est le contenu de la zone, décrit à l'étape de la logique
+   de variation (code E du comparateur).
+
+**Proposition pour M-11** (à trancher par l'auteur) : porte d'entrée = sac de mots sans واو, pesé par la rareté,
+seuil fixé par le hasard selon la longueur ; puis, notés sans plafond ni rejet : le cas (groupés / dispersés),
+la part dans le même ordre, la part des mots identiques (du plus long et du plus court) et le nombre de zones.
+Les seuils d'affichage (par exemple 50 % de mots identiques pour les « variations d'un même texte ») sont des
+paramètres, avec le hasard par tranche à côté. **Défaut en attendant** : rien ne change dans le code de l'étude.
