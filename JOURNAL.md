@@ -518,3 +518,26 @@ seuil fixé par le hasard selon la longueur ; puis, notés sans plafond ni rejet
 la part dans le même ordre, la part des mots identiques (du plus long et du plus court) et le nombre de zones.
 Les seuils d'affichage (par exemple 50 % de mots identiques pour les « variations d'un même texte ») sont des
 paramètres, avec le hasard par tranche à côté. **Défaut en attendant** : rien ne change dans le code de l'étude.
+
+### M-14 — Mots fréquents comptés seulement dans une structure commune (2026-11-16, protocole fixé avant calcul)
+Origine : l'auteur doute de la porte d'entrée M-13 (retirer la واو, peser par la rareté) et propose : les حروف
+ne comptent parmi les 4 mots que s'ils sont pris dans une structure commune ; de même pour les mots à racine très
+fréquents, identifiés statistiquement. ٱللَّه n'était pas exclu en M-13 (poids faible : 5,2 bits) ; il a une
+racine dans l'annotation.
+
+**Protocole, fixé avant le calcul** (segments souples ; 9 567 textes distincts ; hasard : mots mélangés entre les
+textes, graine 20261113, 10 tirages ; la واو est traitée comme les autres حروف, plus mise à part) :
+- **Mot fréquent** : présent dans au moins s des textes, s = 5 %, 2 % ou 1 % (12, 41 ou 88 formes ; liste prise
+  sur le texte réel et gardée pour le hasard).
+- **حرف** = mot sans racine dans l'annotation (notion de racine du document).
+- **Deux variantes** : (R) les حروف et les mots fréquents à racine sont « surveillés » ; (F) seuls les mots
+  fréquents sont surveillés, racine ou non.
+- **Structure commune** : suite d'au moins 2 mots identiques, dans le même ordre, présente dans les deux textes.
+  Un mot surveillé commun ne compte que s'il est pris dans une telle suite ; un autre mot commun compte toujours.
+  Une forme compte une fois.
+- **Entrée** : au moins 4 mots comptés. Réel et hasard par tranche de longueur du plus long texte (4–6, 7–10,
+  11–15, 16–25, 26 et plus). Si le hasard dépasse 5 % dans une tranche, on donne aussi le plus petit nombre de
+  mots comptés où il ne dépasse pas 5 %, et les paires gardées.
+- **Repère** : la porte M-13 (rareté, sans واو : 10 974 paires à hasard ≤ 5 %) ; recouvrement des paires gardées.
+- **Ordre et dispersion** (paires gardées, mots comptés) : mêmes définitions et contrôles qu'en M-13.
+- Paires suivies : 16:11 / 13:3, 41:8 / 98:7, 14:21 / 40:47, 2:35 / 7:19, 2:136 / 3:84, 13:16 / 17:55, 7:185 / 42:49.
