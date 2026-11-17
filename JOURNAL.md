@@ -846,3 +846,10 @@ définition restent notés ici.
 et 3 ; les paires de la seule porte 3 (la liste à part « deux zones » y entre) forment une vue « variation à
 vérifier », séparée de la vue « variation » ; chaque fiche porte le hasard de sa case ; au lot 3, chaque résultat
 est donné avec et sans ces paires (comme les marques de M-12). **Défaut en attendant** : portes 1 et 2, liste à part.
+
+**Décision de l'auteur (2026-11-17)** : la porte 3 est ajoutée, comme vue séparée « variation à vérifier » (M-20).
+Mise en œuvre : la porte est l'union des portes 1, 2 et 3 ; une paire qui n'entre que par la porte 3 porte la
+marque « 3 » et va dans la vue « à vérifier » ; la vue « variation » garde les paires des portes 1 et 2 (au moins
+50 % de mots identiques) ; chaque fiche porte le hasard de sa case ; la liste à part « deux zones » est remplacée
+par la porte 3 (`porte2_deux_zones` passe à faux) ; les groupes et le réseau (lot 2 bis) restent construits sur la
+vue « variation » ; au lot 3, chaque résultat sera donné avec et sans la vue « à vérifier ».
