@@ -651,7 +651,7 @@ au moins 3 mots identiques ; ces paires portent la marque « deux zones ». **Cr
 elles entrent si leur hasard ne dépasse pas 10 % (le taux déjà accepté pour la porte 2 à 4 mots) ; sinon elles
 restent dehors et la question revient à l'auteur.
 
-**Lot 1 bis : ce qui est fait.** Nouveau module `etude/portes.py` : mots surveillés, porte 1, porte 2, fiche de
+**Lot 1 bis : ce qui sera fait.** Nouveau module `etude/portes.py` : mots surveillés, porte 1, porte 2, fiche de
 chaque paire (mots communs, mots comptés, suites communes, ordre, groupés ou dispersés, zones et leur contenu,
 degré du plus long et du plus court, inclusion, niveau, poids, marques), hasard par porte et par tranche de
 longueur, vues « variation d'un même texte » (degré ≥ 50 %) et « formule partagée » (degré < 50 %), pour les deux
