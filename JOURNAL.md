@@ -698,3 +698,32 @@ tables `fiches_*.csv` ; 34 tests verts, dont 12 nouveaux) :
   « variation » reste propre (0,8 %). À regarder au lot 2 bis ; aucun seuil n'est changé.
 - Le lot 2 travaille encore sur l'ancien recensement (M-07) ; ses pages et l'ancienne liste de paires sont
   marquées « ancien ». Le lot 2 bis refera groupes, cadres et réseau sur la vue « variation ».
+
+### M-18 — Réponses de l'auteur au lot 1 bis ; lot 2 bis (2026-11-17)
+**Décisions de l'auteur** :
+- les paires à deux zones d'un mot (hasard 21,9 %) vont dans une **liste à part**, avec leur hasard, sans entrer
+  dans la porte ni dans les comptes ;
+- **versets** : on peut tolérer un hasard plus élevé à la porte ; ce qui prime est l'analyse et la vue des versets.
+  Avis de Claude Code : d'accord, parce que la porte ne conclut rien et que chaque fiche porte le hasard de sa
+  tranche ; la vue « variation » des versets reste propre (0,8 %). La tolérance ne vaut pas pour les résultats
+  du lot 3 : une règle reste comparée au hasard avant d'être présentée.
+- l'auteur demande à continuer dans l'ordre : lot 2 bis.
+
+**Question de l'auteur : un mot commun répété, seul dans un texte ou dans les deux, pris ou non dans un جزء, fréquent
+ou non.** Ce que fait le code aujourd'hui :
+- un mot **non surveillé** commun compte une fois, qu'il soit seul ou dans une suite, dans un texte ou dans les deux ;
+- un mot **surveillé** commun compte une fois si au moins une de ses occurrences est prise dans une suite commune
+  aux deux textes ; s'il est seul partout, il ne compte pas ; une occurrence seule de plus ne change rien au compte ;
+- mais l'**ordre** et la **disposition** de la fiche prennent toutes les occurrences des mots comptés : une
+  occurrence seule d'un mot surveillé (مِن ailleurs dans le texte) peut faire baisser l'ordre et rendre les mots
+  « dispersés » ;
+- la **part des mots identiques** et les **zones** viennent de l'alignement du comparateur, qui apparie aussi les
+  mots surveillés isolés : c'est la ressemblance des deux textes entiers.
+**Proposition (M-18, à trancher)** : pour l'ordre et la disposition, ne garder d'un mot surveillé que ses occurrences
+prises dans une suite commune. **Défaut en attendant** : le calcul actuel.
+
+**Question de l'auteur : les groupes font-ils toujours partie de l'analyse ?** Oui, comme parties du réseau (M-08) :
+un groupe est un ensemble de textes reliés de proche en proche par des paires de la vue « variation » ; le réseau
+(flèches, axes, carrés) s'y lit ; les noyaux ne servent qu'à afficher un grand groupe en matrices lisibles. Mesure
+préalable : sur la vue « variation » (segments), 744 groupes, dont un de 807 textes ; 3 082 paires à une zone (les
+flèches).
