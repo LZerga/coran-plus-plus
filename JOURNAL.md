@@ -795,3 +795,25 @@ travail de la session ; statut ملاحظ) :
   dit par où la paire est entrée, pas qu'elle est moins intéressante (mention ajoutée au plan du lot 3 : pages).
 - Point retenu de la relecture : au lot 3, la liste des mots surveillés sera calculée sur la moitié de travail
   des sourates seulement.
+
+### M-20 — Ne pas perdre de vraies متشابهات : une porte 3 par la structure (2026-11-17, protocole fixé avant calcul)
+Demande de l'auteur : « je ne veux pas perdre de vraies متشابهات ; trouve-moi la meilleure solution ».
+Ce qui se perd aujourd'hui, compté sur le catalogue du lot 1 (2 113 paires, segments) : 138 paires hors de la
+porte, dont 120 dans la liste à part (deux zones d'un mot) et **18 nulle part** : deux zones dont une de plusieurs
+mots (`قَالُوا سُبْحَٰنكَ لَا عِلْم لَنَا إِلَّا مَا عَلَّمْتَنَا / قَالُوا لَا عِلْم لَنَا`, 2:32 / 5:109 ; `تِلْك حُدُود ٱللَّه فَلَا تَقْرَبُوهَا /
+و تِلْك حُدُود ٱللَّه`), ou un mot déplacé (`إِنّ ٱللَّه كَان بِكُلّ شَىْء عَلِيما / و كَان ٱللَّه …`, 4:32 / 33:40). Hors du lot 1,
+des paires comme 4:107 / 40:28 (`إِنّ ٱللَّه لَا يُحِبّ مَن … / إِنّ ٱللَّه لَا يَهْدِى مَن …`) n'entrent nulle part.
+
+Principe proposé : la porte ne conclut rien (M-16) et l'auteur accepte un hasard plus élevé pour voir (M-18) ; une
+paire dont la **structure** est celle d'une variation doit donc entrer, avec son hasard affiché, plutôt que d'être
+écartée par un seuil de hasard.
+
+**Porte 3, mesurée** : le plus court texte a au moins 4 mots ; l'alignement donne **au plus deux zones** (« milieu »),
+de n'importe quelle taille, un déplacement (O3) comptant comme une zone ; tout le reste est identique ; au moins 3
+mots identiques ; au moins une suite commune de 2 mots identiques (une structure commune, idée de l'auteur). Elle
+contient la porte 2 et la liste à part.
+**Protocole, fixé avant le calcul** (segments et versets ; hasard : graine 20261113, 10 tirages) : paires de la
+porte 3 seulement (hors portes 1 et 2), par nombre de zones et par longueur du plus court, réel et hasard ; ce
+que l'union des trois portes garde du lot 1 ; paires suivies : 2:32 / 5:109, 4:32 / 33:40, 4:107 / 40:28 et
+2:7 / 3:188 entrent ; 13:16 / 17:55 et 7:185 / 42:49 restent dehors. Aucun seuil de hasard n'écarte la porte 3 :
+son hasard est donné par case (porte, zones, longueur) ; la décision revient à l'auteur.
