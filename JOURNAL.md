@@ -770,3 +770,28 @@ perdues, le catalogue du lot 1 gardé, et les paires suivies (16:11 / 13:3, 41:8
 **Critère d'adoption, fixé avant le calcul** (segments) : (a) le hasard de la porte 1 baisse d'au moins un tiers ;
 (b) la vue « variation » perd au plus 2 % de ses paires ; (c) les paires suivies se comportent comme attendu. Si
 les trois sont remplis, la précision est proposée à l'auteur ; sinon la règle actuelle reste.
+
+**Résultats M-19** (page `sorties/2026-11-17_M-19_suites.html` ; scripts `m19.py`, `m19b.py` dans le dossier de
+travail de la session ; statut ملاحظ) :
+
+| | règle | porte 1 (hasard) | toutes les paires (hasard) | vue « variation » (hasard) | lot 1 gardé |
+|---|---|---|---|---|---|
+| segments | actuelle | 18 232 (1,3 %) | 25 100 (2,5 %) | 5 177 (84 ; 1,6 %) | 1 975 / 2 113 |
+| segments | ancrée ou 3 mots | 12 051 (0,13 %) | 19 003 (2,1 %) | 4 786 (81,5 ; 1,7 %) | 1 968 |
+| versets | actuelle | 37 611 (5,0 %) | 39 422 (5,0 %) | 1 372 (0,8 %) | — |
+| versets | ancrée ou 3 mots | 18 431 (0,55 %) | 20 263 (1,1 %) | 1 294 (0,8 %) | — |
+
+**Critère (segments)** : (a) hasard de la porte 1 : −90 %, rempli ; (b) la vue « variation » perd 391 paires sur
+5 177 (7,6 %), **non rempli** (limite 2 %) ; (c) paires suivies : rempli. **La règle actuelle reste.**
+- Les paires perdues sont souvent de vraies متشابهات faites surtout de mots surveillés :
+  `إِنّ ٱللَّه بِمَا تَعْمَلُون بَصِير / إِنّ ٱللَّه خَبِير بِمَا تَعْمَلُون`, `إِنّ ٱللَّه عَلَى كُلّ شَىْء قَدِير / إِنّ ٱللَّه كَان عَلَى كُلّ شَىْء شَهِيدا`,
+  `فَأُولَٰئِك هُم ٱلظَّٰلِمُون / … ٱلْفَٰسِقُون` (toutes par la porte 1 ; 2 zones ou plus pour 370 d'entre elles).
+- Le hasard de la vue « variation » ne baisse presque pas (84 → 81,5) : il vient surtout de la porte 2 (textes
+  courts), pas des suites de mots surveillés. La précision nettoierait surtout la vue « formule » (et la porte des
+  versets), au prix de vraies variations.
+- Versets : 2:7 / 3:188 n'entre avec aucune des deux règles (le critère (c) est défini sur les segments ; en
+  versets, les deux textes sont longs et diffèrent ailleurs).
+- La marque « par suites surveillées » (qui exige un mot non surveillé) reste le moyen de repérer ces paires ; elle
+  dit par où la paire est entrée, pas qu'elle est moins intéressante (mention ajoutée au plan du lot 3 : pages).
+- Point retenu de la relecture : au lot 3, la liste des mots surveillés sera calculée sur la moitié de travail
+  des sourates seulement.

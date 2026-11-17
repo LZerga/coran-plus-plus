@@ -11,4 +11,4 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-17.
 
 ## Décidé, reste à coder
 - **M-12** : marquer les liens « la grammaire décide », comptes avec et sans (lot 3).
-- **Lot 3** : carrés comparés au hasard à l'échelle d'un cadre ; seuils fixés sur une moitié des sourates, confirmés sur l'autre ; versets : hasard plus élevé toléré à la porte (M-18).
+- **Lot 3** : carrés comparés au hasard à l'échelle d'un cadre ; seuils fixés sur une moitié des sourates, confirmés sur l'autre, la liste des mots surveillés calculée sur cette moitié (M-19) ; versets : hasard plus élevé toléré à la porte (M-18) ; sur les pages, la marque « par suites surveillées » dit par où la paire est entrée, pas qu'elle est moins intéressante (M-19).
