@@ -630,3 +630,36 @@ et de la porte 2 (une zone, le reste identique, plus court ≥ 4 mots) ; marques
 mots surveillés seulement », niveau B ; (3) les paires courtes à deux zones (138 paires du lot 1 hors de l'union) :
 les laisser dehors, ou ouvrir la porte 2 à deux zones (à mesurer) ; (4) M-08 : réseau, noyaux pour l'affichage.
 **Défaut en attendant** : rien ne change dans le code de l'étude.
+
+### M-16 — Décisions de l'auteur et lot 1 bis (2026-11-17)
+**Décisions de l'auteur (2026-11-17)** :
+- les **trois étages** sont adoptés : porte (quelles paires on examine), fiche (tout est noté, rien n'est rejeté),
+  vues (tris de la table ; seuils en paramètres ; hasard à côté). La règle de M-07 (60 %, inclusion) et le filtre
+  caché de 6 cases ne sont plus des règles d'admission ;
+- la **porte** est l'union de la porte 1 (4 mots comptés ; un mot surveillé ne compte que dans une suite commune
+  d'au moins 2 mots) et de la porte 2 (une zone, le reste identique, plus court ≥ 4 mots, au moins 3 mots
+  identiques) ; mots surveillés = mots sans racine dans l'annotation + mots présents dans au moins 2 % des textes ;
+- **M-08 : le réseau** ; les noyaux ne servent plus qu'à l'affichage ;
+- les **notions nouvelles** sont validées (règle 4) : porte, mot commun, mot sans racine, mot surveillé, suite
+  commune, zone, degré, fiche, vue.
+
+**Décision 3 (les 138 paires courtes à deux zones), proposée par Claude Code à la demande de l'auteur** : ces
+paires portent deux changements à la fois (`إِنّ ٱللَّه … بَصِير / و ٱللَّه … عَلِيم`) ; ce sont les diagonales des
+carrés du réseau (M-10), donc utiles pour les changements liés. Proposition : la porte 2 accepte aussi **deux
+zones si chacune ne touche qu'un mot de chaque côté** (un mot remplacé, ajouté ou retiré), le reste identique,
+au moins 3 mots identiques ; ces paires portent la marque « deux zones ». **Critère fixé avant le calcul** :
+elles entrent si leur hasard ne dépasse pas 10 % (le taux déjà accepté pour la porte 2 à 4 mots) ; sinon elles
+restent dehors et la question revient à l'auteur.
+
+**Lot 1 bis : ce qui est fait.** Nouveau module `etude/portes.py` : mots surveillés, porte 1, porte 2, fiche de
+chaque paire (mots communs, mots comptés, suites communes, ordre, groupés ou dispersés, zones et leur contenu,
+degré du plus long et du plus court, inclusion, niveau, poids, marques), hasard par porte et par tranche de
+longueur, vues « variation d'un même texte » (degré ≥ 50 %) et « formule partagée » (degré < 50 %), pour les deux
+découpages. L'ancien recensement (M-07) reste calculé tant que le lot 2 n'est pas refait sur la vue
+« variation » (lot 2 bis) : ses pages sont marquées « ancien ». Les chiffres de M-06, M-07 et M-09 deviendront
+caducs au lot 2 bis.
+
+**Tests fixés avant le code** (comportements) : un mot surveillé isolé ne compte pas, un mot surveillé pris dans
+une suite commune compte ; les mots sans racine et ٱللَّه sont surveillés ; 16:11 / 13:3, 41:8 / 98:7, 2:35 / 7:19,
+2:136 / 3:84 entrent ; 2:7 / 3:188 (`و لَهم عَذَاب …`) entre par la porte 2 seulement ; 13:16 / 17:55 et
+7:185 / 42:49 n'entrent pas ; chaque paire de la porte a une fiche complète ; le hasard est reproductible.
