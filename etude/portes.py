@@ -8,6 +8,8 @@ Trois étages (décision de l'auteur, M-16) :
   porte 2 : une seule zone de changement, tout le reste identique et à la même place (le plus court texte a au
   moins 4 mots, au moins 3 mots identiques) ; ou deux zones d'un seul mot chacune (marque « deux zones »).
 - la **fiche** note tout sur chaque paire, sans rien rejeter ;
+  porte 3 (M-20) : au plus deux zones de toute taille, le reste identique, au moins la moitié des mots identiques ;
+  ses paires (celles qui n'entrent par aucune autre porte) forment la vue « à vérifier ».
 - les **vues** sont des tris de la table des fiches ; leurs seuils sont des paramètres.
 
 Un mot commun est une forme identique (تطابق, E0) ; une forme répétée compte une fois. Les zones sont comptées
@@ -35,7 +37,7 @@ NOMS_TRANCHES = ["4", "5", "6", "7–10", "11 +"]
 class Fiche:
     a: int
     b: int
-    porte: str                      # "1", "2" ou "1+2"
+    porte: str                      # "1", "2", "1+2", ou "3" (seulement la porte 3 : à vérifier)
     deux_zones: bool                # entrée par la porte 2 avec deux zones d'un mot
     niveau: str                     # A (plus court ≥ 5 mots) ou B (4 mots)
     mots_communs: int               # formes identiques communes (distinctes)
@@ -61,8 +63,6 @@ class Fiche:
 class Portes:
     surveilles: set[str]
     fiches: list[Fiche] = field(default_factory=list)
-    hors: list[Fiche] = field(default_factory=list)     # deux zones d'un mot, écartées par le critère (M-18)
-    hors_hasard: float | None = None                    # leur part de hasard
 
 
 # ---------------------------------------------------------------- mots surveillés et compte
@@ -255,6 +255,43 @@ def porte2(F, E, params: dict) -> dict[tuple[int, int], tuple[P.PairResult, bool
     return out
 
 
+def porte3(F, E, params: dict) -> dict[tuple[int, int], P.PairResult]:
+    """Porte 3 (M-20) : au plus deux zones de toute taille (un mot déplacé compte pour une zone), le reste
+    identique, au moins la moitié des mots du plus long texte identiques, au moins 3 mots identiques et une suite
+    commune de 2 mots (candidats : les paires qui partagent deux mots consécutifs)."""
+    pp = params["porte"]
+    nmin, idmin, zmax = pp["porte2_court_min"], pp["porte2_identiques_min"], pp["porte3_zones_max"]
+    smin = params["vues"]["variation_degre_min"]
+    post = collections.defaultdict(set)
+    for k, x in enumerate(F):
+        if len(x) >= nmin:
+            for i in range(len(x) - 1):
+                post[(x[i], x[i + 1])].add(k)
+    cand = set()
+    for ks in post.values():
+        if len(ks) > 1:
+            ks = sorted(ks)
+            for a in range(len(ks)):
+                for b in range(a + 1, len(ks)):
+                    cand.add((ks[a], ks[b]))
+    cnts = [collections.Counter(x) for x in F]
+    out = {}
+    for i, j in cand:
+        borne = sum((cnts[i] & cnts[j]).values())          # borne haute des mots identiques alignés
+        lmax = max(len(F[i]), len(F[j]))
+        if borne < idmin or borne < smin * lmax:
+            continue
+        res = P.compare(E[i], E[j], None)
+        if not res.ops:
+            continue
+        e0 = sum(1 for _, c in res.matches.values() if c == 0)
+        if e0 < idmin or e0 < smin * lmax:
+            continue
+        if len(zones(res)) <= zmax:
+            out[(i, j)] = res
+    return out
+
+
 # ---------------------------------------------------------------- fiche
 
 def _lcs(a, b) -> int:
@@ -313,10 +350,14 @@ def _ouvrir(E, Q: set[str], params: dict) -> list[Fiche]:
     F = [[e.form for e in x] for x in E]
     p1 = porte1(F, Q, params)
     p2 = porte2(F, E, params)
+    p3 = porte3(F, E, params) if params["porte"].get("porte3") else {}
     out = []
-    for k in sorted(set(p1) | set(p2)):
-        porte = "1+2" if k in p1 and k in p2 else ("1" if k in p1 else "2")
-        res, deux = p2.get(k, (None, False))
+    for k in sorted(set(p1) | set(p2) | set(p3)):
+        if k in p1 or k in p2:
+            porte = "1+2" if k in p1 and k in p2 else ("1" if k in p1 else "2")
+            res, deux = p2.get(k, (None, False))
+        else:                                        # seulement la porte 3 : vue « à vérifier » (M-20)
+            porte, res, deux = "3", p3[k], False
         out.append(fiche(E, F, k[0], k[1], porte, deux, p1.get(k, 0), Q, params, res))
     return out
 
@@ -334,19 +375,25 @@ def ouvrir(r: Recensement, params: dict) -> Portes:
 # ---------------------------------------------------------------- hasard et vues
 
 def vue(fiches: list[Fiche], nom: str, params: dict) -> list[Fiche]:
-    s = params["vues"]["variation_degre_min"]
-    if nom == "variation":
-        return [f for f in fiches if f.degre >= s]
-    if nom == "formule":
-        return [f for f in fiches if f.degre < s]
-    raise ValueError(nom)
+    """« variation » : portes 1 et 2, au moins `variation_degre_min` de mots identiques ; « formule » : portes 1 et 2,
+    en dessous ; « a_verifier » : les paires de la seule porte 3 (M-20)."""
+    return [f for f in fiches if nom_vue(f, params) == nom]
+
+
+VUES = ("variation", "formule", "a_verifier")
+
+
+def nom_vue(f: Fiche, params: dict) -> str:
+    if f.porte == "3":
+        return "a_verifier"
+    return "variation" if f.degre >= params["vues"]["variation_degre_min"] else "formule"
 
 
 def _comptes(fiches: list[Fiche], params: dict) -> dict:
     c = collections.Counter()
     for f in fiches:
         c[("porte", f.porte, f.tranche)] += 1
-        c[("vue", "variation" if f.degre >= params["vues"]["variation_degre_min"] else "formule")] += 1
+        c[("vue", nom_vue(f, params))] += 1
         c[("degre", min(int(f.degre * 4), 3))] += 1
         if f.deux_zones and f.porte == "2":
             c[("deux_zones",)] += 1
@@ -407,6 +454,7 @@ def resume(portes: Portes, has: dict, params: dict) -> dict:
         "inclusions": sum(f.inclusion for f in fs),
         "disposition": dict(c(f.disposition for f in fs)),
         "vue_variation": len(vue(fs, "variation", params)), "vue_formule": len(vue(fs, "formule", params)),
+        "vue_a_verifier": len(vue(fs, "a_verifier", params)),
         "zones_variation": dict(sorted(c(min(f.zones, 4) for f in vue(fs, "variation", params)).items())),
         "hasard_total": has.get("total", {}).get("moyenne"),
     }

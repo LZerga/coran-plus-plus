@@ -853,3 +853,9 @@ marque « 3 » et va dans la vue « à vérifier » ; la vue « variation » gar
 50 % de mots identiques) ; chaque fiche porte le hasard de sa case ; la liste à part « deux zones » est remplacée
 par la porte 3 (`porte2_deux_zones` passe à faux) ; les groupes et le réseau (lot 2 bis) restent construits sur la
 vue « variation » ; au lot 3, chaque résultat sera donné avec et sans la vue « à vérifier ».
+
+**Porte 3 codée (2026-11-17)** : `etude/portes.py` (`porte3`, vue « a_verifier »), paramètres `porte3`,
+`porte3_zones_max` ; page `vue_a_verifier_*.html` ; la liste à part « deux zones » est retirée (ses paires sont dans la
+porte 3). Chiffres : segments 27 887 fiches (portes 1 et 2 : 25 100 ; porte 3 seule : 2 787, hasard 1 811) ; versets
+39 663 (porte 3 seule : 241, hasard 224). Vue « variation », groupes et réseau inchangés (5 177 paires, 744 groupes,
+1 925 carrés). 42 tests verts (3 nouveaux : 2:32 / 5:109, 4:32 / 33:40, 4:107 / 40:28 entrent par la porte 3).

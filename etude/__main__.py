@@ -55,13 +55,6 @@ def main() -> None:
         has_p[d] = PO.hasard(rec[d], por[d], params)
         t, ok = PO.critere_deux_zones(has_p[d], params)
         crit[d] = {"hasard_deux_zones": round(t, 4), "gardees": ok}
-        if not ok:      # décision 3 (M-16) : critère fixé avant calcul ; les paires à deux zones restent dehors
-            print(f"  deux zones : hasard {t:.1%} > maximum, paires écartées", flush=True)
-            hors = [f for f in por[d].fiches if f.deux_zones and f.porte == "2"]
-            p2 = dict(params, porte=dict(params["porte"], porte2_deux_zones=False))
-            por[d] = PO.ouvrir(rec[d], p2)
-            has_p[d] = PO.hasard(rec[d], por[d], p2)
-            por[d].hors, por[d].hors_hasard = hors, t         # liste à part (M-18)
         PO.noter_hasard(por[d], has_p[d])
         res_p[d] = PO.resume(por[d], has_p[d], params)
         print(f"groupes et cadres : {d} …", flush=True)
@@ -91,12 +84,10 @@ def main() -> None:
         (SORTIES / f"cadres_{d}.html").write_text(PG.page_cadres(r, e2[d]), encoding="utf-8")
         PO.table_fiches(r, por[d]).to_csv(tables / f"fiches_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], has_p[d], params, (crit[d]["hasard_deux_zones"], crit[d]["gardees"])), encoding="utf-8")
-        for v in ("variation", "formule"):
+        for v in PO.VUES:
             (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")
         RS.table_carres(r, rese[d]).to_csv(tables / f"carres_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"reseau_{d}.html").write_text(PR.page_reseau(r, rese[d]), encoding="utf-8")
-        (SORTIES / f"deux_zones_{d}.html").write_text(PP.page_hors(r, por[d], params), encoding="utf-8")
-        PO.table_fiches(r, PO.Portes(por[d].surveilles, por[d].hors)).to_csv(tables / f"deux_zones_{d}.csv", index=False, encoding="utf-8-sig")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
     (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")

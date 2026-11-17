@@ -22,7 +22,8 @@ def _pc(h: float, r: float) -> str:
 
 def graphiques(portes: PO.Portes, has: dict, params: dict) -> str:
     out = []
-    for porte, nom in (("1", "porte 1 seulement"), ("2", "porte 2 seulement"), ("1+2", "les deux portes")):
+    for porte, nom in (("1", "porte 1 seulement"), ("2", "porte 2 seulement"), ("1+2", "les portes 1 et 2"),
+                       ("3", "la seule porte 3 (à vérifier)")):
         rv = [_m(has, f"porte|{porte}|{t}") for t in range(len(PO.TRANCHES))]
         out.append(barres(PO.NOMS_TRANCHES, [("texte réel", [a for a, _ in rv], "var(--s1)"),
                                              ("hasard (moyenne)", [h for _, h in rv], "var(--grey)")],
@@ -48,7 +49,7 @@ def page_portes(r: Recensement, portes: PO.Portes, has: dict, params: dict, crit
     fs = portes.fiches
     pp = params["porte"]
     tot, toth = _m(has, "total")
-    dz, dzh = _m(has, "deux_zones")
+    av, avh = _m(has, "vue|a_verifier")
     ps, psh = _m(has, "par_suites")
     var, varh = _m(has, "vue|variation")
     frm, frmh = _m(has, "vue|formule")
@@ -65,17 +66,18 @@ surveillés (sans racine dans l'annotation, ou présents dans au moins {100 * pp
 pris dans une suite commune d'au moins {pp['suite_min']} mots identiques.</li>
 <li><b>Porte 2</b> : une seule zone de changement, tout le reste identique et à la même place (plus court texte d'au
 moins {pp['porte2_court_min']} mots, au moins {pp['porte2_identiques_min']} mots identiques) ; ou deux zones d'un seul mot
-chacune (marque « deux zones »).</li>
+chacune — essai écarté : hasard 21,9 % (M-17).</li>
+<li><b>Porte 3</b> (M-20) : au plus {pp.get('porte3_zones_max', 2)} zones de toute taille (un mot déplacé compte pour une zone), le
+reste identique, au moins {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques. Elle évite de perdre de vraies
+متشابهات, mais pour les textes courts sa structure seule ne les distingue pas d'une coïncidence : ses paires forment la
+vue « à vérifier », séparée, avec le hasard de leur case.</li>
 </ul>
 <p><b>{tot:,}</b> paires entrent (hasard {toth:.0f}, {_pc(toth, tot)}). Vue « variation d'un même texte » (au moins
 {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques) : <a href='vue_variation_{suf}.html'><b>{var:,}</b> paires</a>
 (hasard {varh:.0f}, {_pc(varh, var)}). Vue « formule partagée » : <a href='vue_formule_{suf}.html'>{frm:,} paires</a>
-(hasard {frmh:.0f}, {_pc(frmh, frm)}). Liste à part : <a href='deux_zones_{suf}.html'>{len(portes.hors):,} paires à deux
-zones</a>.</p>
-<p>Paires à <b>deux zones</b> d'un mot chacune (porte 2 élargie, M-16) : hasard mesuré
-<b>{100 * critere[0]:.1f} %</b> ; critère fixé avant le calcul : au plus {100 * pp['porte2_deux_zones_hasard_max']:.0f} %, donc
-{f'gardées ({dz:,} paires)' if critere[1] else '<b>écartées</b> de la porte'}.
-Marques : <b>par des suites de mots surveillés seulement</b> {ps:,} paires
+(hasard {frmh:.0f}, {_pc(frmh, frm)}). Vue « à vérifier » (seulement la porte 3) : <a href='vue_a_verifier_{suf}.html'>{av:,}
+paires</a> (hasard {avh:.0f}, {_pc(avh, av)}).</p>
+<p>Marques : <b>par des suites de mots surveillés seulement</b> {ps:,} paires
 (hasard {psh:.0f}) ; inclusions {sum(f.inclusion for f in fs):,}.</p>
 {graphiques(portes, has, params)}
 <p class='small'>Le tableau complet des fiches est dans <code>tables/fiches_{suf}.csv</code>.</p>"""
@@ -87,25 +89,20 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
     total = len(fs)
     if nom == "formule":
         fs = fs[:LIMITE_FORMULES]
-    titre = {"variation": "Vue « variation d'un même texte »", "formule": "Vue « formule partagée »"}[nom]
+    titre = {"variation": "Vue « variation d'un même texte »", "formule": "Vue « formule partagée »",
+             "a_verifier": "Vue « variation à vérifier »"}[nom]
     s = 100 * params["vues"]["variation_degre_min"]
-    expl = (f"Paires dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage)."
+    expl = (f"Paires des portes 1 et 2 dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage)."
             if nom == "variation" else
+            "Paires qui n'entrent que par la porte 3 (M-20) : au plus deux zones, le reste identique, au moins la moitié des "
+            "mots identiques. Pour les textes courts, le hasard en produit presque autant (voir la page de la porte) : "
+            "chacune est une متشابهة possible, à confirmer par la répétition de son cadre (lot 3) ou par la lecture. "
+            "Les résultats du lot 3 seront donnés avec et sans elles."
+            if nom == "a_verifier" else
             f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules prises dans "
             f"des textes différents. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "
             f"tableau complet est dans <code>tables/fiches_{r.decoupage}.csv</code>.")
     return _page_liste(r, fs, titre, expl)
-
-
-def page_hors(r: Recensement, portes: PO.Portes, params: dict) -> str:
-    fs = sorted(portes.hors, key=lambda f: (-f.degre, f.zones))
-    t = portes.hors_hasard
-    expl = (f"Liste à part (M-18) : paires de deux zones d'un seul mot chacune, le reste identique. Elles n'entrent pas dans "
-            f"la porte : leur hasard est de <b>{100 * t:.1f} %</b> (critère fixé d'avance : au plus "
-            f"{100 * params['porte']['porte2_deux_zones_hasard_max']:.0f} %). Elles ne sont comptées nulle part ; elles portent "
-            f"deux changements à la fois et pourront servir de diagonales aux carrés du réseau." if t is not None else
-            "Les paires à deux zones sont dans la porte (critère rempli) ; cette liste est vide.")
-    return _page_liste(r, fs, "Paires à deux zones (liste à part)", expl)
 
 
 def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
@@ -130,7 +127,7 @@ def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
 premier texte → mots du second). Niveau A : le plus court a 5 mots ou plus ; B : 4.</p>
 <div class='filters'>
 <label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option></select></label>
-<label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>les deux</option></select></label>
+<label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>1 et 2</option><option value='3'>3 seulement</option></select></label>
 <label>Zones <select id='fz'><option value=''>toutes</option><option>1</option><option>2</option><option>3</option><option value='4'>4 et plus</option></select></label>
 <label>Disposition <select id='fd'><option value=''>toutes</option>{''.join(f"<option value='{k}'>{E(x)}</option>" for k, x in enumerate(PO.DISPOSITIONS))}</select></label>
 <label>Chercher <input id='fq' placeholder='mot ou référence'></label>
@@ -155,12 +152,14 @@ def section_accueil(res: dict, has: dict, crit: dict) -> str:
                  f"<td class='n'><a href='vue_variation_{d}.html'>{x['vue_variation']:,}</a></td>"
                  f"<td class='n'>{h['vue|variation']['moyenne']:.0f}</td>"
                  f"<td class='n'><a href='vue_formule_{d}.html'>{x['vue_formule']:,}</a></td>"
-                 f"<td class='n'>{x['deux_zones']:,}</td><td class='n'>{x['par_suites_surveillees']:,}</td>"
+                 f"<td class='n'><a href='vue_a_verifier_{d}.html'>{x['vue_a_verifier']:,}</a></td>"
+                 f"<td class='n'>{h.get('vue|a_verifier', {}).get('moyenne', 0):.0f}</td><td class='n'>{x['par_suites_surveillees']:,}</td>"
                  f"<td><a href='portes_{d}.html'>porte et graphiques</a></td></tr>")
     return f"""
 <h2>Lot 1 bis : la porte, les fiches, les vues (M-16)</h2>
-<p>La porte remplace la règle d'admission du lot 1 (60 %, inclusion, filtre de 6 cases). Aucune paire n'est
-rejetée après la porte : chacune a sa fiche, et les vues sont des tris. Le lot 2 ci-dessous travaille encore sur
-l'ancien recensement ; il sera refait sur la vue « variation » (lot 2 bis).</p>
+<p>La porte (union des portes 1, 2 et 3) remplace la règle d'admission du lot 1 (60 %, inclusion, filtre de 6 cases).
+Aucune paire n'est rejetée après la porte : chacune a sa fiche, et les vues sont des tris. La vue « à vérifier » réunit
+les paires de la seule porte 3 (M-20). Les groupes, les cadres et le réseau (lot 2 bis) sont construits sur la vue
+« variation ».</p>
 <div class='wrap'><table><tr><th>découpage</th><th>paires (fiches)</th><th>hasard</th><th>vue « variation »</th><th>hasard</th>
-<th>vue « formule »</th><th>deux zones</th><th>par suites surveillées</th><th></th></tr>{rows}</table></div>"""
+<th>vue « formule »</th><th>vue « à vérifier »</th><th>hasard</th><th>par suites surveillées</th><th></th></tr>{rows}</table></div>"""

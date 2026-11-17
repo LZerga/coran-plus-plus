@@ -59,6 +59,12 @@ def test_paires_laches_restent_dehors(souple, portes, a, b):
     assert not list(_fiches_entre(souple, portes, a, b))
 
 
+@pytest.mark.parametrize("a,b", [("2:32", "5:109"), ("4:32", "33:40"), ("4:107", "40:28")])
+def test_porte_3_ne_perd_pas(souple, portes, a, b):
+    """M-20 : deux zones de toute taille, ou un mot déplacé ; vue « à vérifier »."""
+    assert any(f.porte == "3" for f in _fiches_entre(souple, portes, a, b))
+
+
 def test_cloture_courte_par_la_porte_2(souple, portes):
     """2:7 / 3:188 : و لَهم عَذَاب عَظِيم / … أَلِيم ; 3 mots comptés seulement, une zone."""
     f = list(_fiches_entre(souple, portes, "2:7", "3:188"))
@@ -77,7 +83,9 @@ def test_fiches_completes_et_rien_rejete(portes):
     cles = [(f.a, f.b) for f in portes.fiches]
     assert len(cles) == len(set(cles))
     for f in portes.fiches:
-        assert f.porte in ("1", "2", "1+2")
+        assert f.porte in ("1", "2", "1+2", "3")
+        assert f.porte != "3" or (f.zones <= PARAMS["porte"]["porte3_zones_max"]
+                                  and f.degre >= PARAMS["vues"]["variation_degre_min"])
         assert f.niveau in "AB"
         assert 0 <= f.degre <= f.degre_court <= 1
         assert f.zones >= 1 and len(f.contenu) >= 1
@@ -86,8 +94,9 @@ def test_fiches_completes_et_rien_rejete(portes):
         assert f.inclusion == (f.degre_court == 1)
         assert f.porte != "2" or f.zones <= 2
         assert not f.deux_zones or (f.porte in ("2", "1+2") and f.zones == 2)
-    vues = PO.vue(portes.fiches, "variation", PARAMS) + PO.vue(portes.fiches, "formule", PARAMS)
+    vues = [f for v in PO.VUES for f in PO.vue(portes.fiches, v, PARAMS)]
     assert sorted(id(f) for f in vues) == sorted(id(f) for f in portes.fiches)
+    assert all(f.porte == "3" for f in PO.vue(portes.fiches, "a_verifier", PARAMS))
 
 
 def test_hasard_reproductible(souple, portes):

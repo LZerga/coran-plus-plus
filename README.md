@@ -26,9 +26,9 @@ règles du projet.
 |---|---|---|
 | 0 | Mise en place : dossier, branche, socle, contrôle (2 079 paires) | fait |
 | 1 | Recensement selon M-01 à M-04 et M-07 (niveaux A/B/C, un texte par sourate, verset, inclusions) | fait |
-| 1 bis | Porte (union de deux portes), fiche de chaque paire, vues « variation » et « formule », hasard par tranche (M-13 à M-16) | fait |
+| 1 bis | Porte (union des portes 1, 2 et 3), fiche de chaque paire, vues « variation », « formule » et « à vérifier », hasard par case (M-13 à M-20) | fait |
 | 2 | Groupes, noyaux, matrices, gabarits (A + B et A seul) ; cadres cherchés dans tout le Coran — sur l'ancien recensement, caduc | fait |
-| 2 bis | Groupes, cadres et réseau (flèches, axes, carrés) sur la vue « variation » ; noyaux pour l'affichage seulement ; liste à part « deux zones » (M-08, M-18) | fait |
+| 2 bis | Groupes, cadres et réseau (flèches, axes, carrés) sur la vue « variation » ; noyaux pour l'affichage seulement (M-08, M-18) | fait |
 | 3 | Règles : ce qui accompagne chaque remplissage, contrôle aléatoire, domaine | à faire |
 | 4 | Cadres courts (niveau C) dans tout le Coran | à faire |
 | 5 | Catalogue, invariants, changements liés ; confrontation avec la tradition | à faire |
