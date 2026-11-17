@@ -7,6 +7,18 @@ variation:
   part_commune_min: 0.6       # au moins 60 % des cases du plus long segment en commun (M-07)
   inclusions: true            # … ou le plus court contenu en entier dans le long, niveaux A et B (M-07)
 
+porte:                        # lot 1 bis : quelles paires on examine (M-13 à M-16) ; rien n'est conclu ici
+  mots_comptes_min: 4         # porte 1 : au moins 4 mots communs comptés, où qu'ils soient
+  frequent: 0.02              # mot surveillé : sans racine dans l'annotation, ou présent dans 2 % des textes ou plus
+  suite_min: 2                # un mot surveillé ne compte que dans une suite commune d'au moins 2 mots identiques
+  porte2_court_min: 4         # porte 2 : le plus court texte a au moins 4 mots
+  porte2_identiques_min: 3    # … au moins 3 mots identiques, tout le reste dans une seule zone
+  porte2_deux_zones: true     # … ou deux zones d'un seul mot chacune (marque « deux zones » ; M-16, à confirmer)
+  porte2_deux_zones_hasard_max: 0.10   # critère fixé avant calcul : sinon ces paires restent dehors
+
+vues:                         # tris de la table des fiches (M-16) ; seuils d'affichage
+  variation_degre_min: 0.5    # « variation d'un même texte » : au moins 50 % de mots identiques (du plus long)
+
 groupes:                      # lot 2 : groupes, noyaux, matrices, cadres (M-03, M-08)
   regularite: 0.75            # colonne quasi-fixe / alternance : 75 % des lignes (pondérées par sourate)
   cadre_min: 3                # un cadre de moins de 3 cases relève du lot 4 (niveau C)

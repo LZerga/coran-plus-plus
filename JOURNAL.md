@@ -663,3 +663,38 @@ caducs au lot 2 bis.
 une suite commune compte ; les mots sans racine et ٱللَّه sont surveillés ; 16:11 / 13:3, 41:8 / 98:7, 2:35 / 7:19,
 2:136 / 3:84 entrent ; 2:7 / 3:188 (`و لَهم عَذَاب …`) entre par la porte 2 seulement ; 13:16 / 17:55 et
 7:185 / 42:49 n'entrent pas ; chaque paire de la porte a une fiche complète ; le hasard est reproductible.
+
+### M-17 — Défaut du comparateur corrigé : un mot apparié deux fois (2026-11-17, réglé)
+Trouvé par un test du lot 1 bis (une fiche avait plus de mots identiques que son texte court n'a de mots). Dans
+`etude/pairs.py` (`_maximal_blocks`, copié de la v2), quand le début d'une suite identique était déjà pris par une
+suite plus longue, la fonction contrôlait la partie libre mais enregistrait la suite entière : un mot du second
+texte pouvait être apparié deux fois, ce qui créait une fausse inversion (O3). Exemple : 4:22 / 17:32
+(`إِنّه كَان فَٰحِشَة و مَقْتا و سَاء سَبِيلا` / `… و سَاء سَبِيلا`) : avant O3 + O1, après un seul ajout. Corrigé dans la
+copie de l'étude seulement (la v2 n'est pas touchée). Effet : l'ancien recensement est inchangé (1 504 / 609 ;
+versets 277 / 76) ; le socle passe de 951 à 952 paires à une opération (test mis à jour avec la raison) ; les
+mesures M-13 à M-15 utilisaient l'ancien comparateur : quelques degrés et zones y étaient faux (paires à plus de
+deux opérations), d'où de petits écarts avec les chiffres du lot 1 bis.
+
+**Lot 1 bis : résultats** (code de ce commit ; pages `portes_*.html`, `vue_variation_*.html`, `vue_formule_*.html` ;
+tables `fiches_*.csv` ; 34 tests verts, dont 12 nouveaux) :
+
+| | segments souples | versets |
+|---|---|---|
+| mots surveillés | 472 | 483 |
+| paires (fiches) | 25 100 (hasard 628 ; 2,5 %) | 39 422 (hasard 1 980 ; 5,0 %) |
+| porte 1 seulement / porte 2 seulement / les deux | 15 638 / 6 868 / 2 594 | 36 597 / 1 811 / 1 014 |
+| vue « variation » (≥ 50 % identiques) | 5 177 (hasard 84 ; 1,6 %) | 1 372 (hasard 12 ; 0,8 %) |
+| vue « formule » | 19 923 (2,7 %) | 38 050 (5,2 %) |
+| marque « par suites surveillées » | 6 867 (hasard 232) | 23 618 (hasard 1 824) |
+| inclusions | 667 | 118 |
+| deux zones (porte 2 élargie) | hasard 21,9 % : **écartées** | hasard 28,2 % : **écartées** |
+
+- **Décision 3** : le critère fixé avant le calcul (hasard ≤ 10 %) n'est pas rempli : 21,9 % (segments), 28,2 %
+  (versets). Les paires à deux zones d'un mot restent hors de la porte (`porte2_deux_zones` reste dans les
+  paramètres ; le calcul l'essaie puis l'écarte). La question revient à l'auteur (A_TRANCHER).
+- Porte 2 seulement, textes de 4 mots : hasard 11,4 % (segments) — c'est le niveau B, marqué.
+- **Versets** : la porte 1 laisse plus de hasard (5,4 % pour les versets de 11 mots et plus ; marque « par suites
+  surveillées » : 7,7 %) : les versets sont longs et partagent plus de suites de mots surveillés. La vue
+  « variation » reste propre (0,8 %). À regarder au lot 2 bis ; aucun seuil n'est changé.
+- Le lot 2 travaille encore sur l'ancien recensement (M-07) ; ses pages et l'ancienne liste de paires sont
+  marquées « ancien ». Le lot 2 bis refera groupes, cadres et réseau sur la vue « variation ».

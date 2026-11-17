@@ -112,6 +112,9 @@ def _maximal_blocks(A, B, used_a, used_b, pivot):
         run = [k for k in range(n) if i + k not in used_a and j + k not in used_b]
         if len(run) < 2 or run != list(range(run[0], run[0] + len(run))):
             continue
+        # only the free sub-run is kept (JOURNAL M-17: the whole run used to be kept, so a position
+        # already taken by a longer block could be matched twice)
+        i, j, n = i + run[0], j + run[0], len(run)
         if pivot:
             pa, pb = pivot
             ina, inb = i <= pa < i + n, j <= pb < j + n

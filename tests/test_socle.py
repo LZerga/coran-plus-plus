@@ -23,7 +23,9 @@ def test_variations_minimales(souple):
     _, types, _ = souple
     identical, minimal = V.scan(types)
     assert len(minimal) == 2079
-    assert sum(1 for v in minimal if len(v.ops) == 1) == 951
+    # v2 : 951. Après la correction du comparateur (JOURNAL M-17), 4:22 / 17:32 (… فَٰحِشَة و مَقْتا و سَاء سَبِيلا)
+    # n'a plus de fausse inversion : un seul ajout au lieu de O3 + O1.
+    assert sum(1 for v in minimal if len(v.ops) == 1) == 952
 
 
 def test_donnees_lues_dans_le_projet():

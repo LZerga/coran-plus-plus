@@ -1,0 +1,95 @@
+"""Lot 1 bis : porte, fiche, vues (M-13 à M-16). Tests fixés avant le code (JOURNAL M-16)."""
+
+import collections
+from pathlib import Path
+
+import pytest
+import yaml
+
+from etude import corpus as C
+from etude import portes as PO
+from etude import recensement as R
+
+PARAMS = yaml.safe_load((Path(__file__).resolve().parents[1] / "parametres.yaml").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def souple():
+    return R.recenser(C.load(), "souple", PARAMS)
+
+
+@pytest.fixture(scope="module")
+def portes(souple):
+    return PO.ouvrir(souple, PARAMS)
+
+
+def _fiches_entre(r, p, ref_a, ref_b):
+    for f in p.fiches:
+        ra, rb = set(r.textes[f.a].refs), set(r.textes[f.b].refs)
+        if (ref_a in ra and ref_b in rb) or (ref_a in rb and ref_b in ra):
+            yield f
+
+
+def test_mot_surveille_compte_seulement_dans_une_suite():
+    Q = {"w", "v"}
+    # w et v sont communs mais isolés : ils ne comptent pas
+    assert PO.compte(["w", "a", "b", "v"], ["v", "c", "w", "d"], Q) == set()
+    # w v forme une suite commune : les deux comptent ; a compte toujours
+    assert PO.compte(["w", "v", "a"], ["x", "w", "v", "y", "a"], Q) == {"w", "v", "a"}
+    # une suite faite seulement de mots surveillés compte aussi (marquée à part dans la fiche)
+    assert PO.compte(["a", "w", "v"], ["w", "v", "b"], Q) == {"w", "v"}
+
+
+def test_mots_surveilles(souple, portes):
+    sans_racine = {e.form for t in souple.textes for e in t.seg.els if e.kind == "harf"}
+    avec_racine = {e.form for t in souple.textes for e in t.seg.els if e.kind != "harf"}
+    assert sans_racine - avec_racine <= portes.surveilles
+    df = collections.Counter(f for t in souple.textes for f in set(t.forms) if f in avec_racine)
+    plus_frequent = df.most_common(1)[0][0]           # ٱللَّه, pris dans les données
+    assert plus_frequent in portes.surveilles
+
+
+@pytest.mark.parametrize("a,b", [("16:11", "13:3"), ("41:8", "98:7"), ("2:35", "7:19"), ("2:136", "3:84")])
+def test_paires_suivies_entrent(souple, portes, a, b):
+    assert list(_fiches_entre(souple, portes, a, b))
+
+
+@pytest.mark.parametrize("a,b", [("13:16", "17:55"), ("7:185", "42:49")])
+def test_paires_laches_restent_dehors(souple, portes, a, b):
+    assert not list(_fiches_entre(souple, portes, a, b))
+
+
+def test_cloture_courte_par_la_porte_2(souple, portes):
+    """2:7 / 3:188 : و لَهم عَذَاب عَظِيم / … أَلِيم ; 3 mots comptés seulement, une zone."""
+    f = list(_fiches_entre(souple, portes, "2:7", "3:188"))
+    assert f and all(x.porte == "2" and x.zones == 1 for x in f)
+
+
+def test_exemple_du_document(souple, portes):
+    """Plusieurs segments portent 16:11 et 13:3 ; celui de l'exemple (لآية / لآيات لقوم يتفكرون) entre par les
+    deux portes, avec une zone, le même ordre et plus de 80 % de mots identiques. (Précisé le 2026-11-17 : la
+    première version prenait la première paire venue entre ces deux références.)"""
+    assert any(f.porte == "1+2" and f.zones == 1 and f.ordre == 1.0 and f.degre > 0.8
+               for f in _fiches_entre(souple, portes, "16:11", "13:3"))
+
+
+def test_fiches_completes_et_rien_rejete(portes):
+    cles = [(f.a, f.b) for f in portes.fiches]
+    assert len(cles) == len(set(cles))
+    for f in portes.fiches:
+        assert f.porte in ("1", "2", "1+2")
+        assert f.niveau in "AB"
+        assert 0 <= f.degre <= f.degre_court <= 1
+        assert f.zones >= 1 and len(f.contenu) >= 1
+        assert 0 <= f.ordre <= 1
+        assert f.disposition in PO.DISPOSITIONS
+        assert f.inclusion == (f.degre_court == 1)
+        assert f.porte != "2" or f.zones <= 2
+        assert not f.deux_zones or (f.porte in ("2", "1+2") and f.zones == 2)
+    vues = PO.vue(portes.fiches, "variation", PARAMS) + PO.vue(portes.fiches, "formule", PARAMS)
+    assert sorted(id(f) for f in vues) == sorted(id(f) for f in portes.fiches)
+
+
+def test_hasard_reproductible(souple, portes):
+    p = dict(PARAMS, hasard={"graine": 1, "tirages": 1})
+    assert PO.hasard(souple, portes, p) == PO.hasard(souple, portes, p)

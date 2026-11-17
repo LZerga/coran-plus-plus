@@ -36,8 +36,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
 
 def page(titre: str, corps: str) -> str:
-    nav = ("<nav><a href='index.html'>Accueil</a><a href='paires_souple.html'>Paires (segments)</a>"
-           "<a href='paires_aya.html'>Paires (versets)</a><a href='repetitions.html'>Répétitions</a>"
+    nav = ("<nav><a href='index.html'>Accueil</a><a href='portes_souple.html'>Porte</a>"
+           "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Formules</a>"
+           "<a href='paires_souple.html'>Ancien recensement</a><a href='repetitions.html'>Répétitions</a>"
            "<a href='groupes_souple.html'>Groupes</a><a href='cadres_souple.html'>Cadres</a></nav>")
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
@@ -93,8 +94,9 @@ def page_paires(r: Recensement) -> str:
             f"<td class='n'>{p.poids}</td></tr>")
     opts = "".join(f"<option value='{o}'>{o} — {OPS_NOMS[o]}</option>" for o in OPS)
     corps = f"""
-<h1>Paires de variation minimale — {NOMS[r.decoupage]}</h1>
-<p>Chaque ligne compare deux textes distincts qui ne diffèrent que par 1 ou 2 opérations. Les cases
+<h1>Paires de variation minimale — {NOMS[r.decoupage]} (ancien recensement)</h1>
+<p><b>Ancien recensement (M-07)</b>, remplacé par la porte et les fiches du lot 1 bis (M-16) ; il reste calculé
+parce que le lot 2 l'utilise encore, jusqu'au lot 2 bis. Chaque ligne compare deux textes distincts qui ne diffèrent que par 1 ou 2 opérations. Les cases
 touchées sont surlignées. Niveau A : le plus court des deux a 5 cases ou plus ; B : 4 cases. Les
 paires de niveau C (3 cases ou moins) ne sont pas listées : elles relèvent des cadres (lot 4).
 Poids : sourates du premier × sourates du second (un texte compte une fois par sourate).
