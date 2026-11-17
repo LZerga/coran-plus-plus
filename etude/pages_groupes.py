@@ -65,9 +65,9 @@ def page_groupes(r: Recensement, e: G.Etage2) -> str:
             f"{table_matrice(r, n.m_ab)}{mat_a}</details>")
     corps = f"""<style>{CSS2}</style>
 <h1>Groupes et noyaux — {NOMS[r.decoupage]}</h1>
-<p>Un <b>groupe</b> réunit les textes reliés de proche en proche par des paires A ou B. Un groupe trop
-étendu est découpé en <b>noyaux</b> : un texte central (ligne en gras) et les textes qui forment une
-paire avec lui (M-08). Chaque noyau a sa <b>matrice</b> : les textes alignés sur le centre, colonne par
+<p>Un <b>groupe</b> réunit les textes reliés de proche en proche par des paires de la vue « variation » (lot 2 bis,
+M-18) : c'est une partie du réseau (voir la page Réseau). Pour l'affichage seulement, un groupe étendu est découpé
+en <b>noyaux</b> : un texte central (ligne en gras) et les textes qui forment une paire avec lui (M-08). Chaque noyau a sa <b>matrice</b> : les textes alignés sur le centre, colonne par
 colonne. Sorte de colonne (chaque ligne pèse le nombre de sourates de son texte, M-04) :
 <span class='k-fixe'>fixe</span> (même forme partout), <span class='k-quasi-fixe'>q-fixe</span>
 (même forme dans 75 % au moins), <span class='k-alternance'>alt.</span> (2 ou 3 formes, présente
@@ -157,8 +157,8 @@ def section_accueil(res2: dict, e: dict, rec: dict) -> str:
         f"<span class='small'>{len(c.textes) - len(c.hors_paires)} + {len(c.hors_paires)} · {G.sourates(r, c.textes)} sourates · "
         f"hasard {c.hasard['moyenne']:.1f}</span></td></tr>" for c in top)
     return f"""<style>{CSS2}</style>
-<h2>Lot 2 : groupes, matrices, cadres</h2>
-<p>Les paires A et B relient {s['textes_groupes']:,} textes en <b>{s['groupes']} groupes</b> (segments). La plupart
+<h2>Lot 2 bis : groupes, matrices, cadres</h2>
+<p>Les paires de la vue « variation » relient {s['textes_groupes']:,} textes en <b>{s['groupes']} groupes</b> (segments). La plupart
 sont petits ; quelques-uns s'étendent de proche en proche (le plus grand compte {s['plus_grand_groupe']} textes) :
 {s['groupes_decoupes']} groupes sont découpés en noyaux, d'où <b>{s['noyaux']} noyaux</b> (M-08).</p>{tailles}
 <p>Les matrices sont faites surtout de colonnes fixes et de cases facultatives (ajouts) ; les alternances

@@ -1,6 +1,7 @@
 """Lot 2 : groupes, noyaux, matrices, gabarits et cadres (étage 2 ; JOURNAL M-03, M-08).
 
-- **Groupe** : textes reliés de proche en proche par des paires A ou B (composante connexe).
+- **Groupe** : textes reliés de proche en proche par des paires (composante connexe). Lot 2 bis (M-18) : les
+  paires de la vue « variation » ; le groupe est une partie du réseau, les noyaux ne servent qu'à l'affichage (M-08).
   Un groupe garde tous ses textes, chacun avec son niveau (M-03).
 - **Noyau** (M-08) : dans un groupe, un texte central et les textes qui forment une paire avec
   lui ; on prend pour centre, tant qu'il reste des textes, celui qui a le plus de voisins non
@@ -125,12 +126,13 @@ def aligner(els: list[list[P.El]], centre: int) -> list[Colonne]:
             fente = inserees.setdefault(gap, [])
             for i in libres:                     # ajouts : colonnes insérées dans l'écart
                 f = row[i].form
-                # même forme d'abord ; sinon, par rang, la prochaine colonne libre de l'écart
-                cible = next((c for c in fente if r not in c.cells and
+                # même forme d'abord ; sinon, par rang, la prochaine colonne libre de l'écart ; toujours après
+                # la dernière colonne déjà prise par cette ligne (M-18 : l'ordre des mots était cassé sinon)
+                deja = [n for n, c in enumerate(fente) if r in c.cells]
+                debut = deja[-1] + 1 if deja else 0
+                cible = next((c for c in fente[debut:] if r not in c.cells and
                               any(els[r2][k].form == f for r2, k in c.cells.items())), None)
                 if cible is None:
-                    deja = [n for n, c in enumerate(fente) if r in c.cells]
-                    debut = deja[-1] + 1 if deja else 0
                     cible = next((c for c in fente[debut:] if r not in c.cells), None)
                 if cible is None:
                     cible = Colonne()
@@ -304,15 +306,19 @@ class Etage2:
     cadres_courts: list[tuple[Cadre, list[str]]]
 
 
-def etage2(r: Recensement, params: dict) -> Etage2:
+def etage2(r: Recensement, params: dict, aretes: list[tuple[int, int]] | None = None) -> Etage2:
+    """`aretes` : les paires qui relient les textes. Lot 2 bis (M-18) : les paires de la vue « variation » ;
+    sans `aretes`, l'ancien recensement (M-07)."""
     g = params["groupes"]
     rel = g["regularite"]
     poids = {k: len(t.suras) for k, t in enumerate(r.textes)}
+    if aretes is None:
+        aretes = [(p.a, p.b) for p in r.paires]
     voisins: dict[int, set[int]] = collections.defaultdict(set)
-    for p in r.paires:
-        voisins[p.a].add(p.b)
-        voisins[p.b].add(p.a)
-    groupes = composantes(len(r.textes), [(p.a, p.b) for p in r.paires])
+    for a, b in aretes:
+        voisins[a].add(b)
+        voisins[b].add(a)
+    groupes = composantes(len(r.textes), aretes)
     nx: list[Noyau] = []
     for gi, membres in enumerate(groupes, 1):
         nys = noyaux(membres, voisins, poids)

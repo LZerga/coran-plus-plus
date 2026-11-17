@@ -7,6 +7,7 @@ import yaml
 
 from etude import corpus as C
 from etude import groupes as G
+from etude import portes as PO
 from etude import recensement as R
 
 PARAMS = yaml.safe_load((Path(__file__).resolve().parents[1] / "parametres.yaml").read_text(encoding="utf-8"))
@@ -18,14 +19,22 @@ def souple():
 
 
 @pytest.fixture(scope="module")
-def e2(souple):
-    return G.etage2(souple, PARAMS)
+def vue_variation(souple):
+    p = dict(PARAMS, porte=dict(PARAMS["porte"], porte2_deux_zones=False))    # critère non rempli (M-17)
+    return PO.vue(PO.ouvrir(souple, p).fiches, "variation", PARAMS)
 
 
-def test_chiffres(e2, souple):
+@pytest.fixture(scope="module")
+def e2(souple, vue_variation):
+    """Lot 2 bis (M-18) : les groupes sur les paires de la vue « variation »."""
+    return G.etage2(souple, PARAMS, aretes=[(f.a, f.b) for f in vue_variation])
+
+
+def test_chiffres(e2, souple, vue_variation):
+    """Lot 2 bis. (Lot 2, ancien recensement : 551 groupes, 598 noyaux, plus grand groupe 80.)"""
     s = G.resume(e2, souple, PARAMS["groupes"]["ecart_max"])
-    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (551, 598, 80)
-    assert s["textes_groupes"] == len({x for p in souple.paires for x in (p.a, p.b)})
+    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (744, 920, 807)
+    assert s["textes_groupes"] == len({x for f in vue_variation for x in (f.a, f.b)})
 
 
 def test_noyaux_partagent_le_groupe(e2):
@@ -54,21 +63,19 @@ def test_A_seul(e2, souple):
             assert sorted(n.m_a.lignes) == sorted(a)
 
 
-def test_exemple_inna_fi_dhalika(e2, souple):
-    """L'exemple du 2026-11-13 : la case لَـَٔايَة / لَـَٔايَٰت est une alternance, et le cadre
-    إِنّ فِى ذَٰلِك porte 25 textes distincts dans tout le Coran."""
-    cad = next(c for c in e2.cadres if str(c.cadre) == "إِنّ فِى ذَٰلِك")
-    assert len(cad.textes) == 25
-    # 13:3 : إِنّ فِى ذَٰلِك لَـَٔايَٰت لِقَوْم يَتَفَكَّرُون (cherché par référence, jamais par littéral)
-    n = next(n for n in e2.noyaux if any("13:3" in souple.textes[k].refs and
-                                          souple.textes[k].forms[:3] == list(cad.cadre.formes) for k in n.membres))
-    m = n.m_ab
-    alt = [c for c, s in enumerate(m.sortes) if s == "alternance"]
-    formes = {f for c in alt for f, _ in m.formes_col(c)}
-    # la 4e case de 13:3 (لَـَٔايَٰت) et celle de 16:11 (لَـَٔايَة) sont dans la même alternance
-    t = {ref: next(souple.textes[k] for k in n.membres if ref in souple.textes[k].refs) for ref in ("13:3", "16:11")}
-    a, b = t["13:3"].forms[3], t["16:11"].forms[3]
-    assert a != b and {a, b} <= formes
+def test_exemple_inna_fi_dhalika(souple):
+    """L'exemple du 2026-11-13 au lot 2 bis (M-18). Les noyaux ne servent plus qu'à l'affichage, et celui de 13:3
+    compte maintenant 22 textes : sa matrice range la 4e case parmi les cases libres. L'alternance se lit dans le
+    réseau : 13:3 → 16:11 est une flèche qui ne change que la 4e case (cherché par référence, jamais par littéral)."""
+    from etude import reseau as RS
+    t = {ref: next(k for k, x in enumerate(souple.textes) if ref in x.refs and len(x.forms) == 6
+                   and x.forms[0] == souple.textes[k].forms[0]) for ref in ("13:3", "16:11")}
+    a, b = t["13:3"], t["16:11"]
+    E = [x.seg.els for x in souple.textes]
+    F = [x.forms for x in souple.textes]
+    assert F[a][:3] == F[b][:3] and F[a][4:] == F[b][4:] and F[a][3] != F[b][3]
+    f = RS.fleche(E, F, a, b)
+    assert f is not None and (f.de, f.vers) == (F[a][3], F[b][3])
 
 
 def test_contient():

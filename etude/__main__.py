@@ -18,6 +18,9 @@ from . import pages
 from . import pages_groupes as PG
 from . import pages_portes as PP
 from . import portes as PO
+from . import pages_reseau as PR
+from . import reseau as RS
+from . import variations as V
 from . import recensement as R
 from .chemins import ETUDE_DIR, SORTIES
 
@@ -39,6 +42,8 @@ def main() -> None:
     units = C.load()
     rec, res, has, e2, res2 = {}, {}, {}, {}, {}
     por, has_p, res_p, crit = {}, {}, {}, {}
+    rese, res_r = {}, {}
+    versets = [[e.form for e in x.els] for x in V.load_segments(units, "aya")]
     for d in params["decoupages"]:
         print(f"recensement : {d} …", flush=True)
         rec[d] = R.recenser(units, d, params)
@@ -52,20 +57,26 @@ def main() -> None:
         crit[d] = {"hasard_deux_zones": round(t, 4), "gardees": ok}
         if not ok:      # décision 3 (M-16) : critère fixé avant calcul ; les paires à deux zones restent dehors
             print(f"  deux zones : hasard {t:.1%} > maximum, paires écartées", flush=True)
+            hors = [f for f in por[d].fiches if f.deux_zones and f.porte == "2"]
             p2 = dict(params, porte=dict(params["porte"], porte2_deux_zones=False))
             por[d] = PO.ouvrir(rec[d], p2)
             has_p[d] = PO.hasard(rec[d], por[d], p2)
+            por[d].hors, por[d].hors_hasard = hors, t         # liste à part (M-18)
         PO.noter_hasard(por[d], has_p[d])
         res_p[d] = PO.resume(por[d], has_p[d], params)
         print(f"groupes et cadres : {d} …", flush=True)
-        e2[d] = G.etage2(rec[d], params)
+        vue_var = PO.vue(por[d].fiches, "variation", params)
+        e2[d] = G.etage2(rec[d], params, aretes=[(f.a, f.b) for f in vue_var])      # lot 2 bis (M-18)
+        print(f"réseau : {d} …", flush=True)
+        rese[d] = RS.construire(rec[d], vue_var, e2[d].groupes, versets)
+        res_r[d] = RS.resume(rese[d])
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])
     recouv = R.recouvrement(rec["souple"], rec["aya"])
     journal = {
         "date": datetime.date.today().isoformat(), "code": version_du_code(),
         "parametres": params, "parametres_empreinte": hashlib.sha256(texte_params.encode()).hexdigest()[:10],
         "tirages": params["hasard"]["tirages"], "sources": units.attrs.get("sources", {}),
-        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
+        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -82,8 +93,12 @@ def main() -> None:
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], has_p[d], params, (crit[d]["hasard_deux_zones"], crit[d]["gardees"])), encoding="utf-8")
         for v in ("variation", "formule"):
             (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")
+        RS.table_carres(r, rese[d]).to_csv(tables / f"carres_{d}.csv", index=False, encoding="utf-8-sig")
+        (SORTIES / f"reseau_{d}.html").write_text(PR.page_reseau(r, rese[d]), encoding="utf-8")
+        (SORTIES / f"deux_zones_{d}.html").write_text(PP.page_hors(r, por[d], params), encoding="utf-8")
+        PO.table_fiches(r, PO.Portes(por[d].surveilles, por[d].hors)).to_csv(tables / f"deux_zones_{d}.csv", index=False, encoding="utf-8-sig")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
-    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
+    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"fait en {journal['secondes']} s → {SORTIES / 'index.html'}")
     if "--ouvrir" in sys.argv:

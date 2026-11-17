@@ -61,6 +61,8 @@ class Fiche:
 class Portes:
     surveilles: set[str]
     fiches: list[Fiche] = field(default_factory=list)
+    hors: list[Fiche] = field(default_factory=list)     # deux zones d'un mot, écartées par le critère (M-18)
+    hors_hasard: float | None = None                    # leur part de hasard
 
 
 # ---------------------------------------------------------------- mots surveillés et compte

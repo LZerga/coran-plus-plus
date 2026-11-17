@@ -727,3 +727,28 @@ un groupe est un ensemble de textes reliés de proche en proche par des paires d
 (flèches, axes, carrés) s'y lit ; les noyaux ne servent qu'à afficher un grand groupe en matrices lisibles. Mesure
 préalable : sur la vue « variation » (segments), 744 groupes, dont un de 807 textes ; 3 082 paires à une zone (les
 flèches).
+
+**Lot 2 bis : résultats** (pages `reseau_*.html`, `groupes_*.html`, `cadres_*.html`, `deux_zones_*.html` ; tables
+`carres_*.csv`, `deux_zones_*.csv` ; 39 tests verts) :
+
+| | segments souples | versets |
+|---|---|---|
+| liste à part « deux zones » (hors porte) | 409 paires (hasard 21,9 %) | hasard 28,2 % |
+| groupes (vue « variation ») | 744, 3 083 textes ; le plus grand : 807 | 438, 1 307 textes ; le plus grand : 109 |
+| noyaux (affichage) | 920 (35 groupes découpés) | 472 |
+| cadres de 3 cases et plus | 706 (704 au-dessus du hasard) | 409 (408) |
+| textes retrouvés par un cadre hors de tout groupe | 517 | 464 |
+| flèches (paires à une zone, deux sens) | 5 846 ; 2 929 places de changement | 981 |
+| carrés | 1 925 dans 84 groupes : 230 fermés (202 segment, 28 verset), 1 695 ouverts | 96 : 4 fermés, 92 ouverts |
+
+- Le groupe de 807 textes porte à lui seul 1 430 carrés : c'est le réseau des formules du type
+  `إِنّ ٱللَّه عَلَى كُلّ شَىْء قَدِير` / `… شَهِيد` / `و ٱللَّه …`. Ses noyaux (affichage) restent lisibles un par un.
+- **Corrections en chemin** : (1) l'aligneur des matrices rangeait un mot ajouté dans une colonne de même forme
+  sans garder l'ordre des mots (2 lignes sur 3 083, grand groupe) : la colonne de même forme n'est plus choisie
+  que si elle vient après les mots déjà placés ; (2) le test de l'exemple `إِنّ فِى ذَٰلِك` (lot 2) vérifiait une
+  matrice de noyau ; le noyau de 13:3 compte maintenant 22 textes et sa matrice range la 4e case parmi les cases
+  libres. Les noyaux n'étant plus qu'un affichage (M-08), le test vérifie désormais l'alternance dans le réseau :
+  13:3 → 16:11 est une flèche qui ne change que la 4e case (cherché par référence, sans littéral arabe).
+- Les chiffres du lot 2 sur l'ancien recensement (551 groupes, 598 noyaux) sont caducs, comme ceux de M-06, M-07
+  et M-09. L'ancien recensement reste calculé (page « ancien recensement ») ; il ne sert plus qu'à la comparaison.
+- Aucun test statistique sur les carrés : ils seront comparés au hasard à l'échelle d'un cadre au lot 3 (M-10).

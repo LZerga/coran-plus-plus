@@ -70,7 +70,8 @@ chacune (marque « deux zones »).</li>
 <p><b>{tot:,}</b> paires entrent (hasard {toth:.0f}, {_pc(toth, tot)}). Vue « variation d'un même texte » (au moins
 {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques) : <a href='vue_variation_{suf}.html'><b>{var:,}</b> paires</a>
 (hasard {varh:.0f}, {_pc(varh, var)}). Vue « formule partagée » : <a href='vue_formule_{suf}.html'>{frm:,} paires</a>
-(hasard {frmh:.0f}, {_pc(frmh, frm)}).</p>
+(hasard {frmh:.0f}, {_pc(frmh, frm)}). Liste à part : <a href='deux_zones_{suf}.html'>{len(portes.hors):,} paires à deux
+zones</a>.</p>
 <p>Paires à <b>deux zones</b> d'un mot chacune (porte 2 élargie, M-16) : hasard mesuré
 <b>{100 * critere[0]:.1f} %</b> ; critère fixé avant le calcul : au plus {100 * pp['porte2_deux_zones_hasard_max']:.0f} %, donc
 {f'gardées ({dz:,} paires)' if critere[1] else '<b>écartées</b> de la porte'}.
@@ -86,6 +87,28 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
     total = len(fs)
     if nom == "formule":
         fs = fs[:LIMITE_FORMULES]
+    titre = {"variation": "Vue « variation d'un même texte »", "formule": "Vue « formule partagée »"}[nom]
+    s = 100 * params["vues"]["variation_degre_min"]
+    expl = (f"Paires dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage)."
+            if nom == "variation" else
+            f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules prises dans "
+            f"des textes différents. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "
+            f"tableau complet est dans <code>tables/fiches_{r.decoupage}.csv</code>.")
+    return _page_liste(r, fs, titre, expl)
+
+
+def page_hors(r: Recensement, portes: PO.Portes, params: dict) -> str:
+    fs = sorted(portes.hors, key=lambda f: (-f.degre, f.zones))
+    t = portes.hors_hasard
+    expl = (f"Liste à part (M-18) : paires de deux zones d'un seul mot chacune, le reste identique. Elles n'entrent pas dans "
+            f"la porte : leur hasard est de <b>{100 * t:.1f} %</b> (critère fixé d'avance : au plus "
+            f"{100 * params['porte']['porte2_deux_zones_hasard_max']:.0f} %). Elles ne sont comptées nulle part ; elles portent "
+            f"deux changements à la fois et pourront servir de diagonales aux carrés du réseau." if t is not None else
+            "Les paires à deux zones sont dans la porte (critère rempli) ; cette liste est vide.")
+    return _page_liste(r, fs, "Paires à deux zones (liste à part)", expl)
+
+
+def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
     rows = []
     for f in fs:
         ta, tb = r.textes[f.a], r.textes[f.b]
@@ -101,13 +124,6 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
             f"<td class='ar'>{texte_marque(tb.forms, set(f.pos_b))}</td><td class='refs'>{E(', '.join(tb.refs))}</td>"
             f"<td class='small'>{f.zones} : {'<br>'.join(E(c) for c in f.contenu)}</td>"
             f"<td class='n'>{100 * f.degre:.0f} %</td><td class='small'>{E(f.disposition)}<br>ordre {100 * f.ordre:.0f} %</td></tr>")
-    titre = {"variation": "Vue « variation d'un même texte »", "formule": "Vue « formule partagée »"}[nom]
-    s = 100 * params["vues"]["variation_degre_min"]
-    expl = (f"Paires dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage)."
-            if nom == "variation" else
-            f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules prises dans "
-            f"des textes différents. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "
-            f"tableau complet est dans <code>tables/fiches_{r.decoupage}.csv</code>.")
     corps = f"""
 <h1>{titre} — {NOMS[r.decoupage]}</h1>
 <p>{expl} Les mots changés sont surlignés. Zones : nombre de zones « milieu », puis leur contenu (opérations, mots du
