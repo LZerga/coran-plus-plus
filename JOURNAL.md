@@ -752,3 +752,21 @@ flèches).
 - Les chiffres du lot 2 sur l'ancien recensement (551 groupes, 598 noyaux) sont caducs, comme ceux de M-06, M-07
   et M-09. L'ancien recensement reste calculé (page « ancien recensement ») ; il ne sert plus qu'à la comparaison.
 - Aucun test statistique sur les carrés : ils seront comparés au hasard à l'échelle d'un cadre au lot 3 (M-10).
+
+### M-19 — Suite « ancrée ou de 3 mots » (2026-11-17, protocole fixé avant calcul)
+Origine : relecture des deux règles de la porte 1 par une autre session (Claude Opus), relayée par l'auteur. Une
+suite commune faite seulement de mots surveillés (`و مَا`, `و لَا`) prouve peu : les 6 867 paires qui n'entrent que
+par de telles suites portent presque tout le hasard de la porte 1 (232 sur 237). Comptage préalable : 91 % d'entre
+elles tombent dans la vue « formule » ; 613 sont dans la vue « variation » (489 par la seule porte 1). Proposition
+mesurée : une suite commune fait compter ses mots surveillés si elle contient un mot non surveillé **ou** si elle a
+au moins 3 mots (`إِنّ فِى ذَٰلِك` reste ; `و مَا` seul ne compte plus). Rectification de lecture : le « 78 % » de M-11
+est le rapport hasard / réel des paires qui partagent une suite de 2 mots, pas une part des paires.
+
+**Protocole, fixé avant le calcul** (porte du lot 1 bis, paires à deux zones hors porte ; hasard : graine
+20261113, 10 tirages ; segments et versets) : les deux règles sont calculées avec le même code ; on compare la porte 1
+(paires, hasard), l'union des portes, la vue « variation » (paires, hasard), les paires de la vue « variation »
+perdues, le catalogue du lot 1 gardé, et les paires suivies (16:11 / 13:3, 41:8 / 98:7, 2:35 / 7:19, 2:136 / 3:84,
+2:7 / 3:188 entrent ; 13:16 / 17:55, 7:185 / 42:49 restent dehors).
+**Critère d'adoption, fixé avant le calcul** (segments) : (a) le hasard de la porte 1 baisse d'au moins un tiers ;
+(b) la vue « variation » perd au plus 2 % de ses paires ; (c) les paires suivies se comportent comme attendu. Si
+les trois sont remplis, la précision est proposée à l'auteur ; sinon la règle actuelle reste.
