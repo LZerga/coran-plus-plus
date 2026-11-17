@@ -817,3 +817,11 @@ porte 3 seulement (hors portes 1 et 2), par nombre de zones et par longueur du p
 que l'union des trois portes garde du lot 1 ; paires suivies : 2:32 / 5:109, 4:32 / 33:40, 4:107 / 40:28 et
 2:7 / 3:188 entrent ; 13:16 / 17:55 et 7:185 / 42:49 restent dehors. Aucun seuil de hasard n'écarte la porte 3 :
 son hasard est donné par case (porte, zones, longueur) ; la décision revient à l'auteur.
+
+**Révision du protocole M-20 après un premier calcul (dit ici avant le second)** : la porte 3 telle que définie
+ci-dessus est beaucoup trop large : 150 406 paires, dont 131 927 hors des portes 1 et 2 ; le hasard en produit
+environ 35 000 par tirage (27 %, deux tirages). Deux zones de toute taille peuvent avaler presque tout le texte
+(un début et une fin communs suffisent). Révision : la porte 3 demande en plus qu'**au moins la moitié des mots du
+plus long texte soient identiques** (le seuil de la vue « variation », M-16). Elle n'ajoute ainsi que des paires
+qui seraient des « variations d'un même texte ». Le reste du protocole est inchangé ; les chiffres de la première
+définition restent notés ici.
