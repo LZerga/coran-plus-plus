@@ -825,3 +825,24 @@ environ 35 000 par tirage (27 %, deux tirages). Deux zones de toute taille peuve
 plus long texte soient identiques** (le seuil de la vue « variation », M-16). Elle n'ajoute ainsi que des paires
 qui seraient des « variations d'un même texte ». Le reste du protocole est inchangé ; les chiffres de la première
 définition restent notés ici.
+
+**Résultats M-20 (porte 3 révisée)** (page `sorties/2026-11-17_M-20_porte3.html` ; scripts `m20.py`, `m20b.py`,
+`m20c.py` dans le dossier de travail de la session ; statut ملاحظ) :
+- Ce qu'elle récupère : le catalogue du lot 1 passe de 1 975 à **2 110 paires sur 2 113** (segments) et de 336 à
+  353 sur 353 (versets) ; 2:32 / 5:109, 4:32 / 33:40 et 4:107 / 40:28 entrent ; 13:16 / 17:55 et 7:185 / 42:49 restent
+  dehors.
+- Ce qu'elle coûte : elle ajoute 2 787 paires (segments), et le hasard en produit 1 811 (65 %) ; versets : 241 pour
+  224 au hasard. Par case (segments, zones × longueur du plus court) : deux zones, 4 mots : 302 pour 411 au hasard ;
+  5 mots : 959 / 638 ; 6 mots : 827 / 367 ; 7–10 mots : 317 / 110 ; une zone (mot déplacé surtout) : 370 / 279.
+- **Mesure complémentaire** (décidée après avoir vu ce hasard) : parmi les paires à deux zones ajoutées, celles dont
+  un coin intermédiaire (un seul changement appliqué) est un texte de segment : 158 (hasard 75) ; sans coin écrit :
+  1 824 (594) ; avec un mot déplacé : 435 (**863**, le hasard en produit plus que le texte).
+- **Constat** : pour les textes courts à deux zones, la forme seule ne distingue pas une متشابهة d'une coïncidence ;
+  aucune règle sur la paire seule ne peut à la fois ne rien perdre et ne rien laisser passer. Ce qui peut trier ces
+  paires vient d'ailleurs : la répétition de leur cadre et de leurs changements dans tout le Coran (lot 3, contrôlée
+  par le hasard), et la lecture de l'auteur (validation à l'aveugle).
+
+**Proposition (M-20, à trancher)** : rien n'est perdu, tout est marqué. La porte devient l'union des portes 1, 2
+et 3 ; les paires de la seule porte 3 (la liste à part « deux zones » y entre) forment une vue « variation à
+vérifier », séparée de la vue « variation » ; chaque fiche porte le hasard de sa case ; au lot 3, chaque résultat
+est donné avec et sans ces paires (comme les marques de M-12). **Défaut en attendant** : portes 1 et 2, liste à part.
