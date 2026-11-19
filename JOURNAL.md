@@ -949,3 +949,9 @@ Coran comme les autres. Les cadres de moins de 3 formes restent au lot 4. Premie
 segments) : 706 cadres, 13 liens confirmés, 4 au-dessus du hasard, 674 observés, 3 755 sans assez de cas ; il a aussi
 montré un lien forcé par construction entre « après » et « fin », corrigé (seules les lignes qui ont un mot dans les
 deux cases comptent pour ce couple).
+
+**Seconde correction, avant les résultats** : avec les cadres des flèches, les segments ont 1 674 cadres et 1 648 liens
+testés, et aucun ne passe la correction. Cause : avec 999 permutations, la plus petite valeur p possible est 0,001 ;
+avec la correction de Benjamini-Hochberg sur 1 648 tests, il faudrait qu'au moins 33 tests touchent ce plancher pour
+qu'un seul passe. C'est un effet de la résolution du test, pas des données. Correction : un test qui touche le
+plancher (p ≤ 2 / 1 000) est refait avec 19 999 permutations (paramètre `permutations_fines`), avant la correction.
