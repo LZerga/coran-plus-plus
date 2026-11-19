@@ -40,6 +40,17 @@ def test_mot_surveille_compte_seulement_dans_une_suite():
     assert PO.compte(["a", "w", "v"], ["w", "v", "b"], Q) == {"w", "v"}
 
 
+def test_ordre_blocs():
+    """M-18 : le w isolé à la fin du premier texte ne compte pas pour l'ordre « blocs », il compte pour l'ordre
+    sur tout le texte (les deux lignes sont gardées)."""
+    Q = {"w"}
+    A, B = ["a", "w", "b", "c", "x", "w"], ["a", "w", "b", "c", "y"]
+    S = PO.compte(A, B, Q)
+    assert S == {"a", "w", "b", "c"}
+    assert PO.ordre_disposition_blocs(A, B, S, Q, 2) == (1.0, PO.DISPOSITIONS[0])
+    assert PO.ordre_disposition(A, B, S)[1] != PO.DISPOSITIONS[0]
+
+
 def test_mots_surveilles(souple, portes):
     sans_racine = {e.form for t in souple.textes for e in t.seg.els if e.kind == "harf"}
     avec_racine = {e.form for t in souple.textes for e in t.seg.els if e.kind != "harf"}
@@ -89,8 +100,8 @@ def test_fiches_completes_et_rien_rejete(portes):
         assert f.niveau in "AB"
         assert 0 <= f.degre <= f.degre_court <= 1
         assert f.zones >= 1 and len(f.contenu) >= 1
-        assert 0 <= f.ordre <= 1
-        assert f.disposition in PO.DISPOSITIONS
+        assert 0 <= f.ordre <= 1 and 0 <= f.ordre_blocs <= 1
+        assert f.disposition in PO.DISPOSITIONS and f.disposition_blocs in PO.DISPOSITIONS
         assert f.inclusion == (f.degre_court == 1)
         assert f.porte != "2" or f.zones <= 2
         assert not f.deux_zones or (f.porte in ("2", "1+2") and f.zones == 2)

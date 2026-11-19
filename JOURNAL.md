@@ -864,3 +864,34 @@ porte 3). Chiffres : segments 27 887 fiches (portes 1 et 2 : 25 100 ; porte 3 se
 calculés sur toutes les occurrences des mots comptés, et ajoute l'ordre et la disposition « blocs » : un mot
 surveillé n'y garde que ses occurrences prises dans une suite commune. Raison de l'auteur : garder en vue les
 occurrences qui ne font pas bloc ; il y a peut-être des relations à trouver plus tard.
+
+### M-21 — Plan du lot 3 : les règles (2026-11-19, proposition, à valider avant le code)
+Le lot 3 cherche, dans chaque cadre, les **choix du texte qui vont ensemble**, et vérifie qu'ils dépassent le
+hasard. Il introduit des notions nouvelles, à valider par l'auteur (règle 4) avant tout code :
+- **point de choix** : une case d'un cadre où le texte a écrit au moins deux remplissages différents ;
+- **contexte** d'une occurrence : la clôture (le segment finit-il le verset ?), la dernière lettre du verset (la
+  rime) et la sourate ;
+- **liberté** d'une case : combien de choix il reste, mesuré en bits (0 = toujours le même remplissage ; 1 = deux
+  remplissages à parts égales), chaque texte comptant une fois par sourate (M-04) ;
+- **règle** : dans un cadre, un lien entre le remplissage d'une case et celui d'une autre case (ou le contexte), plus
+  fort que le hasard ; sa **fiche de règle** donne le cadre, la case, les remplissages, le lien, les exceptions avec
+  leurs références, le domaine et le statut.
+
+**Démarche proposée** (chaque étape avec son protocole écrit avant le calcul) :
+1. Tirer les 114 sourates en deux moitiés (graine 20261113) : la moitié A sert à chercher, la moitié B à confirmer ;
+   la liste des mots surveillés est recalculée sur A (M-19).
+2. Pour chaque cadre du lot 2 bis (3 cases et plus, trouvé dans tout le Coran) : la table de ses occurrences, une
+   ligne par texte et par sourate, une colonne par case variable, plus le contexte.
+3. La liberté de chaque case, en bits.
+4. Les liens entre deux cases, ou entre une case et le contexte : test exact par permutation dans le cadre, correction
+   sur tout le catalogue (pas cadre par cadre), sur la moitié A ; une règle est **confirmée** si le même lien se
+   retrouve sur la moitié B.
+5. Les carrés du réseau réunis par cadre dans tout le Coran : un coin manquant est-il plus rare que le hasard ne le
+   prévoit (M-10) ?
+6. Chaque résultat donné avec et sans la vue « à vérifier » (M-20) ; les liens que la grammaire impose (M-12) marqués,
+   comptes avec et sans ; les versets tolérés avec un hasard plus élevé à la porte, pas dans les règles (M-18).
+**Défaut en attendant** : rien n'est codé pour le lot 3.
+
+**M-18 codé (2026-11-19)** : champs `ordre_blocs` et `disposition_blocs` dans la fiche, la table CSV et les pages
+(les deux lignes côte à côte) ; 43 tests verts (1 nouveau). Effet chiffré dans `journal_calcul.json`
+(`disposition_blocs`, `ordre_different_blocs`).

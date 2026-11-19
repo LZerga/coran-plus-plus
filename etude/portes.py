@@ -46,6 +46,8 @@ class Fiche:
     suites: list[int]               # longueurs des suites identiques alignées (≥ 2) : le جزء identique
     ordre: float                    # part des mots comptés restés dans le même ordre
     disposition: str                # groupés / dispersés (DISPOSITIONS)
+    ordre_blocs: float              # M-18 : idem, un mot surveillé ne gardant que ses occurrences prises dans une suite
+    disposition_blocs: str          #        commune (les deux lignes sont gardées, décision de l'auteur)
     zones: int                      # zones « milieu » : le جزء différent
     contenu: list[str]              # une entrée par zone : opérations, mots du premier → mots du second
     degre: float                    # mots identiques / longueur du plus long texte
@@ -319,6 +321,37 @@ def ordre_disposition(A: list[str], B: list[str], S: set[str]) -> tuple[float, s
     return o, DISPOSITIONS[2 - g]
 
 
+def positions_suites(A: list[str], B: list[str], n_min: int) -> tuple[set[int], set[int]]:
+    """Places des mots pris dans une suite commune d'au moins n_min mots identiques, dans A et dans B."""
+    pa, pb = set(), set()
+    prev = [0] * (len(B) + 1)
+    for i, x in enumerate(A):
+        cur = [0] * (len(B) + 1)
+        for j, y in enumerate(B):
+            if x == y:
+                L = cur[j + 1] = prev[j] + 1
+                if L >= n_min:
+                    pa.update(range(i - L + 1, i + 1))
+                    pb.update(range(j - L + 1, j + 1))
+        prev = cur
+    return pa, pb
+
+
+def ordre_disposition_blocs(A: list[str], B: list[str], S: set[str], Q: set[str], n_min: int) -> tuple[float, str]:
+    """M-18 : ordre et disposition des mots comptés, un mot surveillé ne gardant que ses occurrences prises dans une
+    suite commune."""
+    pa, pb = positions_suites(A, B, n_min)
+    ka = [i for i, f in enumerate(A) if f in S and (f not in Q or i in pa)]
+    kb = [j for j, f in enumerate(B) if f in S and (f not in Q or j in pb)]
+    if len({A[i] for i in ka}) < 2:
+        return 1.0, DISPOSITIONS[0]
+    ra, rb = [A[i] for i in ka], [B[j] for j in kb]
+    ca, cb = collections.Counter(ra), collections.Counter(rb)
+    o = _lcs(ra, rb) / sum(min(ca[f], cb[f]) for f in set(ra) | set(rb))
+    g = (ka == list(range(ka[0], ka[-1] + 1))) + (kb == list(range(kb[0], kb[-1] + 1)))
+    return o, DISPOSITIONS[2 - g]
+
+
 def tranche(n_court: int) -> int:
     return next(k for k, (a, b) in enumerate(TRANCHES) if a <= n_court <= b)
 
@@ -330,6 +363,7 @@ def fiche(E, F, i: int, j: int, porte: str, deux: bool, n1: int, Q: set[str], pa
     e0 = sum(1 for _, c in res.matches.values() if c == 0)
     S = compte(A, B, Q, params["porte"]["suite_min"])
     o, disp = ordre_disposition(A, B, S)
+    ob, dispb = ordre_disposition_blocs(A, B, S, Q, params["porte"]["suite_min"])
     z = zones(res)
     contenu = []
     for g in z:
@@ -341,7 +375,7 @@ def fiche(E, F, i: int, j: int, porte: str, deux: bool, n1: int, Q: set[str], pa
     nm = params["porte"]["mots_comptes_min"]
     par_suites = n1 >= nm and len(compte(A, B, Q, params["porte"]["suite_min"], fort=True)) < nm
     return Fiche(i, j, porte, deux, niveau(court, params["niveaux"]), len(set(A) & set(B)), len(S), par_suites,
-                 [n for _, _, n in res.blocks], o, disp, len(z), contenu, e0 / max(len(A), len(B)), e0 / court,
+                 [n for _, _, n in res.blocks], o, disp, ob, dispb, len(z), contenu, e0 / max(len(A), len(B)), e0 / court,
                  e0 == court, tranche=tranche(court),
                  pos_a=sorted({k for o in res.ops for k in o.a}), pos_b=sorted({k for o in res.ops for k in o.b}))
 
@@ -453,6 +487,8 @@ def resume(portes: Portes, has: dict, params: dict) -> dict:
         "deux_zones": sum(f.deux_zones for f in fs), "par_suites_surveillees": sum(f.par_suites_surveillees for f in fs),
         "inclusions": sum(f.inclusion for f in fs),
         "disposition": dict(c(f.disposition for f in fs)),
+        "disposition_blocs": dict(c(f.disposition_blocs for f in fs)),
+        "ordre_different": sum(f.ordre < 1 for f in fs), "ordre_different_blocs": sum(f.ordre_blocs < 1 for f in fs),
         "vue_variation": len(vue(fs, "variation", params)), "vue_formule": len(vue(fs, "formule", params)),
         "vue_a_verifier": len(vue(fs, "a_verifier", params)),
         "zones_variation": dict(sorted(c(min(f.zones, 4) for f in vue(fs, "variation", params)).items())),
@@ -471,7 +507,8 @@ def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
             "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs), "texte_b": " ".join(tb.forms),
             "refs_b": " ".join(tb.refs), "mots_communs": f.mots_communs, "mots_comptes": f.mots_comptes,
             "par_suites_surveillees": f.par_suites_surveillees, "suites": " ".join(map(str, f.suites)),
-            "ordre": round(f.ordre, 3), "disposition": f.disposition, "zones": f.zones, "contenu": " | ".join(f.contenu),
+            "ordre": round(f.ordre, 3), "disposition": f.disposition,
+            "ordre_blocs": round(f.ordre_blocs, 3), "disposition_blocs": f.disposition_blocs, "zones": f.zones, "contenu": " | ".join(f.contenu),
             "degre": round(f.degre, 3), "degre_court": round(f.degre_court, 3), "inclusion": f.inclusion,
             "poids": f.poids, "meme_sourate": f.meme_sourate, "tranche": NOMS_TRANCHES[f.tranche],
             "hasard_tranche": None if f.hasard is None else round(f.hasard, 4),

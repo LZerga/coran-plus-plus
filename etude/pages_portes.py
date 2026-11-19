@@ -120,11 +120,14 @@ def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
             f"<td class='ar'>{texte_marque(ta.forms, set(f.pos_a))}</td><td class='refs'>{E(', '.join(ta.refs))}</td>"
             f"<td class='ar'>{texte_marque(tb.forms, set(f.pos_b))}</td><td class='refs'>{E(', '.join(tb.refs))}</td>"
             f"<td class='small'>{f.zones} : {'<br>'.join(E(c) for c in f.contenu)}</td>"
-            f"<td class='n'>{100 * f.degre:.0f} %</td><td class='small'>{E(f.disposition)}<br>ordre {100 * f.ordre:.0f} %</td></tr>")
+            f"<td class='n'>{100 * f.degre:.0f} %</td><td class='small'>{E(f.disposition)}, ordre {100 * f.ordre:.0f} %"
+            f"<br><i>blocs :</i> {E(f.disposition_blocs)}, ordre {100 * f.ordre_blocs:.0f} %</td></tr>")
     corps = f"""
 <h1>{titre} — {NOMS[r.decoupage]}</h1>
 <p>{expl} Les mots changés sont surlignés. Zones : nombre de zones « milieu », puis leur contenu (opérations, mots du
-premier texte → mots du second). Niveau A : le plus court a 5 mots ou plus ; B : 4.</p>
+premier texte → mots du second). Disposition et ordre des mots comptés : d'abord avec toutes leurs occurrences, puis
+(« blocs ») un mot surveillé ne gardant que ses occurrences prises dans une suite commune (M-18). Niveau A : le plus
+court a 5 mots ou plus ; B : 4.</p>
 <div class='filters'>
 <label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option></select></label>
 <label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>1 et 2</option><option value='3'>3 seulement</option></select></label>

@@ -1,14 +1,14 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-17.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-19.
 
 ## À trancher (2)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-18 | Un mot surveillé (و، مِن، ٱللَّه…) compte s'il est pris dans une suite commune ; mais pour l'**ordre** et la **disposition** de la fiche, ses occurrences seules ailleurs dans le texte comptent aussi (un مِن isolé peut rendre les mots « dispersés »). Ne garder, pour l'ordre et la disposition, que les occurrences prises dans une suite commune ? | toutes les occurrences |
-| M-20 | Ne perdre aucune vraie متشابهة : ajouter une porte 3 (au plus deux zones de toute taille, mot déplacé compris, le reste identique, au moins la moitié des mots identiques). Elle récupère 2 110 des 2 113 paires du lot 1, mais ses paires sont à 65 % au niveau du hasard (textes courts). Proposition : l'ajouter comme vue séparée « variation à vérifier », hasard affiché, résultats du lot 3 donnés avec et sans elle. D'accord ? | portes 1 et 2 ; liste à part |
+| M-21 (1) | Lot 3 — valider les notions nouvelles : **point de choix** (une case d'un cadre où le texte a écrit au moins deux remplissages) ; **contexte** (clôture du segment, rime = dernière lettre du verset, sourate) ; **liberté** d'une case (en bits) ; **règle** (un lien entre deux cases d'un cadre, ou entre une case et le contexte, plus fort que le hasard, avec sa fiche de règle). | rien n'est codé |
+| M-21 (2) | Lot 3 — valider la démarche : chercher sur une moitié des sourates, confirmer sur l'autre ; test par permutation dans chaque cadre, correction sur tout le catalogue ; carrés réunis par cadre ; résultats avec et sans la vue « à vérifier » et les marques de grammaire (détail au journal, M-21). | rien n'est codé |
 
 ## Décidé, reste à coder
 - **M-12** : marquer les liens « la grammaire décide », comptes avec et sans (lot 3).
