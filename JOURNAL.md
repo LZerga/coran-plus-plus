@@ -909,3 +909,32 @@ le nombre d'occurrences, pour qu'on voie quand le test n'avait pas assez de cas 
 contrôles (mots mélangés entre les textes, remplissages échangés dans le cadre, mélange à l'intérieur de la sourate)
 pour voir si une conclusion dépend du contrôle choisi ; (5) le hasard ne dit jamais ce qu'un choix signifie : il dit
 seulement si une régularité pourrait venir de la fréquence des mots.
+
+### M-23 — Lot 3, première partie : cases, liberté, liens (2026-11-19, protocole fixé avant calcul)
+L'auteur valide M-22 et demande de commencer (« Oui, commence »). Cette première partie couvre les étapes 1 à 4 de
+M-21 ; les carrés réunis par cadre (étape 5), les marques de grammaire (M-12) et le calcul « avec la vue à
+vérifier » viendront ensuite, chacun avec son protocole.
+
+**Protocole, fixé avant le calcul** :
+- **Moitiés** : les 114 sourates tirées en deux moitiés de 57 (graine 20261113, la même qu'en M-15) ; A cherche, B
+  confirme. La liste des mots surveillés n'intervient pas ici (elle sert à la porte, qui n'est pas refaite dans
+  cette partie ; la porte calculée sur la moitié A viendra avec le calcul « avec la vue à vérifier »).
+- **Cadres** : ceux du lot 2 bis (3 formes fixes et plus), avec tous les textes du Coran qui les portent.
+- **Lignes** : une ligne par texte et par sourate (M-04) ; contexte de la ligne pris sur la première occurrence du
+  texte dans cette sourate : **clôture** (le segment finit-il le verset ?) et **rime** (dernière lettre du verset).
+- **Cases** d'un cadre : le mot juste avant la première forme fixe (« avant », ^ au début du texte) ; chaque écart
+  entre deux formes fixes qui peut contenir des mots (« écart i », Ø s'il est vide) ; le mot juste après la dernière
+  forme fixe (« après », $ à la fin) ; le dernier mot du texte s'il vient plus loin (« fin », Ø sinon). Un **point de
+  choix** est une case qui a au moins deux remplissages.
+- **Liberté** d'une case : entropie des remplissages en bits, chaque ligne pesant un.
+- **Liens** : dans chaque cadre, entre deux points de choix, et entre un point de choix et la clôture ou la rime.
+  Statistique : G (rapport de vraisemblance) de la table croisée. **Contrôle principal** : remplissages échangés entre
+  les lignes du cadre (999 permutations, graine 20261113) ; **second contrôle** : échanges seulement entre lignes de
+  la même sourate. Test sur la moitié A ; correction sur tout le catalogue (Benjamini-Hochberg, taux 5 %).
+- **Statuts** (M-22, rien n'est effacé) : « pas assez de cas » (moins de 4 lignes dans A, ou une seule valeur d'un
+  côté) ; « observé » (testé, non distinct du hasard) ; « au-dessus du hasard » (corrigé, moitié A) ; « confirmé » (au-
+  dessus du hasard dans A, et dans B : p ≤ 0,05 et la combinaison la plus sur-représentée dans A l'est aussi dans B).
+  Le second contrôle est donné à côté (« tient aussi dans la sourate » ou non).
+- **Fiche de règle** : cadre, cases, la combinaison la plus sur-représentée (« quand la case X porte a, la case Y porte
+  b »), nombre de lignes qui la suivent et exceptions, avec leurs références ; c'est une description, jamais une
+  interprétation.
