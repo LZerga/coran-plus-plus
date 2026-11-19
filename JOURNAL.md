@@ -895,3 +895,17 @@ hasard. Il introduit des notions nouvelles, à valider par l'auteur (règle 4) a
 **M-18 codé (2026-11-19)** : champs `ordre_blocs` et `disposition_blocs` dans la fiche, la table CSV et les pages
 (les deux lignes côte à côte) ; 43 tests verts (1 nouveau). Effet chiffré dans `journal_calcul.json`
 (`disposition_blocs`, `ordre_different_blocs`).
+
+**Décision de l'auteur sur M-21 (2026-11-19)** : les notions (point de choix, contexte, liberté, règle) et la
+démarche du lot 3 sont **validées**. L'auteur exprime une crainte : que l'idée de hasard occulte quelque chose dans
+le projet.
+
+**Réponse et proposition (M-22, à confirmer)** : le hasard reste un garde-fou, jamais un filtre qui efface. Au lot 3 :
+(1) tout ce qui est observé est montré, avec trois statuts lisibles côte à côte : « observé », « au-dessus du hasard »,
+« confirmé sur l'autre moitié » ; une règle qui ne dépasse pas le hasard n'est pas supprimée, elle est dite « non
+distincte du hasard » ; (2) « non distinct du hasard » ne veut pas dire « inexistant » : la page donne pour chaque test
+le nombre d'occurrences, pour qu'on voie quand le test n'avait pas assez de cas pour conclure ; (3) les cas uniques
+(une seule occurrence) ne peuvent pas être testés : ils sont listés à part, comme observations ; (4) plusieurs
+contrôles (mots mélangés entre les textes, remplissages échangés dans le cadre, mélange à l'intérieur de la sourate)
+pour voir si une conclusion dépend du contrôle choisi ; (5) le hasard ne dit jamais ce qu'un choix signifie : il dit
+seulement si une régularité pourrait venir de la fréquence des mots.
