@@ -859,3 +859,8 @@ vue « variation » ; au lot 3, chaque résultat sera donné avec et sans la vue
 porte 3). Chiffres : segments 27 887 fiches (portes 1 et 2 : 25 100 ; porte 3 seule : 2 787, hasard 1 811) ; versets
 39 663 (porte 3 seule : 241, hasard 224). Vue « variation », groupes et réseau inchangés (5 177 paires, 744 groupes,
 1 925 carrés). 42 tests verts (3 nouveaux : 2:32 / 5:109, 4:32 / 33:40, 4:107 / 40:28 entrent par la porte 3).
+
+**Décision de l'auteur sur M-18 (2026-11-19)** : **afficher les deux**. La fiche garde l'ordre et la disposition
+calculés sur toutes les occurrences des mots comptés, et ajoute l'ordre et la disposition « blocs » : un mot
+surveillé n'y garde que ses occurrences prises dans une suite commune. Raison de l'auteur : garder en vue les
+occurrences qui ne font pas bloc ; il y a peut-être des relations à trouver plus tard.
