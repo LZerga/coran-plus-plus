@@ -955,3 +955,30 @@ testés, et aucun ne passe la correction. Cause : avec 999 permutations, la plus
 avec la correction de Benjamini-Hochberg sur 1 648 tests, il faudrait qu'au moins 33 tests touchent ce plancher pour
 qu'un seul passe. C'est un effet de la résolution du test, pas des données. Correction : un test qui touche le
 plancher (p ≤ 2 / 1 000) est refait avec 19 999 permutations (paramètre `permutations_fines`), avant la correction.
+
+**Résultats du lot 3, première partie** (code de ce commit ; pages `regles_*.html` ; tables `cases_*.csv`,
+`regles_*.csv` ; 51 tests verts, dont 9 nouveaux ; statut ملاحظ) :
+
+| | segments | versets |
+|---|---|---|
+| cadres (lot 2 bis + flèches) / lignes | 1 753 / 8 277 | 627 / 2 547 |
+| points de choix (liberté moyenne) | 3 290 (1,33 bit) | 1 227 (1,31 bit) |
+| remplissages qui n'apparaissent qu'une fois | 8 583 | 3 470 |
+| liens : pas assez de cas / observés | 7 340 / 1 619 | 3 191 / 294 |
+| au-dessus du hasard (dont par construction) | 13 (3) | 5 (2) |
+| confirmés sur la moitié B (dont par construction) | 16 (2) | 9 (2) |
+| tiennent aussi dans la sourate | 21 | 12 |
+
+- Hors construction : segments 14 confirmés et 10 au-dessus du hasard ; versets 7 et 3. Exemples confirmés
+  (segments) : `و لَا هُم` — quand le mot avant est `عَلَيهم`, le mot après est `يَحْزَنُون` (12 lignes, aucune exception) ;
+  `و مَا …2 إِلَّا` — `ٱلْبَلَٰغ` suivi de `ٱلْمُبِين` ; `و مَن …2 ٱللَّه` — `يُضْلِل` suivi de `فَمَا` ; `… فِى ٱلْأَرْض` — après
+  `ٱلسَّمَٰوَٰت`, l'écart porte `مَا` ; `ٱلسَّمَٰوَٰت و ٱلْأَرْض` à la fin d'un segment : le segment ne finit jamais le verset
+  (46 lignes, aucune exception : un fait des pauses, pas un choix de mot).
+- **Marque « par construction »** (ajoutée après lecture des premiers résultats, rien n'est effacé) : un lien avec la
+  rime est forcé quand la case porte le dernier mot du verset (`و ٱللَّه …2 عَلِيم` : quand le cadre finit le verset,
+  la rime est م). 5 liens forts (segments) et 4 (versets) portent cette marque.
+- **Ce que la mesure apprend** : la grande majorité des liens n'ont pas assez de cas pour un test (82 % pour les
+  segments) ; les cadres sont nombreux mais portent peu de lignes chacun. « Pas assez de cas » ne veut pas dire
+  « pas de lien » (M-22) : ces liens sont listés dans les tables.
+- **Reste du lot 3** : carrés réunis par cadre (étape 5), marques de grammaire (M-12), calcul avec la vue « à
+  vérifier » (et la liste des mots surveillés recalculée sur la moitié A), chacun avec son protocole.

@@ -1,0 +1,389 @@
+"""Lot 3, première partie : cases, liberté, liens (JOURNAL M-21 à M-23).
+
+Pour chaque cadre du lot 2 bis (formes fixes dans l'ordre, cherchées dans tout le Coran) :
+- **lignes** : un texte qui porte le cadre compte une fois par sourate (M-04) ; contexte pris sur sa première
+  occurrence dans la sourate : clôture (le segment finit-il le verset ?) et rime (dernière lettre du verset) ;
+- **cases** : le mot avant la première forme fixe, chaque écart entre deux formes fixes qui peut contenir des mots,
+  le mot après la dernière forme fixe, le dernier mot du texte s'il vient plus loin ; un **point de choix** est une
+  case qui a au moins deux remplissages ; sa **liberté** est l'entropie de ses remplissages, en bits ;
+- **liens** : entre deux points de choix, ou entre un point de choix et la clôture ou la rime. Statistique G ;
+  contrôle principal : remplissages échangés entre les lignes du cadre ; second contrôle : échanges seulement entre
+  lignes de la même sourate. Test sur la moitié A des sourates, correction sur tout le catalogue
+  (Benjamini-Hochberg), confirmation sur la moitié B.
+Rien n'est effacé (M-22) : chaque lien a un statut — « pas assez de cas », « observé » (non distinct du hasard),
+« au-dessus du hasard », « confirmé ». La fiche de règle décrit la combinaison la plus sur-représentée ; elle ne
+dit jamais ce qu'un choix signifie.
+"""
+
+from __future__ import annotations
+
+import collections
+import math
+import random
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from . import pairs as P
+from . import variations as V
+from .groupes import Cadre, Etage2, chercher_cadre, index_formes
+from .recensement import Recensement
+
+CONTEXTES = ("clôture", "rime")
+
+
+def moities(params: dict) -> tuple[set[int], set[int]]:
+    a = set(random.Random(params["regles"]["moitie_graine"]).sample(range(1, 115), 57))
+    return a, set(range(1, 115)) - a
+
+
+# ---------------------------------------------------------------- cases
+
+def place(forms: list[str], cad: Cadre) -> list[int] | None:
+    """Positions des formes fixes du cadre dans le texte (la première suite qui respecte les écarts), ou None."""
+    n = len(cad.formes)
+
+    def suite(i: int, pos: int) -> list[int] | None:
+        if i == n:
+            return []
+        for p in range(pos + 1, min(pos + 2 + cad.ecarts[i - 1], len(forms))):
+            if forms[p] == cad.formes[i]:
+                reste = suite(i + 1, p)
+                if reste is not None:
+                    return [p] + reste
+        return None
+    for p, f in enumerate(forms):
+        if f == cad.formes[0]:
+            reste = suite(1, p)
+            if reste is not None:
+                return [p] + reste
+    return None
+
+
+def noms_cases(cad: Cadre) -> list[str]:
+    return ["avant"] + [f"écart {i}" for i, e in enumerate(cad.ecarts, 1) if e > 0] + ["après", "fin"]
+
+
+def remplissages(forms: list[str], cad: Cadre, pos: list[int]) -> dict[str, str]:
+    out = {"avant": forms[pos[0] - 1] if pos[0] > 0 else "^"}
+    for i, e in enumerate(cad.ecarts, 1):
+        if e > 0:
+            out[f"écart {i}"] = " ".join(forms[pos[i - 1] + 1:pos[i]]) or "Ø"
+    last = pos[-1]
+    out["après"] = forms[last + 1] if last + 1 < len(forms) else "$"
+    out["fin"] = forms[-1] if len(forms) - 1 > last + 1 else "Ø"
+    return out
+
+
+def liberte(valeurs: list[str]) -> float:
+    c = collections.Counter(valeurs)
+    n = sum(c.values())
+    return -sum(v / n * math.log2(v / n) for v in c.values()) if n else 0.0
+
+
+# ---------------------------------------------------------------- test d'un lien
+
+def _g(x: np.ndarray, y: np.ndarray, nx: int, ny: int) -> float:
+    t = np.bincount(x * ny + y, minlength=nx * ny).reshape(nx, ny).astype(float)
+    e = t.sum(1, keepdims=True) * t.sum(0, keepdims=True) / t.sum()
+    m = t > 0
+    return float(2 * (t[m] * np.log(t[m] / e[m])).sum())
+
+
+def test_lien(x: np.ndarray, y: np.ndarray, strates: np.ndarray | None, n_perm: int, rng) -> dict:
+    """G observé et valeur p par permutation des remplissages de y (dans les strates si elles sont données)."""
+    nx, ny = int(x.max()) + 1, int(y.max()) + 1
+    obs = _g(x, y, nx, ny)
+    ge = 0
+    if strates is None:
+        for _ in range(n_perm):
+            ge += _g(x, rng.permutation(y), nx, ny) >= obs - 1e-9
+    else:
+        base = np.lexsort((np.arange(len(y)), strates))
+        for _ in range(n_perm):
+            perm = np.lexsort((rng.random(len(y)), strates))
+            y2 = np.empty_like(y)
+            y2[base] = y[perm]
+            ge += _g(x, y2, nx, ny) >= obs - 1e-9
+    return {"g": obs, "p": (ge + 1) / (n_perm + 1)}
+
+
+def _bh(ps: list[float]) -> list[float]:
+    n = len(ps)
+    ordre = sorted(range(n), key=lambda i: ps[i])
+    q = [0.0] * n
+    m = 1.0
+    for rang in range(n, 0, -1):
+        i = ordre[rang - 1]
+        m = min(m, ps[i] * n / rang)
+        q[i] = m
+    return q
+
+
+# ---------------------------------------------------------------- l'étage 3
+
+@dataclass
+class Ligne:
+    texte: int
+    sourate: int
+    ref: str
+    cloture: str           # "fin de verset" ou "dans le verset"
+    rime: str
+    cases: dict[str, str]
+
+
+@dataclass
+class Case:
+    cadre: str
+    nom: str
+    remplissages: dict[str, int]       # remplissage -> lignes
+    textes: list[int]
+    n_lignes: int
+    liberte: float
+
+    @property
+    def point_de_choix(self) -> bool:
+        return len(self.remplissages) >= 2
+
+
+@dataclass
+class Regle:
+    cadre: str
+    x: str
+    y: str
+    n_a: int
+    n_b: int
+    g_a: float | None = None
+    p_a: float | None = None
+    p_a_sourate: float | None = None
+    q_a: float | None = None
+    p_b: float | None = None
+    statut: str = "pas assez de cas"
+    combinaison: tuple[str, str] | None = None
+    suivent: list[str] = field(default_factory=list)       # références des lignes qui suivent la combinaison
+    exceptions: list[str] = field(default_factory=list)    # x porte a, y ne porte pas b
+    construction: bool = False   # lien avec la rime forcé : la case porte le dernier mot du verset (M-23)
+
+
+@dataclass
+class Etage3:
+    moitie_a: set[int]
+    lignes: dict[str, list[Ligne]]
+    cases: list[Case]
+    regles: list[Regle]
+
+
+def _derniere_lettre(forme: str) -> str:
+    lettres = [c for c in forme if "ء" <= c <= "ي"]
+    return lettres[-1] if lettres else ""
+
+
+def occurrences(units, r: Recensement) -> dict[int, list[tuple[str, bool]]]:
+    """Pour chaque texte : (référence du verset, le segment finit-il le verset ?) de chaque occurrence."""
+    cle = {tuple(t.forms): k for k, t in enumerate(r.textes)}
+    occ = collections.defaultdict(list)
+    for s in V.load_segments(units, r.decoupage):
+        k = cle.get(tuple(e.form for e in s.els))
+        if k is not None and s.els:
+            occ[k].append((s.els[0].ref.rsplit(":", 1)[0], bool(s.aya_end)))
+    return occ
+
+
+def rimes(units) -> dict[str, str]:
+    return {s.els[0].ref.rsplit(":", 1)[0]: _derniere_lettre(s.els[-1].form)
+            for s in V.load_segments(units, "aya") if s.els}
+
+
+def _lignes(r: Recensement, cad: Cadre, textes: list[int], occ, rime) -> list[Ligne]:
+    out = []
+    for k in textes:
+        pos = place(r.textes[k].forms, cad)
+        if pos is None:
+            continue
+        cases = remplissages(r.textes[k].forms, cad, pos)
+        vues = set()
+        for ref, fin in occ.get(k, []):
+            s = int(ref.split(":")[0])
+            if s in vues:
+                continue
+            vues.add(s)
+            out.append(Ligne(k, s, ref, "fin de verset" if fin else "dans le verset", rime.get(ref, ""), cases))
+    return out
+
+
+def _valeur(l: Ligne, nom: str) -> str:
+    if nom == "clôture":
+        return l.cloture
+    if nom == "rime":
+        return l.rime
+    return l.cases[nom]
+
+
+def lignes_du_lien(lignes: list[Ligne], x: str, y: str) -> list[Ligne]:
+    """« après » et « fin » ne sont pas indépendantes par construction : quand le cadre finit le texte, « fin » est
+    vide. Pour ce couple, seules les lignes qui ont un mot dans les deux cases comptent (M-23)."""
+    if {x, y} == {"après", "fin"}:
+        return [l for l in lignes if l.cases["fin"] != "Ø" and l.cases["après"] != "$"]
+    return lignes
+
+
+def _code(vals: list[str]) -> tuple[np.ndarray, list[str]]:
+    niv = sorted(set(vals))
+    idx = {v: i for i, v in enumerate(niv)}
+    return np.array([idx[v] for v in vals]), niv
+
+
+def _combinaison(lignes: list[Ligne], x: str, y: str) -> tuple[str, str]:
+    """La combinaison (a, b) la plus sur-représentée (observé − attendu), à égalité la plus fréquente."""
+    xs, ys = [_valeur(l, x) for l in lignes], [_valeur(l, y) for l in lignes]
+    n = len(lignes)
+    cx, cy, cxy = collections.Counter(xs), collections.Counter(ys), collections.Counter(zip(xs, ys))
+    return max(cxy, key=lambda ab: (cxy[ab] - cx[ab[0]] * cy[ab[1]] / n, cxy[ab], ab))
+
+
+def _sur_represente(lignes: list[Ligne], x: str, y: str, ab: tuple[str, str]) -> bool:
+    xs, ys = [_valeur(l, x) for l in lignes], [_valeur(l, y) for l in lignes]
+    n = len(lignes)
+    obs = sum(1 for u, v in zip(xs, ys) if (u, v) == ab)
+    return n > 0 and obs > xs.count(ab[0]) * ys.count(ab[1]) / n
+
+
+def cadre_de_fleche(A, B) -> Cadre | None:
+    """Le cadre d'une paire à une seule zone : ses mots identiques (E0) dans l'ordre du premier texte ; l'écart à la
+    place de la zone est la plus longue des deux zones (M-23)."""
+    res = P.compare(A, B, None)
+    paires = sorted((i, j) for i, (j, c) in res.matches.items() if c == 0)
+    if not paires:
+        return None
+    formes = tuple(A[i].form for i, _ in paires)
+    ecarts = tuple(max(i1 - i0 - 1, j1 - j0 - 1) for (i0, j0), (i1, j1) in zip(paires, paires[1:]))
+    return Cadre(formes, ecarts)
+
+
+def cadres_des_fleches(r: Recensement, fiches, params: dict) -> list[tuple[Cadre, list[int]]]:
+    """Les cadres des paires à une zone (vue « variation »), cherchés dans tout le Coran, sans doublon."""
+    vus = {}
+    for f in fiches:
+        if f.zones != 1:
+            continue
+        cad = cadre_de_fleche(r.textes[f.a].seg.els, r.textes[f.b].seg.els)
+        if cad and len(cad.formes) >= params["groupes"]["cadre_min"] and cad not in vus:
+            vus[cad] = None
+    formes = [t.forms for t in r.textes]
+    idx = index_formes(formes)
+    return [(cad, chercher_cadre(formes, idx, cad)) for cad in vus]
+
+
+def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None) -> Etage3:
+    """`fiches` : la vue « variation » ; ses paires à une zone donnent les cadres des flèches (M-23), ajoutés aux
+    cadres du lot 2 bis."""
+    pr = params["regles"]
+    a_set, b_set = moities(params)
+    occ = occurrences(units, r)
+    rime = rimes(units)
+    rng = np.random.default_rng(pr["moitie_graine"])
+    lignes_par_cadre, cases, regles = {}, [], []
+    tous = [(ct.cadre, ct.textes) for ct in e.cadres]
+    deja = {c for c, _ in tous}
+    tous += [(c, tx) for c, tx in (cadres_des_fleches(r, fiches, params) if fiches else []) if c not in deja]
+    for cad, textes in tous:
+        nom_cadre = str(cad)
+        if nom_cadre in lignes_par_cadre:
+            continue
+        lignes = _lignes(r, cad, textes, occ, rime)
+        lignes_par_cadre[nom_cadre] = lignes
+        if not lignes:
+            continue
+        choix = []
+        for nom in noms_cases(cad):
+            vals = [l.cases[nom] for l in lignes]
+            c = Case(nom_cadre, nom, dict(collections.Counter(vals).most_common()), sorted({l.texte for l in lignes}),
+                     len(lignes), liberte(vals))
+            cases.append(c)
+            if c.point_de_choix:
+                choix.append(nom)
+        paires = [(x, y) for i, x in enumerate(choix) for y in choix[i + 1:]] + [(x, c) for x in choix for c in CONTEXTES]
+        for x, y in paires:
+            tout = lignes_du_lien(lignes, x, y)
+            la = [l for l in tout if l.sourate in a_set]
+            lb = [l for l in tout if l.sourate in b_set]
+            g = Regle(nom_cadre, x, y, len(la), len(lb))
+            xa, ya = [_valeur(l, x) for l in la], [_valeur(l, y) for l in la]
+            if len(la) >= pr["lignes_min"] and len(set(xa)) >= 2 and len(set(ya)) >= 2:
+                ix, _ = _code(xa)
+                iy, _ = _code(ya)
+                t = test_lien(ix, iy, None, pr["permutations"], rng)
+                if t["p"] <= 2 / (pr["permutations"] + 1):                  # plancher : refait plus finement (M-23)
+                    t = test_lien(ix, iy, None, pr["permutations_fines"], rng)
+                g.g_a, g.p_a = t["g"], t["p"]
+                st = np.array([l.sourate for l in la])
+                if any(c >= 2 for c in collections.Counter(st.tolist()).values()):
+                    ps = test_lien(ix, iy, st, pr["permutations"], rng)["p"]
+                    if ps <= 2 / (pr["permutations"] + 1):
+                        ps = test_lien(ix, iy, st, pr["permutations_fines"], rng)["p"]
+                    g.p_a_sourate = ps
+                g.statut = "observé"
+            if not tout:
+                regles.append(g)
+                continue
+            g.combinaison = _combinaison(tout, x, y)
+            a_, b_ = g.combinaison
+            suivent = []
+            for l in tout:
+                if _valeur(l, x) == a_:
+                    (g.suivent if _valeur(l, y) == b_ else g.exceptions).append(l.ref)
+                    if _valeur(l, y) == b_:
+                        suivent.append(l)
+            if y == "rime" and suivent:
+                # la rime est la dernière lettre du verset ; si la case porte ce dernier mot (« $ » : le cadre finit le
+                # texte ; ou la case est le dernier mot du texte) et que le segment finit le verset, le lien est forcé
+                g.construction = all(l.cloture == "fin de verset" and x in ("après", "fin") and
+                                     (a_ == "$" or a_ == r.textes[l.texte].forms[-1]) for l in suivent)
+            regles.append(g)
+    testees = [g for g in regles if g.p_a is not None]
+    for g, q in zip(testees, _bh([g.p_a for g in testees])):
+        g.q_a = q
+        if q <= pr["fdr"]:
+            g.statut = "au-dessus du hasard"
+            lb = [l for l in lignes_du_lien(lignes_par_cadre[g.cadre], g.x, g.y) if l.sourate in b_set]
+            xb, yb = [_valeur(l, g.x) for l in lb], [_valeur(l, g.y) for l in lb]
+            if len(lb) >= pr["lignes_min"] and len(set(xb)) >= 2 and len(set(yb)) >= 2:
+                g.p_b = test_lien(_code(xb)[0], _code(yb)[0], None, pr["permutations"], rng)["p"]
+                if g.p_b <= pr["confirmation_p"] and _sur_represente(lb, g.x, g.y, g.combinaison):
+                    g.statut = "confirmé"
+    return Etage3(a_set, lignes_par_cadre, cases, regles)
+
+
+def resume(t: Etage3, params: dict) -> dict:
+    pdc = [c for c in t.cases if c.point_de_choix]
+    st = collections.Counter(g.statut for g in t.regles)
+    uniques = sum(1 for c in pdc for v in c.remplissages.values() if v == 1)
+    forts = [g for g in t.regles if g.statut in ("au-dessus du hasard", "confirmé")]
+    hors_construction = collections.Counter(g.statut for g in forts if not g.construction)
+    solides = sum(1 for g in t.regles if g.statut in ("au-dessus du hasard", "confirmé")
+                  and g.p_a_sourate is not None and g.p_a_sourate <= params["regles"]["confirmation_p"])
+    return {"cadres": sum(1 for v in t.lignes.values() if v), "lignes": sum(len(v) for v in t.lignes.values()),
+            "cases": len(t.cases), "points_de_choix": len(pdc),
+            "liberte_moyenne": round(sum(c.liberte for c in pdc) / len(pdc), 3) if pdc else 0,
+            "remplissages_uniques": uniques, "liens": len(t.regles), "statuts": dict(st),
+            "par_construction": sum(g.construction for g in forts), "forts_hors_construction": dict(hors_construction),
+            "tiennent_dans_la_sourate": solides,
+            "liens_contexte": dict(collections.Counter(f"{g.y} | {g.statut}" for g in t.regles if g.y in CONTEXTES))}
+
+
+def table_cases(t: Etage3) -> "pd.DataFrame":
+    import pandas as pd
+    return pd.DataFrame([{"cadre": c.cadre, "case": c.nom, "point_de_choix": c.point_de_choix, "lignes": c.n_lignes,
+                          "remplissages": len(c.remplissages), "liberte_bits": round(c.liberte, 3),
+                          "detail": " | ".join(f"{k} ({v})" for k, v in c.remplissages.items())} for c in t.cases])
+
+
+def table_regles(t: Etage3) -> "pd.DataFrame":
+    import pandas as pd
+    r3 = lambda v: None if v is None else round(v, 4)  # noqa: E731
+    return pd.DataFrame([{"cadre": g.cadre, "case_x": g.x, "case_y": g.y, "statut": g.statut, "lignes_A": g.n_a,
+                          "lignes_B": g.n_b, "G_A": r3(g.g_a), "p_A": r3(g.p_a), "q_A": r3(g.q_a),
+                          "p_A_dans_la_sourate": r3(g.p_a_sourate), "p_B": r3(g.p_b),
+                          "quand_x": g.combinaison[0] if g.combinaison else "", "y": g.combinaison[1] if g.combinaison else "",
+                          "suivent": len(g.suivent), "exceptions": len(g.exceptions), "par_construction": g.construction,
+                          "refs_suivent": " ".join(g.suivent), "refs_exceptions": " ".join(g.exceptions)} for g in t.regles])

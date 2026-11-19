@@ -31,6 +31,14 @@ niveaux:                      # longueur du plus court des deux segments, en cas
   B: 4                        # 4 cases : gardé, marqué
                               # moins de 4 : niveau C, traité par les cadres (lot 4), pas par paires
 
+regles:                       # lot 3, première partie (M-21 à M-23)
+  moitie_graine: 20261113     # 114 sourates tirées en deux moitiés de 57 : A cherche, B confirme
+  permutations: 999           # contrôle : remplissages échangés entre les lignes du cadre (et dans la sourate)
+  permutations_fines: 19999   # un test qui touche le plancher de p (≤ 2/1000) est refait plus finement (M-23)
+  fdr: 0.05                   # correction sur tout le catalogue (Benjamini-Hochberg)
+  confirmation_p: 0.05        # moitié B
+  lignes_min: 4               # en dessous : « pas assez de cas » (M-22 : rien n'est effacé)
+
 comptage: texte_par_sourate   # un texte compte une fois par sourate (M-04)
 
 hasard:                       # contrôle : mots mélangés entre segments, longueurs gardées (M-03)

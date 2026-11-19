@@ -20,6 +20,8 @@ from . import pages_portes as PP
 from . import portes as PO
 from . import pages_reseau as PR
 from . import reseau as RS
+from . import regles as RG
+from . import pages_regles as PRG
 from . import variations as V
 from . import recensement as R
 from .chemins import ETUDE_DIR, SORTIES
@@ -42,7 +44,7 @@ def main() -> None:
     units = C.load()
     rec, res, has, e2, res2 = {}, {}, {}, {}, {}
     por, has_p, res_p, crit = {}, {}, {}, {}
-    rese, res_r = {}, {}
+    rese, res_r, t3, res3 = {}, {}, {}, {}
     versets = [[e.form for e in x.els] for x in V.load_segments(units, "aya")]
     for d in params["decoupages"]:
         print(f"recensement : {d} …", flush=True)
@@ -63,13 +65,16 @@ def main() -> None:
         print(f"réseau : {d} …", flush=True)
         rese[d] = RS.construire(rec[d], vue_var, e2[d].groupes, versets)
         res_r[d] = RS.resume(rese[d])
+        print(f"règles : {d} …", flush=True)
+        t3[d] = RG.etage3(units, rec[d], e2[d], params, vue_var)                         # lot 3, première partie (M-23)
+        res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])
     recouv = R.recouvrement(rec["souple"], rec["aya"])
     journal = {
         "date": datetime.date.today().isoformat(), "code": version_du_code(),
         "parametres": params, "parametres_empreinte": hashlib.sha256(texte_params.encode()).hexdigest()[:10],
         "tirages": params["hasard"]["tirages"], "sources": units.attrs.get("sources", {}),
-        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
+        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -88,8 +93,11 @@ def main() -> None:
             (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")
         RS.table_carres(r, rese[d]).to_csv(tables / f"carres_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"reseau_{d}.html").write_text(PR.page_reseau(r, rese[d]), encoding="utf-8")
+        RG.table_cases(t3[d]).to_csv(tables / f"cases_{d}.csv", index=False, encoding="utf-8-sig")
+        RG.table_regles(t3[d]).to_csv(tables / f"regles_{d}.csv", index=False, encoding="utf-8-sig")
+        (SORTIES / f"regles_{d}.html").write_text(PRG.page_regles(r, t3[d], params), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
-    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
+    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"fait en {journal['secondes']} s → {SORTIES / 'index.html'}")
     if "--ouvrir" in sys.argv:

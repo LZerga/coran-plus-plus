@@ -1,0 +1,102 @@
+"""Page du lot 3, première partie : points de choix, liberté, liens (JOURNAL M-21 à M-23)."""
+
+from __future__ import annotations
+
+import collections
+
+from . import regles as RG
+from .pages import E, NOMS, barres, page
+from .recensement import Recensement
+
+STATUTS = ("pas assez de cas", "observé", "au-dessus du hasard", "confirmé")
+LIMITE = 2500
+TAG_CONSTRUCTION = ("<br><span class='tag' title='la case porte le dernier mot du verset : la rime en découle'>"
+                    "par construction</span>")
+
+
+def _refs(refs: list[str], n: int = 8) -> str:
+    return E(", ".join(refs[:n]) + (f" … (+{len(refs) - n})" if len(refs) > n else ""))
+
+
+def _p(v) -> str:
+    return "—" if v is None else ("< 0,001" if v <= 0.001 else f"{v:.3f}".replace(".", ","))
+
+
+def _fiche(g: RG.Regle) -> str:
+    a, b = g.combinaison
+    return (f"<tr data-s='{STATUTS.index(g.statut)}'><td class='ar' style='font-size:16px'>{E(g.cadre)}</td>"
+            f"<td class='small'>quand <b>{E(g.x)}</b> porte <bdi class='ar'>{E(a)}</bdi>, <b>{E(g.y)}</b> porte "
+            f"<bdi class='ar'>{E(b)}</bdi></td>"
+            f"<td class='small'>{len(g.suivent)} : {_refs(g.suivent)}</td><td class='small'>{len(g.exceptions)} : {_refs(g.exceptions)}</td>"
+            f"<td class='small'>A : {g.n_a} lignes, p {_p(g.p_a)}, corrigé {_p(g.q_a)}<br>dans la sourate : {_p(g.p_a_sourate)}"
+            f"<br>B : {g.n_b} lignes, p {_p(g.p_b)}</td><td class='small'>{E(g.statut)}"
+            f"{TAG_CONSTRUCTION if g.construction else ''}</td></tr>")
+
+
+def page_regles(r: Recensement, t: RG.Etage3, params: dict) -> str:
+    s = RG.resume(t, params)
+    st = collections.Counter(g.statut for g in t.regles)
+    g1 = barres(list(STATUTS), [("liens", [st[x] for x in STATUTS], "var(--s1)")], "Les liens et leur statut")
+    pdc = [c for c in t.cases if c.point_de_choix]
+    bins = [(0, .5), (.5, 1), (1, 1.5), (1.5, 2), (2, 99)]
+    g2 = barres(["< 0,5", "0,5–1", "1–1,5", "1,5–2", "≥ 2"],
+                [("points de choix", [sum(a <= c.liberte < b for c in pdc) for a, b in bins], "var(--s3)")],
+                "Liberté des points de choix (bits)")
+    nb = [(0, 4), (4, 8), (8, 16), (16, 32), (32, 10_000)]
+    g3 = barres(["< 4", "4–7", "8–15", "16–31", "≥ 32"],
+                [("liens", [sum(a <= g.n_a < b for g in t.regles) for a, b in nb], "var(--s2)")],
+                "Nombre de lignes dans la moitié A, par lien (la puissance du test)")
+    forts = sorted([g for g in t.regles if g.statut in ("confirmé", "au-dessus du hasard")],
+                   key=lambda g: (g.statut != "confirmé", g.q_a, g.cadre))
+    observes = sorted([g for g in t.regles if g.statut == "observé"], key=lambda g: (g.p_a, g.cadre))[:LIMITE]
+    tete = ("<tr><th>cadre</th><th>combinaison la plus sur-représentée</th><th>lignes qui la suivent</th>"
+            "<th>exceptions</th><th>tests</th><th>statut</th></tr>")
+    top_pdc = sorted(pdc, key=lambda c: (-c.n_lignes, c.cadre))[:300]
+    rows_pdc = "".join(
+        f"<tr><td class='ar' style='font-size:16px'>{E(c.cadre)}</td><td class='small'>{E(c.nom)}</td><td class='n'>{c.n_lignes}</td>"
+        f"<td class='n'>{c.liberte:.2f}</td><td class='ar' style='font-size:15px'>"
+        f"{E(' | '.join(f'{k} ({v})' for k, v in list(c.remplissages.items())[:8]))}{' …' if len(c.remplissages) > 8 else ''}</td></tr>"
+        for c in top_pdc)
+    corps = f"""
+<h1>Règles : points de choix et liens — {NOMS[r.decoupage]}</h1>
+<p>Lot 3, première partie (M-21 à M-23). Pour chaque cadre du lot 2 bis, chaque texte qui le porte compte une fois par
+sourate (une <b>ligne</b>). Une <b>case</b> est un endroit du cadre où le texte peut écrire autre chose : le mot avant le
+cadre, un écart entre deux formes fixes, le mot après, le dernier mot. Un <b>point de choix</b> est une case où le
+texte a écrit au moins deux mots différents ; sa <b>liberté</b> se mesure en bits. Un <b>lien</b> relie deux points de
+choix, ou un point de choix et le contexte (clôture du segment, rime du verset). Il est cherché sur la moitié A des
+sourates, comparé au hasard (mots échangés entre les lignes du cadre ; second contrôle : échangés seulement dans la
+même sourate), corrigé pour tout le catalogue, puis confirmé sur la moitié B.</p>
+<p><b>Rien n'est effacé</b> (M-22) : « pas assez de cas » veut dire que le test n'avait pas de quoi conclure, pas que le
+lien n'existe pas ; « observé » veut dire que le lien n'est pas distinct du hasard. Une fiche décrit une combinaison
+de mots ; elle ne dit jamais ce qu'un choix signifie.</p>
+<p>{s['cadres']} cadres, {s['lignes']:,} lignes ; {s['points_de_choix']:,} points de choix (liberté moyenne {s['liberte_moyenne']} bit) ;
+{s['remplissages_uniques']:,} remplissages n'apparaissent qu'une fois (cas uniques, gardés comme observations) ;
+{s['liens']:,} liens : {st['confirmé']} confirmés, {st['au-dessus du hasard']} au-dessus du hasard sans confirmation,
+{st['observé']} observés, {st['pas assez de cas']:,} sans assez de cas. {s['tiennent_dans_la_sourate']} des liens au-dessus du hasard
+tiennent aussi quand on n'échange les mots qu'à l'intérieur d'une sourate. Parmi les liens au-dessus du hasard ou confirmés,
+{s['par_construction']} sont marqués « par construction » : la case porte le dernier mot du verset, et la rime en découle ; ils
+restent affichés, mais ce ne sont pas des choix du texte. Hors construction : {s['forts_hors_construction'].get('confirmé', 0)}
+confirmés, {s['forts_hors_construction'].get('au-dessus du hasard', 0)} au-dessus du hasard.</p>
+{g1}{g2}{g3}
+<h2>Liens confirmés et au-dessus du hasard</h2>
+<div class='wrap'><table>{tete}{''.join(_fiche(g) for g in forts)}</table></div>
+<h2>Liens observés (non distincts du hasard), du plus petit p au plus grand</h2>
+<p class='small'>Les {len(observes):,} premiers ; tous les liens, y compris ceux sans assez de cas, sont dans <code>tables/regles_{r.decoupage}.csv</code>.</p>
+<div class='wrap'><table>{tete}{''.join(_fiche(g) for g in observes)}</table></div>
+<h2>Points de choix (les 300 qui ont le plus de lignes)</h2>
+<p class='small'>Tous sont dans <code>tables/cases_{r.decoupage}.csv</code>.</p>
+<div class='wrap'><table><tr><th>cadre</th><th>case</th><th>lignes</th><th>liberté (bits)</th><th>remplissages (lignes)</th></tr>{rows_pdc}</table></div>"""
+    return page(f"Règles — {NOMS[r.decoupage]}", corps)
+
+
+def section_accueil(res: dict) -> str:
+    rows = "".join(
+        f"<tr><td>{NOMS[d]}</td><td class='n'>{x['cadres']}</td><td class='n'>{x['points_de_choix']:,}</td>"
+        f"<td class='n'>{x['statuts'].get('confirmé', 0)}</td><td class='n'>{x['statuts'].get('au-dessus du hasard', 0)}</td>"
+        f"<td class='n'>{x['statuts'].get('observé', 0)}</td><td class='n'>{x['statuts'].get('pas assez de cas', 0):,}</td>"
+        f"<td><a href='regles_{d}.html'>règles</a></td></tr>" for d, x in res.items())
+    return f"""
+<h2>Lot 3 (première partie) : points de choix et liens (M-23)</h2>
+<p>Liens cherchés sur une moitié des sourates, confirmés sur l'autre ; rien n'est effacé (M-22).</p>
+<div class='wrap'><table><tr><th>découpage</th><th>cadres</th><th>points de choix</th><th>confirmés</th>
+<th>au-dessus du hasard</th><th>observés</th><th>pas assez de cas</th><th></th></tr>{rows}</table></div>"""
