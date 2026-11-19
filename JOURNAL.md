@@ -938,3 +938,14 @@ vérifier » viendront ensuite, chacun avec son protocole.
 - **Fiche de règle** : cadre, cases, la combinaison la plus sur-représentée (« quand la case X porte a, la case Y porte
   b »), nombre de lignes qui la suivent et exceptions, avec leurs références ; c'est une description, jamais une
   interprétation.
+
+**Correction du protocole M-23, avant le calcul complet** : un test fixé d'avance (l'exemple du document) échoue sur
+un premier essai : aucun cadre du lot 2 bis ne porte à la fois 13:3 et 16:11. Ces cadres viennent des matrices des
+noyaux ; le noyau de 13:3 compte 22 textes et seul `إِنّ فِى` y reste fixe (2 formes, renvoyé au lot 4). Or les
+noyaux ne servent qu'à l'affichage (M-08) ; l'analyse passe par le réseau. Ajout, cohérent avec M-08 : les **cadres
+des flèches** — chaque paire de la vue « variation » à une seule zone donne un cadre : ses mots identiques, dans
+l'ordre, la zone devenant une case (écart égal à la plus longue des deux zones) ; ce cadre est cherché dans tout le
+Coran comme les autres. Les cadres de moins de 3 formes restent au lot 4. Premier essai (avant cette correction,
+segments) : 706 cadres, 13 liens confirmés, 4 au-dessus du hasard, 674 observés, 3 755 sans assez de cas ; il a aussi
+montré un lien forcé par construction entre « après » et « fin », corrigé (seules les lignes qui ont un mot dans les
+deux cases comptent pour ce couple).
