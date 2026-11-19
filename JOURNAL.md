@@ -982,3 +982,20 @@ plancher (p ≤ 2 / 1 000) est refait avec 19 999 permutations (paramètre `perm
   « pas de lien » (M-22) : ces liens sont listés dans les tables.
 - **Reste du lot 3** : carrés réunis par cadre (étape 5), marques de grammaire (M-12), calcul avec la vue « à
   vérifier » (et la liste des mots surveillés recalculée sur la moitié A), chacun avec son protocole.
+
+### M-24 — Lot 3, suite : coins manquants, vue « à vérifier », mots surveillés sur la moitié A (2026-11-19, protocole fixé avant calcul)
+L'auteur demande de continuer (« Oui, continue »).
+1. **Coins manquants par cadre (les carrés réunis, M-10, étape 5 de M-21)** : dans la table d'un lien (deux cases, ou
+   une case et le contexte), un coin manquant est une combinaison de deux remplissages, chacun écrit dans le cadre,
+   jamais écrits ensemble. Statistique : le nombre de combinaisons écrites ; sous le même contrôle (remplissages
+   échangés entre les lignes du cadre), on compte combien de tirages en écrivent aussi peu ou moins (« raréfaction »).
+   Moitié A, correction sur tout le catalogue, confirmation sur la moitié B, mêmes statuts que les liens (M-22).
+2. **Vue « à vérifier » (M-20)** : ses paires à une zone donnent aussi des cadres (comme les flèches, M-23) ; les liens
+   de ces cadres sont marqués « source : à vérifier ». Les statuts sont donnés **sans** elles (correction sur les seuls
+   cadres de la vue « variation » et du lot 2 bis) et **avec** elles (correction sur tout).
+3. **Mots surveillés sur la moitié A (M-19)** : on mesure d'abord l'écart entre la liste calculée sur tout le Coran et
+   celle calculée sur les textes de la moitié A. Si les deux listes diffèrent de moins de 2 % de leurs mots, la porte
+   n'est pas refaite (l'effet sur les cadres est négligeable) et c'est noté ; sinon, la porte est refaite sur la
+   liste de la moitié A avant le calcul des règles.
+4. **Marques « la grammaire décide » (M-12)** : elles demandent de choisir quelles informations de l'annotation disent
+   que la langue impose l'option ; ce choix revient à l'auteur (question à part, rien n'est codé ici).
