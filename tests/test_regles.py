@@ -51,7 +51,8 @@ def test_liberte():
 def test_permutation():
     rng = np.random.default_rng(1)
     x = np.array([0, 1] * 20)
-    assert RG.test_lien(x, x.copy(), None, 199, rng)["p"] < 0.01             # lien parfait
+    t = RG.test_lien(x, x.copy(), None, 199, rng)
+    assert t["p"] < 0.01 and t["p_raref"] < 0.01 and t["coins_manquants"] == 2    # lien parfait : 2 coins manquants
     y = np.array([0, 0, 1, 1] * 10)
     assert RG.test_lien(x, y, None, 199, rng)["p"] > 0.2                     # indépendants
     r1 = RG.test_lien(x, y, None, 199, np.random.default_rng(5))
@@ -63,17 +64,24 @@ def lot3():
     from etude import corpus as C, groupes as G, portes as PO, recensement as R
     units = C.load()
     r = R.recenser(units, "souple", PARAMS)
-    vv = PO.vue(PO.ouvrir(r, PARAMS).fiches, "variation", PARAMS)
+    a, _ = RG.moities(PARAMS)
+    po = PO.ouvrir(r, PARAMS, a)                      # porte de travail du lot 3 (M-24)
+    vv, av = PO.vue(po.fiches, "variation", PARAMS), PO.vue(po.fiches, "a_verifier", PARAMS)
     e = G.etage2(r, PARAMS, aretes=[(f.a, f.b) for f in vv])
-    return r, e, RG.etage3(units, r, e, PARAMS, vv)
+    return r, e, RG.etage3(units, r, e, PARAMS, vv, av)
 
 
 def test_statuts_et_rien_efface(lot3):
     r, e, t = lot3
     statuts = {"pas assez de cas", "observé", "au-dessus du hasard", "confirmé"}
-    assert t.regles and all(x.statut in statuts for x in t.regles)
+    assert t.regles and all(x.statut in statuts | {"source à vérifier"} for x in t.regles)
     for x in t.regles:
-        assert (x.p_a is None) == (x.statut == "pas assez de cas")
+        assert x.source in ("variation", "à vérifier")
+        if x.source == "à vérifier":
+            assert x.statut == x.statut_raref == "source à vérifier"
+            continue
+        assert (x.p_a is None) == (x.statut == "pas assez de cas") == (x.statut_raref == "pas assez de cas")
+        assert x.statut_raref in statuts and x.statut_avec in statuts
         assert x.statut != "confirmé" or (x.q_a is not None and x.q_a <= PARAMS["regles"]["fdr"])
     assert len(t.cases) >= len({c.cadre for c in t.cases})
     assert all(x.y == "rime" for x in t.regles if x.construction)      # seule la rime peut être forcée (M-23)

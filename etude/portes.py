@@ -69,15 +69,17 @@ class Portes:
 
 # ---------------------------------------------------------------- mots surveillés et compte
 
-def surveilles(textes, params: dict) -> set[str]:
-    """Mots sans racine dans l'annotation, et mots présents dans au moins `frequent` des textes."""
+def surveilles(textes, params: dict, sourates: set[int] | None = None) -> set[str]:
+    """Mots sans racine dans l'annotation (tous les textes), et mots présents dans au moins `frequent` des textes ;
+    avec `sourates`, la fréquence est apprise sur les seuls textes qui ont une occurrence dans ces sourates (M-24)."""
     sorte = collections.defaultdict(set)
     for t in textes:
         for e in t.seg.els:
             sorte[e.form].add(e.kind)
     sans_racine = {f for f, k in sorte.items() if k == {"harf"}}
-    df = collections.Counter(f for t in textes for f in set(t.forms))
-    seuil = params["porte"]["frequent"] * len(textes)
+    base = textes if sourates is None else [t for t in textes if set(t.suras) & sourates]
+    df = collections.Counter(f for t in base for f in set(t.forms))
+    seuil = params["porte"]["frequent"] * len(base)
     return sans_racine | {f for f, c in df.items() if c >= seuil}
 
 
@@ -396,8 +398,8 @@ def _ouvrir(E, Q: set[str], params: dict) -> list[Fiche]:
     return out
 
 
-def ouvrir(r: Recensement, params: dict) -> Portes:
-    Q = surveilles(r.textes, params)
+def ouvrir(r: Recensement, params: dict, sourates: set[int] | None = None) -> Portes:
+    Q = surveilles(r.textes, params, sourates)
     fiches = _ouvrir([t.seg.els for t in r.textes], Q, params)
     for f in fiches:
         ta, tb = r.textes[f.a], r.textes[f.b]

@@ -29,7 +29,7 @@ règles du projet.
 | 1 bis | Porte (union des portes 1, 2 et 3), fiche de chaque paire, vues « variation », « formule » et « à vérifier », hasard par case (M-13 à M-20) | fait |
 | 2 | Groupes, noyaux, matrices, gabarits (A + B et A seul) ; cadres cherchés dans tout le Coran — sur l'ancien recensement, caduc | fait |
 | 2 bis | Groupes, cadres et réseau (flèches, axes, carrés) sur la vue « variation » ; noyaux pour l'affichage seulement (M-08, M-18) | fait |
-| 3 | Règles : points de choix, liberté, liens cherchés sur une moitié des sourates et confirmés sur l'autre (M-21 à M-23) | première partie faite ; carrés par cadre, marques de grammaire, vue « à vérifier » à faire |
+| 3 | Règles : points de choix, liberté, liens cherchés sur une moitié des sourates et confirmés sur l'autre (M-21 à M-23) | fait (M-23, M-24), sauf les marques de grammaire (M-12, à trancher) |
 | 4 | Cadres courts (niveau C) dans tout le Coran | à faire |
 | 5 | Catalogue, invariants, changements liés ; confrontation avec la tradition | à faire |
 

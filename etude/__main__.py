@@ -66,7 +66,12 @@ def main() -> None:
         rese[d] = RS.construire(rec[d], vue_var, e2[d].groupes, versets)
         res_r[d] = RS.resume(rese[d])
         print(f"règles : {d} …", flush=True)
-        t3[d] = RG.etage3(units, rec[d], e2[d], params, vue_var)                         # lot 3, première partie (M-23)
+        # lot 3 (M-23, M-24) : porte de travail, mots fréquents appris sur la moitié A des sourates
+        moitie_a, _ = RG.moities(params)
+        por_a = PO.ouvrir(rec[d], params, moitie_a)
+        var_a, av_a = PO.vue(por_a.fiches, "variation", params), PO.vue(por_a.fiches, "a_verifier", params)
+        e2_a = G.etage2(rec[d], params, aretes=[(f.a, f.b) for f in var_a])
+        t3[d] = RG.etage3(units, rec[d], e2_a, params, var_a, av_a)
         res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])
     recouv = R.recouvrement(rec["souple"], rec["aya"])

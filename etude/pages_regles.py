@@ -29,7 +29,8 @@ def _fiche(g: RG.Regle) -> str:
             f"<bdi class='ar'>{E(b)}</bdi></td>"
             f"<td class='small'>{len(g.suivent)} : {_refs(g.suivent)}</td><td class='small'>{len(g.exceptions)} : {_refs(g.exceptions)}</td>"
             f"<td class='small'>A : {g.n_a} lignes, p {_p(g.p_a)}, corrigé {_p(g.q_a)}<br>dans la sourate : {_p(g.p_a_sourate)}"
-            f"<br>B : {g.n_b} lignes, p {_p(g.p_b)}</td><td class='small'>{E(g.statut)}"
+            f"<br>B : {g.n_b} lignes, p {_p(g.p_b)}<br>coins manquants (A) : {g.coins_manquants if g.coins_manquants is not None else '—'}, "
+            f"raréfaction p {_p(g.p_raref_a)} / B {_p(g.p_raref_b)} — {E(g.statut_raref)}</td><td class='small'>{E(g.statut)}"
             f"{TAG_CONSTRUCTION if g.construction else ''}</td></tr>")
 
 
@@ -46,6 +47,11 @@ def page_regles(r: Recensement, t: RG.Etage3, params: dict) -> str:
     g3 = barres(["< 4", "4–7", "8–15", "16–31", "≥ 32"],
                 [("liens", [sum(a <= g.n_a < b for g in t.regles) for a, b in nb], "var(--s2)")],
                 "Nombre de lignes dans la moitié A, par lien (la puissance du test)")
+    sr = collections.Counter(g.statut_raref for g in t.regles)
+    g4 = barres(list(STATUTS), [("coins manquants", [sr[x] for x in STATUTS], "var(--s2)")],
+                "Coins manquants : statut des tables (sans la vue « à vérifier »)")
+    raref = sorted([g for g in t.regles if g.statut_raref in ("confirmé", "au-dessus du hasard")],
+                   key=lambda g: (g.statut_raref != "confirmé", g.q_raref_a, g.cadre))
     forts = sorted([g for g in t.regles if g.statut in ("confirmé", "au-dessus du hasard")],
                    key=lambda g: (g.statut != "confirmé", g.q_a, g.cadre))
     observes = sorted([g for g in t.regles if g.statut == "observé"], key=lambda g: (g.p_a, g.cadre))[:LIMITE]
@@ -78,6 +84,15 @@ tiennent aussi quand on n'échange les mots qu'à l'intérieur d'une sourate. Pa
 restent affichés, mais ce ne sont pas des choix du texte. Hors construction : {s['forts_hors_construction'].get('confirmé', 0)}
 confirmés, {s['forts_hors_construction'].get('au-dessus du hasard', 0)} au-dessus du hasard.</p>
 {g1}{g2}{g3}
+<h2>Coins manquants (les carrés réunis par cadre, M-24)</h2>
+<p>Un coin manquant : deux remplissages, chacun écrit dans le cadre, jamais écrits ensemble. On compare le nombre de
+combinaisons écrites à celui des tirages (mots échangés entre les lignes du cadre) : moins de combinaisons que le
+hasard veut dire que des coins manquent plus qu'il ne le prévoit. Statuts : {E(str(s['statuts_rarefaction']))}.</p>
+{g4}
+<div class='wrap'><table>{tete}{''.join(_fiche(g) for g in raref)}</table></div>
+<h2>Avec la vue « à vérifier » (M-20, M-24)</h2>
+<p>{s['liens_source_a_verifier']:,} liens viennent de cadres de la vue « à vérifier ». Corrigés avec tout le catalogue,
+les statuts deviennent : {E(str(s['statuts_avec_a_verifier']))} (sans eux : {E(str(dict(st)))}).</p>
 <h2>Liens confirmés et au-dessus du hasard</h2>
 <div class='wrap'><table>{tete}{''.join(_fiche(g) for g in forts)}</table></div>
 <h2>Liens observés (non distincts du hasard), du plus petit p au plus grand</h2>

@@ -90,22 +90,27 @@ def _g(x: np.ndarray, y: np.ndarray, nx: int, ny: int) -> float:
     return float(2 * (t[m] * np.log(t[m] / e[m])).sum())
 
 
+def _combis(x: np.ndarray, y: np.ndarray, ny: int) -> int:
+    return len(np.unique(x * ny + y))
+
+
 def test_lien(x: np.ndarray, y: np.ndarray, strates: np.ndarray | None, n_perm: int, rng) -> dict:
-    """G observé et valeur p par permutation des remplissages de y (dans les strates si elles sont données)."""
+    """G observé et valeur p par permutation des remplissages de y (dans les strates si elles sont données) ; et la
+    raréfaction (M-24) : part des tirages qui écrivent aussi peu de combinaisons, ou moins, que le texte."""
     nx, ny = int(x.max()) + 1, int(y.max()) + 1
-    obs = _g(x, y, nx, ny)
-    ge = 0
-    if strates is None:
-        for _ in range(n_perm):
-            ge += _g(x, rng.permutation(y), nx, ny) >= obs - 1e-9
-    else:
-        base = np.lexsort((np.arange(len(y)), strates))
-        for _ in range(n_perm):
-            perm = np.lexsort((rng.random(len(y)), strates))
+    obs, oc = _g(x, y, nx, ny), _combis(x, y, ny)
+    ge = le = 0
+    base = None if strates is None else np.lexsort((np.arange(len(y)), strates))
+    for _ in range(n_perm):
+        if strates is None:
+            y2 = rng.permutation(y)
+        else:
             y2 = np.empty_like(y)
-            y2[base] = y[perm]
-            ge += _g(x, y2, nx, ny) >= obs - 1e-9
-    return {"g": obs, "p": (ge + 1) / (n_perm + 1)}
+            y2[base] = y[np.lexsort((rng.random(len(y)), strates))]
+        ge += _g(x, y2, nx, ny) >= obs - 1e-9
+        le += _combis(x, y2, ny) <= oc
+    return {"g": obs, "p": (ge + 1) / (n_perm + 1), "p_raref": (le + 1) / (n_perm + 1),
+            "coins_manquants": len(np.unique(x)) * len(np.unique(y)) - oc}
 
 
 def _bh(ps: list[float]) -> list[float]:
@@ -163,6 +168,13 @@ class Regle:
     suivent: list[str] = field(default_factory=list)       # références des lignes qui suivent la combinaison
     exceptions: list[str] = field(default_factory=list)    # x porte a, y ne porte pas b
     construction: bool = False   # lien avec la rime forcé : la case porte le dernier mot du verset (M-23)
+    source: str = "variation"    # cadre venu de la vue « variation » / lot 2 bis, ou de la vue « à vérifier » (M-24)
+    statut_avec: str = "pas assez de cas"     # statut quand la correction porte aussi sur les cadres « à vérifier »
+    coins_manquants: int | None = None        # combinaisons possibles jamais écrites (moitié A)
+    p_raref_a: float | None = None
+    q_raref_a: float | None = None
+    p_raref_b: float | None = None
+    statut_raref: str = "pas assez de cas"
 
 
 @dataclass
@@ -274,19 +286,23 @@ def cadres_des_fleches(r: Recensement, fiches, params: dict) -> list[tuple[Cadre
     return [(cad, chercher_cadre(formes, idx, cad)) for cad in vus]
 
 
-def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None) -> Etage3:
+def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_av=None) -> Etage3:
     """`fiches` : la vue « variation » ; ses paires à une zone donnent les cadres des flèches (M-23), ajoutés aux
-    cadres du lot 2 bis."""
+    cadres du lot 2 bis. `fiches_av` : la vue « à vérifier » ; ses cadres sont marqués « à vérifier » (M-24)."""
     pr = params["regles"]
     a_set, b_set = moities(params)
     occ = occurrences(units, r)
     rime = rimes(units)
     rng = np.random.default_rng(pr["moitie_graine"])
     lignes_par_cadre, cases, regles = {}, [], []
-    tous = [(ct.cadre, ct.textes) for ct in e.cadres]
-    deja = {c for c, _ in tous}
-    tous += [(c, tx) for c, tx in (cadres_des_fleches(r, fiches, params) if fiches else []) if c not in deja]
-    for cad, textes in tous:
+    tous = [(ct.cadre, ct.textes, "variation") for ct in e.cadres]
+    deja = {c for c, _, _ in tous}
+    for fs, src in ((fiches, "variation"), (fiches_av, "à vérifier")):
+        for c, tx in (cadres_des_fleches(r, fs, params) if fs else []):
+            if c not in deja:
+                deja.add(c)
+                tous.append((c, tx, src))
+    for cad, textes, source in tous:
         nom_cadre = str(cad)
         if nom_cadre in lignes_par_cadre:
             continue
@@ -307,15 +323,16 @@ def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None) -> Etage
             tout = lignes_du_lien(lignes, x, y)
             la = [l for l in tout if l.sourate in a_set]
             lb = [l for l in tout if l.sourate in b_set]
-            g = Regle(nom_cadre, x, y, len(la), len(lb))
+            g = Regle(nom_cadre, x, y, len(la), len(lb), source=source)
             xa, ya = [_valeur(l, x) for l in la], [_valeur(l, y) for l in la]
             if len(la) >= pr["lignes_min"] and len(set(xa)) >= 2 and len(set(ya)) >= 2:
                 ix, _ = _code(xa)
                 iy, _ = _code(ya)
                 t = test_lien(ix, iy, None, pr["permutations"], rng)
-                if t["p"] <= 2 / (pr["permutations"] + 1):                  # plancher : refait plus finement (M-23)
+                if min(t["p"], t["p_raref"]) <= 2 / (pr["permutations"] + 1):   # plancher : refait plus finement (M-23)
                     t = test_lien(ix, iy, None, pr["permutations_fines"], rng)
                 g.g_a, g.p_a = t["g"], t["p"]
+                g.p_raref_a, g.coins_manquants = t["p_raref"], t["coins_manquants"]
                 st = np.array([l.sourate for l in la])
                 if any(c >= 2 for c in collections.Counter(st.tolist()).values()):
                     ps = test_lien(ix, iy, st, pr["permutations"], rng)["p"]
@@ -340,17 +357,37 @@ def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None) -> Etage
                 g.construction = all(l.cloture == "fin de verset" and x in ("après", "fin") and
                                      (a_ == "$" or a_ == r.textes[l.texte].forms[-1]) for l in suivent)
             regles.append(g)
-    testees = [g for g in regles if g.p_a is not None]
-    for g, q in zip(testees, _bh([g.p_a for g in testees])):
-        g.q_a = q
-        if q <= pr["fdr"]:
-            g.statut = "au-dessus du hasard"
+    def test_b(g):
+        if g.p_b is None and g.p_raref_b is None:
             lb = [l for l in lignes_du_lien(lignes_par_cadre[g.cadre], g.x, g.y) if l.sourate in b_set]
             xb, yb = [_valeur(l, g.x) for l in lb], [_valeur(l, g.y) for l in lb]
             if len(lb) >= pr["lignes_min"] and len(set(xb)) >= 2 and len(set(yb)) >= 2:
-                g.p_b = test_lien(_code(xb)[0], _code(yb)[0], None, pr["permutations"], rng)["p"]
-                if g.p_b <= pr["confirmation_p"] and _sur_represente(lb, g.x, g.y, g.combinaison):
-                    g.statut = "confirmé"
+                t = test_lien(_code(xb)[0], _code(yb)[0], None, pr["permutations"], rng)
+                g.p_b, g.p_raref_b = t["p"], t["p_raref"]
+
+    def statuer(regs, cle_p, champ, cle_q=None, raref=False):
+        testees = [g for g in regs if getattr(g, cle_p) is not None]
+        for g, q in zip(testees, _bh([getattr(g, cle_p) for g in testees])):
+            if cle_q:
+                setattr(g, cle_q, q)
+            st = "observé"
+            if q <= pr["fdr"]:
+                st = "au-dessus du hasard"
+                test_b(g)
+                pb = g.p_raref_b if raref else g.p_b
+                if pb is not None and pb <= pr["confirmation_p"]:
+                    lb = [l for l in lignes_du_lien(lignes_par_cadre[g.cadre], g.x, g.y) if l.sourate in b_set]
+                    if raref or _sur_represente(lb, g.x, g.y, g.combinaison):
+                        st = "confirmé"
+            setattr(g, champ, st)
+
+    sans = [g for g in regles if g.source == "variation"]
+    statuer(sans, "p_a", "statut", "q_a")                                  # liens, sans la vue « à vérifier »
+    statuer(sans, "p_raref_a", "statut_raref", "q_raref_a", raref=True)     # coins manquants (M-24)
+    statuer(regles, "p_a", "statut_avec")                                   # liens, avec la vue « à vérifier »
+    for g in regles:
+        if g.source != "variation":
+            g.statut = g.statut_raref = "source à vérifier"
     return Etage3(a_set, lignes_par_cadre, cases, regles)
 
 
@@ -367,6 +404,9 @@ def resume(t: Etage3, params: dict) -> dict:
             "liberte_moyenne": round(sum(c.liberte for c in pdc) / len(pdc), 3) if pdc else 0,
             "remplissages_uniques": uniques, "liens": len(t.regles), "statuts": dict(st),
             "par_construction": sum(g.construction for g in forts), "forts_hors_construction": dict(hors_construction),
+            "statuts_rarefaction": dict(collections.Counter(g.statut_raref for g in t.regles)),
+            "statuts_avec_a_verifier": dict(collections.Counter(g.statut_avec for g in t.regles)),
+            "liens_source_a_verifier": sum(g.source != "variation" for g in t.regles),
             "tiennent_dans_la_sourate": solides,
             "liens_contexte": dict(collections.Counter(f"{g.y} | {g.statut}" for g in t.regles if g.y in CONTEXTES))}
 
@@ -386,4 +426,7 @@ def table_regles(t: Etage3) -> "pd.DataFrame":
                           "p_A_dans_la_sourate": r3(g.p_a_sourate), "p_B": r3(g.p_b),
                           "quand_x": g.combinaison[0] if g.combinaison else "", "y": g.combinaison[1] if g.combinaison else "",
                           "suivent": len(g.suivent), "exceptions": len(g.exceptions), "par_construction": g.construction,
+                          "source": g.source, "statut_avec_a_verifier": g.statut_avec,
+                          "coins_manquants_A": g.coins_manquants, "p_rarefaction_A": r3(g.p_raref_a),
+                          "q_rarefaction_A": r3(g.q_raref_a), "p_rarefaction_B": r3(g.p_raref_b), "statut_rarefaction": g.statut_raref,
                           "refs_suivent": " ".join(g.suivent), "refs_exceptions": " ".join(g.exceptions)} for g in t.regles])

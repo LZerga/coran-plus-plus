@@ -999,3 +999,30 @@ L'auteur demande de continuer (« Oui, continue »).
    liste de la moitié A avant le calcul des règles.
 4. **Marques « la grammaire décide » (M-12)** : elles demandent de choisir quelles informations de l'annotation disent
    que la langue impose l'option ; ce choix revient à l'auteur (question à part, rien n'est codé ici).
+
+**Mesure préalable (point 3)** : les deux listes diffèrent de 19 % de leurs mots (segments 472 / 388), mais surtout
+par des mots sans racine absents de la moitié A ; or « sans racine » vient de l'annotation, pas d'un seuil appris. Sur
+la seule partie apprise (mots à racine présents dans 2 % des textes), l'écart est de 4 mots sur 11 à 13 (segments :
+`رَبّكَ` sort ; `كَفَرُوا`, `ٱلنَّاس`, `ٱلْكِتَٰب` entrent) et de 5 pour les versets : il n'est pas négligeable. Application :
+le lot 3 a sa **porte de travail** : mots sans racine (annotation, tout le Coran) + mots présents dans 2 % des textes
+**de la moitié A** ; vue « variation », vue « à vérifier », groupes et cadres du lot 3 sont refaits sur cette porte. Les
+pages des lots 1 bis et 2 bis gardent la liste de tout le Coran (description).
+
+**Résultats M-24** (porte de travail sur la moitié A ; pages `regles_*.html` ; tables `regles_*.csv` ; 51 tests verts ;
+statut ملاحظ) :
+
+| | segments | versets |
+|---|---|---|
+| cadres / lignes / points de choix | 1 897 / 9 525 / 3 553 | 642 / 2 653 / 1 243 |
+| liens sans la vue « à vérifier » : confirmés / au-dessus du hasard | 16 / 14 (hors construction : 14 / 11) | 10 / 5 (8 / 3) |
+| coins manquants : confirmés / au-dessus du hasard | 13 / 11 | 11 / 4 |
+| liens venus de cadres « à vérifier » | 846 | 51 |
+| liens avec la vue « à vérifier » : confirmés / au-dessus du hasard | 24 / 25 | 13 / 8 |
+
+- Avec la porte de travail (mots fréquents appris sur la moitié A), les liens confirmés sont les mêmes qu'en M-23 :
+  le choix de la liste ne change pas les résultats forts.
+- Les coins manquants confirmés tombent surtout dans les mêmes tables que les liens confirmés (`و لَا هُم`,
+  `ٱلْبَلَٰغ ٱلْمُبِين`, `يُضْلِل … فَمَا`, `… فِى ٱلْأَرْض`) : un lien fort laisse des combinaisons vides. La raréfaction ne
+  trouve pas, à cette échelle, de familles de coins manquants que le lien G n'aurait pas vues.
+- La vue « à vérifier » ajoute 8 liens confirmés (segments) ; ils sont marqués « source : à vérifier » dans la table.
+- **Reste du lot 3** : les marques « la grammaire décide » (M-12), dont le choix revient à l'auteur (A_TRANCHER).
