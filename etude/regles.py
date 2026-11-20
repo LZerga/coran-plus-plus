@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from . import corpus as C
 from . import pairs as P
 from . import variations as V
 from .groupes import Cadre, Etage2, chercher_cadre, index_formes
@@ -175,6 +176,7 @@ class Regle:
     q_raref_a: float | None = None
     p_raref_b: float | None = None
     statut_raref: str = "pas assez de cas"
+    grammaire: bool = False      # « la grammaire décide » (M-12, M-25) : marque, pas filtre
 
 
 @dataclass
@@ -229,6 +231,35 @@ def _valeur(l: Ligne, nom: str) -> str:
     if nom == "rime":
         return l.rime
     return l.cases[nom]
+
+
+GRAMMAIRE = ("NOM", "ACC", "GEN", "MOOD:IND", "MOOD:SUBJ", "MOOD:JUS")
+
+
+def infos_grammaire(units) -> dict[str, set[tuple[str, str]]]:
+    """Pour chaque forme : ses couples (base, cas ou mode du radical), lus par `stem_feats` (Q59)."""
+    out = collections.defaultdict(set)
+    for f, b, a in zip(units["form"], units["base"], units["ann_feats"].fillna("")):
+        for x in C.stem_feats(a):
+            if x in GRAMMAIRE:
+                out[f].add((b, x))
+    return out
+
+
+def variantes_grammaticales(r1: str, r2: str, info) -> bool:
+    """Deux remplissages ne diffèrent que par un mot, de même base et de cas ou de mode différents (M-25)."""
+    m1, m2 = r1.split(), r2.split()
+    if len(m1) != len(m2) or r1 == r2:
+        return False
+    diff = [(a, b) for a, b in zip(m1, m2) if a != b]
+    if len(diff) != 1:
+        return False
+    a, b = diff[0]
+    commun = next((k for k, (u, v) in enumerate(zip(a, b)) if u != v), min(len(a), len(b)))
+    if commun < max(len(a), len(b)) - 2:              # seule la fin du mot change (la terminaison, M-25)
+        return False
+    ia, ib = info.get(a, set()), info.get(b, set())
+    return any(ba == bb and ga != gb for ba, ga in ia for bb, gb in ib)
 
 
 def lignes_du_lien(lignes: list[Ligne], x: str, y: str) -> list[Ligne]:
@@ -293,6 +324,7 @@ def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_a
     a_set, b_set = moities(params)
     occ = occurrences(units, r)
     rime = rimes(units)
+    info = infos_grammaire(units)
     rng = np.random.default_rng(pr["moitie_graine"])
     lignes_par_cadre, cases, regles = {}, [], []
     tous = [(ct.cadre, ct.textes, "variation") for ct in e.cadres]
@@ -351,6 +383,12 @@ def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_a
                     (g.suivent if _valeur(l, y) == b_ else g.exceptions).append(l.ref)
                     if _valeur(l, y) == b_:
                         suivent.append(l)
+            for case, v in ((x, a_), (y, b_)):          # M-25 : la combinaison touche-t-elle une variante grammaticale ?
+                if case in CONTEXTES:
+                    continue
+                autres = {_valeur(l, case) for l in tout}
+                if any(variantes_grammaticales(v, w, info) for w in autres):
+                    g.grammaire = True
             if y == "rime" and suivent:
                 # la rime est la dernière lettre du verset ; si la case porte ce dernier mot (« $ » : le cadre finit le
                 # texte ; ou la case est le dernier mot du texte) et que le segment finit le verset, le lien est forcé
@@ -404,6 +442,8 @@ def resume(t: Etage3, params: dict) -> dict:
             "liberte_moyenne": round(sum(c.liberte for c in pdc) / len(pdc), 3) if pdc else 0,
             "remplissages_uniques": uniques, "liens": len(t.regles), "statuts": dict(st),
             "par_construction": sum(g.construction for g in forts), "forts_hors_construction": dict(hors_construction),
+            "grammaire_decide": dict(collections.Counter(g.statut for g in t.regles if g.grammaire)),
+            "forts_sans_grammaire": dict(collections.Counter(g.statut for g in forts if not g.grammaire)),
             "statuts_rarefaction": dict(collections.Counter(g.statut_raref for g in t.regles)),
             "statuts_avec_a_verifier": dict(collections.Counter(g.statut_avec for g in t.regles)),
             "liens_source_a_verifier": sum(g.source != "variation" for g in t.regles),
@@ -426,7 +466,7 @@ def table_regles(t: Etage3) -> "pd.DataFrame":
                           "p_A_dans_la_sourate": r3(g.p_a_sourate), "p_B": r3(g.p_b),
                           "quand_x": g.combinaison[0] if g.combinaison else "", "y": g.combinaison[1] if g.combinaison else "",
                           "suivent": len(g.suivent), "exceptions": len(g.exceptions), "par_construction": g.construction,
-                          "source": g.source, "statut_avec_a_verifier": g.statut_avec,
+                          "source": g.source, "la_grammaire_decide": g.grammaire, "statut_avec_a_verifier": g.statut_avec,
                           "coins_manquants_A": g.coins_manquants, "p_rarefaction_A": r3(g.p_raref_a),
                           "q_rarefaction_A": r3(g.q_raref_a), "p_rarefaction_B": r3(g.p_raref_b), "statut_rarefaction": g.statut_raref,
                           "refs_suivent": " ".join(g.suivent), "refs_exceptions": " ".join(g.exceptions)} for g in t.regles])

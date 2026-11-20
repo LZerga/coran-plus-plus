@@ -43,6 +43,15 @@ def test_apres_et_fin():
     assert len(RG.lignes_du_lien(L, "après", "clôture")) == 3
 
 
+def test_variantes_grammaticales():
+    info = {"qa": {("q", "NOM")}, "qab": {("q", "ACC")}, "r": {("r", "ACC")}, "Lqa": {("q", "ACC")}}
+    assert RG.variantes_grammaticales("x qa", "x qab", info)
+    assert not RG.variantes_grammaticales("x qa", "x Lqa", info)        # l'article, pas la terminaison
+    assert not RG.variantes_grammaticales("x qa", "x r", info)          # base différente
+    assert not RG.variantes_grammaticales("qa x", "qab y", info)        # deux mots différents
+    assert not RG.variantes_grammaticales("qa", "qa", info)
+
+
 def test_liberte():
     assert RG.liberte(["a"] * 6) == 0
     assert RG.liberte(["a", "b"] * 3) == pytest.approx(1.0)
@@ -85,6 +94,7 @@ def test_statuts_et_rien_efface(lot3):
         assert x.statut != "confirmé" or (x.q_a is not None and x.q_a <= PARAMS["regles"]["fdr"])
     assert len(t.cases) >= len({c.cadre for c in t.cases})
     assert all(x.y == "rime" for x in t.regles if x.construction)      # seule la rime peut être forcée (M-23)
+    assert any(x.grammaire for x in t.regles)                           # M-25 : des liens portent la marque
 
 
 def test_exemple_du_document_point_de_choix(lot3):

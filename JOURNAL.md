@@ -1036,3 +1036,19 @@ ces deux mots ont la même base et des cas ou modes différents (`قَدِير` 
 décide » si le remplissage de sa combinaison (case x ou case y) forme une variante grammaticale avec un autre
 remplissage de la même case dans le cadre. La marque s'affiche à côté du lien ; rien n'est retiré ; les comptes sont
 donnés avec et sans les liens marqués (règle 4 : c'est une information, pas une catégorie de l'analyse).
+
+**Précision avant les résultats (M-25)** : un premier calcul marque aussi `ٱلْمُبِين` / `مُبِين` : la base ne garde pas
+l'article, et les deux mots ont des cas différents. Or la décision vise la seule **terminaison** grammaticale. Ajout :
+les deux mots doivent être identiques sauf à la fin (au plus deux caractères en fin de mot : `قَدِير` / `قَدِيرا`,
+`يَنظُرُون` / `يَنظُرُوا`). Premier calcul, pour mémoire : segments 184 liens marqués (dont 2 forts), versets 66 (3 forts).
+
+**Résultats M-25** (pages `regles_*.html`, colonne `la_grammaire_decide` des tables `regles_*.csv` ; statut ملاحظ) :
+- Segments : 67 liens marqués (dont 1 au-dessus du hasard, aucun confirmé) ; les 16 liens confirmés et 13 des 14 liens
+  au-dessus du hasard ne portent pas la marque.
+- Versets : 23 liens marqués, dont 2 confirmés ; sans la marque : 8 confirmés, 5 au-dessus du hasard.
+- Exemples de variantes reconnues : `عَظِيم` / `عَظِيما`, `شَهِيد` / `شَهِيدا`, `يَرَوْن` / `يَرَوْا`.
+- Constat : les régularités fortes trouvées par le lot 3 ne sont presque jamais des alternances que la grammaire
+  impose ; elles portent sur des mots différents (`يَحْزَنُون`, `ٱلْمُبِين`, `فَمَا`, `مَا`).
+
+**Lot 3 terminé** (M-21 à M-25). Reste : lot 4 (cadres courts, niveau C), lot 5 (catalogue, changements liés,
+tradition si l'auteur le souhaite), validation humaine (100 paires à l'aveugle).
