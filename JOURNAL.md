@@ -1237,3 +1237,18 @@ autre) ; S(a, b) = nombre de paires de textes distinctes où a et b se remplacen
 sourate, M-04) ; attendu par permutation (les mots remplaçants échangés entre les flèches, chaque mot gardant sa
 fréquence ; graine 20261113, 999 tirages) ; chercher sur A, confirmer sur B, comme ailleurs. Les pages et la table de
 ce premier calcul portent la mention « artefact, à refaire ».
+
+### M-30 bis — Classes de substitution, chaque remplacement compté une fois (2026-11-20, protocole fixé avant calcul)
+**Décision de l'auteur** : refaire (« Oui, refaire »).
+**Protocole** :
+1. **Remplacements** : les flèches de la vue « variation » (porte de travail du lot 3, M-24) qui n'ont qu'une zone faite
+   d'un seul mot remplacé par un seul mot (une opération O2) ; un remplacement = une paire de textes et ses deux mots.
+2. **Moitiés** : un remplacement compte dans A si ses deux textes ont une occurrence dans les sourates de A ; dans B si
+   ses deux textes en ont une dans B **et** si cette paire de textes n'a pas déjà compté dans A (la confirmation ne
+   réutilise jamais une paire de textes de A).
+3. **S(a, b)** : nombre de paires de textes distinctes où a et b se remplacent. **Attendu** : les mots des remplacements
+   sont rebattus (chaque mot garde son nombre de remplacements) et réappariés, 999 tirages, graine 20261113 ; valeur
+   p = part des tirages avec un S au moins aussi grand. Couples testés : S ≥ 2 dans A ; correction de
+   Benjamini-Hochberg (5 %).
+4. **Statuts** : « au-dessus du hasard » (A) ; « confirmé » si, dans B, S ≥ 1 et p ≤ 0,05 ; « observé » ; « pas assez de
+   cas » (S < 2 dans A). **Classes** : parties reliées des couples confirmés (et, à part, au-dessus du hasard).
