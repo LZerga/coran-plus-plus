@@ -1026,3 +1026,13 @@ statut ملاحظ) :
   trouve pas, à cette échelle, de familles de coins manquants que le lien G n'aurait pas vues.
 - La vue « à vérifier » ajoute 8 liens confirmés (segments) ; ils sont marqués « source : à vérifier » dans la table.
 - **Reste du lot 3** : les marques « la grammaire décide » (M-12), dont le choix revient à l'auteur (A_TRANCHER).
+
+### M-25 — Marques « la grammaire décide » (M-12) (2026-11-20, protocole fixé avant calcul)
+**Décision de l'auteur (2026-11-20)** : la proposition est adoptée.
+**Protocole** : pour chaque forme du Coran, l'annotation donne sa base et le cas (NOM, ACC, GEN) ou le mode (MOOD:IND,
+SUBJ, JUS) de son radical, lus par `corpus.stem_feats` (jamais sur `ann_feats` entier, Q59). Deux remplissages d'une
+même case sont des **variantes grammaticales** s'ils ont le même nombre de mots et ne diffèrent que par un mot, et si
+ces deux mots ont la même base et des cas ou modes différents (`قَدِير` / `قَدِيرا`). Un lien est marqué « la grammaire
+décide » si le remplissage de sa combinaison (case x ou case y) forme une variante grammaticale avec un autre
+remplissage de la même case dans le cadre. La marque s'affiche à côté du lien ; rien n'est retiré ; les comptes sont
+donnés avec et sans les liens marqués (règle 4 : c'est une information, pas une catégorie de l'analyse).
