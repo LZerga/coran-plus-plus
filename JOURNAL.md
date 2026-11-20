@@ -1202,3 +1202,22 @@ verts, dont 3 nouveaux ; statut ملاحظ) :
   exclus par un lien sont rares (193 lignes) ; (4) la surgénération est faible pour la plupart des cadres (médiane :
   toutes les combinaisons permises sont écrites), parce que peu de cadres ont des liens et peu de mots par case.
 - Lecture (règle 5) : ces chiffres décrivent ce que nos règles devinent ; ils ne disent pas pourquoi le texte choisit.
+
+### M-30 — Étape 6 : les classes de substitution (2026-11-20, protocole fixé avant calcul)
+L'auteur demande l'étape 6 (« Oui, étape 6 »). Les classes sont faites **à partir du texte seul** ; la comparaison avec
+les étiquettes du corpus (nom, verbe, adjectif…) fait entrer des catégories de grammaire (règle 4) : elle n'est pas
+faite, elle attend l'accord de l'auteur (A_TRANCHER).
+**Protocole, fixé avant le calcul** (cadres des lots 3 et 4, sans la vue « à vérifier ») :
+1. **Places** : une place est une case d'un cadre (lot, cadre, case). Un mot occupe une place s'il est le remplissage
+   d'un seul mot de cette case dans au moins une ligne (les remplissages de plusieurs mots, Ø, ^ et $ sont laissés
+   de côté). Les places sont faites séparément sur la moitié A et sur la moitié B des sourates.
+2. **Couples** : deux mots se remplacent s'ils occupent les mêmes places. Pour chaque couple, S = nombre de places
+   partagées. Attendu selon les fréquences : chaque mot a une chance d'occuper une place qui dépend de sa fréquence
+   (places occupées) et de la taille de la place (mots distincts qu'elle reçoit) ; E = Σ sur les places de
+   p(a)·p(b), avec p(a) = 1 − exp(−fₐ·nₛ/N) (fₐ : places occupées par a ; nₛ : mots de la place ; N : total des
+   occupations) ; valeur p de Poisson P(X ≥ S). Couples testés : S ≥ 2 dans A. Correction de Benjamini-Hochberg sur
+   tous les couples testés (5 %).
+3. **Statuts** (M-22) : « au-dessus du hasard » sur A ; « confirmé » si, dans B, S > E et p ≤ 0,05 ; sinon « observé » ;
+   S < 2 : « pas assez de cas ». Rien n'est retiré.
+4. **Classes** : les parties reliées du graphe des couples confirmés (et, à part, de ceux au-dessus du hasard). Pour
+   chaque classe : ses mots, et des exemples de cadres où ils se remplacent.
