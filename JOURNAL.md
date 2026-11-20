@@ -1116,3 +1116,19 @@ Liens forts (confirmés ou au-dessus du hasard) **sans** la marque, après élar
   `و …1 ٱللَّه` avec `كَان` → ا (29 / 0) ; `و مَن` … `عَظِيما` → ا.
 - Les liens avec une rime en ر ou م (`قَدِير`, `رَحِيم`) restent marqués par M-25 quand leur case porte aussi la
   variante en ا (`قَدِيرا`, `رَحِيما`).
+
+### M-28 — Lot 5 : le catalogue, les changements liés, les invariants (2026-11-20, protocole fixé avant calcul)
+L'auteur demande le lot 5 (« Oui, lot 5 »). La confrontation avec la tradition (الإسكافي، الكرماني، ابن الزبير) n'est pas
+faite ici : dans la v2, l'auteur avait fait retirer cette comparaison ; elle attend sa décision (A_TRANCHER).
+**Protocole, fixé avant le calcul** (rien n'est recalculé : le lot 5 réunit les résultats des lots 3 et 4) :
+1. **Catalogue** : une fiche par cadre qui porte au moins un lien confirmé ou au-dessus du hasard (lots 3 et 4, sans la
+   vue « à vérifier » ; les cadres « à vérifier » sont listés à part). La fiche donne : le cadre, son lot, ses lignes,
+   ses points de choix (liberté, remplissages les plus fréquents), ses liens forts (combinaison, lignes qui la
+   suivent, exceptions avec références, statut, « tient dans la sourate »), ses coins manquants, et les marques
+   (« par construction », « la grammaire décide »). Ordre : confirmés d'abord, puis par nombre de lignes.
+2. **Changements liés** : un lien entre deux cases (pas avec la clôture ou la rime) confirmé ou au-dessus du hasard.
+   **Changements indépendants** : deux cases testées, non distinctes du hasard, avec au moins 16 lignes dans chaque
+   moitié (un test qui avait de quoi conclure). Les autres : « on ne sait pas ».
+3. **Invariants** : une case d'un cadre qui porte toujours le même remplissage sur au moins 4 lignes (`lignes_min`) :
+   le texte ne varie pas là où il pourrait (« le cadre continue »). Description, sans test.
+Une page par découpage et une table ; aucune interprétation (règle 5).
