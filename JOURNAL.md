@@ -1052,3 +1052,19 @@ les deux mots doivent être identiques sauf à la fin (au plus deux caractères 
 
 **Lot 3 terminé** (M-21 à M-25). Reste : lot 4 (cadres courts, niveau C), lot 5 (catalogue, changements liés,
 tradition si l'auteur le souhaite), validation humaine (100 paires à l'aveugle).
+
+### M-26 — Lot 4 : les cadres courts (2026-11-20, protocole fixé avant calcul)
+L'auteur demande le lot 4 (« Oui, lot 4 »). Les textes de 3 mots ou moins (niveau C, M-03) ne passent par aucune
+porte (le plus court texte doit avoir 4 mots) ; leurs variations sont étudiées par des **cadres courts** : deux formes
+fixes, dans l'ordre, avec leur écart.
+**Protocole, fixé avant le calcul** :
+1. **Sources** : (a) les cadres de 2 formes que donnent les noyaux du lot 2 bis ; (b) les paires de textes courts (2 ou 3
+   mots chacun) qui n'ont qu'une zone de changement et au moins 2 mots identiques : leurs mots identiques forment le
+   cadre, la zone devient une case (comme les flèches, M-23). Chaque cadre est cherché dans tout le Coran.
+2. **Répétition contre le hasard** : nombre de textes qui portent le cadre, réel contre texte aux mots mélangés entre
+   les textes (graine 20261113, 10 tirages) ; statut du cadre : « au-dessus du hasard » si le réel dépasse le
+   maximum des tirages, sinon « non distinct du hasard ». Rien n'est retiré (M-22) : les deux sortes sont analysées.
+3. **Points de choix et liens** : la même analyse qu'au lot 3 (cases, liberté, liens avec la clôture et la rime, coins
+   manquants, marque « la grammaire décide », « par construction »), moitié A pour chercher, moitié B pour confirmer,
+   correction sur le seul catalogue du lot 4 ; la porte de travail du lot 3 (mots fréquents appris sur la moitié A)
+   n'intervient pas ici (aucune porte).
