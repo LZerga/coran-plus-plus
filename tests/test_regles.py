@@ -105,3 +105,14 @@ def test_exemple_du_document_point_de_choix(lot3):
     a, b = r.textes[k["13:3"]].forms[3], r.textes[k["16:11"]].forms[3]
     assert any(c.point_de_choix and {a, b} <= set(c.remplissages) for c in t.cases
                if {k["13:3"], k["16:11"]} <= set(c.textes))
+
+
+def test_lot4_cadres_courts(lot3):
+    """M-26 : des cadres de 2 formes, cherchés dans tout le Coran, avec leur hasard de répétition ; rien n'est retiré."""
+    from etude import corpus as C
+    r, e, _ = lot3
+    t4 = RG.etage4(C.load(), r, e, PARAMS)
+    assert t4.cadres and all(len(c.cadre.formes) == 2 for c in t4.cadres)
+    assert all(c.hasard is not None for c in t4.cadres)
+    assert set(t4.statut_cadre.values()) <= {"au-dessus du hasard", "non distinct du hasard"}
+    assert {str(c.cadre) for c in t4.cadres} <= set(t4.analyse.lignes)          # tous analysés, même ceux du hasard

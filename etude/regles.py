@@ -97,19 +97,36 @@ def _combis(x: np.ndarray, y: np.ndarray, ny: int) -> int:
 
 def test_lien(x: np.ndarray, y: np.ndarray, strates: np.ndarray | None, n_perm: int, rng) -> dict:
     """G observé et valeur p par permutation des remplissages de y (dans les strates si elles sont données) ; et la
-    raréfaction (M-24) : part des tirages qui écrivent aussi peu de combinaisons, ou moins, que le texte."""
+    raréfaction (M-24) : part des tirages qui écrivent aussi peu de combinaisons, ou moins, que le texte.
+    Les tirages sont faits par paquets : une permutation garde les marges de la table, donc les effectifs attendus
+    sont les mêmes pour tous les tirages (calcul identique, plus rapide)."""
     nx, ny = int(x.max()) + 1, int(y.max()) + 1
+    n = len(y)
     obs, oc = _g(x, y, nx, ny), _combis(x, y, ny)
+    rx = np.bincount(x, minlength=nx).astype(float)
+    cy = np.bincount(y, minlength=ny).astype(float)
+    attendu = (rx[:, None] * cy[None, :] / n).ravel()
+    lot = max(1, min(2000, 2_000_000 // n))
+    base = None if strates is None else np.lexsort((np.arange(n), strates))
     ge = le = 0
-    base = None if strates is None else np.lexsort((np.arange(len(y)), strates))
-    for _ in range(n_perm):
+    fait = 0
+    while fait < n_perm:
+        k = min(lot, n_perm - fait)
+        r_ = rng.random((k, n))
         if strates is None:
-            y2 = rng.permutation(y)
+            y2 = y[np.argsort(r_, axis=1)]
         else:
-            y2 = np.empty_like(y)
-            y2[base] = y[np.lexsort((rng.random(len(y)), strates))]
-        ge += _g(x, y2, nx, ny) >= obs - 1e-9
-        le += _combis(x, y2, ny) <= oc
+            perm = np.lexsort((r_, np.broadcast_to(strates, (k, n))), axis=-1)
+            y2 = np.empty((k, n), dtype=y.dtype)
+            y2[:, base] = y[perm]
+        # seules les combinaisons écrites comptent : G = 2 Σ c ln(c / attendu) sur les cases non vides
+        codes = (x[None, :] * ny + y2) + (np.arange(k)[:, None] * (nx * ny))
+        u, c = np.unique(codes.ravel(), return_counts=True)
+        ligne, case = u // (nx * ny), u % (nx * ny)
+        g = 2 * np.bincount(ligne, weights=c * np.log(c / attendu[case]), minlength=k)
+        ge += int((g >= obs - 1e-9).sum())
+        le += int((np.bincount(ligne, minlength=k) <= oc).sum())
+        fait += k
     return {"g": obs, "p": (ge + 1) / (n_perm + 1), "p_raref": (le + 1) / (n_perm + 1),
             "coins_manquants": len(np.unique(x)) * len(np.unique(y)) - oc}
 
@@ -320,13 +337,6 @@ def cadres_des_fleches(r: Recensement, fiches, params: dict) -> list[tuple[Cadre
 def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_av=None) -> Etage3:
     """`fiches` : la vue « variation » ; ses paires à une zone donnent les cadres des flèches (M-23), ajoutés aux
     cadres du lot 2 bis. `fiches_av` : la vue « à vérifier » ; ses cadres sont marqués « à vérifier » (M-24)."""
-    pr = params["regles"]
-    a_set, b_set = moities(params)
-    occ = occurrences(units, r)
-    rime = rimes(units)
-    info = infos_grammaire(units)
-    rng = np.random.default_rng(pr["moitie_graine"])
-    lignes_par_cadre, cases, regles = {}, [], []
     tous = [(ct.cadre, ct.textes, "variation") for ct in e.cadres]
     deja = {c for c, _, _ in tous}
     for fs, src in ((fiches, "variation"), (fiches_av, "à vérifier")):
@@ -334,6 +344,22 @@ def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_a
             if c not in deja:
                 deja.add(c)
                 tous.append((c, tx, src))
+    return analyser(units, r, tous, params)
+
+
+_CACHE: dict = {}
+
+
+def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], params: dict) -> Etage3:
+    """Le cœur des lots 3 et 4 : pour chaque (cadre, textes qui le portent, source), lignes, cases, liens, statuts."""
+    pr = params["regles"]
+    a_set, b_set = moities(params)
+    cle = (id(units), r.decoupage)
+    if cle not in _CACHE:                       # lus une fois par découpage (lots 3 et 4)
+        _CACHE[cle] = (occurrences(units, r), rimes(units), infos_grammaire(units))
+    occ, rime, info = _CACHE[cle]
+    rng = np.random.default_rng(pr["moitie_graine"])
+    lignes_par_cadre, cases, regles = {}, [], []
     for cad, textes, source in tous:
         nom_cadre = str(cad)
         if nom_cadre in lignes_par_cadre:
@@ -470,3 +496,59 @@ def table_regles(t: Etage3) -> "pd.DataFrame":
                           "coins_manquants_A": g.coins_manquants, "p_rarefaction_A": r3(g.p_raref_a),
                           "q_rarefaction_A": r3(g.q_raref_a), "p_rarefaction_B": r3(g.p_raref_b), "statut_rarefaction": g.statut_raref,
                           "refs_suivent": " ".join(g.suivent), "refs_exceptions": " ".join(g.exceptions)} for g in t.regles])
+
+
+# ---------------------------------------------------------------- lot 4 : les cadres courts (M-26)
+
+@dataclass
+class Etage4:
+    cadres: list            # CadreTrouve (groupes.py), avec leur hasard de répétition
+    statut_cadre: dict[str, str]
+    analyse: Etage3
+
+
+def cadres_courts(r: Recensement, e: Etage2) -> list[tuple[Cadre, str]]:
+    """Cadres de 2 formes : ceux des noyaux du lot 2 bis, et ceux des paires de textes courts (2 ou 3 mots) à une
+    seule zone avec au moins 2 mots identiques (M-26)."""
+    from . import portes as PO
+    out = {c: "noyaux" for c, _ in e.cadres_courts if len(c.formes) == 2}
+    courts = [k for k, t in enumerate(r.textes) if 2 <= len(t.forms) <= 3]
+    post = collections.defaultdict(list)
+    for k in courts:
+        for f in set(r.textes[k].forms):
+            post[f].append(k)
+    cand = set()
+    for ks in post.values():
+        for i in range(len(ks)):
+            for j in range(i + 1, len(ks)):
+                cand.add((min(ks[i], ks[j]), max(ks[i], ks[j])))
+    for i, j in sorted(cand):
+        A, B = r.textes[i].seg.els, r.textes[j].seg.els
+        if len(set(r.textes[i].forms) & set(r.textes[j].forms)) < 2:
+            continue
+        res = P.compare(A, B, None)
+        if not res.ops or len(PO.zones(res)) != 1:
+            continue
+        cad = cadre_de_fleche(A, B)
+        if cad and len(cad.formes) == 2 and cad not in out:
+            out[cad] = "textes courts"
+    return sorted(out.items(), key=lambda x: str(x[0]))
+
+
+def etage4(units, r: Recensement, e: Etage2, params: dict) -> Etage4:
+    from .groupes import CadreTrouve, hasard_cadres
+    formes = [t.forms for t in r.textes]
+    idx = index_formes(formes)
+    trouves = [CadreTrouve(c, [src], chercher_cadre(formes, idx, c), []) for c, src in cadres_courts(r, e)]
+    hasard_cadres(r, trouves, params)
+    statut = {str(c.cadre): "au-dessus du hasard" if len(c.textes) > c.hasard["max"] else "non distinct du hasard"
+              for c in trouves}
+    analyse = analyser(units, r, [(c.cadre, c.textes, "variation") for c in trouves], params)
+    return Etage4(trouves, statut, analyse)
+
+
+def resume4(t: Etage4, params: dict) -> dict:
+    st = collections.Counter(t.statut_cadre.values())
+    src = collections.Counter(c.noyaux[0] for c in t.cadres)
+    return {"cadres_courts": len(t.cadres), "sources": dict(src), "repetition": dict(st),
+            "textes": sum(len(c.textes) for c in t.cadres), **resume(t.analyse, params)}

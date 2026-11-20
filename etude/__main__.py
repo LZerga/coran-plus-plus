@@ -44,7 +44,7 @@ def main() -> None:
     units = C.load()
     rec, res, has, e2, res2 = {}, {}, {}, {}, {}
     por, has_p, res_p, crit = {}, {}, {}, {}
-    rese, res_r, t3, res3 = {}, {}, {}, {}
+    rese, res_r, t3, res3, t4, res4 = {}, {}, {}, {}, {}, {}
     versets = [[e.form for e in x.els] for x in V.load_segments(units, "aya")]
     for d in params["decoupages"]:
         print(f"recensement : {d} …", flush=True)
@@ -72,6 +72,9 @@ def main() -> None:
         var_a, av_a = PO.vue(por_a.fiches, "variation", params), PO.vue(por_a.fiches, "a_verifier", params)
         e2_a = G.etage2(rec[d], params, aretes=[(f.a, f.b) for f in var_a])
         t3[d] = RG.etage3(units, rec[d], e2_a, params, var_a, av_a)
+        print(f"cadres courts : {d} …", flush=True)
+        t4[d] = RG.etage4(units, rec[d], e2[d], params)                         # lot 4 (M-26)
+        res4[d] = RG.resume4(t4[d], params)
         res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])
     recouv = R.recouvrement(rec["souple"], rec["aya"])
@@ -79,7 +82,7 @@ def main() -> None:
         "date": datetime.date.today().isoformat(), "code": version_du_code(),
         "parametres": params, "parametres_empreinte": hashlib.sha256(texte_params.encode()).hexdigest()[:10],
         "tirages": params["hasard"]["tirages"], "sources": units.attrs.get("sources", {}),
-        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
+        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -101,8 +104,11 @@ def main() -> None:
         RG.table_cases(t3[d]).to_csv(tables / f"cases_{d}.csv", index=False, encoding="utf-8-sig")
         RG.table_regles(t3[d]).to_csv(tables / f"regles_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"regles_{d}.html").write_text(PRG.page_regles(r, t3[d], params), encoding="utf-8")
+        RG.table_cases(t4[d].analyse).to_csv(tables / f"cases_courts_{d}.csv", index=False, encoding="utf-8-sig")
+        RG.table_regles(t4[d].analyse).to_csv(tables / f"regles_courts_{d}.csv", index=False, encoding="utf-8-sig")
+        (SORTIES / f"cadres_courts_{d}.html").write_text(PRG.page_cadres_courts(r, t4[d], params), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
-    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
+    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"fait en {journal['secondes']} s → {SORTIES / 'index.html'}")
     if "--ouvrir" in sys.argv:

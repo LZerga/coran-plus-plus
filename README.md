@@ -30,7 +30,7 @@ règles du projet.
 | 2 | Groupes, noyaux, matrices, gabarits (A + B et A seul) ; cadres cherchés dans tout le Coran — sur l'ancien recensement, caduc | fait |
 | 2 bis | Groupes, cadres et réseau (flèches, axes, carrés) sur la vue « variation » ; noyaux pour l'affichage seulement (M-08, M-18) | fait |
 | 3 | Règles : points de choix, liberté, liens cherchés sur une moitié des sourates et confirmés sur l'autre (M-21 à M-23) | fait (M-23 à M-25, marques « la grammaire décide » comprises) |
-| 4 | Cadres courts (niveau C) dans tout le Coran | à faire |
+| 4 | Cadres courts (niveau C) dans tout le Coran : répétition contre le hasard, points de choix, liens (M-26) | fait |
 | 5 | Catalogue, invariants, changements liés ; confrontation avec la tradition | à faire |
 
 ## Recalculer et voir les pages

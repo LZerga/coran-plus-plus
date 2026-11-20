@@ -1068,3 +1068,29 @@ fixes, dans l'ordre, avec leur écart.
    manquants, marque « la grammaire décide », « par construction »), moitié A pour chercher, moitié B pour confirmer,
    correction sur le seul catalogue du lot 4 ; la porte de travail du lot 3 (mots fréquents appris sur la moitié A)
    n'intervient pas ici (aucune porte).
+
+**Résultats du lot 4** (pages `cadres_courts_*.html` ; tables `cases_courts_*.csv`, `regles_courts_*.csv` ; 53 tests
+verts, dont 1 nouveau ; statut ملاحظ) :
+
+| | segments | versets |
+|---|---|---|
+| cadres courts (noyaux / textes courts) | 195 (96 / 99) | 41 (21 / 20) |
+| répétés plus que le hasard | 178 | 39 |
+| textes qui les portent / lignes | 7 352 / 8 067 | 2 398 / 2 424 |
+| points de choix / liens | 471 / 1 363 | 89 / 250 |
+| liens : confirmés / au-dessus du hasard | 127 / 48 | 26 / 6 |
+| … hors construction | 119 / 40 | 21 / 4 |
+| … sans la marque « la grammaire décide » | 113 / 44 | 21 / 6 |
+| coins manquants : confirmés / au-dessus du hasard | 106 / 38 | 32 / 2 |
+
+- Les cadres courts portent beaucoup plus de lignes que ceux du lot 3 : les tests ont de quoi conclure, d'où bien
+  plus de liens confirmés. Exemples (segments) : `عَلَى ٱللَّه` — `ٱفْتَرَى` avant, `كَذِبا` après (10 lignes, 2
+  exceptions) ; `فَلْيَتَوَكَّل` puis `ٱلْمُؤْمِنُون` ; `إِن …1 إِلَّا` — `هَٰذَا` puis `سِحْر` ; `إِن كُنتُم` en fin de segment : le
+  segment finit le verset (60 lignes, 1 exception) ; `كُلّ شَىْء` précédé de `عَلَى` finit le texte (46 / 1).
+- **Limite de la marque M-25** : `إِنّ ٱللَّه` suivi de `كَان` va avec une rime en ا (20 lignes) ; c'est la terminaison de
+  l'attribut de `كَان`, donc une contrainte de grammaire, mais la marque ne la voit pas : elle ne compare que deux
+  mots de même base. Une marque plus large (la rime qui vient de la terminaison casuelle) demanderait une décision
+  de l'auteur.
+- Temps de calcul : le test par permutation calcule maintenant G sur les seules combinaisons écrites, par paquets de
+  tirages (résultats identiques) ; les lectures des occurrences et des rimes sont faites une fois par découpage.
+  Le calcul complet prend environ 10 minutes.
