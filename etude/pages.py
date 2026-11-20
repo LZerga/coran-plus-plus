@@ -37,7 +37,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
 def page(titre: str, corps: str) -> str:
     nav = ("<nav><a href='index.html'>Accueil</a><a href='portes_souple.html'>Porte</a>"
-           "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Formules</a><a href='vue_a_verifier_souple.html'>À vérifier</a><a href='reseau_souple.html'>Réseau</a><a href='regles_souple.html'>Règles</a><a href='cadres_courts_souple.html'>Cadres courts</a><a href='catalogue_souple.html'>Catalogue</a><a href='surgeneration_souple.html'>Surgénération</a>"
+           "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Formules</a><a href='vue_a_verifier_souple.html'>À vérifier</a><a href='reseau_souple.html'>Réseau</a><a href='regles_souple.html'>Règles</a><a href='cadres_courts_souple.html'>Cadres courts</a><a href='catalogue_souple.html'>Catalogue</a><a href='surgeneration_souple.html'>Surgénération</a><a href='classes_souple.html'>Classes</a>"
            "<a href='paires_souple.html'>Ancien recensement</a><a href='repetitions.html'>Répétitions</a>"
            "<a href='groupes_souple.html'>Groupes</a><a href='cadres_souple.html'>Cadres</a></nav>")
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"

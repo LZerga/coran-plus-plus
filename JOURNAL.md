@@ -1221,3 +1221,19 @@ faite, elle attend l'accord de l'auteur (A_TRANCHER).
    S < 2 : « pas assez de cas ». Rien n'est retiré.
 4. **Classes** : les parties reliées du graphe des couples confirmés (et, à part, de ceux au-dessus du hasard). Pour
    chaque classe : ses mots, et des exemples de cadres où ils se remplacent.
+
+**Premier calcul M-30 : un artefact (statut : non présentable comme résultat)** (62 tests verts ; code de ce commit) :
+segments : 1 557 places, 3 675 mots ; 256 348 couples, dont 2 495 confirmés et **63 845 au-dessus du hasard** ; 33
+classes, dont une de **460 mots**. Versets : 0 couple au-dessus du hasard. Diagnostic : un même texte porte souvent
+plusieurs cadres qui se chevauchent (lot 3 et lot 4, cadres longs et courts) ; le même remplacement entre les deux
+mêmes textes est alors compté dans plusieurs places, et l'attendu de Poisson suppose les places indépendantes. Le
+nombre de places partagées est donc gonflé, et la classe géante en vient. Les petites classes paraissent parlantes
+(`ٱلْعَلِيم · ٱلْحَكِيم · ٱلْخَبِير · ٱلْعَزِيز · ٱلرَّحِيم · ٱللَّطِيف` ; `حَٰفِظُون · رَٰعُون · يُحَافِظُون` ; `يُطِع · يَعْص · يُضْلِل` ;
+`أَجْر · رِزْق` ; `أَسَٰطِير · سِحْر` ; `إِبْرَٰهِيم · إِسْمَٰعِيل`), mais elles viennent du même comptage.
+
+**Correction proposée (M-30 bis, à valider)** : compter chaque remplacement **une fois par paire de textes** : les
+remplacements observés sont ceux des flèches (paires de la vue « variation » à une seule zone où un mot en remplace un
+autre) ; S(a, b) = nombre de paires de textes distinctes où a et b se remplacent (un texte comptant une fois par
+sourate, M-04) ; attendu par permutation (les mots remplaçants échangés entre les flèches, chaque mot gardant sa
+fréquence ; graine 20261113, 999 tirages) ; chercher sur A, confirmer sur B, comme ailleurs. Les pages et la table de
+ce premier calcul portent la mention « artefact, à refaire ».

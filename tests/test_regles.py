@@ -153,3 +153,13 @@ def test_etape7(lot3):
     a, b = RG.moities(PARAMS)
     assert all(int(p.ref.split(":")[0]) in b for p in t7.predictions)
     assert 0 <= s["reussite_hasard"] <= 1 and 0 <= s["reussite_regles"] <= 1
+
+
+def test_etape6(lot3):
+    """M-30 : les classes sont faites des couples confirmés ; un couple confirmé était au-dessus du hasard sur A."""
+    from etude import classes as CL
+    r, e, t = lot3
+    t6 = CL.etage6({"3": t}, PARAMS)
+    conf = [c for c in t6.couples if c.statut == "confirmé"]
+    assert all(c.q_a is not None and c.q_a <= PARAMS["regles"]["fdr"] and c.s_b > c.e_b for c in conf)
+    assert {w for c in conf for w in (c.a, c.b)} == {w for cl in t6.classes for w in cl}

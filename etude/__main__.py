@@ -26,6 +26,8 @@ from . import catalogue as CT
 from . import pages_catalogue as PCT
 from . import surgeneration as SG
 from . import pages_surgeneration as PSG
+from . import classes as CL
+from . import pages_classes as PCL
 from . import variations as V
 from . import recensement as R
 from .chemins import ETUDE_DIR, SORTIES
@@ -49,7 +51,7 @@ def main() -> None:
     rec, res, has, e2, res2 = {}, {}, {}, {}, {}
     por, has_p, res_p, crit = {}, {}, {}, {}
     rese, res_r, t3, res3, t4, res4 = {}, {}, {}, {}, {}, {}
-    cat, res5, t7, res7 = {}, {}, {}, {}
+    cat, res5, t7, res7, t6, res6 = {}, {}, {}, {}, {}, {}
     versets = [[e.form for e in x.els] for x in V.load_segments(units, "aya")]
     for d in params["decoupages"]:
         print(f"recensement : {d} …", flush=True)
@@ -84,6 +86,8 @@ def main() -> None:
         res5[d] = CT.resume(cat[d])
         t7[d] = SG.etage7({"3": t3[d], "4": t4[d].analyse}, params)                # étape 7 (M-29)
         res7[d] = SG.resume(t7[d])
+        t6[d] = CL.etage6({"3": t3[d], "4": t4[d].analyse}, params)                # étape 6 (M-30)
+        res6[d] = CL.resume(t6[d])
         res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])
     recouv = R.recouvrement(rec["souple"], rec["aya"])
@@ -91,7 +95,7 @@ def main() -> None:
         "date": datetime.date.today().isoformat(), "code": version_du_code(),
         "parametres": params, "parametres_empreinte": hashlib.sha256(texte_params.encode()).hexdigest()[:10],
         "tirages": params["hasard"]["tirages"], "sources": units.attrs.get("sources", {}),
-        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "surgeneration": res7, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
+        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "surgeneration": res7, "classes": res6, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -121,8 +125,10 @@ def main() -> None:
         SG.table_cadres(t7[d]).to_csv(tables / f"surgeneration_cadres_{d}.csv", index=False, encoding="utf-8-sig")
         SG.table_predictions(t7[d]).to_csv(tables / f"predictions_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"surgeneration_{d}.html").write_text(PSG.page_surgeneration(r, t7[d]), encoding="utf-8")
+        CL.table(t6[d]).to_csv(tables / f"classes_{d}.csv", index=False, encoding="utf-8-sig")
+        (SORTIES / f"classes_{d}.html").write_text(PCL.page_classes(r, t6[d]), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
-    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
+    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PCL.section_accueil(res6) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"fait en {journal['secondes']} s → {SORTIES / 'index.html'}")
     if "--ouvrir" in sys.argv:
