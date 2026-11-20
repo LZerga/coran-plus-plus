@@ -1154,3 +1154,7 @@ Une page par découpage et une table ; aucune interprétation (règle 5).
 - **Invariants** : 809 cases portent toujours le même mot sur au moins 4 lignes ; le cadre y continue au-delà de ses
   formes fixes.
 - **Non fait** : la confrontation avec la tradition (décision de l'auteur, A_TRANCHER) ; la validation humaine.
+
+**Décision de l'auteur (2026-11-20)** : pas de confrontation avec la tradition (M-28 (1)). L'auteur demande un avis
+sur deux étapes proposées par Fable dans la conception : les classes de substitution (étape 6) et le test de
+surgénération (étape 7).
