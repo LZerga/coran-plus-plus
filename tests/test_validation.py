@@ -1,0 +1,36 @@
+"""Validation humaine (M-31). Tests fixés avant le tirage."""
+
+from etude import validation as VA
+
+
+def _fiches():
+    out = []
+    for i in range(300):
+        porte = "3" if i % 3 == 0 else "1"
+        out.append({"porte": porte, "degre": "0.8" if i % 2 else "0.2", "texte_a": f"a{i}", "refs_a": "1:1",
+                    "texte_b": f"b{i}", "refs_b": "1:2", "zones": "1"})
+    return out
+
+
+def test_tirage():
+    c1, c2 = VA.tirer(_fiches()), VA.tirer(_fiches())
+    assert [x["texte_a"] for x in c1] == [x["texte_a"] for x in c2]               # reproductible
+    assert len(c1) == 100 and sorted(x["num"] for x in c1) == list(range(1, 101))
+    for v, n in VA.PARTS.items():
+        assert sum(x["vue"] == v for x in c1) == n
+
+
+def test_page_a_l_aveugle():
+    h = VA.page(VA.tirer(_fiches()))
+    assert "a_verifier" not in h and "formule partagée" not in h and "degre" not in h
+    assert h.count("class='item'") == 100
+
+
+def test_mesures():
+    cle = [{"num": "1", "vue": "variation"}, {"num": "2", "vue": "formule"}, {"num": "3", "vue": "a_verifier"},
+           {"num": "4", "vue": "variation"}]
+    rep = {1: ("oui", ""), 2: ("non", ""), 3: ("incertain", ""), 4: ("non", "pas la même chose")}
+    m = VA.mesurer(cle, rep)
+    assert m["vues"]["variation"]["oui"] == 1 and m["vues"]["variation"]["non"] == 1
+    assert m["incertain"] == 1 and len(m["desaccords"]) == 1
+    assert VA.kappa([("oui", "oui"), ("non", "non")]) == 1.0

@@ -1280,3 +1280,8 @@ ce premier calcul portent la mention « artefact, à refaire ».
    l'outil (variation = oui, formule = non) et l'auteur sur les réponses oui / non (kappa de Cohen) ; la vue « à
    vérifier » est donnée à part (son statut est justement à vérifier). Les « incertain » sont comptés à part. Les
    paires où l'auteur et l'outil divergent sont listées, avec le commentaire de l'auteur.
+
+**Tirage fait (2026-11-20)** : `sorties/validation_100.html` (100 paires : 40 « variation », 30 « à vérifier », 30
+« formule », mêlées) ; clé dans `sorties/tables/validation_cle.csv`. Outil : `python -m etude.validation tirer` /
+`lire FICHIER` (mesures de M-31, écrites dans `sorties/tables/validation_resultats.json`). 3 tests nouveaux. En attente :
+les réponses de l'auteur (fichier `validation_reponses.csv` téléchargé depuis la page).
