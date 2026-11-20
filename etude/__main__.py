@@ -86,7 +86,7 @@ def main() -> None:
         res5[d] = CT.resume(cat[d])
         t7[d] = SG.etage7({"3": t3[d], "4": t4[d].analyse}, params)                # étape 7 (M-29)
         res7[d] = SG.resume(t7[d])
-        t6[d] = CL.etage6({"3": t3[d], "4": t4[d].analyse}, params)                # étape 6 (M-30)
+        t6[d] = CL.etage6(rec[d], var_a, params)                                    # étape 6 (M-30 bis)
         res6[d] = CL.resume(t6[d])
         res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])

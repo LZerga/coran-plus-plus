@@ -16,6 +16,8 @@ def page_classes(r: Recensement, t: CL.Etage6) -> str:
     st = collections.Counter(c.statut for c in t.couples)
     g1 = barres(list(STATUTS), [("couples de mots", [st[x] for x in STATUTS], "var(--s1)")], "Couples de mots qui se remplacent : statut")
     tailles = collections.Counter(min(len(c), 10) for c in t.classes)
+    blocs_a = "".join(f"<tr><td class='n'>{len(cl)}</td><td class='ar' style='font-size:17px'>{E(' · '.join(cl))}</td></tr>"
+                      for cl in t.classes_a)
     g2 = barres(["2", "3", "4", "5", "6–9", "10 +"],
                 [("classes", [tailles[2], tailles[3], tailles[4], tailles[5], sum(tailles[k] for k in range(6, 10)), tailles[10]], "var(--s3)")],
                 "Taille des classes (couples confirmés)")
@@ -26,30 +28,31 @@ def page_classes(r: Recensement, t: CL.Etage6) -> str:
         ex[c.b].append(c)
     blocs = ""
     for k, cl in enumerate(t.classes, 1):
-        places = []
+        refs = []
         for w in cl:
             for c in ex[w]:
-                places += c.places
-        places = list(dict.fromkeys(places))[:4]
-        exemples = "<br>".join(E(p.split(" | ", 1)[1]) for p in places)
+                refs += [f"{c.a} / {c.b} : {x}" for x in c.exemples[:2]]
+        exemples = "<br>".join(E(x) for x in list(dict.fromkeys(refs))[:4])
         blocs += (f"<tr><td class='n'>{k}</td><td class='n'>{len(cl)}</td><td class='ar' style='font-size:17px'>{E(' · '.join(cl))}</td>"
                   f"<td class='small'><bdi class='ar'>{exemples}</bdi></td></tr>")
     corps = f"""
 <h1>Classes de substitution — {NOMS[r.decoupage]}</h1>
-<p style='color:var(--s2)'><b>Premier calcul, artefact (journal M-30)</b> : un même remplacement est compté dans plusieurs places
-quand des cadres se chevauchent ; les comptes ci-dessous sont gonflés et la grande classe en vient. À refaire (M-30 bis).</p>
-<p>Étape 6 (M-30). Deux mots se remplacent s'ils occupent les mêmes places (une place est une case d'un cadre des lots 3
-et 4) plus souvent que leurs fréquences ne le prévoient. Les places sont faites sur la moitié A des sourates pour
-chercher, sur la moitié B pour confirmer. Une classe est un ensemble de mots reliés de proche en proche par des couples
+<p>Étape 6 (M-30 bis). Un <b>remplacement</b> est une paire de textes presque identiques dont la seule différence est un
+mot remplacé par un autre. Deux mots se remplacent si le nombre de paires de textes où ils se remplacent dépasse ce que
+donnent les mêmes mots rebattus au hasard (chaque mot gardant son nombre de remplacements). Chaque remplacement compte une
+seule fois. On cherche sur la moitié A des sourates, on confirme sur la moitié B sans réutiliser une paire de textes de
+A. (Un premier calcul, par cases de cadres, comptait le même remplacement plusieurs fois : il est remplacé, M-30.) Une classe est un ensemble de mots reliés de proche en proche par des couples
 confirmés. Les classes viennent du texte seul : aucune étiquette de grammaire n'y entre. Elles ne disent pas ce que les
 mots signifient.</p>
-<p>{s['places_A']:,} places et {s['mots_A']:,} mots dans la moitié A ; {s['couples']:,} couples de mots qui partagent au moins une place :
+<p>{s['remplacements_A']:,} remplacements dans la moitié A, {s['remplacements_B']:,} nouveaux dans la moitié B ; {s['couples']:,} couples de mots :
 {st['confirmé']} confirmés, {st['au-dessus du hasard']} au-dessus du hasard sans confirmation, {st['observé']:,} observés,
 {st['pas assez de cas']:,} sans assez de cas. <b>{s['classes']}</b> classes ({s['mots_dans_les_classes']} mots ; la plus grande en a
-{s['plus_grande_classe']}).</p>
+{s['plus_grande_classe']}) ; sans la confirmation sur B : {s['classes_A']} classes ({s['mots_dans_les_classes_A']} mots).</p>
 {g1}{g2}
 <h2>Les classes</h2>
-<div class='wrap'><table><tr><th>n°</th><th>mots</th><th>classe</th><th>exemples de places partagées (cadre | case)</th></tr>{blocs}</table></div>
+<div class='wrap'><table><tr><th>n°</th><th>mots</th><th>classe</th><th>exemples (mots, références des deux textes)</th></tr>{blocs}</table></div>
+<h2>Classes sans la confirmation sur B (couples au-dessus du hasard sur A)</h2>
+<div class='wrap'><table><tr><th>mots</th><th>classe</th></tr>{blocs_a}</table></div>
 <p class='small'>Tous les couples sont dans <code>tables/classes_{r.decoupage}.csv</code>.</p>"""
     return page(f"Classes — {NOMS[r.decoupage]}", corps)
 

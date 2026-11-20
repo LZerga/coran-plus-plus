@@ -33,7 +33,7 @@ règles du projet.
 | 4 | Cadres courts (niveau C) dans tout le Coran : répétition contre le hasard, points de choix, liens (M-26) | fait |
 | 5 | Catalogue, changements liés et indépendants, invariants (M-28) ; tradition et validation humaine selon l'auteur | fait (sans la tradition) |
 | 7 | Surgénération et prédiction à l'aveugle : règles apprises sur A, vérifiées sur B (M-29) | fait |
-| 6 | Classes de substitution (à faire après l'étape 7) | à faire |
+| 6 | Classes de substitution : chaque remplacement compté une fois par paire de textes, confirmé sur l'autre moitié (M-30 bis) | fait |
 
 ## Recalculer et voir les pages
 Double-clic sur `lancer.bat`, ou :

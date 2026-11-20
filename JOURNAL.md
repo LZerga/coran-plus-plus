@@ -1252,3 +1252,16 @@ ce premier calcul portent la mention « artefact, à refaire ».
    Benjamini-Hochberg (5 %).
 4. **Statuts** : « au-dessus du hasard » (A) ; « confirmé » si, dans B, S ≥ 1 et p ≤ 0,05 ; « observé » ; « pas assez de
    cas » (S < 2 dans A). **Classes** : parties reliées des couples confirmés (et, à part, au-dessus du hasard).
+
+**Résultats M-30 bis** (pages `classes_*.html`, tables `classes_*.csv` ; 61 tests verts ; statut ملاحظ) :
+- Segments : 284 remplacements d'un mot par un mot dans A, 183 nouveaux dans B ; 243 couples de mots ; 17 au-dessus du
+  hasard sur A, dont **7 confirmés** sur B ; **6 classes** confirmées : `إِنّ · إِنّه · و` ; `أَلِيم · مُهِين` ; `بَصِير · عَلِيم` ;
+  `شَهِيد · قَدِير` ; `هُو · ٱللَّه` ; `ٱلْعَزِيز · ٱلْعَلِيم`. Sans la confirmation : 13 classes, 30 mots (entre autres
+  `ٱلظَّٰلِمِين · ٱلْفَٰسِقِين · ٱلْمُجْرِمِين`, `حَلِيم · رَحِيم`, `عَزِيزا · عَلِيما`, `سَمِيع · وَٰسِع`).
+- Versets : 39 remplacements dans A ; aucun couple n'a assez de cas.
+- **Ce que la mesure apprend** : compté une fois par paire de textes, le matériau est mince (284 remplacements) ; les
+  classes confirmées sont petites et portent surtout sur les clôtures (attributs en fin de verset, châtiment
+  `أَلِيم / مُهِين`) et sur le début de phrase (`إِنّ / إِنّه / و`). La grande classe du premier calcul venait bien de
+  l'artefact. Les classes ne disent pas ce que les mots signifient.
+- **Non fait** : la comparaison avec les étiquettes du corpus (règle 4, accord de l'auteur nécessaire) ; l'usage des
+  classes dans la prédiction (étape 7) : un mot jamais vu dans A ne peut pas appartenir à une classe apprise sur A.
