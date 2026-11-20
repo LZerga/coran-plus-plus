@@ -1265,3 +1265,18 @@ ce premier calcul portent la mention « artefact, à refaire ».
   l'artefact. Les classes ne disent pas ce que les mots signifient.
 - **Non fait** : la comparaison avec les étiquettes du corpus (règle 4, accord de l'auteur nécessaire) ; l'usage des
   classes dans la prédiction (étape 7) : un mot jamais vu dans A ne peut pas appartenir à une classe apprise sur A.
+
+### M-31 — Validation humaine : 100 paires à l'aveugle (2026-11-20, protocole fixé avant le tirage)
+**Décision de l'auteur** : faire la validation humaine (M-28 (2)).
+**Protocole, fixé avant le tirage** :
+1. **Tirage** (segments souples ; fiches du lot 1 bis) : 40 paires de la vue « variation », 30 de la vue « à vérifier »,
+   30 de la vue « formule », tirées au sort (graine 20261113), puis mêlées dans un ordre tiré au sort. La page ne dit
+   pas de quelle vue vient une paire ; elle montre les deux textes et leurs références, sans marquer les différences.
+   La clé (quelle paire vient de quelle vue) est écrite dans `sorties/tables/validation_cle.csv`, que l'auteur
+   n'ouvre pas avant d'avoir répondu.
+2. **Question** : « Ces deux textes forment-ils une vraie متشابهة ? » — oui / non / incertain, avec un commentaire libre.
+   Les réponses restent dans le navigateur et sont téléchargées par l'auteur dans un fichier qu'il transmet.
+3. **Mesures, fixées d'avance** : pour chaque vue, la part de « oui » (intervalle de Wilson à 95 %) ; l'accord entre
+   l'outil (variation = oui, formule = non) et l'auteur sur les réponses oui / non (kappa de Cohen) ; la vue « à
+   vérifier » est donnée à part (son statut est justement à vérifier). Les « incertain » sont comptés à part. Les
+   paires où l'auteur et l'outil divergent sont listées, avec le commentaire de l'auteur.
