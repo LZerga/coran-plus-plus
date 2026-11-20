@@ -139,3 +139,17 @@ def test_lot5_catalogue(lot3):
     assert all(g.y not in RG.CONTEXTES and g.x not in RG.CONTEXTES for _, g in cat.lies + cat.independants)
     assert all(g.n_a >= CT.LIGNES_PUISSANCE and g.n_b >= CT.LIGNES_PUISSANCE for _, g in cat.independants)
     assert all(len(c.remplissages) == 1 and c.n_lignes >= PARAMS["regles"]["lignes_min"] for _, c in cat.invariants)
+
+
+def test_etape7(lot3):
+    """M-29 : rien n'est appris sur B ; la couverture est une part ; chaque prédiction porte un mot vu dans A."""
+    from etude import surgeneration as SG
+    r, e, t = lot3
+    t7 = SG.etage7({"3": t}, PARAMS)
+    s = SG.resume(t7)
+    assert t7.cadres and 0 <= s["couverture_B"] <= 1
+    assert all(c.acceptees_b + c.refus_mot + c.refus_lien == c.lignes_b for c in t7.cadres)
+    assert all(c.permises >= c.ecrites_a for c in t7.cadres)
+    a, b = RG.moities(PARAMS)
+    assert all(int(p.ref.split(":")[0]) in b for p in t7.predictions)
+    assert 0 <= s["reussite_hasard"] <= 1 and 0 <= s["reussite_regles"] <= 1

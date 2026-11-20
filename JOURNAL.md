@@ -1179,3 +1179,26 @@ sourate ; **tout est appris sur la moitié A**, rien sur B) :
    prédictions où les deux diffèrent (binomial exact).
 5. **Lecture** : le taux d'erreur des règles est « ce que nos règles ne devinent pas » ; il mêle la liberté du texte et
    les limites de l'outil (cadres, cas rares) ; on ne le présente pas comme la liberté du texte seule.
+
+**Résultats M-29** (pages `surgeneration_*.html` ; tables `surgeneration_cadres_*.csv`, `predictions_*.csv` ; 58 tests
+verts, dont 3 nouveaux ; statut ملاحظ) :
+
+| | segments | versets |
+|---|---|---|
+| cadres (avec liens significatifs sur A) | 1 270 (39) | 352 (9) |
+| lignes de B / couverture | 6 798 / 26 % | 2 021 / 11 % |
+| refus : mot jamais vu dans A / couple exclu par un lien | 4 852 / 193 | 1 684 / 105 |
+| prédictions | 17 488 | 5 353 |
+| réussite : hasard / fréquence / règles | 25 % / 33 % / **36 %** | 13 % / 19 % / **23 %** |
+| règles gagnent / perdent (test du signe) | 761 / 204 (p < 10⁻⁷⁵) | 318 / 86 (p < 10⁻³⁰) |
+| erreurs des règles, dont mot jamais vu dans A | 11 198, dont 6 904 (62 %) | 4 104, dont 2 579 (63 %) |
+
+- Lot 3 (cadres longs) : fréquence 38 %, règles 40 % (609 prédictions par un lien) ; lot 4 (cadres courts) :
+  fréquence 30 %, règles 34 % (6 045 par un lien).
+- **Ce que la mesure apprend** : (1) les règles apprises sur A devinent mieux que la fréquence sur B, nettement et dans
+  les deux découpages ; (2) la plus grande part de ce qu'elles ne devinent pas est un **mot jamais vu dans A** : dans
+  un même cadre, le texte de l'autre moitié emploie souvent un mot nouveau ; sur les mots déjà vus, les règles en
+  devinent environ 59 % (segments) ; (3) la couverture est basse pour la même raison (mots nouveaux), les couples
+  exclus par un lien sont rares (193 lignes) ; (4) la surgénération est faible pour la plupart des cadres (médiane :
+  toutes les combinaisons permises sont écrites), parce que peu de cadres ont des liens et peu de mots par case.
+- Lecture (règle 5) : ces chiffres décrivent ce que nos règles devinent ; ils ne disent pas pourquoi le texte choisit.

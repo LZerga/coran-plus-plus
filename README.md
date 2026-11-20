@@ -32,6 +32,8 @@ règles du projet.
 | 3 | Règles : points de choix, liberté, liens cherchés sur une moitié des sourates et confirmés sur l'autre (M-21 à M-23) | fait (M-23 à M-25, marques « la grammaire décide » comprises) |
 | 4 | Cadres courts (niveau C) dans tout le Coran : répétition contre le hasard, points de choix, liens (M-26) | fait |
 | 5 | Catalogue, changements liés et indépendants, invariants (M-28) ; tradition et validation humaine selon l'auteur | fait (sans la tradition) |
+| 7 | Surgénération et prédiction à l'aveugle : règles apprises sur A, vérifiées sur B (M-29) | fait |
+| 6 | Classes de substitution (à faire après l'étape 7) | à faire |
 
 ## Recalculer et voir les pages
 Double-clic sur `lancer.bat`, ou :
