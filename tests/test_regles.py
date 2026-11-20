@@ -116,3 +116,14 @@ def test_lot4_cadres_courts(lot3):
     assert all(c.hasard is not None for c in t4.cadres)
     assert set(t4.statut_cadre.values()) <= {"au-dessus du hasard", "non distinct du hasard"}
     assert {str(c.cadre) for c in t4.cadres} <= set(t4.analyse.lignes)          # tous analysés, même ceux du hasard
+
+
+def test_rimes_casuelles():
+    """M-27 : une partie des versets finit par l'alif du tanwin de l'accusatif ; jamais un verset dont le dernier mot
+    porte un pronom."""
+    from etude import corpus as C
+    u = C.load()
+    c = RG.rimes_casuelles(u)
+    assert 500 < sum(c.values()) < len(c)
+    last = u[~u.basmala].groupby(["sura", "aya"]).tail(1)
+    assert not any(c[f"{s}:{a}"] for s, a, p in zip(last.sura, last.aya, last.has_pron) if p)

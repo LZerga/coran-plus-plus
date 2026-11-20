@@ -1103,3 +1103,16 @@ tanwin : `عَلِيما` / base `عَلِيم`) ; mesure préalable : 901 des 9
 le font d'un alif, les autres par un pronom (exclus). Un lien avec la rime est marqué « la grammaire décide » si
 toutes les lignes qui suivent sa combinaison ont une rime casuelle. Comme en M-25 : marque, pas filtre ; comptes
 avec et sans.
+
+**Résultats M-27** (54 tests verts, dont 1 nouveau ; statut ملاحظ) : 900 versets sur 6 236 ont une rime casuelle.
+Liens forts (confirmés ou au-dessus du hasard) **sans** la marque, après élargissement :
+
+| | lot 3 segments | lot 3 versets | lot 4 segments | lot 4 versets |
+|---|---|---|---|---|
+| confirmés / au-dessus du hasard | 16 / 12 | 8 / 6 | 110 / 44 | 20 / 6 |
+| liens forts marqués | 1 | 2 | 21 | 6 |
+
+- Liens nouvellement marqués par la rime casuelle : `إِنّ ٱللَّه` suivi de `كَان` → rime ا (20 lignes, aucune exception) ;
+  `و …1 ٱللَّه` avec `كَان` → ا (29 / 0) ; `و مَن` … `عَظِيما` → ا.
+- Les liens avec une rime en ر ou م (`قَدِير`, `رَحِيم`) restent marqués par M-25 quand leur case porte aussi la
+  variante en ا (`قَدِيرا`, `رَحِيما`).

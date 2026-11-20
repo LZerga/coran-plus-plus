@@ -10,8 +10,8 @@ from .recensement import Recensement
 
 STATUTS = ("pas assez de cas", "observé", "au-dessus du hasard", "confirmé")
 LIMITE = 2500
-TAG_GRAMMAIRE = ("<br><span class='tag' title='deux remplissages ne diffèrent que par le cas ou le mode (même base) : "
-                 "la langue peut imposer l’option'>la grammaire décide</span>")
+TAG_GRAMMAIRE = ("<br><span class='tag' title='deux remplissages ne diffèrent que par le cas ou le mode (même base), ou la "
+                 "rime vient de la terminaison de l’accusatif : la langue peut imposer l’option'>la grammaire décide</span>")
 TAG_CONSTRUCTION = ("<br><span class='tag' title='la case porte le dernier mot du verset : la rime en découle'>"
                     "par construction</span>")
 
@@ -89,7 +89,8 @@ confirmés, {s['forts_hors_construction'].get('au-dessus du hasard', 0)} au-dess
 {g1}{g2}{g3}
 <p><b>La grammaire décide</b> (M-12, M-25) : un lien est marqué quand sa combinaison touche deux remplissages qui ne
 diffèrent que par le cas ou le mode d'un mot de même base (<bdi class='ar'>قَدِير / قَدِيرا</bdi>) : la langue peut
-imposer l'option. Liens marqués, par statut : {E(str(s['grammaire_decide']))} ; liens au-dessus du hasard ou confirmés
+imposer l'option ; ou quand le lien porte sur la rime et que, dans toutes les lignes qui le suivent, la rime vient de la
+terminaison de l'accusatif (l'alif du tanwin, M-27). Liens marqués, par statut : {E(str(s['grammaire_decide']))} ; liens au-dessus du hasard ou confirmés
 sans la marque : {E(str(s['forts_sans_grammaire']))}.</p>
 <h2>Coins manquants (les carrés réunis par cadre, M-24)</h2>
 <p>Un coin manquant : deux remplissages, chacun écrit dans le cadre, jamais écrits ensemble. On compare le nombre de

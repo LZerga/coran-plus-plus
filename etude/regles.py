@@ -220,6 +220,19 @@ def occurrences(units, r: Recensement) -> dict[int, list[tuple[str, bool]]]:
     return occ
 
 
+def rimes_casuelles(units) -> dict[str, bool]:
+    """M-27 : la rime vient-elle de la terminaison de l'accusatif ? Dernier mot du verset à l'accusatif, indéfini,
+    sans pronom, dont la forme ne dépasse la base que d'une lettre (l'alif du tanwin)."""
+    u = units[~units.basmala]
+    out = {}
+    for row in u.groupby(["sura", "aya"]).tail(1).itertuples():
+        feats = C.stem_feats(row.ann_feats or "")
+        ext = row.form[len(row.base):] if row.form.startswith(row.base) else ""
+        lettres = [c for c in ext if "ء" <= c <= "ي"]
+        out[f"{row.sura}:{row.aya}"] = bool("ACC" in feats and "INDEF" in feats and not row.has_pron and len(lettres) == 1)
+    return out
+
+
 def rimes(units) -> dict[str, str]:
     return {s.els[0].ref.rsplit(":", 1)[0]: _derniere_lettre(s.els[-1].form)
             for s in V.load_segments(units, "aya") if s.els}
@@ -356,8 +369,8 @@ def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], pa
     a_set, b_set = moities(params)
     cle = (id(units), r.decoupage)
     if cle not in _CACHE:                       # lus une fois par découpage (lots 3 et 4)
-        _CACHE[cle] = (occurrences(units, r), rimes(units), infos_grammaire(units))
-    occ, rime, info = _CACHE[cle]
+        _CACHE[cle] = (occurrences(units, r), rimes(units), infos_grammaire(units), rimes_casuelles(units))
+    occ, rime, info, casuelle = _CACHE[cle]
     rng = np.random.default_rng(pr["moitie_graine"])
     lignes_par_cadre, cases, regles = {}, [], []
     for cad, textes, source in tous:
@@ -415,6 +428,8 @@ def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], pa
                 autres = {_valeur(l, case) for l in tout}
                 if any(variantes_grammaticales(v, w, info) for w in autres):
                     g.grammaire = True
+            if y == "rime" and suivent and all(casuelle.get(l.ref) for l in suivent):
+                g.grammaire = True                       # M-27 : la rime vient de la terminaison de l'accusatif
             if y == "rime" and suivent:
                 # la rime est la dernière lettre du verset ; si la case porte ce dernier mot (« $ » : le cadre finit le
                 # texte ; ou la case est le dernier mot du texte) et que le segment finit le verset, le lien est forcé
