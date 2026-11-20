@@ -1094,3 +1094,12 @@ verts, dont 1 nouveau ; statut ملاحظ) :
 - Temps de calcul : le test par permutation calcule maintenant G sur les seules combinaisons écrites, par paquets de
   tirages (résultats identiques) ; les lectures des occurrences et des rimes sont faites une fois par découpage.
   Le calcul complet prend environ 10 minutes.
+
+### M-27 — Marque « la grammaire décide » élargie à la rime (2026-11-20, protocole fixé avant calcul)
+**Décision de l'auteur (2026-11-20)** : élargir la marque (question M-26).
+**Protocole** : la rime d'un verset est dite **casuelle** quand son dernier mot est, selon `stem_feats`, à l'accusatif
+(ACC) et indéfini (INDEF), sans pronom collé, et que sa forme ne dépasse sa base que d'une seule lettre (l'alif du
+tanwin : `عَلِيما` / base `عَلِيم`) ; mesure préalable : 901 des 958 derniers mots à l'accusatif qui prolongent leur base
+le font d'un alif, les autres par un pronom (exclus). Un lien avec la rime est marqué « la grammaire décide » si
+toutes les lignes qui suivent sa combinaison ont une rime casuelle. Comme en M-25 : marque, pas filtre ; comptes
+avec et sans.
