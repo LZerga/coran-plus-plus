@@ -1158,3 +1158,24 @@ Une page par découpage et une table ; aucune interprétation (règle 5).
 **Décision de l'auteur (2026-11-20)** : pas de confrontation avec la tradition (M-28 (1)). L'auteur demande un avis
 sur deux étapes proposées par Fable dans la conception : les classes de substitution (étape 6) et le test de
 surgénération (étape 7).
+
+### M-29 — Étape 7 : le test de surgénération et la prédiction à l'aveugle (2026-11-20, protocole fixé avant calcul)
+L'auteur choisit de commencer par la surgénération (« Surgénération d'abord »).
+**Protocole, fixé avant le calcul** (cadres des lots 3 et 4, sans la vue « à vérifier » ; une ligne = un texte par
+sourate ; **tout est appris sur la moitié A**, rien sur B) :
+1. **Règles d'un cadre (apprises sur A)** : les mots de chaque case vus dans A ; les liens entre deux cases dont la
+   valeur p corrigée sur A est ≤ 5 % (statuts « au-dessus du hasard » et « confirmé » : ils ne dépendent que de A ;
+   la confirmation sur B n'est pas utilisée ici). Une combinaison est **permise** si chaque case porte un mot vu dans
+   A et si, pour chaque lien, le couple de mots a été écrit ensemble dans A.
+2. **Surgénération** : nombre de combinaisons permises, comparé au nombre de combinaisons écrites dans A.
+3. **Couverture** : part des lignes de B dont la combinaison est permise ; les refus sont rangés en deux causes : un mot
+   jamais vu dans A, ou un couple qu'un lien exclut.
+4. **Prédiction à l'aveugle** : pour chaque ligne de B et chaque point de choix (au moins deux mots dans A), on prédit le
+   mot de la case de trois façons : (a) **hasard** : un mot tiré selon les fréquences de A (taux attendu Σ p²) ;
+   (b) **fréquence** : le mot le plus fréquent de la case dans A ; (c) **règles** : si la case a un lien (avec une autre
+   case, la clôture ou la rime), le mot le plus fréquent dans A parmi les lignes qui ont la même valeur à l'autre bout
+   du lien le plus fort (plus petite valeur p) ; sinon, comme (b). Taux de réussite de chaque façon ; erreurs rangées en
+   « mot jamais vu dans A » et « autre ». Les règles font-elles mieux que la fréquence ? Test du signe sur les
+   prédictions où les deux diffèrent (binomial exact).
+5. **Lecture** : le taux d'erreur des règles est « ce que nos règles ne devinent pas » ; il mêle la liberté du texte et
+   les limites de l'outil (cadres, cas rares) ; on ne le présente pas comme la liberté du texte seule.
