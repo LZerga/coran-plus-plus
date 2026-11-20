@@ -1285,3 +1285,27 @@ ce premier calcul portent la mention « artefact, à refaire ».
 « formule », mêlées) ; clé dans `sorties/tables/validation_cle.csv`. Outil : `python -m etude.validation tirer` /
 `lire FICHIER` (mesures de M-31, écrites dans `sorties/tables/validation_resultats.json`). 3 tests nouveaux. En attente :
 les réponses de l'auteur (fichier `validation_reponses.csv` téléchargé depuis la page).
+
+**Résultats M-31** (réponses de l'auteur lues dans la page le 2026-11-20 et enregistrées dans
+`sorties/validation_reponses.csv` ; page `sorties/validation_resultats.html` ; statut ملاحظ) :
+
+| vue de l'outil | paires | oui | non | incertain | part de oui (sans incertains) | marge à 95 % |
+|---|---|---|---|---|---|---|
+| variation | 40 | 38 | **0** | 2 | **100 %** | 91–100 % |
+| à vérifier | 30 | 13 | 3 | 14 | 81 % | 57–93 % |
+| formule | 30 | **14** | 7 | 9 | **67 %** | 45–83 % |
+
+- **La vue « variation » est validée** : aucune de ses 40 paires n'est jugée « non ».
+- **La vue « formule » contient beaucoup de متشابهات au sens de l'auteur** (14 oui pour 7 non). Kappa de Cohen entre
+  l'outil et l'auteur : 0,39 ; les 14 désaccords vont tous dans ce sens. La notion de l'auteur est plus large que
+  « variation d'un même texte ».
+- **La vue « à vérifier »** : 81 % de oui parmi les réponses tranchées, mais près de la moitié « incertain » ; rien ne
+  sépare les oui des non (degré, zones, bloc commun).
+- **Observation faite après coup (à confirmer, non prévue au protocole)** : dans la vue « formule », l'auteur dit oui
+  quand les deux textes partagent un bloc d'au moins 3 mots identiques à la suite (13 oui sur 14), et non quand le plus
+  long bloc commun n'a que 2 mots (6 non sur 7) ; 5 des 7 « non » sont des paires marquées « par suites surveillées »
+  (contre 1 des 14 « oui »). C'est l'idée de l'auteur de M-11 (la partie commune comme critère).
+**Proposition (M-32, à trancher)** : séparer la vue « formule » en deux : « formule partagée » (bloc commun d'au moins 3
+mots, sans la marque « par suites surveillées ») et « partage faible » ; puis confirmer ce critère sur un second
+échantillon à l'aveugle (40 paires de la vue « formule », moitié de chaque côté, tirées avec une autre graine), avec le
+critère écrit avant le tirage.

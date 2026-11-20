@@ -134,6 +134,53 @@ def mesurer(cle: list[dict], reponses: dict[int, tuple[str, str]]) -> dict:
     return out
 
 
+def page_resultats(res: dict, cle: list[dict], reponses: dict, fiches: list[dict]) -> str:
+    """Page des résultats ; la dernière partie (bloc commun, marque) est une observation faite après coup (M-31)."""
+    from .pages import barres, page as page_etude
+    vues = ["variation", "a_verifier", "formule"]
+    g1 = barres([VUES_NOMS[v] for v in vues],
+                [("oui", [res["vues"][v]["oui"] for v in vues], "var(--s3)"),
+                 ("non", [res["vues"][v]["non"] for v in vues], "var(--s2)"),
+                 ("incertain", [res["vues"][v]["incertain"] for v in vues], "var(--grey)")],
+                "Vos réponses selon la vue de l'outil")
+    info = {(f["texte_a"], f["texte_b"]): f for f in fiches}
+
+    def bloc(c):
+        f = info.get((c["texte_a"], c["texte_b"]), {})
+        return max([int(x) for x in str(f.get("suites", "")).split()] or [0])
+    form = [c for c in cle if c["vue"] == "formule"]
+    rep = lambda c: reponses[int(c["num"])][0]  # noqa: E731
+    g2 = barres(["bloc commun de 3 mots ou plus", "bloc commun de 2 mots"],
+                [(r, [sum(1 for c in form if rep(c) == r and (bloc(c) >= 3) == b) for b in (True, False)], col)
+                 for r, col in (("oui", "var(--s3)"), ("non", "var(--s2)"), ("incertain", "var(--grey)"))],
+                "Vue « formule » : vos réponses selon le plus long bloc commun")
+    lignes = "".join(f"<tr><td class='n'>{c['num']}</td><td>{E(VUES_NOMS[c['vue']])}</td><td>{E(c['reponse'])}</td>"
+                     f"<td class='ar'>{E(c['texte_a'])}<br><span class='refs'>{E(c['refs_a'])}</span></td>"
+                     f"<td class='ar'>{E(c['texte_b'])}<br><span class='refs'>{E(c['refs_b'])}</span></td>"
+                     f"<td class='n'>{bloc(c)}</td></tr>" for c in res["desaccords"])
+    lw = lambda v: f"{100 * res['vues'][v]['wilson'][0]:.0f}–{100 * res['vues'][v]['wilson'][1]:.0f} %"  # noqa: E731
+    pc = lambda v: "—" if res["vues"][v]["part_oui"] is None else f"{100 * res['vues'][v]['part_oui']:.0f} %"  # noqa: E731
+    tab = "".join(f"<tr><td>{E(VUES_NOMS[v])}</td><td class='n'>{res['vues'][v]['paires']}</td><td class='n'>{res['vues'][v]['oui']}</td>"
+                  f"<td class='n'>{res['vues'][v]['non']}</td><td class='n'>{res['vues'][v]['incertain']}</td><td class='n'>{pc(v)}</td>"
+                  f"<td class='n'>{lw(v)}</td></tr>" for v in vues)
+    corps = f"""
+<h1>Validation à l'aveugle : les résultats</h1>
+<p>M-31. 100 paires (segments) tirées au sort dans trois vues, mêlées, jugées par l'auteur sans savoir d'où elles venaient :
+« ces deux textes forment-ils une vraie متشابهة ? ». Mesures fixées avant le tirage.</p>
+<div class='wrap'><table><tr><th>vue</th><th>paires</th><th>oui</th><th>non</th><th>incertain</th><th>part de oui (sans incertains)</th>
+<th>marge à 95 %</th></tr>{tab}</table></div>{g1}
+<p>Accord entre l'outil (variation = oui, formule = non) et l'auteur, sur les réponses oui / non : kappa de Cohen
+{res['kappa']:.2f}. {len(res['desaccords'])} désaccords, tous dans le même sens : des paires « formule » que l'auteur juge
+متشابهة.</p>
+<h2>Observation faite après coup (à confirmer)</h2>
+<p>Dans la vue « formule », l'auteur dit oui quand les deux textes partagent un bloc d'au moins 3 mots identiques à la
+suite, et non quand le plus long bloc commun n'a que 2 mots. Ce critère n'était pas fixé avant le tirage : il demande
+une confirmation sur un autre échantillon.</p>{g2}
+<h2>Les désaccords</h2>
+<div class='wrap'><table><tr><th>n°</th><th>vue</th><th>réponse</th><th>texte 1</th><th>texte 2</th><th>bloc commun</th></tr>{lignes}</table></div>"""
+    return page_etude("Validation : résultats", corps)
+
+
 def _lire_csv(chemin) -> list[dict]:
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -157,6 +204,8 @@ def main(argv: list[str]) -> None:
         (tables / "validation_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps({k: v for k, v in res.items() if k != "desaccords"}, ensure_ascii=False, indent=1))
         print("désaccords :", len(res["desaccords"]))
+        (SORTIES / "validation_resultats.html").write_text(
+            page_resultats(res, cle, rep, _lire_csv(tables / "fiches_souple.csv")), encoding="utf-8")
     else:
         print(__doc__)
 
