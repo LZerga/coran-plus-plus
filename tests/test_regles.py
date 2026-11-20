@@ -127,3 +127,15 @@ def test_rimes_casuelles():
     assert 500 < sum(c.values()) < len(c)
     last = u[~u.basmala].groupby(["sura", "aya"]).tail(1)
     assert not any(c[f"{s}:{a}"] for s, a, p in zip(last.sura, last.aya, last.has_pron) if p)
+
+
+def test_lot5_catalogue(lot3):
+    """M-28 : chaque fiche porte au moins un lien fort ; les changements liés relient deux cases ; un changement dit
+    indépendant avait au moins 16 lignes dans chaque moitié ; un invariant n'a qu'un remplissage."""
+    from etude import catalogue as CT
+    r, e, t = lot3
+    cat = CT.construire({"3": t}, PARAMS)
+    assert cat.fiches and all(any(CT._statut(g) in CT.FORTS for g in f.liens) for f in cat.fiches)
+    assert all(g.y not in RG.CONTEXTES and g.x not in RG.CONTEXTES for _, g in cat.lies + cat.independants)
+    assert all(g.n_a >= CT.LIGNES_PUISSANCE and g.n_b >= CT.LIGNES_PUISSANCE for _, g in cat.independants)
+    assert all(len(c.remplissages) == 1 and c.n_lignes >= PARAMS["regles"]["lignes_min"] for _, c in cat.invariants)

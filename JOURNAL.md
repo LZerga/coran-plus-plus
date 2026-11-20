@@ -1132,3 +1132,25 @@ faite ici : dans la v2, l'auteur avait fait retirer cette comparaison ; elle att
 3. **Invariants** : une case d'un cadre qui porte toujours le même remplissage sur au moins 4 lignes (`lignes_min`) :
    le texte ne varie pas là où il pourrait (« le cadre continue »). Description, sans test.
 Une page par découpage et une table ; aucune interprétation (règle 5).
+
+**Résultats du lot 5** (pages `catalogue_*.html` ; tables `catalogue_*.csv` ; 55 tests verts, dont 1 nouveau ; statut
+ملاحظ) :
+
+| | segments | versets |
+|---|---|---|
+| fiches (lot 3 / lot 4) | 54 (13 / 41) ; + 7 « à vérifier » | 13 (6 / 7) ; + 1 |
+| fiches avec au moins un lien confirmé | 38 | 10 |
+| liens forts (dont marqués) | 204 (37) | 48 (15) |
+| changements liés / indépendants / sans conclusion | 109 / 116 / 2 938 | 33 / 21 / 1 082 |
+| invariants | 809 | 132 |
+
+- **De quoi parlent les liens forts** (segments) : 58 relient un mot à un autre mot (48 sans marque, dont 32 confirmés) ;
+  110 relient un mot au contexte (clôture, rime) ; 36 touchent un bord du texte (le cadre ouvre ou ferme le texte,
+  un écart vide). Ces derniers décrivent surtout le découpage des pauses (par exemple : quand `و ٱللَّه` ouvre le
+  texte, le segment finit le verset, 260 lignes) plus qu'un choix de mot. Versets : 23 mot avec mot (17 confirmés
+  sans marque), 19 avec le contexte, 6 avec un bord.
+- **Changements indépendants** : 116 couples de cases testés avec assez de lignes ne montrent pas de lien ; c'est la
+  première mesure de « ce qui varie librement » dans un même cadre.
+- **Invariants** : 809 cases portent toujours le même mot sur au moins 4 lignes ; le cadre y continue au-delà de ses
+  formes fixes.
+- **Non fait** : la confrontation avec la tradition (décision de l'auteur, A_TRANCHER) ; la validation humaine.
