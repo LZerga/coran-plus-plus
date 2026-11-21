@@ -1309,3 +1309,21 @@ les réponses de l'auteur (fichier `validation_reponses.csv` téléchargé depui
 mots, sans la marque « par suites surveillées ») et « partage faible » ; puis confirmer ce critère sur un second
 échantillon à l'aveugle (40 paires de la vue « formule », moitié de chaque côté, tirées avec une autre graine), avec le
 critère écrit avant le tirage.
+
+### M-33 — Une typologie des متشابهات plutôt que des seuils (2026-11-21, proposition, à corriger par l'auteur)
+Remarque de l'auteur après la lecture des 100 paires : il y a plusieurs types de متشابه à creuser ; ce n'est peut-être
+pas une question de nombre de mots ou de seuils, mais de typologie (principe du projet : la typologie d'abord, SPEC
+§2.1). Il demande une liste. Proposition en deux axes (une paire = un type de structure + la nature de chaque
+changement) :
+- **Axe 1, la structure** : T1 un mot change, le reste identique ; T2 la clôture change ; T3 ajout ou retrait (un texte
+  contient l'autre) ; T4 plusieurs changements dans un même texte ; T5 l'ordre change ; T6 même construction, autres
+  mots (parallèle) ; T7 formule partagée dans des textes différents ; T8 partage faible (mots fréquents seulement).
+- **Axe 2, la nature de chaque changement** (codes O et E du comparateur, typologie تطابق / تشابه / اختلاف du document) :
+  même racine, autre forme (E3) ; une lettre ou un pronom (E1, E2) ; autre racine (E4) ; mot ajouté ou retiré (O1) ;
+  mot déplacé (O3).
+Essai exploratoire (rangement automatique grossier des 100 paires, hors du code de l'étude ; réponses de l'auteur) :
+T1 5 (5 oui) ; T2 5 (5 oui) ; T3 19 (17 oui, 2 incertains) ; T4 31 (19 oui, 11 incertains, 1 non) ; T5 10 (5 oui,
+2 non, 3 incertains ; la détection de l'ordre par l'outil est peu fiable) ; T6 3 (aucun oui) ; T7 20 (13 oui,
+6 incertains, 1 non) ; T8 7 (1 oui, 4 non). Le rangement automatique fait des erreurs visibles : il sert seulement
+à donner des exemples. **Suite proposée** : l'auteur corrige la liste ; une page lui permet de ranger des paires par
+type, à l'aveugle ; on regarde ensuite quelles lignes des fiches séparent ses types.
