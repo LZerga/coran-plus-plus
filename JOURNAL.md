@@ -1327,3 +1327,25 @@ T1 5 (5 oui) ; T2 5 (5 oui) ; T3 19 (17 oui, 2 incertains) ; T4 31 (19 oui, 11 i
 6 incertains, 1 non) ; T8 7 (1 oui, 4 non). Le rangement automatique fait des erreurs visibles : il sert seulement
 à donner des exemples. **Suite proposée** : l'auteur corrige la liste ; une page lui permet de ranger des paires par
 type, à l'aveugle ; on regarde ensuite quelles lignes des fiches séparent ses types.
+
+### M-34 — Les أجزاء et les cadres « جزء … جزء » (2026-11-21, protocole fixé avant calcul)
+**Décisions de l'auteur (2026-11-21)** : faire des أجزاء un objet d'étude ; un cadre « x … y » où x et y sont des أجزاء
+(un mot ou plusieurs) ; conditions : même ordre, remplissages variés (au moins 2), trou libre (on regarde après le
+calcul), au moins 2 répétitions, sans condition de sourate ; les deux conditions proposées par Claude Code sont
+retenues avec la précision de l'auteur : **dégradé** (`و مَا` est gardé s'il apparaît aussi sans `كَان`, sinon seul
+`و مَا كَان` compte) et **marque** (et non filtre) pour les cadres faits seulement de mots fréquents. Un mot seul est le
+plus petit جزء.
+**Protocole, fixé avant le calcul** (textes distincts des deux découpages ; un texte compte une fois) :
+1. **أجزاء** : toute suite de mots consécutifs présente dans au moins 2 textes ; elle est **fermée** (gardée) s'il
+   n'existe pas de suite plus longue (un mot de plus à gauche ou à droite) présente dans exactement les mêmes textes.
+   C'est le dégradé : un جزء court qui n'apparaît jamais sans son prolongement n'est pas gardé.
+2. **Cadres « x … y »** : dans un même texte, un mot x puis plus loin un mot y (trou libre : de 0 à tous les mots
+   entre eux ; pour chaque texte, l'occurrence au trou le plus court) ; le cadre est gardé s'il est dans au moins 2
+   textes et si son trou porte au moins 2 remplissages différents (« Ø » quand x et y se touchent). Puis **fermeture** :
+   tant que toutes les occurrences ont le même mot juste avant x, juste après y, juste après x (dans le trou) ou juste
+   avant y (dans le trou), x ou y est prolongé de ce mot ; les cadres qui deviennent identiques sont réunis. Un cadre
+   court reste s'il a des occurrences que son prolongement n'a pas (dégradé).
+3. **Marque** : « mots fréquents » si x et y ne contiennent que des mots surveillés (liste de la porte, M-16).
+4. **Description** (pas de test ici ; le hasard n'est donné qu'à titre d'information, M-22) : nombre de أجزاء et de
+   cadres ; répartition par nombre de textes, par longueur de x et de y, par taille du trou ; exemples de dégradés ;
+   pour chaque cadre, ses textes, ses remplissages et ses références.
