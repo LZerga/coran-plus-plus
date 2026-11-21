@@ -1349,3 +1349,24 @@ plus petit جزء.
 4. **Description** (pas de test ici ; le hasard n'est donné qu'à titre d'information, M-22) : nombre de أجزاء et de
    cadres ; répartition par nombre de textes, par longueur de x et de y, par taille du trou ; exemples de dégradés ;
    pour chaque cadre, ses textes, ses remplissages et ses références.
+
+**Résultats M-34** (pages `ajza_*.html` ; tables `ajza_*.csv`, `cadres_xy_*.csv` ; 68 tests verts, dont 4 nouveaux ;
+statut ملاحظ) :
+
+| | segments | versets |
+|---|---|---|
+| أجزاء fermés (1 / 2 / 3 / 4 / 5 / 6+ mots) | 14 460 (4 295 / 5 008 / 2 687 / 1 185 / 554 / 731) | 15 338 |
+| cadres « x … y » | 26 586 | 52 084 |
+| dont marqués « mots fréquents » | 5 343 | 10 230 |
+| dont x et y d'un seul mot | 19 305 | 36 921 |
+| trou habituel (médiane) : 0 / 1–3 / 4–5 / 6 et plus | 1 986 / 11 165 / 5 238 / 8 197 | 2 302 / 11 799 / 7 654 / 30 329 |
+
+- **Le dégradé** : `و مَا` (545 textes) se ramifie en `و مَا كَان` (41), `و مَا بَيْنهمَا` (20), `و مَا كَانُوا` (16),
+  `و مَا نَحْن` (13), `و مَا أَدْرَىٰكَ مَا` (12)… ; chaque niveau garde ses propres textes.
+- **Le trou libre** (l'auteur voulait le voir après calcul) : un tiers des cadres des segments, et plus de la moitié
+  de ceux des versets, ont un trou habituel de 6 mots ou plus (x et y éloignés, souvent sans lien de construction) ;
+  les cadres dont le trou porte d'habitude 1 à 3 mots ressemblent le plus à des constructions
+  (`ٱلسَّمَٰوَٰت … ٱلْأَرْض` : `و` / `و مَا فِى` / `و لَا فِى` / `و مَن فِى` ; `و … عَذَاب` : `لَهم` ; `و … ٱلنَّاس` :
+  `لَٰكِنّ أَكْثَر` / `مِن`).
+**Question pour l'auteur (M-34)** : borner le trou après ce calcul (par exemple : trou habituel de 1 à 3 mots), ou le
+laisser libre et seulement trier l'affichage par taille de trou ? **Défaut** : trou libre, affichage trié.

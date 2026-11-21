@@ -28,6 +28,8 @@ from . import surgeneration as SG
 from . import pages_surgeneration as PSG
 from . import classes as CL
 from . import pages_classes as PCL
+from . import ajza as AJ
+from . import pages_ajza as PAJ
 from . import variations as V
 from . import recensement as R
 from .chemins import ETUDE_DIR, SORTIES
@@ -52,6 +54,7 @@ def main() -> None:
     por, has_p, res_p, crit = {}, {}, {}, {}
     rese, res_r, t3, res3, t4, res4 = {}, {}, {}, {}, {}, {}
     cat, res5, t7, res7, t6, res6 = {}, {}, {}, {}, {}, {}
+    aj, cxy, res_aj = {}, {}, {}
     versets = [[e.form for e in x.els] for x in V.load_segments(units, "aya")]
     for d in params["decoupages"]:
         print(f"recensement : {d} …", flush=True)
@@ -88,6 +91,10 @@ def main() -> None:
         res7[d] = SG.resume(t7[d])
         t6[d] = CL.etage6(rec[d], var_a, params)                                    # étape 6 (M-30 bis)
         res6[d] = CL.resume(t6[d])
+        F_d = [t.forms for t in rec[d].textes]                                       # أجزاء, cadres x … y (M-34)
+        aj[d] = AJ.ajza(F_d)
+        cxy[d] = AJ.cadres_xy(F_d, por[d].surveilles)
+        res_aj[d] = AJ.resume(aj[d], cxy[d], F_d)
         res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])
     recouv = R.recouvrement(rec["souple"], rec["aya"])
@@ -95,7 +102,7 @@ def main() -> None:
         "date": datetime.date.today().isoformat(), "code": version_du_code(),
         "parametres": params, "parametres_empreinte": hashlib.sha256(texte_params.encode()).hexdigest()[:10],
         "tirages": params["hasard"]["tirages"], "sources": units.attrs.get("sources", {}),
-        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "surgeneration": res7, "classes": res6, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
+        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "surgeneration": res7, "classes": res6, "ajza": res_aj, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -127,8 +134,11 @@ def main() -> None:
         (SORTIES / f"surgeneration_{d}.html").write_text(PSG.page_surgeneration(r, t7[d]), encoding="utf-8")
         CL.table(t6[d]).to_csv(tables / f"classes_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"classes_{d}.html").write_text(PCL.page_classes(r, t6[d]), encoding="utf-8")
+        AJ.table_ajza(aj[d], r).to_csv(tables / f"ajza_{d}.csv", index=False, encoding="utf-8-sig")
+        AJ.table_cadres(cxy[d], r, [t.forms for t in r.textes]).to_csv(tables / f"cadres_xy_{d}.csv", index=False, encoding="utf-8-sig")
+        (SORTIES / f"ajza_{d}.html").write_text(PAJ.page_ajza(r, aj[d], cxy[d]), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
-    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PCL.section_accueil(res6) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
+    (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PCL.section_accueil(res6) + PAJ.section_accueil(res_aj) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"fait en {journal['secondes']} s → {SORTIES / 'index.html'}")
     if "--ouvrir" in sys.argv:

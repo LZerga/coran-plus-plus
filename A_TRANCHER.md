@@ -1,12 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-20.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-21.
 
-## À trancher (3)
+## À trancher (4)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
+| M-34 | Cadres « x … y » : avec le trou libre, un tiers des cadres (segments) ont x et y éloignés de 6 mots ou plus. Borner le trou (par exemple 1 à 3 mots d'habitude), ou le laisser libre et seulement trier l'affichage ? | trou libre, affichage trié |
 | M-33 | Typologie des متشابهات (journal M-33) : corriger la liste proposée (8 types de structure, 5 natures de changement), puis ranger des paires par type sur une page, à l'aveugle ? | rien |
 | M-32 | Validation : la vue « variation » est validée (40 paires, 0 non) ; la vue « formule » contient 2 متشابهات sur 3 à vos yeux, surtout quand les deux textes partagent un bloc d'au moins 3 mots (13 oui sur 14). Séparer la vue « formule » en « formule partagée » (bloc ≥ 3 mots) et « partage faible », puis confirmer sur un second échantillon à l'aveugle de 40 paires ? | rien ne change |
 | M-30 (2) | Comparer les classes de substitution (faites à partir du texte seul) avec les étiquettes du corpus (nom, verbe, adjectif…), comme une information à côté, sans les faire entrer dans l'analyse (règle 4) ? | non |
