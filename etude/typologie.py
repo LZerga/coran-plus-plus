@@ -37,6 +37,7 @@ class Classe:
     cadre: str = ""                                            # le cadre affiché (le plus long)
     marques: list[str] = field(default_factory=list)
     cadres: list[str] = field(default_factory=list)            # tous les cadres ancrés partagés (M-36)
+    trou: tuple[int, int] | None = None                         # C : un mot contre un mot (places dans A et B, M-37)
 
 
 def natures_de(contenu: list[str]) -> list[str]:
@@ -100,11 +101,13 @@ def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
             c = ancres[0]
             _, a1, b0, _ = c.occ[f.a]
             _, c1, d0, _ = c.occ[f.b]
+            trou = None
             if b0 - a1 == 2 and d0 - c1 == 2:              # un mot contre un mot dans le trou
                 nat = [_CODE[P.code(E[f.a][a1 + 1], E[f.b][c1 + 1])]]
+                trou = (a1 + 1, c1 + 1)
             else:
                 nat = ["plusieurs mots"]
-            out.append(Classe(f.a, f.b, "C", nat, str(c), marques, [str(x) for x in ancres]))
+            out.append(Classe(f.a, f.b, "C", nat, str(c), marques, [str(x) for x in ancres], trou))
             continue
         if partages:
             marques = marques + ["cadres de mots fréquents"]

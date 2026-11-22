@@ -1478,3 +1478,25 @@ milieu, mot entier), et séparer les mots sans racine (particules et pronoms) de
    communs (`هم → كم`, `ة → ت`, `Ø → ف`), et la **place** : début, fin, milieu, ou mot entier (rien en commun).
 5. **Description** : comptes par catégorie et par place ; les changements de lettres les plus fréquents avec des
    exemples ; une matrice catégorie × type de paire. Aucun test, aucune interprétation (règle 5).
+
+**Résultats M-37** (pages `mots_*.html` ; tables `mots_*.csv` ; 74 tests verts, dont 2 nouveaux ; statut ملاحظ) :
+
+| catégorie du remplacement | segments | versets |
+|---|---|---|
+| même base, pronom changé | 205 | 149 |
+| même base, lettre ajoutée ou retirée | 635 | 268 |
+| même racine, autre forme | 842 | 308 |
+| autre racine | 2 167 | 636 |
+| deux mots sans racine | 466 | 215 |
+| deux noms | 17 | 14 |
+| mélange (un mot à racine, un sans racine) | 416 | 243 |
+| **total** (place : début / fin / milieu / mot entier) | **4 748** (1 091 / 1 097 / 628 / 1 932) | 1 833 |
+
+Les changements de lettres les plus fréquents (segments, hors « autre racine ») : `ف` ajouté au début 143
+(`أُولَٰئِك / فَأُولَٰئِك`, `مَا / فَمَا`) ; `إِنّ ↔ و` 125 ; `ٱ` ajouté au début 69 (`تَبِع / ٱتَّبَع`, `ٱللَّه / لِلَّه`) ;
+`ة ↔ ت` en fin 67 (`مَعْدُودَة / مَعْدُودَٰت`, `ءَايَة / ءَايَٰت`) ; `ب` au début 66 (`بِٱلْيَوْم / ٱلْيَوْم`) ; `ل` au début 65
+(`قَدِير / لَقَدِير`) ; `اء ↔ وت` 57 (`ٱلسَّمَاء / ٱلسَّمَٰوَٰت`) ; `ا ↔ م` en fin 56 (`تَحْتهَا / تَحْتهم`) ; `ت ↔ ي` au début 47
+(`تَعْمَلُون / يَعْمَلُون`) ; `Ø ↔ ا` en fin 45 (`قَدِير / قَدِيرا`) ; `لَهم / لَكُم` : deux mots sans racine, `ه ↔ ك` au milieu.
+- Correction en chemin : le premier filtre des lettres ne gardait que la plage des lettres arabes de base et perdait
+  l'alif de liaison (`تَبِع / ٱتَّبَع` sortait sans changement) ; il retire maintenant seulement les signes posés sur les
+  lettres (catégorie Unicode Mn) et le trait d'allongement.
