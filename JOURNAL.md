@@ -1463,3 +1463,18 @@ autre forme 45 (`ة ↔ ت` en fin de mot, `ي ↔ ت` en début) ; même base, 
 même base, un pronom 11. **Proposition (M-37, à trancher)** : détailler l'axe 2 à partir des seules notions du document
 (forme, racine, lettre, pronom) : pour chaque mot remplacé, les lettres qui changent et leur place (début, fin,
 milieu, mot entier), et séparer les mots sans racine (particules et pronoms) des noms propres.
+
+### M-37 — La typologie des mots, par lettres (2026-11-22, protocole fixé avant calcul)
+**Décision de l'auteur** : détailler (« Oui, détaille »).
+**Protocole** (paires classées A1 à A5 et C, M-35, M-36 ; segments et versets) :
+1. **Remplacements** : dans chaque paire, chaque mot remplacé par un mot (opération O2 du comparateur) ; pour C, le trou
+   quand il porte un mot contre un mot. Une paire compte une fois pour chaque remplacement qu'elle porte.
+2. **Sorte de chaque mot**, d'après l'annotation (déjà utilisée pour la racine) : mot à racine ; sans racine — nom
+   (`نوح`, `لوط` : l'annotation les marque comme noms) ; sans racine — autre (particules, pronoms : `إِنّ`, `و`, `لَهم`).
+3. **Catégorie du remplacement** : même base, pronom changé ; même base, lettre ajoutée ou retirée ; même racine, autre
+   forme ; autre racine (deux mots à racine) ; deux mots sans racine ; deux noms ; mélange (un mot à racine et un mot
+   sans racine).
+4. **Lettres** (lettres seules, sans les signes) : ce qui change de l'un à l'autre une fois ôtés le début et la fin
+   communs (`هم → كم`, `ة → ت`, `Ø → ف`), et la **place** : début, fin, milieu, ou mot entier (rien en commun).
+5. **Description** : comptes par catégorie et par place ; les changements de lettres les plus fréquents avec des
+   exemples ; une matrice catégorie × type de paire. Aucun test, aucune interprétation (règle 5).
