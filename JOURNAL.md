@@ -1386,3 +1386,29 @@ Exemples (segments, sans la marque) : `ٱلسَّمَٰوَٰت … ٱلْأَر
 `ٱللَّه … رَسُوله` (54 : `و` / `عَلَى`…). Remarque : la fermeture peut prolonger x ou y dans le trou ; 213 cadres finissent
 avec un trou souvent vide (par exemple `ءَامَنُوا … و عَمِلُوا ٱلصَّٰلِحَٰت`, 48 fois collés, une fois `مِنكُم`) : ce sont
 des أجزاء continus avec un ajout rare.
+
+### M-35 — Classement des paires par types et matrice des types (2026-11-22, protocole fixé avant calcul)
+**Décision de l'auteur** : classer (« oui tu classe »). Question de l'auteur : le classement résout-il les trois
+conventions de l'inventaire (M-34) ? Réponse : en partie — au niveau d'une paire, l'alignement des deux textes situe
+exactement les أجزاء communs (la convention de « l'occurrence la plus proche » ne joue plus) ; une règle choisit le
+cadre qui relie la paire (le chevauchement des cadres reste dans l'inventaire, pas dans le classement) ; un cadre au
+trou presque toujours vide devient, pour la paire, un ajout (type A3).
+**Protocole, fixé avant le calcul** (toutes les fiches du lot 1 bis : portes 1, 2 et 3 ; segments et versets ; les
+paires hors de la porte ne sont pas classées) :
+- **Type A, variation d'un même texte** : au moins la moitié des mots du plus long texte identiques (le seuil de la vue
+  « variation », validé à l'aveugle, M-31). Sous-types, dans cet ordre : **A5** un mot déplacé (O3) ; **A4** deux zones
+  ou plus ; **A3** ajout ou retrait (la zone ne contient que des ajouts ou retraits) ; **A2** la clôture change (la
+  zone touche le dernier mot des deux textes) ; **A1** un mot ou un bloc remplacé ailleurs. Les paires de la seule
+  porte 3 portent la marque « à vérifier ».
+- Sinon, **type B, formule partagée** : un bloc identique d'au moins 3 mots à la suite dans les deux textes (critère
+  tiré de la validation M-31, donc à confirmer : marqué comme tel).
+- Sinon, **type C, construction partagée** : les deux textes portent un même cadre « x … y » de l'inventaire (trou de 1
+  à 3 mots, M-34) avec des remplissages différents ; si plusieurs, celui dont x et y ont le plus de mots, puis le plus
+  répandu ; marque « mots fréquents » reprise du cadre.
+- Sinon, **type D, partage faible**.
+- **Axe 2, la nature** (les changements de la paire, d'après les opérations du comparateur ; pour C, le remplissage du
+  trou) : un mot remplacé de même racine (E3) ; une lettre ou un pronom (E1, E2) ; un mot d'une autre racine (E4) ; un
+  ajout ou un retrait (O1) ; un déplacement (O3) ; « plusieurs mots » quand le trou d'un cadre C n'est pas un mot contre
+  un mot.
+- **Matrice** : types × natures (une paire compte dans chaque nature qu'elle porte) ; pour les 100 paires de la
+  validation, les réponses de l'auteur par type.
