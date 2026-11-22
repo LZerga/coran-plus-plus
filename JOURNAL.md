@@ -1412,3 +1412,27 @@ paires hors de la porte ne sont pas classées) :
   un mot.
 - **Matrice** : types × natures (une paire compte dans chaque nature qu'elle porte) ; pour les 100 paires de la
   validation, les réponses de l'auteur par type.
+
+**Résultats M-35** (pages `typologie_*.html` ; tables `typologie_*.csv` ; 72 tests verts, dont 3 nouveaux ; statut ملاحظ) :
+
+| type | segments | versets |
+|---|---|---|
+| A1 un mot ou un bloc remplacé | 441 | 70 |
+| A2 la clôture change | 497 | 102 |
+| A3 ajout ou retrait | 2 138 | 327 |
+| A4 plusieurs changements (dont « à vérifier ») | 3 552 (1 982) | 611 (149) |
+| A5 un mot déplacé (dont « à vérifier ») | 1 336 (684) | 503 (90) |
+| B formule partagée | 14 389 | 22 918 |
+| C construction partagée (dont cadres de mots fréquents) | 3 786 (2 567) | 12 206 (10 351) |
+| D partage faible | 1 748 | 2 926 |
+
+**Les réponses de l'auteur (M-31) par type** (segments, 100 paires) : A1-A3 : 27 oui, 2 incertains ; A4 : 19 oui,
+11 incertains, 1 non ; A5 : 5 oui, 2 non, 3 incertains ; B : 13 oui, 6 incertains, 1 non (critère tiré de ces mêmes
+réponses) ; **C : 1 oui, 3 non, 1 incertain** ; D : 3 non, 2 incertains.
+- Les types A1 à A3 sont des متشابهات sans hésitation ; A4 est la zone d'hésitation ; A5 dépend d'une détection de
+  l'ordre peu fiable.
+- **C, tel qu'il est défini, n'est pas reconnu** sur les 5 paires jugées : la plupart des paires C passent par un cadre
+  de mots fréquents (2 567 sur 3 786). Trop peu de cas pour conclure ; à regarder avec l'auteur (C sans la marque
+  « mots fréquents », C par cadres plus longs).
+- Limites : les mots sans racine (`لَهم / لَكُم`) sortent comme « autre racine » (annotation) ; un bloc ne compte que
+  des mots identiques (`أُولَٰئِك / فَأُولَٰئِك هُم ٱلْمُفْلِحُون` tombe en D) ; les paires hors de la porte ne sont pas classées.

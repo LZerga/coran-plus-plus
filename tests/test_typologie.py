@@ -1,0 +1,42 @@
+"""Typologie des متشابهات (M-35). Tests fixés avant le calcul."""
+
+from pathlib import Path
+
+import pytest
+import yaml
+
+from etude import typologie as TY
+
+PARAMS = yaml.safe_load((Path(__file__).resolve().parents[1] / "parametres.yaml").read_text(encoding="utf-8"))
+
+
+def test_natures():
+    assert TY.natures_de(["O2-E3 : a → b", "O1 : Ø → c"]) == ["même racine", "ajout ou retrait"]
+    assert TY.natures_de(["O3 + O2-E4 : a → b"]) == ["autre racine", "déplacement"]
+
+
+@pytest.fixture(scope="module")
+def classes():
+    from etude import ajza as AJ, corpus as C, portes as PO, recensement as R
+    r = R.recenser(C.load(), "souple", PARAMS)
+    po = PO.ouvrir(r, PARAMS)
+    cx = AJ.cadres_xy([t.forms for t in r.textes], po.surveilles, trou_min=1, trou_max=3)
+    return r, po, TY.classer(r, po.fiches, cx, PARAMS)
+
+
+def test_un_type_par_paire(classes):
+    r, po, cl = classes
+    assert len(cl) == len(po.fiches) and all(c.type in TY.TYPES for c in cl)
+    s = PARAMS["vues"]["variation_degre_min"]
+    for f, c in zip(po.fiches, cl):
+        assert (f.degre >= s) == c.type.startswith("A")
+        assert c.type != "B" or max(f.suites or [0]) >= 3
+        assert (c.type == "C") == bool(c.cadre)
+
+
+def test_exemple_du_document(classes):
+    """16:11 / 13:3 : un mot remplacé, de même racine (A1)."""
+    r, po, cl = classes
+    k = {ref: {i for i, t in enumerate(r.textes) if ref in t.refs and len(t.forms) == 6} for ref in ("16:11", "13:3")}
+    c = [c for c in cl if {c.a, c.b} & k["16:11"] and {c.a, c.b} & k["13:3"]]
+    assert any(x.type == "A1" and x.natures == ["même racine"] for x in c)

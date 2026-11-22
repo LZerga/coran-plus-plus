@@ -1,0 +1,127 @@
+"""Classement des paires par types d'تشابه et matrice des types (JOURNAL M-33 à M-35).
+
+Axe 1, la structure (ce que les deux textes partagent) :
+- **A, variation d'un même texte** : au moins la moitié des mots du plus long texte identiques ; sous-types A5 un mot
+  déplacé, A4 deux zones ou plus, A3 ajout ou retrait, A2 la clôture change, A1 un mot ou un bloc remplacé ailleurs ;
+- **B, formule partagée** : un bloc identique d'au moins 3 mots à la suite (critère tiré de la validation M-31, à
+  confirmer) ;
+- **C, construction partagée** : un même cadre « x … y » (inventaire M-34) avec des remplissages différents ;
+- **D, partage faible**.
+Axe 2, la nature des changements : même racine, lettre ou pronom, autre racine, ajout ou retrait, déplacement,
+plusieurs mots. Description seulement (règle 5).
+"""
+
+from __future__ import annotations
+
+import collections
+from dataclasses import dataclass, field
+
+from . import ajza as AJ
+from . import pairs as P
+
+TYPES = ("A1", "A2", "A3", "A4", "A5", "B", "C", "D")
+NOMS_TYPES = {"A1": "A1 un mot ou un bloc remplacé", "A2": "A2 la clôture change", "A3": "A3 ajout ou retrait",
+              "A4": "A4 plusieurs changements", "A5": "A5 un mot déplacé", "B": "B formule partagée",
+              "C": "C construction partagée", "D": "D partage faible"}
+NATURES = ("même racine", "lettre ou pronom", "autre racine", "ajout ou retrait", "déplacement", "plusieurs mots")
+_CODE = {1: "lettre ou pronom", 2: "lettre ou pronom", 3: "même racine", 4: "autre racine"}
+
+
+@dataclass
+class Classe:
+    a: int
+    b: int
+    type: str
+    natures: list[str]
+    cadre: str = ""
+    marques: list[str] = field(default_factory=list)
+
+
+def natures_de(contenu: list[str]) -> list[str]:
+    out = set()
+    for z in contenu:
+        ops = z.split(" : ")[0]
+        if "E3" in ops:
+            out.add("même racine")
+        if "E1" in ops or "E2" in ops:
+            out.add("lettre ou pronom")
+        if "E4" in ops:
+            out.add("autre racine")
+        if "O1" in ops:
+            out.add("ajout ou retrait")
+        if "O3" in ops:
+            out.add("déplacement")
+    return [n for n in NATURES if n in out]
+
+
+def sous_type_a(f, la: int, lb: int) -> str:
+    noms = [z.split(" : ")[0] for z in f.contenu]
+    if any("O3" in n for n in noms):
+        return "A5"
+    if f.zones >= 2:
+        return "A4"
+    if all(set(op.strip() for op in n.split("+")) <= {"O1"} for n in noms):
+        return "A3"
+    if f.pos_a and f.pos_b and max(f.pos_a) == la - 1 and max(f.pos_b) == lb - 1:
+        return "A2"
+    return "A1"
+
+
+def index_cadres(cadres: list[AJ.CadreXY]) -> dict[int, list[int]]:
+    idx = collections.defaultdict(list)
+    for n, c in enumerate(cadres):
+        for k in c.occ:
+            idx[k].append(n)
+    return idx
+
+
+def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
+    F = [t.forms for t in r.textes]
+    E = [t.seg.els for t in r.textes]
+    seuil = params["vues"]["variation_degre_min"]
+    idx = index_cadres(cadres)
+    out = []
+    for f in fiches:
+        A, B = F[f.a], F[f.b]
+        marques = ["à vérifier"] if f.porte == "3" else []
+        if f.degre >= seuil:
+            out.append(Classe(f.a, f.b, sous_type_a(f, len(A), len(B)), natures_de(f.contenu), "", marques))
+            continue
+        if max(f.suites or [0]) >= 3:
+            out.append(Classe(f.a, f.b, "B", natures_de(f.contenu), "", marques + ["critère à confirmer"]))
+            continue
+        communs = set(idx.get(f.a, ())) & set(idx.get(f.b, ()))
+        choix = [cadres[n] for n in communs if cadres[n].remplissage(F, f.a) != cadres[n].remplissage(F, f.b)]
+        if choix:
+            c = max(choix, key=lambda c: (len(c.x) + len(c.y), len(c.occ), str(c)))
+            _, a1, b0, _ = c.occ[f.a]
+            _, c1, d0, _ = c.occ[f.b]
+            if b0 - a1 == 2 and d0 - c1 == 2:              # un mot contre un mot dans le trou
+                nat = [_CODE[P.code(E[f.a][a1 + 1], E[f.b][c1 + 1])]]
+            else:
+                nat = ["plusieurs mots"]
+            out.append(Classe(f.a, f.b, "C", nat, str(c), marques + (["mots fréquents"] if c.frequents else [])))
+            continue
+        out.append(Classe(f.a, f.b, "D", natures_de(f.contenu), "", marques))
+    return out
+
+
+def matrice(cl: list[Classe]) -> dict[str, dict[str, int]]:
+    m = {t: {n: 0 for n in NATURES} for t in TYPES}
+    for c in cl:
+        for n in c.natures:
+            m[c.type][n] += 1
+    return m
+
+
+def resume(cl: list[Classe]) -> dict:
+    return {"paires": len(cl), "types": {t: sum(c.type == t for c in cl) for t in TYPES},
+            "a_verifier_par_type": {t: sum(c.type == t and "à vérifier" in c.marques for c in cl) for t in TYPES},
+            "C_mots_frequents": sum(c.type == "C" and "mots fréquents" in c.marques for c in cl)}
+
+
+def table(cl: list[Classe], r) -> "pd.DataFrame":
+    import pandas as pd
+    return pd.DataFrame([{"type": c.type, "nature": " | ".join(c.natures), "cadre": c.cadre, "marques": " | ".join(c.marques),
+                          "texte_a": " ".join(r.textes[c.a].forms), "refs_a": " ".join(r.textes[c.a].refs),
+                          "texte_b": " ".join(r.textes[c.b].forms), "refs_b": " ".join(r.textes[c.b].refs)} for c in cl])
