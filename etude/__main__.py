@@ -93,7 +93,7 @@ def main() -> None:
         res6[d] = CL.resume(t6[d])
         F_d = [t.forms for t in rec[d].textes]                                       # أجزاء, cadres x … y (M-34)
         aj[d] = AJ.ajza(F_d)
-        cxy[d] = AJ.cadres_xy(F_d, por[d].surveilles)
+        cxy[d] = AJ.cadres_xy(F_d, por[d].surveilles, trou_min=params["ajza"]["trou_min"], trou_max=params["ajza"]["trou_max"])
         res_aj[d] = AJ.resume(aj[d], cxy[d], F_d)
         res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])

@@ -108,12 +108,16 @@ def _fermer(F, occ: dict[int, list[int]]) -> dict[int, list[int]] | None:
     return occ if len(trous) >= 2 else None
 
 
-def cadres_xy(F: list[list[str]], surveilles: set[str], n_min_textes: int = 2) -> list[CadreXY]:
+def cadres_xy(F: list[list[str]], surveilles: set[str], n_min_textes: int = 2,
+              trou_min: int = 0, trou_max: int | None = None) -> list[CadreXY]:
+    """`trou_min`, `trou_max` : nombre de mots entre x et y dans une occurrence (décision de l'auteur, M-34 :
+    1 à 3, à élargir peut-être plus tard)."""
     brut = collections.defaultdict(dict)                 # (x, y) -> texte -> (i, j) au trou le plus court
     for k, f in enumerate(F):
         vus = {}
         for i in range(len(f)):
-            for j in range(i + 1, len(f)):
+            fin = len(f) if trou_max is None else min(len(f), i + trou_max + 2)
+            for j in range(i + 1 + trou_min, fin):
                 c = (f[i], f[j])
                 if c not in vus or j - i < vus[c][1] - vus[c][0]:
                     vus[c] = (i, j)

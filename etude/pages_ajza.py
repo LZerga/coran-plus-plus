@@ -23,7 +23,7 @@ def page_ajza(r: Recensement, aj: dict, cadres: list[AJ.CadreXY]) -> str:
     g1 = barres(["1", "2", "3", "4", "5", "6 +"], [("أجزاء fermés", [lg.get(k, 0) for k in range(1, 7)], "var(--s1)")],
                 "أجزاء fermés selon leur nombre de mots")
     tm = s["trou_median"]
-    g2 = barres(["0 (collés)", "1", "2", "3", "4", "5", "6 +"], [("cadres", [tm.get(k, 0) for k in range(0, 7)], "var(--s2)")],
+    g2 = barres(["1", "2", "3"], [("cadres", [tm.get(k, 0) for k in range(1, 4)], "var(--s2)")],
                 "Cadres « x … y » : taille habituelle (médiane) du trou")
     deux = sorted((g for g in aj if len(g) == 2), key=lambda g: -len(aj[g]))
     racine = deux[0] if deux else ()
@@ -32,23 +32,22 @@ def page_ajza(r: Recensement, aj: dict, cadres: list[AJ.CadreXY]) -> str:
                   for g in branches)
     tete = ("<tr><th>cadre</th><th>textes</th><th>trou médian</th><th>trous vides</th>"
             "<th>remplissages (textes)</th><th>réf.</th></tr>")
-    rempli = [c for c in cadres if not c.frequents and 1 <= c.trou_median(F) <= 3]
-    frequents = [c for c in cadres if c.frequents and 1 <= c.trou_median(F) <= 3]
+    rempli = [c for c in cadres if not c.frequents]
+    frequents = [c for c in cadres if c.frequents]
     corps = f"""
 <h1>Les أجزاء et les cadres « جزء … جزء » — {NOMS[r.decoupage]}</h1>
 <p>M-34. Un <b>جزء</b> est une suite de mots présente dans au moins deux textes ; il est gardé s'il n'est pas toujours
 prolongé de la même façon (le dégradé : un جزء court n'est gardé que s'il apparaît aussi sans son prolongement). Un
 <b>cadre « x … y »</b> : un جزء x, puis plus loin un جزء y, dans au moins deux textes, avec au moins deux remplissages
-différents dans le trou ; le trou est libre. Un mot seul est le plus petit جزء. La marque « mots fréquents » (x et y
+différents dans le trou ; le trou porte de 1 à 3 mots dans chaque occurrence (décision de l'auteur, M-34 ; un
+premier calcul avec un trou libre est noté au journal). Un mot seul est le plus petit جزء. La marque « mots fréquents » (x et y
 faits seulement de mots surveillés) n'écarte rien. Description seulement : aucun test.</p>
 <p><b>{s['ajza']:,}</b> أجزاء fermés ; <b>{s['cadres']:,}</b> cadres, dont {s['cadres_mots_frequents']:,} marqués « mots fréquents » et
-{s['cadres_x_y_d_un_mot']:,} où x et y sont d'un seul mot. Le trou libre : dans {s['trou_vide_majoritaire']:,} cadres, x et y sont
-collés dans plus de la moitié des textes (un جزء continu, avec quelques occurrences éloignées) ; ce sont les cadres dont
-le trou porte d'habitude un à trois mots qui ressemblent le plus à une construction.</p>
+{s['cadres_x_y_d_un_mot']:,} où x et y sont d'un seul mot.</p>
 {g1}{g2}
 <h2>Un dégradé : <bdi class='ar'>{E(' '.join(racine))}</bdi> ({len(aj.get(racine, ()))} textes) et ses prolongements</h2>
 <ul>{deg}</ul>
-<h2>Cadres dont le trou porte d'habitude 1 à 3 mots (les 300 plus répandus)</h2>
+<h2>Les 300 cadres les plus répandus</h2>
 <div class='wrap'><table>{tete}{''.join(_ligne(c, r, F) for c in rempli[:300])}</table></div>
 <h2>Les mêmes, marqués « mots fréquents » (les 100 plus répandus)</h2>
 <div class='wrap'><table>{tete}{''.join(_ligne(c, r, F) for c in frequents[:100])}</table></div>

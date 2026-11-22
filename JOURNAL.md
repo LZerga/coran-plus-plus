@@ -1370,3 +1370,19 @@ statut ملاحظ) :
   `لَٰكِنّ أَكْثَر` / `مِن`).
 **Question pour l'auteur (M-34)** : borner le trou après ce calcul (par exemple : trou habituel de 1 à 3 mots), ou le
 laisser libre et seulement trier l'affichage par taille de trou ? **Défaut** : trou libre, affichage trié.
+
+**Décision de l'auteur sur le trou (2026-11-22)** : borner le trou de 1 à 3 mots dans chaque occurrence ; on élargira
+peut-être si l'analyse se précise (paramètres `ajza.trou_min`, `ajza.trou_max`). Résultats (69 tests verts) :
+
+| | segments | versets |
+|---|---|---|
+| cadres « x … y » (trou de 1 à 3 mots) | 10 910 (contre 26 586 avec le trou libre) | 13 551 (contre 52 084) |
+| dont marqués « mots fréquents » | 2 821 | 3 958 |
+| dont x et y d'un seul mot | 7 751 | 9 584 |
+| dans 2 textes / 3–5 / 6–10 / 11 et plus | 4 906 / 3 836 / 1 260 / 908 | 6 031 / 4 740 / 1 568 / 1 212 |
+
+Exemples (segments, sans la marque) : `ٱلسَّمَٰوَٰت … ٱلْأَرْض` (151 textes : `و` / `و مَا فِى` / `و لَا فِى` / `و مَن فِى`) ;
+`و … مُوسَى` (62 : `لَقَد ءَاتَيْنَا` / `قَال` / `إِذ قَال` / `أَوْحَيْنَا إِلَى`) ; `و … عَذَاب` (60 : `لَهم`…) ;
+`ٱللَّه … رَسُوله` (54 : `و` / `عَلَى`…). Remarque : la fermeture peut prolonger x ou y dans le trou ; 213 cadres finissent
+avec un trou souvent vide (par exemple `ءَامَنُوا … و عَمِلُوا ٱلصَّٰلِحَٰت`, 48 fois collés, une fois `مِنكُم`) : ce sont
+des أجزاء continus avec un ajout rare.

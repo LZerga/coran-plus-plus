@@ -31,6 +31,10 @@ niveaux:                      # longueur du plus court des deux segments, en cas
   B: 4                        # 4 cases : gardé, marqué
                               # moins de 4 : niveau C, traité par les cadres (lot 4), pas par paires
 
+ajza:                         # cadres « x … y » (M-34)
+  trou_min: 1                 # mots entre x et y, dans chaque occurrence : de 1 à 3 (décision de l'auteur, 2026-11-22 ;
+  trou_max: 3                 #   on élargira peut-être si l'analyse se précise)
+
 regles:                       # lot 3, première partie (M-21 à M-23)
   moitie_graine: 20261113     # 114 sourates tirées en deux moitiés de 57 : A cherche, B confirme
   permutations: 999           # contrôle : remplissages échangés entre les lignes du cadre (et dans la sourate)
