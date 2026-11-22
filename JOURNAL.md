@@ -1500,3 +1500,11 @@ Les changements de lettres les plus fréquents (segments, hors « autre racine �
 - Correction en chemin : le premier filtre des lettres ne gardait que la plage des lettres arabes de base et perdait
   l'alif de liaison (`تَبِع / ٱتَّبَع` sortait sans changement) ; il retire maintenant seulement les signes posés sur les
   lettres (catégorie Unicode Mn) et le trait d'allongement.
+
+### M-38 — État des lieux (2026-11-22)
+À la demande de l'auteur (la vision globale lui échappe ; plusieurs entrées ; quelle méthode ; quelles relations ; que
+lui reste-t-il à faire ?), page `sorties/2026-11-22_etat_des_lieux.html` : trois échelles emboîtées (la paire de textes,
+le جزء et le cadre, le mot) ; la carte du texte au mot (porte → fiche → typologie → familles par type → mots → règles et
+contrôles) ; chaque entrée avec sa question ; les relations ; une méthode de lecture du général au particulier ; ce que
+fait la machine (remplir, compter, ranger, contrôler) et ce qui reste à l'auteur (lire par types et par familles,
+choisir des questions de recherche, corriger la typologie, écrire l'interprétation).
