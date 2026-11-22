@@ -1436,3 +1436,16 @@ réponses) ; **C : 1 oui, 3 non, 1 incertain** ; D : 3 non, 2 incertains.
   « mots fréquents », C par cadres plus longs).
 - Limites : les mots sans racine (`لَهم / لَكُم`) sortent comme « autre racine » (annotation) ; un bloc ne compte que
   des mots identiques (`أُولَٰئِك / فَأُولَٰئِك هُم ٱلْمُفْلِحُون` tombe en D) ; les paires hors de la porte ne sont pas classées.
+
+### M-36 — Type C redéfini : cadres ancrés, tous les cadres d'une paire notés (2026-11-22, protocole fixé avant calcul)
+**Réponse de l'auteur** : il s'est peut-être trompé dans sa première lecture du type C ; il adopte ce qui est fait sans
+en être satisfait et demande de redéfinir C ; sur les cadres qui se chevauchent, son intuition : si une paire partage
+« x … y » et « z … s », pourquoi ne pas les recenser tous les deux ? Il juge que le type C gagne à être travaillé.
+**Protocole** :
+- **C** : la paire partage au moins un cadre « x … y » de l'inventaire (trou de 1 à 3 mots, M-34), avec des remplissages
+  différents, et **ancré** : x ou y contient au moins un mot non surveillé (le cadre ne porte pas la marque « mots
+  fréquents »). **Tous** les cadres ancrés partagés par la paire sont notés (proposition de l'auteur) ; le plus long
+  (x et y ayant le plus de mots, puis le plus répandu) sert seulement à l'affichage.
+- Une paire qui ne partage que des cadres de mots fréquents passe en **D**, avec la marque « cadres de mots fréquents ».
+- Le reste (ordre A > B > C > D, natures) est inchangé. On regarde ensuite les 100 paires de la validation sous cette
+  définition (sans conclusion : trop peu de paires C).
