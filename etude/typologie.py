@@ -5,7 +5,8 @@ Axe 1, la structure (ce que les deux textes partagent) :
   déplacé, A4 deux zones ou plus, A3 ajout ou retrait, A2 la clôture change, A1 un mot ou un bloc remplacé ailleurs ;
 - **B, formule partagée** : un bloc identique d'au moins 3 mots à la suite (critère tiré de la validation M-31, à
   confirmer) ;
-- **C, construction partagée** : un même cadre « x … y » (inventaire M-34) avec des remplissages différents ;
+- **C, construction partagée** : un même cadre « x … y » ancré (x ou y contient un mot non surveillé ; inventaire M-34),
+  avec des remplissages différents ; tous les cadres ancrés partagés sont notés (M-36) ;
 - **D, partage faible**.
 Axe 2, la nature des changements : même racine, lettre ou pronom, autre racine, ajout ou retrait, déplacement,
 plusieurs mots. Description seulement (règle 5).
@@ -33,8 +34,9 @@ class Classe:
     b: int
     type: str
     natures: list[str]
-    cadre: str = ""
+    cadre: str = ""                                            # le cadre affiché (le plus long)
     marques: list[str] = field(default_factory=list)
+    cadres: list[str] = field(default_factory=list)            # tous les cadres ancrés partagés (M-36)
 
 
 def natures_de(contenu: list[str]) -> list[str]:
@@ -91,17 +93,21 @@ def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
             out.append(Classe(f.a, f.b, "B", natures_de(f.contenu), "", marques + ["critère à confirmer"]))
             continue
         communs = set(idx.get(f.a, ())) & set(idx.get(f.b, ()))
-        choix = [cadres[n] for n in communs if cadres[n].remplissage(F, f.a) != cadres[n].remplissage(F, f.b)]
-        if choix:
-            c = max(choix, key=lambda c: (len(c.x) + len(c.y), len(c.occ), str(c)))
+        partages = [cadres[n] for n in communs if cadres[n].remplissage(F, f.a) != cadres[n].remplissage(F, f.b)]
+        ancres = [c for c in partages if not c.frequents]          # M-36 : x ou y contient un mot non surveillé
+        if ancres:
+            ancres.sort(key=lambda c: (-(len(c.x) + len(c.y)), -len(c.occ), str(c)))
+            c = ancres[0]
             _, a1, b0, _ = c.occ[f.a]
             _, c1, d0, _ = c.occ[f.b]
             if b0 - a1 == 2 and d0 - c1 == 2:              # un mot contre un mot dans le trou
                 nat = [_CODE[P.code(E[f.a][a1 + 1], E[f.b][c1 + 1])]]
             else:
                 nat = ["plusieurs mots"]
-            out.append(Classe(f.a, f.b, "C", nat, str(c), marques + (["mots fréquents"] if c.frequents else [])))
+            out.append(Classe(f.a, f.b, "C", nat, str(c), marques, [str(x) for x in ancres]))
             continue
+        if partages:
+            marques = marques + ["cadres de mots fréquents"]
         out.append(Classe(f.a, f.b, "D", natures_de(f.contenu), "", marques))
     return out
 
@@ -117,11 +123,12 @@ def matrice(cl: list[Classe]) -> dict[str, dict[str, int]]:
 def resume(cl: list[Classe]) -> dict:
     return {"paires": len(cl), "types": {t: sum(c.type == t for c in cl) for t in TYPES},
             "a_verifier_par_type": {t: sum(c.type == t and "à vérifier" in c.marques for c in cl) for t in TYPES},
-            "C_mots_frequents": sum(c.type == "C" and "mots fréquents" in c.marques for c in cl)}
+            "D_cadres_mots_frequents": sum(c.type == "D" and "cadres de mots fréquents" in c.marques for c in cl),
+            "C_cadres_par_paire": round(sum(len(c.cadres) for c in cl if c.type == "C") / max(1, sum(c.type == "C" for c in cl)), 2)}
 
 
 def table(cl: list[Classe], r) -> "pd.DataFrame":
     import pandas as pd
-    return pd.DataFrame([{"type": c.type, "nature": " | ".join(c.natures), "cadre": c.cadre, "marques": " | ".join(c.marques),
+    return pd.DataFrame([{"type": c.type, "nature": " | ".join(c.natures), "cadre": c.cadre, "tous_les_cadres": " || ".join(c.cadres), "marques": " | ".join(c.marques),
                           "texte_a": " ".join(r.textes[c.a].forms), "refs_a": " ".join(r.textes[c.a].refs),
                           "texte_b": " ".join(r.textes[c.b].forms), "refs_b": " ".join(r.textes[c.b].refs)} for c in cl])

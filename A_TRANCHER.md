@@ -7,7 +7,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-22.
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-35 | Typologie : le type C (construction « x … y ») n'est presque jamais une متشابهة à vos yeux (1 oui, 3 non sur 5 paires jugées) ; la plupart de ses paires passent par des cadres de mots fréquents. Redéfinir C (sans la marque « mots fréquents », ou avec des أجزاء plus longs), puis le vérifier sur un échantillon à l'aveugle ? | C tel quel |
+| M-37 | Détailler la typologie des mots (axe 2) avec les seules notions du document : pour chaque mot remplacé, les lettres qui changent et leur place (début, fin, milieu, mot entier) ; séparer particules et pronoms des noms propres. D'accord ? | axe 2 actuel |
 | M-33 | Typologie des متشابهات (journal M-33) : corriger la liste proposée (8 types de structure, 5 natures de changement), puis ranger des paires par type sur une page, à l'aveugle ? | rien |
 | M-32 | Validation : la vue « variation » est validée (40 paires, 0 non) ; la vue « formule » contient 2 متشابهات sur 3 à vos yeux, surtout quand les deux textes partagent un bloc d'au moins 3 mots (13 oui sur 14). Séparer la vue « formule » en « formule partagée » (bloc ≥ 3 mots) et « partage faible », puis confirmer sur un second échantillon à l'aveugle de 40 paires ? | rien ne change |
 | M-30 (2) | Comparer les classes de substitution (faites à partir du texte seul) avec les étiquettes du corpus (nom, verbe, adjectif…), comme une information à côté, sans les faire entrer dans l'analyse (règle 4) ? | non |

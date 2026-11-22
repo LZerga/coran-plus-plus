@@ -1449,3 +1449,17 @@ en être satisfait et demande de redéfinir C ; sur les cadres qui se chevauchen
 - Une paire qui ne partage que des cadres de mots fréquents passe en **D**, avec la marque « cadres de mots fréquents ».
 - Le reste (ordre A > B > C > D, natures) est inchangé. On regarde ensuite les 100 paires de la validation sous cette
   définition (sans conclusion : trop peu de paires C).
+
+**Résultats M-36** (72 tests verts ; statut ملاحظ) : segments — C 1 784 paires (au lieu de 3 786), en moyenne 1,73 cadre
+ancré par paire, tous notés (`tous_les_cadres` dans `typologie_souple.csv`) ; D 3 750, dont 2 002 qui ne partagent que
+des cadres de mots fréquents. Versets — C 3 807 (au lieu de 12 206), D 11 325 (dont 8 399 par cadres de mots fréquents).
+Validation (100 paires) sous cette définition : les 3 paires C jugées « non » passent en D ; D réunit 6 non,
+3 incertains et aucun oui ; la seule paire C qui reste est un « oui » (trop peu de cas pour conclure).
+
+**Typologie des mots (idée de l'auteur, à partir de `لَهم / لَكُم`) — mesure exploratoire, hors du code** : 678
+remplacements d'un mot par un mot (flèches, segments) : autre racine 466 ; mots sans racine 133 (surtout `إِنّ ↔ و` 30,
+`هو ↔ لله` 9, `و ↔ قل` 5, `ثم ↔ و` ; les noms propres sont sans racine dans l'annotation : `نوح ↔ لوط`) ; même racine,
+autre forme 45 (`ة ↔ ت` en fin de mot, `ي ↔ ت` en début) ; même base, une lettre 23 (`ف` ajouté ou retiré au début) ;
+même base, un pronom 11. **Proposition (M-37, à trancher)** : détailler l'axe 2 à partir des seules notions du document
+(forme, racine, lettre, pronom) : pour chaque mot remplacé, les lettres qui changent et leur place (début, fin,
+milieu, mot entier), et séparer les mots sans racine (particules et pronoms) des noms propres.

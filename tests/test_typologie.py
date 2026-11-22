@@ -32,6 +32,7 @@ def test_un_type_par_paire(classes):
         assert (f.degre >= s) == c.type.startswith("A")
         assert c.type != "B" or max(f.suites or [0]) >= 3
         assert (c.type == "C") == bool(c.cadre)
+        assert c.type != "C" or (c.cadre in c.cadres and len(c.cadres) >= 1)      # M-36 : tous les cadres ancrés notés
 
 
 def test_exemple_du_document(classes):

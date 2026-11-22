@@ -64,11 +64,13 @@ def page_typologie(r: Recensement, cl: list[TY.Classe]) -> str:
 <p>M-33 à M-35. Chaque paire de la porte reçoit un <b>type</b> selon ce que les deux textes partagent : <b>A</b> presque
 tout le texte (au moins la moitié des mots identiques ; A1 un mot remplacé, A2 la clôture change, A3 ajout ou retrait,
 A4 plusieurs changements, A5 un mot déplacé) ; <b>B</b> un bloc identique d'au moins 3 mots dans des textes différents ;
-<b>C</b> un cadre « x … y » avec des remplissages différents ; <b>D</b> seulement des mots dispersés. Et une ou plusieurs
+<b>C</b> un cadre « x … y » ancré (au moins un mot non surveillé) avec des remplissages différents ; <b>D</b> seulement des mots dispersés. Et une ou plusieurs
 <b>natures</b> selon ce qui change : un mot de même racine, une lettre ou un pronom, un mot d'une autre racine, un ajout
 ou un retrait, un déplacement, plusieurs mots (le trou d'un cadre C). Description seulement.</p>
 <p>{s['paires']:,} paires. Marques : « à vérifier » (seulement la porte 3) surtout en A4 ({s['a_verifier_par_type']['A4']:,}) et A5
-({s['a_verifier_par_type']['A5']:,}) ; {s['C_mots_frequents']:,} des paires C passent par un cadre de mots fréquents.</p>
+({s['a_verifier_par_type']['A5']:,}). Type C (M-36) : seulement des cadres ancrés (x ou y contient un mot non surveillé) ;
+une paire C partage en moyenne {s['C_cadres_par_paire']} cadres ancrés, tous notés dans la table ; {s['D_cadres_mots_frequents']:,} paires D
+ne partagent que des cadres de mots fréquents (marque).</p>
 {g1}
 <h2>La matrice des types</h2>
 <p>Une paire compte dans chaque nature qu'elle porte ; la couleur suit le nombre de paires.</p>
