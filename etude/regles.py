@@ -200,6 +200,10 @@ class Regle:
     part_cadre: float | None = None   # lignes où y porte b / lignes du lien
     sourates: int = 0            # sourates des lignes qui suivent
     marque_hasard: bool = False  # au-delà du hasard après correction (marque, jamais filtre)
+    # M-44 : b dans tout le Coran
+    b_coran: int | None = None   # occurrences de b dans le Coran (None : remplissage vide ou bord)
+    suivent_occ: int = 0         # occurrences des lignes qui suivent (répétitions dans une sourate comprises)
+    part_coran: float | None = None   # suivent_occ / b_coran
 
 
 @dataclass
@@ -367,6 +371,7 @@ def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_a
 
 
 _CACHE: dict = {}
+_CORAN: dict = {}           # M-44 : comptes dans tout le Coran, par découpage
 
 
 def _suivre(g: "Regle", tout: list[Ligne], r: Recensement, info, casuelle) -> list[Ligne]:
@@ -397,12 +402,41 @@ def _suivre(g: "Regle", tout: list[Ligne], r: Recensement, info, casuelle) -> li
     return suivent
 
 
-def _lien_tikrar(g: "Regle", tout: list[Ligne], r: Recensement, info, casuelle, pr: dict, rng) -> None:
-    """M-40 : des comptes sur toutes les lignes du lien ; une étiquette de lecture ; le hasard en marque."""
+def comptes_coran(units, decoupage: str) -> collections.Counter:
+    """M-44 : occurrences dans tout le Coran des suites de 1 à 4 formes (dans les segments du découpage), des clôtures
+    (segments) et des rimes (versets)."""
+    c = collections.Counter()
+    for s in V.load_segments(units, decoupage):
+        f = [e.form for e in s.els]
+        for n in range(1, 5):
+            for i in range(len(f) - n + 1):
+                c[" ".join(f[i:i + n])] += 1
+        c["\0clôture:" + ("fin de verset" if s.aya_end else "dans le verset")] += 1
+    for lettre in rimes(units).values():
+        c["\0rime:" + lettre] += 1
+    return c
+
+
+def b_dans_coran(c: collections.Counter, y: str, b: str) -> int | None:
+    if y in CONTEXTES:
+        return c.get(f"\0{y}:{b}") or None
+    if b in ("Ø", "^", "$", "") or len(b.split()) > 4:
+        return None
+    return c.get(b) or None
+
+
+def _lien_tikrar(g: "Regle", tout: list[Ligne], r: Recensement, info, casuelle, pr: dict, rng,
+                 coran=None, occ=None) -> None:
+    """M-40 : des comptes sur toutes les lignes du lien ; une étiquette de lecture ; le hasard en marque.
+    M-44 : b dans tout le Coran."""
     if not tout:
         return
     suivent = _suivre(g, tout, r, info, casuelle)
     b_ = g.combinaison[1]
+    if coran is not None:
+        g.b_coran = b_dans_coran(coran, g.y, b_)
+        g.suivent_occ = sum(sum(int(ref.split(":")[0]) == l.sourate for ref, _ in occ.get(l.texte, [])) for l in suivent)
+        g.part_coran = g.suivent_occ / g.b_coran if g.b_coran else None
     g.quand_x = len(g.suivent) + len(g.exceptions)
     g.part = len(g.suivent) / g.quand_x if g.quand_x else None
     g.part_cadre = sum(_valeur(l, g.y) == b_ for l in tout) / len(tout)
@@ -430,6 +464,8 @@ def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], pa
     if cle not in _CACHE:                       # lus une fois par découpage (lots 3 et 4)
         _CACHE[cle] = (occurrences(units, r), rimes(units), infos_grammaire(units), rimes_casuelles(units))
     occ, rime, info, casuelle = _CACHE[cle]
+    if cle not in _CORAN:
+        _CORAN[cle] = comptes_coran(units, r.decoupage)
     rng = np.random.default_rng(pr["moitie_graine"])
     lignes_par_cadre, cases, regles = {}, [], []
     for cad, textes, source in tous:
@@ -453,7 +489,7 @@ def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], pa
             tout = lignes_du_lien(lignes, x, y)
             if mode == "tikrar":
                 g = Regle(nom_cadre, x, y, len(tout), 0, source=source)
-                _lien_tikrar(g, tout, r, info, casuelle, pr, rng)
+                _lien_tikrar(g, tout, r, info, casuelle, pr, rng, _CORAN[cle], occ)
                 regles.append(g)
                 continue
             la = [l for l in tout if l.sourate in a_set]
@@ -576,6 +612,8 @@ def table_regles(t: Etage3) -> "pd.DataFrame":
                               "y": g.combinaison[1] if g.combinaison else "", "lignes_quand_x": g.quand_x,
                               "suivent": len(g.suivent), "exceptions": len(g.exceptions), "part": r3(g.part),
                               "part_dans_le_cadre": r3(g.part_cadre), "sourates": g.sourates,
+                              "b_dans_le_coran": g.b_coran or "", "occurrences_qui_suivent": g.suivent_occ,
+                              "part_dans_le_coran": r3(g.part_coran),
                               "coins_manquants": g.coins_manquants, "au_dela_du_hasard": g.marque_hasard,
                               "p_hasard": r3(g.p_a), "q_hasard": r3(g.q_a), "par_construction": g.construction,
                               "la_grammaire_decide": g.grammaire, "source": g.source,

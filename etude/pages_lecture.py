@@ -75,9 +75,9 @@ def _chemins(ch: list[dict]) -> str:
     if not vus:
         return "<p class='small'>Aucun mot d'avant n'a assez de lignes (au moins 4).</p>"
     rows = "".join(f"<tr>{_c(c['avant'])}{_c(c['apres'])}"
-                   f"<td class='n'>{c['suivent']} / {c['quand']}</td><td><b>{E(c['lecture'])}</b></td>"
+                   f"<td class='n'>{c['suivent']} / {c['quand']}</td><td class='n'><b>{_pc(c['part'])}</b></td>"
                    f"<td class='n'>{_pc(c['part_dans_l_arbre'])}</td></tr>" for c in vus)
-    return ("<div class='wrap'><table><tr><th>quand avant</th><th>après (dominant)</th><th>lignes</th><th>lecture</th>"
+    return ("<div class='wrap'><table><tr><th>quand avant</th><th>après (dominant)</th><th>lignes</th><th>part</th>"
             f"<th>cet « après » dans tout l'arbre</th></tr>{rows}</table></div>")
 
 
@@ -235,7 +235,7 @@ interprété : les encadrés « ce que la lecture montre » disent des comptes, 
 {E(out['date'])}.</p>
 <h2>En bref</h2>
 <div class='wrap'><table><tr><th>arbre</th><th>tronc</th><th>textes</th><th>sourates</th><th>branches avant / après</th>
-<th>chemins « toujours » ou « le plus souvent »</th><th>tronc prolongé à la jointure</th></tr>{resume}</table></div>
+<th>chemins d'au moins 50 % (4 lignes ou plus)</th><th>tronc prolongé à la jointure</th></tr>{resume}</table></div>
 {g}{g2}
 <p><b>Ce que l'essai suggère, pour votre jugement</b> : la lecture apporte surtout par les <b>chemins</b> (étape 4) et par
 la <b>variété des successeurs</b> (étape 3), deux choses qu'aucune autre vue ne donnait : où une formule s'arrête, et

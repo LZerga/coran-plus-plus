@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from . import catalogue as CT
 from .pages import E, NOMS, barres, page
+from .pages_regles import coran
 from .recensement import Recensement
 
 
@@ -25,21 +26,22 @@ def _fiche(f: CT.Fiche) -> str:
         part = "—" if g.part is None else f"{100 * g.part:.0f} %"
         cadre = "—" if g.part_cadre is None else f"{100 * g.part_cadre:.0f} %"
         liens += (f"<li>quand <b>{E(g.x)}</b> porte <bdi class='ar'>{E(a)}</bdi>, <b>{E(g.y)}</b> porte "
-                  f"<bdi class='ar'>{E(b)}</bdi> — <b>{E(g.statut)}</b> : {len(g.suivent)} lignes sur {g.quand_x} ({part} ; "
-                  f"b dans tout le cadre : {cadre}), {g.sourates} sourates{marques}<br>"
+                  f"<bdi class='ar'>{E(b)}</bdi> dans <b>{part}</b> des lignes ({len(g.suivent)} sur {g.quand_x}) ; "
+                  f"b dans tout le cadre : {cadre} ; b dans tout le Coran : "
+                  f"{coran(g).replace('<br>', ' → ').replace('<b>', '').replace('</b>', '')} ; {g.sourates} sourates{marques}<br>"
                   f"<span class='small'>{_refs(g.suivent)} ; exceptions {len(g.exceptions)} : {_refs(g.exceptions)} ; "
                   f"coins manquants : {g.coins_manquants if g.coins_manquants is not None else '—'}</span></li>")
     inv = (f"<p class='small'>Invariants : {', '.join(E(c.nom) + ' = ' + E(next(iter(c.remplissages))) for c in f.invariants)}</p>"
            if f.invariants else "")
     return (f"<details><summary><bdi class='ar' style='font-size:18px'>{E(f.cadre)}</bdi> "
-            f"<span class='small'>lot {f.lot} · {f.lignes} lignes · {f.toujours} « toujours », {len(f.liens)} lien(s) net(s)</span>"
+            f"<span class='small'>lot {f.lot} · {f.lignes} lignes · {len(f.liens)} lien(s) d'au moins 50 %, dont {f.toujours} à 100 %</span>"
             f"</summary><p class='small'>Points de choix :</p><ul>{pdc}</ul><p class='small'>Liens :</p><ul>{liens}</ul>{inv}</details>")
 
 
 def page_catalogue(r: Recensement, cat: CT.Catalogue, params: dict) -> str:
     s = CT.resume(cat)
     pr = params["regles"]
-    g1 = barres(["liens nets", "parfois (≥ 16 lignes)", "le reste"],
+    g1 = barres(["liens nets (≥ 50 %)", "moins de 50 % (≥ 16 lignes)", "le reste"],
                 [("couples de cases", [s["changements_lies"], s["changements_independants"], s["changements_inconnus"]], "var(--s1)")],
                 "Couples de cases d'un même cadre (hors clôture et rime)")
     lots = s["fiches_par_lot"]
@@ -53,14 +55,14 @@ def page_catalogue(r: Recensement, cat: CT.Catalogue, params: dict) -> str:
     corps = f"""
 <h1>Catalogue — {NOMS[r.decoupage]}</h1>
 <p>Lot 5 (M-28), en تكرارات sur le Coran entier (M-40). Le catalogue réunit les lots 3 (cadres longs) et 4 (cadres
-courts) : une fiche par cadre qui porte au moins un <b>lien net</b>, c'est-à-dire « toujours » ou « le plus souvent »,
-suivi par au moins {pr['catalogue_suivent_min']} lignes dans au moins {pr['catalogue_sourates_min']} sourates. Chaque fiche
+courts) : une fiche par cadre qui porte au moins un <b>lien net</b> : quand x porte a, y porte b dans au moins 50 % des
+lignes, suivi par au moins {pr['catalogue_suivent_min']} lignes dans au moins {pr['catalogue_sourates_min']} sourates. Chaque fiche
 décrit les points de choix du cadre et les combinaisons de mots qui vont ensemble, avec leurs comptes, leurs références
 et leurs exceptions. Elle ne dit jamais ce qu'un choix signifie. Les marques « par construction », « la grammaire
 décide » et « au-delà du hasard » restent visibles ; aucune ne filtre.</p>
-<p><b>{s['fiches']}</b> fiches ({s['fiches_avec_toujours']} avec au moins un lien « toujours ») ; {s['liens_forts']} liens nets,
-dont {s['liens_toujours']} « toujours », {s['liens_marques']} marqués par construction ou par la grammaire, {s['liens_marque_hasard']}
-marqués au-delà du hasard. Couples de cases : {s['changements_lies']} liens nets, {s['changements_independants']} « parfois » sur
+<p><b>{s['fiches']}</b> fiches ({s['fiches_avec_toujours']} avec au moins un lien à 100 %) ; {s['liens_forts']} liens nets,
+dont {s['liens_toujours']} à 100 %, {s['liens_marques']} marqués par construction ou par la grammaire, {s['liens_marque_hasard']}
+marqués au-delà du hasard. Couples de cases : {s['changements_lies']} liens nets, {s['changements_independants']} de moins de 50 % sur
 au moins {CT.LIGNES_PUISSANCE} lignes, {s['changements_inconnus']:,} autres (peu de lignes ou peu de sourates).
 {s['invariants']:,} invariants (une case qui porte toujours le même mot sur au moins 4 lignes).</p>
 {g1}{g2}
@@ -79,5 +81,5 @@ def section_accueil(res: dict) -> str:
                    for d, x in res.items())
     return f"""
 <h2>Lot 5 : le catalogue (M-28, en تكرارات M-40)</h2>
-<div class='wrap'><table><tr><th>découpage</th><th>fiches</th><th>avec un lien « toujours »</th><th>liens nets</th>
-<th>« parfois » sur 16 lignes ou plus</th><th>invariants</th><th></th></tr>{rows}</table></div>"""
+<div class='wrap'><table><tr><th>découpage</th><th>fiches</th><th>avec un lien à 100 %</th><th>liens nets</th>
+<th>moins de 50 % sur 16 lignes ou plus</th><th>invariants</th><th></th></tr>{rows}</table></div>"""

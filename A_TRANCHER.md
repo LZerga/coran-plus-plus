@@ -8,7 +8,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-24.
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
 | M-43 | La formule (journal M-43) : un seul sens (une suite fixe qui revient : entière ou partagée), au moins 3 mots (2 mots ancrés = formule courte, marquée), la vue « formule » renommée « partage », une page « Formules » avec une fiche par formule, puis le second échantillon à l'aveugle ? | rien n'est changé |
-| M-42 | Paires manquées : 498 paires ne passent aucune porte parce que la porte et le type A ne comptent que des formes identiques (35 seulement auraient la moitié de formes identiques ; toutes l'ont si l'on compte les mots qui ne diffèrent que d'une lettre ou d'un pronom, le تشابه du document). Compter ces mots à la porte et dans le type A, avec une marque ? | non |
+| M-42 / M-44 | Paires manquées : la porte et le type A ne comptent que des formes identiques. Hors de la porte, la moitié des mots est alignée pour 587 paires en comptant les mots de même base (une lettre ou un pronom : `غَفُور` / `غَفُورا`), et pour 1 443 en comptant aussi les mots de même racine (surtout la personne du verbe : `يُجْزَوْن` / `تُجْزَوْن`). Ouvrir une porte « par bases », « par racines », ou aucune (chaque paire marquée par sa porte) ? | aucune |
 | M-40 bis | Surgénération (étape 7), seule à garder les moitiés : l'abandonner, ou deviner une sourate à la fois en apprenant sur les autres ? | inchangée (moitiés) |
 | M-39 / M-41 | Arbres : après l'essai de lecture de trois arbres (page `lecture_arbres_souple.html`), en faire la colonne vertébrale du moteur (un arbre construit à la demande, lu avec la méthode en 9 étapes, plus la jointure et la lecture par lettre) ? Votre jugement : la lecture vous a-t-elle appris quelque chose ? | pages exploratoires seulement |
 | M-33 | Typologie des متشابهات (journal M-33) : corriger la liste proposée (8 types de structure, 5 natures de changement), puis ranger des paires par type sur une page, à l'aveugle ? | rien |
@@ -17,6 +17,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-24.
 
 ## Décidé, reste à coder
 - **Remaniements en attente (2026-11-24)**, à traiter dans l'ordre que vous choisirez : (1) la formule (deux sens ; vue « formule » à scinder, M-32) ; (2) unifier cadres et أجزاء (une seule liste, l'arbre du dégradé) ; (3) l'analyse propre au جزء (avant, après, place, clôture : la méthode de lecture M-41) ; (4) les cadres C passés par les règles ; (5) « à vérifier » : second échantillon par sous-type ; (6) la typologie M-33 ; (7) la présentation des pages (matrices, navigation par étages).
+- **M-44 fait (2026-11-24)** : les règles et le catalogue se lisent en pourcentages (plus de « toujours », « parfois ») ; colonne « b dans tout le Coran ».
 - **M-42 fait (2026-11-24)** : couverture (74 % des cases des segments souples sont en paire, 22 % dans rien) ; références cliquables vers le texte du verset.
 - **M-41 fait (2026-11-24)** : essai de lecture de trois arbres (clôture `عَلِيم`, `و عَمِلُوا ٱلصَّٰلِحَٰت`, `مُوسَى`).
 - **M-40 fait (2026-11-24)** : règles, catalogue et classes en تكرارات sur le Coran entier ; le hasard n'est plus qu'une marque.

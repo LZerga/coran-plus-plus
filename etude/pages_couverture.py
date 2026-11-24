@@ -74,7 +74,7 @@ def page(out: dict) -> str:
                     f"<td class='n'>{c['versets'].get(c_, 0):,}</td><td class='n'>{_pc(c['versets'].get(c_, 0), c['versets_total'])}</td></tr>")
     vues = "".join(f"<li>vue « {E(v)} » : {s['cases'].get('vue ' + v, 0):,} cases ({_pc(s['cases'].get('vue ' + v, 0), s['cases_total'])})</li>"
                    for v in ("variation", "formule", "a_verifier"))
-    b, c, sv = so["bases"], so["coupure"], so["surveilles"]
+    b, c, sv, r = so["bases"], so["coupure"], so["surveilles"], so["racines"]
     corps = f"""
 <h1>Couverture du Coran et paires manquées (M-42)</h1>
 <p>Combien du Coran les paires touchent-elles, et quelles paires la porte peut-elle manquer ? Description, sans test.
@@ -97,6 +97,16 @@ commun. Refaite sur les bases, la porte 1 compte {b['paires_bases']:,} paires ; 
 la porte par formes, dont <b>{b['nouvelles_variation']:,}</b> où au moins la moitié des bases du plus long texte sont
 communes (des « variations » qu'on ne voit qu'aux bases). Les plus proches :</p>
 {_exemples(b['exemples'], 'part des bases communes')}
+<h3>(e) Par racines : le même ensemble des صيغ (M-44)</h3>
+<p>Chaque mot est écrit par sa racine quand il en a une. La porte 1 refaite ainsi compte {r['paires_racines']:,} paires ;
+{r['nouvelles']:,} n'étaient ni dans la porte par formes, ni dans la porte par bases. Sur les {r['paires']:,} paires (textes
+d'au moins 4 cases) qui entrent par les bases ou par les racines mais pas par les formes, combien ont la moitié des mots
+du plus long texte alignés :</p>
+<ul><li>en comptant les seules formes identiques (تطابق) : <b>{r['formes']:,}</b> ;</li>
+<li>en comptant aussi les mots de même base (une lettre ou un pronom) : <b>{r['bases']:,}</b> ;</li>
+<li>en comptant aussi les mots de même racine, autre صيغة : <b>{r['racines']:,}</b>, dont {r['seulement_par_la_racine']:,}
+grâce à la racine seule. Les plus proches :</li></ul>
+{_exemples(r['exemples'], 'part des mots alignés (formes, bases, racines)')}
 <h3>(b) Les textes trop courts</h3>
 <p>{so['courts']['textes']:,} textes de 2 ou 3 cases ({so['courts']['occurrences']:,} occurrences) n'entrent jamais dans une paire
 (M-03) ; ils ne sont vus que par les cadres courts (lot 4) et les أجزاء.</p>

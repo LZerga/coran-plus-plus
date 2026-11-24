@@ -1784,3 +1784,18 @@ les paires nouvelles (ni dans la porte par formes, ni dans la porte par bases), 
 porte par formes, celles qui atteignent la moitié du plus long texte quand on compte les mots alignés identiques (E0),
 de même base (E1, E2) et de même racine (E3), séparément pour E0 + E1 + E2 et E0 + E1 + E2 + E3. Exemples : les paires
 qui n'entrent que par la racine.
+
+**Résultats M-44** (calcul complet 879 s ; sondes 124 s ; 2 tests nouveaux) :
+- **Pourcentages** : les pages des règles, des cadres courts, du catalogue et de la lecture d'arbres ne montrent plus
+  de mots de lecture ; les tranches sont « 100 % », « 50 à 99 % », « moins de 50 % », « moins de 4 lignes » (exactement
+  les anciennes lectures). Nouvelle colonne **b dans tout le Coran** (9 414 liens sur 9 834 en ont une) ; exemple :
+  `ٱلْحَمْد لِلَّه`, après `رَبّ` → `ٱلْعَٰلَمِين` : 6 lignes sur 6 (100 %), 32 % dans tout le cadre, et 6 des 61
+  occurrences de `ٱلْعَٰلَمِين` dans le Coran (10 %). Pour la clôture et la rime, la part dans le Coran est presque
+  toujours très petite (6 sur 6 236 segments) : elle dit peu.
+- **(e) Par racines** : la porte 1 refaite sur les racines compte 32 695 paires ; 10 156 n'entraient ni par les formes,
+  ni par les bases. Sur les 17 819 paires (textes d'au moins 4 cases) qui entrent par les bases ou les racines mais pas
+  par les formes, la moitié des mots du plus long texte est alignée pour **74** en formes seules, **587** avec les mots
+  de même base, **1 443** avec aussi les mots de même racine, dont **856 grâce à la racine seule**. Ce que la racine
+  ajoute, ce sont surtout les verbes dont la personne change (`يُجْزَوْن` / `تُجْزَوْن`, `يَعْلَم` / `نَعْلَم`,
+  `يُسِرُّون` / `تُسِرُّون`, `يَرْزُق` / `تَرْزُق`), et des صيغ voisines (`رُسُله` / `رَسُوله`, `يُبَيِّن` / `بَيَّنَّا`) ;
+  quelques-unes restent faibles (7:188 / 21:66).

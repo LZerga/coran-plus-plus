@@ -14,21 +14,28 @@ import numpy as np
 import yaml
 
 from . import corpus as C
+from . import pairs as P
 from . import portes as PO
 from . import variations as V
 from .calcul_arbres import textes_de
 from .chemins import ETUDE_DIR, SORTIES
 
 
-def _surveilles_bases(T, params) -> set[str]:
-    """Comme les mots surveillés, mais sur les bases : sans racine, ou dans au moins 2 % des textes."""
+def _surveilles_bases(T, params, cle=lambda e: e.base) -> set[str]:
+    """Comme les mots surveillés, mais sur les bases (ou une autre écriture `cle`) : sans racine, ou dans au moins
+    2 % des textes."""
     sorte = collections.defaultdict(set)
     for t in T:
         for e in t.seg.els:
-            sorte[e.base].add(e.kind)
+            sorte[cle(e)].add(e.kind)
     sans = {b for b, k in sorte.items() if k == {"harf"}}
-    df = collections.Counter(b for t in T for b in {e.base for e in t.seg.els})
+    df = collections.Counter(b for t in T for b in {cle(e) for e in t.seg.els})
     return sans | {b for b, c in df.items() if c >= params["porte"]["frequent"] * len(T)}
+
+
+def racine_ou_forme(e) -> str:
+    """M-44 : le mot écrit par sa racine quand il en a une (le même ensemble des صيغ), sinon par sa forme."""
+    return e.root or e.form
 
 
 def communs_bruts(F, nmin: int) -> dict[tuple[int, int], int]:
@@ -127,6 +134,30 @@ def sondes(units, cs: dict, ca: dict, params) -> dict:
     exv = sorted(var, key=lambda k: (-var[k], -len(F[k[0]]) - len(F[k[1]])))
     out["bases"] = {"paires_bases": len(p1b), "nouvelles": len(nouv), "nouvelles_variation": len(var),
                     "exemples": [_ex(T, i, j, round(var[(i, j)], 2)) for i, j in exv[:25]]}
+    # (e) par racines (M-44)
+    Fr = [[racine_ou_forme(e) for e in t.seg.els] for t in T]
+    p1r = PO.porte1(Fr, _surveilles_bases(T, params, racine_ou_forme), params)
+    E = [t.seg.els for t in T]
+    hors = (set(p1b) | set(p1r)) - dans
+    n = collections.Counter()
+    ex_r = []
+    for i, j in hors:
+        lmax = max(len(F[i]), len(F[j]))
+        if min(len(F[i]), len(F[j])) < params["niveaux"]["B"]:
+            continue
+        res = P.compare(E[i], E[j], None)
+        k = collections.Counter(c for _, c in res.matches.values())
+        e0, e12, e3 = k[0], k[1] + k[2], k[3]
+        n["paires"] += 1
+        n["formes"] += e0 >= 0.5 * lmax
+        n["bases"] += e0 + e12 >= 0.5 * lmax
+        n["racines"] += e0 + e12 + e3 >= 0.5 * lmax
+        if e0 + e12 < 0.5 * lmax <= e0 + e12 + e3:
+            ex_r.append(((e0 + e12 + e3) / lmax, e3, i, j))
+    ex_r.sort(key=lambda x: (-x[0], -x[1]))
+    out["racines"] = {"paires_racines": len(p1r), "nouvelles": len(set(p1r) - dans - set(p1b)), **dict(n),
+                      "seulement_par_la_racine": len(ex_r),
+                      "exemples": [_ex(T, i, j, round(v, 2)) for v, _, i, j in ex_r[:25]]}
     # (b) trop courts
     out["courts"] = {"textes": cs["textes_courts"], "occurrences": cs["occurrences_courts"]}
     # (c) mots surveillés seuls
