@@ -1542,3 +1542,30 @@ pourcentages par rapport au Coran entier (souhait de l'auteur exprimé le même 
    des branches d'un seul texte, et pourcentages « x est suivi de y » et « y est précédé de x » sur le Coran entier ;
    branches qui ne diffèrent que par une lettre (`ف`, pronom) et restent séparées.
 Description seulement : aucun test, aucune interprétation (règle 5).
+
+**Résultats M-39** (page `sorties/arbres_souple.html` ; tables `arbres_formes_souple.csv`, `arbres_fuseaux_souple.csv`,
+`arbres.json` ; calcul à part : `python -m etude.calcul_arbres`, environ 1 minute ; 7 tests nouveaux ; statut ملاحظ) :
+- **Les quatre arbres** (troncs choisis par la règle) : (a) `يَٰأَيُّهَا ٱلَّذِين` ouvre 91 segments (89 continuent par
+  `ءَامَنُوا`, puis `لَا` 27, `إِذَا` 11, `ٱتَّقُوا ٱللَّه` 7…) ; (b) `لَا يَعْلَمُون` ferme 32 segments (précédé de `أَكْثَرهم` 10,
+  `و لَٰكِنّ أَكْثَر ٱلنَّاس` 10…) ; (c) `ءَامَنُوا و عَمِلُوا ٱلصَّٰلِحَٰت`, 48 textes, précédé de `ٱلَّذِين` dans 45 ;
+  (d) `ٱلدُّنْيَا … ٱلْـَٔاخِرَة`, 31 textes, 12 remplissages (`و` 15, `و فِى` 3…).
+- **Forme d'arbre des 27 887 paires** (mot identique isolé compté comme tronc / variante sans les mots surveillés
+  isolés) : A1, A2, A3 : 0 paire croisée ; A2 : arbre droit 100 % ; A1 : arbre inversé 42 %, fuseau 58 % ; A3 : arbre
+  droit 45 %, inversé 21 %, inclus 11 %, fuseau 23 % ; A4 : fuseau 68 %, chaîne 12 %, deux faces 18 %, croisé 0 ;
+  A5 : croisé 88 % / 13 % ; B : croisé 21 % / 5 % ; C : 51 % / 24 % ; D : 48 % / 29 %.
+- **Couverture** : 60 % des 9 567 textes partagent leurs 2 premiers mots avec un autre texte, 41 % leurs 2 derniers,
+  74 % l'un ou l'autre ; avec un mot non surveillé : début 22 %, fin 39 %. Versets : début 57 %, fin 50 % (toutes les
+  fins communes de 2 mots y portent un mot non surveillé).
+- **أجزاء fermés = nœuds** : sur 10 165 أجزاء fermés d'au moins 2 mots, 8 892 se divisent à droite et les 1 273 autres
+  finissent toujours le segment ; 8 748 se divisent à gauche et les 1 417 autres l'ouvrent toujours ; 7 475 des deux
+  côtés. La pause est le bord où les arbres s'arrêtent. Un texte est dans une médiane de 4 de ces arbres (2 ancrés),
+  maximum 68 ; 991 textes dans aucun.
+- **Problèmes** : un mot surveillé a une médiane de 9 suites différentes, un mot non surveillé 2 ; l'arbre complet de
+  `و` a 2 635 nœuds d'au moins 2 textes, celui de `كَفَرُوا` 53. Fuseaux ancrés d'au moins 10 textes (449) : x est suivi de
+  y dans 1 % de ses textes, y précédé de x dans 28 % (médianes) : les deux arbres sont inégaux ; 34 % des textes d'un
+  fuseau sont sur une branche d'un seul texte (médiane). Branches sœurs autour d'un جزء : sur 387 702 couples, 1 641 ne
+  diffèrent que par une lettre, 1 198 par un pronom, 4 050 sont deux formes d'une même racine.
+- En chemin : deux attendus des tests jouets corrigés avant le premier calcul (longueur du début commun, sens de
+  l'arbre inversé, rangé désormais du tronc vers le début du segment) ; la **variante sans mots surveillés isolés** a
+  été ajoutée après le premier calcul, en voyant que les croisements de B, C, D et A5 venaient surtout de `و`, `ٱللَّه`
+  isolés (comme à la porte, M-14).

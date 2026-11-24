@@ -1,12 +1,14 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-22.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-24.
 
-## À trancher (3)
+## À trancher (5)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
+| M-40 | Statistique : abandonner les moitiés de sourates et parcourir le Coran entier ; remplacer le contenu des règles par les تكرارات et leur pourcentage dans le Coran ; les classes par de simples comptes de remplacements (le hasard reste une marque consultable, jamais un filtre) ? | rien ne change |
+| M-39 | Arbres (page `arbres_souple.html`) : en faire la forme commune des types, des أجزاء, des cadres et des règles, et la colonne vertébrale du moteur et de l'atlas ? | page exploratoire seulement |
 | M-33 | Typologie des متشابهات (journal M-33) : corriger la liste proposée (8 types de structure, 5 natures de changement), puis ranger des paires par type sur une page, à l'aveugle ? | rien |
 | M-32 | Validation : la vue « variation » est validée (40 paires, 0 non) ; la vue « formule » contient 2 متشابهات sur 3 à vos yeux, surtout quand les deux textes partagent un bloc d'au moins 3 mots (13 oui sur 14). Séparer la vue « formule » en « formule partagée » (bloc ≥ 3 mots) et « partage faible », puis confirmer sur un second échantillon à l'aveugle de 40 paires ? | rien ne change |
 | M-30 (2) | Comparer les classes de substitution (faites à partir du texte seul) avec les étiquettes du corpus (nom, verbe, adjectif…), comme une information à côté, sans les faire entrer dans l'analyse (règle 4) ? | non |
