@@ -1689,3 +1689,25 @@ ces deux vues ne montrent pas (des comptes, pas un sens).
   (gonflée par les branches d'une ligne) et par les absences (presque toutes attendues à moins de 1,5 ligne, sauf
   `ٱللَّه` → bord) ; les jumelles se lisent par lettre ; sur un mot libre, l'arbre est une concordance qui trouve de
   nouveaux troncs.
+
+### M-42 — Couverture du Coran et paires manquées (2026-11-24, protocole fixé avant calcul)
+**Demandes de l'auteur** : « combien représentent ces segments de tout le Coran ? » ; « je veux revoir le choix des
+paires : est-il pertinent ? y a-t-il des paires qu'on peut louper ? ». Description, sans test ; segments souples et
+versets ; Coran entier (porte du Coran entier, comme M-40).
+**1. Couverture.** Unité de compte : la case (un mot du texte, la واو collée mise à part, D-02), hors basmala ; aussi
+le mot du texte et le verset. Pour chaque occurrence de segment : son texte est-il (a) dans au moins une paire de la
+porte, par vue (variation, formule, à vérifier) ; (b) répété à l'identique ailleurs (التكرار) ; (c) trop court pour
+les paires (moins de 4 cases, niveau C, traité seulement par les cadres) ; (d) rien de cela. Parts des cases, des mots
+et des versets (un verset est touché si au moins une de ses cases est dans un segment en paire). Par sourate : la part
+des cases en paire (graphique).
+**2. Paires manquées : quatre sondes**, chacune comptée et illustrée d'exemples (les paires qui ont le plus de mots
+communs), aucune n'entre dans l'analyse sans décision de l'auteur :
+- (a) **par bases** : la porte 1 refaite en remplaçant chaque forme par sa base (même forme sans pronom ni lettre
+  collée ; un mot surveillé reste surveillé) ; les paires qui y entrent et pas dans la porte par formes, et parmi elles
+  celles où au moins la moitié des bases du plus long texte sont communes (une « variation » qui ne se voit qu'aux
+  bases, ex. une clôture à l'accusatif) ;
+- (b) **trop courts** : textes de 2 ou 3 cases et leurs occurrences (exclus des paires par M-03) ;
+- (c) **mots surveillés seuls** : paires d'au moins 4 formes communes distinctes qui n'atteignent pas 4 mots comptés
+  (les mots surveillés hors suites) ;
+- (d) **coupure des segments** : paires de la porte des versets dont aucun couple de segments n'est en paire dans la
+  porte des segments souples.
