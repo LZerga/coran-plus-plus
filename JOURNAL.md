@@ -1734,3 +1734,30 @@ communs), aucune n'entre dans l'analyse sans décision de l'auteur :
   texte du verset (Tanzil, lu seulement), avec verset précédent / suivant ; `versets.js` et `refs.js` écrits par le
   calcul principal et posés dans les pages déjà écrites. Serveur local de lecture ajouté au `.claude/launch.json` du
   projet (`mutashabihat-sorties`).
+- **Complément (même jour)** : pourquoi ces 498 paires ne sont pas en type A. (1) La typologie ne range que les paires
+  entrées par la porte, qui ne compte que des formes identiques (تطابق) ; (2) même entrées, le type A demande au moins
+  la moitié de **formes identiques** du plus long texte : 35 seulement y arrivent. En comptant aussi les mots alignés
+  qui ne diffèrent que d'une lettre ou d'un pronom (E1, E2 : le تشابه du document), les 498 y arrivent toutes. Toutes
+  ne sont pas de vraies variations (ex. `و لَهم عَذَاب أَلِيم بِمَا كَانُوا يَكْذِبُون` / `و مَا كَان ٱللَّه مُعَذِّبهم…`) :
+  les meilleures le sont. Question M-42 reformulée : compter les mots تشابه (E1, E2) à la porte et dans le degré du
+  type A, avec une marque ?
+
+### M-43 — La formule (2026-11-24, proposition, à valider par l'auteur avant tout code)
+**Demande de l'auteur** : traiter d'abord le problème de la formule. **Constat** : le mot sert aujourd'hui à trois
+choses : (a) un segment entier répété à l'identique dans au moins 2 sourates (422 ; 77 refrains dans une seule
+sourate) ; (b) la vue « formule » (paires de la porte qui ont moins de la moitié de mots identiques), remplacée depuis
+par les types B, C, D ; (c) le type B « formule partagée » (un bloc identique d'au moins 3 mots, critère tiré de la
+validation M-31, jamais confirmé). Il manque aussi une liste des formules et une fiche de chaque formule.
+**Proposition** :
+1. **Un seul sens** : une formule est une suite fixe de mots (un جزء fermé) qui revient dans au moins 2 textes. Elle
+   est **entière** quand elle fait tout le segment (la répétition), **partagée** quand elle est dans des textes
+   différents (type B).
+2. **Longueur** : au moins 3 mots (critère de B) ; une suite de 2 mots avec au moins un mot non surveillé est une
+   **formule courte**, gardée et marquée (l'auteur : toute suite de deux mots fait partie des متشابهات). Comptes
+   actuels (أجزاء fermés, segments souples) : 5 157 de 3 mots ou plus (4 539 dans au moins 2 sourates) ; 10 165 de
+   2 mots ou plus.
+3. **Le nom de vue « formule » disparaît** : la vue devient « partage » (types B, C, D) sur les pages.
+4. **Une page « Formules »** : une fiche par formule : textes, sourates, place dans le segment (début, fin, milieu,
+   tout le segment), fin de verset, le dégradé (les formules plus longues qui la contiennent, les plus courtes qu'elle
+   contient, avec leurs comptes), ce qui vient avant et après (la lecture M-41), les références cliquables.
+5. **Validation** : le second échantillon à l'aveugle de M-32 (40 paires B et D), pour confirmer le seuil de 3 mots.

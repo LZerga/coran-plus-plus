@@ -3,11 +3,12 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-24.
 
-## À trancher (6)
+## À trancher (7)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-42 | Paires manquées par bases (page `couverture.html`) : 498 paires où au moins la moitié des bases sont communes ne passent aucune porte (ex. `غَفُور رَحِيم` / `كَان غَفُورا رَحِيما`). Ajouter une porte « par bases » (marquée), ou les laisser hors des paires ? | hors des paires |
+| M-43 | La formule (journal M-43) : un seul sens (une suite fixe qui revient : entière ou partagée), au moins 3 mots (2 mots ancrés = formule courte, marquée), la vue « formule » renommée « partage », une page « Formules » avec une fiche par formule, puis le second échantillon à l'aveugle ? | rien n'est changé |
+| M-42 | Paires manquées : 498 paires ne passent aucune porte parce que la porte et le type A ne comptent que des formes identiques (35 seulement auraient la moitié de formes identiques ; toutes l'ont si l'on compte les mots qui ne diffèrent que d'une lettre ou d'un pronom, le تشابه du document). Compter ces mots à la porte et dans le type A, avec une marque ? | non |
 | M-40 bis | Surgénération (étape 7), seule à garder les moitiés : l'abandonner, ou deviner une sourate à la fois en apprenant sur les autres ? | inchangée (moitiés) |
 | M-39 / M-41 | Arbres : après l'essai de lecture de trois arbres (page `lecture_arbres_souple.html`), en faire la colonne vertébrale du moteur (un arbre construit à la demande, lu avec la méthode en 9 étapes, plus la jointure et la lecture par lettre) ? Votre jugement : la lecture vous a-t-elle appris quelque chose ? | pages exploratoires seulement |
 | M-33 | Typologie des متشابهات (journal M-33) : corriger la liste proposée (8 types de structure, 5 natures de changement), puis ranger des paires par type sur une page, à l'aveugle ? | rien |
