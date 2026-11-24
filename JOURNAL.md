@@ -1660,3 +1660,32 @@ tronc dans un texte distinct :
    textes de l'arbre, combien n'y sont dans aucune ; combien de fiches du catalogue ont un cadre qui contient le tronc.
 **Jugement** : l'auteur juge si la lecture lui apprend quelque chose ; je note seulement ce que l'arbre montre et que
 ces deux vues ne montrent pas (des comptes, pas un sens).
+
+**Résultats M-41** (page `sorties/lecture_arbres_souple.html` ; table `lecture_arbres.json` ; calcul à part :
+`python -m etude.calcul_lecture`, environ 70 s ; module `etude/lecture.py`, 7 tests nouveaux ; statut ملاحظ) :
+- **Écart au protocole** : la règle du tronc 2, appliquée telle qu'écrite (à égalité de sœurs, le plus de textes),
+  donne `و عَمِلُوا ٱلصَّٰلِحَٰت` (51 lignes) et non `ءَامَنُوا و عَمِلُوا ٱلصَّٰلِحَٰت` que le protocole nommait par
+  erreur ; la règle est gardée.
+- **Arbre 1, `عَلِيم`** (54 textes, 106 occurrences, 32 sourates ; toujours dans un segment qui finit le verset) :
+  avant 20 branches (3,70 bits ; `ٱللَّه` 15, `سَمِيع` 6, `شَىْء` 6) ; après 10 branches (1,94 bit ; bord du segment
+  65 %). Chemins : après `سَمِيع` et après `شَىْء`, bord du segment 6 sur 6 (« toujours ») ; après `ٱللَّه` directement,
+  jamais le bord (0 ligne pour 9,7 attendues), mais `بِمَا` 5, `بِذَات`, `حَكِيم`… Formes jumelles du tronc :
+  `ٱلْعَلِيم` 19 textes, `عَلِيما` 13 (arbres séparés). Autres vues : 4 familles + 11 textes hors familles ; 7 fiches du
+  catalogue.
+- **Arbre 2, `و عَمِلُوا ٱلصَّٰلِحَٰت`** (50 textes, 33 sourates) : variété des successeurs avant le tronc 3, 4, puis 16
+  (la jointure : la formule est `ٱلَّذِين ءَامَنُوا و عَمِلُوا ٱلصَّٰلِحَٰت`) ; après, 29 branches dès le premier pas
+  (4,43 bits par formes, 4,11 par bases). Jumelles `لَهم` 7 / `فَلَهم` 2. À la jointure, **lu par lettre** : 6 lignes
+  sur 45 ont un mot en `فَ` après ; les 5 lignes avec `أَمَّا` ou `فَأَمَّا` avant en ont toutes un, la 6e est 95:6
+  (`إِلَّا`). C'est le lien de la grammaire après `أَمَّا` ; invisible par formes. Autres vues : 2 familles (la plus grande
+  42) + 7 hors familles ; 3 fiches.
+- **Arbre 3, `مُوسَى`** (107 textes, 34 sourates) : avant 48 branches (4,90 bits), après 50 (4,85) : pas une formule.
+  Chemins locaux : `ءَاتَيْنَا` → `ٱلْكِتَٰب` 9 sur 13, `قَال` → `لِقَوْمه` 6 sur 17, `إِلَى` → `أَن` 4 sur 7,
+  `أَرْسَلْنَا` → `بِـَٔايَٰتنَا` 3 sur 4. 71 textes sur 107 hors de toute famille ; 3 fiches. Forme jumelle `يَٰمُوسَى` 24.
+- **Ajoutés après la première lecture** (hors protocole, marqués sur la page) : le tronc prolongé jusqu'à la jointure
+  (suite dominante ≥ 90 % des lignes) et le tableau croisé relu à cet endroit ; la lecture du nœud par lettre ; les
+  formes jumelles du tronc.
+- **Ce que l'essai suggère** (à juger par l'auteur) : la lecture apporte par les **chemins** (étape 4) et par la
+  **variété des successeurs** (étape 3), que ni les familles ni le catalogue ne donnaient ; peu par la liberté seule
+  (gonflée par les branches d'une ligne) et par les absences (presque toutes attendues à moins de 1,5 ligne, sauf
+  `ٱللَّه` → bord) ; les jumelles se lisent par lettre ; sur un mot libre, l'arbre est une concordance qui trouve de
+  nouveaux troncs.
