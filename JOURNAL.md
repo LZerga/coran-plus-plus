@@ -1622,3 +1622,41 @@ et des classes sont maintenant lancés en mode « test », toujours utilisé par
   fréquence.
 - En chemin : la fin du calcul plantait sur l'écriture de « → » quand la sortie est redirigée (console Windows) ;
   sortie mise en UTF-8. Un test oubliait ses imports (corrigé).
+
+### M-41 — Essai de lecture de trois arbres (2026-11-24, protocole fixé avant calcul)
+**Demande de l'auteur** : « Oui, testons-la » : lire trois arbres avec une méthode fixée à l'avance, pour juger si
+l'idée des arbres (M-39) apprend quelque chose de plus que les familles et le catalogue. Exploratoire, segments souples,
+Coran entier, en تكرارات (M-40) ; aucun test, aucune interprétation (règle 5).
+**Les trois troncs** (fixés avant la lecture ; aucune forme arabe tapée, chacune est prise dans une table) :
+1. **la clôture** : `عَلِيم`, le mot de clôture du premier couple des classes qui relie deux mots de fin de verset
+   (`بَصِير / عَلِيم`, table `classes_souple.csv`) ; arbre à deux faces ;
+2. **l'ajout d'une lettre** : la lettre collée qui sépare le plus souvent deux branches sœurs (même base, une forme =
+   lettre + l'autre) après un جزء fermé ancré d'au moins 2 mots (calculée : `فَ`, 17 fois), et le جزء qui porte le plus
+   de ces sœurs, à égalité celui qui a le plus de textes : `ءَامَنُوا و عَمِلُوا ٱلصَّٰلِحَٰت` ; arbre à deux faces ;
+3. **le fuseau inégal** : `مُوسَى`, le y de `و … مُوسَى` (table `arbres_fuseaux_souple.csv`), l'exemple du problème 3
+   déjà montré à l'auteur ; arbre à deux faces et fuseau.
+**La méthode de lecture** (la même pour les trois, calculée par `etude/lecture.py`) ; une ligne = une occurrence du
+tronc dans un texte distinct :
+1. **Tronc** : textes, occurrences dans le Coran (répétitions comprises), sourates ; place dans le segment (début, fin,
+   milieu, tout le segment) ; part des occurrences en fin de verset.
+2. **Premier nœud**, de chaque côté : les branches (mot suivant ou précédent, ou le bord du segment), leurs textes et
+   sourates, la branche dominante et sa part, la liberté (bits).
+3. **Variété des successeurs** (Harris) : en partant du tronc et en suivant la branche dominante, à chaque pas le
+   nombre de suites différentes et la liberté ; jusqu'à 6 pas, arrêt quand moins de 2 textes ou au bord du segment.
+   Un pic de variété marque une jointure.
+4. **Chemins** : le tableau croisé du mot d'avant et du mot d'après (premiers nœuds des deux faces), en lignes ; pour
+   chaque mot d'avant qui a au moins `lignes_min` (4) lignes : le mot d'après dominant, « toujours » / « le plus
+   souvent » / « parfois » comme en M-40 ; à côté, la part de ce mot d'après dans tout l'arbre.
+5. **Contexte** de chaque branche du premier nœud : part en fin de verset, rime dominante (dernière lettre du verset),
+   sourates.
+6. **Jumelles** : branches sœurs d'un même nœud qui ne diffèrent que par une lettre ou un pronom (codes E1, E2 du
+   comparateur), avec la lettre ajoutée quand une forme est l'autre plus des lettres devant ; liberté du nœud par
+   formes et par bases (les jumelles réunies).
+7. **Absences** : dans le tableau croisé, les combinaisons jamais écrites dont la ligne et la colonne ont chacune au
+   moins 3 lignes, avec le nombre attendu si les deux côtés étaient indépendants (simple produit des parts, pas de
+   test).
+8. **Retour au texte** : la concordance (avant | tronc | après), triée par branches, avec les références.
+9. **Face aux autres vues** : en combien de familles (groupes de l'étage 2, `noyaux_souple.csv`) se dispersent les
+   textes de l'arbre, combien n'y sont dans aucune ; combien de fiches du catalogue ont un cadre qui contient le tronc.
+**Jugement** : l'auteur juge si la lecture lui apprend quelque chose ; je note seulement ce que l'arbre montre et que
+ces deux vues ne montrent pas (des comptes, pas un sens).
