@@ -1711,3 +1711,26 @@ communs), aucune n'entre dans l'analyse sans décision de l'auteur :
   (les mots surveillés hors suites) ;
 - (d) **coupure des segments** : paires de la porte des versets dont aucun couple de segments n'est en paire dans la
   porte des segments souples.
+
+**Résultats M-42** (page `sorties/couverture.html` ; table `couverture.json` ; calcul à part :
+`python -m etude.calcul_couverture`, environ 135 s ; 1 test nouveau ; statut ملاحظ) :
+- **Couverture, segments souples** (86 968 cases, 77 433 mots, 6 236 versets) : 74 % des cases (73 % des mots) sont
+  dans un segment qui a au moins une paire ; 2 % seulement répétés à l'identique ; 3 % dans des segments trop courts ;
+  **22 % dans rien**. 71 % des versets ont au moins une case en paire, 19 % aucune case touchée. Par vue : variation
+  34 % des cases, formule 64 %, à vérifier 13 % (un segment peut être dans plusieurs). Par sourate : de 0 % (102, 106,
+  108, 109) à 91 % (61). **Versets pris comme textes** : 86 % des cases en paire, 12 % dans rien.
+- **(a) Par bases** : la porte 1 refaite sur les bases compte 25 764 paires ; **7 663** n'étaient pas dans la porte par
+  formes, dont **498** où au moins la moitié des bases du plus long texte sont communes : de vraies variations
+  manquées, surtout la clôture à l'accusatif avec `كَان` (`إِنّ ٱللَّه غَفُور رَحِيم` / `إِنّ ٱللَّه كَان غَفُورا رَحِيما`),
+  l'article (`صِرَٰطا مُسْتَقِيما` / `ٱلصِّرَٰط ٱلْمُسْتَقِيم`), la lettre ou le pronom collés (`لَا يَسْتَأْخِرُون` /
+  `فَلَا يَسْتَـْٔخِرُون`, `لَهنّ` / `لَكُم`).
+- **(b) Trop courts** : 932 textes de 2 ou 3 cases, 1 152 occurrences.
+- **(c) Mots surveillés seuls** : 118 884 paires ; les exemples sont des textes sans parenté visible (`و`, `ٱللَّه`,
+  `عَلَيهم`…) : la règle des mots surveillés fait son travail.
+- **(d) Coupure des segments** : 13 432 paires de versets sans aucun couple de segments en paire, dont 25 seulement de
+  la vue « variation » (ex. 2:147 / 3:60, `تَكُونَنّ` / `تَكُن`, qui relève aussi des bases) : la coupure perd peu de
+  variations.
+- **Présentation** (demande de l'auteur, même jour) : chaque référence « sourate:verset » des pages s'ouvre sur le
+  texte du verset (Tanzil, lu seulement), avec verset précédent / suivant ; `versets.js` et `refs.js` écrits par le
+  calcul principal et posés dans les pages déjà écrites. Serveur local de lecture ajouté au `.claude/launch.json` du
+  projet (`mutashabihat-sorties`).

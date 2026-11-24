@@ -32,17 +32,123 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.filters select,.filters input{font-size:14px;padding:3px}
 .chart text{font-size:11px;fill:var(--ink2)}.chart .t{font-size:12px;fill:var(--ink)}
 .small{font-size:12px;color:var(--ink2)}
+.ref{border-bottom:1px dotted var(--s1);cursor:pointer;white-space:nowrap}
+#verset{display:none;position:fixed;left:16px;right:16px;bottom:16px;max-width:900px;margin:0 auto;z-index:20;
+background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.18);padding:10px 14px}
+#verset .v-tete{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
+#verset button{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:4px;color:var(--ink);cursor:pointer}
+#verset .v-texte{direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:24px;line-height:2;color:var(--ink);max-height:40vh;overflow:auto}
 """
+
+SCRIPTS = "<script src='versets.js' defer></script><script src='refs.js' defer></script>"
+
+# M-42 : chaque référence s:v d'une page s'ouvre sur le texte du verset (Tanzil, lu seulement ; rien n'est modifié)
+REFS_JS = r"""(function () {
+  var V = window.VERSETS || {};
+  var re = /(\d{1,3}):(\d{1,3})(?::\d{1,3})?(?![\d:])/g;
+  var NON = {SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1};
+  function cle(s, a) { return s + ":" + a; }
+  function voisin(k, d) {
+    var p = k.split(":"), s = +p[0], a = +p[1] + d;
+    if (V[cle(s, a)]) return cle(s, a);
+    if (d > 0 && V[cle(s + 1, 1)]) return cle(s + 1, 1);
+    if (d < 0) { for (var x = 300; x > 0; x--) if (V[cle(s - 1, x)]) return cle(s - 1, x); }
+    return null;
+  }
+  var box = document.createElement("div");
+  box.id = "verset";
+  box.innerHTML = "<div class='v-tete'><b class='v-ref'></b><button data-d='-1'>verset précédent</button>" +
+    "<button data-d='1'>verset suivant</button><span style='flex:1'></span><button data-d='0'>fermer ✕</button></div>" +
+    "<div class='v-texte'></div>";
+  var cour = null;
+  function montrer(k) {
+    if (!k || !V[k]) return;
+    cour = k;
+    box.querySelector(".v-ref").textContent = "sourate " + k.split(":")[0] + ", verset " + k.split(":")[1];
+    box.querySelector(".v-texte").textContent = V[k];
+    box.style.display = "block";
+  }
+  box.addEventListener("click", function (e) {
+    var d = e.target.getAttribute && e.target.getAttribute("data-d");
+    if (d === null || d === undefined) return;
+    if (+d === 0) box.style.display = "none"; else montrer(voisin(cour, +d));
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.style.display = "none"; });
+  function marquer(n) {
+    var t = n.nodeValue, m, last = 0, frag = null;
+    re.lastIndex = 0;
+    while ((m = re.exec(t))) {
+      var avant = m.index > 0 ? t[m.index - 1] : "";
+      var k = cle(+m[1], +m[2]);
+      if (/[\d:.,]/.test(avant) || !V[k]) continue;
+      frag = frag || document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.className = "ref"; sp.textContent = m[0]; sp.setAttribute("data-v", k); sp.title = V[k];
+      frag.appendChild(sp);
+      last = m.index + m[0].length;
+    }
+    if (!frag) return;
+    frag.appendChild(document.createTextNode(t.slice(last)));
+    n.parentNode.replaceChild(frag, n);
+  }
+  function parcourir(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || NON[p.nodeName] || p.closest("svg,#verset,.ref")) return NodeFilter.FILTER_REJECT;
+        return /\d:\d/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var l = [];
+    while (w.nextNode()) l.push(w.currentNode);
+    l.forEach(marquer);
+  }
+  document.addEventListener("click", function (e) {
+    var r = e.target.closest && e.target.closest(".ref");
+    if (r) { e.preventDefault(); montrer(r.getAttribute("data-v")); }
+  });
+  document.addEventListener("toggle", function (e) { if (e.target.open) parcourir(e.target); }, true);
+  document.body.appendChild(box);
+  parcourir(document.body);
+})();
+"""
+
+
+def ecrire_versets(units, dossier) -> None:
+    """versets.js (le texte de chaque verset, tel que Tanzil l'écrit, mots dans l'ordre ; basmala des sourates
+    exclue comme partout) et refs.js (les références cliquables)."""
+    u = units[~units.basmala].sort_values(["sura", "aya", "word", "part"])
+    mots = u.groupby(["sura", "aya", "word"], sort=True)["raw"].apply("".join)
+    v = mots.groupby(level=[0, 1]).apply(" ".join)
+    data = {f"{s}:{a}": t for (s, a), t in v.items()}
+    (dossier / "versets.js").write_text("window.VERSETS=" + json.dumps(data, ensure_ascii=False) + ";", encoding="utf-8")
+    (dossier / "refs.js").write_text(REFS_JS, encoding="utf-8")
+
+
+def ajouter_scripts(dossier) -> int:
+    """Pose les scripts des références dans les pages déjà écrites (sans refaire le calcul)."""
+    n = 0
+    for f in dossier.glob("*.html"):
+        s = f.read_text(encoding="utf-8")
+        if "refs.js" in s or "</body>" not in s:
+            continue
+        s = s.replace("</body>", SCRIPTS + "</body>", 1)
+        if ".ref{" not in s and "</style>" in s:
+            s = s.replace("</style>", CSS[CSS.index(".ref{"):] + "</style>", 1)
+        f.write_text(s, encoding="utf-8")
+        n += 1
+    return n
 
 
 def page(titre: str, corps: str) -> str:
     nav = ("<nav><a href='index.html'>Accueil</a><a href='portes_souple.html'>Porte</a>"
-           "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Formules</a><a href='vue_a_verifier_souple.html'>À vérifier</a><a href='reseau_souple.html'>Réseau</a><a href='regles_souple.html'>Règles</a><a href='cadres_courts_souple.html'>Cadres courts</a><a href='catalogue_souple.html'>Catalogue</a><a href='surgeneration_souple.html'>Surgénération</a><a href='classes_souple.html'>Classes</a><a href='ajza_souple.html'>أجزاء</a><a href='typologie_souple.html'>Typologie</a><a href='mots_souple.html'>Mots</a><a href='arbres_souple.html'>Arbres</a><a href='lecture_arbres_souple.html'>Lecture d'arbres</a>"
+           "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Formules</a><a href='vue_a_verifier_souple.html'>À vérifier</a><a href='reseau_souple.html'>Réseau</a><a href='regles_souple.html'>Règles</a><a href='cadres_courts_souple.html'>Cadres courts</a><a href='catalogue_souple.html'>Catalogue</a><a href='surgeneration_souple.html'>Surgénération</a><a href='classes_souple.html'>Classes</a><a href='ajza_souple.html'>أجزاء</a><a href='typologie_souple.html'>Typologie</a><a href='mots_souple.html'>Mots</a><a href='arbres_souple.html'>Arbres</a><a href='lecture_arbres_souple.html'>Lecture d'arbres</a><a href='couverture.html'>Couverture</a>"
            "<a href='paires_souple.html'>Ancien recensement</a><a href='repetitions.html'>Répétitions</a>"
            "<a href='groupes_souple.html'>Groupes</a><a href='cadres_souple.html'>Cadres</a></nav>")
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
-            f"<style>{CSS}</style></head><body>{nav}{corps}</body></html>")
+            f"<style>{CSS}</style></head><body>{nav}{corps}{SCRIPTS}</body></html>")
 
 
 def barres(cats: list[str], series: list[tuple[str, list[float], str]], titre: str,

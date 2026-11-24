@@ -3,10 +3,11 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-24.
 
-## À trancher (5)
+## À trancher (6)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
+| M-42 | Paires manquées par bases (page `couverture.html`) : 498 paires où au moins la moitié des bases sont communes ne passent aucune porte (ex. `غَفُور رَحِيم` / `كَان غَفُورا رَحِيما`). Ajouter une porte « par bases » (marquée), ou les laisser hors des paires ? | hors des paires |
 | M-40 bis | Surgénération (étape 7), seule à garder les moitiés : l'abandonner, ou deviner une sourate à la fois en apprenant sur les autres ? | inchangée (moitiés) |
 | M-39 / M-41 | Arbres : après l'essai de lecture de trois arbres (page `lecture_arbres_souple.html`), en faire la colonne vertébrale du moteur (un arbre construit à la demande, lu avec la méthode en 9 étapes, plus la jointure et la lecture par lettre) ? Votre jugement : la lecture vous a-t-elle appris quelque chose ? | pages exploratoires seulement |
 | M-33 | Typologie des متشابهات (journal M-33) : corriger la liste proposée (8 types de structure, 5 natures de changement), puis ranger des paires par type sur une page, à l'aveugle ? | rien |
@@ -14,6 +15,8 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-24.
 | M-30 (2) | Comparer les classes de substitution (faites à partir du texte seul) avec les étiquettes du corpus (nom, verbe, adjectif…), comme une information à côté, sans les faire entrer dans l'analyse (règle 4) ? | non |
 
 ## Décidé, reste à coder
+- **Remaniements en attente (2026-11-24)**, à traiter dans l'ordre que vous choisirez : (1) la formule (deux sens ; vue « formule » à scinder, M-32) ; (2) unifier cadres et أجزاء (une seule liste, l'arbre du dégradé) ; (3) l'analyse propre au جزء (avant, après, place, clôture : la méthode de lecture M-41) ; (4) les cadres C passés par les règles ; (5) « à vérifier » : second échantillon par sous-type ; (6) la typologie M-33 ; (7) la présentation des pages (matrices, navigation par étages).
+- **M-42 fait (2026-11-24)** : couverture (74 % des cases des segments souples sont en paire, 22 % dans rien) ; références cliquables vers le texte du verset.
 - **M-41 fait (2026-11-24)** : essai de lecture de trois arbres (clôture `عَلِيم`, `و عَمِلُوا ٱلصَّٰلِحَٰت`, `مُوسَى`).
 - **M-40 fait (2026-11-24)** : règles, catalogue et classes en تكرارات sur le Coran entier ; le hasard n'est plus qu'une marque.
 - **Validation humaine (M-31)** : faite le 2026-11-20 (résultats au journal, page `sorties/validation_resultats.html`).
