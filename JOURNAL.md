@@ -1508,3 +1508,37 @@ le جزء et le cadre, le mot) ; la carte du texte au mot (porte → fiche → t
 contrôles) ; chaque entrée avec sa question ; les relations ; une méthode de lecture du général au particulier ; ce que
 fait la machine (remplir, compter, ranger, contrôler) et ce qui reste à l'auteur (lire par types et par familles,
 choisir des questions de recherche, corriger la typologie, écrire l'interprétation).
+
+### M-39 — Les متشابهات vus comme des arbres (2026-11-24, protocole fixé avant calcul)
+**Idée de l'auteur** : un début commun comme tronc et des suites différentes comme branches ; une fin commune comme
+tronc d'un arbre inversé ; le type C comme deux arbres dont les branches se font face. Demande : dessiner les arbres,
+voir en profondeur si l'idée est pertinente et quels problèmes elle pose. Mesure exploratoire, segments souples (les
+versets en contrôle de quelques chiffres) ; **sans hasard ni moitiés de sourates** : seulement des تكرارات et des
+pourcentages par rapport au Coran entier (souhait de l'auteur exprimé le même jour, décision formelle à venir).
+**Protocole** :
+1. **Arbre** : un tronc (suite de formes identiques) et, pour chacune de ses occurrences, la suite du texte après le
+   tronc (arbre droit), ou avant (arbre inversé, lu à l'envers), jusqu'au bord du segment. Les nœuds sont des formes
+   telles qu'écrites ; chaque nœud porte son nombre de textes distincts et de sourates. Une chaîne sans division est
+   écrite en un seul nœud. Les branches d'un seul texte sont réunies en « n textes seuls ».
+2. **Les quatre dessins**, troncs choisis dans les données par une règle (aucune forme tapée) :
+   (a) arbre droit : le début de segment de 2 mots porté par le plus de textes, avec au moins un mot non surveillé ;
+   (b) arbre inversé : la fin de segment de 2 mots portée par le plus de textes, avec au moins un mot non surveillé ;
+   (c) arbre à deux faces (B) : le جزء fermé d'au moins 4 mots porté par le plus de textes ;
+   (d) fuseau (C) : le cadre « x … y » dont x et y portent chacun un mot non surveillé, d'au moins 20 textes, qui a
+   le plus de remplissages différents.
+   Dessin de droite à gauche (sens de la lecture) : ce qui suit est à gauche, ce qui précède à droite.
+3. **Les types sont-ils des arbres ?** Pour chacune des 27 887 paires classées (M-35, M-36), son alignement par le
+   comparateur : les troncs sont les suites de mots identiques côte à côte dans les deux textes. Formes : « croisé »
+   (l'ordre change : pas d'arbre) ; un tronc au début des deux textes (arbre droit), à la fin (arbre inversé), au
+   début de l'un et à la fin de l'autre ou au milieu (arbre à deux faces), un texte inclus dans l'autre ; deux troncs
+   (un fuseau) ; trois troncs ou plus (chaîne de fuseaux). Tableau forme × type.
+4. **Couverture** : part des 9 567 textes qui partagent avec un autre texte au moins leurs k premiers mots, ou leurs
+   k derniers (k = 1 à 4) ; part des أجزاء fermés d'au moins 2 mots qui sont toujours au début du segment, toujours à
+   la fin, ou ailleurs.
+5. **Les أجزاء fermés comme nœuds** : vérifier que chaque جزء fermé se divise des deux côtés (au moins deux suites
+   différentes, le bord du segment comptant comme une suite) ; nombre d'arbres (أجزاء fermés d'au moins 2 mots) qui
+   passent par un même texte.
+6. **Problèmes à mesurer** : taille d'un arbre partant d'un mot surveillé contre un mot ancré ; dans un fuseau, part
+   des branches d'un seul texte, et pourcentages « x est suivi de y » et « y est précédé de x » sur le Coran entier ;
+   branches qui ne diffèrent que par une lettre (`ف`, pronom) et restent séparées.
+Description seulement : aucun test, aucune interprétation (règle 5).
