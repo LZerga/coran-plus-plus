@@ -1569,3 +1569,32 @@ Description seulement : aucun test, aucune interprétation (règle 5).
   l'arbre inversé, rangé désormais du tronc vers le début du segment) ; la **variante sans mots surveillés isolés** a
   été ajoutée après le premier calcul, en voyant que les croisements de B, C, D et A5 venaient surtout de `و`, `ٱللَّه`
   isolés (comme à la porte, M-14).
+
+### M-40 — Règles et classes en تكرارات, sur le Coran entier (2026-11-24, protocole fixé avant calcul)
+**Décision de l'auteur** : abandonner la comparaison des deux moitiés de sourates et parcourir le Coran entier ;
+remplacer le contenu des règles par les تكرارات et leur pourcentage dans le Coran ; les classes par de simples comptes
+de remplacements (« oui passe-les »). Le hasard reste une marque consultable, jamais un filtre (M-22).
+**Protocole** (paramètre `regles.mode: tikrar` ; segments et versets) :
+1. **Cadres** : ceux du lot 3 viennent de la vue « variation » et de la vue « à vérifier » du Coran entier (plus de
+   porte de travail apprise sur la moitié A ; mots surveillés du Coran entier) ; lot 4 inchangé.
+2. **Un lien** (deux cases d'un cadre, ou une case et la clôture ou la rime) : sur toutes ses lignes, la combinaison
+   (a, b) la plus sur-représentée, comme avant ; puis des comptes : `lignes` (lignes du lien), `quand_x` (lignes où x
+   porte a), `suivent` (x porte a et y porte b), `exceptions`, `part` = suivent / quand_x, `part_dans_le_cadre` =
+   lignes où y porte b / lignes, `sourates` des lignes qui suivent, `coins_manquants` (combinaisons possibles jamais
+   écrites).
+3. **Lecture** (une étiquette, pas un test) : « pas assez de cas » si quand_x < `lignes_min` (4) ou si x ou y n'ont
+   qu'un remplissage ; « toujours » si aucune exception ; « le plus souvent » si part ≥ `souvent_min` (0,5) ;
+   « parfois » sinon.
+4. **Marques** : « par construction », « la grammaire décide » (inchangées) ; **marque du hasard** : une permutation
+   sur toutes les lignes du lien (999 tirages), correction sur tous les liens testés ; « au-delà du hasard » si la
+   valeur corrigée ≤ 0,05. Marque seulement.
+5. **Catalogue** : une fiche par cadre qui porte au moins un lien « toujours » ou « le plus souvent » suivi par au moins
+   `catalogue_suivent_min` (4) lignes dans au moins `catalogue_sourates_min` (2) sourates ; invariants inchangés.
+6. **Classes** : les remplacements (flèches de la vue « variation » du Coran entier, un mot contre un mot), comptés une
+   fois par paire de textes ; pour chaque couple : paires de textes, sourates, part du couple parmi les remplacements de
+   chacun des deux mots. Une **classe** : les mots reliés de proche en proche par des couples d'au moins
+   `classes_paires_min` (2) paires de textes dans au moins 2 sourates. Marque du hasard : la permutation des mots
+   (chaque mot garde son nombre de remplacements), corrigée, marque seulement.
+7. **Surgénération (étape 7)** : seule exception, inchangée, car deviner un texte demande une partie cachée ; elle
+   garde ses règles apprises sur la moitié A (calcul à part). Son sort reste à décider (l'abandonner ou cacher une
+   sourate à la fois).
