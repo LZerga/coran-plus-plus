@@ -194,6 +194,12 @@ class Regle:
     p_raref_b: float | None = None
     statut_raref: str = "pas assez de cas"
     grammaire: bool = False      # « la grammaire décide » (M-12, M-25) : marque, pas filtre
+    # M-40 (mode tikrar) : des comptes sur le Coran entier, le hasard en marque
+    quand_x: int = 0             # lignes où x porte a
+    part: float | None = None    # suivent / quand_x
+    part_cadre: float | None = None   # lignes où y porte b / lignes du lien
+    sourates: int = 0            # sourates des lignes qui suivent
+    marque_hasard: bool = False  # au-delà du hasard après correction (marque, jamais filtre)
 
 
 @dataclass
@@ -347,7 +353,7 @@ def cadres_des_fleches(r: Recensement, fiches, params: dict) -> list[tuple[Cadre
     return [(cad, chercher_cadre(formes, idx, cad)) for cad in vus]
 
 
-def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_av=None) -> Etage3:
+def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_av=None, mode: str | None = None) -> Etage3:
     """`fiches` : la vue « variation » ; ses paires à une zone donnent les cadres des flèches (M-23), ajoutés aux
     cadres du lot 2 bis. `fiches_av` : la vue « à vérifier » ; ses cadres sont marqués « à vérifier » (M-24)."""
     tous = [(ct.cadre, ct.textes, "variation") for ct in e.cadres]
@@ -357,15 +363,68 @@ def etage3(units, r: Recensement, e: Etage2, params: dict, fiches=None, fiches_a
             if c not in deja:
                 deja.add(c)
                 tous.append((c, tx, src))
-    return analyser(units, r, tous, params)
+    return analyser(units, r, tous, params, mode)
 
 
 _CACHE: dict = {}
 
 
-def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], params: dict) -> Etage3:
-    """Le cœur des lots 3 et 4 : pour chaque (cadre, textes qui le portent, source), lignes, cases, liens, statuts."""
+def _suivre(g: "Regle", tout: list[Ligne], r: Recensement, info, casuelle) -> list[Ligne]:
+    """La combinaison la plus sur-représentée, les lignes qui la suivent et les exceptions, les marques (M-23, M-25,
+    M-27). Rend les lignes qui suivent."""
+    x, y = g.x, g.y
+    g.combinaison = _combinaison(tout, x, y)
+    a_, b_ = g.combinaison
+    suivent = []
+    for l in tout:
+        if _valeur(l, x) == a_:
+            (g.suivent if _valeur(l, y) == b_ else g.exceptions).append(l.ref)
+            if _valeur(l, y) == b_:
+                suivent.append(l)
+    for case, v in ((x, a_), (y, b_)):          # M-25 : la combinaison touche-t-elle une variante grammaticale ?
+        if case in CONTEXTES:
+            continue
+        autres = {_valeur(l, case) for l in tout}
+        if any(variantes_grammaticales(v, w, info) for w in autres):
+            g.grammaire = True
+    if y == "rime" and suivent and all(casuelle.get(l.ref) for l in suivent):
+        g.grammaire = True                       # M-27 : la rime vient de la terminaison de l'accusatif
+    if y == "rime" and suivent:
+        # la rime est la dernière lettre du verset ; si la case porte ce dernier mot (« $ » : le cadre finit le
+        # texte ; ou la case est le dernier mot du texte) et que le segment finit le verset, le lien est forcé
+        g.construction = all(l.cloture == "fin de verset" and x in ("après", "fin") and
+                             (a_ == "$" or a_ == r.textes[l.texte].forms[-1]) for l in suivent)
+    return suivent
+
+
+def _lien_tikrar(g: "Regle", tout: list[Ligne], r: Recensement, info, casuelle, pr: dict, rng) -> None:
+    """M-40 : des comptes sur toutes les lignes du lien ; une étiquette de lecture ; le hasard en marque."""
+    if not tout:
+        return
+    suivent = _suivre(g, tout, r, info, casuelle)
+    b_ = g.combinaison[1]
+    g.quand_x = len(g.suivent) + len(g.exceptions)
+    g.part = len(g.suivent) / g.quand_x if g.quand_x else None
+    g.part_cadre = sum(_valeur(l, g.y) == b_ for l in tout) / len(tout)
+    g.sourates = len({l.sourate for l in suivent})
+    xs, ys = [_valeur(l, g.x) for l in tout], [_valeur(l, g.y) for l in tout]
+    if g.quand_x < pr["lignes_min"] or len(set(xs)) < 2 or len(set(ys)) < 2:
+        return
+    ix, _ = _code(xs)
+    iy, _ = _code(ys)
+    t = test_lien(ix, iy, None, pr["permutations"], rng)
+    if t["p"] <= 2 / (pr["permutations"] + 1):                       # plancher : refait plus finement (M-23)
+        t = test_lien(ix, iy, None, pr["permutations_fines"], rng)
+    g.g_a, g.p_a, g.coins_manquants = t["g"], t["p"], t["coins_manquants"]
+    g.statut = "toujours" if not g.exceptions else "le plus souvent" if g.part >= pr["souvent_min"] else "parfois"
+
+
+def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], params: dict,
+             mode: str | None = None) -> Etage3:
+    """Le cœur des lots 3 et 4 : pour chaque (cadre, textes qui le portent, source), lignes, cases, liens, statuts.
+    `mode` : « tikrar » (M-40, Coran entier, comptes, hasard en marque) ou « test » (moitiés A / B, avant M-40)."""
     pr = params["regles"]
+    mode = mode or pr.get("mode", "test")
     a_set, b_set = moities(params)
     cle = (id(units), r.decoupage)
     if cle not in _CACHE:                       # lus une fois par découpage (lots 3 et 4)
@@ -392,6 +451,11 @@ def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], pa
         paires = [(x, y) for i, x in enumerate(choix) for y in choix[i + 1:]] + [(x, c) for x in choix for c in CONTEXTES]
         for x, y in paires:
             tout = lignes_du_lien(lignes, x, y)
+            if mode == "tikrar":
+                g = Regle(nom_cadre, x, y, len(tout), 0, source=source)
+                _lien_tikrar(g, tout, r, info, casuelle, pr, rng)
+                regles.append(g)
+                continue
             la = [l for l in tout if l.sourate in a_set]
             lb = [l for l in tout if l.sourate in b_set]
             g = Regle(nom_cadre, x, y, len(la), len(lb), source=source)
@@ -414,28 +478,16 @@ def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], pa
             if not tout:
                 regles.append(g)
                 continue
-            g.combinaison = _combinaison(tout, x, y)
-            a_, b_ = g.combinaison
-            suivent = []
-            for l in tout:
-                if _valeur(l, x) == a_:
-                    (g.suivent if _valeur(l, y) == b_ else g.exceptions).append(l.ref)
-                    if _valeur(l, y) == b_:
-                        suivent.append(l)
-            for case, v in ((x, a_), (y, b_)):          # M-25 : la combinaison touche-t-elle une variante grammaticale ?
-                if case in CONTEXTES:
-                    continue
-                autres = {_valeur(l, case) for l in tout}
-                if any(variantes_grammaticales(v, w, info) for w in autres):
-                    g.grammaire = True
-            if y == "rime" and suivent and all(casuelle.get(l.ref) for l in suivent):
-                g.grammaire = True                       # M-27 : la rime vient de la terminaison de l'accusatif
-            if y == "rime" and suivent:
-                # la rime est la dernière lettre du verset ; si la case porte ce dernier mot (« $ » : le cadre finit le
-                # texte ; ou la case est le dernier mot du texte) et que le segment finit le verset, le lien est forcé
-                g.construction = all(l.cloture == "fin de verset" and x in ("après", "fin") and
-                                     (a_ == "$" or a_ == r.textes[l.texte].forms[-1]) for l in suivent)
+            _suivre(g, tout, r, info, casuelle)
             regles.append(g)
+    if mode == "tikrar":
+        testees = [g for g in regles if g.p_a is not None]
+        for g, q in zip(testees, _bh([g.p_a for g in testees])):
+            g.q_a = q
+            g.marque_hasard = q <= pr["fdr"]
+        for g in regles:
+            g.statut_avec = g.statut
+        return Etage3(set(), lignes_par_cadre, cases, regles)
     def test_b(g):
         if g.p_b is None and g.p_raref_b is None:
             lb = [l for l in lignes_du_lien(lignes_par_cadre[g.cadre], g.x, g.y) if l.sourate in b_set]
@@ -472,6 +524,22 @@ def analyser(units, r: Recensement, tous: list[tuple[Cadre, list[int], str]], pa
 
 def resume(t: Etage3, params: dict) -> dict:
     pdc = [c for c in t.cases if c.point_de_choix]
+    if not t.moitie_a:                                   # M-40 : mode tikrar
+        lu = collections.Counter(g.statut for g in t.regles if g.source == "variation")
+        nets = [g for g in t.regles if g.source == "variation" and g.statut in ("toujours", "le plus souvent")]
+        return {"cadres": sum(1 for v in t.lignes.values() if v), "lignes": sum(len(v) for v in t.lignes.values()),
+                "cases": len(t.cases), "points_de_choix": len(pdc),
+                "liberte_moyenne": round(sum(c.liberte for c in pdc) / len(pdc), 3) if pdc else 0,
+                "remplissages_uniques": sum(1 for c in pdc for v in c.remplissages.values() if v == 1),
+                "liens": len(t.regles), "statuts": dict(lu),
+                "liens_source_a_verifier": sum(g.source != "variation" for g in t.regles),
+                "lecture_a_verifier": dict(collections.Counter(g.statut for g in t.regles if g.source != "variation")),
+                "marque_hasard": sum(g.marque_hasard for g in t.regles if g.source == "variation"),
+                "marque_hasard_par_lecture": dict(collections.Counter(g.statut for g in t.regles
+                                                                      if g.source == "variation" and g.marque_hasard)),
+                "par_construction": sum(g.construction for g in nets), "grammaire_decide": sum(g.grammaire for g in nets),
+                "nets_hors_marques": sum(1 for g in nets if not g.construction and not g.grammaire),
+                "liens_contexte": dict(collections.Counter(f"{g.y} | {g.statut}" for g in t.regles if g.y in CONTEXTES))}
     st = collections.Counter(g.statut for g in t.regles)
     uniques = sum(1 for c in pdc for v in c.remplissages.values() if v == 1)
     forts = [g for g in t.regles if g.statut in ("au-dessus du hasard", "confirmé")]
@@ -502,6 +570,17 @@ def table_cases(t: Etage3) -> "pd.DataFrame":
 def table_regles(t: Etage3) -> "pd.DataFrame":
     import pandas as pd
     r3 = lambda v: None if v is None else round(v, 4)  # noqa: E731
+    if not t.moitie_a:                                   # M-40 : mode tikrar (Coran entier)
+        return pd.DataFrame([{"cadre": g.cadre, "case_x": g.x, "case_y": g.y, "lecture": g.statut, "lignes": g.n_a,
+                              "quand_x": g.combinaison[0] if g.combinaison else "",
+                              "y": g.combinaison[1] if g.combinaison else "", "lignes_quand_x": g.quand_x,
+                              "suivent": len(g.suivent), "exceptions": len(g.exceptions), "part": r3(g.part),
+                              "part_dans_le_cadre": r3(g.part_cadre), "sourates": g.sourates,
+                              "coins_manquants": g.coins_manquants, "au_dela_du_hasard": g.marque_hasard,
+                              "p_hasard": r3(g.p_a), "q_hasard": r3(g.q_a), "par_construction": g.construction,
+                              "la_grammaire_decide": g.grammaire, "source": g.source,
+                              "refs_suivent": " ".join(g.suivent), "refs_exceptions": " ".join(g.exceptions)}
+                             for g in t.regles])
     return pd.DataFrame([{"cadre": g.cadre, "case_x": g.x, "case_y": g.y, "statut": g.statut, "lignes_A": g.n_a,
                           "lignes_B": g.n_b, "G_A": r3(g.g_a), "p_A": r3(g.p_a), "q_A": r3(g.q_a),
                           "p_A_dans_la_sourate": r3(g.p_a_sourate), "p_B": r3(g.p_b),

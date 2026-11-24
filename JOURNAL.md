@@ -1598,3 +1598,27 @@ de remplacements (« oui passe-les »). Le hasard reste une marque consultable, 
 7. **Surgénération (étape 7)** : seule exception, inchangée, car deviner un texte demande une partie cachée ; elle
    garde ses règles apprises sur la moitié A (calcul à part). Son sort reste à décider (l'abandonner ou cacher une
    sourate à la fois).
+
+**Résultats M-40** (calcul complet 910 s ; 84 tests verts, dont 3 nouveaux ; les anciens tests des règles, du catalogue
+et des classes sont maintenant lancés en mode « test », toujours utilisé par l'étape 7) :
+- **Lot 3** (segments) : 1 895 cadres, 9 521 lignes, 3 548 points de choix ; 8 988 liens hors « à vérifier » :
+  « toujours » 240, « le plus souvent » 270, « parfois » 198, « pas assez de cas » 8 280 ; 184 portent la marque du
+  hasard (116 « toujours », 57 « le plus souvent », 11 « parfois ») ; parmi les liens nets, 38 par construction,
+  10 « la grammaire décide », 463 sans marque. Avant (moitiés A / B) : 16 confirmés, 13 au-dessus du hasard.
+  Versets : 27 « toujours », 25 « le plus souvent », 39 « parfois ».
+- **Lot 4** (segments) : 195 cadres courts ; « toujours » 156, « le plus souvent » 218, « parfois » 151 ; marque du
+  hasard 269.
+- **Catalogue** : 225 fiches (143 du lot 3, 82 du lot 4) et 35 venues de « à vérifier » ; 738 liens nets, dont 393
+  « toujours » ; 368 portent la marque du hasard.
+- **Classes** : 678 remplacements, 553 couples ; 59 « se remplacent » (au moins 2 paires de textes dans au moins 2
+  sourates), 493 une seule fois ; 25 classes (79 mots, la plus grande 8). En tête : `إِنّ / و` 30 paires de textes,
+  `هُو / ٱللَّه` 9, `إِنّه / و` 7, `رَبّكَ / ٱللَّه` 6, `بَصِير / عَلِيم` 5, `قُل / و` 5, `يَعْقِلُون / يَعْلَمُون` 5. Les sourates
+  d'un couple sont celles de ses textes (un texte répété en compte plusieurs).
+- **Ce qu'il faut savoir pour lire** : « toujours » ne suffit pas seul ; la colonne « b dans tout le cadre » dit si b
+  était déjà presque partout (`تَجْرِى مِن …1 ٱلْأَنْهَٰر` : après `جَنَّٰت`, `تَحْتهَا` 26 fois sur 26, mais 92 % dans tout le
+  cadre). Les liens « toujours » les plus nombreux restent ceux de la pause (le cadre finit le segment → le segment est
+  à l'intérieur du verset), comme avant.
+- **Surgénération** : inchangée (règles de la moitié A, en mode « test ») : 36 % de réussite contre 33 % pour la
+  fréquence.
+- En chemin : la fin du calcul plantait sur l'écriture de « → » quand la sortie est redirigée (console Windows) ;
+  sortie mise en UTF-8. Un test oubliait ses imports (corrigé).

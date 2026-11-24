@@ -21,23 +21,27 @@ def _fiche(f: CT.Fiche) -> str:
         a, b = g.combinaison
         marques = (" <span class='tag'>par construction</span>" if g.construction else "") + \
                   (" <span class='tag'>la grammaire décide</span>" if g.grammaire else "")
-        sourate = " ; tient aussi dans la sourate" if g.p_a_sourate is not None and g.p_a_sourate <= 0.05 else ""
+        marques += " <span class='tag'>au-delà du hasard</span>" if g.marque_hasard else ""
+        part = "—" if g.part is None else f"{100 * g.part:.0f} %"
+        cadre = "—" if g.part_cadre is None else f"{100 * g.part_cadre:.0f} %"
         liens += (f"<li>quand <b>{E(g.x)}</b> porte <bdi class='ar'>{E(a)}</bdi>, <b>{E(g.y)}</b> porte "
-                  f"<bdi class='ar'>{E(b)}</bdi> — {E(CT._statut(g))}{sourate}{marques}<br>"
-                  f"<span class='small'>{len(g.suivent)} lignes : {_refs(g.suivent)} ; exceptions {len(g.exceptions)} : "
-                  f"{_refs(g.exceptions)} ; coins manquants : {E(g.statut_raref)}</span></li>")
+                  f"<bdi class='ar'>{E(b)}</bdi> — <b>{E(g.statut)}</b> : {len(g.suivent)} lignes sur {g.quand_x} ({part} ; "
+                  f"b dans tout le cadre : {cadre}), {g.sourates} sourates{marques}<br>"
+                  f"<span class='small'>{_refs(g.suivent)} ; exceptions {len(g.exceptions)} : {_refs(g.exceptions)} ; "
+                  f"coins manquants : {g.coins_manquants if g.coins_manquants is not None else '—'}</span></li>")
     inv = (f"<p class='small'>Invariants : {', '.join(E(c.nom) + ' = ' + E(next(iter(c.remplissages))) for c in f.invariants)}</p>"
            if f.invariants else "")
     return (f"<details><summary><bdi class='ar' style='font-size:18px'>{E(f.cadre)}</bdi> "
-            f"<span class='small'>lot {f.lot} · {f.lignes} lignes · {f.confirmes} confirmé(s), {len(f.liens)} lien(s) fort(s)</span>"
+            f"<span class='small'>lot {f.lot} · {f.lignes} lignes · {f.toujours} « toujours », {len(f.liens)} lien(s) net(s)</span>"
             f"</summary><p class='small'>Points de choix :</p><ul>{pdc}</ul><p class='small'>Liens :</p><ul>{liens}</ul>{inv}</details>")
 
 
-def page_catalogue(r: Recensement, cat: CT.Catalogue) -> str:
+def page_catalogue(r: Recensement, cat: CT.Catalogue, params: dict) -> str:
     s = CT.resume(cat)
-    g1 = barres(["liés", "indépendants", "on ne sait pas"],
+    pr = params["regles"]
+    g1 = barres(["liens nets", "parfois (≥ 16 lignes)", "le reste"],
                 [("couples de cases", [s["changements_lies"], s["changements_independants"], s["changements_inconnus"]], "var(--s1)")],
-                "Changements liés ou indépendants (couples de cases d'un même cadre)")
+                "Couples de cases d'un même cadre (hors clôture et rime)")
     lots = s["fiches_par_lot"]
     g2 = barres(["lot 3 (cadres longs)", "lot 4 (cadres courts)"],
                 [("fiches", [lots.get("3", 0), lots.get("4", 0)], "var(--s3)")], "Fiches du catalogue par lot")
@@ -48,14 +52,16 @@ def page_catalogue(r: Recensement, cat: CT.Catalogue) -> str:
                   for lot, c in sorted(cat.invariants, key=lambda x: -x[1].n_lignes)[:400])
     corps = f"""
 <h1>Catalogue — {NOMS[r.decoupage]}</h1>
-<p>Lot 5 (M-28). Le catalogue réunit les résultats des lots 3 (cadres longs) et 4 (cadres courts) : une fiche par cadre
-qui porte au moins un lien confirmé sur l'autre moitié des sourates ou au-dessus du hasard. Chaque fiche décrit les
-points de choix du cadre et les combinaisons de mots qui vont ensemble, avec leurs références et leurs exceptions. Elle
-ne dit jamais ce qu'un choix signifie. Les marques « par construction » et « la grammaire décide » restent visibles :
-ces liens ne sont pas des choix du texte.</p>
-<p><b>{s['fiches']}</b> fiches ({s['fiches_avec_confirme']} avec au moins un lien confirmé) ; {s['liens_forts']} liens forts, dont
-{s['liens_marques']} marqués. Changements : {s['changements_lies']} liés, {s['changements_independants']} indépendants (le test
-avait au moins {CT.LIGNES_PUISSANCE} lignes dans chaque moitié), {s['changements_inconnus']:,} sans conclusion possible.
+<p>Lot 5 (M-28), en تكرارات sur le Coran entier (M-40). Le catalogue réunit les lots 3 (cadres longs) et 4 (cadres
+courts) : une fiche par cadre qui porte au moins un <b>lien net</b>, c'est-à-dire « toujours » ou « le plus souvent »,
+suivi par au moins {pr['catalogue_suivent_min']} lignes dans au moins {pr['catalogue_sourates_min']} sourates. Chaque fiche
+décrit les points de choix du cadre et les combinaisons de mots qui vont ensemble, avec leurs comptes, leurs références
+et leurs exceptions. Elle ne dit jamais ce qu'un choix signifie. Les marques « par construction », « la grammaire
+décide » et « au-delà du hasard » restent visibles ; aucune ne filtre.</p>
+<p><b>{s['fiches']}</b> fiches ({s['fiches_avec_toujours']} avec au moins un lien « toujours ») ; {s['liens_forts']} liens nets,
+dont {s['liens_toujours']} « toujours », {s['liens_marques']} marqués par construction ou par la grammaire, {s['liens_marque_hasard']}
+marqués au-delà du hasard. Couples de cases : {s['changements_lies']} liens nets, {s['changements_independants']} « parfois » sur
+au moins {CT.LIGNES_PUISSANCE} lignes, {s['changements_inconnus']:,} autres (peu de lignes ou peu de sourates).
 {s['invariants']:,} invariants (une case qui porte toujours le même mot sur au moins 4 lignes).</p>
 {g1}{g2}
 <h2>Fiches</h2>{''.join(_fiche(f) for f in var)}
@@ -67,11 +73,11 @@ avait au moins {CT.LIGNES_PUISSANCE} lignes dans chaque moitié), {s['changement
 
 
 def section_accueil(res: dict) -> str:
-    rows = "".join(f"<tr><td>{NOMS[d]}</td><td class='n'>{x['fiches']}</td><td class='n'>{x['fiches_avec_confirme']}</td>"
+    rows = "".join(f"<tr><td>{NOMS[d]}</td><td class='n'>{x['fiches']}</td><td class='n'>{x['fiches_avec_toujours']}</td>"
                    f"<td class='n'>{x['changements_lies']}</td><td class='n'>{x['changements_independants']}</td>"
                    f"<td class='n'>{x['invariants']:,}</td><td><a href='catalogue_{d}.html'>catalogue</a></td></tr>"
                    for d, x in res.items())
     return f"""
-<h2>Lot 5 : le catalogue (M-28)</h2>
-<div class='wrap'><table><tr><th>découpage</th><th>fiches</th><th>avec un lien confirmé</th><th>changements liés</th>
-<th>indépendants</th><th>invariants</th><th></th></tr>{rows}</table></div>"""
+<h2>Lot 5 : le catalogue (M-28, en تكرارات M-40)</h2>
+<div class='wrap'><table><tr><th>découpage</th><th>fiches</th><th>avec un lien « toujours »</th><th>liens nets</th>
+<th>« parfois » sur 16 lignes ou plus</th><th>invariants</th><th></th></tr>{rows}</table></div>"""

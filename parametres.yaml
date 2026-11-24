@@ -42,6 +42,12 @@ regles:                       # lot 3, première partie (M-21 à M-23)
   fdr: 0.05                   # correction sur tout le catalogue (Benjamini-Hochberg)
   confirmation_p: 0.05        # moitié B
   lignes_min: 4               # en dessous : « pas assez de cas » (M-22 : rien n'est effacé)
+  mode: tikrar                # M-40 : تكرارات sur le Coran entier, le hasard en marque ; « test » : moitiés A / B (avant M-40)
+  souvent_min: 0.5            # M-40 : « le plus souvent » si la part des lignes qui suivent atteint ce seuil
+  catalogue_suivent_min: 4    # M-40 : une fiche du catalogue demande un lien suivi par au moins 4 lignes…
+  catalogue_sourates_min: 2   # … dans au moins 2 sourates
+  classes_paires_min: 2       # M-40 : un couple de mots entre dans une classe à partir de 2 paires de textes…
+  classes_sourates_min: 2     # … dans au moins 2 sourates
 
 comptage: texte_par_sourate   # un texte compte une fois par sourate (M-04)
 

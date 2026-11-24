@@ -9,6 +9,7 @@ import yaml
 from etude import regles as RG
 
 PARAMS = yaml.safe_load((Path(__file__).resolve().parents[1] / "parametres.yaml").read_text(encoding="utf-8"))
+PT = {**PARAMS, "regles": {**PARAMS["regles"], "mode": "test"}}      # avant M-40 (encore utilisé par l'étape 7)
 
 
 def test_moities():
@@ -77,7 +78,7 @@ def lot3():
     po = PO.ouvrir(r, PARAMS, a)                      # porte de travail du lot 3 (M-24)
     vv, av = PO.vue(po.fiches, "variation", PARAMS), PO.vue(po.fiches, "a_verifier", PARAMS)
     e = G.etage2(r, PARAMS, aretes=[(f.a, f.b) for f in vv])
-    return r, e, RG.etage3(units, r, e, PARAMS, vv, av)
+    return r, e, RG.etage3(units, r, e, PARAMS, vv, av, mode="test")
 
 
 def test_statuts_et_rien_efface(lot3):
@@ -134,7 +135,7 @@ def test_lot5_catalogue(lot3):
     indépendant avait au moins 16 lignes dans chaque moitié ; un invariant n'a qu'un remplissage."""
     from etude import catalogue as CT
     r, e, t = lot3
-    cat = CT.construire({"3": t}, PARAMS)
+    cat = CT.construire({"3": t}, PT)
     assert cat.fiches and all(any(CT._statut(g) in CT.FORTS for g in f.liens) for f in cat.fiches)
     assert all(g.y not in RG.CONTEXTES and g.x not in RG.CONTEXTES for _, g in cat.lies + cat.independants)
     assert all(g.n_a >= CT.LIGNES_PUISSANCE and g.n_b >= CT.LIGNES_PUISSANCE for _, g in cat.independants)
@@ -153,3 +154,48 @@ def test_etape7(lot3):
     a, b = RG.moities(PARAMS)
     assert all(int(p.ref.split(":")[0]) in b for p in t7.predictions)
     assert 0 <= s["reussite_hasard"] <= 1 and 0 <= s["reussite_regles"] <= 1
+
+
+# ---------------------------------------------------------------- M-40 : تكرارات sur le Coran entier (fixés avant calcul)
+
+@pytest.fixture(scope="module")
+def lot3_tikrar():
+    from etude import corpus as C, groupes as G, portes as PO, recensement as R
+    units = C.load()
+    r = R.recenser(units, "souple", PARAMS)
+    po = PO.ouvrir(r, PARAMS)                          # porte du Coran entier
+    vv, av = PO.vue(po.fiches, "variation", PARAMS), PO.vue(po.fiches, "a_verifier", PARAMS)
+    e = G.etage2(r, PARAMS, aretes=[(f.a, f.b) for f in vv])
+    return r, e, RG.etage3(units, r, e, PARAMS, vv, av, mode="tikrar")
+
+
+def test_tikrar_lectures(lot3_tikrar):
+    """Comptes cohérents ; « toujours » = aucune exception ; le hasard n'est qu'une marque ; pas de moitiés."""
+    r, e, t = lot3_tikrar
+    pr = PARAMS["regles"]
+    assert t.moitie_a == set()
+    lectures = {"pas assez de cas", "parfois", "le plus souvent", "toujours"}
+    assert t.regles and all(g.statut in lectures for g in t.regles)
+    for g in t.regles:
+        if g.combinaison:
+            assert g.quand_x == len(g.suivent) + len(g.exceptions)
+            assert g.sourates <= len(g.suivent)
+        if g.statut == "pas assez de cas":
+            assert not g.marque_hasard
+            continue
+        assert g.quand_x >= pr["lignes_min"] and g.p_a is not None and 0 < g.part <= 1
+        assert (g.statut == "toujours") == (not g.exceptions)
+        assert g.statut != "le plus souvent" or g.part >= pr["souvent_min"]
+        assert g.statut != "parfois" or g.part < pr["souvent_min"]
+        assert not g.marque_hasard or g.q_a <= pr["fdr"]
+    assert any(g.statut == "parfois" and g.marque_hasard for g in t.regles) or \
+        any(g.statut == "toujours" and not g.marque_hasard for g in t.regles)          # la marque ne filtre pas
+
+
+def test_tikrar_catalogue(lot3_tikrar):
+    from etude import catalogue as CT
+    r, e, t = lot3_tikrar
+    cat = CT.construire({"3": t}, PARAMS)
+    pr = PARAMS["regles"]
+    assert cat.fiches and all(f.liens and all(CT.net(g, pr) for g in f.liens) for f in cat.fiches)
+    assert all(g.statut == "parfois" and g.n_a >= CT.LIGNES_PUISSANCE for _, g in cat.independants)
