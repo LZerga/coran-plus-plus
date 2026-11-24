@@ -1761,3 +1761,26 @@ validation M-31, jamais confirmé). Il manque aussi une liste des formules et un
    tout le segment), fin de verset, le dégradé (les formules plus longues qui la contiennent, les plus courtes qu'elle
    contient, avec leurs comptes), ce qui vient avant et après (la lecture M-41), les références cliquables.
 5. **Validation** : le second échantillon à l'aveugle de M-32 (40 paires B et D), pour confirmer le seuil de 3 mots.
+
+### M-44 — Des pourcentages à la place des lectures ; la racine pour les paires manquées (2026-11-24, protocole fixé avant calcul)
+**Demandes de l'auteur** : remplacer « toujours », « le plus souvent », « parfois » par des pourcentages (le nombre de
+تكرار par rapport au nombre dans tout le Coran) ; pour les paires manquées, ajouter le critère de la racine
+(`غَفُور` et `غَفُورا` appartiennent au même ensemble des صيغ de la racine).
+**1. Les règles en pourcentages** (affichage ; les comptes de M-40 ne changent pas) :
+- les pages ne montrent plus les mots de lecture ; chaque lien montre trois parts :
+  (i) **dans le cadre, quand x porte a** : suivent / quand x (ex. 6 / 6 = 100 %) ;
+  (ii) **b dans tout le cadre** : lignes du cadre où y porte b / lignes du lien ;
+  (iii) **b dans tout le Coran** (nouveau) : occurrences de b dans le Coran (une suite de 1 à 4 formes, comptée dans
+  les segments du découpage ; pour la clôture, les segments de cette clôture ; pour la rime, les versets de cette
+  rime), et la part de ces occurrences qui sont dans ce cadre après a (occurrences des lignes qui suivent) ; aucune
+  part pour un remplissage vide ou un bord (Ø, ^, $) ;
+- les graphiques rangent les liens par tranches de pourcentage (100 %, 75–99 %, 50–74 %, moins de 50 %, moins de 4
+  lignes) ;
+- le catalogue garde son critère, dit en pourcentage : au moins 50 % (i), suivi par au moins 4 lignes dans au moins
+  2 sourates ; l'étiquette reste seulement dans les tables CSV (colonne `lecture`).
+**2. Sonde (e), par racines** : chaque mot est remplacé par sa racine quand il en a une (sinon sa forme) ; mots
+surveillés recalculés sur cette écriture (sans racine, ou dans au moins 2 % des textes) ; porte 1 refaite. On compte
+les paires nouvelles (ni dans la porte par formes, ni dans la porte par bases), et parmi toutes les paires hors de la
+porte par formes, celles qui atteignent la moitié du plus long texte quand on compte les mots alignés identiques (E0),
+de même base (E1, E2) et de même racine (E3), séparément pour E0 + E1 + E2 et E0 + E1 + E2 + E3. Exemples : les paires
+qui n'entrent que par la racine.
