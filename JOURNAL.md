@@ -1867,3 +1867,22 @@ des logiques des صيغ ».
 4. **Tout le reste est recalculé** (familles, réseau, règles, catalogue, classes, typologie) ; le hasard de la porte est
    refait avec les nouvelles portes (mêmes mots surveillés que le texte réel). Attendu (sondes M-44, M-45, segments) :
    environ 513 paires « bases », 856 « racines », 113 « courtes ».
+
+**Résultats M-46** (calcul complet 1 256 s ; 4 tests nouveaux) :
+- **Paires** (segments souples) : 29 443 (avant 27 887) : porte « bases » **587**, « racines » **856**, « courte »
+  **113** (comme les sondes : les 587 comprennent les 74 paires qui avaient déjà la moitié de formes identiques mais
+  plusieurs zones, et n'entraient par aucune porte). Versets : 128, 246, 26. Hasard de leur case (texte mélangé) :
+  1 à 4 % pour « bases » et « racines » selon la longueur, 10 % pour « courte ».
+- **Typologie** : toutes rangées en A avec leur marque ; A4 4 308, A3 2 159, A5 2 017, A2 556, A1 480 ; B, C, D
+  inchangés.
+- **Qualité, à surveiller** : ces paires ont plus de zones que les variations par formes (zones ≥ 3 : 318 des 587
+  « bases », 422 des 856 « racines ») et des textes plus longs (médiane 9 et 11 mots). En tête de la vue triée par
+  degré, des paires « racines » à la limite : 8 mots identiques et 1 de même racine sur 17 (14:32 / 29:63), où le mot
+  de racine (`ٱلسَّمَاء` / `ٱلسَّمَٰوَٰت`) fait passer la moitié. À vérifier à l'aveugle.
+- **Composition et table des صيغ** : `tachabuh_souple.csv`, 4 231 couples de formes alignées (1 384 par la base,
+  2 847 par la racine), sur toutes les paires. En tête par la racine : `ٱلسَّمَاء` / `ٱلسَّمَٰوَٰت` 326 paires,
+  `لَـَٔايَة` / `لَـَٔايَٰت` 107, `صَٰلِحا` / `ٱلصَّٰلِحَٰت` 73, `جَنَّٰت` / `ٱلْجَنَّة` 70, `قَال` / `قُل` 64,
+  `كَانُوا` / `كُنتُم` 55, `تَعْمَلُون` / `يَعْمَلُون` 43, `ءَامَنُوا` / `يُؤْمِنُون` 38 : le singulier et le pluriel,
+  la personne et le temps du verbe, le verbe et le participe. Limite : `لِلَّه` / `ٱللَّه` (530) est rangé « par
+  racine » parce que l'annotation donne une autre base au mot avec la lettre collée (l'alif tombe) ; c'est en fait une
+  lettre collée.

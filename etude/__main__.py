@@ -133,6 +133,7 @@ def main() -> None:
         (SORTIES / f"groupes_{d}.html").write_text(PG.page_groupes(r, e2[d]), encoding="utf-8")
         (SORTIES / f"cadres_{d}.html").write_text(PG.page_cadres(r, e2[d]), encoding="utf-8")
         PO.table_fiches(r, por[d]).to_csv(tables / f"fiches_{d}.csv", index=False, encoding="utf-8-sig")
+        PO.table_tachabuh(r, por[d]).to_csv(tables / f"tachabuh_{d}.csv", index=False, encoding="utf-8-sig")   # M-46
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], has_p[d], params, (crit[d]["hasard_deux_zones"], crit[d]["gardees"])), encoding="utf-8")
         for v in PO.VUES:
             (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")

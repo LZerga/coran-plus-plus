@@ -11,6 +11,11 @@ Trois étages (décision de l'auteur, M-16) :
   porte 3 (M-20) : au plus deux zones de toute taille, le reste identique, au moins la moitié des mots identiques ;
   ses paires (celles qui n'entrent par aucune autre porte) forment la vue « à vérifier ».
 - les **vues** sont des tris de la table des fiches ; leurs seuils sont des paramètres.
+- M-46 (décision de l'auteur) : **l'échelle** : après les portes par formes, une paire entre par la porte « bases »
+  quand ses mots alignés identiques ou de même base (une lettre ou un pronom) font la moitié du plus long texte, sinon
+  par la porte « racines » en comptant aussi les mots de même racine (autre صيغة) ; **M-03 assouplie** : deux textes de
+  2 ou 3 cases à une seule zone, avec au moins 2 mots identiques dont un mot non surveillé, entrent par la porte
+  « courte » ; chaque fiche porte sa **composition** (mots identiques, de même base, de même racine).
 
 Un mot commun est une forme identique (تطابق, E0) ; une forme répétée compte une fois. Les zones sont comptées
 « milieu » (M-11) : un ajout ou un retrait collé à un autre changement fait une seule zone ; deux remplacements
@@ -29,8 +34,10 @@ from . import pairs as P
 from .recensement import Recensement, niveau, nom_op
 
 DISPOSITIONS = ("groupés dans les deux", "dispersés dans un seul", "dispersés dans les deux")
-TRANCHES = [(4, 4), (5, 5), (6, 6), (7, 10), (11, 10_000)]      # longueur du plus court texte
-NOMS_TRANCHES = ["4", "5", "6", "7–10", "11 +"]
+TRANCHES = [(4, 4), (5, 5), (6, 6), (7, 10), (11, 10_000), (2, 3)]   # longueur du plus court texte (2–3 : M-46)
+NOMS_TRANCHES = ["4", "5", "6", "7–10", "11 +", "2–3"]
+PORTES = ("1", "2", "1+2", "3", "bases", "racines", "courte")
+ECHELLE = ("bases", "racines", "courte")          # M-46 : leurs paires vont dans la vue « variation »
 
 
 @dataclass
@@ -59,12 +66,56 @@ class Fiche:
     pos_a: list[int] = field(default_factory=list)   # cases changées dans le premier texte
     pos_b: list[int] = field(default_factory=list)
     hasard: float | None = None     # part du hasard dans la case (porte, tranche) de la paire
+    composition: dict = field(default_factory=dict)   # M-46 : mots alignés identiques, de même base, de même racine
+    tachabuh: list[str] = field(default_factory=list)  # M-46 : « a → b (base | racine) », mots alignés non identiques
 
 
 @dataclass
 class Portes:
     surveilles: set[str]
     fiches: list[Fiche] = field(default_factory=list)
+    surveilles_ecritures: dict = field(default_factory=dict)   # M-46 : mots surveillés sur les bases, les racines
+
+
+def ecriture(e, nom: str) -> str:
+    """M-46 : un mot écrit par sa base, ou par sa racine quand il en a une (sinon sa forme)."""
+    return e.base if nom == "bases" else (e.root or e.form)
+
+
+def surveilles_ecriture(textes, params: dict, nom: str, sourates: set[int] | None = None) -> set[str]:
+    """Comme `surveilles`, sur l'écriture par bases ou par racines."""
+    sorte = collections.defaultdict(set)
+    for t in textes:
+        for e in t.seg.els:
+            sorte[ecriture(e, nom)].add(e.kind)
+    sans = {f for f, k in sorte.items() if k == {"harf"}}
+    base = textes if sourates is None else [t for t in textes if set(t.suras) & sourates]
+    df = collections.Counter(f for t in base for f in {ecriture(e, nom) for e in t.seg.els})
+    return sans | {f for f, c in df.items() if c >= params["porte"]["frequent"] * len(base)}
+
+
+def composition(res: P.PairResult, A: list[str], B: list[str]) -> tuple[dict, list[str]]:
+    """M-46 : les mots alignés identiques (E0), de même base (E1, E2), de même racine (E3), et la liste des mots
+    alignés non identiques."""
+    c = {"identiques": 0, "base": 0, "racine": 0}
+    t = []
+    for i, (j, k) in sorted(res.matches.items()):
+        if k == 0:
+            c["identiques"] += 1
+        elif k in (1, 2, 3):
+            nat = "base" if k in (1, 2) else "racine"
+            c[nat] += 1
+            t.append(f"{A[i]} → {B[j]} ({nat})")
+    return c, t
+
+
+def composition_txt(c: dict) -> str:
+    out = [f"{c.get('identiques', 0)} identique(s)"]
+    if c.get("base"):
+        out.append(f"{c['base']} par base")
+    if c.get("racine"):
+        out.append(f"{c['racine']} par racine")
+    return ", ".join(out)
 
 
 # ---------------------------------------------------------------- mots surveillés et compte
@@ -259,6 +310,54 @@ def porte2(F, E, params: dict) -> dict[tuple[int, int], tuple[P.PairResult, bool
     return out
 
 
+def porte_echelle(E, F, dans: set, Qs: dict, params: dict) -> dict[tuple[int, int], tuple[str, P.PairResult]]:
+    """M-46 : candidats de la porte 1 refaite sur les bases et sur les racines ; une paire hors des portes par formes
+    entre par « bases » si ses mots identiques et de même base font la moitié du plus long texte, sinon par
+    « racines » en comptant aussi les mots de même racine (les deux textes ont au moins 4 cases)."""
+    pp, smin = params["porte"], params["vues"]["variation_degre_min"]
+    echelle = pp.get("echelle") or []
+    cand = set()
+    for nom in echelle:
+        G = [[ecriture(e, nom) for e in x] for x in E]
+        cand |= set(porte1(G, Qs[nom], params))
+    out = {}
+    for i, j in sorted(cand - dans):
+        if min(len(F[i]), len(F[j])) < pp["porte2_court_min"]:
+            continue
+        res = P.compare(E[i], E[j], None)
+        k = collections.Counter(c for _, c in res.matches.values())
+        lmax = max(len(F[i]), len(F[j]))
+        if "bases" in echelle and k[0] + k[1] + k[2] >= smin * lmax:
+            out[(i, j)] = ("bases", res)
+        elif "racines" in echelle and k[0] + k[1] + k[2] + k[3] >= smin * lmax:
+            out[(i, j)] = ("racines", res)
+    return out
+
+
+def porte_courte(E, F, Q: set[str], params: dict) -> dict[tuple[int, int], P.PairResult]:
+    """M-46 (M-03 assouplie, critère b de M-45) : deux textes de 2 ou 3 cases, une seule zone, au moins 2 mots
+    identiques dont au moins un mot non surveillé."""
+    lmin, lmax = 2, params["porte"]["porte2_court_min"] - 1
+    court = [k for k, x in enumerate(F) if lmin <= len(x) <= lmax]
+    post = collections.defaultdict(set)
+    for k in court:
+        for w in set(F[k]):
+            if w not in Q:
+                post[w].add(k)
+    cand = set()
+    for ks in post.values():
+        if len(ks) > 1:
+            ks = sorted(ks)
+            cand |= {(a, b) for u, a in enumerate(ks) for b in ks[u + 1:]}
+    out = {}
+    for a, b in sorted(cand):
+        res = P.compare(E[a], E[b], None)
+        ident = [i for i, (_, c) in res.matches.items() if c == 0]
+        if len(ident) >= 2 and any(F[a][i] not in Q for i in ident) and len(zones(res)) == 1:
+            out[(a, b)] = res
+    return out
+
+
 def porte3(F, E, params: dict) -> dict[tuple[int, int], P.PairResult]:
     """Porte 3 (M-20) : au plus deux zones de toute taille (un mot déplacé compte pour une zone), le reste
     identique, au moins la moitié des mots du plus long texte identiques, au moins 3 mots identiques et une suite
@@ -362,6 +461,7 @@ def fiche(E, F, i: int, j: int, porte: str, deux: bool, n1: int, Q: set[str], pa
           res: P.PairResult | None = None) -> Fiche:
     A, B = F[i], F[j]
     res = res or P.compare(E[i], E[j], None)
+    comp, tach = composition(res, A, B)
     e0 = sum(1 for _, c in res.matches.values() if c == 0)
     S = compte(A, B, Q, params["porte"]["suite_min"])
     o, disp = ordre_disposition(A, B, S)
@@ -379,14 +479,18 @@ def fiche(E, F, i: int, j: int, porte: str, deux: bool, n1: int, Q: set[str], pa
     return Fiche(i, j, porte, deux, niveau(court, params["niveaux"]), len(set(A) & set(B)), len(S), par_suites,
                  [n for _, _, n in res.blocks], o, disp, ob, dispb, len(z), contenu, e0 / max(len(A), len(B)), e0 / court,
                  e0 == court, tranche=tranche(court),
-                 pos_a=sorted({k for o in res.ops for k in o.a}), pos_b=sorted({k for o in res.ops for k in o.b}))
+                 pos_a=sorted({k for o in res.ops for k in o.a}), pos_b=sorted({k for o in res.ops for k in o.b}),
+                 composition=comp, tachabuh=tach)
 
 
-def _ouvrir(E, Q: set[str], params: dict) -> list[Fiche]:
+def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]:
     F = [[e.form for e in x] for x in E]
     p1 = porte1(F, Q, params)
     p2 = porte2(F, E, params)
     p3 = porte3(F, E, params) if params["porte"].get("porte3") else {}
+    dans = set(p1) | set(p2) | set(p3)
+    pe = porte_echelle(E, F, dans, Qs or {}, params) if params["porte"].get("echelle") else {}
+    pc = porte_courte(E, F, Q, params) if params["porte"].get("courtes") else {}
     out = []
     for k in sorted(set(p1) | set(p2) | set(p3)):
         if k in p1 or k in p2:
@@ -395,17 +499,23 @@ def _ouvrir(E, Q: set[str], params: dict) -> list[Fiche]:
         else:                                        # seulement la porte 3 : vue « à vérifier » (M-20)
             porte, res, deux = "3", p3[k], False
         out.append(fiche(E, F, k[0], k[1], porte, deux, p1.get(k, 0), Q, params, res))
+    for k, (nom, res) in sorted(pe.items()):                       # M-46 : l'échelle
+        out.append(fiche(E, F, k[0], k[1], nom, False, 0, Q, params, res))
+    for k, res in sorted(pc.items()):                              # M-46 : M-03 assouplie
+        if k not in dans and k not in pe:
+            out.append(fiche(E, F, k[0], k[1], "courte", False, 0, Q, params, res))
     return out
 
 
 def ouvrir(r: Recensement, params: dict, sourates: set[int] | None = None) -> Portes:
     Q = surveilles(r.textes, params, sourates)
-    fiches = _ouvrir([t.seg.els for t in r.textes], Q, params)
+    Qs = {nom: surveilles_ecriture(r.textes, params, nom, sourates) for nom in params["porte"].get("echelle") or []}
+    fiches = _ouvrir([t.seg.els for t in r.textes], Q, params, Qs)
     for f in fiches:
         ta, tb = r.textes[f.a], r.textes[f.b]
         f.poids = len(ta.suras) * len(tb.suras)
         f.meme_sourate = bool(set(ta.suras) & set(tb.suras))
-    return Portes(Q, fiches)
+    return Portes(Q, fiches, Qs)
 
 
 # ---------------------------------------------------------------- hasard et vues
@@ -422,6 +532,8 @@ VUES = ("variation", "formule", "a_verifier")
 def nom_vue(f: Fiche, params: dict) -> str:
     if f.porte == "3":
         return "a_verifier"
+    if f.porte in ECHELLE:
+        return "variation"
     return "variation" if f.degre >= params["vues"]["variation_degre_min"] else "formule"
 
 
@@ -454,7 +566,7 @@ def hasard(r: Recensement, portes: Portes, params: dict) -> dict:
         for t in types:
             mel.append(pool[pos:pos + len(t)])
             pos += len(t)
-        tirages.append(_comptes(_ouvrir(mel, portes.surveilles, params), params))
+        tirages.append(_comptes(_ouvrir(mel, portes.surveilles, params, portes.surveilles_ecritures), params))
     reel = _comptes(portes.fiches, params)
     cles = sorted(set(reel) | {k for t in tirages for k in t}, key=str)
     out = {}
@@ -498,6 +610,35 @@ def resume(portes: Portes, has: dict, params: dict) -> dict:
     }
 
 
+def table_tachabuh(r: Recensement, portes: Portes) -> "pd.DataFrame":
+    """M-46 : les mots alignés non identiques de toutes les paires, réunis : forme du premier texte, forme du second,
+    nature (base ou racine), racine, nombre de paires, portes, exemples. La matière pour l'étude des صيغ."""
+    import pandas as pd
+    racine = {}
+    for t in r.textes:
+        for e in t.seg.els:
+            racine.setdefault(e.form, e.root or "")
+    c = collections.defaultdict(lambda: {"paires": 0, "portes": collections.Counter(), "refs": []})
+    for f in portes.fiches:
+        ra, rb = r.textes[f.a].refs[0], r.textes[f.b].refs[0]
+        for x in f.tachabuh:
+            ab, nat = x.rsplit(" (", 1)
+            a, b = ab.split(" → ")
+            if b < a:
+                a, b, ra2, rb2 = b, a, rb, ra
+            else:
+                ra2, rb2 = ra, rb
+            v = c[(a, b, nat.rstrip(")"))]
+            v["paires"] += 1
+            v["portes"][f.porte] += 1
+            if len(v["refs"]) < 6:
+                v["refs"].append(f"{ra2}/{rb2}")
+    rows = [{"forme_1": a, "forme_2": b, "nature": n, "racine": racine.get(a, ""), "paires": v["paires"],
+             "portes": " ".join(f"{p}:{k}" for p, k in v["portes"].most_common()), "exemples": " ".join(v["refs"])}
+            for (a, b, n), v in c.items()]
+    return pd.DataFrame(rows).sort_values(["paires", "racine"], ascending=[False, True])
+
+
 def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
     import pandas as pd
     prefix = "S" if r.decoupage == "souple" else "V"
@@ -514,5 +655,8 @@ def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
             "degre": round(f.degre, 3), "degre_court": round(f.degre_court, 3), "inclusion": f.inclusion,
             "poids": f.poids, "meme_sourate": f.meme_sourate, "tranche": NOMS_TRANCHES[f.tranche],
             "hasard_tranche": None if f.hasard is None else round(f.hasard, 4),
+            "identiques": f.composition.get("identiques", 0), "par_base": f.composition.get("base", 0),
+            "par_racine": f.composition.get("racine", 0), "composition": composition_txt(f.composition),
+            "mots_tachabuh": " | ".join(f.tachabuh),
         })
     return pd.DataFrame(rows)

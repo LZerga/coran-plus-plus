@@ -70,7 +70,9 @@ ou un retrait, un déplacement, plusieurs mots (le trou d'un cadre C). Descripti
 <p>{s['paires']:,} paires. Marques : « à vérifier » (seulement la porte 3) surtout en A4 ({s['a_verifier_par_type']['A4']:,}) et A5
 ({s['a_verifier_par_type']['A5']:,}). Type C (M-36) : seulement des cadres ancrés (x ou y contient un mot non surveillé) ;
 une paire C partage en moyenne {s['C_cadres_par_paire']} cadres ancrés, tous notés dans la table ; {s['D_cadres_mots_frequents']:,} paires D
-ne partagent que des cadres de mots fréquents (marque).</p>
+ne partagent que des cadres de mots fréquents (marque). Entrées par l'échelle et la porte courte (M-46), rangées en A
+avec leur marque : {s.get('A_par_marque', {}).get('par bases', 0):,} « par bases », {s.get('A_par_marque', {}).get('par racines', 0):,}
+« par racines », {s.get('A_par_marque', {}).get('courte', 0):,} « courtes ».</p>
 {g1}
 <h2>La matrice des types</h2>
 <p>Une paire compte dans chaque nature qu'elle porte ; la couleur suit le nombre de paires.</p>

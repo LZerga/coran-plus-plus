@@ -90,14 +90,21 @@ def test_exemple_du_document(souple, portes):
                for f in _fiches_entre(souple, portes, "16:11", "13:3"))
 
 
-def test_fiches_completes_et_rien_rejete(portes):
+def test_fiches_completes_et_rien_rejete(souple, portes):
+    souple_forms = lambda k: souple.textes[k].forms  # noqa: E731
     cles = [(f.a, f.b) for f in portes.fiches]
     assert len(cles) == len(set(cles))
     for f in portes.fiches:
-        assert f.porte in ("1", "2", "1+2", "3")
+        assert f.porte in PO.PORTES
         assert f.porte != "3" or (f.zones <= PARAMS["porte"]["porte3_zones_max"]
                                   and f.degre >= PARAMS["vues"]["variation_degre_min"])
-        assert f.niveau in "AB"
+        assert f.niveau in "AB" or (f.niveau == "C" and f.porte == "courte")
+        c = f.composition                                                     # M-46
+        assert c["identiques"] + c["base"] + c["racine"] <= min(len(souple_forms(f.a)), len(souple_forms(f.b)))
+        lmax = max(len(souple_forms(f.a)), len(souple_forms(f.b)))
+        assert f.porte != "bases" or c["identiques"] + c["base"] >= 0.5 * lmax
+        assert f.porte != "racines" or (c["identiques"] + c["base"] < 0.5 * lmax <= c["identiques"] + c["base"] + c["racine"])
+        assert len(f.tachabuh) == c["base"] + c["racine"]
         assert 0 <= f.degre <= f.degre_court <= 1
         assert f.zones >= 1 and len(f.contenu) >= 1
         assert 0 <= f.ordre <= 1 and 0 <= f.ordre_blocs <= 1
@@ -113,3 +120,30 @@ def test_fiches_completes_et_rien_rejete(portes):
 def test_hasard_reproductible(souple, portes):
     p = dict(PARAMS, hasard={"graine": 1, "tirages": 1})
     assert PO.hasard(souple, portes, p) == PO.hasard(souple, portes, p)
+
+
+# ---------------------------------------------------------------- M-46 : l'échelle des portes, M-03 assouplie, la composition
+
+def test_composition_jouet():
+    from etude.pairs import El
+    mk = lambda f, b, r: El(form=f, base=b, root=r, kind="root", has_pron=False, has_prefix=False, ref="1:1:1")  # noqa: E731
+    A = [mk("a", "a", "ra"), mk("x1", "x", "rx"), mk("y", "y", "ry")]
+    B = [mk("a", "a", "ra"), mk("x2", "x", "rx"), mk("yy", "yz", "ry")]
+    from etude import pairs as P
+    c, t = PO.composition(P.compare(A, B, None), [e.form for e in A], [e.form for e in B])
+    assert c == {"identiques": 1, "base": 1, "racine": 1}
+    assert sorted(t) == ["x1 → x2 (base)", "y → yy (racine)"]
+
+
+@pytest.mark.parametrize("a,b,porte", [("2:173", "4:23", "bases"), ("7:180", "52:16", "racines"), ("7:3", "7:10", "courte")])
+def test_echelle_et_courtes(souple, portes, a, b, porte):
+    """غَفُور رَحِيم / كَان غَفُورا رَحِيما par les bases ; سَيُجْزَوْن / تُجْزَوْن par les racines ; قَلِيلا مَا تَذَكَّرُون /
+    تَشْكُرُون par la porte courte (M-45)."""
+    assert any(f.porte == porte for f in _fiches_entre(souple, portes, a, b))
+    assert all(f.porte in PO.PORTES for f in _fiches_entre(souple, portes, a, b))
+
+
+def test_echelle_en_variation(portes):
+    for f in portes.fiches:
+        if f.porte in ("bases", "racines", "courte"):
+            assert PO.nom_vue(f, PARAMS) == "variation"

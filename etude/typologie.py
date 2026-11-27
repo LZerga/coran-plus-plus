@@ -87,7 +87,9 @@ def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
     for f in fiches:
         A, B = F[f.a], F[f.b]
         marques = ["à vérifier"] if f.porte == "3" else []
-        if f.degre >= seuil:
+        if f.porte in ("bases", "racines", "courte"):           # M-46 : l'échelle et M-03 assouplie
+            marques = marques + [{"bases": "par bases", "racines": "par racines", "courte": "courte"}[f.porte]]
+        if f.degre >= seuil or f.porte in ("bases", "racines", "courte"):
             out.append(Classe(f.a, f.b, sous_type_a(f, len(A), len(B)), natures_de(f.contenu), "", marques))
             continue
         if max(f.suites or [0]) >= 3:
@@ -127,6 +129,8 @@ def resume(cl: list[Classe]) -> dict:
     return {"paires": len(cl), "types": {t: sum(c.type == t for c in cl) for t in TYPES},
             "a_verifier_par_type": {t: sum(c.type == t and "à vérifier" in c.marques for c in cl) for t in TYPES},
             "D_cadres_mots_frequents": sum(c.type == "D" and "cadres de mots fréquents" in c.marques for c in cl),
+            "A_par_marque": {m: sum(c.type.startswith("A") and m in c.marques for c in cl)
+                             for m in ("par bases", "par racines", "courte")},
             "C_cadres_par_paire": round(sum(len(c.cadres) for c in cl if c.type == "C") / max(1, sum(c.type == "C" for c in cl)), 2)}
 
 

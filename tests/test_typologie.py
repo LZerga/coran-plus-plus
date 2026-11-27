@@ -41,3 +41,16 @@ def test_exemple_du_document(classes):
     k = {ref: {i for i, t in enumerate(r.textes) if ref in t.refs and len(t.forms) == 6} for ref in ("16:11", "13:3")}
     c = [c for c in cl if {c.a, c.b} & k["16:11"] and {c.a, c.b} & k["13:3"]]
     assert any(x.type == "A1" and x.natures == ["même racine"] for x in c)
+
+
+def test_m46_echelle_en_type_a():
+    """M-46 : les paires des portes « bases », « racines », « courte » sont rangées en A, avec leur marque."""
+    from etude import corpus as C, portes as PO, recensement as R, ajza as AJ
+    from etude import typologie as T2
+    r = R.recenser(C.load(), "souple", PARAMS)
+    po = PO.ouvrir(r, PARAMS)
+    fs = [f for f in po.fiches if f.porte in ("bases", "racines", "courte")]
+    assert fs
+    cl = T2.classer(r, fs, [], PARAMS)
+    noms = {"bases": "par bases", "racines": "par racines", "courte": "courte"}
+    assert all(c.type.startswith("A") and noms[f.porte] in c.marques for c, f in zip(cl, fs))

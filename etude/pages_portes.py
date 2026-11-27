@@ -71,7 +71,17 @@ chacune — essai écarté : hasard 21,9 % (M-17).</li>
 reste identique, au moins {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques. Elle évite de perdre de vraies
 متشابهات, mais pour les textes courts sa structure seule ne les distingue pas d'une coïncidence : ses paires forment la
 vue « à vérifier », séparée, avec le hasard de leur case.</li>
+<li><b>L'échelle</b> (M-46, décision de l'auteur) : une paire qu'aucune porte par formes n'a fait entrer entre par la porte
+<b>« bases »</b> quand ses mots alignés identiques ou de même base (une lettre ou un pronom : <bdi class='ar'>غَفُور</bdi> /
+<bdi class='ar'>غَفُورا</bdi>) font au moins {100 * params['vues']['variation_degre_min']:.0f} % du plus long texte ; sinon par la porte
+<b>« racines »</b> en comptant aussi les mots de même racine, autre صيغة (<bdi class='ar'>يُجْزَوْن</bdi> / <bdi class='ar'>تُجْزَوْن</bdi>) :
+{sum(f.porte == 'bases' for f in fs):,} et {sum(f.porte == 'racines' for f in fs):,} paires, dans la vue « variation ».</li>
+<li><b>La porte « courte »</b> (M-46, M-03 assouplie) : deux textes de 2 ou 3 cases, une seule zone, au moins 2 mots
+identiques dont un mot non surveillé : {sum(f.porte == 'courte' for f in fs):,} paires (niveau C), dans la vue « variation ».</li>
 </ul>
+<p>Chaque fiche porte sa <b>composition</b> : le nombre de mots alignés identiques, de même base, de même racine. Tous
+les mots alignés non identiques sont réunis dans <code>tables/tachabuh_{suf}.csv</code> (forme, forme, nature, racine,
+nombre de paires) : la matière pour l'étude des صيغ.</p>
 <p><b>{tot:,}</b> paires entrent (hasard {toth:.0f}, {_pc(toth, tot)}). Vue « variation d'un même texte » (au moins
 {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques) : <a href='vue_variation_{suf}.html'><b>{var:,}</b> paires</a>
 (hasard {varh:.0f}, {_pc(varh, var)}). Vue « formule partagée » : <a href='vue_formule_{suf}.html'>{frm:,} paires</a>
@@ -113,13 +123,14 @@ def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
         tags += "<span class='tag'>deux zones</span>" if f.deux_zones else ""
         tags += "<span class='tag' title='n’entre que par des suites de mots surveillés'>suites surv.</span>" if f.par_suites_surveillees else ""
         tags += "<span class='tag'>inclusion</span>" if f.inclusion else ""
+        comp = PO.composition_txt(f.composition) if f.composition else ""
         z = min(f.zones, 4)
         rows.append(
             f"<tr data-n='{f.niveau}' data-p='{f.porte}' data-z='{z}' data-d='{PO.DISPOSITIONS.index(f.disposition)}'>"
             f"<td class='niv-{f.niveau}'><b>{f.niveau}</b><br>{tags}</td>"
             f"<td class='ar'>{texte_marque(ta.forms, set(f.pos_a))}</td><td class='refs'>{E(', '.join(ta.refs))}</td>"
             f"<td class='ar'>{texte_marque(tb.forms, set(f.pos_b))}</td><td class='refs'>{E(', '.join(tb.refs))}</td>"
-            f"<td class='small'>{f.zones} : {'<br>'.join(E(c) for c in f.contenu)}</td>"
+            f"<td class='small'>{f.zones} : {'<br>'.join(E(c) for c in f.contenu)}<br><i>{E(comp)}</i></td>"
             f"<td class='n'>{100 * f.degre:.0f} %</td><td class='small'>{E(f.disposition)}, ordre {100 * f.ordre:.0f} %"
             f"<br><i>blocs :</i> {E(f.disposition_blocs)}, ordre {100 * f.ordre_blocs:.0f} %</td></tr>")
     corps = f"""
@@ -127,10 +138,11 @@ def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
 <p>{expl} Les mots changés sont surlignés. Zones : nombre de zones « milieu », puis leur contenu (opérations, mots du
 premier texte → mots du second). Disposition et ordre des mots comptés : d'abord avec toutes leurs occurrences, puis
 (« blocs ») un mot surveillé ne gardant que ses occurrences prises dans une suite commune (M-18). Niveau A : le plus
-court a 5 mots ou plus ; B : 4.</p>
+court a 5 mots ou plus ; B : 4 ; C : 2 ou 3 (porte « courte »). Sous les zones, la composition de la paire (mots
+alignés identiques, par base, par racine).</p>
 <div class='filters'>
-<label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option></select></label>
-<label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>1 et 2</option><option value='3'>3 seulement</option></select></label>
+<label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option><option>C</option></select></label>
+<label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>1 et 2</option><option value='3'>3 seulement</option><option value='bases'>bases</option><option value='racines'>racines</option><option value='courte'>courte</option></select></label>
 <label>Zones <select id='fz'><option value=''>toutes</option><option>1</option><option>2</option><option>3</option><option value='4'>4 et plus</option></select></label>
 <label>Disposition <select id='fd'><option value=''>toutes</option>{''.join(f"<option value='{k}'>{E(x)}</option>" for k, x in enumerate(PO.DISPOSITIONS))}</select></label>
 <label>Chercher <input id='fq' placeholder='mot ou référence'></label>
