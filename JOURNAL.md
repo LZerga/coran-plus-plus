@@ -1823,3 +1823,18 @@ non surveillé. Chacun comparé au texte mélangé de M-03 (les mots échangés 
 tirages, graine fixe ; mêmes mots surveillés) : le rapport réel / hasard dit si le critère sépare les variations des
 rencontres de mots fréquents. Aussi : textes de 3 cases (avec un mot non surveillé) contenus tels quels dans un texte
 plus long (l'inclusion ; ils relèvent de la formule, M-43).
+
+**Résultats M-45** (page `sorties/portes_elargies.html` ; table `portes_elargies.json` ; calcul à part :
+`python -m etude.calcul_portes_elargies`, environ 70 s ; 2 tests nouveaux) :
+- **Relation entre les portes** : 513 paires n'atteignent la moitié des mots alignés que par les bases : 126 relient
+  deux textes déjà reliés de proche en proche par les variations par formes, **295 réunissent deux ensembles** jusque-là
+  séparés, 92 ajoutent un texte sans paire (75 textes nouveaux). Par les racines (ajoutées après les bases) : 856
+  paires, 315 déjà reliés, **425 réunissent deux ensembles**, 116 ajoutent un texte (88 nouveaux). Les portes élargies
+  servent surtout de **ponts** entre des familles que les formes séparent.
+- **M-03 revue** (textes de 2 ou 3 cases, une seule zone, au moins 2 mots identiques ; réel / texte mélangé, moyenne de
+  3 tirages) : (a) tous : 190 / 380 (le hasard en fait deux fois plus : M-03 confirmée pour ce critère) ; (b) au moins
+  un mot identique non surveillé : **113 / 9,7** (9 %) ; (c) une suite identique de 2 mots avec un mot non surveillé :
+  **93 / 3,0** (3 %). Avec un mot rare en commun, les paires courtes ne sont plus des rencontres de hasard :
+  `و بِئْس ٱلْمَصِير` / `و بِئْس ٱلْمِهَاد`, `قَلِيلا مَا تَذَكَّرُون` / `تَشْكُرُون`, `فَوَيْل يَوْمَئِذ لِلْمُكَذِّبِين` /
+  `وَيْل يَوْمَئِذ…`. Inclusion : 81 textes de 3 cases contenus tels quels dans un texte plus long (233 couples),
+  qui relèvent de la formule.
