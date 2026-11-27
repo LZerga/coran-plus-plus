@@ -1806,3 +1806,20 @@ qui n'entrent que par la racine.
   ٱلْعَظِيم` / `ٱلْكَبِير`… ; elles servent à construire les cadres courts (M-26) mais ne sont montrées nulle part comme
   paires. (d) : sur les 25, deux sont claires (2:147 / 3:60, déjà retrouvée par les bases ; 26:59 / 44:28), les autres
   partagent surtout `مَا فِى ٱلسَّمَٰوَٰت و ٱلْأَرْض` ou une clôture. (c) reste une vérification : rien à reprendre.
+
+### M-45 — Portes par bases et par racines : leur relation ; M-03 revue (2026-11-27, protocole fixé avant calcul)
+**Questions de l'auteur** : deux portes de plus (bases, racines) posent-elles un problème de lecture ? Comment voir la
+relation entre les paires de chaque porte ? Un problème avec les arbres ? Faut-il revoir M-03 (textes de 3 cases et
+moins hors des paires) pour gagner d'autres متشابهات ? Segments souples, Coran entier ; description, le hasard en
+marque (M-40).
+**1. Relation entre les portes.** Les paires qui atteignent la moitié des mots alignés seulement grâce aux bases (E1,
+E2), puis seulement grâce aux racines (E3) (sonde M-44) : pour chacune, (i) ses deux textes ont-ils déjà une paire par
+formes ; (ii) sont-ils déjà dans le même ensemble relié par les paires « variation » par formes (de proche en proche) ;
+(iii) combien de textes n'avaient aucune paire. Une paire qui relie deux textes déjà reliés ne fait que doubler un
+chemin ; une paire qui relie deux ensembles les réunit ; une paire qui touche un texte sans paire en ajoute un.
+**2. M-03 revue.** Paires de textes de 2 ou 3 cases à une seule zone avec au moins 2 mots identiques, selon trois
+critères : (a) tous ; (b) au moins un mot identique non surveillé ; (c) une suite identique de 2 mots qui contient un mot
+non surveillé. Chacun comparé au texte mélangé de M-03 (les mots échangés entre segments, longueurs gardées ; 3
+tirages, graine fixe ; mêmes mots surveillés) : le rapport réel / hasard dit si le critère sépare les variations des
+rencontres de mots fréquents. Aussi : textes de 3 cases (avec un mot non surveillé) contenus tels quels dans un texte
+plus long (l'inclusion ; ils relèvent de la formule, M-43).
