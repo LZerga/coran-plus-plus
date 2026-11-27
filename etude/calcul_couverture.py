@@ -110,6 +110,31 @@ def couverture(units, d, params) -> dict:
             "occurrences_courts": sum(nocc[t.k] for t in T if len(t.forms) < params["niveaux"]["B"])}
 
 
+def paires_courtes(T, Q: set[str]) -> dict:
+    """(b), complément : paires de textes de 2 ou 3 cases qui ne diffèrent que par une seule zone et ont au moins 2 mots
+    identiques (le critère des cadres courts du lot 4, M-26), ou au moins 2 mots identiques ou de même base."""
+    court = [t for t in T if 2 <= len(t.forms) <= 3]
+    post = collections.defaultdict(set)
+    for t in court:
+        for w in set(t.forms):
+            if w not in Q:
+                post[w].add(t.k)
+        for u, v in zip(t.forms, t.forms[1:]):
+            post[(u, v)].add(t.k)
+    cand = {(a, b) for ks in post.values() for a in ks for b in ks if a < b}
+    une_zone, par_base = [], 0
+    for a, b in cand:
+        res = P.compare(T[a].seg.els, T[b].seg.els, None)
+        k = collections.Counter(c for _, c in res.matches.values())
+        if k[0] >= 2 and len(PO.zones(res)) == 1:
+            une_zone.append((a, b))
+        elif k[0] + k[1] + k[2] >= 2 and len(PO.zones(res)) <= 1:
+            par_base += 1
+    une_zone.sort(key=lambda z: (-len(T[z[0]].refs) - len(T[z[1]].refs), z))
+    return {"paires_une_zone": len(une_zone), "paires_par_base": par_base,
+            "exemples": [_ex(T, a, b) for a, b in une_zone[:20]]}
+
+
 def _ex(T, i, j, n=None) -> dict:
     return {"a": " ".join(T[i].forms), "refs_a": " ".join(T[i].refs[:4]), "b": " ".join(T[j].forms),
             "refs_b": " ".join(T[j].refs[:4]), **({"n": n} if n is not None else {})}
@@ -159,7 +184,7 @@ def sondes(units, cs: dict, ca: dict, params) -> dict:
                       "seulement_par_la_racine": len(ex_r),
                       "exemples": [_ex(T, i, j, round(v, 2)) for v, _, i, j in ex_r[:25]]}
     # (b) trop courts
-    out["courts"] = {"textes": cs["textes_courts"], "occurrences": cs["occurrences_courts"]}
+    out["courts"] = {"textes": cs["textes_courts"], "occurrences": cs["occurrences_courts"], **paires_courtes(T, po.surveilles)}
     # (c) mots surveillés seuls
     brut = communs_bruts(F, nmin)
     seuls = {k: n for k, n in brut.items() if k not in dans and min(len(F[k[0]]), len(F[k[1]])) >= params["niveaux"]["B"]}
@@ -184,7 +209,9 @@ def sondes(units, cs: dict, ca: dict, params) -> dict:
     manquees.sort(key=lambda f: (-f.degre, -f.mots_communs))
     out["coupure"] = {"paires_versets": len(ca["po"].fiches), "sans_segments_en_paire": len(manquees),
                       "dont_variation": sum(PO.nom_vue(f, params) == "variation" for f in manquees),
-                      "exemples": [_ex(Ta, f.a, f.b, round(f.degre, 2)) for f in manquees[:15]]}
+                      "exemples": [_ex(Ta, f.a, f.b, round(f.degre, 2)) for f in manquees[:15]],
+                      "exemples_variation": [_ex(Ta, f.a, f.b, round(f.degre, 2)) for f in manquees
+                                             if PO.nom_vue(f, params) == "variation"]}
     return out
 
 

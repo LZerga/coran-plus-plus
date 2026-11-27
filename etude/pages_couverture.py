@@ -109,7 +109,11 @@ grâce à la racine seule. Les plus proches :</li></ul>
 {_exemples(r['exemples'], 'part des mots alignés (formes, bases, racines)')}
 <h3>(b) Les textes trop courts</h3>
 <p>{so['courts']['textes']:,} textes de 2 ou 3 cases ({so['courts']['occurrences']:,} occurrences) n'entrent jamais dans une paire
-(M-03) ; ils ne sont vus que par les cadres courts (lot 4) et les أجزاء.</p>
+(M-03) ; ils ne sont vus que par les cadres courts (lot 4) et les أجزاء. Parmi eux, <b>{so['courts']['paires_une_zone']:,}</b>
+paires ne diffèrent que par une seule zone avec au moins 2 mots identiques (elles servent déjà à construire les cadres
+courts, mais ne sont montrées nulle part comme paires), et {so['courts']['paires_par_base']:,} de plus le feraient en
+comptant les mots de même base. Les plus répétées :</p>
+{_exemples(so['courts']['exemples'], '')}
 <h3>(c) Des paires faites seulement de mots surveillés</h3>
 <p>{sv['paires']:,} paires de textes d'au moins 4 cases ont au moins 4 formes communes, mais pas 4 mots comptés : leurs
 mots communs sont des mots surveillés (<bdi class='ar'>و</bdi>, <bdi class='ar'>مِن</bdi>, <bdi class='ar'>ٱللَّه</bdi>…)
@@ -118,7 +122,9 @@ hors de toute suite commune. Celles qui ont le plus de formes communes :</p>
 <h3>(d) La coupure des segments</h3>
 <p>Sur les {c['paires_versets']:,} paires de la porte des versets, <b>{c['sans_segments_en_paire']:,}</b> n'ont aucun couple de
 segments en paire (dont {c['dont_variation']:,} de la vue « variation ») : la ressemblance passe par-dessus une pause, ou
-se dilue quand le verset est coupé. Les plus proches :</p>
-{_exemples(c['exemples'], 'mots identiques / plus long')}
+se dilue quand le verset est coupé. Les {c['dont_variation']:,} de la vue « variation » :</p>
+{_exemples(c['exemples_variation'], 'mots identiques / plus long')}
+<details><summary class='small'>Les autres (vue « formule » ou « à vérifier »), les plus proches</summary>
+{_exemples(c['exemples'], 'mots identiques / plus long')}</details>
 <p class='small'>Données : <code>tables/couverture.json</code> (calcul : <code>python -m etude.calcul_couverture</code>).</p>"""
     return _page("Couverture du Coran", corps)

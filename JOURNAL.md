@@ -1799,3 +1799,10 @@ qui n'entrent que par la racine.
   ajoute, ce sont surtout les verbes dont la personne change (`يُجْزَوْن` / `تُجْزَوْن`, `يَعْلَم` / `نَعْلَم`,
   `يُسِرُّون` / `تُسِرُّون`, `يَرْزُق` / `تَرْزُق`), et des صيغ voisines (`رُسُله` / `رَسُوله`, `يُبَيِّن` / `بَيَّنَّا`) ;
   quelques-unes restent faibles (7:188 / 21:66).
+- **Complément M-42 (2026-11-27, après lecture de l'auteur : « (a) et (e) sont des متشابهات claires, le reste moins »)** :
+  la page montre maintenant des exemples pour (b) et pour les 25 paires « variation » de (d). (b) : parmi les textes de
+  2 ou 3 cases, **164 paires** ne diffèrent que par une seule zone avec au moins 2 mots identiques (22 de plus par les
+  bases) : `و بِئْس ٱلْمَصِير` / `و بِئْس ٱلْمِهَاد`, `قَلِيلا مَا تَذَكَّرُون` / `قَلِيلا مَا تَشْكُرُون`, `ذَٰلِك ٱلْفَوْز
+  ٱلْعَظِيم` / `ٱلْكَبِير`… ; elles servent à construire les cadres courts (M-26) mais ne sont montrées nulle part comme
+  paires. (d) : sur les 25, deux sont claires (2:147 / 3:60, déjà retrouvée par les bases ; 26:59 / 44:28), les autres
+  partagent surtout `مَا فِى ٱلسَّمَٰوَٰت و ٱلْأَرْض` ou une clôture. (c) reste une vérification : rien à reprendre.
