@@ -34,3 +34,36 @@ def test_mesures():
     assert m["vues"]["variation"]["oui"] == 1 and m["vues"]["variation"]["non"] == 1
     assert m["incertain"] == 1 and len(m["desaccords"]) == 1
     assert VA.kappa([("oui", "oui"), ("non", "non")]) == 1.0
+
+
+# ---------------------------------------------------------------- M-47 (fixés avant le tirage)
+
+def _fiches47():
+    out = []
+    for i in range(400):
+        porte = ("bases", "racines", "courte", "1", "2")[i % 5]
+        out.append({"porte": porte, "degre": "0.8" if i % 2 else "0.2", "suites": "2" if i % 3 else "4",
+                    "texte_a": f"a{i}", "refs_a": "1:1", "texte_b": f"b{i}", "refs_b": "1:2", "zones": "1"})
+    return out
+
+
+def test_tirage_47():
+    c1, c2 = VA.tirer_groupes(_fiches47()), VA.tirer_groupes(_fiches47())
+    assert [x["texte_a"] for x in c1] == [x["texte_a"] for x in c2]
+    assert len(c1) == 80 and sorted(x["num"] for x in c1) == list(range(1, 81))
+    for g, (crit, n) in VA.GROUPES_47.items():
+        assert sum(x["groupe"] == g for x in c1) == n and all(crit(x) for x in c1 if x["groupe"] == g)
+
+
+def test_page_47_a_l_aveugle():
+    h = VA.page(VA.tirer_groupes(_fiches47()), "t", "k47", "r.csv", "cle47.csv")
+    for mot in ("racines", "bases", "courte", "témoin", "porte", "composition"):
+        assert mot not in h
+    assert h.count("class='item'") == 80 and "const N=80" in h
+
+
+def test_mesures_47():
+    cle = [{"num": str(i), "groupe": "bases"} for i in range(1, 4)] + [{"num": "4", "groupe": "racines"}]
+    r = VA.mesurer_groupes(cle, {1: ("oui", ""), 2: ("oui", ""), 3: ("non", ""), 4: ("incertain", "")})
+    assert r["groupes"]["bases"]["part_oui"] == 2 / 3 and r["groupes"]["bases"]["garde"] is True
+    assert r["groupes"]["racines"]["part_oui"] is None and r["groupes"]["racines"]["incertain"] == 1

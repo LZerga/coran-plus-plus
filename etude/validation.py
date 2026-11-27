@@ -2,6 +2,8 @@
 
     ../.venv/Scripts/python.exe -m etude.validation tirer          # écrit la page et la clé
     ../.venv/Scripts/python.exe -m etude.validation lire FICHIER   # lit les réponses, écrit la page des résultats
+    ../.venv/Scripts/python.exe -m etude.validation tirer47        # M-47 : les nouvelles portes (80 paires)
+    ../.venv/Scripts/python.exe -m etude.validation lire47 FICHIER
 
 Le tirage part de `sorties/tables/fiches_souple.csv` (lot 1 bis). La page ne dit pas de quelle vue vient une paire ;
 la clé est dans `sorties/tables/validation_cle.csv`, à ne pas ouvrir avant d'avoir répondu.
@@ -43,7 +45,50 @@ def tirer(fiches: list[dict], graine: int = GRAINE) -> list[dict]:
     return choix
 
 
-def page(choix: list[dict]) -> str:
+# ---------------------------------------------------------------- M-47 : les nouvelles portes, à l'aveugle
+
+GRAINE_47 = 20261127
+
+
+def _bloc(f: dict) -> int:
+    return max([int(x) for x in str(f.get("suites", "")).split()] or [0])
+
+
+GROUPES_47 = {      # groupe -> (critère sur une ligne de fiches_souple.csv, nombre de paires)
+    "bases": (lambda f: f["porte"] == "bases", 20),
+    "racines": (lambda f: f["porte"] == "racines", 20),
+    "courte": (lambda f: f["porte"] == "courte", 20),
+    "témoin variation": (lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) >= 0.5, 10),
+    "témoin partage faible": (lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) < 0.5 and _bloc(f) < 3, 10),
+}
+
+
+def tirer_groupes(fiches: list[dict], groupes: dict = GROUPES_47, graine: int = GRAINE_47) -> list[dict]:
+    rng = random.Random(graine)
+    choix = []
+    for g, (crit, n) in groupes.items():
+        for f in rng.sample([f for f in fiches if crit(f)], n):
+            choix.append({**f, "groupe": g})
+    rng.shuffle(choix)
+    for i, c in enumerate(choix, 1):
+        c["num"] = i
+    return choix
+
+
+def mesurer_groupes(cle: list[dict], reponses: dict[int, tuple[str, str]], groupes=GROUPES_47) -> dict:
+    out = {"groupes": {}, "sans_reponse": sum(1 for c in cle if not reponses.get(int(c["num"]), ("",))[0])}
+    for g in groupes:
+        rep_ = [reponses.get(int(c["num"]), ("", ""))[0] for c in cle if c["groupe"] == g]
+        oui, non = rep_.count("oui"), rep_.count("non")
+        part = oui / (oui + non) if oui + non else None
+        out["groupes"][g] = {"paires": len(rep_), "oui": oui, "non": non, "incertain": rep_.count("incertain"),
+                             "part_oui": part, "wilson": wilson(oui, oui + non),
+                             "garde": None if part is None else part >= 2 / 3}
+    return out
+
+
+def page(choix: list[dict], titre: str = "Validation à l'aveugle — 100 paires", stockage: str = "validation_m31",
+         fichier: str = "validation_reponses.csv", cle_fichier: str = "validation_cle.csv", scripts: str = "") -> str:
     items = "".join(
         f"<div class='item' data-n='{c['num']}'><div class='num'>{c['num']}</div>"
         f"<div class='ar'>{E(c['texte_a'])}</div><div class='refs'>{E(c['refs_a'])}</div>"
@@ -68,28 +113,28 @@ p{{color:var(--ink2);font-size:14px;line-height:1.55}}
 .barre{{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}}
 button{{font-size:15px;padding:5px 12px}}
 </style></head><body>
-<h1>Validation à l'aveugle — 100 paires</h1>
+<h1>{E(titre)}</h1>
 <p>Pour chaque paire, une seule question : <b>ces deux textes forment-ils une vraie متشابهة ?</b> Répondez oui, non ou
 incertain ; un commentaire est possible. La page ne dit pas comment l'outil a classé la paire. Vos réponses restent dans
 ce navigateur (vous pouvez fermer la page et revenir). À la fin, cliquez sur « Télécharger mes réponses » et donnez le
-fichier à Claude Code. N'ouvrez pas <code>validation_cle.csv</code> avant d'avoir fini.</p>
+fichier à Claude Code. N'ouvrez pas <code>{E(cle_fichier)}</code> avant d'avoir fini.</p>
 <div class='barre'><span id='cnt'></span><button id='dl'>Télécharger mes réponses</button></div>
 {items}
 <script>
-const CLE='validation_m31';
+const CLE='{stockage}';const N={len(choix)};
 let etat={{}};try{{etat=JSON.parse(localStorage.getItem(CLE)||'{{}}')}}catch(e){{}}
 const maj=()=>{{let n=0;for(const it of document.querySelectorAll('.item')){{const k=it.dataset.n;const r=etat[k]||{{}};
- if(r.v){{n++;it.classList.add('fait')}}else it.classList.remove('fait')}}cnt.textContent=n+' / 100 réponses';}};
+ if(r.v){{n++;it.classList.add('fait')}}else it.classList.remove('fait')}}cnt.textContent=n+' / '+N+' réponses';}};
 for(const it of document.querySelectorAll('.item')){{const k=it.dataset.n;const r=etat[k]||{{}};
  for(const x of it.querySelectorAll('input[type=radio]')){{if(r.v===x.value)x.checked=true;
   x.onchange=()=>{{etat[k]={{...(etat[k]||{{}}),v:x.value}};try{{localStorage.setItem(CLE,JSON.stringify(etat))}}catch(e){{}};maj()}}}}
  const c=it.querySelector('.com');c.value=r.c||'';c.oninput=()=>{{etat[k]={{...(etat[k]||{{}}),c:c.value}};try{{localStorage.setItem(CLE,JSON.stringify(etat))}}catch(e){{}}}}}}
-dl.onclick=()=>{{const lignes=['num,reponse,commentaire'];for(let i=1;i<=100;i++){{const r=etat[i]||{{}};
+dl.onclick=()=>{{const lignes=['num,reponse,commentaire'];for(let i=1;i<=N;i++){{const r=etat[i]||{{}};
  lignes.push(i+','+(r.v||'')+',"'+(r.c||'').replace(/"/g,'""')+'"')}}
  const b=new Blob(['\\ufeff'+lignes.join('\\n')],{{type:'text/csv'}});const a=document.createElement('a');
- a.href=URL.createObjectURL(b);a.download='validation_reponses.csv';a.click();}};
+ a.href=URL.createObjectURL(b);a.download='{fichier}';a.click();}};
 maj();
-</script></body></html>"""
+</script>{scripts}</body></html>"""
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -206,6 +251,25 @@ def main(argv: list[str]) -> None:
         print("désaccords :", len(res["desaccords"]))
         (SORTIES / "validation_resultats.html").write_text(
             page_resultats(res, cle, rep, _lire_csv(tables / "fiches_souple.csv")), encoding="utf-8")
+    elif argv[:1] == ["tirer47"]:
+        from .pages import SCRIPTS
+        choix = tirer_groupes(_lire_csv(tables / "fiches_souple.csv"))
+        (SORTIES / "validation_m47.html").write_text(
+            page(choix, "Validation à l'aveugle — 80 paires (M-47)", "validation_m47", "validation_m47_reponses.csv",
+                 "validation_m47_cle.csv", SCRIPTS), encoding="utf-8")
+        with open(tables / "validation_m47_cle.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["num", "groupe", "porte", "texte_a", "refs_a", "texte_b", "refs_b", "degre",
+                                              "zones", "composition"])
+            w.writeheader()
+            for c in sorted(choix, key=lambda c: c["num"]):
+                w.writerow({k: c.get(k, "") for k in w.fieldnames})
+        print("écrit :", SORTIES / "validation_m47.html")
+    elif argv[:1] == ["lire47"] and len(argv) == 2:
+        cle = _lire_csv(tables / "validation_m47_cle.csv")
+        rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(argv[1])}
+        res = mesurer_groupes(cle, rep_)
+        (tables / "validation_m47_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
     else:
         print(__doc__)
 
