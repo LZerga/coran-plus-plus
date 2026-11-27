@@ -20,7 +20,7 @@ SANS_DEUX_ZONES = dict(PARAMS, porte=dict(PARAMS["porte"], porte2_deux_zones=Fal
 def tout():
     units = C.load()
     r = R.recenser(units, "souple", PARAMS)
-    vv = PO.vue(PO.ouvrir(r, SANS_DEUX_ZONES).fiches, "variation", PARAMS)
+    vv = PO.vue_familles(PO.ouvrir(r, SANS_DEUX_ZONES).fiches, PARAMS)
     e = G.etage2(r, PARAMS, aretes=[(f.a, f.b) for f in vv])
     versets = [[x.form for x in s.els] for s in V.load_segments(units, "aya")]
     return r, vv, e, RS.construire(r, vv, e.groupes, versets)

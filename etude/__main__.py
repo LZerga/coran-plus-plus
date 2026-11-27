@@ -77,7 +77,7 @@ def main() -> None:
         PO.noter_hasard(por[d], has_p[d])
         res_p[d] = PO.resume(por[d], has_p[d], params)
         print(f"groupes et cadres : {d} …", flush=True)
-        vue_var = PO.vue(por[d].fiches, "variation", params)
+        vue_var = PO.vue_familles(por[d].fiches, params)                        # M-46 : sans les ponts « bases », « racines »
         e2[d] = G.etage2(rec[d], params, aretes=[(f.a, f.b) for f in vue_var])      # lot 2 bis (M-18)
         print(f"réseau : {d} …", flush=True)
         rese[d] = RS.construire(rec[d], vue_var, e2[d].groupes, versets)
@@ -96,7 +96,7 @@ def main() -> None:
         print(f"surgénération : {d} …", flush=True)
         moitie_a, _ = RG.moities(params)
         por_a = PO.ouvrir(rec[d], params, moitie_a)
-        var_a, av_a = PO.vue(por_a.fiches, "variation", params), PO.vue(por_a.fiches, "a_verifier", params)
+        var_a, av_a = PO.vue_familles(por_a.fiches, params), PO.vue(por_a.fiches, "a_verifier", params)
         e2_a = G.etage2(rec[d], params, aretes=[(f.a, f.b) for f in var_a])
         t3_test = RG.etage3(units, rec[d], e2_a, params, var_a, av_a, mode="test")
         t4_test = RG.analyser(units, rec[d], [(c.cadre, c.textes, "variation") for c in t4[d].cadres], params, mode="test")

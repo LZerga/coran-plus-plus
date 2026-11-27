@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from etude import portes as PO
 from etude import typologie as TY
 
 PARAMS = yaml.safe_load((Path(__file__).resolve().parents[1] / "parametres.yaml").read_text(encoding="utf-8"))
@@ -29,7 +30,7 @@ def test_un_type_par_paire(classes):
     assert len(cl) == len(po.fiches) and all(c.type in TY.TYPES for c in cl)
     s = PARAMS["vues"]["variation_degre_min"]
     for f, c in zip(po.fiches, cl):
-        assert (f.degre >= s) == c.type.startswith("A")
+        assert (f.degre >= s or f.porte in PO.ECHELLE) == c.type.startswith("A")      # M-46 : l'échelle en A
         assert c.type != "B" or max(f.suites or [0]) >= 3
         assert (c.type == "C") == bool(c.cadre)
         assert c.type != "C" or (c.cadre in c.cadres and len(c.cadres) >= 1)      # M-36 : tous les cadres ancrés notés

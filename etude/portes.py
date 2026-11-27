@@ -529,6 +529,14 @@ def vue(fiches: list[Fiche], nom: str, params: dict) -> list[Fiche]:
 VUES = ("variation", "formule", "a_verifier")
 
 
+def vue_familles(fiches: list[Fiche], params: dict) -> list[Fiche]:
+    """M-46 : les paires qui construisent les familles, le réseau, les cadres des règles et les classes : la vue
+    « variation » sans les paires « bases » et « racines » (des ponts entre familles, montrés à part), sauf si
+    `porte.familles_echelle` le demande."""
+    v = vue(fiches, "variation", params)
+    return v if params["porte"].get("familles_echelle") else [f for f in v if f.porte not in ("bases", "racines")]
+
+
 def nom_vue(f: Fiche, params: dict) -> str:
     if f.porte == "3":
         return "a_verifier"

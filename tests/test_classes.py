@@ -30,7 +30,7 @@ def etape6():
     from etude import corpus as C, portes as PO, recensement as R, regles as RG
     r = R.recenser(C.load(), "souple", PARAMS)
     a, _ = RG.moities(PARAMS)
-    vv = PO.vue(PO.ouvrir(r, PARAMS, a).fiches, "variation", PARAMS)
+    vv = PO.vue_familles(PO.ouvrir(r, PARAMS, a).fiches, PARAMS)
     return r, CL.etage6(r, vv, PT), vv
 
 
@@ -47,7 +47,7 @@ def test_tikrar(etape6):
     sourates ; les classes sont faites de ces couples ; le hasard n'est qu'une marque."""
     from etude import corpus as C, portes as PO, recensement as R
     r = etape6[0]
-    vv = PO.vue(PO.ouvrir(r, PARAMS).fiches, "variation", PARAMS)
+    vv = PO.vue_familles(PO.ouvrir(r, PARAMS).fiches, PARAMS)
     t = CL.etage6(r, vv, PARAMS)
     pr = PARAMS["regles"]
     assert t.mode == "tikrar" and t.couples

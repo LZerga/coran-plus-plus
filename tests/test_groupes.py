@@ -21,7 +21,7 @@ def souple():
 @pytest.fixture(scope="module")
 def vue_variation(souple):
     p = dict(PARAMS, porte=dict(PARAMS["porte"], porte2_deux_zones=False))    # critère non rempli (M-17)
-    return PO.vue(PO.ouvrir(souple, p).fiches, "variation", PARAMS)
+    return PO.vue_familles(PO.ouvrir(souple, p).fiches, PARAMS)
 
 
 @pytest.fixture(scope="module")
@@ -31,9 +31,9 @@ def e2(souple, vue_variation):
 
 
 def test_chiffres(e2, souple, vue_variation):
-    """Lot 2 bis. (Lot 2, ancien recensement : 551 groupes, 598 noyaux, plus grand groupe 80.)"""
+    """Lot 2 bis. (Lot 2, ancien recensement : 551 groupes, 598 noyaux, plus grand groupe 80 ; avant M-46 : 744, 920, 807.)"""
     s = G.resume(e2, souple, PARAMS["groupes"]["ecart_max"])
-    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (744, 920, 807)
+    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (807, 984, 807)       # M-46 : + 63 groupes de paires courtes
     assert s["textes_groupes"] == len({x for f in vue_variation for x in (f.a, f.b)})
 
 

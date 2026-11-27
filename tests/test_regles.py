@@ -76,7 +76,7 @@ def lot3():
     r = R.recenser(units, "souple", PARAMS)
     a, _ = RG.moities(PARAMS)
     po = PO.ouvrir(r, PARAMS, a)                      # porte de travail du lot 3 (M-24)
-    vv, av = PO.vue(po.fiches, "variation", PARAMS), PO.vue(po.fiches, "a_verifier", PARAMS)
+    vv, av = PO.vue_familles(po.fiches, PARAMS), PO.vue(po.fiches, "a_verifier", PARAMS)
     e = G.etage2(r, PARAMS, aretes=[(f.a, f.b) for f in vv])
     return r, e, RG.etage3(units, r, e, PARAMS, vv, av, mode="test")
 
@@ -164,7 +164,7 @@ def lot3_tikrar():
     units = C.load()
     r = R.recenser(units, "souple", PARAMS)
     po = PO.ouvrir(r, PARAMS)                          # porte du Coran entier
-    vv, av = PO.vue(po.fiches, "variation", PARAMS), PO.vue(po.fiches, "a_verifier", PARAMS)
+    vv, av = PO.vue_familles(po.fiches, PARAMS), PO.vue(po.fiches, "a_verifier", PARAMS)
     e = G.etage2(r, PARAMS, aretes=[(f.a, f.b) for f in vv])
     return r, e, RG.etage3(units, r, e, PARAMS, vv, av, mode="tikrar")
 

@@ -1886,3 +1886,13 @@ des logiques des صيغ ».
   la personne et le temps du verbe, le verbe et le participe. Limite : `لِلَّه` / `ٱللَّه` (530) est rangé « par
   racine » parce que l'annotation donne une autre base au mot avec la lettre collée (l'alif tombe) ; c'est en fait une
   lettre collée.
+- **Correction après le premier calcul (même jour)** : avec les paires « bases » et « racines » dans les familles, la
+  plus grande famille passe de 807 à 1 671 textes (formes seules : 807 ; + courtes : 807, 63 familles de plus ;
+  + bases : 1 079 ; + racines : 1 671, les familles se fondent). C'est contraire à ce qui avait été annoncé à l'auteur
+  avant sa décision (les résultats par formes restent tels quels ; les liens « bases » et « racines » sont des ponts,
+  d'une autre couleur). Donc : les familles, le réseau, les cadres des règles et les classes se construisent sur la vue
+  « variation » **sans** les paires « bases » et « racines » (paramètre `porte.familles_echelle: false`, fonction
+  `vue_familles`) ; ces paires restent dans la vue « variation », la typologie, la composition et la table des صيغ.
+  Les paires courtes entrent dans les familles (807 familles, 984 noyaux, la plus grande 807). Deux tests mis à jour
+  (le type A compte l'échelle ; les chiffres des familles). Le premier commit de M-46 avait été fait avec ces deux
+  tests en échec ; corrigé par le commit suivant.

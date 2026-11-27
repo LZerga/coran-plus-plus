@@ -19,6 +19,7 @@ porte:                        # lot 1 bis : quelles paires on examine (M-13 à M
   porte3_zones_max: 2         #   identiques (vues.variation_degre_min) ; ses paires forment la vue « à vérifier »
   echelle: [bases, racines]   # M-46 : l'échelle des portes après les formes (décision de l'auteur, 2026-11-27)
   courtes: true               # M-46 : M-03 assouplie, textes de 2 ou 3 cases (une zone, un mot rare identique)
+  familles_echelle: false     # M-46 : les paires « bases » et « racines » ne construisent pas les familles (des ponts)
 
 vues:                         # tris de la table des fiches (M-16) ; seuils d'affichage
   variation_degre_min: 0.5    # « variation d'un même texte » : au moins 50 % de mots identiques (du plus long)
