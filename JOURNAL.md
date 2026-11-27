@@ -1838,3 +1838,10 @@ plus long (l'inclusion ; ils relèvent de la formule, M-43).
   `و بِئْس ٱلْمَصِير` / `و بِئْس ٱلْمِهَاد`, `قَلِيلا مَا تَذَكَّرُون` / `تَشْكُرُون`, `فَوَيْل يَوْمَئِذ لِلْمُكَذِّبِين` /
   `وَيْل يَوْمَئِذ…`. Inclusion : 81 textes de 3 cases contenus tels quels dans un texte plus long (233 couples),
   qui relèvent de la formule.
+- **Complément M-45 (question de l'auteur : un mot change par la base et un autre par la racine dans le même
+  segment ?)** : oui, chaque mot aligné compte à son propre échelon (E0, E1-E2, E3) ; la marque de la paire est le
+  premier échelon où elle atteint la moitié. Paires mixtes : 103 des 513 paires « par bases » ont aussi des mots de
+  même racine (la marque les cache) ; 401 des 856 paires « par racines » ont aussi des mots de même base (ex. 2:134 /
+  16:93 : `تُسْـَٔلُون` / `لَتُسْـَٔلُنّ` par la base, `كَانُوا` / `كُنتُم` et `يَعْمَلُون` / `تَعْمَلُون` par la racine).
+  À prévoir : la marque dit aussi la composition (n mots par base, m par racine). Attention : la racine aligne aussi
+  des mots comme `ءَالِهَة` / `ٱللَّه` (même racine dans l'annotation), d'où la marque à part.
