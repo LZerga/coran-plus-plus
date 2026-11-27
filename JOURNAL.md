@@ -1845,3 +1845,25 @@ plus long (l'inclusion ; ils relèvent de la formule, M-43).
   16:93 : `تُسْـَٔلُون` / `لَتُسْـَٔلُنّ` par la base, `كَانُوا` / `كُنتُم` et `يَعْمَلُون` / `تَعْمَلُون` par la racine).
   À prévoir : la marque dit aussi la composition (n mots par base, m par racine). Attention : la racine aligne aussi
   des mots comme `ءَالِهَة` / `ٱللَّه` (même racine dans l'annotation), d'où la marque à part.
+
+### M-46 — L'échelle des portes, M-03 assouplie, la composition de chaque paire (2026-11-27, protocole fixé avant calcul)
+**Décision de l'auteur** : « on applique l'échelle de portes et l'assouplissement de M-03 » ; « chaque paire porte sa
+composition, par exemple 1 mot par base, 2 par racine : c'est important, peut-être que ça va nous aider dans l'étude
+des logiques des صيغ ».
+**Protocole** (paramètres `porte.echelle`, `porte.courtes`) :
+1. **L'échelle** (après les portes 1, 2, 3 par formes, inchangées) : candidats = la porte 1 refaite sur les bases et sur
+   les racines (mots surveillés recalculés sur chaque écriture, comme M-44) ; une paire qui n'est entrée par aucune
+   porte par formes, dont les deux textes ont au moins 4 cases, entre si les mots alignés atteignent la moitié du plus
+   long texte : en comptant les identiques et les mots de même base (E1, E2) → porte **« bases »** ; sinon en comptant
+   aussi les mots de même racine (E3) → porte **« racines »**. Ces paires vont dans la vue « variation » (marquées) et
+   dans le type A de la typologie (marque « par bases » / « par racines »).
+2. **M-03 assouplie** : deux textes de 2 ou 3 cases, une seule zone de changement, au moins 2 mots identiques dont au
+   moins un mot non surveillé (critère b de M-45) → porte **« courte »**, niveau C, vue « variation ». Les autres textes
+   courts restent hors des paires (cadres courts, أجزاء, formules).
+3. **La composition** de chaque paire (toutes les portes) : nombre de mots alignés identiques, de même base, de même
+   racine ; et la liste des mots alignés non identiques avec leur nature (« base » ou « racine »). Une table
+   `tachabuh_{d}.csv` les réunit sur toutes les paires (forme du premier texte, forme du second, nature, racine,
+   nombre de paires, portes) : la matière pour l'étude des صيغ.
+4. **Tout le reste est recalculé** (familles, réseau, règles, catalogue, classes, typologie) ; le hasard de la porte est
+   refait avec les nouvelles portes (mêmes mots surveillés que le texte réel). Attendu (sondes M-44, M-45, segments) :
+   environ 513 paires « bases », 856 « racines », 113 « courtes ».
