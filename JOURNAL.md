@@ -1896,3 +1896,18 @@ des logiques des صيغ ».
   Les paires courtes entrent dans les familles (807 familles, 984 noyaux, la plus grande 807). Deux tests mis à jour
   (le type A compte l'échelle ; les chiffres des familles). Le premier commit de M-46 avait été fait avec ces deux
   tests en échec ; corrigé par le commit suivant.
+
+### M-47 — Validation à l'aveugle des nouvelles portes (2026-11-27, protocole fixé avant le tirage)
+**Décision de l'auteur** : « Oui, l'échantillon ».
+**Tirage** (graine fixe 20261127, dans `fiches_souple.csv` après M-46) : 20 paires de la porte « bases », 20 de la porte
+« racines », 20 de la porte « courte » ; et deux groupes **témoins**, pour que l'auteur ne puisse pas deviner d'où vient
+une paire et pour comparer : 10 paires de la vue « variation » par formes (portes 1, 2, 1+2, au moins la moitié de mots
+identiques ; validée en M-31) et 10 paires de « partage faible » (portes 1, 2, 1+2, moins de la moitié de mots
+identiques, plus long bloc commun de moins de 3 mots). 80 paires mêlées, numérotées au hasard ; la page ne dit ni la
+porte, ni la composition ; les références s'ouvrent sur le verset. Une seule question, comme en M-31 : « ces deux
+textes forment-ils une vraie متشابهة ? » (oui / non / incertain, commentaire facultatif).
+**Mesures** : pour chaque groupe, la part de « oui » parmi les oui et non, avec sa marge à 95 % (Wilson) ; le nombre
+d'incertains. **Règle fixée avant le tirage** : une porte reste dans la vue « variation » si au moins 2 paires sur 3 de
+ses réponses tranchées sont « oui » ; sinon ses paires passent dans la vue « à vérifier » (gardées, marquées, hors des
+familles et des règles). Les témoins servent de repère : si la vue « variation » par formes tombe elle-même sous 2 sur
+3, la règle n'est pas appliquée et on en parle d'abord.
