@@ -14,6 +14,7 @@ import csv
 import io
 import json
 import re
+import socket
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -73,8 +74,22 @@ class Gestion(SimpleHTTPRequestHandler):
         self.end_headers()
 
 
+class Serveur(ThreadingHTTPServer):
+    """Un seul serveur par port : sous Windows, la réutilisation d'adresse laisserait deux serveurs écouter ensemble."""
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main(port: int = 8765) -> None:
-    serveur = ThreadingHTTPServer(("127.0.0.1", port), partial(Gestion, directory=str(SORTIES)))
+    try:
+        serveur = Serveur(("127.0.0.1", port), partial(Gestion, directory=str(SORTIES)))
+    except OSError:
+        print(f"Le serveur des pages tourne déjà sur http://127.0.0.1:{port}/ : rien à faire, vous pouvez fermer cette fenêtre.")
+        return
     print(f"sert {SORTIES} sur http://127.0.0.1:{port}/", flush=True)
     serveur.serve_forever()
 

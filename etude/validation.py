@@ -342,6 +342,46 @@ base ou par la racine (M-46).</p>
     return page_etude("Validation M-47 : résultats", corps)
 
 
+VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
+    ("M-48 bis", "validation_m48.html", "validation_m48", 40, "validation_m48_resultats.html",
+     "le seuil de 3 mots de la formule : paires de la vue « partage », bloc commun de 3 mots ou plus, ou moins"),
+    ("M-47", "validation_m47.html", "validation_m47", 80, "validation_m47_resultats.html",
+     "les nouvelles portes « bases », « racines », « courte », avec des témoins"),
+    ("M-31", "validation_100.html", "validation_m31", 100, "validation_resultats.html",
+     "les trois vues de la porte : variation, formule (aujourd'hui « partage »), à vérifier"),
+]
+
+
+def page_validations() -> str:
+    """Page d'entrée des validations à l'aveugle ; le nombre de réponses enregistrées se lit en direct (serveur)."""
+    from .pages import page as page_etude
+    lignes = []
+    for j, pg, cle, n, res, objet in VALIDATIONS:
+        fait = (SORTIES / res).exists()
+        etat = "résultats faits" if fait else f"<span class='nrep' data-cle='{cle}' data-n='{n}'>à juger</span>"
+        lien_res = f"<a href='{res}'>résultats</a>" if fait else "—"
+        lignes.append(f"<tr><td>{E(j)}</td><td><a href='{pg}'><b>{E(pg)}</b></a></td><td class='n'>{n}</td>"
+                      f"<td>{E(objet)}</td><td>{etat}</td><td>{lien_res}</td></tr>")
+    corps = f"""
+<h1>Validations à l'aveugle</h1>
+<p>Chaque page présente des paires mêlées, sans dire d'où elles viennent ; une seule question : « ces deux textes
+forment-ils une vraie متشابهة ? ». Ouvertes à l'adresse <code>http://127.0.0.1:8765/…</code> (le fichier
+<code>ouvrir_pages.bat</code>, ou Claude Code), les pages enregistrent chaque réponse dans le projet dès qu'elle est
+donnée : il suffit de dire à Claude Code que c'est fini.</p>
+<div class='wrap'><table><tr><th>journal</th><th>page à remplir</th><th>paires</th><th>objet</th><th>état</th><th></th></tr>
+{''.join(lignes)}</table></div>
+<script>
+if(location.protocol.startsWith('http'))for(const s of document.querySelectorAll('.nrep'))
+ fetch('/reponses/'+s.dataset.cle).then(r=>r.json()).then(e=>{{const k=Object.values(e).filter(x=>x&&x.v).length;
+ s.textContent=k+' / '+s.dataset.n+' réponses enregistrées'+(k==+s.dataset.n?' — fini, à dire à Claude Code':'')}}).catch(()=>{{}});
+</script>"""
+    return page_etude("Validations", corps)
+
+
+def ecrire_validations() -> None:
+    (SORTIES / "validations.html").write_text(page_validations(), encoding="utf-8")
+
+
 def _lire_csv(chemin) -> list[dict]:
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -410,8 +450,13 @@ def main(argv: list[str]) -> None:
         print(json.dumps(res, ensure_ascii=False, indent=1))
         (SORTIES / "validation_m47_resultats.html").write_text(page_resultats47(res, cle, rep_), encoding="utf-8")
         print("écrit :", SORTIES / "validation_m47_resultats.html")
+    elif argv[:1] == ["index"]:
+        ecrire_validations()
+        print("écrit :", SORTIES / "validations.html")
     else:
         print(__doc__)
+        return
+    ecrire_validations()
 
 
 if __name__ == "__main__":

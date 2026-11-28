@@ -141,14 +141,29 @@ def ajouter_scripts(dossier) -> int:
     return n
 
 
+NAV = ("<nav><a href='index.html'>Accueil</a><a href='validations.html'>Validations</a><a href='portes_souple.html'>Porte</a>"
+       "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Partage</a><a href='formules_souple.html'>Formules</a><a href='vue_a_verifier_souple.html'>À vérifier</a><a href='reseau_souple.html'>Réseau</a><a href='regles_souple.html'>Règles</a><a href='cadres_courts_souple.html'>Cadres courts</a><a href='catalogue_souple.html'>Catalogue</a><a href='surgeneration_souple.html'>Surgénération</a><a href='classes_souple.html'>Classes</a><a href='ajza_souple.html'>أجزاء</a><a href='typologie_souple.html'>Typologie</a><a href='mots_souple.html'>Mots</a><a href='arbres_souple.html'>Arbres</a><a href='lecture_arbres_souple.html'>Lecture d'arbres</a><a href='couverture.html'>Couverture</a><a href='portes_elargies.html'>Portes élargies</a>"
+       "<a href='paires_souple.html'>Ancien recensement</a><a href='repetitions.html'>Répétitions</a>"
+       "<a href='groupes_souple.html'>Groupes</a><a href='cadres_souple.html'>Cadres</a></nav>")
+
+
+def refaire_nav(dossier) -> int:
+    """Remet la navigation actuelle dans les pages déjà écrites (pages faites hors du calcul principal)."""
+    import re
+    n = 0
+    for f in dossier.glob("*.html"):
+        s = f.read_text(encoding="utf-8")
+        t = re.sub(r"<nav><a href='index.html'>Accueil</a>.*?</nav>", lambda m: NAV, s, count=1, flags=re.S)
+        if t != s:
+            f.write_text(t, encoding="utf-8")
+            n += 1
+    return n
+
+
 def page(titre: str, corps: str) -> str:
-    nav = ("<nav><a href='index.html'>Accueil</a><a href='portes_souple.html'>Porte</a>"
-           "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Partage</a><a href='formules_souple.html'>Formules</a><a href='vue_a_verifier_souple.html'>À vérifier</a><a href='reseau_souple.html'>Réseau</a><a href='regles_souple.html'>Règles</a><a href='cadres_courts_souple.html'>Cadres courts</a><a href='catalogue_souple.html'>Catalogue</a><a href='surgeneration_souple.html'>Surgénération</a><a href='classes_souple.html'>Classes</a><a href='ajza_souple.html'>أجزاء</a><a href='typologie_souple.html'>Typologie</a><a href='mots_souple.html'>Mots</a><a href='arbres_souple.html'>Arbres</a><a href='lecture_arbres_souple.html'>Lecture d'arbres</a><a href='couverture.html'>Couverture</a><a href='portes_elargies.html'>Portes élargies</a>"
-           "<a href='paires_souple.html'>Ancien recensement</a><a href='repetitions.html'>Répétitions</a>"
-           "<a href='groupes_souple.html'>Groupes</a><a href='cadres_souple.html'>Cadres</a></nav>")
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
-            f"<style>{CSS}</style></head><body>{nav}{corps}{SCRIPTS}</body></html>")
+            f"<style>{CSS}</style></head><body>{NAV}{corps}{SCRIPTS}</body></html>")
 
 
 def barres(cats: list[str], series: list[tuple[str, list[float], str]], titre: str,

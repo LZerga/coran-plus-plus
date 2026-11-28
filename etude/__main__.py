@@ -169,6 +169,9 @@ def main() -> None:
         (SORTIES / f"mots_{d}.html").write_text(PMO.page_mots(r, mo[d]), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
     pages.ecrire_versets(units, SORTIES)                      # M-42 : les références s'ouvrent sur le verset
+    pages.refaire_nav(SORTIES)                                # les pages faites hors du calcul gardent la même navigation
+    from . import validation as VA
+    VA.ecrire_validations()
     (SORTIES / "index.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PCL.section_accueil(res6) + PAJ.section_accueil(res_aj) + PFO.section_accueil(res_fo["souple"]) + PTY.section_accueil(res_ty) + PMO.section_accueil(res_mo) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"fait en {journal['secondes']} s → {SORTIES / 'index.html'}")

@@ -2001,3 +2001,10 @@ pour les paires à bloc de 3 mots ou plus, **et** moins de la moitié pour les a
 scindée en « formule partagée » (type B) et « partage faible ». Sinon, on n'applique rien et on en parle.
 Repère déjà connu, avant ce tirage : le témoin « partage faible » de M-47 (bloc de moins de 3 mots) a eu 3 « oui » sur
 8 réponses tranchées.
+
+**Accès aux pages (2026-11-28)** : neuf pages faites hors du calcul principal gardaient l'ancienne navigation, où
+« Formules » menait encore à l'ancienne vue (aujourd'hui « partage ») : l'auteur croyait voir la page des formules
+inchangée. La navigation est maintenant une seule constante (`pages.NAV`), remise dans toutes les pages à la fin du
+calcul (`refaire_nav`). Nouvelle page `validations.html` (lien « Validations ») : les pages à l'aveugle, leur objet, le
+nombre de réponses déjà enregistrées. Nouveau fichier `ouvrir_pages.bat` : il ouvre les pages dans le navigateur de
+l'auteur sans recalcul, avec le serveur qui enregistre les réponses (un seul serveur par port, vérifié).
