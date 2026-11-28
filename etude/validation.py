@@ -240,6 +240,93 @@ une confirmation sur un autre échantillon.</p>{g2}
     return page_etude("Validation : résultats", corps)
 
 
+NOMS_47 = {"bases": "porte « bases »", "racines": "porte « racines »", "courte": "porte « courte »",
+           "témoin variation": "témoin : variation par formes", "témoin partage faible": "témoin : partage faible"}
+
+
+def intervalles(noms: list[str], parts: list[float | None], bornes: list[tuple[float, float]], titre: str,
+                seuil: float = 2 / 3) -> str:
+    """Part de « oui » (point) et marge à 95 % (trait) par groupe, avec la ligne de la règle (2 sur 3)."""
+    W, top, lh, left, right = 640, 30, 30, 210, 20
+    H = top + lh * len(noms) + 26
+    x = lambda v: left + (W - left - right) * v  # noqa: E731
+    out = [f"<svg class='chart' width='{W}' height='{H}' role='img' aria-label='{E(titre)}' viewBox='0 0 {W} {H}'>",
+           f"<text class='t' x='0' y='14'>{E(titre)}</text>"]
+    bas = top + lh * len(noms)
+    for v in (0, 0.25, 0.5, 0.75, 1):
+        out.append(f"<line x1='{x(v):.1f}' x2='{x(v):.1f}' y1='{top - 4}' y2='{bas}' style='stroke:var(--line)'/>"
+                   f"<text x='{x(v):.1f}' y='{bas + 14}' text-anchor='middle'>{100 * v:.0f} %</text>")
+    out.append(f"<line x1='{x(seuil):.1f}' x2='{x(seuil):.1f}' y1='{top - 4}' y2='{bas}' style='stroke:var(--s2);stroke-dasharray:4 3'/>"
+               f"<text x='{x(seuil) + 4:.1f}' y='{top - 8}' style='fill:var(--s2)'>règle : 2 sur 3</text>")
+    for i, (n, p, (a, b)) in enumerate(zip(noms, parts, bornes)):
+        y = top + lh * i + lh / 2
+        out.append(f"<text x='0' y='{y + 4:.1f}'>{E(n)}</text>")
+        if p is None:
+            continue
+        col = "var(--s1)" if p >= seuil else "var(--grey)"
+        out.append(f"<line x1='{x(a):.1f}' x2='{x(b):.1f}' y1='{y:.1f}' y2='{y:.1f}' style='stroke:{col};stroke-width:3;stroke-linecap:round'/>"
+                   f"<circle cx='{x(p):.1f}' cy='{y:.1f}' r='6' style='fill:{col};stroke:var(--bg);stroke-width:2'>"
+                   f"<title>{E(n)} · {100 * p:.0f} % (marge {100 * a:.0f}–{100 * b:.0f} %)</title></circle>"
+                   f"<text x='{x(p):.1f}' y='{y - 9:.1f}' text-anchor='middle' class='t'>{100 * p:.0f} %</text>")
+    out.append("</svg>")
+    return f"<div class='wrap'>{''.join(out)}</div>"
+
+
+def page_resultats47(res: dict, cle: list[dict], reponses: dict) -> str:
+    from .pages import barres, page as page_etude
+    gs = list(GROUPES_47)
+    R = res["groupes"]
+    g1 = barres([NOMS_47[g].replace("témoin : ", "témoin ") for g in gs],
+                [("oui", [R[g]["oui"] for g in gs], "var(--s3)"), ("non", [R[g]["non"] for g in gs], "var(--s2)"),
+                 ("incertain", [R[g]["incertain"] for g in gs], "var(--grey)")],
+                "Vos réponses par groupe (nombre de paires)")
+    g2 = intervalles([NOMS_47[g] for g in gs], [R[g]["part_oui"] for g in gs], [tuple(R[g]["wilson"]) for g in gs],
+                     "Part de « oui » parmi les réponses tranchées, avec la marge à 95 %")
+    pc = lambda v: "—" if v is None else f"{100 * v:.0f} %"  # noqa: E731
+    dec = lambda g: ("—" if R[g]["garde"] is None else  # noqa: E731
+                     ("repère" if g.startswith("témoin") else ("reste dans « variation »" if R[g]["garde"] else "passe dans « à vérifier »")))
+    tab = "".join(f"<tr><td>{E(NOMS_47[g])}</td><td class='n'>{R[g]['paires']}</td><td class='n'>{R[g]['oui']}</td>"
+                  f"<td class='n'>{R[g]['non']}</td><td class='n'>{R[g]['incertain']}</td><td class='n'>{pc(R[g]['part_oui'])}</td>"
+                  f"<td class='n'>{100 * R[g]['wilson'][0]:.0f}–{100 * R[g]['wilson'][1]:.0f} %</td><td>{dec(g)}</td></tr>" for g in gs)
+    autres = [c for c in cle if reponses.get(int(c["num"]), ("",))[0] in ("non", "incertain")]
+    autres.sort(key=lambda c: (gs.index(c["groupe"]), reponses[int(c["num"])][0], int(c["num"])))
+    lignes = "".join(f"<tr><td class='n'>{c['num']}</td><td>{E(NOMS_47[c['groupe']])}</td><td>{E(reponses[int(c['num'])][0])}</td>"
+                     f"<td class='ar'>{E(c['texte_a'])}<br><span class='refs'>{E(c['refs_a'])}</span></td>"
+                     f"<td class='ar'>{E(c['texte_b'])}<br><span class='refs'>{E(c['refs_b'])}</span></td>"
+                     f"<td class='small'>{E(c.get('composition', ''))}</td></tr>" for c in autres)
+    nouvelles = [g for g in gs if not g.startswith("témoin")]
+    gardees = [g for g in nouvelles if R[g]["garde"]]
+    temoin_ok = bool(R["témoin variation"]["garde"])
+    if not temoin_ok:
+        verdict = "Le témoin « variation » est lui-même sous 2 sur 3 : la règle n'est pas appliquée (M-47), on en parle d'abord."
+    else:
+        verdict = (f"Le témoin « variation » est au-dessus de 2 sur 3, la règle s'applique. "
+                   f"{len(gardees)} porte(s) sur {len(nouvelles)} restent dans la vue « variation » : "
+                   f"{', '.join(NOMS_47[g] for g in gardees) or 'aucune'}."
+                   + ("" if len(gardees) == len(nouvelles) else " Les autres passent dans la vue « à vérifier »."))
+    corps = f"""
+<h1>Validation à l'aveugle des nouvelles portes : les résultats (M-47)</h1>
+<p>80 paires tirées au sort (graine 20261127) : 20 de chaque nouvelle porte et 20 témoins, mêlées, jugées par l'auteur
+sans savoir d'où elles venaient : « ces deux textes forment-ils une vraie متشابهة ? ». Règle fixée avant le tirage : une
+porte reste dans la vue « variation » si au moins 2 réponses tranchées sur 3 sont « oui ».
+Réponses : {sum(1 for c in cle if reponses.get(int(c['num']), ('',))[0])} sur {len(cle)}.</p>
+<p><b>{E(verdict)}</b></p>
+<div class='wrap'><table><tr><th>groupe</th><th>paires</th><th>oui</th><th>non</th><th>incertain</th>
+<th>part de oui (sans incertains)</th><th>marge à 95 %</th><th>décision</th></tr>{tab}</table></div>
+{g2}{g1}
+<p>Repères de M-31 (même question, autre échantillon) : vue « variation » 38 oui sur 38 tranchés ; vue « formule » 14 sur
+21 ; vue « à vérifier » 13 sur 16. Les deux témoins de M-47 s'écartent nettement l'un de l'autre : les réponses ne sont
+pas des « oui » donnés à tout.</p>
+<p class='small'>Les marges sont larges (20 paires par porte) : une porte est gardée par la règle, pas mesurée au
+pourcent près.</p>
+<h2>Les paires jugées « non » ou « incertain », avec leur origine</h2>
+<p class='small'>La clé est maintenant ouverte. La composition dit combien de mots de la paire sont identiques, ou alignés par la
+base ou par la racine (M-46).</p>
+<div class='wrap'><table><tr><th>n°</th><th>groupe</th><th>réponse</th><th>texte 1</th><th>texte 2</th><th>composition</th></tr>
+{lignes}</table></div>"""
+    return page_etude("Validation M-47 : résultats", corps)
+
+
 def _lire_csv(chemin) -> list[dict]:
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -284,6 +371,8 @@ def main(argv: list[str]) -> None:
         res = mesurer_groupes(cle, rep_)
         (tables / "validation_m47_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(res, ensure_ascii=False, indent=1))
+        (SORTIES / "validation_m47_resultats.html").write_text(page_resultats47(res, cle, rep_), encoding="utf-8")
+        print("écrit :", SORTIES / "validation_m47_resultats.html")
     else:
         print(__doc__)
 

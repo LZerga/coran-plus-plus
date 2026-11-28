@@ -67,3 +67,13 @@ def test_mesures_47():
     r = VA.mesurer_groupes(cle, {1: ("oui", ""), 2: ("oui", ""), 3: ("non", ""), 4: ("incertain", "")})
     assert r["groupes"]["bases"]["part_oui"] == 2 / 3 and r["groupes"]["bases"]["garde"] is True
     assert r["groupes"]["racines"]["part_oui"] is None and r["groupes"]["racines"]["incertain"] == 1
+
+
+def test_resultats_47():
+    cle = [{"num": str(i), "groupe": g, "texte_a": "x", "refs_a": "1:1", "texte_b": "y", "refs_b": "2:2",
+            "composition": "1 identique(s)"} for i, g in enumerate(VA.GROUPES_47, 1)]
+    rep = {1: ("oui", ""), 2: ("non", ""), 3: ("oui", ""), 4: ("oui", ""), 5: ("incertain", "")}
+    h = VA.page_resultats47(VA.mesurer_groupes(cle, rep), cle, rep)
+    assert "2 porte(s) sur 3" in h and "passe dans « à vérifier »" in h and h.count("<svg") == 2
+    rep[4] = ("non", "")       # le témoin « variation » tombe : la règle n'est pas appliquée
+    assert "la règle n&#x27;est pas appliquée" in VA.page_resultats47(VA.mesurer_groupes(cle, rep), cle, rep)

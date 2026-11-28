@@ -1917,3 +1917,23 @@ mémoire de ce navigateur était vide quand on a voulu relire les réponses : r�
 sorties/tables/validation_m47_reponses.csv (et .json), et la page la relit à l'ouverture. Ouverte comme simple
 fichier, la page garde l'ancien fonctionnement, plus un bouton « Copier mes réponses » (texte à coller dans la
 conversation). La page a été réécrite avec le même tirage (clé identique, vérifiée par empreinte).
+
+**Résultats (2026-11-28)**. Les réponses avaient été téléchargées dans le dossier Téléchargements de l'auteur (le bouton
+marchait dans son navigateur ; deux copies identiques, 80 réponses sur 80) ; copiées dans
+sorties/tables/validation_m47_reponses.csv. Part de « oui » parmi les réponses tranchées (marge à 95 %, Wilson) :
+
+| groupe | oui | non | incertain | part de oui | marge |
+|---|---|---|---|---|---|
+| porte « bases » | 15 | 1 | 4 | 94 % | 72–99 % |
+| porte « racines » | 13 | 3 | 4 | 81 % | 57–93 % |
+| porte « courte » | 19 | 0 | 1 | 100 % | 83–100 % |
+| témoin variation par formes | 9 | 0 | 1 | 100 % | 70–100 % |
+| témoin partage faible | 3 | 5 | 2 | 38 % | 14–69 % |
+
+**Application de la règle fixée d'avance** : le témoin « variation » est au-dessus de 2 sur 3, la règle s'applique ; les
+trois portes sont au-dessus de 2 sur 3 et **restent dans la vue « variation »**. Rien ne change dans le code ni dans les
+tables (c'était déjà l'état depuis M-46). Les deux témoins s'écartent nettement (100 % contre 38 %) : les réponses ne sont
+pas des « oui » donnés à tout. La porte « racines » est la moins nette (3 non, 4 incertains sur 20, marge basse 57 %) ;
+avec 20 paires par porte, la règle garde une porte, elle ne la mesure pas au pourcent près.
+Page : sorties/validation_m47_resultats.html (deux graphiques ; liste des paires jugées « non » ou « incertain »,
+avec leur origine et leur composition).
