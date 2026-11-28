@@ -7,7 +7,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-28.
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-50 | Vue « à vérifier » (2 787 paires, surtout deux zones de changement ou un mot déplacé ; en M-31, 14 incertains sur 30) : un échantillon à l'aveugle par sous-type (deux zones, déplacement, ajout ou retrait ; 20 paires chacun), règle fixée avant : 2 sur 3 « oui » → vue « variation », moins de la moitié → hors des vues, entre les deux → reste « à vérifier » ? | inchangée |
+| M-50 | **À juger** : la page `validation_m50.html` (70 paires à l'aveugle : la vue « à vérifier » par sous-type, avec des témoins ; même question). Ouvrir par `ouvrir_pages.bat` puis « Validations », ou demander à Claude Code. Chaque réponse est enregistrée dans le projet ; dites seulement « fini ». | la vue « à vérifier » inchangée |
 | M-48 | Formules et واو : 591 formules finissent par la واو seule (ex. `ٱلَّذِين ءَامَنُوا و`), 1 458 commencent par elle (effet de D-02). Couper une formule avant sa واو finale ? | gardées telles quelles |
 | M-40 bis | Surgénération (étape 7), seule à garder les moitiés : l'abandonner, ou deviner une sourate à la fois en apprenant sur les autres ? | inchangée (moitiés) |
 | M-39 / M-41 | Arbres : après l'essai de lecture de trois arbres (page `lecture_arbres_souple.html`), en faire la colonne vertébrale du moteur (un arbre construit à la demande, lu avec la méthode en 9 étapes, plus la jointure et la lecture par lettre) ? Votre jugement : la lecture vous a-t-elle appris quelque chose ? | pages exploratoires seulement |

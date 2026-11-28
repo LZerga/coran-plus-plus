@@ -2054,3 +2054,16 @@ aucune donnée n'est retirée.
 Couverture refaite sur les paires d'après M-46 et M-48 (code 7695dc2) : 65 964 cases sur 86 968 sont dans au moins une
 paire (76 %, contre 74 % avant M-46) ; la vue « variation » en touche 35 735 (41 %, contre 34 %) ; 17 931 cases (21 %)
 ne sont dans rien.
+
+**Décision de l'auteur sur M-50 (2026-11-28)** : « oui pour m-50, lance l'échantillon ».
+**Protocole M-50, fixé avant le tirage** (graine 20261129, `fiches_souple.csv` et `typologie_souple.csv` du calcul
+7695dc2, joints par les deux textes). Parmi les paires de la vue « à vérifier » (porte 3), **sans les paires déjà jugées**
+en M-31, M-47 et M-48 bis : 20 paires de type **A4** (plusieurs changements : deux zones), 20 de type **A5** (un mot
+déplacé), 20 de type **A3** (ajout ou retrait). Plus 10 **témoins** de la vue « variation » (portes 1, 2, 1+2, au moins la
+moitié de mots identiques), pour le repère et pour que l'origine d'une paire ne se devine pas. 70 paires mêlées, même
+question : « ces deux textes forment-ils une vraie متشابهة ? ». Le verset entier s'ouvre d'un clic.
+**Mesures** : par groupe, la part de « oui » parmi les réponses tranchées (marge de Wilson) **et la part d'incertains**.
+**Règle** : un sous-type avec au moins 2 « oui » sur 3 passe dans la vue « variation » ; sous la moitié, il sort des
+vues de paires (gardé dans les tables, marqué) ; entre les deux, il reste « à vérifier ». Si le témoin « variation »
+tombe sous 2 sur 3, rien n'est appliqué. Si un sous-type a au moins un tiers d'incertains, c'est noté : ses paires
+relèvent alors de la lecture par cases et ensembles (M-49) plus que d'un oui ou d'un non.

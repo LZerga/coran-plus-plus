@@ -105,3 +105,46 @@ def test_verdict_et_resultats_48():
     assert "confirmé" in VA.page_resultats48(res, cle, rep)
     rep[5] = ("oui", "")                                 # 2/3 pour le bloc court : pas moins de la moitié
     assert VA.verdict48(VA.mesurer_groupes(cle, rep, VA.GROUPES_48))[0] is False
+
+
+# ---------------------------------------------------------------- M-50 (fixés avant le tirage)
+
+def _fiches50():
+    out = []
+    for i in range(600):
+        porte = ("3", "3", "3", "1", "2")[i % 5]
+        out.append({"porte": porte, "degre": "0.8" if i % 2 else "0.2", "suites": "2", "texte_a": f"a{i}", "refs_a": "1:1",
+                    "texte_b": f"b{i}", "refs_b": "1:2", "zones": "2"})
+    typo = [{"texte_a": f"a{i}", "texte_b": f"b{i}", "type": ("A4", "A5", "A3", "A1")[i % 4]} for i in range(600)]
+    return VA.joindre_types(out, typo)
+
+
+def test_tirage_50():
+    fs = _fiches50()
+    deja = {(f["texte_a"], f["texte_b"]) for f in fs[:40]}
+    c = VA.tirer_groupes(fs, VA.GROUPES_50, VA.GRAINE_50, deja)
+    assert len(c) == 70 and not {(x["texte_a"], x["texte_b"]) for x in c} & deja
+    for g, (crit, n) in VA.GROUPES_50.items():
+        assert sum(x["groupe"] == g for x in c) == n and all(crit(x) for x in c if x["groupe"] == g)
+    h = VA.page(c, "t", "k50", "r.csv", "cle50.csv")
+    for mot in ("A4", "A5", "A3", "témoin", "déplacé"):
+        assert mot not in h
+
+
+def test_verdict_50():
+    gs = list(VA.GROUPES_50)
+    cle, rep, n = [], {}, 0
+    plan = {gs[0]: ["oui", "oui", "non"], gs[1]: ["oui", "non", "non"], gs[2]: ["oui", "non", "incertain", "oui", "non"],
+            gs[3]: ["oui", "oui", "oui"]}
+    for g, rs in plan.items():
+        for r in rs:
+            n += 1
+            cle.append({"num": str(n), "groupe": g, "texte_a": "x", "refs_a": "1:1", "texte_b": "y", "refs_b": "2:2"})
+            rep[n] = (r, "")
+    res = VA.mesurer_groupes(cle, rep, VA.GROUPES_50)
+    v = VA.verdict50(res)
+    assert v[gs[0]] == "passe dans « variation »" and v[gs[1]] == "sort des vues de paires"
+    assert v[gs[2]] == "reste « à vérifier »"                       # 2 oui sur 4 tranchés : la moitié
+    assert "<svg" in VA.page_resultats50(res, cle, rep)
+    rep[n] = ("non", ""); rep[n - 1] = ("non", "")                  # le témoin tombe
+    assert all(x.startswith("rien") for x in VA.verdict50(VA.mesurer_groupes(cle, rep, VA.GROUPES_50)).values())

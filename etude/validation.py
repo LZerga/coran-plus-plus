@@ -6,6 +6,8 @@
     ../.venv/Scripts/python.exe -m etude.validation lire47 FICHIER
     ../.venv/Scripts/python.exe -m etude.validation tirer48        # M-48 : le seuil de 3 mots de la formule (40 paires)
     ../.venv/Scripts/python.exe -m etude.validation lire48 [FICHIER]
+    ../.venv/Scripts/python.exe -m etude.validation tirer50        # M-50 : la vue « à vérifier », par sous-type (70 paires)
+    ../.venv/Scripts/python.exe -m etude.validation lire50 [FICHIER]
 
 Le tirage part de `sorties/tables/fiches_souple.csv` (lot 1 bis). La page ne dit pas de quelle vue vient une paire ;
 la clé est dans `sorties/tables/validation_cle.csv`, à ne pas ouvrir avant d'avoir répondu.
@@ -72,6 +74,100 @@ GROUPES_48 = {
     "bloc de 3 mots ou plus": (lambda f: _PARTAGE(f) and _bloc(f) >= 3, 20),
     "bloc de moins de 3 mots": (lambda f: _PARTAGE(f) and _bloc(f) < 3, 20),
 }
+
+
+# M-50 : la vue « à vérifier » (porte 3), par sous-type de la typologie
+GRAINE_50 = 20261129
+_AV = lambda f, t: f["porte"] == "3" and f.get("type") == t  # noqa: E731
+GROUPES_50 = {
+    "A4 plusieurs changements": (lambda f: _AV(f, "A4"), 20),
+    "A5 un mot déplacé": (lambda f: _AV(f, "A5"), 20),
+    "A3 ajout ou retrait": (lambda f: _AV(f, "A3"), 20),
+    "témoin variation": (lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) >= 0.5, 10),
+}
+
+
+def joindre_types(fiches: list[dict], typologie: list[dict]) -> list[dict]:
+    t = {(x["texte_a"], x["texte_b"]): x["type"] for x in typologie}
+    return [{**f, "type": t.get((f["texte_a"], f["texte_b"]), "")} for f in fiches]
+
+
+def verdict50(res: dict) -> dict[str, str]:
+    """Règle fixée avant le tirage (M-50) : décision par sous-type."""
+    R = res["groupes"]
+    tv = R["témoin variation"]["part_oui"]
+    out = {}
+    for g in GROUPES_50:
+        if g.startswith("témoin"):
+            continue
+        p = R[g]["part_oui"]
+        if tv is None or tv < 2 / 3:
+            out[g] = "rien n'est appliqué (le témoin est sous 2 sur 3)"
+        elif p is None:
+            out[g] = "pas de réponse tranchée"
+        else:
+            out[g] = ("passe dans « variation »" if p >= 2 / 3 else
+                      "sort des vues de paires" if p < 0.5 else "reste « à vérifier »")
+    return out
+
+
+def page_resultats50(res: dict, cle: list[dict], reponses: dict) -> str:
+    from .pages import barres, page as page_etude
+    gs = list(GROUPES_50)
+    R = res["groupes"]
+    dec = verdict50(res)
+
+    def sr(g):
+        return R[g]["paires"] - R[g]["oui"] - R[g]["non"] - R[g]["incertain"]
+
+    def pinc(g):
+        return R[g]["incertain"] / max(1, R[g]["paires"] - sr(g))
+
+    def pc(v):
+        return "—" if v is None else f"{100 * v:.0f} %"
+
+    g1 = intervalles(gs, [R[g]["part_oui"] for g in gs], [tuple(R[g]["wilson"]) for g in gs],
+                     "Part de « oui » parmi les réponses tranchées, avec la marge à 95 %")
+    g2 = barres([g.split(" ")[0] if not g.startswith("témoin") else "témoin" for g in gs],
+                [("oui", [R[g]["oui"] for g in gs], "var(--s3)"), ("non", [R[g]["non"] for g in gs], "var(--s2)"),
+                 ("incertain", [R[g]["incertain"] for g in gs], "var(--grey)"),
+                 ("sans réponse", [sr(g) for g in gs], "var(--line)")],
+                "Vos réponses par groupe (nombre de paires)")
+    tab = "".join(f"<tr><td>{E(g)}</td><td class='n'>{R[g]['paires']}</td><td class='n'>{R[g]['oui']}</td>"
+                  f"<td class='n'>{R[g]['non']}</td><td class='n'>{R[g]['incertain']}</td><td class='n'>{sr(g)}</td>"
+                  f"<td class='n'>{pc(R[g]['part_oui'])}</td>"
+                  f"<td class='n'>{100 * R[g]['wilson'][0]:.0f}–{100 * R[g]['wilson'][1]:.0f} %</td>"
+                  f"<td class='n'>{pc(pinc(g))}</td><td>{E(dec.get(g, 'repère'))}</td></tr>" for g in gs)
+    beaucoup = [g for g in gs if not g.startswith("témoin") and pinc(g) >= 1 / 3]
+    note = (f"Au moins un tiers d'incertains : {', '.join(beaucoup)}. Ces paires relèvent de la lecture par cases et "
+            f"ensembles (M-49) plus que d'un oui ou d'un non." if beaucoup else "Aucun sous-type n'a un tiers d'incertains.")
+
+    def rp(c):
+        return reponses.get(int(c["num"]), ("", ""))[0] or "sans réponse"
+
+    autres = sorted((c for c in cle if not c["groupe"].startswith("témoin") and rp(c) != "oui"),
+                    key=lambda c: (gs.index(c["groupe"]), rp(c), int(c["num"])))
+    lignes = "".join(f"<tr><td class='n'>{c['num']}</td><td>{E(c['groupe'])}</td><td>{E(rp(c))}</td>"
+                     f"<td class='ar'>{E(c['texte_a'])}<br><span class='refs'>{E(c['refs_a'])}</span></td>"
+                     f"<td class='ar'>{E(c['texte_b'])}<br><span class='refs'>{E(c['refs_b'])}</span></td>"
+                     f"<td class='small'>{E(c.get('contenu', ''))}</td></tr>" for c in autres)
+    total = sum(R[g]["paires"] for g in gs)
+    faites = total - sum(sr(g) for g in gs)
+    corps = f"""
+<h1>La vue « à vérifier », par sous-type : les résultats (M-50)</h1>
+<p>70 paires à l'aveugle : 20 de chaque sous-type de la vue « à vérifier » (A4 plusieurs changements, A5 un mot déplacé,
+A3 ajout ou retrait) et 10 témoins de la vue « variation » ; aucune déjà jugée. Règle fixée avant le tirage : au moins
+2 « oui » sur 3 → vue « variation » ; moins de la moitié → hors des vues de paires ; entre les deux → reste « à
+vérifier ». Réponses : {faites} sur {total}.</p>
+<div class='wrap'><table><tr><th>groupe</th><th>paires</th><th>oui</th><th>non</th><th>incertain</th><th>sans réponse</th>
+<th>part de oui</th><th>marge à 95 %</th><th>part d'incertains</th><th>décision</th></tr>{tab}</table></div>
+<p><b>{E(note)}</b></p>
+{g1}{g2}
+<p>Repère de M-31 : la vue « à vérifier » avait eu 13 « oui », 3 « non » et 14 incertains sur 30.</p>
+<h2>Les paires qui n'ont pas eu « oui », avec leurs changements</h2>
+<div class='wrap'><table><tr><th>n°</th><th>groupe</th><th>réponse</th><th>texte 1</th><th>texte 2</th><th>changements</th></tr>
+{lignes}</table></div>"""
+    return page_etude("Validation M-50 : résultats", corps)
 
 
 def tirer_groupes(fiches: list[dict], groupes: dict = GROUPES_47, graine: int = GRAINE_47,
@@ -399,6 +495,8 @@ groupe et moins de la moitié dans le second. Réponses : {40 - res['sans_repons
 
 
 VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
+    ("M-50", "validation_m50.html", "validation_m50", 70, "validation_m50_resultats.html",
+     "la vue « à vérifier », par sous-type (plusieurs changements, un mot déplacé, ajout ou retrait), avec des témoins"),
     ("M-48 bis", "validation_m48.html", "validation_m48", 40, "validation_m48_resultats.html",
      "le seuil de 3 mots de la formule : paires de la vue « partage », bloc commun de 3 mots ou plus, ou moins"),
     ("M-47", "validation_m47.html", "validation_m47", 80, "validation_m47_resultats.html",
@@ -500,6 +598,31 @@ def main(argv: list[str]) -> None:
         print(json.dumps(res, ensure_ascii=False, indent=1))
         (SORTIES / "validation_m48_resultats.html").write_text(page_resultats48(res, cle, rep_), encoding="utf-8")
         print(verdict48(res)[1])
+    elif argv[:1] == ["tirer50"]:
+        from .pages import SCRIPTS
+        deja = {(c["texte_a"], c["texte_b"]) for nom in ("validation_cle.csv", "validation_m47_cle.csv", "validation_m48_cle.csv")
+                for c in _lire_csv(tables / nom)}
+        fiches = joindre_types(_lire_csv(tables / "fiches_souple.csv"), _lire_csv(tables / "typologie_souple.csv"))
+        choix = tirer_groupes(fiches, GROUPES_50, GRAINE_50, deja)
+        (SORTIES / "validation_m50.html").write_text(
+            page(choix, "Validation à l'aveugle — 70 paires (M-50)", "validation_m50", "validation_m50_reponses.csv",
+                 "validation_m50_cle.csv", SCRIPTS), encoding="utf-8")
+        with open(tables / "validation_m50_cle.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["num", "groupe", "type", "porte", "texte_a", "refs_a", "texte_b", "refs_b",
+                                              "degre", "suites", "zones", "contenu", "composition"])
+            w.writeheader()
+            for c in sorted(choix, key=lambda c: c["num"]):
+                w.writerow({k: c.get(k, "") for k in w.fieldnames})
+        print("écrit :", SORTIES / "validation_m50.html")
+    elif argv[:1] == ["lire50"]:
+        cle = _lire_csv(tables / "validation_m50_cle.csv")
+        src = argv[1] if len(argv) == 2 else tables / "validation_m50_reponses.csv"
+        rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(src)}
+        res = mesurer_groupes(cle, rep_, GROUPES_50)
+        (tables / "validation_m50_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        (SORTIES / "validation_m50_resultats.html").write_text(page_resultats50(res, cle, rep_), encoding="utf-8")
+        print(json.dumps(verdict50(res), ensure_ascii=False))
     elif argv[:1] == ["lire47"] and len(argv) == 2:
         cle = _lire_csv(tables / "validation_m47_cle.csv")
         rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(argv[1])}
