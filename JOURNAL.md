@@ -2051,3 +2051,6 @@ aucune donnée n'est retirée.
   « Tous les chiffres » (`chiffres.html`), aux archives.
 - **Archives** : l'ancien recensement, les pages datées des premiers essais, les chiffres détaillés : gardés, hors du
   chemin de lecture.
+Couverture refaite sur les paires d'après M-46 et M-48 (code 7695dc2) : 65 964 cases sur 86 968 sont dans au moins une
+paire (76 %, contre 74 % avant M-46) ; la vue « variation » en touche 35 735 (41 %, contre 34 %) ; 17 931 cases (21 %)
+ne sont dans rien.
