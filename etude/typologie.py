@@ -3,8 +3,8 @@
 Axe 1, la structure (ce que les deux textes partagent) :
 - **A, variation d'un même texte** : au moins la moitié des mots du plus long texte identiques ; sous-types A5 un mot
   déplacé, A4 deux zones ou plus, A3 ajout ou retrait, A2 la clôture change, A1 un mot ou un bloc remplacé ailleurs ;
-- **B, formule partagée** : un bloc identique d'au moins 3 mots à la suite (critère tiré de la validation M-31, à
-  confirmer) ;
+- **B, formule partagée** : un bloc identique d'au moins 3 mots à la suite (critère tiré de la validation M-31,
+  confirmé à l'aveugle en M-48 bis) ;
 - **C, construction partagée** : un même cadre « x … y » ancré (x ou y contient un mot non surveillé ; inventaire M-34),
   avec des remplissages différents ; tous les cadres ancrés partagés sont notés (M-36) ;
 - **D, partage faible**.
@@ -93,7 +93,7 @@ def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
             out.append(Classe(f.a, f.b, sous_type_a(f, len(A), len(B)), natures_de(f.contenu), "", marques))
             continue
         if max(f.suites or [0]) >= 3:
-            out.append(Classe(f.a, f.b, "B", natures_de(f.contenu), "", marques + ["critère à confirmer"]))
+            out.append(Classe(f.a, f.b, "B", natures_de(f.contenu), "", marques))      # seuil confirmé (M-48 bis)
             continue
         communs = set(idx.get(f.a, ())) & set(idx.get(f.b, ()))
         partages = [cadres[n] for n in communs if cadres[n].remplissage(F, f.a) != cadres[n].remplissage(F, f.b)]

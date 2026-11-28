@@ -94,7 +94,47 @@ paires</a> (hasard {avh:.0f}, {_pc(avh, av)}).</p>
     return page(f"Porte et fiches — {d}", corps)
 
 
+SOUS_PARTAGE = {"formule_partagee": "Formule partagée", "partage_faible": "Partage faible"}   # M-48 bis
+
+
+def sous_partage(f) -> str:
+    """M-48 bis (seuil confirmé à l'aveugle) : le plus long bloc commun fait-il au moins 3 mots ?"""
+    return "formule_partagee" if max(f.suites or [0]) >= 3 else "partage_faible"
+
+
+def page_partage(r: Recensement, portes: PO.Portes, params: dict) -> str:
+    """La vue « partage », scindée (M-48 bis) : une page d'entrée vers les deux sous-vues."""
+    fs = PO.vue(portes.fiches, "formule", params)
+    n = {k: sum(sous_partage(f) == k for f in fs) for k in SOUS_PARTAGE}
+    s = 100 * params["vues"]["variation_degre_min"]
+    g = barres(list(SOUS_PARTAGE.values()), [("paires", [n[k] for k in SOUS_PARTAGE], "var(--s1)")],
+               "Vue « partage » : les deux sous-vues (paires)")
+    corps = f"""
+<h1>Vue « partage » — {NOMS[r.decoupage]}</h1>
+<p>Paires des portes 1 et 2 dont moins de {s:.0f} % des mots du plus long texte sont identiques. Depuis M-48 bis, elle est
+scindée en deux, selon le plus long bloc de mots identiques à la suite que les deux textes partagent. Ce seuil de 3 mots
+a été confirmé à l'aveugle : 15 « oui » sur 16 réponses tranchées pour les paires à bloc de 3 mots ou plus, 7 sur 16
+pour les autres.</p>
+<ul><li><a href='vue_formule_partagee_{r.decoupage}.html'><b>Formule partagée</b></a> : bloc commun d'au moins 3 mots
+(les deux textes partagent une formule, page « Formules ») : <b>{n['formule_partagee']:,}</b> paires ;</li>
+<li><a href='vue_partage_faible_{r.decoupage}.html'><b>Partage faible</b></a> : plus long bloc commun de moins de 3 mots :
+<b>{n['partage_faible']:,}</b> paires.</li></ul>
+{g}"""
+    return page(f"Vue « partage » — {NOMS[r.decoupage]}", corps)
+
+
 def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
+    if nom in SOUS_PARTAGE:
+        fs = sorted((f for f in PO.vue(portes.fiches, "formule", params) if sous_partage(f) == nom),
+                    key=lambda f: (-f.degre, f.zones))
+        total = len(fs)
+        fs = fs[:LIMITE_FORMULES]
+        expl = ((f"Paires de la vue « partage » dont les deux textes partagent un bloc d'au moins 3 mots identiques à la suite "
+                 f"(une formule)." if nom == "formule_partagee" else
+                 f"Paires de la vue « partage » dont le plus long bloc commun fait moins de 3 mots.")
+                + f" Seuil confirmé à l'aveugle (M-48 bis). La page montre les {len(fs):,} premières sur {total:,} ; le "
+                  f"tableau complet est dans <code>tables/fiches_{r.decoupage}.csv</code>.")
+        return _page_liste(r, fs, f"Vue « {SOUS_PARTAGE[nom].lower()} »", expl)
     fs = sorted(PO.vue(portes.fiches, nom, params), key=lambda f: (-f.degre, f.zones))
     total = len(fs)
     if nom == "formule":

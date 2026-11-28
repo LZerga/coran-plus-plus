@@ -142,6 +142,10 @@ def main() -> None:
         PO.table_tachabuh(r, por[d]).to_csv(tables / f"tachabuh_{d}.csv", index=False, encoding="utf-8-sig")   # M-46
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], has_p[d], params, (crit[d]["hasard_deux_zones"], crit[d]["gardees"])), encoding="utf-8")
         for v in PO.VUES:
+            if v != "formule":
+                (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")
+        (SORTIES / f"vue_formule_{d}.html").write_text(PP.page_partage(r, por[d], params), encoding="utf-8")   # M-48 bis
+        for v in PP.SOUS_PARTAGE:
             (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")
         RS.table_carres(r, rese[d]).to_csv(tables / f"carres_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"reseau_{d}.html").write_text(PR.page_reseau(r, rese[d]), encoding="utf-8")

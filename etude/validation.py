@@ -342,6 +342,62 @@ base ou par la racine (M-46).</p>
     return page_etude("Validation M-47 : résultats", corps)
 
 
+def verdict48(res: dict) -> tuple[bool, str]:
+    """Règle fixée avant le tirage (M-48 bis)."""
+    b, d = res["groupes"]["bloc de 3 mots ou plus"]["part_oui"], res["groupes"]["bloc de moins de 3 mots"]["part_oui"]
+    ok = b is not None and d is not None and b >= 2 / 3 and d < 0.5
+    return ok, ("Le seuil de 3 mots est confirmé : la vue « partage » est scindée en « formule partagée » et « partage "
+                "faible »." if ok else "Le seuil n'est pas confirmé : rien n'est appliqué, on en parle d'abord.")
+
+
+def page_resultats48(res: dict, cle: list[dict], reponses: dict) -> str:
+    from .pages import barres, page as page_etude
+    gs = list(GROUPES_48)
+    R = res["groupes"]
+    ok, verdict = verdict48(res)
+    m = [R[g]["paires"] - R[g]["oui"] - R[g]["non"] - R[g]["incertain"] for g in gs]
+    pire_b = R[gs[0]]["oui"] / (R[gs[0]]["oui"] + R[gs[0]]["non"] + m[0]) if R[gs[0]]["oui"] + R[gs[0]]["non"] + m[0] else 0
+    pire_d = (R[gs[1]]["oui"] + m[1]) / (R[gs[1]]["oui"] + R[gs[1]]["non"] + m[1]) if R[gs[1]]["oui"] + R[gs[1]]["non"] + m[1] else 1
+    robuste = ("" if not sum(m) else
+               f"Les {sum(m)} paires sans réponse ne changent pas la décision : même comptées toutes dans le sens contraire, "
+               f"les parts seraient {100 * pire_b:.0f} % et {100 * pire_d:.0f} %." if ok and pire_b >= 2 / 3 and pire_d < 0.5 else
+               f"Attention : {sum(m)} paires sans réponse pourraient changer la décision.")
+    g1 = intervalles(gs, [R[g]["part_oui"] for g in gs], [tuple(R[g]["wilson"]) for g in gs],
+                     "Part de « oui » parmi les réponses tranchées, avec la marge à 95 %")
+    g2 = barres(gs, [("oui", [R[g]["oui"] for g in gs], "var(--s3)"), ("non", [R[g]["non"] for g in gs], "var(--s2)"),
+                     ("incertain", [R[g]["incertain"] for g in gs], "var(--grey)"),
+                     ("sans réponse", [R[g]["paires"] - R[g]["oui"] - R[g]["non"] - R[g]["incertain"] for g in gs], "var(--line)")],
+                "Vos réponses par groupe (nombre de paires)")
+    tab = "".join(f"<tr><td>{E(g)}</td><td class='n'>{R[g]['paires']}</td><td class='n'>{R[g]['oui']}</td><td class='n'>{R[g]['non']}</td>"
+                  f"<td class='n'>{R[g]['incertain']}</td><td class='n'>{R[g]['paires'] - R[g]['oui'] - R[g]['non'] - R[g]['incertain']}</td>"
+                  f"<td class='n'>{100 * R[g]['part_oui']:.0f} %</td><td class='n'>{100 * R[g]['wilson'][0]:.0f}–{100 * R[g]['wilson'][1]:.0f} %</td></tr>"
+                  for g in gs)
+    rp = lambda c: reponses.get(int(c["num"]), ("", ""))[0] or "sans réponse"  # noqa: E731
+    autres = sorted((c for c in cle if (c["groupe"] == gs[0] and rp(c) != "oui") or (c["groupe"] == gs[1] and rp(c) != "non")),
+                    key=lambda c: (gs.index(c["groupe"]), rp(c), int(c["num"])))
+    lignes = "".join(f"<tr><td class='n'>{c['num']}</td><td>{E(c['groupe'])}</td><td>{E(rp(c))}</td>"
+                     f"<td class='ar'>{E(c['texte_a'])}<br><span class='refs'>{E(c['refs_a'])}</span></td>"
+                     f"<td class='ar'>{E(c['texte_b'])}<br><span class='refs'>{E(c['refs_b'])}</span></td>"
+                     f"<td class='n'>{_bloc(c)}</td></tr>" for c in autres)
+    corps = f"""
+<h1>Second échantillon à l'aveugle : le seuil de 3 mots (M-48 bis)</h1>
+<p>40 paires de la vue « partage » (portes 1 et 2, moins de la moitié de mots identiques), aucune déjà jugée en M-31 ou
+M-47 : 20 dont les deux textes partagent un bloc d'au moins 3 mots identiques à la suite, 20 dont le bloc commun est plus
+court. Règle fixée avant le tirage : seuil confirmé si au moins 2 réponses tranchées sur 3 sont « oui » dans le premier
+groupe et moins de la moitié dans le second. Réponses : {40 - res['sans_reponse']} sur 40.</p>
+<p><b>{E(verdict)}</b> {robuste}</p>
+<div class='wrap'><table><tr><th>groupe</th><th>paires</th><th>oui</th><th>non</th><th>incertain</th><th>sans réponse</th>
+<th>part de oui</th><th>marge à 95 %</th></tr>{tab}</table></div>
+{g1}{g2}
+<p>Repère de M-47 : le témoin « partage faible » (bloc de moins de 3 mots) avait eu 3 « oui » sur 8. Réunis, les deux
+échantillons donnent 10 « oui » sur 24 réponses tranchées pour les paires à bloc court.</p>
+<h2>Les paires qui ne suivent pas le seuil, avec leur plus long bloc commun</h2>
+<p class='small'>Bloc de 3 mots ou plus jugé autrement que « oui », bloc plus court jugé autrement que « non ».</p>
+<div class='wrap'><table><tr><th>n°</th><th>groupe</th><th>réponse</th><th>texte 1</th><th>texte 2</th><th>bloc commun</th></tr>
+{lignes}</table></div>"""
+    return page_etude("Validation M-48 bis : résultats", corps)
+
+
 VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
     ("M-48 bis", "validation_m48.html", "validation_m48", 40, "validation_m48_resultats.html",
      "le seuil de 3 mots de la formule : paires de la vue « partage », bloc commun de 3 mots ou plus, ou moins"),
@@ -442,6 +498,8 @@ def main(argv: list[str]) -> None:
         res = mesurer_groupes(cle, rep_, GROUPES_48)
         (tables / "validation_m48_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(res, ensure_ascii=False, indent=1))
+        (SORTIES / "validation_m48_resultats.html").write_text(page_resultats48(res, cle, rep_), encoding="utf-8")
+        print(verdict48(res)[1])
     elif argv[:1] == ["lire47"] and len(argv) == 2:
         cle = _lire_csv(tables / "validation_m47_cle.csv")
         rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(argv[1])}

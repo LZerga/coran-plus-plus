@@ -2008,3 +2008,34 @@ inchangée. La navigation est maintenant une seule constante (`pages.NAV`), remi
 calcul (`refaire_nav`). Nouvelle page `validations.html` (lien « Validations ») : les pages à l'aveugle, leur objet, le
 nombre de réponses déjà enregistrées. Nouveau fichier `ouvrir_pages.bat` : il ouvre les pages dans le navigateur de
 l'auteur sans recalcul, avec le serveur qui enregistre les réponses (un seul serveur par port, vérifié).
+
+**Résultats M-48 bis (2026-11-28)**. 35 réponses sur 40 (enregistrées par le serveur dans
+`validation_m48_reponses.csv`). Bloc de 3 mots ou plus : 15 oui, 1 non, 0 incertain, 4 sans réponse (94 %, marge
+72–99 %). Bloc de moins de 3 mots : 7 oui, 9 non, 3 incertains, 1 sans réponse (44 %, marge 23–67 %). **Le seuil de 3
+mots est confirmé** par la règle fixée d'avance. Les 5 paires sans réponse ne changent rien : comptées toutes dans le
+sens contraire, les parts seraient 75 % et 47 %. Avec le témoin de M-47, les paires à bloc court font 10 oui sur 24
+réponses tranchées.
+**Appliqué** : la vue « partage » est scindée en « formule partagée » (bloc d'au moins 3 mots) et « partage faible »
+(`vue_formule_partagee_*.html`, `vue_partage_faible_*.html` ; `vue_formule_*.html` devient la page d'entrée des
+deux). Dans la typologie, le type B perd la marque « critère à confirmer ». Page `validation_m48_resultats.html`.
+Remarque : près de la moitié des paires à bloc court sont jugées متشابهة (44 %) ; le « partage faible » n'est donc pas
+du « non », c'est la zone où l'identité des mots ne suffit plus à décider (voir M-49).
+
+**Décision de l'auteur sur M-49 (2026-11-28)** : « oui pour séparés ». Les deux logiques auront **deux moteurs séparés
+sur une même base** (formes, racines, références), avec **une fiche commune** où elles se rejoignent (la partie fixe,
+puis chaque case et son ensemble). Reste à coder ; le point de départ proposé pour la logique 2 est l'ensemble des
+صيغ de chaque racine sur tout le Coran (niveau 0 du projet initial), avant les paires.
+
+### M-50 — Que faire de la vue « à vérifier » ? (2026-11-28, proposition, à valider)
+**Ce qu'elle contient** : les paires qui n'entrent que par la porte 3 (M-20) : au plus deux zones de changement, le
+reste identique, au moins la moitié des mots identiques, des textes courts (le hasard en produit presque autant).
+2 787 paires sur 29 443 (segments souples). Par type : A4 plusieurs changements 1 982, A5 un mot déplacé 684, A3
+ajout ou retrait 120. Natures : ajout ou retrait 2 534, autre racine 1 127, déplacement 684, même racine 175, lettre ou
+pronom 161. **Ce qu'on sait** : en M-31, 13 oui, 3 non, **14 incertains** sur 30 : l'auteur n'a pas pu trancher une
+fois sur deux.
+**Proposition** : un échantillon à l'aveugle **par sous-type** (A4 deux zones, A5 déplacement, A3 ajout ou retrait),
+20 paires chacun, avec le verset entier à portée de clic. Règle à fixer avant le tirage : un sous-type à au moins 2 oui
+sur 3 passe dans la vue « variation » ; sous 1 sur 2, il sort des vues de paires (gardé dans les tables) ; entre les
+deux, il reste « à vérifier ». Si les incertains restent nombreux, ces paires relèvent de la lecture par cases et
+ensembles (M-49) plus que d'un oui ou non.
+Comptes après la scission (segments souples) : formule partagée 14 389 paires, partage faible 5 534. 116 tests verts.

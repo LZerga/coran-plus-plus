@@ -91,3 +91,17 @@ def test_tirage_48_exclut_les_paires_deja_jugees():
     assert all(x["porte"] in ("1", "2", "1+2") and float(x["degre"]) < 0.5 for x in c)
     h = VA.page(c, "t", "k48", "r.csv", "cle48.csv")
     assert "bloc de" not in h and "3 mots" not in h and "const N=40" in h
+
+
+def test_verdict_et_resultats_48():
+    g1, g2 = list(VA.GROUPES_48)
+    cle = ([{"num": str(i), "groupe": g1, "texte_a": "x", "refs_a": "1:1", "texte_b": "y", "refs_b": "2:2", "suites": "3"}
+            for i in range(1, 4)] +
+           [{"num": str(i), "groupe": g2, "texte_a": "x", "refs_a": "1:1", "texte_b": "y", "refs_b": "2:2", "suites": "2"}
+            for i in range(4, 7)])
+    rep = {1: ("oui", ""), 2: ("oui", ""), 3: ("non", ""), 4: ("non", ""), 5: ("non", ""), 6: ("oui", "")}
+    res = VA.mesurer_groupes(cle, rep, VA.GROUPES_48)
+    assert VA.verdict48(res)[0] is True                  # 2/3 et 1/3
+    assert "confirmé" in VA.page_resultats48(res, cle, rep)
+    rep[5] = ("oui", "")                                 # 2/3 pour le bloc court : pas moins de la moitié
+    assert VA.verdict48(VA.mesurer_groupes(cle, rep, VA.GROUPES_48))[0] is False
