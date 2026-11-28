@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from . import ajza as AJ
 from . import pairs as P
+from . import portes as PO
 
 TYPES = ("A1", "A2", "A3", "A4", "A5", "B", "C", "D")
 NOMS_TYPES = {"A1": "A1 un mot ou un bloc remplacé", "A2": "A2 la clôture change", "A3": "A3 ajout ou retrait",
@@ -58,13 +59,9 @@ def natures_de(contenu: list[str]) -> list[str]:
 
 
 def sous_type_a(f, la: int, lb: int) -> str:
-    noms = [z.split(" : ")[0] for z in f.contenu]
-    if any("O3" in n for n in noms):
-        return "A5"
-    if f.zones >= 2:
-        return "A4"
-    if all(set(op.strip() for op in n.split("+")) <= {"O1"} for n in noms):
-        return "A3"
+    st = PO.sous_type_court(f)
+    if st:
+        return st
     if f.pos_a and f.pos_b and max(f.pos_a) == la - 1 and max(f.pos_b) == lb - 1:
         return "A2"
     return "A1"

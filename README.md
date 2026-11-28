@@ -36,7 +36,7 @@ règles du projet.
 | 6 | Classes de substitution : chaque remplacement compté une fois par paire de textes, confirmé sur l'autre moitié (M-30 bis) | fait |
 | — | Typologie, أجزاء, cadres « x … y », arbres (M-33 à M-41) | fait (essais) |
 | — | Couverture, pourcentages sur le Coran entier, échelle des portes (bases, racines), porte courte (M-42 à M-46) | fait |
-| — | Validations à l'aveugle : vues de la porte (M-31), nouvelles portes (M-47), seuil de 3 mots (M-48 bis) | fait |
+| — | Validations à l'aveugle : vues de la porte (M-31), nouvelles portes (M-47), seuil de 3 mots (M-48 bis), vue « à vérifier » par sous-type (M-50) | fait |
 | — | La formule : un seul sens, page « Formules » ; vue « partage » scindée (M-48) | fait |
 | — | Pages lisibles : navigation par étages, accueil en carte, archives (M-51) | fait |
 | — | Deux logiques : أجزاء et ensembles des صيغ, deux moteurs, une fiche commune (M-49) | décidé, à coder |

@@ -16,7 +16,7 @@ ETAGES = [
          ("vue_formule_souple.html", "Partage", "paires qui partagent moins : formule partagée ou partage faible", True),
          ("vue_formule_partagee_souple.html", "Formule partagée", "les deux textes partagent un bloc d'au moins 3 mots", True),
          ("vue_partage_faible_souple.html", "Partage faible", "plus long bloc commun de moins de 3 mots", True),
-         ("vue_a_verifier_souple.html", "À vérifier", "paires des textes courts, trouvées seulement par la structure (porte 3)", True),
+         ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
          ("typologie_souple.html", "Typologie", "les paires rangées par type et par nature de changement", True),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),

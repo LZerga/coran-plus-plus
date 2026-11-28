@@ -2067,3 +2067,41 @@ question : « ces deux textes forment-ils une vraie متشابهة ? ». Le vers
 vues de paires (gardé dans les tables, marqué) ; entre les deux, il reste « à vérifier ». Si le témoin « variation »
 tombe sous 2 sur 3, rien n'est appliqué. Si un sous-type a au moins un tiers d'incertains, c'est noté : ses paires
 relèvent alors de la lecture par cases et ensembles (M-49) plus que d'un oui ou d'un non.
+
+**Résultats M-50 (2026-11-28)** : 70 réponses sur 70 (page `validation_m50_resultats.html`). Part de « oui » parmi les
+réponses tranchées, marge de Wilson à 95 % :
+
+| groupe | oui | non | incertain | part de oui | marge | part d'incertains | décision (règle fixée d'avance) |
+|---|---|---|---|---|---|---|---|
+| A4 plusieurs changements | 17 | 2 | 1 | 89 % | 69–97 % | 5 % | passe dans « variation » |
+| A5 un mot déplacé | 15 | 1 | 4 | 94 % | 72–99 % | 20 % | passe dans « variation » |
+| A3 ajout ou retrait | 5 | 2 | 13 | 71 % | 36–92 % | **65 %** | passe dans « variation » |
+| témoin variation | 10 | 0 | 0 | 100 % | 72–100 % | 0 % | repère (au-dessus de 2 sur 3 : la règle s'applique) |
+
+**Ce qui est appliqué** : paramètre `vues.porte3_variation: [A3, A4, A5]`. Une paire de la seule porte 3 dont le
+sous-type est dans la liste est rangée dans la vue « variation » ; sa fiche garde la marque « porte 3 ». Elle entre donc
+aussi dans les familles, le réseau, les cadres des règles et les classes (comme toute paire de la vue « variation »). Les
+autres paires de la porte 3 restent « à vérifier ». Le sous-type est lu dans le contenu de la paire, comme en M-33
+(`portes.sous_type_court`, repris par `typologie.sous_type_a`). Aucune paire n'est retirée des tables.
+**Ce qui reste incertain** : A3 passe sur 7 réponses tranchées seulement (marge basse 36 %), avec 13 incertains sur 20 :
+au-dessus du seuil d'un tiers d'incertains, c'est noté. Ces paires (un mot ou un bloc ajouté dans un texte court)
+relèvent de la lecture par cases et ensembles (M-49) plus que d'un oui ou d'un non. Question posée à l'auteur
+(A_TRANCHER) : garder A3 dans « variation », comme la règle le dit, ou la remettre « à vérifier ». A4 et A5 sont nets
+(marge basse au-dessus de 2 sur 3). Repère M-31 : 13 oui, 3 non, 14 incertains sur 30 pour la vue entière ; le découpage
+par sous-type montre que les incertains viennent surtout de A3 (et un peu de A5).
+
+**Constat au premier calcul après M-50 (2026-11-28)** : appliquées telles quelles, les 2 786 paires de la porte 3 passées
+dans « variation » construisaient aussi les familles. Le plus grand groupe passait de **807 à 1 727 textes** (733
+groupes au lieu de 807) : ces paires de textes courts collent les familles entre elles. Dans la vue « variation », le
+hasard (textes mélangés dans le Coran, M-16) produit en moyenne **1 935 paires sur 9 519 (20 %)**, contre 124 sur 6 733
+(2 %) avant : c'est le hasard déjà connu de la porte 3 (1 811 sur 2 787). Ce n'est pas un filtre (M-22) : vous avez
+jugé « oui » des paires que le hasard produit aussi ; mais la vue n'a plus la même netteté.
+**Défaut prudent appliqué en attendant** (même traitement que les ponts « bases » et « racines » en M-46) : paramètre
+`porte.familles_porte3: false`. Les paires de la porte 3 sont **dans la vue « variation »** (pages, comptes, couverture),
+avec la marque « porte 3 », mais **ne construisent pas les familles**. Leurs cadres restent dans les règles avec la
+source « à vérifier », comme avant (`portes.vue_a_part`). Familles, réseau, règles et catalogue sont donc ceux d'avant
+M-50. Question à l'auteur (A_TRANCHER) : les laisser construire les familles (`true`) ?
+**Vérifié au second calcul** : familles, réseau, règles, cadres courts, catalogue et surgénération sont identiques au calcul
+d'avant M-50. Seules les vues de paires changent. Segments souples : « variation » 6 733 → 9 519 paires (hasard 124 →
+1 935), « à vérifier » 2 787 → 1. Versets (même paramètre, les sous-types sont les mêmes) : « variation » 1 772 → 2 013
+(hasard 22 → 246), « à vérifier » 241 → 0 ; l'échantillon M-50 était tiré des segments souples seulement. 123 tests verts.

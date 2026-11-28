@@ -534,12 +534,36 @@ def vue_familles(fiches: list[Fiche], params: dict) -> list[Fiche]:
     « variation » sans les paires « bases » et « racines » (des ponts entre familles, montrés à part), sauf si
     `porte.familles_echelle` le demande."""
     v = vue(fiches, "variation", params)
+    if not params["porte"].get("familles_porte3"):                 # M-50 : la porte 3 reste un pont, montré à part
+        v = [f for f in v if f.porte != "3"]
     return v if params["porte"].get("familles_echelle") else [f for f in v if f.porte not in ("bases", "racines")]
 
 
+def vue_a_part(fiches: list[Fiche], params: dict) -> list[Fiche]:
+    """Les paires de la seule porte 3 qui ne construisent pas les familles : les cadres « à vérifier » des règles (M-24).
+    Avec `porte.familles_porte3` faux (M-50), ce sont toutes les paires de la porte 3, même celles de la vue « variation »."""
+    if params["porte"].get("familles_porte3"):
+        return vue(fiches, "a_verifier", params)
+    return [f for f in fiches if f.porte == "3"]
+
+
+def sous_type_court(f: Fiche) -> str:
+    """Sous-type d'une paire par son contenu (M-33) : A5 un mot déplacé, A4 plusieurs changements, A3 ajout ou retrait ;
+    « » sinon (A1, A2 : voir `typologie.sous_type_a`)."""
+    noms = [z.split(" : ")[0] for z in f.contenu]
+    if any("O3" in n for n in noms):
+        return "A5"
+    if f.zones >= 2:
+        return "A4"
+    if all(set(op.strip() for op in n.split("+")) <= {"O1"} for n in noms):
+        return "A3"
+    return ""
+
+
 def nom_vue(f: Fiche, params: dict) -> str:
-    if f.porte == "3":
-        return "a_verifier"
+    if f.porte == "3":     # M-50 : les sous-types validés à l'aveugle passent dans « variation » (la porte reste « 3 »)
+        ok = params["vues"].get("porte3_variation") or ()
+        return "variation" if sous_type_court(f) in ok else "a_verifier"
     if f.porte in ECHELLE:
         return "variation"
     return "variation" if f.degre >= params["vues"]["variation_degre_min"] else "formule"

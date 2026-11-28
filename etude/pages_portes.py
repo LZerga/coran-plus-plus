@@ -70,7 +70,9 @@ chacune — essai écarté : hasard 21,9 % (M-17).</li>
 <li><b>Porte 3</b> (M-20) : au plus {pp.get('porte3_zones_max', 2)} zones de toute taille (un mot déplacé compte pour une zone), le
 reste identique, au moins {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques. Elle évite de perdre de vraies
 متشابهات, mais pour les textes courts sa structure seule ne les distingue pas d'une coïncidence : ses paires forment la
-vue « à vérifier », séparée, avec le hasard de leur case.</li>
+vue « à vérifier », séparée, avec le hasard de leur case. <b>M-50</b> (validation à l'aveugle par sous-type) : les paires
+de type {', '.join(params['vues'].get('porte3_variation') or []) or 'aucun'} passent dans la vue « variation » (leur fiche
+garde la marque « porte 3 ») ; seules les autres restent « à vérifier ».</li>
 <li><b>L'échelle</b> (M-46, décision de l'auteur) : une paire qu'aucune porte par formes n'a fait entrer entre par la porte
 <b>« bases »</b> quand ses mots alignés identiques ou de même base (une lettre ou un pronom : <bdi class='ar'>غَفُور</bdi> /
 <bdi class='ar'>غَفُورا</bdi>) font au moins {100 * params['vues']['variation_degre_min']:.0f} % du plus long texte ; sinon par la porte
@@ -85,7 +87,7 @@ nombre de paires) : la matière pour l'étude des صيغ.</p>
 <p><b>{tot:,}</b> paires entrent (hasard {toth:.0f}, {_pc(toth, tot)}). Vue « variation d'un même texte » (au moins
 {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques) : <a href='vue_variation_{suf}.html'><b>{var:,}</b> paires</a>
 (hasard {varh:.0f}, {_pc(varh, var)}). Vue « partage » (moins de la moitié de mots identiques) : <a href='vue_formule_{suf}.html'>{frm:,} paires</a>
-(hasard {frmh:.0f}, {_pc(frmh, frm)}). Vue « à vérifier » (seulement la porte 3) : <a href='vue_a_verifier_{suf}.html'>{av:,}
+(hasard {frmh:.0f}, {_pc(frmh, frm)}). Vue « à vérifier » (porte 3, hors des sous-types passés par M-50) : <a href='vue_a_verifier_{suf}.html'>{av:,}
 paires</a> (hasard {avh:.0f}, {_pc(avh, av)}).</p>
 <p>Marques : <b>par des suites de mots surveillés seulement</b> {ps:,} paires
 (hasard {psh:.0f}) ; inclusions {sum(f.inclusion for f in fs):,}.</p>
@@ -142,12 +144,16 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
     titre = {"variation": "Vue « variation d'un même texte »", "formule": "Vue « partage »",
              "a_verifier": "Vue « variation à vérifier »"}[nom]
     s = 100 * params["vues"]["variation_degre_min"]
-    expl = (f"Paires des portes 1 et 2 dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage)."
+    p3 = ", ".join(params["vues"].get("porte3_variation") or [])
+    expl = (f"Paires des portes 1 et 2 dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage), "
+            f"les paires des portes « bases », « racines » et « courte » (M-46)"
+            + (f", et les paires de la seule porte 3 de type {p3} (M-50, marque « porte 3 »)." if p3 else ".")
             if nom == "variation" else
             "Paires qui n'entrent que par la porte 3 (M-20) : au plus deux zones, le reste identique, au moins la moitié des "
             "mots identiques. Pour les textes courts, le hasard en produit presque autant (voir la page de la porte) : "
             "chacune est une متشابهة possible, à confirmer par la répétition de son cadre (lot 3) ou par la lecture. "
             "Les résultats du lot 3 seront donnés avec et sans elles."
+            + (f" Depuis M-50, les paires de type {p3} sont passées dans la vue « variation » ; restent ici les autres." if p3 else "")
             if nom == "a_verifier" else
             f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules (page « Formules ») prises dans "
             f"des textes différents ; cette vue s'appelait « formule » avant M-48. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "

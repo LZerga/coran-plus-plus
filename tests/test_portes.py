@@ -147,3 +147,25 @@ def test_echelle_en_variation(portes):
     for f in portes.fiches:
         if f.porte in ("bases", "racines", "courte"):
             assert PO.nom_vue(f, PARAMS) == "variation"
+
+
+def test_m50_porte3_par_sous_type():
+    """M-50 : les sous-types de la seule porte 3 nommés dans `vues.porte3_variation` passent dans « variation »."""
+    from types import SimpleNamespace as S
+    p = {**PARAMS, "vues": {**PARAMS["vues"], "porte3_variation": ["A3", "A4", "A5"]}}
+    a5 = S(porte="3", contenu=["O3 : x"], zones=1, degre=0.6)
+    a4 = S(porte="3", contenu=["O2 : x", "O1 : y"], zones=2, degre=0.6)
+    a3 = S(porte="3", contenu=["O1 : x"], zones=1, degre=0.6)
+    a1 = S(porte="3", contenu=["O2 : x"], zones=1, degre=0.6)
+    assert [PO.sous_type_court(f) for f in (a5, a4, a3, a1)] == ["A5", "A4", "A3", ""]
+    assert [PO.nom_vue(f, p) for f in (a5, a4, a3, a1)] == ["variation"] * 3 + ["a_verifier"]
+    vide = {**PARAMS, "vues": {**PARAMS["vues"], "porte3_variation": []}}
+    assert all(PO.nom_vue(f, vide) == "a_verifier" for f in (a5, a4, a3, a1))
+
+
+def test_m50_porte3_ne_construit_pas_les_familles(portes):
+    """M-50 : par défaut, les paires de la porte 3 sont dans « variation » mais restent des ponts (hors des familles)."""
+    fam, part = PO.vue_familles(portes.fiches, PARAMS), PO.vue_a_part(portes.fiches, PARAMS)
+    assert not PARAMS["porte"]["familles_porte3"]
+    assert all(f.porte != "3" for f in fam) and part and all(f.porte == "3" for f in part)
+    assert {id(f) for f in part} == {id(f) for f in portes.fiches if f.porte == "3"}
