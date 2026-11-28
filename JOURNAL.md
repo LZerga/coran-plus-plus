@@ -2039,3 +2039,15 @@ sur 3 passe dans la vue « variation » ; sous 1 sur 2, il sort des vues de pair
 deux, il reste « à vérifier ». Si les incertains restent nombreux, ces paires relèvent de la lecture par cases et
 ensembles (M-49) plus que d'un oui ou non.
 Comptes après la scission (segments souples) : formule partagée 14 389 paires, partage faible 5 534. 116 tests verts.
+
+### M-51 — Des pages lisibles : navigation par étages, accueil en carte, archives (2026-11-28)
+**Choix de l'auteur** : « Pages lisibles » (remaniement 7, en premier). Présentation seulement : aucun calcul ne change,
+aucune donnée n'est retirée.
+- **Navigation par étages** : une ligne d'étages (les paires ; les suites fixes ; familles et réseau ; les règles ; les
+  arbres ; validations ; archives), puis les pages de l'étage où l'on est, la page courante marquée, et un fil
+  « étage › page — à quoi elle sert ». Les pages qui existent aussi en versets ont un lien pour passer de l'un à l'autre.
+- **Accueil en carte** : chaque étage dit en une phrase ce qu'il montre, avec ses chiffres principaux et ses pages, dans
+  l'ordre de lecture. L'ancien accueil (chiffres du premier recensement, lots 1 et 2) devient la page
+  « Tous les chiffres » (`chiffres.html`), aux archives.
+- **Archives** : l'ancien recensement, les pages datées des premiers essais, les chiffres détaillés : gardés, hors du
+  chemin de lecture.

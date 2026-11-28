@@ -141,10 +141,9 @@ def ajouter_scripts(dossier) -> int:
     return n
 
 
-NAV = ("<nav><a href='index.html'>Accueil</a><a href='validations.html'>Validations</a><a href='portes_souple.html'>Porte</a>"
-       "<a href='vue_variation_souple.html'>Variations</a><a href='vue_formule_souple.html'>Partage</a><a href='formules_souple.html'>Formules</a><a href='vue_a_verifier_souple.html'>À vérifier</a><a href='reseau_souple.html'>Réseau</a><a href='regles_souple.html'>Règles</a><a href='cadres_courts_souple.html'>Cadres courts</a><a href='catalogue_souple.html'>Catalogue</a><a href='surgeneration_souple.html'>Surgénération</a><a href='classes_souple.html'>Classes</a><a href='ajza_souple.html'>أجزاء</a><a href='typologie_souple.html'>Typologie</a><a href='mots_souple.html'>Mots</a><a href='arbres_souple.html'>Arbres</a><a href='lecture_arbres_souple.html'>Lecture d'arbres</a><a href='couverture.html'>Couverture</a><a href='portes_elargies.html'>Portes élargies</a>"
-       "<a href='paires_souple.html'>Ancien recensement</a><a href='repetitions.html'>Répétitions</a>"
-       "<a href='groupes_souple.html'>Groupes</a><a href='cadres_souple.html'>Cadres</a></nav>")
+from .plan import nav as _nav  # noqa: E402  (M-51 : navigation par étages)
+
+NAV = _nav()
 
 
 def refaire_nav(dossier) -> int:
@@ -153,7 +152,8 @@ def refaire_nav(dossier) -> int:
     n = 0
     for f in dossier.glob("*.html"):
         s = f.read_text(encoding="utf-8")
-        t = re.sub(r"<nav><a href='index.html'>Accueil</a>.*?</nav>", lambda m: NAV, s, count=1, flags=re.S)
+        t = re.sub(r"<nav(?: class='nav')?>(?:<style>|<a href='index.html'>Accueil</a>).*?</nav>", lambda m: NAV, s,
+                   count=1, flags=re.S)
         if t != s:
             f.write_text(t, encoding="utf-8")
             n += 1
@@ -311,7 +311,8 @@ def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict, lot2: str
                         ("total", [rv["paires_versets"], rv["paires_segments"]], "var(--grey)")],
                        "Segment souple et verset : qui voit quoi ?")
     corps = f"""
-<h1>Étude des المتشابهات — lots 1 et 2</h1>
+<h1>Tous les chiffres — le premier recensement et les résumés de chaque calcul</h1>
+<p class='small'>Ancien accueil, gardé aux archives (M-51). Le chemin de lecture part de <a href='index.html'>l'accueil</a>.</p>
 <h2>Lot 1 : le recensement</h2>
 <p>Toutes les paires de textes presque identiques dans tout le Coran : 1 ou 2 opérations, sans forme de
 référence, toutes racines (M-01 à M-04). Calcul du {E(journal['date'])}, code {E(journal['code'])},
@@ -340,4 +341,4 @@ ailleurs. Le segment voit beaucoup plus de variations que le verset.</p>{graph_r
 <p class='small'>Tables : <code>tables/</code> (CSV). Journal du calcul : <code>journal_calcul.json</code>.
 Statut des chiffres de cette page : ملاحظ (observé). Les règles et leurs tests viennent au lot 3.</p>
 <script type='application/json' id='journal'>{E(json.dumps(journal, ensure_ascii=False))}</script>"""
-    return page("Étude des المتشابهات", corps)
+    return page("Tous les chiffres", corps)

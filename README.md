@@ -34,9 +34,19 @@ règles du projet.
 | 5 | Catalogue, changements liés et indépendants, invariants (M-28) ; tradition et validation humaine selon l'auteur | fait (sans la tradition) |
 | 7 | Surgénération et prédiction à l'aveugle : règles apprises sur A, vérifiées sur B (M-29) | fait |
 | 6 | Classes de substitution : chaque remplacement compté une fois par paire de textes, confirmé sur l'autre moitié (M-30 bis) | fait |
+| — | Typologie, أجزاء, cadres « x … y », arbres (M-33 à M-41) | fait (essais) |
+| — | Couverture, pourcentages sur le Coran entier, échelle des portes (bases, racines), porte courte (M-42 à M-46) | fait |
+| — | Validations à l'aveugle : vues de la porte (M-31), nouvelles portes (M-47), seuil de 3 mots (M-48 bis) | fait |
+| — | La formule : un seul sens, page « Formules » ; vue « partage » scindée (M-48) | fait |
+| — | Pages lisibles : navigation par étages, accueil en carte, archives (M-51) | fait |
+| — | Deux logiques : أجزاء et ensembles des صيغ, deux moteurs, une fiche commune (M-49) | décidé, à coder |
 
-## Recalculer et voir les pages
-Double-clic sur `lancer.bat`, ou :
+## Voir les pages
+Double-clic sur `ouvrir_pages.bat` : les pages s'ouvrent dans le navigateur, sans recalcul, à partir de l'accueil
+(la carte des étages). La petite fenêtre « serveur » enregistre les réponses aux validations à l'aveugle.
+
+## Recalculer
+Double-clic sur `lancer.bat` (environ 20 minutes), ou :
 ```bash
 ../.venv/Scripts/python.exe -m etude --ouvrir
 ```
