@@ -115,25 +115,39 @@ button{{font-size:15px;padding:5px 12px}}
 </style></head><body>
 <h1>{E(titre)}</h1>
 <p>Pour chaque paire, une seule question : <b>ces deux textes forment-ils une vraie متشابهة ?</b> Répondez oui, non ou
-incertain ; un commentaire est possible. La page ne dit pas comment l'outil a classé la paire. Vos réponses restent dans
-ce navigateur (vous pouvez fermer la page et revenir). À la fin, cliquez sur « Télécharger mes réponses » et donnez le
-fichier à Claude Code. N'ouvrez pas <code>{E(cle_fichier)}</code> avant d'avoir fini.</p>
-<div class='barre'><span id='cnt'></span><button id='dl'>Télécharger mes réponses</button></div>
+incertain ; un commentaire est possible. La page ne dit pas comment l'outil a classé la paire. N'ouvrez pas
+<code>{E(cle_fichier)}</code> avant d'avoir fini.</p>
+<p>Ouverte depuis Claude Code (adresse <code>http://127.0.0.1:8765/…</code>), la page <b>enregistre chaque réponse
+aussitôt dans le projet</b> : rien à télécharger, dites seulement à Claude Code que vous avez fini. Ouverte comme simple
+fichier, elle garde les réponses dans ce navigateur ; à la fin, « Copier mes réponses » puis collez le texte dans la
+conversation (ou « Télécharger »).</p>
+<div class='barre'><span id='cnt'></span><span id='etat_srv'></span><button id='cp'>Copier mes réponses</button><button id='dl'>Télécharger</button></div>
+<textarea id='zone' readonly style='display:none;width:100%;height:160px;font-size:12px'></textarea>
 {items}
 <script>
-const CLE='{stockage}';const N={len(choix)};
+const CLE='{stockage}';const N={len(choix)};const SRV=location.protocol.startsWith('http');
 let etat={{}};try{{etat=JSON.parse(localStorage.getItem(CLE)||'{{}}')}}catch(e){{}}
+const texte=()=>{{const lignes=['num,reponse,commentaire'];for(let i=1;i<=N;i++){{const r=etat[i]||{{}};
+ lignes.push(i+','+(r.v||'')+',"'+(r.c||'').replace(/"/g,'""')+'"')}}return lignes.join('\\n')}};
+const sauver=()=>{{try{{localStorage.setItem(CLE,JSON.stringify(etat))}}catch(e){{}}
+ if(SRV)fetch('/reponses/'+CLE,{{method:'POST',body:JSON.stringify({{n:N,etat}})}})
+  .then(r=>{{etat_srv.textContent=r.ok?' — enregistré dans le projet':' — ÉCHEC de l\\'enregistrement'}})
+  .catch(()=>{{etat_srv.textContent=' — ÉCHEC de l\\'enregistrement'}})}};
 const maj=()=>{{let n=0;for(const it of document.querySelectorAll('.item')){{const k=it.dataset.n;const r=etat[k]||{{}};
  if(r.v){{n++;it.classList.add('fait')}}else it.classList.remove('fait')}}cnt.textContent=n+' / '+N+' réponses';}};
-for(const it of document.querySelectorAll('.item')){{const k=it.dataset.n;const r=etat[k]||{{}};
- for(const x of it.querySelectorAll('input[type=radio]')){{if(r.v===x.value)x.checked=true;
-  x.onchange=()=>{{etat[k]={{...(etat[k]||{{}}),v:x.value}};try{{localStorage.setItem(CLE,JSON.stringify(etat))}}catch(e){{}};maj()}}}}
- const c=it.querySelector('.com');c.value=r.c||'';c.oninput=()=>{{etat[k]={{...(etat[k]||{{}}),c:c.value}};try{{localStorage.setItem(CLE,JSON.stringify(etat))}}catch(e){{}}}}}}
-dl.onclick=()=>{{const lignes=['num,reponse,commentaire'];for(let i=1;i<=N;i++){{const r=etat[i]||{{}};
- lignes.push(i+','+(r.v||'')+',"'+(r.c||'').replace(/"/g,'""')+'"')}}
- const b=new Blob(['\\ufeff'+lignes.join('\\n')],{{type:'text/csv'}});const a=document.createElement('a');
+const remplir=()=>{{for(const it of document.querySelectorAll('.item')){{const k=it.dataset.n;const r=etat[k]||{{}};
+ for(const x of it.querySelectorAll('input[type=radio]')){{x.checked=(r.v===x.value);
+  x.onchange=()=>{{etat[k]={{...(etat[k]||{{}}),v:x.value}};sauver();maj()}}}}
+ const c=it.querySelector('.com');c.value=r.c||'';c.oninput=()=>{{etat[k]={{...(etat[k]||{{}}),c:c.value}};sauver()}}}}maj()}};
+cp.onclick=()=>{{zone.style.display='block';zone.value=texte();zone.select();
+ try{{navigator.clipboard.writeText(zone.value).then(()=>{{cp.textContent='Copié ✓'}},()=>{{}})}}catch(e){{}}}};
+dl.onclick=()=>{{const b=new Blob(['\\ufeff'+texte()],{{type:'text/csv'}});const a=document.createElement('a');
  a.href=URL.createObjectURL(b);a.download='{fichier}';a.click();}};
-maj();
+remplir();
+if(SRV)fetch('/reponses/'+CLE).then(r=>r.ok?r.json():{{}}).then(s=>{{let ajout=false;
+ for(const k in s){{if(!(etat[k]&&etat[k].v)&&s[k]){{etat[k]={{...s[k],...(etat[k]||{{}})}};ajout=true}}}}
+ if(ajout){{try{{localStorage.setItem(CLE,JSON.stringify(etat))}}catch(e){{}};remplir()}}
+ etat_srv.textContent=' — enregistrement dans le projet actif'}}).catch(()=>{{etat_srv.textContent=' — serveur absent : réponses gardées dans ce navigateur seulement'}});
 </script>{scripts}</body></html>"""
 
 

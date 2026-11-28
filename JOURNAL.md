@@ -1911,3 +1911,9 @@ d'incertains. **Règle fixée avant le tirage** : une porte reste dans la vue «
 ses réponses tranchées sont « oui » ; sinon ses paires passent dans la vue « à vérifier » (gardées, marquées, hors des
 familles et des règles). Les témoins servent de repère : si la vue « variation » par formes tombe elle-même sous 2 sur
 3, la règle n'est pas appliquée et on en parle d'abord.
+**Incident (2026-11-28)** : le bouton « Télécharger » ne produit pas de fichier dans le navigateur de l'application, et la
+mémoire de ce navigateur était vide quand on a voulu relire les réponses : réponses perdues. Correction : un petit serveur
+(etude/serveur.py, 127.0.0.1 seulement) sert les pages et reçoit chaque réponse dès qu'elle est donnée ; il l'écrit dans
+sorties/tables/validation_m47_reponses.csv (et .json), et la page la relit à l'ouverture. Ouverte comme simple
+fichier, la page garde l'ancien fonctionnement, plus un bouton « Copier mes réponses » (texte à coller dans la
+conversation). La page a été réécrite avec le même tirage (clé identique, vérifiée par empreinte).
