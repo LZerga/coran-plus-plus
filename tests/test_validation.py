@@ -77,3 +77,17 @@ def test_resultats_47():
     assert "2 porte(s) sur 3" in h and "passe dans « à vérifier »" in h and h.count("<svg") == 2
     rep[4] = ("non", "")       # le témoin « variation » tombe : la règle n'est pas appliquée
     assert "la règle n&#x27;est pas appliquée" in VA.page_resultats47(VA.mesurer_groupes(cle, rep), cle, rep)
+
+
+# ---------------------------------------------------------------- M-48 (fixés avant le tirage)
+
+def test_tirage_48_exclut_les_paires_deja_jugees():
+    fs = _fiches47()
+    deja = {("a3", "b3"), ("b8", "a8")}
+    c = VA.tirer_groupes(fs, VA.GROUPES_48, VA.GRAINE_48, deja)
+    assert len(c) == 40 and not {(x["texte_a"], x["texte_b"]) for x in c} & {("a3", "b3"), ("a8", "b8")}
+    for g, (crit, n) in VA.GROUPES_48.items():
+        assert sum(x["groupe"] == g for x in c) == n and all(crit(x) for x in c if x["groupe"] == g)
+    assert all(x["porte"] in ("1", "2", "1+2") and float(x["degre"]) < 0.5 for x in c)
+    h = VA.page(c, "t", "k48", "r.csv", "cle48.csv")
+    assert "bloc de" not in h and "3 mots" not in h and "const N=40" in h

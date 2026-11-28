@@ -4,6 +4,8 @@
     ../.venv/Scripts/python.exe -m etude.validation lire FICHIER   # lit les réponses, écrit la page des résultats
     ../.venv/Scripts/python.exe -m etude.validation tirer47        # M-47 : les nouvelles portes (80 paires)
     ../.venv/Scripts/python.exe -m etude.validation lire47 FICHIER
+    ../.venv/Scripts/python.exe -m etude.validation tirer48        # M-48 : le seuil de 3 mots de la formule (40 paires)
+    ../.venv/Scripts/python.exe -m etude.validation lire48 [FICHIER]
 
 Le tirage part de `sorties/tables/fiches_souple.csv` (lot 1 bis). La page ne dit pas de quelle vue vient une paire ;
 la clé est dans `sorties/tables/validation_cle.csv`, à ne pas ouvrir avant d'avoir répondu.
@@ -63,11 +65,24 @@ GROUPES_47 = {      # groupe -> (critère sur une ligne de fiches_souple.csv, no
 }
 
 
-def tirer_groupes(fiches: list[dict], groupes: dict = GROUPES_47, graine: int = GRAINE_47) -> list[dict]:
+# M-48 (point 5 de M-43, M-32) : le seuil de 3 mots qui sépare « partage d'une formule » et « partage faible »
+GRAINE_48 = 20261128
+_PARTAGE = lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) < 0.5  # noqa: E731
+GROUPES_48 = {
+    "bloc de 3 mots ou plus": (lambda f: _PARTAGE(f) and _bloc(f) >= 3, 20),
+    "bloc de moins de 3 mots": (lambda f: _PARTAGE(f) and _bloc(f) < 3, 20),
+}
+
+
+def tirer_groupes(fiches: list[dict], groupes: dict = GROUPES_47, graine: int = GRAINE_47,
+                  exclure: set | None = None) -> list[dict]:
+    """`exclure` : couples (texte_a, texte_b) déjà jugés dans un échantillon précédent."""
     rng = random.Random(graine)
+    exclure = exclure or set()
     choix = []
     for g, (crit, n) in groupes.items():
-        for f in rng.sample([f for f in fiches if crit(f)], n):
+        for f in rng.sample([f for f in fiches if crit(f) and (f["texte_a"], f["texte_b"]) not in exclure
+                             and (f["texte_b"], f["texte_a"]) not in exclure], n):
             choix.append({**f, "groupe": g})
     rng.shuffle(choix)
     for i, c in enumerate(choix, 1):
@@ -365,6 +380,28 @@ def main(argv: list[str]) -> None:
             for c in sorted(choix, key=lambda c: c["num"]):
                 w.writerow({k: c.get(k, "") for k in w.fieldnames})
         print("écrit :", SORTIES / "validation_m47.html")
+    elif argv[:1] == ["tirer48"]:
+        from .pages import SCRIPTS
+        deja = {(c["texte_a"], c["texte_b"]) for nom in ("validation_cle.csv", "validation_m47_cle.csv")
+                for c in _lire_csv(tables / nom)}
+        choix = tirer_groupes(_lire_csv(tables / "fiches_souple.csv"), GROUPES_48, GRAINE_48, deja)
+        (SORTIES / "validation_m48.html").write_text(
+            page(choix, "Validation à l'aveugle — 40 paires (M-48)", "validation_m48", "validation_m48_reponses.csv",
+                 "validation_m48_cle.csv", SCRIPTS), encoding="utf-8")
+        with open(tables / "validation_m48_cle.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["num", "groupe", "porte", "texte_a", "refs_a", "texte_b", "refs_b", "degre",
+                                              "suites", "zones", "composition"])
+            w.writeheader()
+            for c in sorted(choix, key=lambda c: c["num"]):
+                w.writerow({k: c.get(k, "") for k in w.fieldnames})
+        print("écrit :", SORTIES / "validation_m48.html")
+    elif argv[:1] == ["lire48"]:
+        cle = _lire_csv(tables / "validation_m48_cle.csv")
+        src = argv[1] if len(argv) == 2 else tables / "validation_m48_reponses.csv"
+        rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(src)}
+        res = mesurer_groupes(cle, rep_, GROUPES_48)
+        (tables / "validation_m48_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
     elif argv[:1] == ["lire47"] and len(argv) == 2:
         cle = _lire_csv(tables / "validation_m47_cle.csv")
         rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(argv[1])}

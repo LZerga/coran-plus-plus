@@ -72,7 +72,7 @@ def page(out: dict) -> str:
                     f"<td class='n'>{_pc(c['cases'].get(c_, 0), c['cases_total'])}</td>"
                     f"<td class='n'>{c['mots'].get(c_, 0):,}</td><td class='n'>{_pc(c['mots'].get(c_, 0), c['mots_total'])}</td>"
                     f"<td class='n'>{c['versets'].get(c_, 0):,}</td><td class='n'>{_pc(c['versets'].get(c_, 0), c['versets_total'])}</td></tr>")
-    vues = "".join(f"<li>vue « {E(v)} » : {s['cases'].get('vue ' + v, 0):,} cases ({_pc(s['cases'].get('vue ' + v, 0), s['cases_total'])})</li>"
+    vues = "".join(f"<li>vue « {E({'formule': 'partage'}.get(v, v))} » : {s['cases'].get('vue ' + v, 0):,} cases ({_pc(s['cases'].get('vue ' + v, 0), s['cases_total'])})</li>"
                    for v in ("variation", "formule", "a_verifier"))
     b, c, sv, r = so["bases"], so["coupure"], so["surveilles"], so["racines"]
     corps = f"""
@@ -124,7 +124,7 @@ hors de toute suite commune. Celles qui ont le plus de formes communes :</p>
 segments en paire (dont {c['dont_variation']:,} de la vue « variation ») : la ressemblance passe par-dessus une pause, ou
 se dilue quand le verset est coupé. Les {c['dont_variation']:,} de la vue « variation » :</p>
 {_exemples(c['exemples_variation'], 'mots identiques / plus long')}
-<details><summary class='small'>Les autres (vue « formule » ou « à vérifier »), les plus proches</summary>
+<details><summary class='small'>Les autres (vue « partage » ou « à vérifier »), les plus proches</summary>
 {_exemples(c['exemples'], 'mots identiques / plus long')}</details>
 <p class='small'>Données : <code>tables/couverture.json</code> (calcul : <code>python -m etude.calcul_couverture</code>).</p>"""
     return _page("Couverture du Coran", corps)

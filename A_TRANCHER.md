@@ -3,19 +3,21 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-28.
 
-## À trancher (6)
+## À trancher (7)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-43 | La formule (journal M-43) : un seul sens (une suite fixe qui revient : entière ou partagée), au moins 3 mots (2 mots ancrés = formule courte, marquée), la vue « formule » renommée « partage », une page « Formules » avec une fiche par formule, puis le second échantillon à l'aveugle ? | rien n'est changé |
+| M-48 bis | **À juger** : la page `http://127.0.0.1:8765/validation_m48.html` (40 paires à l'aveugle, même question : « ces deux textes forment-ils une vraie متشابهة ? »). Chaque réponse est enregistrée dans le projet ; dites seulement « fini ». Elle confirme ou non le seuil de 3 mots de la formule (M-32). | la vue « partage » n'est pas scindée |
+| M-49 | Deux logiques (votre remarque) : lire chaque متشابهة en deux couches, la partie fixe (formule, جزء, cadre : identique / différent) et chaque case qui varie avec l'ensemble où elle puise (les صيغ d'une racine : substitution dans le même ensemble = تشابه, vers un autre = اختلاف), avec une page « cases » ? | rien n'est codé |
+| M-48 | Formules et واو : 591 formules finissent par la واو seule (ex. `ٱلَّذِين ءَامَنُوا و`), 1 458 commencent par elle (effet de D-02). Couper une formule avant sa واو finale ? | gardées telles quelles |
 | M-40 bis | Surgénération (étape 7), seule à garder les moitiés : l'abandonner, ou deviner une sourate à la fois en apprenant sur les autres ? | inchangée (moitiés) |
 | M-39 / M-41 | Arbres : après l'essai de lecture de trois arbres (page `lecture_arbres_souple.html`), en faire la colonne vertébrale du moteur (un arbre construit à la demande, lu avec la méthode en 9 étapes, plus la jointure et la lecture par lettre) ? Votre jugement : la lecture vous a-t-elle appris quelque chose ? | pages exploratoires seulement |
 | M-33 | Typologie des متشابهات (journal M-33) : corriger la liste proposée (8 types de structure, 5 natures de changement), puis ranger des paires par type sur une page, à l'aveugle ? | rien |
-| M-32 | Validation : la vue « variation » est validée (40 paires, 0 non) ; la vue « formule » contient 2 متشابهات sur 3 à vos yeux, surtout quand les deux textes partagent un bloc d'au moins 3 mots (13 oui sur 14). Séparer la vue « formule » en « formule partagée » (bloc ≥ 3 mots) et « partage faible », puis confirmer sur un second échantillon à l'aveugle de 40 paires ? | rien ne change |
 | M-30 (2) | Comparer les classes de substitution (faites à partir du texte seul) avec les étiquettes du corpus (nom, verbe, adjectif…), comme une information à côté, sans les faire entrer dans l'analyse (règle 4) ? | non |
 
 ## Décidé, reste à coder
-- **Remaniements en attente (2026-11-24)**, à traiter dans l'ordre que vous choisirez : (1) la formule (deux sens ; vue « formule » à scinder, M-32) ; (2) unifier cadres et أجزاء (une seule liste, l'arbre du dégradé) ; (3) l'analyse propre au جزء (avant, après, place, clôture : la méthode de lecture M-41) ; (4) les cadres C passés par les règles ; (5) « à vérifier » : second échantillon par sous-type ; (6) la typologie M-33 ; (7) la présentation des pages (matrices, navigation par étages).
+- **Remaniements en attente (2026-11-24)**, à traiter dans l'ordre que vous choisirez : (1) la formule : faite (M-48), reste le second échantillon ; (2) unifier cadres et أجزاء (une seule liste, l'arbre du dégradé) ; (3) l'analyse propre au جزء (avant, après, place, clôture : la méthode de lecture M-41) ; (4) les cadres C passés par les règles ; (5) « à vérifier » : second échantillon par sous-type ; (6) la typologie M-33 ; (7) la présentation des pages (matrices, navigation par étages).
+- **M-48 fait (2026-11-28)** : la formule a un seul sens (M-43) : une suite fixe de mots identiques qui revient, d'au moins 3 mots (5 556), ou de 2 mots dont un non surveillé (formule courte, 4 170). Page `formules_souple.html` (une fiche par formule : place, fin de verset, avant, après, dégradé, versets). La vue « formule » s'appelle « partage ».
 - **M-47 fait (2026-11-28)** : validation à l'aveugle des nouvelles portes. « oui » parmi les réponses tranchées : bases 15 sur 16, racines 13 sur 16, courte 19 sur 19 ; témoins : variation 9 sur 9, partage faible 3 sur 8. Les trois portes restent dans la vue « variation » (règle fixée d'avance : 2 sur 3). Page `sorties/validation_m47_resultats.html`.
 - **M-46 fait (2026-11-27)** : l'échelle des portes (formes → bases → racines), M-03 assouplie (porte « courte »), la composition de chaque paire ; table `tachabuh_souple.csv` des couples de formes (matière pour l'étude des صيغ).
 - **M-44 fait (2026-11-24)** : les règles et le catalogue se lisent en pourcentages (plus de « toujours », « parfois ») ; colonne « b dans tout le Coran ».

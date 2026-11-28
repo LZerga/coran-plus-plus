@@ -38,6 +38,9 @@ ajza:                         # cadres « x … y » (M-34)
   trou_min: 1                 # mots entre x et y, dans chaque occurrence : de 1 à 3 (décision de l'auteur, 2026-11-22 ;
   trou_max: 3                 #   on élargira peut-être si l'analyse se précise)
 
+formules:                     # M-43, M-48 : une suite fixe de mots identiques qui revient
+  mots_min: 3                 # au moins 3 mots ; 2 mots dont un non surveillé = formule courte (marquée)
+
 regles:                       # lot 3, première partie (M-21 à M-23)
   moitie_graine: 20261113     # 114 sourates tirées en deux moitiés de 57 : A cherche, B confirme
   permutations: 999           # contrôle : remplissages échangés entre les lignes du cadre (et dans la sourate)

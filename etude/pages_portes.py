@@ -84,7 +84,7 @@ les mots alignés non identiques sont réunis dans <code>tables/tachabuh_{suf}.c
 nombre de paires) : la matière pour l'étude des صيغ.</p>
 <p><b>{tot:,}</b> paires entrent (hasard {toth:.0f}, {_pc(toth, tot)}). Vue « variation d'un même texte » (au moins
 {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques) : <a href='vue_variation_{suf}.html'><b>{var:,}</b> paires</a>
-(hasard {varh:.0f}, {_pc(varh, var)}). Vue « formule partagée » : <a href='vue_formule_{suf}.html'>{frm:,} paires</a>
+(hasard {varh:.0f}, {_pc(varh, var)}). Vue « partage » (moins de la moitié de mots identiques) : <a href='vue_formule_{suf}.html'>{frm:,} paires</a>
 (hasard {frmh:.0f}, {_pc(frmh, frm)}). Vue « à vérifier » (seulement la porte 3) : <a href='vue_a_verifier_{suf}.html'>{av:,}
 paires</a> (hasard {avh:.0f}, {_pc(avh, av)}).</p>
 <p>Marques : <b>par des suites de mots surveillés seulement</b> {ps:,} paires
@@ -99,7 +99,7 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
     total = len(fs)
     if nom == "formule":
         fs = fs[:LIMITE_FORMULES]
-    titre = {"variation": "Vue « variation d'un même texte »", "formule": "Vue « formule partagée »",
+    titre = {"variation": "Vue « variation d'un même texte »", "formule": "Vue « partage »",
              "a_verifier": "Vue « variation à vérifier »"}[nom]
     s = 100 * params["vues"]["variation_degre_min"]
     expl = (f"Paires des portes 1 et 2 dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage)."
@@ -109,8 +109,8 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
             "chacune est une متشابهة possible, à confirmer par la répétition de son cadre (lot 3) ou par la lecture. "
             "Les résultats du lot 3 seront donnés avec et sans elles."
             if nom == "a_verifier" else
-            f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules prises dans "
-            f"des textes différents. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "
+            f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules (page « Formules ») prises dans "
+            f"des textes différents ; cette vue s'appelait « formule » avant M-48. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "
             f"tableau complet est dans <code>tables/fiches_{r.decoupage}.csv</code>.")
     return _page_liste(r, fs, titre, expl)
 
@@ -177,4 +177,4 @@ Aucune paire n'est rejetée après la porte : chacune a sa fiche, et les vues so
 les paires de la seule porte 3 (M-20). Les groupes, les cadres et le réseau (lot 2 bis) sont construits sur la vue
 « variation ».</p>
 <div class='wrap'><table><tr><th>découpage</th><th>paires (fiches)</th><th>hasard</th><th>vue « variation »</th><th>hasard</th>
-<th>vue « formule »</th><th>vue « à vérifier »</th><th>hasard</th><th>par suites surveillées</th><th></th></tr>{rows}</table></div>"""
+<th>vue « partage »</th><th>vue « à vérifier »</th><th>hasard</th><th>par suites surveillées</th><th></th></tr>{rows}</table></div>"""

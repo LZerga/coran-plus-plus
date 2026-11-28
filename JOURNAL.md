@@ -1937,3 +1937,67 @@ pas des « oui » donnés à tout. La porte « racines » est la moins nette (3 
 avec 20 paires par porte, la règle garde une porte, elle ne la mesure pas au pourcent près.
 Page : sorties/validation_m47_resultats.html (deux graphiques ; liste des paires jugées « non » ou « incertain »,
 avec leur origine et leur composition).
+
+### M-48 — La formule : mise en œuvre de M-43 (2026-11-28, protocole écrit avant le calcul)
+**Décision de l'auteur** : « oui tu procèdes pour la formule M-43 ».
+**Définition (un seul sens)** : une **formule** est un جزء fermé (M-34 : suite de mots identiques présente dans au moins
+2 textes, gardée si elle n'est pas toujours prolongée de la même façon) d'**au moins 3 mots**. Un جزء fermé de **2 mots**
+dont au moins un mot n'est pas surveillé (M-16) est une **formule courte**, gardée et marquée. Les أجزاء de 2 mots faits
+seulement de mots surveillés et les mots seuls ne sont pas des formules. Découpage : segments souples.
+**Pour chaque occurrence** (un texte qui porte la formule) : la **place** dans le segment : *tout le segment*, *début*,
+*fin* ou *milieu* ; *fin de verset* quand la formule finit le segment et que le segment ferme son verset. Une formule est
+**entière** dans un texte qu'elle remplit tout entier (la répétition), **partagée** dans les autres.
+**Fiche de chaque formule** : nombre de textes, d'occurrences, de sourates ; places ; part en fin de verset ; le
+**dégradé** (formules plus longues qui la contiennent, plus courtes qu'elle contient, avec leurs comptes) ; ce qui vient
+**avant** et **après** (les mots voisins et leur nombre de sortes, la variété de Harris de M-41) ; les références.
+**Sorties** : 	ables/formules_souple.csv (toutes) ; page ormules_souple.html (graphiques : longueur, nombre de
+sourates, place ; les fiches des formules les plus répandues ; une recherche). Sur les pages, la vue « formule »
+(paires de moins de la moitié de mots identiques) est **renommée « partage »**, pour que le mot « formule » n'ait plus
+que ce sens. Le type B de la typologie (« formule partagée ») garde son nom : il désigne une paire qui partage une formule.
+**Pas de test au hasard** : c'est un inventaire (M-22) ; description seulement (règle 5).
+**Ensuite** (point 5 de M-43) : le second échantillon à l'aveugle de M-32, pour confirmer le seuil de 3 mots.
+
+**Résultats M-48 (2026-11-28)** (segments souples) : **5 556 formules** de 3 mots ou plus (5 157 أجزاء fermés + 399
+répétitions jamais prises dans un texte plus long), dont 4 901 dans au moins deux sourates ; 4 825 ne font jamais tout
+un segment ; **4 170 formules courtes**. Par longueur : 3 mots 2 731, 4 mots 1 304, 5–6 : 1 015, 7–10 : 432, 11 et plus
+74. Place, par occurrence : milieu 9 981, début 5 115, fin 3 933, tout le segment 1 593 ; sur les 5 526 occurrences
+qui finissent leur segment, 3 370 finissent aussi le verset. Versets pris comme textes : 6 068 formules, 4 109 courtes.
+Page `formules_souple.html` (trois graphiques, 520 fiches, recherche) ; table `formules_{d}.csv` (toutes) ; la vue
+« formule » s'appelle « partage » sur les pages ; lien « Formules » dans la navigation. 115 tests verts.
+**Constat (question pour l'auteur)** : 591 formules finissent par la واو seule (ex. `ٱلَّذِين ءَامَنُوا و`, 70
+occurrences) et 1 458 commencent par elle ; 404 et 490 chez les courtes. C'est l'effet de D-02 (la واو est un mot à
+part) : la واو finale se rattache à ce qui suit. Rien n'est changé en attendant.
+
+### M-49 — Deux logiques : أجزاء (identique / différent) et ensembles des صيغ (substitution) (2026-11-28, proposition)
+**Remarque de l'auteur** : une partie du problème vient de deux points de vue différents. Les متشابهات fonctionnent par
+أجزاء, identiques ou différents. Le point de vue des صيغ fonctionne par ensembles : un mot ou un جزء n'y est pas
+identique ou différent, il est **substitué** par un autre membre du même ensemble.
+**Constat sur l'outil** :
+- Tout part de la première logique : la porte compte des formes identiques ; les formules, les أجزاء et les cadres sont
+  des suites identiques.
+- La seconde logique est présente, mais dispersée et rangée sous la première : les portes « bases » et « racines »
+  (M-46) traitent un mot de même racine comme un « presque identique » ; on trouve aussi la table تشابه (M-46), les
+  classes de substitution (M-30), et les remplissages des trous des cadres « x … y » (M-34).
+- La typologie du document contient déjà les deux logiques : تطابق (identité), تشابه (même ensemble : même racine,
+  autre صيغة), اختلاف (autre ensemble). C'est l'outil qui a mis la تشابه au second plan.
+**Proposition** (à valider avant tout code) : lire chaque متشابهة en deux couches qui se rejoignent.
+- (1) La partie fixe : formule, جزء, cadre. C'est la logique 1, inchangée.
+- (2) Chaque case qui varie : l'ensemble dans lequel elle puise, pris sur tout le Coran. On compte les mots qui la
+  remplissent, regroupés par racine (l'ensemble des صيغ de chaque racine), puis on dit si la substitution reste dans
+  un même ensemble (تشابه) ou passe à un autre (اختلاف).
+- Une page « cases » : pour chaque cadre ou formule, ses cases, leurs ensembles, et les paires qui les illustrent.
+- Les portes « bases » et « racines » restent des moyens de trouver les paires (validées en M-47). La lecture, elle,
+  passe par les ensembles.
+- Notions utilisées : forme et racine seulement (règle 4) ; les classes de M-30 (tirées du texte seul) restent une
+  autre définition d'ensemble, montrée à part.
+
+### M-48 bis — Second échantillon à l'aveugle : le seuil de 3 mots (2026-11-28, protocole fixé avant le tirage)
+Point 5 de M-43 (et M-32). **Tirage** (graine fixe 20261128, `fiches_souple.csv` du calcul M-48), parmi les paires de
+la vue « partage » (portes 1, 2, 1+2, moins de la moitié de mots identiques), **sans les paires déjà jugées** en M-31 et
+en M-47 : 20 paires dont le plus long bloc commun fait **au moins 3 mots** (elles partagent une formule), 20 dont il fait
+**moins de 3 mots**. 40 paires mêlées, même question : « ces deux textes forment-ils une vraie متشابهة ? ».
+**Règle fixée avant le tirage** : le seuil de 3 mots est confirmé si au moins 2 réponses tranchées sur 3 sont « oui »
+pour les paires à bloc de 3 mots ou plus, **et** moins de la moitié pour les autres. Alors la vue « partage » est
+scindée en « formule partagée » (type B) et « partage faible ». Sinon, on n'applique rien et on en parle.
+Repère déjà connu, avant ce tirage : le témoin « partage faible » de M-47 (bloc de moins de 3 mots) a eu 3 « oui » sur
+8 réponses tranchées.
