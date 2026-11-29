@@ -2105,3 +2105,7 @@ M-50. Question à l'auteur (A_TRANCHER) : les laisser construire les familles (`
 d'avant M-50. Seules les vues de paires changent. Segments souples : « variation » 6 733 → 9 519 paires (hasard 124 →
 1 935), « à vérifier » 2 787 → 1. Versets (même paramètre, les sous-types sont les mêmes) : « variation » 1 772 → 2 013
 (hasard 22 → 246), « à vérifier » 241 → 0 ; l'échantillon M-50 était tiré des segments souples seulement. 123 tests verts.
+
+**Décision de l'auteur sur M-40 bis (2026-11-29)** : « pour m 40 bis (la surgénération) on la garde comme elle est ».
+La surgénération (étape 7) reste telle quelle, la seule à garder les moitiés de sourates (apprendre sur A, deviner B).
+Question retirée d'A_TRANCHER.
