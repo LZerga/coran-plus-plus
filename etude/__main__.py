@@ -172,6 +172,8 @@ def main() -> None:
         MO.table(mo[d], r).to_csv(tables / f"mots_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"mots_{d}.html").write_text(PMO.page_mots(r, mo[d]), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
+    from . import calcul_ensembles as CEN
+    journal["ensembles"] = CEN.calculer(units)                 # M-52 : second moteur, ensembles des صيغ
     pages.ecrire_versets(units, SORTIES)                      # M-42 : les références s'ouvrent sur le verset
     pages.refaire_nav(SORTIES)                                # les pages faites hors du calcul gardent la même navigation
     from . import validation as VA

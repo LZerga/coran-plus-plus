@@ -2109,3 +2109,49 @@ d'avant M-50. Seules les vues de paires changent. Segments souples : « variatio
 **Décision de l'auteur sur M-40 bis (2026-11-29)** : « pour m 40 bis (la surgénération) on la garde comme elle est ».
 La surgénération (étape 7) reste telle quelle, la seule à garder les moitiés de sourates (apprendre sur A, deviner B).
 Question retirée d'A_TRANCHER.
+
+### M-52 — Second moteur (M-49), premier pas : l'ensemble des صيغ de chaque racine (2026-11-29, protocole fixé avant calcul)
+**Décision de l'auteur** : « Oui, commence M-49 ». Second moteur, séparé du premier, sur la même base (formes, racines,
+références) ; ce premier pas ne dépend ni des familles ni des questions ouvertes (M-48 واو, M-50 familles, M-33).
+Notions : forme et racine (règle 4), et la base, déjà validée aux portes (M-46, M-47) : la forme sans ses lettres et
+pronoms collés. Une **صيغة** est ici une base ; on l'affiche par sa forme la plus fréquente. Pas de lemme, pas de schème.
+**Protocole** (Coran entier, cases de `corpus.load()`, celles qui ont une racine dans l'annotation) :
+1. **L'ensemble d'une racine** : ses صيغ (bases distinctes), et pour chacune ses occurrences, ses sourates et les formes
+   écrites qui la portent (avec lettres ou pronoms collés). Par racine : occurrences, sourates, nombre de formes, nombre
+   de صيغ, part de la صيغة dominante, liberté (bits) des صيغ, nombre de صيغ qui font 80 % des occurrences.
+2. **Les substitutions des متشابهات dans l'ensemble** : la table des couples de formes alignées non identiques
+   (`tachabuh_souple.csv`, M-46, toutes portes) réduite aux couples de même racine. Chaque couple est soit « même
+   صيغة » (une lettre ou un pronom change, nature « base »), soit « autre صيغة » (nature « racine »). Par racine : paires,
+   couples de صيغ distincts, part des صيغ de l'ensemble mobilisées par au moins une substitution.
+3. **Contrôle, interne au Coran** (règle 7) : si l'on tirait au hasard deux occurrences de formes différentes de la même
+   racine, selon les fréquences de ses formes dans le Coran, la part attendue de « même صيغة » est
+   Σ_b [(Σ_{f∈b} n_f)² − Σ_{f∈b} n_f²] / (N² − Σ_f n_f²) (n_f : occurrences de la forme f, b : ses صيغ, N : total).
+   On compare, pour l'ensemble des racines et racine par racine (au moins 10 paires), la part observée à cette part
+   attendue. C'est une marque, pas un filtre (M-22) ; aucune racine n'est retirée.
+4. **Sortie** : page `ensembles.html` (graphiques ; une fiche par racine : l'ensemble, puis les substitutions avec des
+   exemples cliquables), table `tables/ensembles_racines.csv` et `tables/ensembles_sigha.csv`. Calcul à part :
+   `python -m etude.calcul_ensembles`. Les versets donnent seulement les totaux, en contrôle.
+Description seulement : le programme ne dit pas ce qu'une صيغة signifie (règle 5).
+
+**Résultats M-52** (page `ensembles.html`, nouvel étage « Les ensembles des صيغ » ; tables `ensembles_racines.csv`,
+`ensembles_sigha.csv`, `ensembles.json` ; calcul à part `python -m etude.calcul_ensembles`, environ 7 s, appelé aussi par
+le calcul principal ; module `etude/ensembles.py`, 4 tests nouveaux ; statut ملاحظ) :
+- **Les ensembles** : 1 651 racines, 50 268 occurrences, **7 685 صيغ**, 13 797 formes écrites. Racines selon leur nombre
+  de صيغ : 1 → 589 ; 2 → 263 ; 3-4 → 286 ; 5-9 → 285 ; 10-19 → 173 ; 20 et plus → 55.
+- **Les substitutions des متشابهات dans les ensembles** (segments souples, toutes portes) : 430 racines ont au moins une
+  substitution (elles portent 43 200 des 50 268 occurrences) ; elles y mobilisent 1 869 de leurs 4 560 صيغ. 10 522
+  paires : **même صيغة 34 %** (une lettre ou un pronom change), contre **21 % attendus** si l'on tirait au hasard deux
+  occurrences de formes différentes de la racine selon leurs fréquences. Versets (contrôle) : 30 673 paires, 30 % contre
+  23 %. Racine par racine (au moins 10 paires, 136 racines) : 68 marquées « plus de même صيغة qu'attendu » (ex. `كثر`
+  91 % contre 24 %, `رسل` 60 % contre 22 %, `عمل` 34 % contre 6 %), 4 « moins » (`ربب`, `جيأ`, `صدد`, `أجر`), les autres sans
+  écart marqué (Benjamini-Hochberg 5 %). Les natures de la table تشابه et celles relues ici concordent (0 écart en
+  segments) ; 2 paires ont une forme introuvable sous sa racine.
+- **Ce que la mesure apprend** (description) : quand une متشابهة change un mot sans changer de racine, elle garde la
+  même صيغة plus souvent que les fréquences ne le donneraient. Une partie des racines (la moitié des racines testées)
+  porte cet écart ; d'autres n'en ont pas.
+- **Limites connues de la base** (signalées sur la page, rien n'est corrigé) : la ة devient ت devant un pronom et coupe
+  une صيغة en deux (`ءَالِهَة` / `ءَالِهَتنَا` ; au moins 89 صيغ) ; `لِلَّه` a une base à part de `ٱللَّه` (558 paires de `أله`
+  comptées « autre صيغة »). Les deux poussent la part de « même صيغة » vers le bas : la corriger l'augmenterait. Question
+  posée (A_TRANCHER) ; la corriger change aussi la porte « bases » (M-46).
+- **Suite de M-49** : la page « cases » : pour chaque formule ou cadre « x … y », chaque case avec l'ensemble où elle
+  puise (racines, صيغ), et si ses remplissages restent dans un ensemble (تشابه) ou passent à un autre (اختلاف).

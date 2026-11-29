@@ -42,6 +42,10 @@ ETAGES = [
          ("classes_souple.html", "Classes", "les mots qui se remplacent les uns les autres", True),
          ("mots_souple.html", "Mots", "les remplacements de mots, par lettres", True),
          ("surgeneration_souple.html", "Surgénération", "les règles apprises sur une moitié devinent-elles l'autre ?", True)]},
+    {"id": "ensembles", "nom": "Les ensembles des صيغ",
+     "phrase": "Le second moteur (M-49) : chaque racine et l'ensemble de ses صيغ ; les substitutions des paires dans ces ensembles.",
+     "pages": [
+         ("ensembles.html", "Ensembles des صيغ", "une fiche par racine : ses صيغ, ses formes, ses substitutions dans les paires", False)]},
     {"id": "arbres", "nom": "Les arbres",
      "phrase": "Une formule et toutes ses suites, lues comme un arbre (essais).",
      "pages": [
@@ -51,6 +55,7 @@ ETAGES = [
      "phrase": "Vos jugements à l'aveugle, et ce qu'ils ont décidé.",
      "pages": [
          ("validations.html", "Validations", "les pages à remplir et leurs résultats", False),
+         ("validation_m50_resultats.html", "M-50", "la vue « à vérifier », par sous-type", False),
          ("validation_m48_resultats.html", "M-48 bis", "le seuil de 3 mots de la formule", False),
          ("validation_m47_resultats.html", "M-47", "les portes « bases », « racines », « courte »", False),
          ("validation_resultats.html", "M-31", "les trois vues de la porte", False)]},
@@ -122,6 +127,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
     """Une ligne de chiffres par étage, lue dans journal_calcul.json (segments souples)."""
     g = lambda k: (j.get(k) or {}).get("souple") or {}  # noqa: E731
     p, fo, aj, rs, rg, ct, l2 = g("lot1bis"), g("formules"), g("ajza"), g("reseau"), g("regles"), g("catalogue"), g("lot2")
+    en = j.get("ensembles") or {}
     return {
         "paires": f"{_n(p.get('fiches'))} paires : {_n(p.get('vue_variation'))} variations, {_n(p.get('vue_formule'))} en partage, "
                   f"{_n(p.get('vue_a_verifier'))} à vérifier",
@@ -131,8 +137,10 @@ def chiffres_etages(j: dict) -> dict[str, str]:
                     f"{_n(rs.get('carres'))} carrés",
         "regles": f"{_n(rg.get('cadres'))} cadres, {_n(rg.get('points_de_choix'))} points de choix ; catalogue : "
                   f"{_n(ct.get('fiches'))} fiches, {_n(ct.get('invariants'))} invariants",
+        "ensembles": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ ; {_n(en.get('racines_en_substitution'))} "
+                      f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),
         "arbres": "pages d'essai (M-39, M-41)",
-        "validations": "trois validations faites : M-31, M-47, M-48 bis",
+        "validations": "quatre validations faites : M-31, M-47, M-48 bis, M-50",
         "archives": "rien n'est perdu : tout reste consultable",
     }
 
@@ -154,7 +162,7 @@ def page_carte(j: dict) -> str:
 .carte .ch{{font-size:13px;color:var(--ink);background:var(--soft);border-radius:4px;padding:3px 6px}}
 .carte ul{{padding-left:18px;margin:6px 0}}.carte li{{font-size:14px;color:var(--ink2);margin:3px 0}}</style>
 <h1>Étude des المتشابهات dans tout le Coran</h1>
-<p>Les pages se lisent par étages, de 1 à 7 : d'abord les paires, puis ce qui revient à l'identique, puis les familles,
+<p>Les pages se lisent par étages, de 1 à 8 : d'abord les paires, puis ce qui revient à l'identique, puis les familles,
 puis les règles. Chaque page a en haut la ligne des étages, les pages de l'étage où vous êtes, et une phrase qui dit à
 quoi elle sert. Chiffres des segments souples ; chaque page existe aussi, quand c'est le cas, en versets. Calcul du
 {E(str(j.get('date', '')))}, code {E(str(j.get('code', '')))}.</p>
