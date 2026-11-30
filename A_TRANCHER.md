@@ -3,13 +3,18 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-30.
 
-## À trancher (1)
+## À trancher (5)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-58 (vues) | La typologie se lit désormais par la forme. Les **vues de paires** (variation, partage, à vérifier) gardent pour l'instant la moitié des mots comme réglage d'affichage (validé en M-31, M-47, M-48 bis, M-50) ; elles construisent les familles. Faut-il aussi les ranger par forme et composition (par exemple : « continue », « formule », « discontinue en petits morceaux ») ? Cela changerait les familles, le réseau et les règles. | la moitié gardée pour les vues |
+| M-59 (1) | **Les vues** : les définir dans les termes du tableau général (page `typologie_tableau.html`) : 1 · variation d'un même texte (au moins la moitié), 2 · une partie partagée (moins, mais continue ou avec formule), 3 · des morceaux partagés (moins, en petits morceaux), 4 · à vérifier ; les paires rangées par forme dans chaque vue ? Vos oui : 96 %, 93 %, 35 %, et la moitié d'incertains en 4. | vues actuelles |
+| M-59 (2) | **Les familles** : construites seulement sur la vue 1 ? Sur la forme, elles feraient une seule famille de plus de 3 000 textes (les deux tiers). | vue « variation » actuelle |
+| M-59 (3) | **La zone incertaine** (une ouverture ou une clôture courte, le reste autre : 1 130 paires, 19 incertains sur 40 de vos réponses) devient-elle la vue « à vérifier », après un échantillon à l'aveugle de confirmation ? Elle reprend en partie M-50 (A4, A5 de la porte 3). | M-50 inchangé |
+| M-59 (4) | **M-37** refaite sur tous les couples « un mot pour un mot » des trous (16 383, contre 8 293), ses catégories ramenées aux natures ? | M-37 actuelle |
+| M-59 (5) | **Les noms des lignes** : « le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu », « l'ordre change » ? | ces noms |
 
 ## Décidé, reste à coder
+- **M-59 fait (2026-11-30), exploratoire** : le tableau général de la typologie (forme × composition), sa lecture en cinq questions, les vues proposées comme zones du tableau, les familles possibles, M-37 dans la nouvelle typologie (page `typologie_tableau.html`).
 - **M-58 fait (2026-11-30)** : la typologie se lit par la forme (cadre, chaîne, début commun, fin commune, milieu, croisée), la composition (continue ou discontinue ; mot, جزء court, formule), les trous (vide d'un côté, un mot pour un mot, plusieurs mots) et 14 natures ; la quantité n'est plus qu'une mesure. Pages `typologie_souple.html` et `typologie_exemples.html`. L'ancien type reste dans les tables. À reprendre ensuite : la typologie des mots (M-37) sur les trous « un mot pour un mot ».
 - **M-57 fait (2026-11-30), exploratoire** : la forme de chaque paire, les cadres qui traversent les types, vos 290 jugements relus (page `typologie_revue.html`). La question M-55 (noms et frontières des types) est reprise dans M-57.
 - **M-56 fait (2026-11-30)** : « A6 l'ouverture change » est un type à part (206 paires ; A1 garde 274 paires, changées au milieu).

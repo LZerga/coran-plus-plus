@@ -18,6 +18,7 @@ ETAGES = [
          ("vue_partage_faible_souple.html", "Partage faible", "plus long bloc commun de moins de 3 mots", True),
          ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
          ("typologie_souple.html", "Typologie", "les paires par forme, composition, trous et natures (M-58)", True),
+         ("typologie_tableau.html", "Tableau général", "la typologie en un tableau, sa lecture, les vues proposées (M-59)", False),
          ("typologie_exemples.html", "Typologie en exemples", "chaque forme et chaque composition avec des paires (M-58)", False),
          ("typologie_revue.html", "Revoir la typologie", "la forme de ce que les paires partagent, vos jugements relus, une proposition (M-57)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),

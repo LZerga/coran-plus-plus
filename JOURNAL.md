@@ -2417,3 +2417,55 @@ nouveaux ; statut ملاحظ, exploratoire) :
 - **Versets, 40 063 paires** : milieu 18 909, croisée 8 774, début commun 7 028, fin commune 4 244, cadre 764, chaîne 319,
   sans partie commune 25 ; continue · formule 11 659, discontinue · جزء court 15 188, discontinue · formule 12 744.
 - La revue M-57 (`typologie_revue.html`) est refaite sur la nouvelle table (elle lit l'ancien type dans `type_ancien`).
+
+### M-59 — Le tableau général de la typologie ; les vues, la vue « variation », M-37 (2026-11-30, exploratoire, protocole fixé avant calcul)
+**Demande de l'auteur** : « je penche plus pour refaire les vues des paires en partant de la forme. Donne-moi ton avis ;
+ton avis aussi sur la vue "variation" et la typologie des mots M-37. Aide-moi à prendre des décisions correctes. Je veux
+aboutir à une typologie élégante et englobante. Donne-la-moi dans un tableau général et propose-moi la façon de la lire. »
+**Protocole** (segments souples, table `typologie_souple.csv` du calcul M-58 ; rien ne change dans le calcul) :
+1. **Le tableau général** : forme (lignes) × composition (colonnes) ; par case : paires, part des paires dont la partie
+   commune fait au moins la moitié du plus long texte, part de mots identiques médiane, sorte de trous et natures les plus
+   fréquentes, une paire tirée au hasard (graine 20261201).
+2. **Vos jugements par case** : les 290 paires jugées à l'aveugle, retrouvées dans la table par leurs deux textes ; part
+   de « oui » parmi les réponses tranchées, par case, et par case × (au moins la moitié / moins). Description de vos
+   jugements, pas du Coran.
+3. **Ce que deviendraient les familles** : parties reliées (textes reliés de proche en proche) selon les paires qui les
+   construisent : (a) au moins la moitié identique (proche de la vue « variation ») ; (b) toutes les paires continues ;
+   (c) toutes les paires qui ont une formule ; (d) (a) plus les paires continues avec une formule. Pour chacune : paires,
+   textes reliés, taille de la plus grande partie.
+4. **La vue « à vérifier »** : où tombent dans le tableau les paires A3 de la seule porte 3, et vos réponses M-50 à leur
+   sujet.
+5. **M-37 sur la nouvelle typologie** : nombre de couples « un mot pour un mot » (natures تشابه et اختلاف) dans tous les
+   trous, contre les remplacements que M-37 lit aujourd'hui (anciens types A et C).
+6. **Sortie** : page `typologie_tableau.html` (le tableau, sa lecture, les vues proposées, les graphiques) ; `tableau.json`.
+
+**Résultats M-59** (page `typologie_tableau.html`, étage « Les paires » ; `tableau.json` ; module `etude/tableau.py`,
+`etude/pages_tableau.py`, 2 tests nouveaux ; exploratoire) :
+- **Le tableau général** (segments souples, 29 443 paires) : 28 cases peuplées. Les plus grandes : clôture change (début
+  commun) · continue · formule 6 334 ; milieu · continue · formule 4 909 ; ouverture change (fin commune) · continue ·
+  formule 2 796 ; début commun · discontinue · جزء court 2 242 et · formule 2 151 ; milieu · discontinue · جزء court
+  1 877 et · formule 1 744 ; croisée · discontinue · جزء court 1 644 ; cadre · discontinue · جزء court 1 022.
+- **Vos jugements par composition et portée** (part de oui parmi les réponses tranchées) : continue · formule 100 % (au
+  moins la moitié) et 96 % (moins) ; continue · جزء court 84 % et 87 % ; discontinue · formule 95 % et 67 % ; discontinue ·
+  جزء court 96 % et **43 %** ; croisée · جزء court 17 %.
+- **La zone incertaine** : une seule partie commune courte (جزء court), au moins la moitié des mots, un trou de plusieurs
+  mots (une ouverture ou une clôture courte, le reste autre) : 1 130 paires, presque toutes de la porte 3 (A4 680, A5 314,
+  A3 117) ; vos réponses : 15 oui, 6 non, **19 incertains**. Dans la même case, avec un trou d'un mot pour un mot ou vide
+  d'un côté (porte « courte » surtout) : 16 oui sur 16. Un petit mot commun gardé dans l'ordre (مَا … إِلَّا) ne sépare pas
+  les oui des incertains (12 / 4 / 15 contre 3 / 2 / 4).
+- **Les vues proposées, zones du tableau** : 1 · variation d'un même texte (au moins la moitié, hors zone incertaine, et
+  l'échelle) 8 390 paires, vos oui 139 sur 145 (96 %) ; 2 · une partie partagée (moins de la moitié, continue ou avec
+  formule) 14 391, 28 sur 30 (93 %) ; 3 · des morceaux partagés (moins de la moitié, discontinue en جزء courts ou mots)
+  5 532, 11 sur 31 (35 %) ; 4 · à vérifier (la zone incertaine) 1 130, 15 sur 21, 19 incertains. Elles retrouvent les
+  anciens grands types : 1 = A, 2 = B, 3 = C et D ; seule la vue 4 change (1 013 paires de « variation » y passeraient,
+  surtout A4 et A5 de la porte 3, que M-50 avait mises dans « variation »).
+- **Les familles selon les paires qui les construisent** (plus grande partie) : au moins la moitié 1 724 textes (sur 3 782
+  reliés) ; toutes les paires continues 3 286 (sur 4 941) ; toutes celles qui ont une formule 3 588 (sur 5 143) ; la
+  moitié plus les continues avec formule 3 649 (sur 5 415) ; la vue 1 proposée 1 440 (sur 3 673).
+- **M-37 dans la nouvelle typologie** : 16 383 couples « un mot pour un mot » dans les trous (toutes formes), contre 8 293
+  remplacements lus aujourd'hui (anciens types A et C).
+**Avis donné à l'auteur** (sur la page) : la typologie dit la forme, une vue dit la relation entre les deux textes ; les
+vues se définissent dans les termes du tableau (portée et composition), les paires rangées par forme dans chaque vue ; les
+anciennes lettres étaient des vues, pas des types ; les familles restent construites sur « un même texte qui varie » ; la
+zone incertaine devient la vue « à vérifier » après un échantillon de confirmation ; M-37 refaite sur tous les couples des
+trous, catégories ramenées aux natures.
