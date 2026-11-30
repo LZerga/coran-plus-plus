@@ -55,3 +55,15 @@ def test_m46_echelle_en_type_a():
     cl = T2.classer(r, fs, [], PARAMS)
     noms = {"bases": "par bases", "racines": "par racines", "courte": "courte"}
     assert all(c.type.startswith("A") and noms[f.porte] in c.marques for c, f in zip(cl, fs))
+
+
+def test_m56_ouverture_change():
+    """M-56 : une seule zone (remplacement) qui touche le début des deux textes : A6 ; la fin : A2 ; le milieu : A1."""
+    from types import SimpleNamespace as S
+    f = lambda pa, pb: S(contenu=["O2-E4 : x → y"], zones=1, pos_a=pa, pos_b=pb)  # noqa: E731
+    assert TY.sous_type_a(f([0], [0]), 5, 5) == "A6"
+    assert TY.sous_type_a(f([4], [4]), 5, 5) == "A2"
+    assert TY.sous_type_a(f([0, 1, 2, 3, 4], [0, 1, 2, 3, 4]), 5, 5) == "A2"     # début et fin : reste A2
+    assert TY.sous_type_a(f([2], [2]), 5, 5) == "A1"
+    assert TY.sous_type_a(f([0], [2]), 5, 5) == "A1"                              # le début d'un seul texte
+    assert "A6" in TY.TYPES and "A6" in TY.NOMS_TYPES

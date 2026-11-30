@@ -62,8 +62,8 @@ def page_typologie(r: Recensement, cl: list[TY.Classe]) -> str:
     corps = f"""
 <h1>Typologie des متشابهات — {NOMS[r.decoupage]}</h1>
 <p>M-33 à M-35. Chaque paire de la porte reçoit un <b>type</b> selon ce que les deux textes partagent : <b>A</b> presque
-tout le texte (au moins la moitié des mots identiques ; A1 un mot remplacé, A2 la clôture change, A3 ajout ou retrait,
-A4 plusieurs changements, A5 un mot déplacé) ; <b>B</b> un bloc identique d'au moins 3 mots dans des textes différents ;
+tout le texte (au moins la moitié des mots identiques ; A1 un mot remplacé au milieu, A2 la clôture change, A3 ajout ou retrait,
+A4 plusieurs changements, A5 un mot déplacé, A6 l'ouverture change, M-56) ; <b>B</b> un bloc identique d'au moins 3 mots dans des textes différents ;
 <b>C</b> un cadre « x … y » ancré (au moins un mot non surveillé) avec des remplissages différents ; <b>D</b> seulement des mots dispersés. Et une ou plusieurs
 <b>natures</b> selon ce qui change : un mot de même racine, une lettre ou un pronom, un mot d'une autre racine, un ajout
 ou un retrait, un déplacement, plusieurs mots (le trou d'un cadre C). Description seulement.</p>

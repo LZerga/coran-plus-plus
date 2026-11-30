@@ -1,7 +1,7 @@
 """La typologie en exemples (JOURNAL M-33, M-55) : une page pour discuter la liste des types avec l'auteur.
 
 Lit `tables/typologie_souple.csv` ; pour chaque type, 3 paires tirées au hasard (graine fixée), les mots qui changent mis
-en évidence. Propose aussi « l'ouverture change » (pendant de A2) parmi les paires A1. Présentation seulement.
+en évidence. A6 « l'ouverture change » (pendant de A2) est un type depuis M-56. Présentation seulement.
 (python -m etude.typologie_exemples)
 """
 
@@ -19,11 +19,12 @@ from .pages import E, barres, page
 GRAINE = 20261201
 N_EX = 3
 DEFINITIONS = {
-    "A1": "au moins la moitié des mots identiques ; une seule zone change, ailleurs qu'à la fin : un mot ou un bloc remplacé",
+    "A1": "au moins la moitié des mots identiques ; une seule zone change, au milieu (ni au début ni à la fin) : un mot ou un bloc remplacé",
     "A2": "au moins la moitié des mots identiques ; une seule zone change, et elle touche la fin des deux textes",
     "A3": "au moins la moitié des mots identiques ; un ou des mots ajoutés ou retirés, rien de remplacé",
     "A4": "au moins la moitié des mots identiques ; deux zones de changement ou plus",
     "A5": "au moins la moitié des mots identiques ; un mot change de place",
+    "A6": "au moins la moitié des mots identiques ; une seule zone change, et elle touche le début des deux textes (M-56)",
     "B": "moins de la moitié des mots identiques, mais un bloc identique d'au moins 3 mots à la suite",
     "C": "moins de la moitié des mots identiques ; un même cadre « x … y » ancré, rempli autrement",
     "D": "moins de la moitié des mots identiques ; rien de plus : quelques mots communs",
@@ -80,7 +81,6 @@ def page_exemples(rows: list[dict]) -> str:
         exs = "".join(exemple(x) for x in tirer(par[t], N_EX, rng))
         sections.append(f"<section class='type'><h2>{E(TY.NOMS_TYPES[t])} <span class='small'>— {len(par[t]):,} paires</span></h2>"
                         f"<p>{E(DEFINITIONS[t])}.</p><p class='small'>Natures des changements : {nats}</p>{exs}</section>")
-    prop = "".join(exemple(x) for x in tirer(ouv, N_EX, rng))
     corps = f"""
 <style>.type{{border-top:1px solid var(--line);margin-top:14px}}.ex{{border-left:3px solid var(--s1);padding:4px 10px;margin:10px 0}}
 .ex .t{{font-size:20px;line-height:1.9}}mark{{background:var(--soft);color:var(--s2);font-weight:600;padding:0 2px;border-radius:3px}}
@@ -93,16 +93,13 @@ Les mots qui changent sont surlignés ; les références ouvrent le verset. Deux
 plusieurs mots). Les validations à l'aveugle ont déjà jugé A3, A4, A5 (M-50) et la séparation de B et D (M-48 bis).</p>
 {g1}
 {''.join(sections)}
-<section class='prop'><h2>Proposition : « l'ouverture change » <span class='small'>— {len(ouv):,} paires</span></h2>
-<p>Votre remarque : A2 dit « la clôture change » ; il y a aussi les débuts qui changent. Aujourd'hui, une paire dont la
-seule zone de changement touche le <b>début</b> des deux textes est rangée en A1 (« ailleurs qu'à la fin »). Parmi les
-{len(par['A1']):,} paires A1, <b>{len(ouv):,}</b> ont un premier mot différent dans les deux textes. Elles pourraient former
-un type à part, le pendant de A2 (par exemple « A2 bis, l'ouverture change »), ou bien A2 pourrait devenir « un bord
-change » (début ou fin). Rien n'est changé dans le classement tant que vous n'avez pas décidé. {N_EX} exemples :</p>
-{prop}</section>
+<section class='prop'><h2>Décidé : « A6 l'ouverture change » (M-56)</h2>
+<p>Votre remarque : A2 dit « la clôture change » ; il y a aussi les débuts qui changent. Votre décision : un type à part.
+Une paire dont la seule zone de changement touche le <b>début</b> des deux textes est désormais rangée en <b>A6</b>
+({len(par['A6']):,} paires, section ci-dessus) ; A1 ne garde que les changements au milieu. Parmi les paires A1 restantes,
+{len(ouv):,} ont encore un premier mot différent (contrôle : la zone y commence ailleurs dans l'un des deux textes).</p></section>
 <h2>À discuter</h2>
 <ul><li>Les noms et les frontières des types vous conviennent-ils ? Faut-il en fusionner ou en séparer ?</li>
-<li>L'ouverture : type à part, ou A2 élargi à « un bord change » ?</li>
 <li>C (construction partagée) et D (partage faible) : la frontière par le cadre ancré vous paraît-elle juste ?</li></ul>"""
     return page("La typologie en exemples", corps)
 

@@ -2281,3 +2281,15 @@ lecture étendue fait passer de 1 065 à 3 206 cases lisibles.
 A4 4 308, A5 2 017, B 14 389, C 1 784, D 3 750. **L'ouverture change** : 207 des 480 paires A1 (43 %) ont un premier mot
 différent dans les deux textes : le pendant de A2 est presque aussi fréquent que le reste de A1. Rien n'est changé dans
 le classement ; la page est à discuter avec l'auteur.
+
+### M-56 — Un type à part : « A6 l'ouverture change » (2026-11-30, décision de l'auteur)
+**Décision de l'auteur** sur M-55 : « oui, un type à part ». **Définition** (le pendant exact de A2) : une paire de
+variation (au moins la moitié des mots identiques), sans déplacement, avec une seule zone qui n'est pas un simple ajout
+ou retrait, et dont la zone touche le **début des deux textes** (premier mot changé dans les deux). L'ordre de
+classement devient A5, A4, A3, A2 (la fin), A6 (le début), A1 (ailleurs). Une zone qui toucherait à la fois le début et
+la fin des deux textes reste en A2, comme avant. A1 devient « un mot ou un bloc remplacé au milieu ». Le code A6 est
+nouveau : les codes déjà validés (A3, A4, A5) ne changent pas.
+**Résultats M-56** (calcul complet du 2026-11-30, 135 tests verts, 1 test nouveau) : segments souples : **A6 206 paires**,
+A1 274 (480 avant), les autres types inchangés (A2 556, A3 2 159, A4 4 308, A5 2 017, B 14 389, C 1 784, D 3 750).
+Versets : A6 22, A1 55. Une seule paire A1 garde un premier mot différent (sa zone ne commence pas au premier mot dans
+les deux textes ; voir la page). Pages `typologie_*.html`, `typologie_exemples.html` et `mots_*.html` à jour.

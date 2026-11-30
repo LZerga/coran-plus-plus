@@ -26,7 +26,7 @@ def page_mots(r: Recensement, rs: list[MO.Remplacement]) -> str:
                    f"<td class='ar' style='font-size:18px'>{E(ch)}</td><td class='ar' style='font-size:15px'>{E(exemples)}</td></tr>")
     corps = f"""
 <h1>La typologie des mots — {NOMS[r.decoupage]}</h1>
-<p>M-37. Dans les paires des types A1 à A5 et C, chaque mot remplacé par un mot est décrit avec les seules notions du
+<p>M-37. Dans les paires des types A1 à A6 et C, chaque mot remplacé par un mot est décrit avec les seules notions du
 document : sa forme, sa racine, ses lettres, son pronom. La <b>catégorie</b> dit ce qui relie les deux mots (même base
 avec un pronom ou une lettre en plus, même racine sous une autre forme, autre racine, deux mots sans racine, deux noms,
 mélange) ; les <b>lettres</b> disent ce qui change une fois ôtés le début et la fin communs, et la <b>place</b> où cela

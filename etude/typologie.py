@@ -2,7 +2,8 @@
 
 Axe 1, la structure (ce que les deux textes partagent) :
 - **A, variation d'un même texte** : au moins la moitié des mots du plus long texte identiques ; sous-types A5 un mot
-  déplacé, A4 deux zones ou plus, A3 ajout ou retrait, A2 la clôture change, A1 un mot ou un bloc remplacé ailleurs ;
+  déplacé, A4 deux zones ou plus, A3 ajout ou retrait, A2 la clôture change, A6 l'ouverture change (M-56), A1 un mot
+  ou un bloc remplacé au milieu ;
 - **B, formule partagée** : un bloc identique d'au moins 3 mots à la suite (critère tiré de la validation M-31,
   confirmé à l'aveugle en M-48 bis) ;
 - **C, construction partagée** : un même cadre « x … y » ancré (x ou y contient un mot non surveillé ; inventaire M-34),
@@ -21,8 +22,9 @@ from . import ajza as AJ
 from . import pairs as P
 from . import portes as PO
 
-TYPES = ("A1", "A2", "A3", "A4", "A5", "B", "C", "D")
-NOMS_TYPES = {"A1": "A1 un mot ou un bloc remplacé", "A2": "A2 la clôture change", "A3": "A3 ajout ou retrait",
+TYPES = ("A1", "A2", "A3", "A4", "A5", "A6", "B", "C", "D")
+NOMS_TYPES = {"A1": "A1 un mot ou un bloc remplacé au milieu", "A2": "A2 la clôture change", "A3": "A3 ajout ou retrait",
+              "A6": "A6 l'ouverture change",
               "A4": "A4 plusieurs changements", "A5": "A5 un mot déplacé", "B": "B formule partagée",
               "C": "C construction partagée", "D": "D partage faible"}
 NATURES = ("même racine", "lettre ou pronom", "autre racine", "ajout ou retrait", "déplacement", "plusieurs mots")
@@ -64,6 +66,8 @@ def sous_type_a(f, la: int, lb: int) -> str:
         return st
     if f.pos_a and f.pos_b and max(f.pos_a) == la - 1 and max(f.pos_b) == lb - 1:
         return "A2"
+    if f.pos_a and f.pos_b and min(f.pos_a) == 0 and min(f.pos_b) == 0:      # M-56 : le début des deux textes
+        return "A6"
     return "A1"
 
 

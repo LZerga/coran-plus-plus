@@ -1,6 +1,6 @@
 """La typologie des mots, par lettres (JOURNAL M-37).
 
-Pour chaque mot remplacé par un mot dans les paires des types A1 à A5 et C : la sorte de chaque mot (à racine, sans
+Pour chaque mot remplacé par un mot dans les paires des types A1 à A6 et C : la sorte de chaque mot (à racine, sans
 racine — nom, sans racine — autre), la catégorie du remplacement, les lettres qui changent et leur place (début, fin,
 milieu, mot entier). Seules les notions du document : forme, racine, lettre, pronom. Description seulement.
 """
@@ -96,7 +96,7 @@ def resume(rs: list[Remplacement]) -> dict:
     return {"remplacements": len(rs), "categories": {k: sum(x.categorie == k for x in rs) for k in CATEGORIES},
             "places": {k: sum(x.place == k for x in rs) for k in PLACES},
             "matrice": {t: {k: sum(x.type == t and x.categorie == k for x in rs) for k in CATEGORIES}
-                        for t in ("A1", "A2", "A3", "A4", "A5", "C")}}
+                        for t in ("A1", "A2", "A3", "A4", "A5", "A6", "C")}}
 
 
 def frequents(rs: list[Remplacement], n: int = 40) -> list[tuple[tuple[str, str, str], int, list[Remplacement]]]:
