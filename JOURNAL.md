@@ -2155,3 +2155,56 @@ le calcul principal ; module `etude/ensembles.py`, 4 tests nouveaux ; statut م�
   posée (A_TRANCHER) ; la corriger change aussi la porte « bases » (M-46).
 - **Suite de M-49** : la page « cases » : pour chaque formule ou cadre « x … y », chaque case avec l'ensemble où elle
   puise (racines, صيغ), et si ses remplissages restent dans un ensemble (تشابه) ou passent à un autre (اختلاف).
+
+### M-53 — Second moteur (M-49), deuxième pas : les cases et leurs ensembles (2026-11-30, protocole fixé avant calcul)
+**Décision de l'auteur** : « Oui, page cases ». Lire la couche 2 de M-49 : pour chaque partie fixe, la case qui varie et
+les ensembles où elle puise. Segments souples, Coran entier, en تكرارات ; notions : forme, racine, base (صيغة, M-52).
+**Protocole** :
+1. **Les cases** :
+   (a) le trou de chaque cadre « x … y » (M-34, trou de 1 à 3 mots) **ancré** (x ou y porte un mot non surveillé) et
+       présent dans au moins 3 textes ; un remplissage par texte ;
+   (b) le mot **avant** et le mot **après** chaque formule d'au moins 3 mots (M-48), présente dans au moins 3 textes ;
+       un mot par occurrence, le bord du segment compté à part.
+2. **Chaque remplissage** est rangé : un mot à racine (sa racine, sa صيغة) ; un mot sans racine ; plusieurs mots ; le
+   bord. La racine et la base d'une forme sont celles de ses cases dans le corpus (la plus fréquente si une forme en a
+   plusieurs ; le nombre de ces formes est donné).
+3. **Mesures par case** : remplissages, remplissages différents, racines, صيغ ; la racine dominante et sa part
+   (l'ensemble principal) ; parmi les couples de remplissages différents d'un mot à racine : **même racine (تشابه)**,
+   dont même صيغة, ou **autre racine (اختلاف)**. Une case est « un seul ensemble » si tous ses mots à racine ont la
+   même racine (au moins deux remplissages différents), « un ensemble dominant » si la racine dominante fait au moins
+   la moitié, « dispersée » sinon.
+4. **Contrôle, interne au Coran** (règle 7) : les remplissages d'un mot à racine sont rebattus entre les cases de même
+   sorte (cadres ; formules), chaque case gardant sa taille ; 200 tirages, graine 20261130 ; part de couples « même
+   racine » et nombre de cases « un seul ensemble » observés contre le hasard. Marque, pas un filtre.
+5. **Sortie** : page `cases.html` (graphiques ; fiches des 300 cases de cadres et des 300 cases de formules qui ont le
+   plus de textes, chacune avec ses ensembles et des versets cliquables), table `tables/cases_ensembles.csv` (toutes les
+   cases). Calcul à part `python -m etude.calcul_cases`. Description seulement (règle 5).
+
+**Résultats M-53** (page `cases.html`, étage « Les ensembles des صيغ » ; table `cases_ensembles.csv`, `cases.json` ; calcul
+à part `python -m etude.calcul_cases`, environ 55 s, appelé aussi par le calcul principal ; module `etude/cases.py`, 4
+tests nouveaux ; statut ملاحظ) :
+- **Les cases** : 4 035 cases de cadres « x ▢ y » ancrés (au moins 3 textes) et 4 404 cases autour des formules (avant et
+  après, formules d'au moins 3 mots dans au moins 3 textes). 9 formes ont plusieurs racines dans le corpus (la plus
+  fréquente est prise).
+- **Ce qui les remplit** : cadres : 6 394 remplissages d'un mot à racine, 3 779 d'un mot sans racine, **13 334 de plusieurs
+  mots** (les deux tiers : ils ne sont pas lus par racine ici) ; formules : 12 655 à racine, 7 607 sans racine, 6 062 fois
+  le bord du segment.
+- **Les sortes de cases** (au moins deux mots à racine différents) : cadres : un seul ensemble 185, un ensemble dominant
+  685, dispersée 195 (2 970 « pas assez ») ; formules : 258, 1 259, 668 (2 219).
+- **Contrôle** (remplissages à racine rebattus entre cases de même sorte, 200 tirages, graine 20261130) : parmi les
+  couples de remplissages différents d'une case, **même racine 26,7 %** pour les cadres contre **0,7 %** au hasard (au plus
+  0,9 %), et **11,8 %** pour les formules contre 0,7 % ; cases « un seul ensemble » : 185 contre 4 en moyenne (au plus 9)
+  et 258 contre 4 (au plus 9). p < 0,005 pour les quatre mesures (la plus petite valeur possible avec 200 tirages).
+  Même صيغة : 6,9 % des couples (cadres), 3,9 % (formules).
+- **Exemples** (un seul ensemble) : `و ▢ ٱلصَّلَوٰة` puise dans `قوم` (`أَقِيمُوا` 8, `أَقَامُوا` 8, `أَقِم` 3, `يُقِيمُون`…) ; `و ▢
+  ٱلزَّكَوٰة` dans `أتي` (`ءَاتُوا`, `ءَاتَوُا`, `يُؤْتُون`…) ; `تَجْرِى مِن ▢ ٱلْأَنْهَٰر` dans `تحت` (`تَحْتهَا` 32, `تَحْتهم` 3) ;
+  `إِن ▢ صَٰدِقِين` dans `كون` (`كُنتُم` 22, `كَانُوا` 2) ; avant `و ٱلْأَرْض و مَا` : `سمو` (`ٱلسَّمَٰوَٰت` 20, `ٱلسَّمَاء` 3).
+- **Ce que la mesure apprend** (description) : une case n'est pas remplie au hasard dans le lexique : deux remplissages
+  différents d'une même case sont de même racine bien plus souvent que si les mots étaient rebattus entre les cases. La
+  logique de substitution (M-49) se voit donc dans les cases elles-mêmes : une partie des cases puise dans un seul
+  ensemble, la plupart dans un ensemble dominant.
+- **Limites** : les remplissages de plusieurs mots (les deux tiers dans les cadres) ne sont pas lus ; le contrôle rebat
+  entre toutes les cases d'une sorte, sans tenir compte de la place ; la limite de la base (M-52 : ة / ت, `لِلَّه`) touche
+  aussi la part de même صيغة.
+- **Suite possible de M-49** : lire les remplissages de plusieurs mots (le mot qui change à l'intérieur) ; la fiche
+  commune (partie fixe, puis chaque case et son ensemble) reliée aux pages des formules et des cadres.

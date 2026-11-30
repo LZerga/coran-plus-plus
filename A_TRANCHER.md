@@ -1,7 +1,7 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-29.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-30.
 
 ## À trancher (7)
 
@@ -19,6 +19,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-29.
 - **M-40 bis tranché (2026-11-29)** : la surgénération reste comme elle est (moitiés de sourates).
 - **M-50 fait (2026-11-28)** : la vue « à vérifier » jugée par sous-type, à l'aveugle (témoins 10 sur 10). « oui » parmi les réponses tranchées : A4 plusieurs changements 17 sur 19, A5 un mot déplacé 15 sur 16, A3 ajout ou retrait 5 sur 7 (13 incertains). Les trois passent dans la vue « variation » (règle fixée d'avance : 2 sur 3), la fiche garde la marque « porte 3 » ; par défaut, elles ne construisent pas les familles (question ci-dessus). Page `validation_m50_resultats.html`.
 - **Remaniements en attente (2026-11-24)**, à traiter dans l'ordre que vous choisirez : (1) la formule : faite (M-48, M-48 bis) ; (2) unifier cadres et أجزاء (une seule liste, l'arbre du dégradé) ; (3) l'analyse propre au جزء (avant, après, place, clôture : la méthode de lecture M-41) ; (4) les cadres C passés par les règles ; (5) « à vérifier » : fait (M-50) ; (6) la typologie M-33 ; (7) la présentation des pages (matrices, navigation par étages).
+- **M-53 fait (2026-11-30), deuxième pas de M-49** : page `cases.html` : 4 035 cases de cadres et 4 404 cases autour des formules, chacune lue par les ensembles (racines, صيغ) où elle puise. Deux remplissages différents d'une case sont de même racine dans 27 % des couples (cadres) et 12 % (formules), contre 0,7 % au hasard. Suite possible : lire les remplissages de plusieurs mots.
 - **M-52 fait (2026-11-29), premier pas de M-49** : page `ensembles.html` : l'ensemble des صيغ de chaque racine (1 651 racines, 7 685 صيغ) ; dans les متشابهات, même صيغة 34 % des substitutions de même racine, contre 21 % attendus. Suite : la page « cases ».
 - **M-49 décidé (2026-11-28), reste à coder** : deux logiques, deux moteurs séparés sur une même base (formes, racines, références), une fiche commune : la partie fixe (formule, جزء, cadre), puis chaque case avec l'ensemble des صيغ où elle puise. Départ proposé : les ensembles des صيغ de chaque racine sur tout le Coran.
 - **M-48 bis fait (2026-11-28)** : le seuil de 3 mots est confirmé à l'aveugle (bloc de 3 mots ou plus : 15 oui sur 16 ; bloc plus court : 7 sur 16). La vue « partage » est scindée en « formule partagée » et « partage faible ». Page `validation_m48_resultats.html`.

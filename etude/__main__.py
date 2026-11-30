@@ -174,6 +174,8 @@ def main() -> None:
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
     from . import calcul_ensembles as CEN
     journal["ensembles"] = CEN.calculer(units)                 # M-52 : second moteur, ensembles des صيغ
+    from . import calcul_cases as CCA                          # M-53 : les cases et leurs ensembles
+    journal["cases"] = CCA.calculer(units, rec["souple"], cxy["souple"], fo["souple"], por["souple"].surveilles)
     pages.ecrire_versets(units, SORTIES)                      # M-42 : les références s'ouvrent sur le verset
     pages.refaire_nav(SORTIES)                                # les pages faites hors du calcul gardent la même navigation
     from . import validation as VA

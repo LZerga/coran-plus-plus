@@ -39,7 +39,7 @@ règles du projet.
 | — | Validations à l'aveugle : vues de la porte (M-31), nouvelles portes (M-47), seuil de 3 mots (M-48 bis), vue « à vérifier » par sous-type (M-50) | fait |
 | — | La formule : un seul sens, page « Formules » ; vue « partage » scindée (M-48) | fait |
 | — | Pages lisibles : navigation par étages, accueil en carte, archives (M-51) | fait |
-| — | Deux logiques : أجزاء et ensembles des صيغ, deux moteurs, une fiche commune (M-49) ; ensembles des صيغ par racine (M-52) | en cours |
+| — | Deux logiques : أجزاء et ensembles des صيغ, deux moteurs, une fiche commune (M-49) ; ensembles des صيغ par racine (M-52), cases et ensembles (M-53) | en cours |
 
 ## Voir les pages
 Double-clic sur `ouvrir_pages.bat` : les pages s'ouvrent dans le navigateur, sans recalcul, à partir de l'accueil

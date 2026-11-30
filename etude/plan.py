@@ -45,7 +45,8 @@ ETAGES = [
     {"id": "ensembles", "nom": "Les ensembles des صيغ",
      "phrase": "Le second moteur (M-49) : chaque racine et l'ensemble de ses صيغ ; les substitutions des paires dans ces ensembles.",
      "pages": [
-         ("ensembles.html", "Ensembles des صيغ", "une fiche par racine : ses صيغ, ses formes, ses substitutions dans les paires", False)]},
+         ("ensembles.html", "Ensembles des صيغ", "une fiche par racine : ses صيغ, ses formes, ses substitutions dans les paires", False),
+         ("cases.html", "Cases", "chaque case d'un cadre ou autour d'une formule, et les ensembles où elle puise", False)]},
     {"id": "arbres", "nom": "Les arbres",
      "phrase": "Une formule et toutes ses suites, lues comme un arbre (essais).",
      "pages": [
@@ -127,7 +128,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
     """Une ligne de chiffres par étage, lue dans journal_calcul.json (segments souples)."""
     g = lambda k: (j.get(k) or {}).get("souple") or {}  # noqa: E731
     p, fo, aj, rs, rg, ct, l2 = g("lot1bis"), g("formules"), g("ajza"), g("reseau"), g("regles"), g("catalogue"), g("lot2")
-    en = j.get("ensembles") or {}
+    en, ca = j.get("ensembles") or {}, j.get("cases") or {}
     return {
         "paires": f"{_n(p.get('fiches'))} paires : {_n(p.get('vue_variation'))} variations, {_n(p.get('vue_formule'))} en partage, "
                   f"{_n(p.get('vue_a_verifier'))} à vérifier",
@@ -138,7 +139,8 @@ def chiffres_etages(j: dict) -> dict[str, str]:
         "regles": f"{_n(rg.get('cadres'))} cadres, {_n(rg.get('points_de_choix'))} points de choix ; catalogue : "
                   f"{_n(ct.get('fiches'))} fiches, {_n(ct.get('invariants'))} invariants",
         "ensembles": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ ; {_n(en.get('racines_en_substitution'))} "
-                      f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),
+                      f"racines substituées dans les paires ; {_n((ca.get('cadre') or {}).get('cases'))} cases de cadres, "
+                      f"{_n((ca.get('formule') or {}).get('cases'))} autour des formules" if en else "page du second moteur (M-52)"),
         "arbres": "pages d'essai (M-39, M-41)",
         "validations": "quatre validations faites : M-31, M-47, M-48 bis, M-50",
         "archives": "rien n'est perdu : tout reste consultable",
