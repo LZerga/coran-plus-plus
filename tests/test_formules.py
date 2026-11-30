@@ -71,3 +71,18 @@ def test_page():
     assert h.count("class='fiche'") == len(fs) and "formule courte" in h and h.count("<svg") == 3
     s = FO.resume(fs)
     assert s["formules"] == sum(not f.courte for f in fs) and s["seulement_entieres"] >= 1
+
+
+def test_m48_waw_finale_coupee():
+    """M-48 (décision du 2026-11-30) : la واو mise à part, seule en fin de formule, en sort ; au début elle reste."""
+    from types import SimpleNamespace as S
+    from etude import formules as FO
+    W = "w"
+    F = [["a", "b", "c", W, "x"], ["a", "b", "c", W, "y"], ["q", W, "a", "b", "c"], ["r", W, "a", "b", "c", "z"]]
+    T = [S(forms=f, refs=[f"1:{i + 1}"], seg=S(aya_end=True), suras=[1], n_occ=1) for i, f in enumerate(F)]
+    r = S(textes=T)
+    aj = {("a", "b", "c", W): frozenset({0, 1}), (W, "a", "b", "c"): frozenset({2, 3})}
+    sans = {f.texte for f in FO.formules(r, aj, set(), mots_min=3)}
+    avec = {f.texte: f for f in FO.formules(r, aj, set(), mots_min=3, couper_fin={W})}
+    assert "a b c w" in sans and "a b c w" not in avec and "w a b c" in avec
+    assert avec["a b c"].apres[W] == 2 and avec["a b c"].occurrences == 2

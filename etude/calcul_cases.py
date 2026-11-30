@@ -24,8 +24,13 @@ def calculer(units, r, cadres, fs, Q, sorties=SORTIES) -> dict:
     cs = CA.cases_cadres(cadres, F, Q, lambda k: T[k].refs[0]) + CA.cases_formules(fs)
     for c in cs:
         CA.mesurer(c, rb)
+    for c in cs:
+        if c.famille == "cadre":
+            CA.etendre(c, rb)                                   # M-54
     s = CA.resume(cs, amb)
+    s["etendu"] = CA.resume_etendu(cs)
     ctl = CA.controle(cs, rb)
+    ctl["etendu"] = CA.controle_etendu(cs, rb)
     ens, _ = EN.ensembles(units)
     n_sigha = {k: len(v.sigha) for k, v in ens.items()}
     CA.table(cs).to_csv(sorties / "tables" / "cases_ensembles.csv", index=False, encoding="utf-8-sig")
@@ -45,7 +50,9 @@ def main() -> None:
     F = [t.forms for t in r.textes]
     Q = PO.surveilles(r.textes, params)
     cadres = AJ.cadres_xy(F, Q, trou_min=params["ajza"]["trou_min"], trou_max=params["ajza"]["trou_max"])
-    fs = FO.formules(r, AJ.ajza(F), Q, RG.occurrences(units, r), params.get("formules", {}).get("mots_min", 3))
+    pf = params.get("formules", {})
+    fs = FO.formules(r, AJ.ajza(F), Q, RG.occurrences(units, r), pf.get("mots_min", 3),
+                     FO.waw_detachee(units) if pf.get("couper_waw_finale") else None)
     res = calculer(units, r, cadres, fs, Q)
     j = SORTIES / "journal_calcul.json"
     if j.exists():

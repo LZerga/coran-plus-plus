@@ -28,6 +28,13 @@ def _tete(c: CA.Case) -> str:
     return f"<span dir='rtl'>{_ar(c.fixe, 20)} {vide}</span>"
 
 
+def _multi(rem: str, rb: dict, principale: str | None) -> str:
+    """Un remplissage de plusieurs mots ; les mots de la racine principale (lecture étendue) en gras."""
+    return "<bdi class='ar' style='font-size:16px'>" + " ".join(
+        f"<b style='color:var(--s3)'>{E(w)}</b>" if principale and rb.get(w, (None,))[0] == principale else E(w)
+        for w in rem.split()) + "</bdi>"
+
+
 def fiche(c: CA.Case, rb: dict, n_sigha: dict) -> str:
     par_r = {}
     for f, n in c.a_racine.most_common():
@@ -39,11 +46,18 @@ def fiche(c: CA.Case, rb: dict, n_sigha: dict) -> str:
                       f"<td class='n'>{len(bases)} / {n_sigha.get(r, '—')}</td>"
                       f"<td class='ar l'>{' · '.join(f'{_ar(f)} <span class=small>{n}</span>' for f, n in fs[:10])}"
                       f"{' …' if len(fs) > 10 else ''}</td></tr>")
-    for s in (CA.SANS, CA.PLUSIEURS, CA.BORD):
+    e = c.etendu
+    for s in (CA.SANS, CA.PLUSIEURS, CA.VIDE, CA.BORD):
         if not c.autres[s]:
             continue
         if s == CA.BORD:
             detail = "le segment s'arrête là"
+        elif s == CA.VIDE:
+            detail = "x et y se touchent"
+        elif s == CA.PLUSIEURS and e:
+            fs = [(f, n) for f, n in c.remplissages.most_common() if CA.ranger(f, rb)[0] == s]
+            detail = " · ".join(_multi(f, rb, e["racine"]) + f" <span class=small>{n}</span>" for f, n in fs[:12]) + \
+                (" …" if len(fs) > 12 else "")
         else:
             fs = [(f, n) for f, n in c.remplissages.most_common() if CA.ranger(f, rb)[0] == s]
             detail = " · ".join(f"{_ar(f)} <span class=small>{n}</span>" for f, n in fs[:10]) + (" …" if len(fs) > 10 else "")
@@ -52,6 +66,14 @@ def fiche(c: CA.Case, rb: dict, n_sigha: dict) -> str:
         ex = " ".join(r for rs in list(c.refs.values())[:12] for r in rs[:1])
     else:
         ex = " ".join(c.refs.get("", []))
+    ext = ""
+    if e and e["racine"]:
+        ext = (f"<p><b>Lecture étendue</b> (M-54, chaque remplissage lu par toutes ses racines) : racine principale "
+               f"{_ar(e['racine'])}, présente dans {_pc(e['part'])} des remplissages à racine ; couples de remplissages "
+               f"différents qui partagent une racine : <b>{_pc(e['partage'] / e['couples'] if e['couples'] else None)}</b> ; "
+               f"sorte étendue : <span class='tag' style='border-color:{COUL[e['genre']]}'>{E(e['genre'])}</span>. "
+               f"Remplissages de plusieurs mots : {e['plusieurs']}, dont {e['plusieurs_avec_principale']} contiennent la "
+               f"racine principale (en gras).</p>")
     d = c.dominante
     ms = f", dont même <bdi>صيغة</bdi> {_pc(c.meme_sigha / c.couples)}" if c.couples else ""
     return f"""<details class='fiche' data-g='{E(c.genre)}' data-t='{E(c.fixe + ' ' + ' '.join(c.remplissages))}'><summary>{_tete(c)}
@@ -60,7 +82,7 @@ def fiche(c: CA.Case, rb: dict, n_sigha: dict) -> str:
 <p>{'Le trou du cadre' if c.sorte == 'cadre' else 'Le mot ' + c.sorte + ' la formule'} : {sum(c.remplissages.values())}
 remplissages. Ensemble principal : {(_ar(d[0]) + ' (' + _pc(d[1]) + ' des mots à racine)') if d else '—'}. Couples de
 remplissages différents d'un mot à racine : même racine (تشابه) <b>{_pc(c.part_meme_racine)}</b>{ms}.</p>
-<div class='wrap'><table><tr><th>ensemble (racine)</th><th>remplissages</th><th>صيغ ici / dans tout le Coran</th>
+{ext}<div class='wrap'><table><tr><th>ensemble (racine)</th><th>remplissages</th><th>صيغ ici / dans tout le Coran</th>
 <th>formes</th></tr>{''.join(lignes)}</table></div>
 <p class='refs' style='max-width:none'>{E(ex)}</p></div></details>"""
 
@@ -70,8 +92,8 @@ def page_cases(cases: list[CA.Case], rb: dict, n_sigha: dict, s: dict, ctl: dict
     g1 = barres(list(CA.SORTES_CASE), [(f"cases de {f}s", [s[f]["genres"][g] for g in CA.SORTES_CASE], col)
                                        for f, col in zip(fams, ("var(--s1)", "var(--s3)"))],
                 "Les cases selon les ensembles où elles puisent")
-    kinds = ("racine", CA.SANS, CA.PLUSIEURS, CA.BORD)
-    g2 = barres(["mot à racine", "mot sans racine", "plusieurs mots", "bord"],
+    kinds = ("racine", CA.SANS, CA.PLUSIEURS, CA.VIDE, CA.BORD)
+    g2 = barres(["mot à racine", "mot sans racine", "plusieurs mots", "vide", "bord"],
                 [(f"cases de {f}s", [s[f]["remplissages"].get(k, 0) for k in kinds], col)
                  for f, col in zip(fams, ("var(--s1)", "var(--s3)"))],
                 "Ce qui remplit les cases (nombre de remplissages)")
@@ -83,6 +105,13 @@ def page_cases(cases: list[CA.Case], rb: dict, n_sigha: dict, s: dict, ctl: dict
                 [("observé", [ctl[f]["un_seul_ensemble"] for f in fams], "var(--s3)"),
                  ("hasard (moyenne)", [ctl[f]["hasard_seul_moyenne"] for f in fams], "var(--grey)")],
                 "Cases « un seul ensemble »", fmt=lambda v: f"{v:.0f}")
+    ge = s["etendu"]
+    g5 = barres(list(CA.SORTES_CASE), [("un mot seulement (M-53)", [ge["genres_avant"][g] for g in CA.SORTES_CASE], "var(--grey)"),
+                                       ("tous les remplissages (M-54)", [ge["genres"][g] for g in CA.SORTES_CASE], "var(--s1)")],
+                "Cases de cadres : leur sorte, lue sur un mot ou sur tous les remplissages")
+    g6 = barres(["partagent une racine"], [("observé", [100 * ctl["etendu"]["part_partage"]], "var(--s3)"),
+                                           ("hasard (moyenne)", [100 * ctl["etendu"]["hasard_part_moyenne"]], "var(--grey)")],
+                "Cases de cadres : couples de remplissages différents qui partagent une racine (%)", fmt=lambda v: f"{v:.1f}")
     choix = {f: sorted((c for c in cases if c.famille == f and c.genre != "pas assez"),
                        key=lambda c: (-c.textes, c.fixe))[:N_FICHES] for f in fams}
     opts = "".join(f"<option value='{E(g)}'>{E(g)}</option>" for g in CA.SORTES_CASE[:3])
@@ -112,6 +141,16 @@ contre {ctl['cadre']['hasard_seul_moyenne']:.0f} (au plus {ctl['cadre']['hasard_
 {ctl['formule']['un_seul_ensemble']} cases « un seul ensemble » contre {ctl['formule']['hasard_seul_moyenne']:.0f}. Valeur p de
 permutation p &lt; {1 / (ctl['cadre']['tirages'] + 1):.3f} pour les quatre mesures.</p>
 {g3}{g4}
+<h2>Les remplissages de plusieurs mots (M-54)</h2>
+<p>Dans les cases de cadres, {s['etendu']['plusieurs']:,} remplissages font plusieurs mots ; {s['etendu']['plusieurs_a_racine']:,} ont au
+moins un mot à racine. Chaque remplissage est maintenant lu par <b>toutes ses racines</b> : deux remplissages différents
+« partagent » un ensemble s'ils ont au moins une racine commune. Couples de remplissages différents qui partagent une
+racine : <b>{100 * ctl['etendu']['part_partage']:.1f} %</b>, contre {100 * ctl['etendu']['hasard_part_moyenne']:.1f} % si les
+remplissages sont rebattus entre les cases (au plus {100 * ctl['etendu']['hasard_part_max']:.1f} %, {ctl['etendu']['tirages']} tirages) ;
+cases « un seul ensemble » : {ctl['etendu']['un_seul_ensemble']} contre {ctl['etendu']['hasard_seul_moyenne']:.0f} (au plus
+{ctl['etendu']['hasard_seul_max']}). {s['etendu']['plusieurs_avec_principale']:,} remplissages de plusieurs mots contiennent la racine
+principale de leur case.</p>
+{g5}{g6}
 <h2>Les fiches</h2>
 <p class='small'>Les {N_FICHES} cases de cadres et les {N_FICHES} cases de formules qui ont le plus de textes, parmi celles qui ont au
 moins deux mots à racine différents. La case est le carré pointillé. Chaque fiche range les remplissages par ensemble

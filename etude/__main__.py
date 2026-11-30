@@ -112,7 +112,8 @@ def main() -> None:
         cxy[d] = AJ.cadres_xy(F_d, por[d].surveilles, trou_min=params["ajza"]["trou_min"], trou_max=params["ajza"]["trou_max"])
         res_aj[d] = AJ.resume(aj[d], cxy[d], F_d)
         fo[d] = FO.formules(rec[d], aj[d], por[d].surveilles, RG.occurrences(units, rec[d]),   # M-48
-                            params.get("formules", {}).get("mots_min", 3))
+                            params.get("formules", {}).get("mots_min", 3),
+                            FO.waw_detachee(units) if params.get("formules", {}).get("couper_waw_finale") else None)
         res_fo[d] = FO.resume(fo[d])
         typ[d] = TY.classer(rec[d], por[d].fiches, cxy[d], params)                 # typologie (M-35)
         res_ty[d] = TY.resume(typ[d])
@@ -174,6 +175,8 @@ def main() -> None:
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
     from . import calcul_ensembles as CEN
     journal["ensembles"] = CEN.calculer(units)                 # M-52 : second moteur, ensembles des صيغ
+    from . import typologie_exemples as TEX                    # M-55 : la typologie en exemples
+    journal["typologie_exemples"] = TEX.ecrire()
     from . import calcul_cases as CCA                          # M-53 : les cases et leurs ensembles
     journal["cases"] = CCA.calculer(units, rec["souple"], cxy["souple"], fo["souple"], por["souple"].surveilles)
     pages.ecrire_versets(units, SORTIES)                      # M-42 : les références s'ouvrent sur le verset

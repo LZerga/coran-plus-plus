@@ -163,9 +163,13 @@ def test_m50_porte3_par_sous_type():
     assert all(PO.nom_vue(f, vide) == "a_verifier" for f in (a5, a4, a3, a1))
 
 
-def test_m50_porte3_ne_construit_pas_les_familles(portes):
-    """M-50 : par défaut, les paires de la porte 3 sont dans « variation » mais restent des ponts (hors des familles)."""
-    fam, part = PO.vue_familles(portes.fiches, PARAMS), PO.vue_a_part(portes.fiches, PARAMS)
-    assert not PARAMS["porte"]["familles_porte3"]
-    assert all(f.porte != "3" for f in fam) and part and all(f.porte == "3" for f in part)
-    assert {id(f) for f in part} == {id(f) for f in portes.fiches if f.porte == "3"}
+def test_m50_porte3_et_familles(portes):
+    """M-50 : avec `familles_porte3` (décision du 2026-11-30), les paires de la porte 3 passées dans « variation »
+    construisent les familles ; sinon elles restent des ponts. Les autres paires de la porte 3 sont « à part »."""
+    for oui in (True, False):
+        p = {**PARAMS, "porte": {**PARAMS["porte"], "familles_porte3": oui}}
+        fam, part = PO.vue_familles(portes.fiches, p), PO.vue_a_part(portes.fiches, p)
+        p3_var = {id(f) for f in portes.fiches if f.porte == "3" and PO.nom_vue(f, p) == "variation"}
+        assert p3_var
+        assert ({id(f) for f in fam} >= p3_var) == oui and ({id(f) for f in part} >= p3_var) != oui
+        assert all(f.porte == "3" for f in part) and part

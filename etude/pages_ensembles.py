@@ -110,11 +110,12 @@ attendus si l'on tirait au hasard deux occurrences de formes différentes de la 
 dans le Coran (contrôle interne, M-52). Racine par racine (au moins {EN.PAIRES_MIN} paires, {c['racines_testees']}
 racines) : {c['marques_plus']} ont plus de même صيغة qu'attendu, {c['marques_moins']} moins (marque, pas un filtre).{ay}</p>
 {g2}{g3}{g4}
-<h2>Limites connues de la base</h2>
-<p class='small'>La base vient de l'écriture ; elle coupe parfois une même صيغة en deux : la ة devient ت devant un pronom
-(<bdi class='ar'>ءَالِهَة</bdi> / <bdi class='ar'>ءَالِهَتنَا</bdi> : au moins {limites['ta']} <bdi>صيغ</bdi> concernées) ;
-<bdi class='ar'>لِلَّه</bdi> a une base à part de <bdi class='ar'>ٱللَّه</bdi> (la lettre ل et l'article se fondent). Ces
-cas comptent ici comme « autre صيغة ». Rien n'est corrigé en attendant votre avis.</p>
+<h2>Ce qui compte comme une autre صيغة : votre règle, et les cas à signaler</h2>
+<p class='small'>Décision de l'auteur (2026-11-30) : une صيغة qui s'écrit autrement est une autre صيغة. La base reste donc
+telle quelle. Cas à signaler, où l'écriture seule sépare ce qu'on pourrait réunir : la ة devient ت devant un pronom
+(<bdi class='ar'>ءَالِهَة</bdi> / <bdi class='ar'>ءَالِهَتنَا</bdi> : au moins {limites['ta']} <bdi>صيغ</bdi>) ;
+<bdi class='ar'>لِلَّه</bdi> a une base à part de <bdi class='ar'>ٱللَّه</bdi> (la lettre ل et l'article se fondent dans
+l'écriture). Ces cas comptent comme « autre صيغة ».</p>
 <h2>Les fiches, une par racine</h2>
 <p class='small'>Par nombre de paires, puis par occurrences. Une fiche : l'ensemble (chaque صيغة, ses occurrences, ses
 sourates, ses formes écrites), puis ses substitutions dans les paires, avec les formes face à face et des exemples

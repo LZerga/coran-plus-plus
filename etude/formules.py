@@ -66,10 +66,17 @@ def place(i: int, n: int, L: int) -> str:
     return "fin" if i + n == L else "milieu"
 
 
+def waw_detachee(units) -> set[str]:
+    """Les formes de la واو mise à part (D-02), prises dans les données (cases `part == 1`)."""
+    return set(units.loc[units["part"] == 1, "form"])
+
+
 def formules(r, aj: dict, Q: set[str], occ_textes: dict[int, list[tuple[str, bool]]] | None = None,
-             mots_min: int = 3) -> list[Formule]:
+             mots_min: int = 3, couper_fin: set[str] | None = None) -> list[Formule]:
     """`aj` : les أجزاء fermés (ajza.ajza) ; `Q` : mots surveillés ; `occ_textes` : pour chaque texte, (verset, fin de
-    verset ?) de chaque occurrence (regles.occurrences) ; à défaut, la première occurrence vaut pour toutes."""
+    verset ?) de chaque occurrence (regles.occurrences) ; à défaut, la première occurrence vaut pour toutes.
+    `couper_fin` (M-48, décision du 2026-11-30) : un mot de cet ensemble (la واو mise à part) en dernière position sort
+    de la formule ; il reste visible dans « après »."""
     F = [t.forms for t in r.textes]
 
     def occs(k: int) -> list[tuple[str, bool]]:
@@ -85,9 +92,18 @@ def formules(r, aj: dict, Q: set[str], occ_textes: dict[int, list[tuple[str, boo
             return True
         return None
 
-    cand = {g: sorted(t) for g, t in aj.items() if garder(g) is not None}
+    def couper(g):
+        while couper_fin and g and g[-1] in couper_fin:
+            g = g[:-1]
+        return g
+
+    cand = {}
+    for g, t in aj.items():
+        g = couper(g)
+        if garder(g) is not None:
+            cand[g] = sorted(set(cand.get(g, [])) | set(t))
     for k, t in enumerate(r.textes):                    # les répétitions jamais prises dans un texte plus long
-        g = tuple(t.forms)
+        g = couper(tuple(t.forms))
         if t.n_occ > 1 and g not in cand and garder(g) is not None:
             cand[g] = [k]
     out = {}
@@ -187,8 +203,9 @@ def main() -> None:
     units = C.load()
     r = R.recenser(units, "souple", params)
     Q = PO.surveilles(r.textes, params)
-    fs = formules(r, AJ.ajza([t.forms for t in r.textes]), Q, RG.occurrences(units, r),
-                  params.get("formules", {}).get("mots_min", 3))
+    pf = params.get("formules", {})
+    fs = formules(r, AJ.ajza([t.forms for t in r.textes]), Q, RG.occurrences(units, r), pf.get("mots_min", 3),
+                  waw_detachee(units) if pf.get("couper_waw_finale") else None)
     table(fs).to_csv(SORTIES / "tables" / "formules_souple.csv", index=False, encoding="utf-8-sig")
     (SORTIES / "formules_souple.html").write_text(page_formules(fs, "souple"), encoding="utf-8")
     import json

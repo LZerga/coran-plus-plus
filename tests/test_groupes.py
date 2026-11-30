@@ -31,9 +31,9 @@ def e2(souple, vue_variation):
 
 
 def test_chiffres(e2, souple, vue_variation):
-    """Lot 2 bis. (Lot 2, ancien recensement : 551 groupes, 598 noyaux, plus grand groupe 80 ; avant M-46 : 744, 920, 807.)"""
+    """Lot 2 bis. (Lot 2, ancien recensement : 551 groupes, 598 noyaux, plus grand groupe 80 ; avant M-46 : 744, 920, 807 ; avant M-50 : 807, 984, 807.)"""
     s = G.resume(e2, souple, PARAMS["groupes"]["ecart_max"])
-    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (807, 984, 807)       # M-46 : + 63 groupes de paires courtes
+    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (735, 1026, 1724)     # M-50 : la porte 3 (A4, A5) construit les familles
     assert s["textes_groupes"] == len({x for f in vue_variation for x in (f.a, f.b)})
 
 

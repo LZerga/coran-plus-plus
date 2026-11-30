@@ -2208,3 +2208,76 @@ tests nouveaux ; statut ملاحظ) :
   aussi la part de même صيغة.
 - **Suite possible de M-49** : lire les remplissages de plusieurs mots (le mot qui change à l'intérieur) ; la fiche
   commune (partie fixe, puis chaque case et son ensemble) reliée aux pages des formules et des cadres.
+
+### Décisions de l'auteur du 2026-11-30 (réponses aux questions en attente)
+- **M-50 (familles)** : « je penche plus vers le fait que ces paires construisent aussi les familles […] s'il n'y a pas
+  de problème réel, on les construit aussi avec les familles ». Appliqué : `porte.familles_porte3: true`, puis examen
+  des familles avant / après (taille du plus grand groupe, noyaux, cadres) pour dire s'il y a un problème réel.
+- **M-50 (A3)** : « pour A3, les réponses incertaines, je préfère les garder dans "à vérifier" ». Appliqué :
+  `vues.porte3_variation: [A4, A5]` ; les paires A3 de la seule porte 3 restent dans la vue « à vérifier ».
+- **M-48 (واو)** : « on coupe la واو seulement à la fin d'une formule ». La واو initiale reste.
+- **M-30 (2)** : « pas d'étiquettes ». Les classes de substitution ne sont pas comparées aux étiquettes du corpus.
+- **M-33** : « propose-moi une page "la typologie en exemples" et on la discute » ; remarque : « A2 la clôture change,
+  mais il y a aussi les débuts qui changent ? ». La page montrera aussi les paires dont le début change.
+- **M-39 / M-41** : fondus dans M-49 (l'arbre est la lecture du second moteur : partie fixe, puis ses cases).
+- **M-52** : « chaque صيغة qui s'écrit différemment est différente d'une autre (s'il y a des cas problèmes, tu les
+  mentionnes) ». La base reste telle quelle ; les cas problèmes sont listés sur la page des ensembles.
+- **M-53, suite** : « tu lis les remplissages de plusieurs mots » (M-54).
+
+### M-54 — Les remplissages de plusieurs mots, lus par racine (2026-11-30, protocole fixé avant calcul)
+**Décision de l'auteur** : « tu lis les remplissages de plusieurs mots ». Suite de M-53 : dans les cases de cadres, les
+deux tiers des remplissages font plusieurs mots et n'étaient pas lus.
+**Protocole** (cases de cadres de M-53 ; les cases autour des formules n'ont qu'un mot) :
+1. Chaque remplissage, d'un mot ou de plusieurs, est lu par **l'ensemble de ses racines** (les racines de ses mots ; les
+   mots sans racine ne comptent pas). Un remplissage sans aucun mot à racine est mis à part.
+2. **Par case, lecture étendue** : parmi les couples de remplissages différents qui ont chacun au moins une racine
+   (pondérés par leurs nombres), la part qui **partage au moins une racine** ; la racine présente dans le plus de
+   remplissages (l'ensemble principal étendu) et sa part ; la sorte étendue : « un seul ensemble » si tous les
+   remplissages à racine contiennent la racine principale (au moins deux remplissages différents), « un ensemble
+   dominant » si au moins la moitié la contient, « dispersée » sinon. Pour les remplissages de plusieurs mots : la part
+   qui contient la racine principale de la case.
+3. **Contrôle** : les remplissages (avec leurs racines) rebattus entre les cases de cadres, chaque case gardant sa
+   taille ; 100 tirages, graine 20261130 ; part de couples qui partagent une racine et cases « un seul ensemble »,
+   observées contre le hasard. Marque, pas un filtre.
+4. **Sortie** : une section de la page `cases.html` (graphiques), les remplissages de plusieurs mots dans chaque fiche avec
+   les mots de la racine principale en gras ; colonnes ajoutées à `cases_ensembles.csv`. Description seulement.
+
+### M-55 — La typologie en exemples (M-33), page à discuter (2026-11-30, protocole fixé avant le tirage)
+**Demande de l'auteur** : « propose-moi une page "la typologie en exemples" et on la discute » ; remarque : « A2 la
+clôture change, mais il y a aussi les débuts qui changent ? ».
+**Protocole** : à partir de `typologie_souple.csv` (classement M-35, M-36, segments souples). Pour chaque type (A1 à A5,
+B, C, D) : sa définition, son nombre de paires, ses natures de changement, et **3 paires tirées au hasard** (graine
+20261201), les mots qui changent mis en évidence, les versets cliquables. **Proposition pour la remarque** : parmi les
+paires A1 (un mot ou un bloc remplacé ailleurs qu'à la fin), celles dont le **premier mot diffère** dans les deux
+textes forment « l'ouverture change », le pendant de A2 ; elles sont comptées et montrées (3 exemples, même graine),
+sans changer le classement tant que l'auteur n'a pas décidé. Présentation seulement : aucun calcul ne change.
+
+**Résultats des décisions du 2026-11-30** (calcul complet du même jour) :
+- **M-50 appliqué** : vue « variation » 9 399 paires (A4 et A5 de la seule porte 3 compris), « à vérifier » 121 (les A3,
+  et une autre). Avec `familles_porte3: true` : 735 groupes (807 avant), 3 782 textes dans les familles (3 240 avant) ; le
+  plus grand groupe passe de 807 à **1 724 textes**. **Examen « problème réel ? »** : ce grand groupe n'est qu'une partie
+  reliée ; le découpage en noyaux (M-08) le coupe en **261 noyaux** (médiane 4 textes, au plus 61, aucun d'un seul
+  texte), dont 213 ont un cadre. Sur tout le Coran : 1 026 noyaux (984 avant), 965 avec un cadre ; cadres des familles
+  668 (706 avant), noyaux sans cadre 61 (36 avant) ; catalogue 266 fiches (225 avant), liens « toujours » 472 (393
+  avant). **Conclusion** : pas de problème réel pour la lecture, qui se fait par noyaux ; le coût est de 38 cadres de
+  familles en moins et de 25 noyaux sans cadre en plus. La décision de l'auteur est gardée. Le réseau compte ses
+  carrés par groupe : 64 groupes avec carrés (95 avant), la plupart dans le grand groupe (1 760 carrés).
+- **M-48 appliqué** (`formules.couper_waw_finale`) : 5 127 formules de 3 mots ou plus (5 556 avant), 3 837 formules
+  courtes (4 170 avant), 18 725 occurrences. La واو coupée reste visible dans la colonne « après » de la fiche.
+- **M-52** : la page des ensembles dit la règle de l'auteur (une صيغة écrite autrement est une autre صيغة) et liste les
+  cas à signaler (ة / ت devant un pronom, au moins 89 صيغ ; `لِلَّه`).
+
+**Résultats M-54** (section de `cases.html` ; 2 tests nouveaux) : 12 311 remplissages de plusieurs mots dans les cases de
+cadres, dont 11 527 avec au moins un mot à racine. **Correction de M-53** : 1 023 trous vides (x et y se touchent)
+étaient comptés comme « plusieurs mots » ; ils sont maintenant à part (« vide »). Lecture étendue (chaque remplissage
+lu par toutes ses racines) : couples de remplissages différents qui partagent une racine **20,5 %**, contre **1,7 %** au
+hasard (au plus 1,9 %, 100 tirages) ; cases « un seul ensemble » **393** contre 15 (au plus 25) ; sortes : un seul
+ensemble 393, un ensemble dominant 1 705, dispersée 1 108, pas assez 829 (lues sur un mot seulement : 185, 685, 195,
+2 970). 6 131 remplissages de plusieurs mots contiennent la racine principale de leur case (en gras dans les fiches).
+Ce que la mesure apprend : les remplissages de plusieurs mots puisent eux aussi dans l'ensemble de leur case ; la
+lecture étendue fait passer de 1 065 à 3 206 cases lisibles.
+
+**Résultats M-55** (page `typologie_exemples.html`, étage « Les paires ») : 29 443 paires ; A1 480, A2 556, A3 2 159,
+A4 4 308, A5 2 017, B 14 389, C 1 784, D 3 750. **L'ouverture change** : 207 des 480 paires A1 (43 %) ont un premier mot
+différent dans les deux textes : le pendant de A2 est presque aussi fréquent que le reste de A1. Rien n'est changé dans
+le classement ; la page est à discuter avec l'auteur.
