@@ -19,6 +19,7 @@ ETAGES = [
          ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
          ("typologie_souple.html", "Typologie", "les paires rangées par type et par nature de changement", True),
          ("typologie_exemples.html", "Typologie en exemples", "chaque type avec 3 paires, pour discuter la liste (M-55)", False),
+         ("typologie_revue.html", "Revoir la typologie", "la forme de ce que les paires partagent, vos jugements relus, une proposition (M-57)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("portes_elargies.html", "Portes élargies", "les portes par bases et par racines (essai M-45)", False)]},

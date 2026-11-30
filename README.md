@@ -34,7 +34,7 @@ règles du projet.
 | 5 | Catalogue, changements liés et indépendants, invariants (M-28) ; tradition et validation humaine selon l'auteur | fait (sans la tradition) |
 | 7 | Surgénération et prédiction à l'aveugle : règles apprises sur A, vérifiées sur B (M-29) | fait |
 | 6 | Classes de substitution : chaque remplacement compté une fois par paire de textes, confirmé sur l'autre moitié (M-30 bis) | fait |
-| — | Typologie, أجزاء, cadres « x … y », arbres (M-33 à M-41) | fait (essais) |
+| — | Typologie, أجزاء, cadres « x … y », arbres (M-33 à M-41) ; A6 (M-56) ; revue de la typologie par la forme des paires (M-57) | fait ; revue à discuter |
 | — | Couverture, pourcentages sur le Coran entier, échelle des portes (bases, racines), porte courte (M-42 à M-46) | fait |
 | — | Validations à l'aveugle : vues de la porte (M-31), nouvelles portes (M-47), seuil de 3 mots (M-48 bis), vue « à vérifier » par sous-type (M-50) | fait |
 | — | La formule : un seul sens, page « Formules » ; vue « partage » scindée (M-48) | fait |

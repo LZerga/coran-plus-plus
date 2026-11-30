@@ -2293,3 +2293,75 @@ nouveau : les codes déjà validés (A3, A4, A5) ne changent pas.
 A1 274 (480 avant), les autres types inchangés (A2 556, A3 2 159, A4 4 308, A5 2 017, B 14 389, C 1 784, D 3 750).
 Versets : A6 22, A1 55. Une seule paire A1 garde un premier mot différent (sa zone ne commence pas au premier mot dans
 les deux textes ; voir la page). Pages `typologie_*.html`, `typologie_exemples.html` et `mots_*.html` à jour.
+
+### M-57 — Revoir la typologie : la forme de ce que les deux textes partagent (2026-11-30, exploratoire, protocole fixé avant calcul)
+**Remarques de l'auteur** : le seuil « la moitié des mots » et le « partage faible » empêchent de voir des choses
+intéressantes ; un cadre « x … y » (x et y : un mot ou un جزء) parcourt les types ; dans A comme dans B et C, on peut
+distinguer des mots ou des أجزاء seuls et continus (le continu et le discontinu sont peut-être importants) ; B peut se
+distinguer par le début, la fin, le milieu, comme A ; la distinction entre mot et جزء peut être importante ; la nature
+est à revoir. Demande : « aide-moi à revoir cette typologie ».
+**Protocole** (segments souples ; les 29 443 paires de `typologie_souple.csv` ; rien ne change dans le classement) :
+1. **Alignement** : chaque paire est réalignée par le comparateur de la porte (`pairs.compare`, sans pivot). Les mots
+   identiques alignés (E0) sont les **parties fixes**.
+2. **Blocs communs** : suites de mots identiques consécutifs dans les deux textes. Un bloc d'un mot est un **mot**, de 2
+   mots un **جزء de 2**, de 3 ou plus un **جزء de 3 ou plus** (seuil de la formule, M-48 bis). Un bloc est **ancré** s'il
+   porte au moins un mot non surveillé (mots surveillés de la porte, Coran entier).
+3. **Dimensions de chaque paire** :
+   (a) **continuité** : nombre de blocs communs (1 = continu ; 2 ; 3 ou plus = discontinu), aussi compté sur les seuls
+       blocs ancrés ;
+   (b) **plus long bloc** : mot, جزء de 2, جزء de 3 ou plus ;
+   (c) **bords** : le premier bloc ouvre-t-il les deux textes, le dernier les ferme-t-il : les deux bords, le début
+       seulement, la fin seulement, aucun bord ;
+   (d) **ordre** : les blocs dans le même ordre (parallèle) ou non (croisé) ;
+   (e) **forme**, qui résume (a) à (d) : croisée ; incluse (tout le texte court est dans les blocs communs) ; cadre
+       « x ▢ y » (les deux bords, un trou) ; chaîne « x ▢ y ▢ z » (les deux bords, plusieurs trous) ; début commun
+       « x ▢ » ; fin commune « ▢ y » ; milieu « ▢ x ▢ » (aucun bord) ;
+   (f) **quantité** : part des mots identiques (du plus long texte), comme mesure et non comme frontière.
+4. **Croisements** avec les types actuels (A1 à A6, B, C, D), dont B par place.
+5. **Un cadre traverse-t-il les types ?** Pour chaque cadre « x … y » ancré (M-34, au moins 3 textes) partagé par au moins
+   5 paires (les deux textes le portent, remplis autrement) : les types de ces paires ; x et y, mot ou جزء.
+6. **Natures plus fines**, pour voir ce qui est peuplé : remplacement d'un mot par un mot de même base (une lettre ou un
+   pronom en plus, E1 ; un autre pronom, E2), de même racine (E3), d'autre racine (E4) entre deux mots à racine, un mot
+   à racine et un mot sans racine, deux mots sans racine ; ajout ou retrait d'un mot sans racine, d'un mot à racine, de
+   plusieurs mots ; déplacement d'un mot ou de plusieurs.
+7. **Relecture de vos jugements** : les 290 paires jugées à l'aveugle (M-31, M-47, M-48 bis, M-50), réalignées de même ;
+   part de « oui » parmi les réponses tranchées selon chaque dimension (marge de Wilson). Les échantillons ont été tirés
+   par groupes, pas au hasard dans tout le Coran : la relecture décrit vos jugements, elle ne mesure pas le Coran.
+8. **Sortie** : page `typologie_revue.html` (graphiques, exemples, proposition), table `formes_paires_souple.csv`,
+   `formes.json` ; calcul à part `python -m etude.calcul_formes`. Description seulement.
+
+**Résultats M-57** (page `typologie_revue.html`, étage « Les paires » ; table `formes_paires_souple.csv`, `formes.json` ;
+calcul à part `python -m etude.calcul_formes`, environ 30 s ; modules `etude/formes.py`, `etude/pages_formes.py`, 6 tests
+nouveaux ; statut ملاحظ, exploratoire) :
+- **Les formes** (29 443 paires) : début commun « x ▢ » 11 796, milieu « ▢ x ▢ » 9 115, fin commune « ▢ y » 4 025, croisée
+  2 431, cadre « x ▢ y » 1 718, chaîne 227, sans mot identique 131.
+- **Types × formes** : A1 = le cadre (273 sur 274), A2 = le début commun (556), A6 = la fin commune (206) ; A3 se range par
+  place (début commun 1 211, fin commune 620, cadre 326) ; **B par place** : début commun 6 044, milieu 5 200, fin
+  commune 2 139, croisée 690, cadre 268 ; **D** : croisée 1 095, milieu 1 042, début commun 895, **cadre 634**.
+- **Un cadre traverse les types** : 524 cadres « x … y » ancrés partagés par au moins 5 paires ; 1 type : 61 ; 2 : 155 ;
+  3 : 169 ; 4 : 95 ; 5 ou plus : 44 (463 dans au moins deux types). Types traversés en moyenne : x et y des mots 3,0
+  (344 cadres) ; mot et جزء 2,6 ; جزء et mot 2,4 ; deux أجزاء 2,2. 201 cadres ont des paires A, B et C.
+- **Ce que contiennent les trous** : sur 2 159 paires **A3**, 326 seulement ont des trous vides d'un côté (un vrai ajout ou
+  retrait), **1 657 un trou rempli des deux côtés, de longueurs inégales** (ex. `ٱلْمُفْلِحُون` / `وَقُود ٱلنَّار` à la fin), 176
+  les deux : le comparateur ne nomme « remplacement » qu'un mot contre un mot (Q29) et compte le reste en ajouts et
+  retraits. Ce sont surtout des clôtures qui changent, comme en A2.
+- **Vos 290 jugements relus** (193 oui, 34 non, 58 incertains, 5 sans réponse ; part de oui parmi les réponses
+  tranchées) : selon la part des mots identiques, de moins de 30 % à 70 % et plus : 62, 77, 85, 89, 100, 100 % (une pente,
+  pas de marche à 50 %) ; **un seul bloc commun : 93 % au-dessus de la moitié, 94 % en dessous ; deux blocs : 96 % et
+  47 %** ; une formule (3 mots ou plus) : 99 % et 91 % ; un جزء de 2 : 89 % et 56 %. Par forme : fin commune 98 % (48 sur
+  49), milieu 88 %, début commun 84 % (32 incertains sur 116), cadre 83 %, croisée 33 %. Ces échantillons ont été tirés
+  par groupes, pour d'autres questions : ils décrivent les jugements de l'auteur, pas le Coran.
+- **Natures plus fines** (paires qui ont au moins un tel changement) : même base, une lettre en plus 2 993 ; un pronom en
+  plus 2 495 ; un autre pronom 1 058 ; même racine, autre صيغة 5 759 ; autre racine, deux mots à racine 3 751 ; un mot à
+  racine contre un mot sans racine 1 111 ; deux mots sans racine 1 090 ; ajout ou retrait d'un mot sans racine 6 659,
+  d'un mot à racine 13 007, de plusieurs mots 27 512 ; déplacement d'un mot 4 504, de plusieurs mots 4 445.
+- **Écarts au protocole, ajoutés après le premier calcul** (marqués) : (1) la variante « sans mots surveillés isolés »
+  effaçait aussi les bords communs (une واو qui ouvre les deux textes) ; règle retenue : un mot surveillé isolé compte
+  comme partie commune seulement s'il tient un bord ; (2) la nature « une lettre ou un pronom » coupée en deux ; (3) la
+  lecture des trous des deux côtés (vide d'un côté, un mot pour un mot, inégal), ajoutée en voyant les exemples A3 ;
+  (4) les tableaux croisés de vos jugements (continuité, plus long bloc, forme, chacun au-dessus et en dessous de la
+  moitié).
+- **Proposition à discuter** (sur la page) : décrire chaque paire sans seuil, par (1) la **forme** (où est la partie
+  commune), (2) **ce dont elle est faite** (continue ou discontinue ; mot, جزء court, formule ; pour un cadre, x et y),
+  (3) **chaque trou** (son remplissage des deux côtés, puis la nature fine). La quantité devient une mesure. Rien n'est
+  changé dans le classement.

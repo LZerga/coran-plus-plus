@@ -7,9 +7,10 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-30.
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-55 (M-33) | **À discuter** : la page `typologie_exemples.html` (chaque type avec 3 paires). Les noms et frontières des types vous conviennent-ils ? Faut-il en fusionner ou en séparer ? La frontière entre C (construction partagée) et D (partage faible) par le cadre ancré vous paraît-elle juste ? | classement actuel |
+| M-57 | **À discuter : revoir la typologie** (page `typologie_revue.html`). Vos jugements relus : un seul bloc commun donne 93-94 % de « oui » au-dessus comme en dessous de la moitié ; un partage en deux blocs, 96 % au-dessus et 47 % en dessous ; la fin commune 98 %. A3 est surtout fait de remplacements inégaux (1 657 sur 2 159). Proposition : la forme (cadre, chaîne, début commun, fin commune, milieu, croisée) comme premier axe ; continu ou discontinu, et mot / جزء court / formule comme deuxième ; chaque trou (vide d'un côté, un mot pour un mot, inégal) et sa nature fine comme troisième ; la quantité comme simple mesure. Cinq questions sur la page. | classement actuel (A1 à A6, B, C, D) |
 
 ## Décidé, reste à coder
+- **M-57 fait (2026-11-30), exploratoire** : la forme de chaque paire, les cadres qui traversent les types, vos 290 jugements relus (page `typologie_revue.html`). La question M-55 (noms et frontières des types) est reprise dans M-57.
 - **M-56 fait (2026-11-30)** : « A6 l'ouverture change » est un type à part (206 paires ; A1 garde 274 paires, changées au milieu).
 - **Tranché le 2026-11-30, appliqué** : M-50 (A4, A5 dans « variation », A3 reste « à vérifier » ; la porte 3 construit les familles : pas de problème réel, le grand groupe est coupé en 261 noyaux) ; M-48 (la واو seule en fin de formule est coupée) ; M-30 (2) (pas d'étiquettes) ; M-39 / M-41 (fondus dans M-49) ; M-52 (une صيغة écrite autrement est une autre صيغة ; cas signalés sur la page).
 - **M-54 fait (2026-11-30)** : les remplissages de plusieurs mots lus par toutes leurs racines (page `cases.html`) : 20,5 % des couples de remplissages d'une case partagent une racine, contre 1,7 % au hasard.
