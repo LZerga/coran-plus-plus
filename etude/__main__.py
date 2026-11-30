@@ -115,7 +115,7 @@ def main() -> None:
                             params.get("formules", {}).get("mots_min", 3),
                             FO.waw_detachee(units) if params.get("formules", {}).get("couper_waw_finale") else None)
         res_fo[d] = FO.resume(fo[d])
-        typ[d] = TY.classer(rec[d], por[d].fiches, cxy[d], params)                 # typologie (M-35)
+        typ[d] = TY.classer(rec[d], por[d].fiches, cxy[d], params, por[d].surveilles)   # typologie (M-35 ; M-58 : par la forme)
         res_ty[d] = TY.resume(typ[d])
         mo[d] = MO.remplacements(rec[d], typ[d])                                   # typologie des mots (M-37)
         res_mo[d] = MO.resume(mo[d])

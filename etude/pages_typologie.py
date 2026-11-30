@@ -1,100 +1,96 @@
-"""Page de la typologie des متشابهات : types, natures, matrice, validation (JOURNAL M-33 à M-35)."""
+"""Page de la typologie des متشابهات (JOURNAL M-33 à M-36 ; M-58 : la typologie par la forme)."""
 
 from __future__ import annotations
 
-import collections
-import csv
-import random
-
+from . import formes as FM
 from . import typologie as TY
-from .chemins import SORTIES
 from .pages import E, NOMS, barres, page
 from .recensement import Recensement
 
 
-def _validation(r: Recensement, cl: list[TY.Classe]) -> dict[str, collections.Counter]:
-    """Réponses de l'auteur (M-31) par type, quand les 100 paires sont dans les fiches (segments seulement)."""
-    cle, rep = SORTIES / "tables" / "validation_cle.csv", SORTIES / "validation_reponses.csv"
-    if r.decoupage != "souple" or not cle.exists() or not rep.exists():
-        return {}
-    with open(rep, encoding="utf-8-sig", newline="") as f:
-        reponses = {int(x["num"]): x["reponse"] for x in csv.DictReader(f)}
-    par_textes = {(" ".join(r.textes[c.a].forms), " ".join(r.textes[c.b].forms)): c.type for c in cl}
-    out = collections.defaultdict(collections.Counter)
-    with open(cle, encoding="utf-8-sig", newline="") as f:
-        for x in csv.DictReader(f):
-            t = par_textes.get((x["texte_a"], x["texte_b"])) or par_textes.get((x["texte_b"], x["texte_a"]))
-            if t:
-                out[t][reponses.get(int(x["num"]), "")] += 1
-    return out
+def chaleur(m: dict[str, dict[str, int]], cols: list[str], titre: str, noms_lignes=None) -> str:
+    """Tableau croisé ; chaque case teintée selon sa part dans la ligne."""
+    tete = "".join(f"<th>{E(c)}</th>" for c in cols)
+    lignes = []
+    for l, row in m.items():
+        tot = sum(row.get(c, 0) for c in cols)
+        if not tot:
+            continue
+        cases = "".join(
+            f"<td class='n' style='background:color-mix(in srgb, var(--s1) {min(85, 100 * v / tot):.0f}%, transparent)'>"
+            f"{v:,}</td>" if v else "<td class='n small'>·</td>" for v in (row.get(c, 0) for c in cols))
+        lignes.append(f"<tr><th>{E((noms_lignes or {}).get(l, l))}</th>{cases}<td class='n'><b>{tot:,}</b></td></tr>")
+    return (f"<p class='small'><b>{E(titre)}</b> (la teinte suit la part de chaque case dans sa ligne)</p>"
+            f"<div class='wrap'><table><tr><th></th>{tete}<th>total</th></tr>{''.join(lignes)}</table></div>")
+
+
+def _court(f: str) -> str:
+    return {"sans partie commune": "sans partie"}.get(f, f.split(" ")[0] if not f.startswith("fin") else "fin")
 
 
 def page_typologie(r: Recensement, cl: list[TY.Classe]) -> str:
     s = TY.resume(cl)
-    g1 = barres(list(TY.TYPES), [("paires", [s["types"][t] for t in TY.TYPES], "var(--s1)")],
-                "Les paires de la porte, par type d'تشابه")
-    m = TY.matrice(cl)
-    vmax = max(max(v.values()) for v in m.values()) or 1
-    tete = "<tr><th>type \\ nature</th>" + "".join(f"<th>{E(n)}</th>" for n in TY.NATURES) + "<th>paires</th></tr>"
-    lignes = ""
-    for t in TY.TYPES:
-        cases = "".join(
-            f"<td class='n' style='background:color-mix(in srgb, var(--s1) {int(60 * m[t][n] / vmax)}%, transparent)'>{m[t][n]:,}</td>"
-            for n in TY.NATURES)
-        lignes += f"<tr><th>{E(TY.NOMS_TYPES[t])}</th>{cases}<td class='n'><b>{s['types'][t]:,}</b></td></tr>"
-    val = _validation(r, cl)
-    val_html = ""
-    if val:
-        g2 = barres(list(TY.TYPES), [(x, [val.get(t, collections.Counter())[x] for t in TY.TYPES], col)
-                                     for x, col in (("oui", "var(--s3)"), ("non", "var(--s2)"), ("incertain", "var(--grey)"))],
-                    "Vos 100 réponses (validation à l'aveugle) selon le type")
-        val_html = (f"<h2>Le lien avec votre validation</h2><p>Les 100 paires que vous avez jugées à l'aveugle (M-31), "
-                    f"rangées par type. Le critère du type B (bloc de 3 mots) a été tiré de ces mêmes réponses : il demande "
-                    f"une confirmation sur d'autres paires.</p>{g2}")
-    rng = random.Random(35)
-    ex = ""
-    for t in TY.TYPES:
-        L = [c for c in cl if c.type == t]
-        for c in rng.sample(L, min(3, len(L))):
-            ex += (f"<tr><td>{E(t)}</td><td class='ar'>{E(' '.join(r.textes[c.a].forms))}<br><span class='refs'>{E(r.textes[c.a].refs[0])}</span></td>"
-                   f"<td class='ar'>{E(' '.join(r.textes[c.b].forms))}<br><span class='refs'>{E(r.textes[c.b].refs[0])}</span></td>"
-                   f"<td class='small'>{E(' | '.join(c.natures))}<br><bdi class='ar'>{E(c.cadre)}</bdi><br>{E(' | '.join(c.marques))}</td></tr>")
+    g1 = barres([_court(f) for f in FM.FORMES], [("paires", [s["formes"][f] for f in FM.FORMES], "var(--s1)")],
+                "Les paires de la porte, par forme")
+    xy = s["xy"]
+    ks = [k for k in ("mot … mot", "mot … جزء", "جزء … mot", "جزء … جزء") if k in xy]
+    g2 = barres(ks, [("cadres et chaînes", [xy[k] for k in ks], "var(--s3)")],
+                "Cadres et chaînes : x et y, mot ou جزء") if ks else ""
+    t_comp = chaleur(s["forme_composition"], list(FM.COMPOSITIONS), "Forme × composition (paires)")
+    t_trous = chaleur(s["forme_trous"], list(FM.TROU_SORTES),
+                      "Forme × sorte des trous (paires qui ont au moins un trou de chaque sorte)")
+    nat_formes = {n: {f: s["forme_natures"][f][n] for f in FM.FORMES} for n in FM.NATURES}
+    t_nat = chaleur(nat_formes, list(FM.FORMES), "Natures × formes (paires qui ont au moins un changement de chaque nature)")
+    groupes = "".join(f"<tr><td>{E(g)}</td><td>{E(n)}</td><td class='n'>{s['natures'][n]:,}</td></tr>"
+                      for g, ns in FM.GROUPES_NATURES for n in ns)
+    t_q = chaleur(s["forme_quantite"], list(FM.BANDES), "Forme × part des mots identiques (une mesure, plus une frontière)")
+    t_anc = chaleur(s["ancien_forme"], list(FM.FORMES), "Ancien type × forme (paires)", TY.NOMS_TYPES)
+    suf = r.decoupage
     corps = f"""
-<h1>Typologie des متشابهات — {NOMS[r.decoupage]}</h1>
-<p>M-33 à M-35. Chaque paire de la porte reçoit un <b>type</b> selon ce que les deux textes partagent : <b>A</b> presque
-tout le texte (au moins la moitié des mots identiques ; A1 un mot remplacé au milieu, A2 la clôture change, A3 ajout ou retrait,
-A4 plusieurs changements, A5 un mot déplacé, A6 l'ouverture change, M-56) ; <b>B</b> un bloc identique d'au moins 3 mots dans des textes différents ;
-<b>C</b> un cadre « x … y » ancré (au moins un mot non surveillé) avec des remplissages différents ; <b>D</b> seulement des mots dispersés. Et une ou plusieurs
-<b>natures</b> selon ce qui change : un mot de même racine, une lettre ou un pronom, un mot d'une autre racine, un ajout
-ou un retrait, un déplacement, plusieurs mots (le trou d'un cadre C). Description seulement.</p>
-<p>{s['paires']:,} paires. Marques : « à vérifier » (seulement la porte 3) surtout en A4 ({s['a_verifier_par_type']['A4']:,}) et A5
-({s['a_verifier_par_type']['A5']:,}). Type C (M-36) : seulement des cadres ancrés (x ou y contient un mot non surveillé) ;
-une paire C partage en moyenne {s['C_cadres_par_paire']} cadres ancrés, tous notés dans la table ; {s['D_cadres_mots_frequents']:,} paires D
-ne partagent que des cadres de mots fréquents (marque). Entrées par l'échelle et la porte courte (M-46), rangées en A
-avec leur marque : {s.get('A_par_marque', {}).get('par bases', 0):,} « par bases », {s.get('A_par_marque', {}).get('par racines', 0):,}
-« par racines », {s.get('A_par_marque', {}).get('courte', 0):,} « courtes ».</p>
+<h1>Typologie des متشابهات — {NOMS[suf]}</h1>
+<p><b>M-58, décision de l'auteur (2026-11-30)</b> : la typologie se lit par la <b>forme</b> de ce que les deux textes
+partagent, et non plus par le seuil de la moitié des mots (revue M-57). Chaque paire est réalignée ; ses mots identiques
+alignés forment des <b>parties communes</b> (un petit mot surveillé isolé n'en est une que s'il tient un bord). Trois axes :</p>
+<ol><li><b>La forme</b> : où est la partie commune. Cadre « x ▢ y » (les deux bords communs, un trou), chaîne « x ▢ y ▢ z »
+(plusieurs trous), début commun « x ▢ » (la clôture change), fin commune « ▢ y » (l'ouverture change), milieu « ▢ x ▢ »,
+croisée (l'ordre change), sans partie commune.</li>
+<li><b>La composition</b> : continue (une seule partie commune) ou discontinue (plusieurs) ; son plus long bloc : un mot, un
+جزء court (2 mots) ou une formule (3 mots ou plus). Pour un cadre ou une chaîne : x et y, chacun mot ou جزء.</li>
+<li><b>Chaque trou</b>, lu des deux côtés : vide d'un côté (ajout ou retrait), un mot pour un mot, plusieurs mots ; et la
+<b>nature</b> de chaque changement, en cinq groupes (تشابه, اختلاف, ajout ou retrait, remplacement de plusieurs mots,
+déplacement).</li></ol>
+<p>Le <b>type</b> d'une paire s'écrit forme · composition (par exemple « fin commune ▢ y · continue · formule »). La part des
+mots identiques n'est plus qu'une mesure. L'ancien type (A1 à A6, B, C, D) reste dans la table (colonne
+<code>type_ancien</code>). {s['paires']:,} paires.</p>
 {g1}
-<h2>La matrice des types</h2>
-<p>Une paire compte dans chaque nature qu'elle porte ; la couleur suit le nombre de paires.</p>
-<div class='wrap'><table>{tete}{lignes}</table></div>
-{val_html}
-<h2>Exemples par type (tirés au sort)</h2>
-<div class='wrap'><table><tr><th>type</th><th>texte 1</th><th>texte 2</th><th>nature, cadre, marques</th></tr>{ex}</table></div>
+<h2>La composition</h2>{t_comp}{g2}
+<h2>Les trous</h2>{t_trous}
+<h2>Les natures</h2>
+<div class='wrap'><table><tr><th>groupe</th><th>nature</th><th>paires</th></tr>{groupes}</table></div>
+{t_nat}
+<h2>La quantité, comme mesure</h2>{t_q}
+<h2>D'où viennent les formes : l'ancien classement</h2>{t_anc}
+<p>Exemples de chaque forme et de chaque composition : <a href='typologie_exemples.html'>la typologie en exemples</a>
+(segments souples). Vos jugements à l'aveugle relus par forme et par composition : <a href='typologie_revue.html'>revoir la
+typologie</a> (M-57).</p>
 <h2>Limites connues</h2>
 <ul>
-<li>Les mots sans racine (لَهم / لَكُم) n'ont pas de racine dans l'annotation : leur remplacement sort comme « autre
-racine ».</li>
-<li>Un bloc commun ne compte que des mots identiques : <bdi class='ar'>أُولَٰئِك / فَأُولَٰئِك هُم ٱلْمُفْلِحُون</bdi> n'a qu'un
-bloc de 2 mots et peut tomber en D.</li>
-<li>Les paires hors de la porte ne sont pas classées.</li>
+<li>Pour une paire croisée, les trous ne se lisent pas : ses natures viennent des opérations du comparateur, qui compte un
+remplacement de plusieurs mots en ajouts et retraits.</li>
+<li>Un mot sans racine (particule, pronom, nom propre) n'a pas de racine dans l'annotation : son remplacement est
+« autre racine » ou « deux mots sans racine ».</li>
+<li>La base coupe parfois une même صيغة en deux (ة / ت devant un pronom ; <bdi class='ar'>لِلَّه</bdi>, M-52) : ces cas
+comptent comme « autre صيغة ».</li>
+<li>La vue « variation » de la porte 3 garde son critère par anciens sous-types (A4, A5 ; M-50) ; la typologie des mots
+(M-37) reste sur l'ancien classement.</li>
 </ul>
-<p class='small'>Toutes les paires et leur type sont dans <code>tables/typologie_{r.decoupage}.csv</code>.</p>"""
-    return page(f"Typologie — {NOMS[r.decoupage]}", corps)
+<p class='small'>Toutes les paires, leur type et leur ancien type sont dans <code>tables/typologie_{suf}.csv</code>.</p>"""
+    return page(f"Typologie — {NOMS[suf]}", corps)
 
 
 def section_accueil(res: dict) -> str:
-    rows = "".join(f"<tr><td>{NOMS[d]}</td>" + "".join(f"<td class='n'>{x['types'][t]:,}</td>" for t in TY.TYPES) +
+    rows = "".join(f"<tr><td>{NOMS[d]}</td>" + "".join(f"<td class='n'>{x['formes'][f]:,}</td>" for f in FM.FORMES) +
                    f"<td><a href='typologie_{d}.html'>typologie</a></td></tr>" for d, x in res.items())
     return f"""
-<h2>Typologie des متشابهات (M-35)</h2>
-<div class='wrap'><table><tr><th>découpage</th>{''.join(f'<th>{t}</th>' for t in TY.TYPES)}<th></th></tr>{rows}</table></div>"""
+<h2>Typologie des متشابهات, par la forme (M-58)</h2>
+<div class='wrap'><table><tr><th>découpage</th>{''.join(f'<th>{E(f)}</th>' for f in FM.FORMES)}<th></th></tr>{rows}</table></div>"""

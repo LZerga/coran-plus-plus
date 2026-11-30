@@ -22,7 +22,7 @@ from . import typologie as TY
 from . import validation as VA
 from .chemins import ETUDE_DIR, SORTIES
 
-BANDES = ("moins de 30 %", "30-39 %", "40-49 %", "50-59 %", "60-69 %", "70 % et plus")
+BANDES = FM.BANDES
 CADRE_PAIRES_MIN = 5
 VALIDATIONS = (("M-31", SORTIES / "tables" / "validation_cle.csv", SORTIES / "validation_reponses.csv"),
                ("M-47", SORTIES / "tables" / "validation_m47_cle.csv", SORTIES / "tables" / "validation_m47_reponses.csv"),
@@ -30,9 +30,7 @@ VALIDATIONS = (("M-31", SORTIES / "tables" / "validation_cle.csv", SORTIES / "va
                ("M-50", SORTIES / "tables" / "validation_m50_cle.csv", SORTIES / "tables" / "validation_m50_reponses.csv"))
 
 
-def bande(q: float) -> str:
-    return BANDES[0] if q < .3 else BANDES[1] if q < .4 else BANDES[2] if q < .5 else BANDES[3] if q < .6 else \
-        BANDES[4] if q < .7 else BANDES[5]
+bande = FM.bande
 
 
 def _lire(p) -> list[dict]:
@@ -70,7 +68,7 @@ def calculer(sorties=SORTIES) -> tuple[dict, dict]:
         A, B = T[a].seg.els, T[b].seg.els
         res = FM.P.compare(A, B)
         f, g = FM.forme(A, B, Q, res), FM.forme(A, B, Q, res, sans_isoles=True)
-        paires.append({"type": x["type"], "a": a, "b": b, "f": f, "g": g, "x": x, **dims(f, g)})
+        paires.append({"type": x.get("type_ancien") or x["type"], "a": a, "b": b, "f": f, "g": g, "x": x, **dims(f, g)})
     out: dict = {"paires": len(paires)}
     out["type_forme"] = croiser(paires, lambda p: p["type"], lambda p: p["forme"], FM.FORMES)
     out["type_forme_tous_mots"] = croiser(paires, lambda p: p["type"], lambda p: p["forme_tous_mots"], FM.FORMES)

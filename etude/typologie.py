@@ -19,6 +19,7 @@ import collections
 from dataclasses import dataclass, field
 
 from . import ajza as AJ
+from . import formes as FM
 from . import pairs as P
 from . import portes as PO
 
@@ -41,6 +42,18 @@ class Classe:
     marques: list[str] = field(default_factory=list)
     cadres: list[str] = field(default_factory=list)            # tous les cadres ancrés partagés (M-36)
     trou: tuple[int, int] | None = None                         # C : un mot contre un mot (places dans A et B, M-37)
+    # M-58 : la nouvelle typologie (l'attribut `type` ci-dessus est l'ancien type, gardé pour la traçabilité)
+    forme: str = ""
+    composition: str = ""
+    xy: str = ""
+    trous: str = ""
+    natures_lues: list[str] = field(default_factory=list)
+    quantite: float = 0.0
+    signature: str = ""
+
+    @property
+    def nouveau(self) -> str:
+        return self.forme if self.composition in ("", "—") else f"{self.forme} · {self.composition}"
 
 
 def natures_de(contenu: list[str]) -> list[str]:
@@ -79,7 +92,22 @@ def index_cadres(cadres: list[AJ.CadreXY]) -> dict[int, list[int]]:
     return idx
 
 
-def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
+def decrire(c: Classe, E, Q: set[str]) -> Classe:
+    """M-58 : la forme, la composition, les trous et leurs natures, la quantité (mesure)."""
+    f = FM.forme(E[c.a], E[c.b], Q, sans_isoles=True)
+    c.forme, c.composition, c.xy, c.trous = f.forme, f.composition, f.xy, f.sorte_trous
+    c.natures_lues, c.quantite, c.signature = f.natures_lues, f.quantite, f.signature
+    return c
+
+
+def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict, Q: set[str] | None = None) -> list[Classe]:
+    out = _classer_ancien(r, fiches, cadres, params)
+    E = [t.seg.els for t in r.textes]
+    Q = PO.surveilles(r.textes, params) if Q is None else Q
+    return [decrire(c, E, Q) for c in out]
+
+
+def _classer_ancien(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
     F = [t.forms for t in r.textes]
     E = [t.seg.els for t in r.textes]
     seuil = params["vues"]["variation_degre_min"]
@@ -126,8 +154,22 @@ def matrice(cl: list[Classe]) -> dict[str, dict[str, int]]:
     return m
 
 
+def _croiser(cl, cle, cols) -> dict[str, dict[str, int]]:
+    c = collections.Counter((x.forme, v) for x in cl for v in cle(x))
+    return {f: {k: c[(f, k)] for k in cols} for f in FM.FORMES}
+
+
 def resume(cl: list[Classe]) -> dict:
-    return {"paires": len(cl), "types": {t: sum(c.type == t for c in cl) for t in TYPES},
+    nat = collections.Counter(n for c in cl for n in set(c.natures_lues))
+    return {"paires": len(cl), "formes": {f: sum(c.forme == f for c in cl) for f in FM.FORMES},
+            "forme_composition": _croiser(cl, lambda c: [c.composition], FM.COMPOSITIONS),
+            "forme_trous": _croiser(cl, lambda c: [s for s in FM.TROU_SORTES if s in c.trous.split(" + ")], FM.TROU_SORTES),
+            "forme_natures": _croiser(cl, lambda c: set(c.natures_lues), FM.NATURES),
+            "forme_quantite": _croiser(cl, lambda c: [FM.bande(c.quantite)], FM.BANDES),
+            "natures": {n: nat[n] for n in FM.NATURES},
+            "xy": dict(collections.Counter(c.xy for c in cl if c.xy)),
+            "ancien_forme": {t: {f: sum(c.type == t and c.forme == f for c in cl) for f in FM.FORMES} for t in TYPES},
+            "types": {t: sum(c.type == t for c in cl) for t in TYPES},
             "a_verifier_par_type": {t: sum(c.type == t and "à vérifier" in c.marques for c in cl) for t in TYPES},
             "D_cadres_mots_frequents": sum(c.type == "D" and "cadres de mots fréquents" in c.marques for c in cl),
             "A_par_marque": {m: sum(c.type.startswith("A") and m in c.marques for c in cl)
@@ -137,6 +179,8 @@ def resume(cl: list[Classe]) -> dict:
 
 def table(cl: list[Classe], r) -> "pd.DataFrame":
     import pandas as pd
-    return pd.DataFrame([{"type": c.type, "nature": " | ".join(c.natures), "cadre": c.cadre, "tous_les_cadres": " || ".join(c.cadres), "marques": " | ".join(c.marques),
+    return pd.DataFrame([{"type": c.nouveau, "forme": c.forme, "composition": c.composition, "xy": c.xy, "trous": c.trous,
+                          "natures": " | ".join(c.natures_lues), "quantite": round(c.quantite, 3), "signature": c.signature,
+                          "type_ancien": c.type, "nature_ancienne": " | ".join(c.natures), "cadre": c.cadre, "tous_les_cadres": " || ".join(c.cadres), "marques": " | ".join(c.marques),
                           "texte_a": " ".join(r.textes[c.a].forms), "refs_a": " ".join(r.textes[c.a].refs),
                           "texte_b": " ".join(r.textes[c.b].forms), "refs_b": " ".join(r.textes[c.b].refs)} for c in cl])

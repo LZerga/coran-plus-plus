@@ -88,7 +88,7 @@ GROUPES_50 = {
 
 
 def joindre_types(fiches: list[dict], typologie: list[dict]) -> list[dict]:
-    t = {(x["texte_a"], x["texte_b"]): x["type"] for x in typologie}
+    t = {(x["texte_a"], x["texte_b"]): x.get("type_ancien") or x["type"] for x in typologie}   # M-58 : l'ancien type
     return [{**f, "type": t.get((f["texte_a"], f["texte_b"]), "")} for f in fiches]
 
 

@@ -4,6 +4,9 @@ Une paire est réalignée par le comparateur de la porte ; ses mots identiques a
 parties fixes). On décrit : combien de blocs (continu / discontinu), leur taille (mot / جزء), les bords qu'ils tiennent
 (début, fin), l'ordre (parallèle / croisé), d'où une forme : cadre « x ▢ y », chaîne, début commun « x ▢ », fin commune
 « ▢ y », milieu « ▢ x ▢ », croisée. Et la nature de chaque changement, plus fine. Description seulement.
+
+M-58 (décision de l'auteur) : c'est la typologie. Chaque trou est lu des deux côtés (`lire_trous`) : vide d'un côté, un
+mot pour un mot, plusieurs mots ; ses natures en cinq groupes (`NATURES`, `GROUPES_NATURES`).
 """
 
 from __future__ import annotations
@@ -17,13 +20,37 @@ CONTINUITE = ("1 bloc", "2 blocs", "3 blocs ou plus")
 BORDS = ("les deux bords", "début seulement", "fin seulement", "aucun bord")
 TROUS = ("vide d'un côté (ajout ou retrait)", "un mot pour un mot", "inégal ou plusieurs mots de chaque côté")
 FORMES = ("cadre x ▢ y", "chaîne x ▢ y ▢ z", "début commun x ▢", "fin commune ▢ y", "milieu ▢ x ▢", "croisée",
-          "sans mot identique")
+          "sans partie commune")
 NATURES_FINES = (
     "même base : une lettre en plus", "même base : un pronom en plus", "même base : un autre pronom",
     "même racine : une autre صيغة",
     "autre racine : deux mots à racine", "autre racine : un mot à racine, un mot sans racine",
     "deux mots sans racine", "ajout ou retrait d'un mot sans racine", "ajout ou retrait d'un mot à racine",
     "ajout ou retrait de plusieurs mots", "déplacement d'un mot", "déplacement de plusieurs mots")
+
+# M-58 : la typologie
+NOMS_TAILLES = {"mot": "mot", "جزء de 2": "جزء court", "جزء de 3 +": "formule"}
+COMPOSITIONS = tuple(f"{c} · {t}" for c in ("continue", "discontinue") for t in ("formule", "جزء court", "mot"))
+TROU_SORTES = ("vide d'un côté", "un mot pour un mot", "plusieurs mots", "déplacement seulement")
+NATURES = NATURES_FINES[:10] + ("un mot contre plusieurs", "plusieurs mots contre plusieurs") + NATURES_FINES[10:]
+GROUPES_NATURES = (("تشابه", NATURES[:4]), ("اختلاف", NATURES[4:7]), ("ajout ou retrait", NATURES[7:10]),
+                   ("remplacement de plusieurs mots", NATURES[10:12]), ("déplacement", NATURES[12:]))
+
+
+@dataclass
+class Trou:
+    a: tuple[int, int]          # [début, fin) dans A
+    b: tuple[int, int]
+    sorte: str
+    natures: list[str]
+
+
+BANDES = ("moins de 30 %", "30-39 %", "40-49 %", "50-59 %", "60-69 %", "70 % et plus")
+
+
+def bande(q: float) -> str:
+    return BANDES[0] if q < .3 else BANDES[1] if q < .4 else BANDES[2] if q < .5 else BANDES[3] if q < .6 else \
+        BANDES[4] if q < .7 else BANDES[5]
 
 
 def taille(n: int) -> str:
@@ -43,6 +70,40 @@ class Forme:
     inclusion: bool                            # tout le texte court est dans les blocs communs
     identiques: int
     natures: list[str] = field(default_factory=list)
+    identiques_tous: int = 0                   # tous les mots identiques alignés, petits mots isolés compris
+    trous_lus: list[Trou] = field(default_factory=list)
+
+    @property
+    def sorte_trous(self) -> str:
+        """M-58 : les sortes de trous de la paire (« — » si croisée)."""
+        s = {t.sorte for t in self.trous_lus}
+        return " + ".join(x for x in TROU_SORTES if x in s) or "—"
+
+    @property
+    def natures_lues(self) -> list[str]:
+        """M-58 : les natures, trou par trou (pour une paire croisée : celles des opérations du comparateur)."""
+        if self.forme == "croisée":
+            return list(self.natures)
+        return [n for t in self.trous_lus for n in t.natures]
+
+    @property
+    def composition(self) -> str:
+        if not self.blocs:
+            return "—"
+        return f"{'continue' if len(self.blocs) == 1 else 'discontinue'} · {NOMS_TAILLES[self.plus_long]}"
+
+    @property
+    def xy(self) -> str:
+        """Pour un cadre ou une chaîne : x (le premier bloc) et y (le dernier), mot ou جزء."""
+        if self.forme not in ("cadre x ▢ y", "chaîne x ▢ y ▢ z"):
+            return ""
+        t = lambda n: "mot" if n == 1 else "جزء"  # noqa: E731
+        return f"{t(self.blocs[0][2])} … {t(self.blocs[-1][2])}"
+
+    @property
+    def type(self) -> str:
+        """M-58 : le type de la paire, forme · continue ou discontinue · plus long bloc."""
+        return self.forme if not self.blocs else f"{self.forme} · {self.composition}"
 
     @property
     def remplissages(self) -> list[tuple[int, int]]:
@@ -80,7 +141,7 @@ class Forme:
     @property
     def forme(self) -> str:
         if not self.blocs:
-            return "sans mot identique"
+            return "sans partie commune"
         if not self.parallele:
             return "croisée"
         if self.debut and self.fin:
@@ -89,7 +150,7 @@ class Forme:
 
     @property
     def quantite(self) -> float:
-        return self.identiques / max(self.la, self.lb)
+        return (self.identiques_tous or self.identiques) / max(self.la, self.lb)
 
     @property
     def signature(self) -> str:
@@ -149,6 +210,79 @@ def natures(A: list[P.El], B: list[P.El], res: P.PairResult) -> list[str]:
     return out
 
 
+def _nature_couple(a: P.El, b: P.El, c: int) -> str:
+    if c == 1:
+        return NATURES[1] if a.has_pron != b.has_pron else NATURES[0]
+    return NATURES[2] if c == 2 else NATURES[3]
+
+
+def _suites(xs: list[int]) -> list[list[int]]:
+    out: list[list[int]] = []
+    for x in sorted(xs):
+        if out and out[-1][-1] + 1 == x:
+            out[-1].append(x)
+        else:
+            out.append([x])
+    return out
+
+
+def lire_trous(A: list[P.El], B: list[P.El], res: P.PairResult, f: Forme) -> list[Trou]:
+    """M-58 : chaque trou lu des deux côtés. Un mot identique au mot d'en face dans le même trou ne compte pas ; un mot de
+    même base ou de même racine que celui d'en face est un couple (تشابه) ; un mot dont le partenaire est hors du trou est
+    déplacé ; les autres sont des mots différents."""
+    if f.blocs and not f.parallele:
+        return []
+    bornes, pa, pb = [], 0, 0
+    for i, j, n in f.blocs:
+        if i > pa or j > pb:
+            bornes.append(((pa, i), (pb, j)))
+        pa, pb = i + n, j + n
+    if pa < f.la or pb < f.lb:
+        bornes.append(((pa, f.la), (pb, f.lb)))
+    inv = {j: i for i, (j, _) in res.matches.items()}
+    out = []
+    for (a0, a1), (b0, b1) in bornes:
+        nat, couples, deplaces = [], 0, []
+        for i in range(a0, a1):
+            if i not in res.matches:
+                continue
+            j, c = res.matches[i]
+            if b0 <= j < b1:
+                if c:
+                    nat.append(_nature_couple(A[i], B[j], c))
+                    couples += 1
+            else:
+                deplaces.append(i)
+        libres_a = [i for i in range(a0, a1) if i not in res.matches]
+        libres_b = [j for j in range(b0, b1) if j not in inv]
+        deplaces_b = [j for j in range(b0, b1) if j in inv and not a0 <= inv[j] < a1]
+        ra, rb = len(libres_a), len(libres_b)
+        if ra and rb:
+            if ra == 1 and rb == 1:
+                ka, kb = A[libres_a[0]].kind == "root", B[libres_b[0]].kind == "root"
+                nat.append(NATURES[4] if ka and kb else NATURES[5] if ka or kb else NATURES[6])
+            else:
+                nat.append(NATURES[10] if min(ra, rb) == 1 else NATURES[11])
+        elif ra or rb:
+            libres, X = (libres_a, A) if ra else (libres_b, B)
+            nat.append(NATURES[9] if len(libres) > 1 else NATURES[8] if X[libres[0]].kind == "root" else NATURES[7])
+        for suite in _suites(deplaces):
+            nat.append(NATURES[12] if len(suite) == 1 else NATURES[13])
+        da, db = ra + couples, rb + couples
+        if da == 0 and db == 0:
+            if not (deplaces or deplaces_b):
+                continue
+            sorte = TROU_SORTES[3]
+        elif da == 0 or db == 0:
+            sorte = TROU_SORTES[0]
+        elif da == 1 and db == 1:
+            sorte = TROU_SORTES[1]
+        else:
+            sorte = TROU_SORTES[2]
+        out.append(Trou((a0, a1), (b0, b1), sorte, nat))
+    return out
+
+
 def forme(A: list[P.El], B: list[P.El], Q: set[str], res: P.PairResult | None = None,
           sans_isoles: bool = False) -> Forme:
     """`sans_isoles` (variante, M-57) : un bloc d'un seul mot surveillé (و, ٱللَّه…) ne compte comme partie fixe que s'il
@@ -166,4 +300,7 @@ def forme(A: list[P.El], B: list[P.El], Q: set[str], res: P.PairResult | None = 
     trous = sum(1 for b0, b1 in zip(bl, bl[1:]) if par)
     ident = sum(n for _, _, n in bl)
     anc = sum(1 for i, _, n in bl if any(A[k].form not in Q for k in range(i, i + n)))
-    return Forme(la, lb, bl, anc, par, debut, fin, trous, par and ident == min(la, lb), ident, natures(A, B, res))
+    tous = sum(1 for _, c in res.matches.values() if c == 0)
+    f = Forme(la, lb, bl, anc, par, debut, fin, trous, par and ident == min(la, lb), ident, natures(A, B, res), tous)
+    f.trous_lus = lire_trous(A, B, res, f)
+    return f

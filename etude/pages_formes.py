@@ -18,7 +18,7 @@ SCHEMAS = {"cadre x ▢ y": "les deux bords sont communs, un trou au milieu",
            "fin commune ▢ y": "la fin est commune, le début change (l'ouverture change)",
            "milieu ▢ x ▢": "une partie commune au milieu, les deux bords changent",
            "croisée": "les parties communes ne sont pas dans le même ordre",
-           "sans mot identique": "aucun mot identique (paires trouvées par bases ou par racines)"}
+           "sans partie commune": "aucune partie commune (paires trouvées par bases ou par racines, ou un seul petit mot isolé en commun)"}
 
 
 def _pc(v) -> str:
@@ -79,7 +79,7 @@ def page_revue(o: dict, ex: dict) -> str:
     rng = random.Random(GRAINE)
     tf = o["type_forme"]
     tot_f = {f: sum(tf[t][f] for t in tf) for f in FM.FORMES}
-    g_formes = barres([f.split(" ")[0] if f != "sans mot identique" else "sans" for f in FM.FORMES],
+    g_formes = barres([f.split(" ")[0] if f != "sans partie commune" else "sans" for f in FM.FORMES],
                       [("paires", [tot_f[f] for f in FM.FORMES], "var(--s1)")],
                       "Les 29 443 paires selon la forme de ce qu'elles partagent")
     B = tf["B"]

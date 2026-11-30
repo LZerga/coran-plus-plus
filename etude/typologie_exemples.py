@@ -1,8 +1,8 @@
-"""La typologie en exemples (JOURNAL M-33, M-55) : une page pour discuter la liste des types avec l'auteur.
+"""La typologie en exemples (JOURNAL M-55 ; M-58 : la typologie par la forme).
 
-Lit `tables/typologie_souple.csv` ; pour chaque type, 3 paires tirées au hasard (graine fixée), les mots qui changent mis
-en évidence. A6 « l'ouverture change » (pendant de A2) est un type depuis M-56. Présentation seulement.
-(python -m etude.typologie_exemples)
+Lit `tables/typologie_souple.csv`. Pour chaque forme et chaque composition, des paires tirées au hasard (graine fixée),
+les mots qui changent mis en évidence ; puis un exemple de chaque sorte de trou et de chaque nature. Présentation
+seulement. (python -m etude.typologie_exemples)
 """
 
 from __future__ import annotations
@@ -12,33 +12,25 @@ import csv
 import difflib
 import random
 
-from . import typologie as TY
+from . import formes as FM
 from .chemins import SORTIES
 from .pages import E, barres, page
 
 GRAINE = 20261201
-N_EX = 3
-DEFINITIONS = {
-    "A1": "au moins la moitié des mots identiques ; une seule zone change, au milieu (ni au début ni à la fin) : un mot ou un bloc remplacé",
-    "A2": "au moins la moitié des mots identiques ; une seule zone change, et elle touche la fin des deux textes",
-    "A3": "au moins la moitié des mots identiques ; un ou des mots ajoutés ou retirés, rien de remplacé",
-    "A4": "au moins la moitié des mots identiques ; deux zones de changement ou plus",
-    "A5": "au moins la moitié des mots identiques ; un mot change de place",
-    "A6": "au moins la moitié des mots identiques ; une seule zone change, et elle touche le début des deux textes (M-56)",
-    "B": "moins de la moitié des mots identiques, mais un bloc identique d'au moins 3 mots à la suite",
-    "C": "moins de la moitié des mots identiques ; un même cadre « x … y » ancré, rempli autrement",
-    "D": "moins de la moitié des mots identiques ; rien de plus : quelques mots communs",
-}
+N_EX = 2
+COMPOSITION_MIN = 20          # une composition a ses exemples à partir de 20 paires ; en dessous, son nombre seulement
+SCHEMAS = {"cadre x ▢ y": "les deux bords sont communs, un trou au milieu",
+           "chaîne x ▢ y ▢ z": "les deux bords sont communs, plusieurs trous",
+           "début commun x ▢": "le début est commun, la fin change : la clôture change",
+           "fin commune ▢ y": "la fin est commune, le début change : l'ouverture change",
+           "milieu ▢ x ▢": "une partie commune au milieu, les deux bords changent",
+           "croisée": "les parties communes ne sont pas dans le même ordre",
+           "sans partie commune": "aucune partie commune (paires trouvées par bases ou par racines, ou un seul petit mot isolé)"}
 
 
 def _lire() -> list[dict]:
     with open(SORTIES / "tables" / "typologie_souple.csv", encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
-
-
-def ouverture_change(x: dict) -> bool:
-    a, b = x["texte_a"].split(), x["texte_b"].split()
-    return x["type"] == "A1" and bool(a) and bool(b) and a[0] != b[0]
 
 
 def marquer(a: list[str], b: list[str]) -> tuple[str, str]:
@@ -55,10 +47,10 @@ def marquer(a: list[str], b: list[str]) -> tuple[str, str]:
 
 def exemple(x: dict) -> str:
     ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
-    cadre = f"<div class='small'>cadre : <bdi class='ar'>{E(x['cadre'])}</bdi></div>" if x.get("cadre") else ""
+    info = (f"{E(x.get('type', ''))} · trous : {E(x.get('trous', ''))} · natures : {E(x.get('natures', '') or '—')} · "
+            f"{100 * float(x.get('quantite') or 0):.0f} % de mots identiques · ancien type {E(x.get('type_ancien', ''))}")
     return (f"<div class='ex'><div class='ar t'>{ta}</div><div class='refs'>{E(x['refs_a'])}</div>"
-            f"<div class='ar t'>{tb}</div><div class='refs'>{E(x['refs_b'])}</div>"
-            f"<div class='small'>nature : {E(x['nature'] or '—')}</div>{cadre}</div>")
+            f"<div class='ar t'>{tb}</div><div class='refs'>{E(x['refs_b'])}</div><div class='small'>{info}</div></div>")
 
 
 def tirer(xs: list[dict], n: int, rng: random.Random) -> list[dict]:
@@ -68,47 +60,63 @@ def tirer(xs: list[dict], n: int, rng: random.Random) -> list[dict]:
 
 def page_exemples(rows: list[dict]) -> str:
     rng = random.Random(GRAINE)
-    par = collections.defaultdict(list)
+    par_forme = collections.defaultdict(list)
     for x in rows:
-        par[x["type"]].append(x)
-    ouv = [x for x in par["A1"] if ouverture_change(x)]
-    g1 = barres(list(TY.TYPES), [("paires", [len(par[t]) for t in TY.TYPES], "var(--s1)")],
-                "Paires par type (segments souples)")
+        par_forme[x["forme"]].append(x)
+    g1 = barres([f.split(" ")[0] if f != "sans partie commune" else "sans" for f in FM.FORMES],
+                [("paires", [len(par_forme[f]) for f in FM.FORMES], "var(--s1)")], "Paires par forme (segments souples)")
     sections = []
-    for t in TY.TYPES:
-        nat = collections.Counter(n for x in par[t] for n in (x["nature"] or "—").split(" | "))
-        nats = " · ".join(f"{E(k)} {v:,}" for k, v in nat.most_common(6))
-        exs = "".join(exemple(x) for x in tirer(par[t], N_EX, rng))
-        sections.append(f"<section class='type'><h2>{E(TY.NOMS_TYPES[t])} <span class='small'>— {len(par[t]):,} paires</span></h2>"
-                        f"<p>{E(DEFINITIONS[t])}.</p><p class='small'>Natures des changements : {nats}</p>{exs}</section>")
+    for f in FM.FORMES:
+        xs = par_forme[f]
+        par_c = collections.defaultdict(list)
+        for x in xs:
+            par_c[x["composition"]].append(x)
+        sous = []
+        for c in list(FM.COMPOSITIONS) + ["—"]:
+            if not par_c.get(c):
+                continue
+            n = len(par_c[c])
+            ex = "".join(exemple(x) for x in tirer(par_c[c], N_EX, rng)) if n >= COMPOSITION_MIN else ""
+            sous.append(f"<h3>{E(c if c != '—' else 'sans partie commune')} <span class='small'>— {n:,} paires</span></h3>{ex}")
+        sections.append(f"<section class='type'><h2>{E(f)} <span class='small'>— {len(xs):,} paires</span></h2>"
+                        f"<p>{E(SCHEMAS[f])}.</p>{''.join(sous)}</section>")
+    trous = []
+    for s in FM.TROU_SORTES:
+        xs = [x for x in rows if x["trous"] == s]
+        if xs:
+            trous.append(f"<h3>{E(s)} <span class='small'>— {len(xs):,} paires dont tous les trous sont de cette sorte</span></h3>"
+                         f"{''.join(exemple(x) for x in tirer(xs, 1, rng))}")
+    natures = []
+    for g, ns in FM.GROUPES_NATURES:
+        natures.append(f"<h3>{E(g)}</h3>")
+        for n in ns:
+            xs = [x for x in rows if x["natures"] == n]          # une seule nature dans la paire : l'exemple est net
+            if xs:
+                natures.append(f"<p><b>{E(n)}</b> <span class='small'>— {len(xs):,} paires n'ont que ce changement</span></p>"
+                               f"{''.join(exemple(x) for x in tirer(xs, 1, rng))}")
     corps = f"""
 <style>.type{{border-top:1px solid var(--line);margin-top:14px}}.ex{{border-left:3px solid var(--s1);padding:4px 10px;margin:10px 0}}
 .ex .t{{font-size:20px;line-height:1.9}}mark{{background:var(--soft);color:var(--s2);font-weight:600;padding:0 2px;border-radius:3px}}
-.prop{{border:1.5px dashed var(--s3);border-radius:8px;padding:2px 14px 8px;margin-top:16px}}</style>
+h3{{font-size:15px;margin:12px 0 2px}}</style>
 <h1>La typologie en exemples</h1>
-<p>M-33, M-55 : la liste des types, telle que le code l'emploie depuis M-35, pour la discuter. Pour chaque type : sa
-définition, son nombre de paires, les natures de ses changements, et {N_EX} paires tirées au hasard (graine {GRAINE}).
-Les mots qui changent sont surlignés ; les références ouvrent le verset. Deux axes : la <b>structure</b> (le type) et la
-<b>nature</b> de chaque changement (même racine, lettre ou pronom, autre racine, ajout ou retrait, déplacement,
-plusieurs mots). Les validations à l'aveugle ont déjà jugé A3, A4, A5 (M-50) et la séparation de B et D (M-48 bis).</p>
+<p>M-58 (décision de l'auteur) : chaque paire se lit par sa <b>forme</b> (où est la partie commune), sa <b>composition</b>
+(continue ou discontinue ; mot, جزء court ou formule) et ses <b>trous</b> (vide d'un côté, un mot pour un mot, plusieurs
+mots), avec la nature de chaque changement. Pour chaque forme et chaque composition d'au moins {COMPOSITION_MIN} paires :
+{N_EX} paires tirées au hasard (graine {GRAINE}). Les mots qui changent sont surlignés ; les références ouvrent le
+verset ; sous chaque paire, son type, ses trous, ses natures, sa part de mots identiques et son ancien type.</p>
 {g1}
 {''.join(sections)}
-<section class='prop'><h2>Décidé : « A6 l'ouverture change » (M-56)</h2>
-<p>Votre remarque : A2 dit « la clôture change » ; il y a aussi les débuts qui changent. Votre décision : un type à part.
-Une paire dont la seule zone de changement touche le <b>début</b> des deux textes est désormais rangée en <b>A6</b>
-({len(par['A6']):,} paires, section ci-dessus) ; A1 ne garde que les changements au milieu. Parmi les paires A1 restantes,
-{len(ouv):,} ont encore un premier mot différent (contrôle : la zone y commence ailleurs dans l'un des deux textes).</p></section>
-<h2>À discuter</h2>
-<ul><li>Les noms et les frontières des types vous conviennent-ils ? Faut-il en fusionner ou en séparer ?</li>
-<li>C (construction partagée) et D (partage faible) : la frontière par le cadre ancré vous paraît-elle juste ?</li></ul>"""
+<section class='type'><h2>Les sortes de trous</h2>{''.join(trous)}</section>
+<section class='type'><h2>Les natures</h2><p class='small'>Un exemple de chaque nature, pris parmi les paires qui n'ont que ce
+changement.</p>{''.join(natures)}</section>"""
     return page("La typologie en exemples", corps)
 
 
 def ecrire(sorties=SORTIES) -> dict:
     rows = _lire()
     (sorties / "typologie_exemples.html").write_text(page_exemples(rows), encoding="utf-8")
-    return {"paires": len(rows), "ouverture_change": sum(ouverture_change(x) for x in rows),
-            "types": dict(collections.Counter(x["type"] for x in rows))}
+    return {"paires": len(rows), "formes": dict(collections.Counter(x["forme"] for x in rows)),
+            "types": dict(collections.Counter(x["type"] for x in rows).most_common(20))}
 
 
 def main() -> None:

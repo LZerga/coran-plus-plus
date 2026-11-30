@@ -30,7 +30,7 @@ def test_fin_milieu_croisee():
     assert m.forme == "milieu ▢ x ▢" and m.continuite == "1 bloc" and m.signature == "▢ J ▢"
     c = FM.forme(els("a", "b", "c", "d"), els("c", "d", "a", "b"), set())
     assert c.forme == "croisée" and not c.parallele and c.remplissages == []
-    assert FM.forme(els("a", "b"), els("x", "y"), set()).forme == "sans mot identique"
+    assert FM.forme(els("a", "b"), els("x", "y"), set()).forme == "sans partie commune"
 
 
 def test_inegal_et_quantite():
@@ -55,3 +55,32 @@ def test_natures_fines():
     assert h.natures == ["autre racine : un mot à racine, un mot sans racine"]
     hh = FM.forme(els("a", "g", "c", harf=("g",)), els("a", "h", "c", harf=("h",)), set())
     assert hh.natures == ["deux mots sans racine"]
+
+
+def test_m58_trous_lus_et_type():
+    f = FM.forme(els("a", "b", "c", "d"), els("a", "b", "x", "d"), set(), sans_isoles=True)
+    assert [t.sorte for t in f.trous_lus] == ["un mot pour un mot"]
+    assert f.natures_lues == ["autre racine : deux mots à racine"]
+    assert f.type == "cadre x ▢ y · discontinue · جزء court" and f.xy == "جزء … mot"
+    g = FM.forme(els("a", "b", "c"), els("a", "b", "c", "e", "g"), set(), sans_isoles=True)
+    assert g.sorte_trous == "vide d'un côté" and g.natures_lues == ["ajout ou retrait de plusieurs mots"]
+    assert g.type == "début commun x ▢ · continue · formule"
+
+
+def test_m58_remplacements_de_plusieurs_mots():
+    u = FM.forme(els("a", "b", "c"), els("a", "b", "x", "y"), set(), sans_isoles=True)
+    assert u.sorte_trous == "plusieurs mots" and u.natures_lues == ["un mot contre plusieurs"]
+    p = FM.forme(els("a", "b", "c", "d"), els("a", "b", "x", "y", "z"), set(), sans_isoles=True)
+    assert p.natures_lues == ["plusieurs mots contre plusieurs"]
+    # un couple de même base (un pronom en plus) et un mot en plus du même côté : trou de plusieurs mots
+    q = FM.forme(els("a", "b", "q+", "k", pron=("q+",)), els("a", "b", "q"), set(), sans_isoles=True)
+    assert q.sorte_trous == "plusieurs mots"
+    assert q.natures_lues == ["même base : un pronom en plus", "ajout ou retrait d'un mot à racine"]
+
+
+def test_m58_petit_mot_isole_dans_le_trou():
+    A, B = els("a", "b", "w", "x"), els("a", "b", "y", "w")
+    f = FM.forme(A, B, {"w"}, sans_isoles=True)
+    assert f.blocs == [(0, 0, 2)] and f.sorte_trous == "un mot pour un mot"
+    c = FM.forme(els("a", "b", "c", "d"), els("c", "d", "a", "b"), set(), sans_isoles=True)
+    assert c.trous_lus == [] and c.sorte_trous == "—" and c.natures_lues == c.natures

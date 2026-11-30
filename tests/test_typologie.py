@@ -67,3 +67,17 @@ def test_m56_ouverture_change():
     assert TY.sous_type_a(f([2], [2]), 5, 5) == "A1"
     assert TY.sous_type_a(f([0], [2]), 5, 5) == "A1"                              # le début d'un seul texte
     assert "A6" in TY.TYPES and "A6" in TY.NOMS_TYPES
+
+
+def test_m58_nouvelle_typologie(classes):
+    """M-58 : chaque paire a une forme, une composition, ses trous ; l'ancien type reste à côté."""
+    from etude import formes as FM
+    r, po, cl = classes
+    assert all(c.forme in FM.FORMES and c.composition in FM.COMPOSITIONS + ("—",) for c in cl)
+    assert all((c.forme == "croisée") == (c.trous == "—") for c in cl)
+    assert all(0 <= c.quantite <= 1 and set(c.natures_lues) <= set(FM.NATURES) for c in cl)
+    assert all(c.forme == "début commun x ▢" for c in cl if c.type == "A2")        # la clôture change
+    assert all(c.forme == "fin commune ▢ y" for c in cl if c.type == "A6")         # l'ouverture change
+    t = TY.table(cl, r)
+    assert {"type", "forme", "composition", "trous", "natures", "type_ancien"} <= set(t.columns)
+    assert TY.resume(cl)["formes"] and sum(TY.resume(cl)["formes"].values()) == len(cl)

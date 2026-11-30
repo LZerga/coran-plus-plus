@@ -2365,3 +2365,55 @@ nouveaux ; statut ملاحظ, exploratoire) :
   commune), (2) **ce dont elle est faite** (continue ou discontinue ; mot, جزء court, formule ; pour un cadre, x et y),
   (3) **chaque trou** (son remplissage des deux côtés, puis la nature fine). La quantité devient une mesure. Rien n'est
   changé dans le classement.
+
+### M-58 — La nouvelle typologie, par la forme (2026-11-30, décision de l'auteur ; protocole fixé avant calcul)
+**Décision de l'auteur** sur M-57 : « je suis d'accord sur les cinq propositions des questions 1-2-3-4-5. oui, la forme ».
+1. La **forme** devient le premier axe, à la place du seuil de la moitié.
+2. Le deuxième axe : **continue ou discontinue**, et le plus long bloc commun : **mot, جزء court (2 mots), formule (3 mots
+   ou plus)** ; pour un cadre ou une chaîne, x et y (le premier et le dernier bloc), chacun mot ou جزء.
+3. La **quantité** n'est plus qu'une mesure (par bandes). Les vues de paires (variation, partage, à vérifier) ne changent
+   pas : la moitié y reste un réglage d'affichage, validé (M-31, M-47, M-48 bis, M-50) ; les ranger par forme reste une
+   question ouverte (A_TRANCHER).
+4. Les **natures plus fines**, et le **remplissage de chaque trou** à la place du type « ajout ou retrait ».
+5. Un petit mot surveillé isolé ne compte comme partie commune que s'il tient un bord.
+**Protocole** (toutes les paires de la porte, segments souples et versets ; alignement par le comparateur, sans pivot) :
+- Parties communes, forme, continuité, plus long bloc : comme M-57 (variante retenue, point 5). Une paire dont il ne reste
+  aucune partie commune est « sans partie commune ».
+- **Chaque trou** (entre deux parties communes, ou avant la première, ou après la dernière) est lu des deux côtés. Dans le
+  trou, un mot identique au mot d'en face (un petit mot isolé) ne compte pas ; un mot de même base ou de même racine que
+  le mot d'en face, dans le même trou, est un couple (sa nature : تشابه) ; un mot dont le partenaire est hors du trou est
+  **déplacé** ; les autres sont des **mots différents**. Avec les couples et les mots différents : trou **vide d'un côté**
+  (rien de différent d'un côté : ajout ou retrait), **un mot pour un mot**, ou **inégal** ; un trou où il n'y a que des
+  mots déplacés est « déplacement seulement ».
+- **Natures** (14, en cinq groupes) : تشابه (même base : une lettre en plus ; un pronom en plus ; un autre pronom ; même
+  racine : une autre صيغة) ; اختلاف, un mot pour un mot (deux mots à racine ; un mot à racine et un mot sans racine ; deux
+  mots sans racine) ; ajout ou retrait (d'un mot sans racine ; d'un mot à racine ; de plusieurs mots) ; **remplacement
+  inégal** (un mot contre plusieurs ; plusieurs mots contre plusieurs) ; déplacement (d'un mot ; de plusieurs mots). Le
+  remplacement inégal est la conséquence de la décision 4 : un trou rempli des deux côtés n'est plus compté comme ajout
+  et retrait. Pour une paire croisée (les trous ne se lisent pas), les natures viennent des opérations du comparateur.
+- **Le type d'une paire** s'écrit : forme · continue ou discontinue · plus long bloc (par exemple « fin commune ▢ y ·
+  continue · formule ») ; avec, à côté, la sorte de ses trous, ses natures, sa quantité (bande) et son écriture courte.
+- L'ancien type (A1 à A6, B, C, D) est gardé dans les tables (colonne `type_ancien`) pour la traçabilité ; la vue
+  « variation » de la porte 3 (M-50) garde son critère par sous-types (A4, A5). La typologie des mots (M-37) reste, pour
+  l'instant, sur l'ancien classement.
+
+**Résultats M-58** (calcul complet du 2026-11-30 ; pages `typologie_souple.html`, `typologie_aya.html`,
+`typologie_exemples.html` ; table `typologie_*.csv` avec les colonnes `type`, `forme`, `composition`, `xy`, `trous`,
+`natures`, `quantite`, `signature`, `type_ancien` ; 4 tests nouveaux) :
+- **Segments souples, 29 443 paires, par forme** : début commun 11 796, milieu 9 115, fin commune 4 025, croisée 2 431,
+  cadre 1 718, chaîne 227, sans partie commune 131. **Composition** : continue · formule 14 039 ; continue · جزء court
+  1 712 ; continue · mot 108 ; discontinue · formule 6 068 ; discontinue · جزء court 7 306 ; discontinue · mot 79.
+  Cadres et chaînes, x et y : mot … جزء 1 158, جزء … mot 385, جزء … جزء 314, mot … mot 88.
+- **Les types les plus fréquents** : début commun · continue · formule 6 334 ; milieu · continue · formule 4 909 ; fin
+  commune · continue · formule 2 796 ; début commun · discontinue · جزء court 2 242 ; début commun · discontinue · formule
+  2 151.
+- **Natures** (paires qui ont au moins un tel changement) : تشابه — une lettre en plus 2 605, un pronom en plus 2 028, un
+  autre pronom 936, une autre صيغة 4 896 ; اختلاف — deux mots à racine 2 673, racine contre sans racine 750, deux mots sans
+  racine 892 ; ajout ou retrait — d'un mot sans racine 2 370, d'un mot à racine 3 588, de plusieurs mots 9 163 ;
+  remplacement de plusieurs mots — un mot contre plusieurs 7 027, plusieurs contre plusieurs 19 029 ; déplacement — d'un
+  mot 5 348, de plusieurs mots 2 661. Lus trou par trou, les ajouts et retraits sont bien moins nombreux qu'avec les
+  opérations du comparateur (M-57 : 27 512 paires avec un « ajout de plusieurs mots ») : la plupart étaient des
+  remplacements de plusieurs mots.
+- **Versets, 40 063 paires** : milieu 18 909, croisée 8 774, début commun 7 028, fin commune 4 244, cadre 764, chaîne 319,
+  sans partie commune 25 ; continue · formule 11 659, discontinue · جزء court 15 188, discontinue · formule 12 744.
+- La revue M-57 (`typologie_revue.html`) est refaite sur la nouvelle table (elle lit l'ancien type dans `type_ancien`).
