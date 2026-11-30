@@ -3,17 +3,21 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-11-30.
 
-## À trancher (5)
+## À trancher (8)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
 | M-59 (1) | **Les vues** : les définir dans les termes du tableau général (page `typologie_tableau.html`) : 1 · variation d'un même texte (au moins la moitié), 2 · une partie partagée (moins, mais continue ou avec formule), 3 · des morceaux partagés (moins, en petits morceaux), 4 · à vérifier ; les paires rangées par forme dans chaque vue ? Vos oui : 96 %, 93 %, 35 %, et la moitié d'incertains en 4. | vues actuelles |
-| M-59 (2) | **Les familles** : construites seulement sur la vue 1 ? Sur la forme, elles feraient une seule famille de plus de 3 000 textes (les deux tiers). | vue « variation » actuelle |
+| M-59 (2) | **Les familles de proche en proche** (si A est relié à B et B à C, A, B, C sont ensemble) : seulement sur la vue 1, « un même texte qui varie » ? Sur toutes les paires, le proche en proche fait une seule partie de 5 196 textes. Les autres paires sont classées par contenu (M-60 (1)). | vue « variation » actuelle |
 | M-59 (3) | **La zone incertaine** (une ouverture ou une clôture courte, le reste autre : 1 130 paires, 19 incertains sur 40 de vos réponses) devient-elle la vue « à vérifier », après un échantillon à l'aveugle de confirmation ? Elle reprend en partie M-50 (A4, A5 de la porte 3). | M-50 inchangé |
 | M-59 (4) | **M-37** refaite sur tous les couples « un mot pour un mot » des trous (16 383, contre 8 293), ses catégories ramenées aux natures ? | M-37 actuelle |
 | M-59 (5) | **Les noms des lignes** : « le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu », « l'ordre change » ? | ces noms |
+| M-60 (1) | **Votre critère, le contenu** : chaque paire est rangée dans le groupe de sa partie commune (même forme, mêmes mots), sans proche en proche ; un texte peut être dans plusieurs groupes (page `typologie_contenus.html`). 9 290 groupes ; le plus grand a 131 textes ; 78 % des paires partagent leur contenu exact avec une autre paire. Le contenu devient le niveau qui suit la case du tableau ? | exploratoire seulement |
+| M-60 (2) | **Les arbres** : les groupes rangés de la partie la plus courte à la plus longue (`و`, puis `و مَا`, puis `و مَا كَان`…) ; 1 793 groupes sur 3 216 ont un parent. Ce sont la fiche commune de M-49 et le remaniement « unifier cadres et أجزاء » : on les construit ainsi ? | exploratoire seulement |
+| M-60 (3) | **Une marque « partie sans mot ancré »** pour les groupes dont la partie commune n'a que des mots surveillés (`و مَا`, `و لَا`, `و ٱللَّه`…) : 935 groupes, 6 172 paires, 85 % de la vue « à vérifier » ? Une marque, pas un filtre. | pas de marque |
 
 ## Décidé, reste à coder
+- **M-60 fait (2026-11-30), exploratoire** : classer par la forme et par le contenu (un groupe par partie commune identique, sans proche en proche), comparé au proche en proche ; les arbres des groupes ; la partie faite seulement de mots surveillés (page `typologie_contenus.html`).
 - **M-59 fait (2026-11-30), exploratoire** : le tableau général de la typologie (forme × composition), sa lecture en cinq questions, les vues proposées comme zones du tableau, les familles possibles, M-37 dans la nouvelle typologie (page `typologie_tableau.html`).
 - **M-58 fait (2026-11-30)** : la typologie se lit par la forme (cadre, chaîne, début commun, fin commune, milieu, croisée), la composition (continue ou discontinue ; mot, جزء court, formule), les trous (vide d'un côté, un mot pour un mot, plusieurs mots) et 14 natures ; la quantité n'est plus qu'une mesure. Pages `typologie_souple.html` et `typologie_exemples.html`. L'ancien type reste dans les tables. À reprendre ensuite : la typologie des mots (M-37) sur les trous « un mot pour un mot ».
 - **M-57 fait (2026-11-30), exploratoire** : la forme de chaque paire, les cadres qui traversent les types, vos 290 jugements relus (page `typologie_revue.html`). La question M-55 (noms et frontières des types) est reprise dans M-57.

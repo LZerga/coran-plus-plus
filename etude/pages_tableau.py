@@ -138,10 +138,13 @@ avez jugé des paires de cette case (vos « oui » sur vos réponses tranchées,
 par des textes différents, ou un partage faible. Vos jugements le montrent : ils changent avec la portée et la composition
 (continu, formule), presque pas avec la forme seule. Je propose donc des vues <b>définies dans les termes du tableau</b>
 (portée et composition), et, dans chaque vue, les paires <b>rangées par forme</b>.</p>
-<p>Les familles ne peuvent pas se construire à partir de la forme : une formule partagée relie des textes différents.
+<p>Les familles <b>de proche en proche</b> (si A est relié à B et B à C, alors A, B, C sont ensemble) ne peuvent pas se
+construire à partir de la forme seule : une formule partagée relie des textes différents.
 Construites sur toutes les paires continues, ou sur toutes celles qui ont une formule, elles feraient une seule grande famille
 de {fam['toutes les paires continues']['plus_grande']:,} à {fam['la moitié, plus les paires continues avec une formule']['plus_grande']:,} textes,
-les deux tiers des textes reliés. Elles restent donc construites sur la vue 1, « un même texte qui varie ».</p></div>
+les deux tiers des textes reliés. Elles restent donc construites sur la vue 1, « un même texte qui varie ».
+<b>Précision (M-60)</b> : classer par la forme <b>et par le contenu</b> (un groupe par partie commune identique, sans proche
+en proche) ne fait pas ce bloc : voir la page <a href='typologie_contenus.html'>Forme et contenu</a>.</p></div>
 <div class='wrap'><table><tr><th>vue</th><th>définition, dans les termes du tableau</th><th>paires</th><th>vos oui</th><th>incertains</th></tr>{lignes_vues}</table></div>
 {g_vues}{g_fam}
 <p>Ces quatre vues retrouvent presque exactement les anciens grands types : la vue 1 est A, la vue 2 est B, la vue 3 est C et D.

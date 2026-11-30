@@ -2469,3 +2469,64 @@ vues se définissent dans les termes du tableau (portée et composition), les pa
 anciennes lettres étaient des vues, pas des types ; les familles restent construites sur « un même texte qui varie » ; la
 zone incertaine devient la vue « à vérifier » après un échantillon de confirmation ; M-37 refaite sur tous les couples des
 trous, catégories ramenées aux natures.
+
+### M-60 — Classer par la forme **et** par le contenu : un groupe par partie commune identique (2026-11-30, exploratoire, protocole fixé avant calcul)
+**Remarque de l'auteur** : « je n'ai pas compris votre remarque sur le fait que les familles ne peuvent pas se construire
+sur la forme. Il y a un autre critère de classification : le contenu des mots et des أجزاء, qui est déterminant. Les
+mots et les parties qui sont les mêmes seront classés ensemble, mais pas avec d'autres qui partagent la même forme mais
+pas les mêmes mots ou parties. »
+**Précision** : la remarque de M-59 visait la construction actuelle des familles : des textes reliés **de proche en
+proche** (si A est relié à B et B à C, alors A, B et C sont dans la même famille, même si A et C ne partagent rien). Le
+critère de l'auteur est autre : **un groupe par partie commune identique**, sans proche en proche. On le mesure.
+**Protocole** (segments souples, les 29 443 paires de `typologie_souple.csv`, calcul M-58 ; rien ne change dans le calcul) :
+1. **Le contenu d'une paire** : ses blocs communs selon la forme de M-58 (mots identiques alignés ; un mot surveillé
+   isolé ne compte qu'au bord), écrits mot pour mot tels qu'ils sont dans le texte (formes du découpage souple, aucune
+   autre normalisation), dans l'ordre du texte, séparés par « … ». Forme croisée : l'ordre des blocs dans A ou dans B,
+   le même pour les deux sens de la paire. **Clé = forme + contenu.**
+2. **Les groupes** : les paires de même clé ; les textes du groupe sont ceux de ses paires. Mesures : nombre de groupes ;
+   paires et textes par groupe ; part des paires qui sont dans un groupe d'au moins 2 paires ; les plus grands groupes ;
+   par forme, par case du tableau (M-59) et par vue proposée (M-59).
+3. **Comparaison avec le proche en proche**, sur les mêmes paires : plus grande partie reliée (toutes les paires, puis
+   forme par forme) ; pour chaque texte, le nombre de groupes où il entre (c'est ce qui fait la chaîne).
+4. **Le même contenu dans plusieurs formes** : contenus présents sous 2 formes ou plus (une même formule au début d'un
+   texte et au milieu d'un autre).
+5. **L'emboîtement** (l'arbre de M-49, remaniement 2 « unifier cadres et أجزاء ») : un groupe à partie continue a un
+   parent si un autre groupe de même forme a un contenu plus court du côté fixe : fin commune, même fin ; début commun,
+   même début ; milieu, contenu inclus. Groupes avec parent, profondeur, exemples d'une branche.
+6. **Description seulement** (règle 5) ; aucune mesure n'est donnée comme significative. Sortie : page
+   `typologie_contenus.html` (graphiques, plus grands groupes, branches), `tables/contenus.json`,
+   `tables/contenus_groupes.csv` (tous les groupes).
+
+**Résultats M-60** (page `typologie_contenus.html`, étage « Les paires » ; `contenus.json`, `contenus_groupes.csv` ; module
+`etude/contenus.py` (calcul à part, environ 30 s), `etude/pages_contenus.py`, 3 tests nouveaux ; exploratoire). La forme
+recalculée est celle de la table pour les 29 443 paires (0 écart) ; 29 312 ont une partie commune.
+- **Les groupes** : 9 290 groupes (forme + contenu) ; 2 868 ont au moins 2 paires et rassemblent 22 890 paires (78 %).
+  Textes par groupe : médiane 2 ; plus grand groupe **131 textes** (`و مَا`, début commun). Groupes de 21 textes ou plus : 45.
+- **Le proche en proche, sur les mêmes paires** : une partie de **5 196 textes** sur 6 218 reliés. Forme par forme (plus
+  grande partie reliée / plus grand groupe par contenu) : cadre 43 / 17 ; chaîne 15 / 8 ; début commun 1 683 / 131 ; fin
+  commune 63 / 38 ; milieu 2 406 / 116 ; croisée 997 / 36.
+- **Pour chaque texte** : il entre dans 3 groupes en médiane (au plus 62) ; 1 859 textes sur 6 218 n'en ont qu'un. C'est
+  ce qui fait la chaîne de proche en proche.
+- **Par vue proposée (M-59)** : paires dont le contenu exact est partagé par une autre paire : vue 1 68 % (5 647 sur
+  8 259), vue 2 81 %, vue 3 74 %, vue 4 93 % (1 130 paires en 133 groupes seulement).
+- **Le même contenu sous plusieurs formes** : 545 contenus sur 8 688 (ex. `و مَا` au début de 131 textes, au milieu de 116 ;
+  `ٱلسَّمَٰوَٰت و ٱلْأَرْض` à la fin de 38 et au milieu de 50).
+- **L'emboîtement** : 1 793 des 3 216 groupes à partie continue ont un parent (même fin, même début ou contenu inclus) ;
+  profondeur au plus 7 (profondeur 0 : 1 423 ; 1 : 918 ; 2 : 554 ; 3 : 218 ; 4 : 74 ; 5 : 25 ; 6 : 3 ; 7 : 1). Exemple de
+  branche : `و` (74 textes), `و مَا` (131), `و مَا كَان` (34), `و مَا كَان ٱللَّه` (7) ; `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` (89),
+  `… لَا` (27), `… لَا تَتَّخِذُوا` (6).
+- **Ajouté après lecture des premiers résultats : la partie faite seulement de mots surveillés** (sans racine, ou dans au
+  moins 2 % des textes, M-16) : 935 groupes, 6 172 paires ; ce sont les plus grands groupes (`و مَا`, `و`, `و لَا`, `و ٱللَّه`,
+  `و مَن`, `إِنّ ٱللَّه`, `و كَان`) ; le plus grand groupe dont la partie a un mot non surveillé compte 89 textes
+  (`يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا`). Part des paires par vue : vue 1 20 %, vue 2 11 %, vue 3 35 %, **vue 4 85 %** (963 sur
+  1 130).
+- **Exemple tiré au hasard** (vue 2, graine 20261130, A et C sans aucun mot commun) : B = 2:278 partage son ouverture avec
+  A = 8:27 et sa clôture `إِن كُنتُم مُؤْمِنِين` avec C = 2:248 ; de proche en proche, A, B, C forment une famille ; par
+  contenu, deux groupes.
+**Avis donné à l'auteur** (sur la page) : la remarque de M-59 visait le proche en proche, pas le critère de l'auteur, qui
+tient ; ce critère classe des parties et les paires qui les partagent (un texte est dans plusieurs groupes) ; deux
+ensembles pour deux relations : la famille de proche en proche pour « un même texte qui varie » (vue 1), le groupe
+(forme + contenu) pour toutes les paires ; les groupes s'emboîtent en arbres, qui sont la fiche commune de M-49 et le
+remaniement « unifier cadres et أجزاء » ; marquer (sans filtrer) les groupes dont la partie n'a que des mots surveillés,
+qui expliquent les incertains de la vue 4 ; la lecture passe à six questions (forme, composition, contenu, trous,
+natures, portée).
