@@ -148,3 +148,61 @@ def test_verdict_50():
     assert "<svg" in VA.page_resultats50(res, cle, rep)
     rep[n] = ("non", ""); rep[n - 1] = ("non", "")                  # le témoin tombe
     assert all(x.startswith("rien") for x in VA.verdict50(VA.mesurer_groupes(cle, rep, VA.GROUPES_50)).values())
+
+
+# ---------------------------------------------------------------- M-63 : rejugement à l'aveugle, zone incertaine
+
+def _anciennes():
+    out = []
+    for v, plan in (("M-31", "oui oui oui oui oui oui oui non non incertain"), ("M-47", "oui oui non incertain incertain")):
+        for k, r in enumerate(plan.split(), 1):
+            out.append({"validation": v, "num_ancien": k, "reponse_ancienne": r, "commentaire_ancien": "",
+                        "texte_a": f"x{len(out)}a", "refs_a": "1:1", "texte_b": f"x{len(out)}b", "refs_b": "1:2"})
+    out.append({**out[0], "validation": "M-47", "num_ancien": 9})          # une paire jugée dans deux validations
+    return out
+
+
+def _typo(n_zone):
+    base = {"composition": "continue · جزء court", "quantite": "0.6", "trous": "plusieurs mots", "marques": ""}
+    return [{**base, "texte_a": f"za{i}", "refs_a": "3:1", "texte_b": f"zb{i}", "refs_b": "3:2"} for i in range(n_zone)]
+
+
+def test_tirage_63():
+    c = VA.tirer63(_anciennes(), _typo(10), par_reponse=2, zone_n=4)
+    rej = [x for x in c if x["origine"] == "rejugée"]
+    assert len({frozenset((x["texte_a"], x["texte_b"])) for x in c}) == len(c)          # aucune paire deux fois
+    assert sum(x["validation"] == "M-31" for x in rej) == 5                              # 2 oui, 2 non, 1 incertain
+    assert sum(x["origine"] == "zone incertaine" for x in c) == 4
+    assert all(x["zone_incertaine"] == "oui" for x in c if x["origine"] == "zone incertaine")
+    assert sorted(x["num"] for x in c) == list(range(1, len(c) + 1))
+    h = VA.page(c, "t", "k63", "r.csv", "cle63.csv")
+    for mot in ("M-31", "rejugée", "zone incertaine", "reponse_ancienne"):
+        assert mot not in h
+
+
+def test_accord_et_regles_63():
+    assert VA.kappa_k([("oui", "oui"), ("non", "non"), ("incertain", "incertain")]) == 1
+    a = VA.accord([("oui", "oui"), ("oui", "non"), ("non", "non"), ("incertain", "oui")],
+                  {"oui": 0.5, "non": 0.25, "incertain": 0.25})
+    assert a["identiques"] == 2 and a["tranchees_deux_fois"] == 3 and a["meme_sens"] == 2
+    assert a["changements"]["incertain → tranché"] == 1 and a["changements"]["oui → non"] == 1
+    assert abs(a["estimation_identiques"] - (0.5 * 0.5 + 0.25 * 1 + 0.25 * 0)) < 1e-9
+    anc = _anciennes()
+    cle = [{"num": str(i), "origine": "rejugée", "validation": x["validation"], "reponse_ancienne": x["reponse_ancienne"],
+            "zone_incertaine": "non"} for i, x in enumerate(anc[:10], 1)]
+    cle += [{"num": str(10 + i), "origine": "zone incertaine", "validation": "", "reponse_ancienne": "",
+             "zone_incertaine": "oui"} for i in range(1, 7)]
+    rep = {int(c["num"]): (c["reponse_ancienne"] or "oui", "") for c in cle}               # tout identique, zone : 6 oui
+    res = VA.mesurer63(cle, rep, anc)
+    v = VA.verdict63(res)
+    assert v["R1 (cumuler ou lire par période)"] == "les 290 jugements se cumulent"
+    assert v["R2 (zone incertaine, M-59 (3))"].startswith("non soutenue")
+    rep[11] = rep[12] = ("incertain", "")                                                  # 2 incertains sur 6 : un tiers
+    rep[1] = ("non", "")                                                                   # M-31 : un oui devient non
+    rep[2] = ("non", "")
+    v = VA.verdict63(VA.mesurer63(cle, rep, anc))
+    assert v["R2 (zone incertaine, M-59 (3))"].startswith("soutenue")
+    assert v["R1 (cumuler ou lire par période)"].startswith("les jugements se lisent par période")
+    assert "<table" in VA.page_resultats63(VA.mesurer63(cle, rep, anc), [{**c, "num_ancien": "1", "commentaire_ancien": "",
+                                                                          "texte_a": "x", "refs_a": "1:1", "texte_b": "y",
+                                                                          "refs_b": "1:2"} for c in cle], rep)

@@ -8,6 +8,8 @@
     ../.venv/Scripts/python.exe -m etude.validation lire48 [FICHIER]
     ../.venv/Scripts/python.exe -m etude.validation tirer50        # M-50 : la vue « à vérifier », par sous-type (70 paires)
     ../.venv/Scripts/python.exe -m etude.validation lire50 [FICHIER]
+    ../.venv/Scripts/python.exe -m etude.validation tirer63        # M-63 : rejugement à l'aveugle et zone incertaine (80 paires)
+    ../.venv/Scripts/python.exe -m etude.validation lire63 [FICHIER]
 
 Le tirage part de `sorties/tables/fiches_souple.csv` (lot 1 bis). La page ne dit pas de quelle vue vient une paire ;
 la clé est dans `sorties/tables/validation_cle.csv`, à ne pas ouvrir avant d'avoir répondu.
@@ -494,7 +496,206 @@ groupe et moins de la moitié dans le second. Réponses : {40 - res['sans_repons
     return page_etude("Validation M-48 bis : résultats", corps)
 
 
+# ---------------------------------------------------------------- M-63 : rejugement à l'aveugle et zone incertaine
+
+GRAINE_63 = 20261203
+PAR_REPONSE_63 = 5            # paires rejugées par validation et par ancienne réponse
+ZONE_63 = 22                  # paires nouvelles de la zone incertaine (M-59 (3))
+REPONSES = ("oui", "non", "incertain")
+CHAMPS_63 = ["num", "origine", "validation", "num_ancien", "reponse_ancienne", "commentaire_ancien", "zone_incertaine",
+             "vue_m59", "texte_a", "refs_a", "texte_b", "refs_b"]
+
+
+def anciennes_reponses() -> list[dict]:
+    """Les paires des quatre validations (M-31, M-47, M-48 bis, M-50) et la réponse donnée alors."""
+    from .tableau import VALIDATIONS as ANCIENNES
+    out = []
+    for nom, cle_p, rep_p in ANCIENNES:
+        rep = {int(z["num"]): (z["reponse"].strip(), z.get("commentaire", "")) for z in _lire_csv(rep_p)}
+        for c in _lire_csv(cle_p):
+            r, com = rep.get(int(c["num"]), ("", ""))
+            out.append({"validation": nom, "num_ancien": int(c["num"]), "reponse_ancienne": r, "commentaire_ancien": com,
+                        "texte_a": c["texte_a"], "refs_a": c["refs_a"], "texte_b": c["texte_b"], "refs_b": c["refs_b"]})
+    return out
+
+
+def _paire(x: dict) -> frozenset:
+    return frozenset((x["texte_a"], x["texte_b"]))
+
+
+def tirer63(anciennes: list[dict], typologie: list[dict], graine: int = GRAINE_63,
+            par_reponse: int = PAR_REPONSE_63, zone_n: int = ZONE_63) -> list[dict]:
+    """Règle de M-63 : par validation et par ancienne réponse, `par_reponse` paires (toutes s'il y en a moins) ; puis
+    `zone_n` paires jamais jugées de la zone incertaine ; le tout mêlé."""
+    from . import tableau as TB
+    rng = random.Random(graine)
+    par_textes = {_paire(x): x for x in typologie}
+    noms = list(dict.fromkeys(a["validation"] for a in anciennes))
+    choix, pris = [], set()
+    for nom in noms:
+        for r in REPONSES:
+            cands = [a for a in anciennes if a["validation"] == nom and a["reponse_ancienne"] == r]
+            for a in rng.sample(cands, min(par_reponse, len(cands))):
+                if _paire(a) in pris:                     # une paire jugée dans deux validations n'est montrée qu'une fois
+                    continue
+                pris.add(_paire(a))
+                choix.append({**a, "origine": "rejugée"})
+    deja = {_paire(a) for a in anciennes}
+    zone = sorted((x for x in typologie if TB.zone_incertaine(x) and _paire(x) not in deja),
+                  key=lambda x: (x["texte_a"], x["texte_b"]))
+    for x in rng.sample(zone, min(zone_n, len(zone))):
+        choix.append({"origine": "zone incertaine", "validation": "", "num_ancien": "", "reponse_ancienne": "",
+                      "commentaire_ancien": "", "texte_a": x["texte_a"], "refs_a": x["refs_a"], "texte_b": x["texte_b"],
+                      "refs_b": x["refs_b"]})
+    for c in choix:
+        x = par_textes.get(_paire(c))
+        c["zone_incertaine"] = "oui" if x and TB.zone_incertaine(x) else "non"
+        c["vue_m59"] = TB.vue(x) if x else ""
+    rng.shuffle(choix)
+    for i, c in enumerate(choix, 1):
+        c["num"] = i
+    return choix
+
+
+def kappa_k(paires: list[tuple[str, str]], cats=REPONSES) -> float | None:
+    """Kappa de Cohen entre deux jugements à plusieurs réponses."""
+    n = len(paires)
+    if not n:
+        return None
+    po = sum(a == b for a, b in paires) / n
+    pe = sum((sum(a == k for a, _ in paires) / n) * (sum(b == k for _, b in paires) / n) for k in cats)
+    return None if pe == 1 else (po - pe) / (1 - pe)
+
+
+def accord(paires: list[tuple[str, str]], poids: dict[str, float] | None = None) -> dict:
+    """paires : (ancienne réponse, nouvelle) ; `poids` : part de chaque ancienne réponse dans toute la validation."""
+    m = {a: {b: sum(1 for x, y in paires if x == a and y == b) for b in REPONSES} for a in REPONSES}
+    tr = [(a, b) for a, b in paires if a in ("oui", "non") and b in ("oui", "non")]
+    out = {"paires": len(paires), "matrice": m,
+           "identiques": sum(a == b for a, b in paires), "part_identiques": None, "kappa": kappa_k(paires),
+           "tranchees_deux_fois": len(tr), "meme_sens": sum(a == b for a, b in tr), "part_meme_sens": None,
+           "changements": {"incertain → tranché": m["incertain"]["oui"] + m["incertain"]["non"],
+                           "non → oui": m["non"]["oui"], "oui → non": m["oui"]["non"],
+                           "tranché → incertain": m["oui"]["incertain"] + m["non"]["incertain"]}}
+    if paires:
+        out["part_identiques"] = out["identiques"] / len(paires)
+    if tr:
+        out["part_meme_sens"] = out["meme_sens"] / len(tr)
+    if poids:
+        est, tot = 0.0, 0.0
+        for a, w in poids.items():
+            xs = [y for x, y in paires if x == a]
+            if xs:
+                est += w * sum(y == a for y in xs) / len(xs)
+                tot += w
+        out["estimation_identiques"] = est / tot if tot else None
+    return out
+
+
+def mesurer63(cle: list[dict], reponses: dict[int, tuple[str, str]], anciennes: list[dict]) -> dict:
+    def rep(c):
+        return reponses.get(int(c["num"]), ("", ""))[0]
+
+    noms = list(dict.fromkeys(a["validation"] for a in anciennes))
+    out = {"paires": len(cle), "sans_reponse": sum(1 for c in cle if not rep(c)), "validations": {}}
+    toutes = []
+    for nom in noms:
+        tot = [a["reponse_ancienne"] for a in anciennes if a["validation"] == nom and a["reponse_ancienne"]]
+        poids = {r: tot.count(r) / len(tot) for r in REPONSES if tot.count(r)}
+        ps = [(c["reponse_ancienne"], rep(c)) for c in cle if c["validation"] == nom and rep(c)]
+        toutes += ps
+        out["validations"][nom] = accord(ps, poids)
+    out["ensemble"] = accord(toutes)
+    z = [rep(c) for c in cle if c["zone_incertaine"] == "oui" and rep(c)]
+    oui, non, inc = z.count("oui"), z.count("non"), z.count("incertain")
+    out["zone"] = {"reponses": len(z), "oui": oui, "non": non, "incertain": inc,
+                   "nouvelles": sum(1 for c in cle if c["origine"] == "zone incertaine" and rep(c)),
+                   "part_oui": oui / (oui + non) if oui + non else None, "wilson": wilson(oui, oui + non),
+                   "part_incertain": inc / len(z) if z else None}
+    return out
+
+
+def verdict63(res: dict) -> dict[str, str]:
+    """Règles fixées avant le tirage (M-63)."""
+    e = res["ensemble"]["part_meme_sens"]
+    par_v = [v["part_meme_sens"] for v in res["validations"].values()]
+    if e is None:
+        r1 = "pas de paire tranchée les deux fois : rien à conclure"
+    elif e >= 0.9 and all(p is None or p >= 0.75 for p in par_v):
+        r1 = "les 290 jugements se cumulent"
+    else:
+        r1 = "les jugements se lisent par période (relectures à refaire validation par validation)"
+    z = res["zone"]
+    if not z["reponses"]:
+        r2 = "pas de réponse dans la zone"
+    elif z["part_incertain"] >= 1 / 3 or (z["part_oui"] is not None and z["part_oui"] < 2 / 3):
+        r2 = "soutenue : la zone incertaine deviendrait la vue « à vérifier »"
+    else:
+        r2 = "non soutenue : la zone reste dans la vue 1"
+    return {"R1 (cumuler ou lire par période)": r1, "R2 (zone incertaine, M-59 (3))": r2}
+
+
+def page_resultats63(res: dict, cle: list[dict], reponses: dict) -> str:
+    from .pages import page as page_etude
+    v = verdict63(res)
+
+    def pc(x):
+        return "—" if x is None else f"{100 * x:.0f} %"
+
+    lignes = ""
+    for nom, a in list(res["validations"].items()) + [("toutes", res["ensemble"])]:
+        ch = a["changements"]
+        kap = "—" if a["kappa"] is None else f"{a['kappa']:.2f}"
+        lignes += (f"<tr><th>{E(nom)}</th><td class='n'>{a['paires']}</td><td class='n'>{pc(a['part_identiques'])}</td>"
+                   f"<td class='n'>{pc(a.get('estimation_identiques'))}</td><td class='n'>{kap}</td>"
+                   f"<td class='n'>{a['meme_sens']} / {a['tranchees_deux_fois']} ({pc(a['part_meme_sens'])})</td>"
+                   + "".join(f"<td class='n'>{ch[k]}</td>" for k in ch) + "</tr>")
+    mats = ""
+    for nom, a in res["validations"].items():
+        m = a["matrice"]
+        corps_m = "".join(f"<tr><th>{r}</th>" + "".join(
+            f"<td class='n' style='background:color-mix(in srgb, var(--s1) {50 if r == s and m[r][s] else 0}%, "
+            f"transparent)'>{m[r][s]}</td>" for s in REPONSES) + "</tr>" for r in REPONSES)
+        mats += (f"<div style='display:inline-block;margin:0 18px 12px 0;vertical-align:top'><p class='small'><b>{E(nom)}"
+                 f"</b> (ligne : ancienne réponse ; colonne : nouvelle)</p><table><tr><th></th>"
+                 + "".join(f"<th>{r}</th>" for r in REPONSES) + f"</tr>{corps_m}</table></div>")
+    chang = ""
+    for c in cle:
+        r, com = reponses.get(int(c["num"]), ("", ""))
+        if c["origine"] == "rejugée" and r and r != c["reponse_ancienne"]:
+            chang += (f"<tr><td class='small'>{E(c['validation'])} n° {E(c['num_ancien'])}</td>"
+                      f"<td>{E(c['reponse_ancienne'])}<div class='small'>{E(c['commentaire_ancien'])}</div></td>"
+                      f"<td>{E(r)}<div class='small'>{E(com)}</div></td>"
+                      f"<td class='ar'>{E(c['texte_a'])}<div class='refs'>{E(c['refs_a'])}</div>{E(c['texte_b'])}"
+                      f"<div class='refs'>{E(c['refs_b'])}</div></td></tr>")
+    z = res["zone"]
+    corps = f"""
+<h1>Vos jugements évoluent-ils ? Les résultats (M-63)</h1>
+<p>{res['paires']} paires : des paires déjà jugées dans M-31, M-47, M-48 bis et M-50, rejugées sans le savoir, et des
+paires nouvelles de la zone incertaine (M-59 (3)). Sans réponse : {res['sans_reponse']}. L'échantillon est tiré par
+ancienne réponse (5 oui, 5 non, 5 incertains par validation) : la part brute de réponses identiques décrit cet
+échantillon ; l'estimation la ramène à la part de chaque réponse dans toute la validation.</p>
+<h2>Règles fixées avant le tirage</h2>
+<ul>{''.join(f'<li><b>{E(k)}</b> : {E(x)}</li>' for k, x in v.items())}</ul>
+<h2>L'accord entre l'ancien et le nouveau jugement</h2>
+<div class='wrap'><table><tr><th>validation</th><th>paires</th><th>réponses identiques</th><th>estimation pour toute la
+validation</th><th>kappa</th><th>même sens (tranchées les deux fois)</th>{''.join(f'<th>{E(k)}</th>' for k in res['ensemble']['changements'])}</tr>
+{lignes}</table></div>
+{mats}
+<h2>La zone incertaine</h2>
+<p>{z['reponses']} réponses ({z['nouvelles']} paires nouvelles, les autres rejugées) : {z['oui']} oui, {z['non']} non,
+{z['incertain']} incertains ; part de oui parmi les tranchées {pc(z['part_oui'])} (marge de Wilson
+{pc(z['wilson'][0])} à {pc(z['wilson'][1])}) ; part d'incertains {pc(z['part_incertain'])}.</p>
+<h2>Les paires dont la réponse a changé</h2>
+<div class='wrap'><table><tr><th>d'où</th><th>avant</th><th>maintenant</th><th>la paire</th></tr>{chang}</table></div>
+<p class='small'>Clé : <code>tables/validation_m63_cle.csv</code> ; mesures : <code>tables/validation_m63_resultats.json</code>.
+Description de vos jugements, pas du Coran.</p>"""
+    return page_etude("Validation M-63 : résultats", corps)
+
+
 VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
+    ("M-63", "validation_m63.html", "validation_m63", 80, "validation_m63_resultats.html",
+     "vos jugements évoluent-ils ? des paires déjà jugées (rejugées sans le savoir), mêlées à des paires de la zone incertaine"),
     ("M-50", "validation_m50.html", "validation_m50", 70, "validation_m50_resultats.html",
      "la vue « à vérifier », par sous-type (plusieurs changements, un mot déplacé, ajout ou retrait), avec des témoins"),
     ("M-48 bis", "validation_m48.html", "validation_m48", 40, "validation_m48_resultats.html",
@@ -623,6 +824,27 @@ def main(argv: list[str]) -> None:
         print(json.dumps(res, ensure_ascii=False, indent=1))
         (SORTIES / "validation_m50_resultats.html").write_text(page_resultats50(res, cle, rep_), encoding="utf-8")
         print(json.dumps(verdict50(res), ensure_ascii=False))
+    elif argv[:1] == ["tirer63"]:
+        from .pages import SCRIPTS
+        choix = tirer63(anciennes_reponses(), _lire_csv(tables / "typologie_souple.csv"))
+        (SORTIES / "validation_m63.html").write_text(
+            page(choix, f"Validation à l'aveugle — {len(choix)} paires (M-63)", "validation_m63",
+                 "validation_m63_reponses.csv", "validation_m63_cle.csv", SCRIPTS), encoding="utf-8")
+        with open(tables / "validation_m63_cle.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=CHAMPS_63)
+            w.writeheader()
+            for c in sorted(choix, key=lambda c: c["num"]):
+                w.writerow({k: c.get(k, "") for k in w.fieldnames})
+        print("écrit :", SORTIES / "validation_m63.html", len(choix), "paires")
+    elif argv[:1] == ["lire63"]:
+        cle = _lire_csv(tables / "validation_m63_cle.csv")
+        src = argv[1] if len(argv) == 2 else tables / "validation_m63_reponses.csv"
+        rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(src)}
+        res = mesurer63(cle, rep_, anciennes_reponses())
+        res["verdicts"] = verdict63(res)
+        (tables / "validation_m63_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        (SORTIES / "validation_m63_resultats.html").write_text(page_resultats63(res, cle, rep_), encoding="utf-8")
     elif argv[:1] == ["lire47"] and len(argv) == 2:
         cle = _lire_csv(tables / "validation_m47_cle.csv")
         rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(argv[1])}

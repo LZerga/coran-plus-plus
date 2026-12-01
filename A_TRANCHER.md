@@ -3,6 +3,13 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-01 (soir).
 
+## À faire de votre côté
+
+- **M-63 : 80 paires à juger à l'aveugle**, page `validation_m63.html` (ouvrir `ouvrir_pages.bat`, ou l'adresse
+  `http://127.0.0.1:8765/validation_m63.html`). Même question que d'habitude : « ces deux textes forment-ils une vraie
+  متشابهة ? » (oui, non, incertain, un commentaire si vous voulez). Chaque réponse est enregistrée aussitôt dans le
+  projet ; dites-moi quand c'est fini. N'ouvrez pas `validation_m63_cle.csv` avant.
+
 ## À trancher (6)
 
 | N° | Question | Défaut appliqué en attendant |
@@ -16,7 +23,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-01 (soi
 
 ## Reste à faire, dans l'ordre
 
-1. **Vos jugements évoluent-ils ? (M-63, à l'aveugle)** — votre remarque du 2026-12-01. Je prépare un échantillon qui mêle des paires déjà jugées dans M-31, M-47 et M-50 (rejugées sans le savoir) et des paires de la zone incertaine (M-59 (3)), la règle écrite avant le tirage ; vous le jugez. On mesure l'accord entre l'ancien et le nouveau jugement, validation par validation : il dit si l'on peut cumuler vos 290 jugements, ou s'il faut les lire par période. Le dégradé en donne un premier signe (moins d'incertains avec le temps, plus de « oui » pour les morceaux partagés), mais les échantillons ont été tirés différemment.
+1. **Vos jugements évoluent-ils ? (M-63, à l'aveugle)** — votre remarque du 2026-12-01. L'échantillon est prêt (ci-dessus) : 58 paires déjà jugées dans M-31, M-47, M-48 bis et M-50 (rejugées sans le savoir) et 22 paires nouvelles de la zone incertaine (M-59 (3)) ; les règles sont écrites au journal avant le tirage. Après vos réponses, je lis les résultats. On mesure l'accord entre l'ancien et le nouveau jugement, validation par validation : il dit si l'on peut cumuler vos 290 jugements, ou s'il faut les lire par période. Le dégradé en donne un premier signe (moins d'incertains avec le temps, plus de « oui » pour les morceaux partagés), mais les échantillons ont été tirés différemment.
 2. **Trancher** les six questions ci-dessus, à la lumière du dégradé et de M-63.
 3. **Appliquer ces décisions dans le calcul** : les vues comme zones du tableau (et la place de chaque paire sur la carte, si M-59 (1) est adoptée), les familles de proche en proche sur la vue 1, la vue « à vérifier », les noms des lignes, la marque, les retouches de la fiche.
 4. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.

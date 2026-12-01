@@ -2787,3 +2787,10 @@ M-47 et M-50) est pris aussi, puisqu'il est dans le cumul.
 **Sortie** : page à remplir `validation_m63.html` (réponses enregistrées dans le projet par le serveur, comme M-50) ;
 après vos réponses, `python -m etude.validation lire63` écrit `validation_m63_resultats.html` et
 `tables/validation_m63_resultats.json`. Description de vos jugements, pas du Coran.
+
+**Tirage M-63 fait** (2026-12-01, `python -m etude.validation tirer63` ; fonctions `anciennes_reponses`, `tirer63`,
+`mesurer63`, `verdict63`, `page_resultats63` dans `etude/validation.py` ; 2 tests nouveaux) : 80 paires, sans doublon ;
+58 rejugées (M-31 15, M-47 15, M-48 bis 13, M-50 15 : 5 oui, 5 non, 5 incertains chacune, 3 incertains pour M-48 bis) et
+22 nouvelles de la zone incertaine ; 13 des paires rejugées sont aussi dans la zone : 35 paires de la zone en tout. Par
+vue proposée (M-59) : vue 1 23, vue 2 6, vue 3 16, vue 4 35. La page `validation_m63.html` ne dit pas d'où vient une
+paire ; la clé `tables/validation_m63_cle.csv` garde les anciennes réponses. En attente de vos réponses.
