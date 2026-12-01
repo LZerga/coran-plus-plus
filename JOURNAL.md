@@ -2605,3 +2605,77 @@ description seulement) :
   l'accord entre l'ancien et le nouveau jugement, par validation ; règle fixée avant le tirage.
 - **Demande** : « relis la discussion et dis-moi ce qui reste à faire, en le classant dans un bon ordre ». Liste
   ordonnée écrite dans A_TRANCHER (« Reste à faire, dans l'ordre »).
+
+### M-62 — Le dégradé des vues (2026-12-01, exploratoire, protocole fixé avant calcul)
+**Demande de l'auteur** (2026-12-01) : « est-ce qu'on peut voir la continuité des vues, s'ils partagent des mots ou des
+blocs (en dégradé) ? » ; « tu peux entamer le dégradé ».
+**Protocole** (segments souples ; les 29 443 paires de `typologie_souple.csv`, calcul M-58 ; la forme de chaque paire est
+recalculée comme en M-58 et M-60, et doit retrouver la table sans écart ; rien ne change dans le calcul) :
+1. **Trois mesures par paire**, prises telles quelles : (a) la **part des mots identiques** (la quantité de la table : mots
+   identiques alignés sur le plus long texte) ; (b) la **longueur du plus long bloc commun**, en mots (1 = un mot, 2 = un
+   جزء court, 3 et plus = une formule) ; (c) le **nombre de blocs communs** (1 = continue ; 2 ; 3 ou plus).
+2. **La carte** : trois panneaux (1 bloc, 2 blocs, 3 blocs ou plus) ; dans chacun, la part des mots identiques en
+   tranches de 10 % (axe horizontal) et le plus long bloc (1, 2, 3, 4, 5, 6–7, 8 et plus ; axe vertical). Dans chaque
+   case : le nombre de paires (la teinte suit le nombre) et la vue proposée en M-59 qui y domine ; les frontières des
+   vues tracées sur la carte. Les paires de l'échelle (portes « bases », « racines », « courte ») sont dans la vue 1 quelle
+   que soit leur case : comptées à part.
+3. **Continu ou coupure ?** La répartition des paires de part et d'autre de chaque frontière : la part des mots
+   identiques par pas de 5 % ; les paires posées exactement sur la moitié ; la longueur du plus long bloc.
+4. **Deux traversées en exemples** (une paire tirée au hasard par case, graine 20261202) : (a) de gauche à droite, à
+   plusieurs blocs dont le plus long fait 2 mots, une paire par tranche de 10 % ; (b) de bas en haut, à plusieurs blocs
+   et 40–49 % de mots identiques, une paire par longueur du plus long bloc (1, 2, 3, 4, 5 et plus).
+5. **Vos jugements sur la carte** : les 290 paires jugées à l'aveugle (M-31, M-47, M-48 bis, M-50), chacune un point
+   (couleur : la validation ; signe : oui, non, incertain). La part de « oui » parmi les réponses tranchées (marge de
+   Wilson) par tranche de mots identiques (moins de 30 %, 30–39, 40–49, 50–59, 60–69, 70 % et plus), pour trois
+   courbes : un seul bloc ; plusieurs blocs dont une formule ; plusieurs blocs courts (mots ou جزء courts).
+6. **Un premier regard sur l'évolution de vos jugements** : la part de « oui » de chaque validation dans chaque vue
+   proposée. Les échantillons ont été tirés différemment (par groupes, pour d'autres questions) : ce regard ne mesure
+   pas l'évolution ; c'est le rôle de M-63.
+7. **Description seulement** : vos jugements décrits, pas le Coran ; aucun test. Sortie : page `typologie_degrade.html`
+   (étage « Les paires »), `tables/degrade.json` ; calcul à part `python -m etude.degrade`.
+
+### M-64 — Étape 5 : la partie commune de chaque paire dans le calcul (M-60 (1)) (2026-12-01, protocole fixé avant calcul)
+**Décision de l'auteur** : M-60 (1), adoptée le 2026-12-01 ; « tu peux entamer […] les étapes 5 et 6 ».
+**Protocole** (calcul principal, segments souples et versets) :
+1. **La partie commune** de chaque paire, règle de M-60 : ses blocs communs (forme de M-58, un mot surveillé isolé ne
+   compte qu'au bord), mot pour mot tels qu'écrits, dans l'ordre du texte, séparés par « … » ; forme croisée : le plus
+   petit des deux ordres (le même dans les deux sens de la paire).
+2. **Le groupe** : les paires de même forme et de même partie commune. Numéro du groupe : S00001… (segments souples),
+   V00001… (versets), dans l'ordre des textes (du plus grand groupe au plus petit), puis des paires, de la forme, de la
+   partie.
+3. **Les tables** `typologie_*.csv` reçoivent, après `forme` et `composition` (la ligne et la colonne du tableau
+   général) : `partie_commune`, `groupe`, `groupe_paires`, `groupe_textes`. Les pages de la typologie disent la partie
+   commune (page de la typologie : les groupes et un lien vers les fiches ; typologie en exemples : la partie commune
+   de chaque paire montrée).
+4. **Vérification** : sur les segments souples, les groupes de M-60 retrouvés (9 290 groupes, 29 312 paires avec une
+   partie commune).
+5. Rien d'autre ne change (vues, familles, règles : après les décisions de l'étape 3). La marque « partie sans mot
+   ancré » (M-60 (3)) n'est pas posée : elle attend la décision.
+
+### M-65 — Étape 6 : la fiche de chaque partie commune (M-60 (2) ; fiche commune de M-49) (2026-12-01, protocole fixé avant calcul)
+**Décision de l'auteur** : M-60 (2), adoptée le 2026-12-01 ; reprend M-49 (la fiche commune : la partie fixe, puis chaque
+case avec les ensembles où elle puise) et les remaniements 2 (cadres et أجزاء en une seule liste) et 3 (l'analyse du
+جزء : avant, après, place, clôture).
+**Protocole** (segments souples et versets ; les groupes de M-64 ; une fiche par groupe) :
+1. **La partie** : ses mots, sa forme (schéma), sa composition, ses textes et ses paires, des références.
+2. **Ses prolongements** : pour une partie d'un seul tenant (début commun, fin commune, milieu), le groupe plus court du
+   côté fixe (règle de l'arbre de M-60) et les groupes plus longs qui en partent. Pour une partie en plusieurs morceaux
+   (cadre, chaîne, et les parties discontinues), ses morceaux quand ils sont eux-mêmes la partie commune d'un groupe
+   d'un seul tenant (un cadre « x … y » mène aux fiches de x et de y) : c'est ce qui met cadres et أجزاء dans une seule
+   liste.
+3. **Ce qui change autour : les cases**. La place de la partie dans chaque texte vient de l'alignement de ses paires.
+   Les cases : le trou entre deux morceaux (tout son remplissage, comme les cadres de M-53) ; et, du côté ouvert, le mot
+   **avant** (fin commune, milieu) ou **après** (début commun, milieu) la partie (comme les formules de M-53), « bord »
+   quand la partie touche le bord du texte. Forme croisée : pas de case. Chaque texte du groupe compte une fois. Chaque
+   case est lue par les ensembles, comme M-53 et M-54 : mot à racine (racine, صيغة), mot sans racine, plusieurs mots ;
+   part « même racine » parmi les couples de remplissages différents à racine ; sorte de la case (un seul ensemble, un
+   ensemble dominant, dispersée, pas assez).
+4. **L'analyse du جزء** : la place de la partie dans chaque texte (tout le texte, début, fin, milieu) ; la **clôture** :
+   les textes où la partie finit le texte, et parmi leurs occurrences, celles qui finissent un verset ; avant et après
+   (les cases du côté ouvert). Si la partie est une formule de l'inventaire M-48 (mêmes mots), son nombre de segments
+   dans tout le Coran.
+5. **Contrôle, comme M-53** (une marque, pas un filtre) : la part « même racine » dans les cases des fiches, contre les
+   mêmes remplissages à racine rebattus entre cases de même sorte (200 tirages, graine 20261130).
+6. **Sortie** : pages `parties_souple.html` et `parties_aya.html` (graphiques ; les fiches rangées en arbres ; recherche
+   par mot et filtre par forme), tables `parties_*.csv` (une ligne par groupe), `parties.json` ; dans le calcul
+   principal, et à part : `python -m etude.calcul_parties`. Description seulement.
