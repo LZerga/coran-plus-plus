@@ -46,6 +46,22 @@ def page_typologie(r: Recensement, cl: list[TY.Classe]) -> str:
     t_q = chaleur(s["forme_quantite"], list(FM.BANDES), "Forme × part des mots identiques (une mesure, plus une frontière)")
     t_anc = chaleur(s["ancien_forme"], list(FM.FORMES), "Ancien type × forme (paires)", TY.NOMS_TYPES)
     suf = r.decoupage
+    pa = s["parties"]
+    gp = "".join(f"<tr><td class='small'><a href='parties_{suf}.html#{E(g)}'>{E(g)}</a></td><td class='small'>{E(f)}</td>"
+                 f"<td class='ar' style='font-size:16px'>{E(c)}</td><td class='n'>{t:,}</td><td class='n'>{n:,}</td></tr>"
+                 for g, n, t, f, c in pa["plus_grands"])
+    parties = f"""
+<h2>La partie commune de chaque paire (M-64)</h2>
+<p>Décision de l'auteur (M-60 (1), 2026-12-01) : chaque paire est rangée sous sa <b>partie commune</b>, après sa forme et
+sa composition (la ligne et la colonne du tableau général). La partie commune : les blocs communs mot pour mot, tels
+qu'écrits, séparés par « … ». Les paires de même forme et de même partie commune forment un <b>groupe</b>, sans proche en
+proche : {pa['groupes']:,} groupes pour {pa['paires_avec_partie']:,} paires ; {pa['groupes_de_2_paires_ou_plus']:,} groupes
+ont au moins 2 paires et en rassemblent {pa['paires_dans_un_groupe_de_2_paires_ou_plus']:,} ; le plus grand a
+{pa['plus_grand_groupe_textes']:,} textes. Chaque groupe a sa fiche : <a href='parties_{suf}.html'>les parties
+communes</a> (M-65).</p>
+<div class='wrap'><table><tr><th>groupe</th><th>forme</th><th>partie commune</th><th>textes</th><th>paires</th></tr>{gp}</table></div>
+<p class='small'>Colonnes de la table : <code>partie_commune</code>, <code>groupe</code>, <code>groupe_paires</code>,
+<code>groupe_textes</code>.</p>"""
     corps = f"""
 <h1>Typologie des متشابهات — {NOMS[suf]}</h1>
 <p><b>M-58, décision de l'auteur (2026-11-30)</b> : la typologie se lit par la <b>forme</b> de ce que les deux textes
@@ -68,6 +84,7 @@ mots identiques n'est plus qu'une mesure. L'ancien type (A1 à A6, B, C, D) rest
 <h2>Les natures</h2>
 <div class='wrap'><table><tr><th>groupe</th><th>nature</th><th>paires</th></tr>{groupes}</table></div>
 {t_nat}
+{parties}
 <h2>La quantité, comme mesure</h2>{t_q}
 <h2>D'où viennent les formes : l'ancien classement</h2>{t_anc}
 <p>Exemples de chaque forme et de chaque composition : <a href='typologie_exemples.html'>la typologie en exemples</a>

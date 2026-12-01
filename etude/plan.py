@@ -19,6 +19,7 @@ ETAGES = [
          ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
          ("typologie_souple.html", "Typologie", "les paires par forme, composition, trous et natures (M-58)", True),
          ("typologie_tableau.html", "Tableau général", "la typologie en un tableau, sa lecture, les vues proposées (M-59)", False),
+         ("typologie_degrade.html", "Le dégradé des vues", "la carte continue des paires, les vues tracées dessus, vos jugements placés dessus (M-62)", False),
          ("typologie_contenus.html", "Forme et contenu", "un groupe par partie commune identique, sans proche en proche ; les arbres (M-60)", False),
          ("typologie_exemples.html", "Typologie en exemples", "chaque forme et chaque composition avec des paires (M-58)", False),
          ("typologie_revue.html", "Revoir la typologie", "la forme de ce que les paires partagent, vos jugements relus, une proposition (M-57)", False),
@@ -26,8 +27,9 @@ ETAGES = [
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("portes_elargies.html", "Portes élargies", "les portes par bases et par racines (essai M-45)", False)]},
     {"id": "suites", "nom": "Les suites fixes",
-     "phrase": "Ce qui revient à l'identique : formules, أجزاء, cadres à trou, répétitions.",
+     "phrase": "Ce qui revient à l'identique : parties communes, formules, أجزاء, cadres à trou, répétitions.",
      "pages": [
+         ("parties_souple.html", "Parties communes", "une fiche par partie commune : prolongements, cases, place, clôture (M-65)", True),
          ("formules_souple.html", "Formules", "une fiche par formule : place, fin de verset, avant, après, dégradé", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("cadres_courts_souple.html", "Cadres courts", "cadres des textes de 2 ou 3 mots", True),

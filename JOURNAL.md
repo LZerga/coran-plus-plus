@@ -2679,3 +2679,74 @@ case avec les ensembles où elle puise) et les remaniements 2 (cadres et أجز�
 6. **Sortie** : pages `parties_souple.html` et `parties_aya.html` (graphiques ; les fiches rangées en arbres ; recherche
    par mot et filtre par forme), tables `parties_*.csv` (une ligne par groupe), `parties.json` ; dans le calcul
    principal, et à part : `python -m etude.calcul_parties`. Description seulement.
+
+**Résultats M-62** (page `typologie_degrade.html`, étage « Les paires » ; `tables/degrade.json` ; modules `etude/degrade.py`
+(calcul à part, environ 35 s), `etude/pages_degrade.py` ; tests dans `tests/test_parties.py` ; exploratoire). Forme
+recalculée : 0 écart avec la table ; 131 paires sans partie commune laissées de côté ; 1 425 paires de l'échelle.
+- **La carte** (trois panneaux) : 1 bloc 15 859 paires ; 2 blocs 11 452 ; 3 blocs ou plus 2 001. Plus long bloc, panneau
+  « 1 bloc » : 1 mot 108, 2 mots 1 712, 3 mots 6 576, 4 mots 4 294, 5 mots 1 874, 6–7 mots 1 045, 8 et plus 250 ; panneau
+  « 2 blocs » : 60, 6 161, 3 275, 1 188, 423, 274, 71. Les vues y sont des zones voisines ; les cases faites seulement de
+  paires de l'échelle sont grises.
+- **Continu ou coupure** : pas de vide aux frontières. Le seul creux, juste sous la moitié (772 paires entre 45 et 49 %,
+  contre 3 170 entre 40 et 44 % et 3 961 entre 50 et 54 %), vient du calcul : aucune fraction de dénominateur 10 ou moins
+  ne tombe entre 45 et 50 % ; les 10 240 paires dont le plus long texte a 10 mots ou moins ne peuvent pas y tomber.
+  **3 644 paires (12 %) ont exactement la moitié de leurs mots identiques** (vue 1 : 2 694 ; vue 4 : 950) ; c'est la valeur
+  la plus fréquente (puis 1/3 : 1 704 ; 1/4 : 1 097 ; 3/5 : 1 027).
+- **Vos jugements** (290 placés ; part de oui parmi les réponses tranchées, par tranche : moins de 30 %, 30–39, 40–49,
+  50–59, 60–69, 70 et plus) : **un seul bloc** 94 % (16), 93 % (14), 93 % (14), 84 % (38, les incertains de la zone « à
+  vérifier »), 100 % (31), 100 % (16) ; **plusieurs blocs courts** 33 % (21), 50 % (12), 80 % (5), 94 % (18), 100 % (9),
+  100 % (1) : une pente, pas une marche ; **plusieurs blocs dont une formule** : 4 oui sur 6 sous la moitié, 21 sur 22
+  au-dessus.
+- **Premier regard sur l'évolution** (échantillons tirés différemment, ne mesure pas l'évolution) : vue 1, incertains
+  M-31 15 sur 64, M-47 10 sur 70, M-50 0 sur 36 ; vue 3, oui M-31 1 sur 7, M-47 3 sur 8, M-48 bis 7 sur 16 ; part
+  d'incertains : M-31 25 %, M-47 15 %, M-48 bis 9 %, M-50 26 % (M-50 tirait exprès dans la zone incertaine).
+- **Ajouts de présentation, après le premier rendu** : la note sur le creux de 45–49 % (vérifiée sur les fractions) ; le
+  nuage des jugements suit les classes de longueur de la carte ; sur les courbes, un point de moins de 5 réponses
+  tranchées est creux et n'est pas relié.
+**Lecture proposée** (sur la page) : les vues sont des coupes dans un continu, aucune n'a de bord naturel ; la moitié
+compte surtout pour les paires en morceaux courts (vos oui y montent en pente et deviennent presque sûrs vers la
+moitié) ; pour une partie d'un seul tenant, vos oui sont hauts des deux côtés. Possibilité : garder les quatre vues pour
+ranger, et donner à chaque paire sa place sur la carte (part des mots identiques, plus long bloc, nombre de blocs).
+
+**Résultats M-64** (calcul complet du 2026-12-01 ; module `etude/typologie.py` : `decrire` lit la partie commune,
+`numeroter` donne le groupe ; tables `typologie_*.csv`, colonnes `partie_commune`, `groupe`, `groupe_paires`,
+`groupe_textes` après `forme` et `composition` ; page de la typologie : section « La partie commune de chaque paire » ;
+typologie en exemples : la partie commune de chaque paire montrée ; test dans `tests/test_parties.py`) :
+- **Vérification** : segments souples, 9 290 groupes pour 29 312 paires avec une partie commune : les groupes de M-60
+  retrouvés (9 290 ; 29 312). Versets : 16 982 groupes pour 40 038 paires.
+- Rien d'autre n'a changé dans le calcul (vues, familles, règles) ; la marque « partie sans mot ancré » n'est pas posée.
+
+**Résultats M-65** (pages `parties_souple.html` et `parties_aya.html`, étage « Les suites fixes » ; tables
+`parties_*.csv`, `parties.json` ; modules `etude/parties.py`, `etude/pages_parties.py`, `etude/calcul_parties.py` (à part,
+environ 2 min pour les deux découpages ; appelé aussi par le calcul principal) ; 3 tests nouveaux ; description
+seulement) :
+- **Segments souples, 9 290 fiches** : groupes de 2 textes 6 422, 3 textes 1 448, 4–5 846, 6–10 412, 11–20 117, 21 et plus
+  45. Par forme : début commun 3 040, milieu 2 774, fin commune 1 351, croisée 1 162, cadre 798, chaîne 165.
+- **Prolongements** : 3 216 parties d'un seul tenant ; 1 793 ont un groupe plus court du côté fixe, 829 ont des groupes
+  plus longs. 6 074 parties en plusieurs morceaux (13 809 morceaux) : 6 682 morceaux sont eux-mêmes la partie d'un groupe
+  d'un seul tenant ; 1 259 parties ont tous leurs morceaux dans un groupe. 2 852 parties sont des formules de M-48.
+- **Les cases** : avant 4 125, entre deux morceaux 5 827, après 5 814. Sortes : avant — un seul ensemble 430, un ensemble
+  dominant 1 063, dispersée 210, pas assez 2 422 ; entre deux morceaux — 269, 441, 40, 5 077 (des trous de plusieurs mots,
+  et des groupes d'une seule paire) ; après — 225, 2 036, 512, 3 041.
+- **Contrôle** (une marque) : entre deux morceaux, deux remplissages différents à racine sont de même racine dans 38,4 %
+  des couples, contre 0,7 % en moyenne au hasard (1,2 % au plus, 200 tirages) ; avant et après, 8,6 % contre 0,7 % (0,8 %
+  au plus).
+- **Place et clôture** : la partie est au début de 10 398 textes (comptés dans chacun de leurs groupes), au milieu de
+  8 133, à la fin de 4 877, le texte entier de 3 817. Elle finit 8 694 textes ; leurs 10 426 occurrences finissent un verset
+  5 385 fois (52 %).
+- **Versets, 16 982 fiches** (12 749 groupes de 2 textes, dans la table seulement : avec eux la page dépassait 14 Mo) ;
+  contrôle : entre deux morceaux 36,4 % contre 0,7 % ; avant et après 7,0 % contre 0,6 %.
+- **Choix de présentation** (après le premier rendu) : à partir de 3 textes, une fiche à déplier ; à 2 textes (une seule
+  paire), une ligne de tableau ; un remplissage de plus de 8 mots est coupé à l'affichage (entier dans la table) ;
+  recherche sur les lettres (sans les signes), filtre par forme et par nombre de textes ; un lien `#S00001` ouvre la fiche.
+- **Limites** : un même texte peut avoir sa partie à deux places selon la paire (96 textes-groupes en segments souples, 625
+  en versets) : la première place est gardée ; une forme croisée n'a pas de case ; du côté ouvert, la case ne lit que le
+  mot voisin.
+- **Calcul complet** du 2026-12-01 : 1 352 s ; tests : 157 passés.
+
+### Ce qui reste, après M-62, M-64 et M-65 (2026-12-01)
+À trancher (A_TRANCHER) : M-59 (1), mise à jour par le dégradé ; M-59 (2), (3), (5) ; M-60 (3) ; **M-65 (1)**, nouvelle :
+la fiche convient-elle (case du côté ouvert lue sur le seul mot voisin ; groupes d'une seule paire en lignes de tableau ;
+ce qui manque) ? Reste à faire, dans l'ordre : M-63 (l'échantillon de rejugement, à préparer puis à juger) ; trancher ;
+appliquer ; refaire le calcul entier ; les cadres passés par les règles (à partir des cases des fiches) ; plus tard, le
+rapprochement des mots qui changent peu.

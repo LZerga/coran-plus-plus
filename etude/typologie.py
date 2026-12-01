@@ -19,6 +19,7 @@ import collections
 from dataclasses import dataclass, field
 
 from . import ajza as AJ
+from . import contenus as CO
 from . import formes as FM
 from . import pairs as P
 from . import portes as PO
@@ -50,6 +51,12 @@ class Classe:
     natures_lues: list[str] = field(default_factory=list)
     quantite: float = 0.0
     signature: str = ""
+    # M-64 : la partie commune (règle de M-60) et son groupe (même forme, même partie commune)
+    partie: str = ""
+    blocs: list[tuple[int, int, int]] = field(default_factory=list)      # (place dans A, place dans B, longueur)
+    groupe: str = ""
+    groupe_paires: int = 0
+    groupe_textes: int = 0
 
     @property
     def nouveau(self) -> str:
@@ -97,14 +104,35 @@ def decrire(c: Classe, E, Q: set[str]) -> Classe:
     f = FM.forme(E[c.a], E[c.b], Q, sans_isoles=True)
     c.forme, c.composition, c.xy, c.trous = f.forme, f.composition, f.xy, f.sorte_trous
     c.natures_lues, c.quantite, c.signature = f.natures_lues, f.quantite, f.signature
+    c.partie, c.blocs = CO.contenu(E[c.a], f), list(f.blocs)                  # M-64
     return c
+
+
+def numeroter(cl: list[Classe], prefixe: str) -> dict[tuple[str, str], str]:
+    """M-64 : le groupe de chaque paire, les paires de même forme et de même partie commune ; numéros dans l'ordre des
+    textes (du plus grand groupe au plus petit), puis des paires, de la forme, de la partie."""
+    g: dict[tuple[str, str], list] = {}
+    for c in cl:
+        if c.partie:
+            x = g.setdefault((c.forme, c.partie), [0, set()])
+            x[0] += 1
+            x[1].update((c.a, c.b))
+    ordre = sorted(g, key=lambda k: (-len(g[k][1]), -g[k][0], k[0], k[1]))
+    num = {k: f"{prefixe}{i:05d}" for i, k in enumerate(ordre, 1)}
+    for c in cl:
+        if c.partie:
+            k = (c.forme, c.partie)
+            c.groupe, c.groupe_paires, c.groupe_textes = num[k], g[k][0], len(g[k][1])
+    return num
 
 
 def classer(r, fiches, cadres: list[AJ.CadreXY], params: dict, Q: set[str] | None = None) -> list[Classe]:
     out = _classer_ancien(r, fiches, cadres, params)
     E = [t.seg.els for t in r.textes]
     Q = PO.surveilles(r.textes, params) if Q is None else Q
-    return [decrire(c, E, Q) for c in out]
+    cl = [decrire(c, E, Q) for c in out]
+    numeroter(cl, "S" if r.decoupage == "souple" else "V")                     # M-64
+    return cl
 
 
 def _classer_ancien(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[Classe]:
@@ -174,12 +202,29 @@ def resume(cl: list[Classe]) -> dict:
             "D_cadres_mots_frequents": sum(c.type == "D" and "cadres de mots fréquents" in c.marques for c in cl),
             "A_par_marque": {m: sum(c.type.startswith("A") and m in c.marques for c in cl)
                              for m in ("par bases", "par racines", "courte")},
-            "C_cadres_par_paire": round(sum(len(c.cadres) for c in cl if c.type == "C") / max(1, sum(c.type == "C" for c in cl)), 2)}
+            "C_cadres_par_paire": round(sum(len(c.cadres) for c in cl if c.type == "C") / max(1, sum(c.type == "C" for c in cl)), 2),
+            "parties": _resume_parties(cl)}
+
+
+def _resume_parties(cl: list[Classe]) -> dict:
+    """M-64 : les groupes (même forme, même partie commune)."""
+    g = {}
+    for c in cl:
+        if c.groupe:
+            g[c.groupe] = (c.groupe_paires, c.groupe_textes, c.forme, c.partie)
+    return {"groupes": len(g), "paires_avec_partie": sum(bool(c.groupe) for c in cl),
+            "groupes_de_2_paires_ou_plus": sum(v[0] >= 2 for v in g.values()),
+            "paires_dans_un_groupe_de_2_paires_ou_plus": sum(v[0] for v in g.values() if v[0] >= 2),
+            "plus_grand_groupe_textes": max((v[1] for v in g.values()), default=0),
+            "par_forme": {f: sum(v[2] == f for v in g.values()) for f in FM.FORMES[:-1]},
+            "plus_grands": sorted(([k, *v] for k, v in g.items()), key=lambda z: z[0])[:15]}
 
 
 def table(cl: list[Classe], r) -> "pd.DataFrame":
     import pandas as pd
-    return pd.DataFrame([{"type": c.nouveau, "forme": c.forme, "composition": c.composition, "xy": c.xy, "trous": c.trous,
+    return pd.DataFrame([{"type": c.nouveau, "forme": c.forme, "composition": c.composition,
+                          "partie_commune": c.partie, "groupe": c.groupe, "groupe_paires": c.groupe_paires or "",
+                          "groupe_textes": c.groupe_textes or "", "xy": c.xy, "trous": c.trous,
                           "natures": " | ".join(c.natures_lues), "quantite": round(c.quantite, 3), "signature": c.signature,
                           "type_ancien": c.type, "nature_ancienne": " | ".join(c.natures), "cadre": c.cadre, "tous_les_cadres": " || ".join(c.cadres), "marques": " | ".join(c.marques),
                           "texte_a": " ".join(r.textes[c.a].forms), "refs_a": " ".join(r.textes[c.a].refs),

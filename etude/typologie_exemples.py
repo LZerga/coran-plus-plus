@@ -47,7 +47,9 @@ def marquer(a: list[str], b: list[str]) -> tuple[str, str]:
 
 def exemple(x: dict) -> str:
     ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
-    info = (f"{E(x.get('type', ''))} · trous : {E(x.get('trous', ''))} · natures : {E(x.get('natures', '') or '—')} · "
+    pc = (f"partie commune (M-64) : <bdi class='ar' style='font-size:15px'>{E(x['partie_commune'])}</bdi> · "
+          if x.get("partie_commune") else "")
+    info = (f"{pc}{E(x.get('type', ''))} · trous : {E(x.get('trous', ''))} · natures : {E(x.get('natures', '') or '—')} · "
             f"{100 * float(x.get('quantite') or 0):.0f} % de mots identiques · ancien type {E(x.get('type_ancien', ''))}")
     return (f"<div class='ex'><div class='ar t'>{ta}</div><div class='refs'>{E(x['refs_a'])}</div>"
             f"<div class='ar t'>{tb}</div><div class='refs'>{E(x['refs_b'])}</div><div class='small'>{info}</div></div>")

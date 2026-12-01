@@ -36,6 +36,8 @@ from . import mots as MO
 from . import formules as FO
 from . import pages_formules as PFO
 from . import pages_mots as PMO
+from . import calcul_parties as CPA
+from . import pages_parties as PPA
 from . import variations as V
 from . import recensement as R
 from .chemins import ETUDE_DIR, SORTIES
@@ -65,6 +67,7 @@ def main() -> None:
     typ, res_ty = {}, {}
     mo, res_mo = {}, {}
     fo, res_fo = {}, {}
+    pa, res_pa = {}, {}
     versets = [[e.form for e in x.els] for x in V.load_segments(units, "aya")]
     for d in params["decoupages"]:
         print(f"recensement : {d} …", flush=True)
@@ -111,12 +114,14 @@ def main() -> None:
         aj[d] = AJ.ajza(F_d)
         cxy[d] = AJ.cadres_xy(F_d, por[d].surveilles, trou_min=params["ajza"]["trou_min"], trou_max=params["ajza"]["trou_max"])
         res_aj[d] = AJ.resume(aj[d], cxy[d], F_d)
-        fo[d] = FO.formules(rec[d], aj[d], por[d].surveilles, RG.occurrences(units, rec[d]),   # M-48
+        occ_d = RG.occurrences(units, rec[d])
+        fo[d] = FO.formules(rec[d], aj[d], por[d].surveilles, occ_d,                           # M-48
                             params.get("formules", {}).get("mots_min", 3),
                             FO.waw_detachee(units) if params.get("formules", {}).get("couper_waw_finale") else None)
         res_fo[d] = FO.resume(fo[d])
         typ[d] = TY.classer(rec[d], por[d].fiches, cxy[d], params, por[d].surveilles)   # typologie (M-35 ; M-58 : par la forme)
         res_ty[d] = TY.resume(typ[d])
+        pa[d], res_pa[d] = CPA.calculer(units, rec[d], typ[d], occ_d, {f.texte: f.occurrences for f in fo[d]})  # M-65
         mo[d] = MO.remplacements(rec[d], typ[d], por[d].surveilles)                # typologie des mots (M-37, M-61)
         res_mo[d] = MO.resume(mo[d])
         res3[d] = RG.resume(t3[d], params)
@@ -126,7 +131,7 @@ def main() -> None:
         "date": datetime.date.today().isoformat(), "code": version_du_code(),
         "parametres": params, "parametres_empreinte": hashlib.sha256(texte_params.encode()).hexdigest()[:10],
         "tirages": params["hasard"]["tirages"], "sources": units.attrs.get("sources", {}),
-        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "surgeneration": res7, "classes": res6, "ajza": res_aj, "typologie": res_ty, "mots": res_mo, "formules": res_fo, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
+        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "surgeneration": res7, "classes": res6, "ajza": res_aj, "typologie": res_ty, "parties": res_pa, "mots": res_mo, "formules": res_fo, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -170,6 +175,7 @@ def main() -> None:
         (SORTIES / f"formules_{d}.html").write_text(PFO.page_formules(fo[d], d), encoding="utf-8")
         TY.table(typ[d], r).to_csv(tables / f"typologie_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"typologie_{d}.html").write_text(PTY.page_typologie(r, typ[d]), encoding="utf-8")
+        CPA.ecrire(d, r, pa[d], res_pa[d])                                       # M-65 : les fiches des parties communes
         MO.table(mo[d], r).to_csv(tables / f"mots_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"mots_{d}.html").write_text(PMO.page_mots(r, mo[d]), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
@@ -183,7 +189,7 @@ def main() -> None:
     pages.refaire_nav(SORTIES)                                # les pages faites hors du calcul gardent la même navigation
     from . import validation as VA
     VA.ecrire_validations()
-    (SORTIES / "chiffres.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PCL.section_accueil(res6) + PAJ.section_accueil(res_aj) + PFO.section_accueil(res_fo["souple"]) + PTY.section_accueil(res_ty) + PMO.section_accueil(res_mo) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
+    (SORTIES / "chiffres.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PCL.section_accueil(res6) + PAJ.section_accueil(res_aj) + PFO.section_accueil(res_fo["souple"]) + PTY.section_accueil(res_ty) + PPA.section_accueil(res_pa) + PMO.section_accueil(res_mo) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     from . import plan as PL
     PL.ecrire(SORTIES)                                         # M-51 : accueil en carte, archives
