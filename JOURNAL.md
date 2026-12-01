@@ -2585,3 +2585,23 @@ description seulement) :
 - **Limite signalée, non corrigée** : « même base : un autre pronom » (code E2) suppose que la différence est le
   pronom dès que les deux mots ont un pronom et la même base ; 101 couples diffèrent en fait par un `ف` au début (le
   pronom est le même). La définition vient du comparateur (porte, M-58) ; la changer toucherait aussi la typologie.
+
+### Décisions et remarques de l'auteur du 2026-12-01 (suite)
+- **M-60 (1) et (2)** : « je suis d'accord pour M-60 (1) et M-60 (2) ». Adoptées : chaque paire est rangée dans le groupe
+  de sa partie commune (même forme, mêmes mots), sans proche en proche ; les groupes sont mis les uns dans les autres
+  (l'arbre, du plus court au plus long) ; chaque partie commune aura sa fiche (fiche commune de M-49). Reste à coder.
+- **M-61 (1)** : « on considère `فأقيموا` différente de `أقيموا`, par souci d'être fidèle au maximum au Coran comme il est ;
+  peut-être après, dans l'analyse, on essaiera de rapprocher les mots qui ne changent que peu ». Appliqué : rien ne change ;
+  les deux mots restent deux formes différentes (c'est déjà le cas). Le nom du changement (« un autre pronom », alors que
+  seule la `ف` change) reste tel quel et sera revu avec le rapprochement des mots qui changent peu (plus tard).
+- **Question sur les vues** : « est-ce qu'on peut voir la continuité des vues, s'ils partagent des mots ou des blocs (en
+  dégradé) ? ». Oui : proposition **M-62** (exploratoire) : une carte continue des paires, la part des mots identiques
+  sur un axe et la façon dont ils sont groupés (mots épars, blocs courts, formules) sur l'autre ; les frontières des vues
+  tracées dessus ; vos jugements placés dessus, chaque validation à part.
+- **Remarque sur les jugements** : « mes jugements à l'aveugle évoluent : entre les 100 premières paires (M-31), les 80
+  (M-47), puis les 70 (M-50), mes jugements ont évolué ». Conséquence : les 290 jugements cumulés en M-57 et M-59
+  peuvent mêler des critères différents. Proposition **M-63** : un échantillon à l'aveugle qui mêle des paires déjà
+  jugées (rejugées sans le savoir, prises dans les trois validations) et les paires de la zone incertaine (M-59 (3)) ;
+  l'accord entre l'ancien et le nouveau jugement, par validation ; règle fixée avant le tirage.
+- **Demande** : « relis la discussion et dis-moi ce qui reste à faire, en le classant dans un bon ordre ». Liste
+  ordonnée écrite dans A_TRANCHER (« Reste à faire, dans l'ordre »).
