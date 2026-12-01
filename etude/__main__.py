@@ -117,7 +117,7 @@ def main() -> None:
         res_fo[d] = FO.resume(fo[d])
         typ[d] = TY.classer(rec[d], por[d].fiches, cxy[d], params, por[d].surveilles)   # typologie (M-35 ; M-58 : par la forme)
         res_ty[d] = TY.resume(typ[d])
-        mo[d] = MO.remplacements(rec[d], typ[d])                                   # typologie des mots (M-37)
+        mo[d] = MO.remplacements(rec[d], typ[d], por[d].surveilles)                # typologie des mots (M-37, M-61)
         res_mo[d] = MO.resume(mo[d])
         res3[d] = RG.resume(t3[d], params)
         res2[d] = G.resume(e2[d], rec[d], params["groupes"]["ecart_max"])

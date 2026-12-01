@@ -2530,3 +2530,58 @@ ensembles pour deux relations : la famille de proche en proche pour « un même 
 remaniement « unifier cadres et أجزاء » ; marquer (sans filtrer) les groupes dont la partie n'a que des mots surveillés,
 qui expliquent les incertains de la vue 4 ; la lecture passe à six questions (forme, composition, contenu, trous,
 natures, portée).
+
+### Décision de l'auteur du 2026-12-01
+- **M-59 (4)** : « tu refais M-37 ». M-37 est refaite sur tous les couples « un mot pour un mot » des trous, ses
+  catégories ramenées aux natures (M-61 ci-dessous).
+- Demandes d'explication sur M-59 (le critère de la moitié) et sur M-60 (1) et (2) : réponses dans la conversation ;
+  M-60 (1) et (2) réécrites plus simplement dans A_TRANCHER.
+
+### M-61 — M-37 refaite : les mots qui changent dans les trous, par nature et par lettres (2026-12-01, protocole fixé avant calcul)
+**Décision de l'auteur** : M-59 (4), « tu refais M-37 ».
+**Ce qui change par rapport à M-37** : M-37 lisait les remplacements des seuls anciens types A (opérations O2) et C (le
+trou d'un mot contre un mot), soit 8 293 dans les segments souples. M-61 lit **toutes les paires**, par la typologie M-58 :
+chaque couple « un mot pour un mot » qu'un trou contient, dans toutes les formes.
+**Protocole** (segments souples et versets ; tables `typologie_*.csv` du calcul M-58 ; aucun changement des paires) :
+1. **Les couples** : dans chaque trou (lecture de M-58, `lire_trous`) : (a) un mot de même base ou de même racine que le
+   mot d'en face dans le même trou (codes E1 à E3) ; (b) le seul mot restant de chaque côté quand il en reste exactement
+   un de chaque côté (un mot pour un mot d'une autre racine, E4). Forme croisée (pas de trous) : les remplacements du
+   comparateur (O2). Une paire compte une fois pour chaque couple. Vérification : le total doit retrouver le compte de
+   M-59 (16 383 dans les segments souples).
+2. **La nature de chaque couple**, les sept natures de M-58 (pas de catégorie nouvelle) : تشابه — même base : une lettre
+   en plus ; même base : un pronom en plus ; même base : un autre pronom ; même racine : une autre صيغة ; اختلاف — autre
+   racine : deux mots à racine ; un mot à racine, un mot sans racine ; deux mots sans racine. (La catégorie « deux noms »
+   de M-37 entre dans « deux mots sans racine ».)
+3. **Les lettres**, le niveau le plus fin (inchangé depuis M-37) : les lettres seules (signes retirés), ce qui change une
+   fois ôtés le début et la fin communs, et la place : début, fin, milieu, mot entier.
+4. **Mesures** : couples par nature ; par forme (ligne du tableau général) ; par vue proposée (M-59) ; par place ; les
+   changements de lettres les plus fréquents dans chaque nature, avec exemples et références ; les couples des paires que
+   M-37 ne lisait pas (anciens types B et D) à part.
+5. **Description seulement** (règle 5) : comptes, aucun test. Sortie : pages `mots_souple.html` et `mots_aya.html`
+   (remplacent celles de M-37), tables `mots_*.csv` ; calcul à part `python -m etude.calcul_mots`, appelé aussi par le
+   calcul principal.
+
+**Résultats M-61** (pages `mots_souple.html` et `mots_aya.html`, qui remplacent celles de M-37 ; tables `mots_*.csv`,
+`mots.json` ; module `etude/mots.py` réécrit, `etude/pages_mots.py`, calcul à part `etude/calcul_mots.py` (environ 70 s),
+appelé aussi par le calcul principal ; `formes.lire_trous` garde maintenant la place des couples ; 4 tests nouveaux ;
+description seulement) :
+- **Vérification** : 16 383 couples dans les segments souples, le compte de M-59 retrouvé exactement. Versets : 39 596.
+- **Segments souples, par nature** : تشابه 11 950 (73 %) : une lettre en plus 2 860 ; un pronom en plus 2 189 ; un autre
+  pronom 1 057 ; même racine, autre صيغة 5 844. اختلاف 4 433 (27 %) : deux mots à racine 2 775 ; un à racine, un sans
+  757 ; deux sans racine 901.
+- **Ce que M-37 ne lisait pas** : 8 428 couples (51 %) sont dans des paires des anciens types B et D ; 7 955 dans les
+  anciens A et C.
+- **Par forme** (part dans la forme) : quand le début est commun (la clôture change), « autre racine, deux mots à
+  racine » fait 28 % des couples ; quand la fin est commune (l'ouverture change), 5 %, et « une lettre en plus » 23 %.
+  « Même racine, autre صيغة » fait 34 à 46 % dans toutes les formes.
+- **Par vue proposée** (part de تشابه) : vue 1 63 % ; vue 2 82 % ; vue 3 74 % ; vue 4 79 % (140 couples seulement).
+- **Par place** : une lettre en plus, au début 86 % ; un pronom en plus, à la fin 91 % ; autre racine, mot entier 42 % ;
+  un à racine et un sans, mot entier 84 %.
+- **Les lettres les plus fréquentes** : une lettre en plus au début : `ف` 902, `ب` 660, `ل` 404, `ٱل` 153 ; à la fin `ا`
+  203. Un pronom en plus : `هم` 321, `وا` 278, `ه` 251, `كم` 159, `نا` 138. Un autre pronom : `ك ↔ ه` au milieu 176.
+  Autre صيغة : `ٱ` au début 455, `ت ↔ ي` au début 240, `اء ↔ وت` 215, `ة ↔ ت` 168. Deux sans racine : `إِنّ ↔ و` 176.
+- **Correction en chemin** : deux mots aux mêmes lettres (seuls les signes changent) étaient notés « fin » ; ils ont
+  maintenant leur place, « mêmes lettres » (106 couples dans les segments souples, 213 dans les versets).
+- **Limite signalée, non corrigée** : « même base : un autre pronom » (code E2) suppose que la différence est le
+  pronom dès que les deux mots ont un pronom et la même base ; 101 couples diffèrent en fait par un `ف` au début (le
+  pronom est le même). La définition vient du comparateur (porte, M-58) ; la changer toucherait aussi la typologie.

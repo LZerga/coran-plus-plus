@@ -1,8 +1,8 @@
-"""La typologie des mots, par lettres (JOURNAL M-37).
+"""La typologie des mots, par lettres (JOURNAL M-37, refaite en M-61).
 
-Pour chaque mot remplacé par un mot dans les paires des types A1 à A6 et C : la sorte de chaque mot (à racine, sans
-racine — nom, sans racine — autre), la catégorie du remplacement, les lettres qui changent et leur place (début, fin,
-milieu, mot entier). Seules les notions du document : forme, racine, lettre, pronom. Description seulement.
+M-61 : dans **toutes** les paires, chaque couple « un mot pour un mot » que contient un trou (lecture des trous de M-58) :
+sa nature (les sept natures تشابه et اختلاف de M-58), les lettres qui changent et leur place (début, fin, milieu, mot
+entier). Seules les notions du document : forme, racine, lettre, pronom. Description seulement.
 """
 
 from __future__ import annotations
@@ -11,24 +11,32 @@ import collections
 import unicodedata
 from dataclasses import dataclass
 
+from . import formes as FM
 from . import pairs as P
-from . import typologie as TY
 
-CATEGORIES = ("même base, pronom", "même base, lettre", "même racine, autre forme", "autre racine",
-              "deux mots sans racine", "deux noms", "mélange")
-PLACES = ("début", "fin", "milieu", "mot entier")
+NATURES = FM.NATURES[:7]                       # تشابه (4), puis اختلاف (3)
+GROUPES = (("تشابه", NATURES[:4]), ("اختلاف", NATURES[4:]))
+PLACES = ("début", "fin", "milieu", "mot entier", "mêmes lettres")        # M-61 : signes seulement
+ANCIENS_LUS = ("A1", "A2", "A3", "A4", "A5", "A6", "C")      # les anciens types que M-37 lisait
 
 
 @dataclass
 class Remplacement:
-    type: str
+    forme: str
+    composition: str
+    vue: str
+    type_ancien: str
     a: int
     b: int
     mot_a: str
     mot_b: str
-    categorie: str
+    nature: str
     lettres: str          # « x → y »
     place: str
+
+    @property
+    def groupe(self) -> str:
+        return GROUPES[0][0] if self.nature in GROUPES[0][1] else GROUPES[1][0]
 
 
 def lettres(w: str) -> str:
@@ -46,72 +54,65 @@ def changement(a: str, b: str) -> tuple[str, str, str]:
     j = 0
     while j < min(len(x), len(y)) - i and x[-1 - j] == y[-1 - j]:
         j += 1
+    if x == y:                       # M-61 : les mêmes lettres, seuls les signes changent
+        return "Ø", "Ø", "mêmes lettres"
     place = "mot entier" if i == 0 and j == 0 else "début" if i == 0 else "fin" if j == 0 else "milieu"
     return x[i:len(x) - j] or "Ø", y[i:len(y) - j] or "Ø", place
 
 
-def sorte(e: P.El) -> str:
-    if e.root:
-        return "racine"
-    return "nom" if e.kind == "name" else "autre"
+def couples(A: list[P.El], B: list[P.El], res: P.PairResult, f: FM.Forme) -> list[tuple[int, int, str]]:
+    """Les couples « un mot pour un mot » de la paire : ceux des trous ; pour une forme croisée (pas de trous), les
+    remplacements du comparateur."""
+    if f.forme == "croisée":
+        return [(o.a[0], o.b[0], FM.nature_o2(A, B, o)) for o in res.ops if o.kind == "O2"]
+    return [c for t in f.trous_lus for c in t.couples]
 
 
-def categorie(ea: P.El, eb: P.El) -> str:
-    c = P.code(ea, eb)
-    if c == 2:
-        return "même base, pronom"
-    if c == 1:
-        return "même base, lettre"
-    if c == 3:
-        return "même racine, autre forme"
-    sa, sb = sorte(ea), sorte(eb)
-    if sa == sb == "racine":
-        return "autre racine"
-    if sa == sb == "autre":
-        return "deux mots sans racine"
-    if sa == sb == "nom":
-        return "deux noms"
-    return "mélange"
-
-
-def remplacements(r, classes: list[TY.Classe]) -> list[Remplacement]:
+def remplacements(r, classes, Q: set[str]) -> list[Remplacement]:
+    """`classes` : les paires classées (a, b, type ancien, marques) ; la forme est relue comme en M-58."""
+    from . import tableau as TB
     E = [t.seg.els for t in r.textes]
     out = []
     for c in classes:
-        if c.type.startswith("A"):
-            res = P.compare(E[c.a], E[c.b], None)
-            couples = [(o.a[0], o.b[0]) for o in res.ops if o.kind == "O2"]
-        elif c.type == "C" and c.trou is not None:
-            couples = [c.trou]
-        else:
-            continue
-        for i, j in couples:
-            ea, eb = E[c.a][i], E[c.b][j]
-            x, y, place = changement(ea.form, eb.form)
-            out.append(Remplacement(c.type, c.a, c.b, ea.form, eb.form, categorie(ea, eb), f"{x} → {y}", place))
+        A, B = E[c.a], E[c.b]
+        res = P.compare(A, B)
+        f = FM.forme(A, B, Q, res, sans_isoles=True)
+        vue = TB.vue({"composition": f.composition, "quantite": f.quantite, "trous": f.sorte_trous,
+                      "marques": " | ".join(c.marques)})
+        for i, j, nat in couples(A, B, res, f):
+            x, y, place = changement(A[i].form, B[j].form)
+            out.append(Remplacement(f.forme, f.composition, vue, c.type, c.a, c.b, A[i].form, B[j].form, nat,
+                                    f"{x} → {y}", place))
     return out
 
 
 def resume(rs: list[Remplacement]) -> dict:
-    return {"remplacements": len(rs), "categories": {k: sum(x.categorie == k for x in rs) for k in CATEGORIES},
+    from . import tableau as TB
+    formes = [f for f in FM.FORMES if any(x.forme == f for x in rs)]
+    return {"remplacements": len(rs),
+            "natures": {k: sum(x.nature == k for x in rs) for k in NATURES},
+            "groupes": {g: sum(x.groupe == g for x in rs) for g, _ in GROUPES},
             "places": {k: sum(x.place == k for x in rs) for k in PLACES},
-            "matrice": {t: {k: sum(x.type == t and x.categorie == k for x in rs) for k in CATEGORIES}
-                        for t in ("A1", "A2", "A3", "A4", "A5", "A6", "C")}}
+            "deja_lus": sum(x.type_ancien in ANCIENS_LUS for x in rs),
+            "jamais_lus": {k: sum(x.nature == k and x.type_ancien not in ANCIENS_LUS for x in rs) for k in NATURES},
+            "par_forme": {f: {k: sum(x.forme == f and x.nature == k for x in rs) for k in NATURES} for f in formes},
+            "par_vue": {v: {g: sum(x.vue == v and x.groupe == g for x in rs) for g, _ in GROUPES} for v in TB.VUES},
+            "nature_place": {k: {p: sum(x.nature == k and x.place == p for x in rs) for p in PLACES} for k in NATURES}}
 
 
-def frequents(rs: list[Remplacement], n: int = 40) -> list[tuple[tuple[str, str, str], int, list[Remplacement]]]:
-    """Les changements de lettres les plus fréquents (hors « autre racine », où le mot entier change)."""
+def frequents(rs: list[Remplacement], nature: str, n: int = 12) -> list[tuple[tuple[str, str], int, list[Remplacement]]]:
+    """Les changements de lettres les plus fréquents d'une nature (le sens du changement ne compte pas)."""
     g = collections.defaultdict(list)
     for x in rs:
-        if x.categorie != "autre racine":
+        if x.nature == nature:
             a, b = x.lettres.split(" → ")
-            cle = (x.categorie, x.place, " ↔ ".join(sorted((a, b))))
-            g[cle].append(x)
-    return sorted(((k, len(v), v) for k, v in g.items()), key=lambda z: -z[1])[:n]
+            g[(x.place, " ↔ ".join(sorted((a, b))))].append(x)
+    return sorted(((k, len(v), v) for k, v in g.items()), key=lambda z: (-z[1], z[0]))[:n]
 
 
 def table(rs: list[Remplacement], r) -> "pd.DataFrame":
     import pandas as pd
-    return pd.DataFrame([{"type_de_paire": x.type, "mot_a": x.mot_a, "mot_b": x.mot_b, "categorie": x.categorie,
+    return pd.DataFrame([{"forme": x.forme, "composition": x.composition, "vue": x.vue, "type_ancien": x.type_ancien,
+                          "mot_a": x.mot_a, "mot_b": x.mot_b, "groupe": x.groupe, "nature": x.nature,
                           "lettres": x.lettres, "place": x.place, "refs_a": " ".join(r.textes[x.a].refs[:3]),
                           "refs_b": " ".join(r.textes[x.b].refs[:3])} for x in rs])

@@ -43,6 +43,7 @@ class Trou:
     b: tuple[int, int]
     sorte: str
     natures: list[str]
+    couples: list[tuple[int, int, str]] = field(default_factory=list)   # M-61 : (place dans A, place dans B, nature)
 
 
 BANDES = ("moins de 30 %", "30-39 %", "40-49 %", "50-59 %", "60-69 %", "70 % et plus")
@@ -185,20 +186,24 @@ def _blocs(res: P.PairResult) -> list[tuple[int, int, int]]:
     return [tuple(b) for b in out]
 
 
+def nature_o2(A: list[P.El], B: list[P.El], o: P.Op) -> str:
+    """La nature d'un remplacement du comparateur (un mot pour un mot)."""
+    if o.code == 1:          # même base ; un pronom d'un seul côté, sinon une lettre (E1)
+        pa, pb = A[o.a[0]].has_pron, B[o.b[0]].has_pron
+        return NATURES_FINES[1] if pa != pb else NATURES_FINES[0]
+    if o.code == 2:
+        return NATURES_FINES[2]
+    if o.code == 3:
+        return NATURES_FINES[3]
+    ra, rb = A[o.a[0]].kind == "root", B[o.b[0]].kind == "root"
+    return NATURES_FINES[4] if ra and rb else NATURES_FINES[5] if ra or rb else NATURES_FINES[6]
+
+
 def natures(A: list[P.El], B: list[P.El], res: P.PairResult) -> list[str]:
     out = []
     for o in res.ops:
         if o.kind == "O2":
-            if o.code == 1:          # même base ; un pronom d'un seul côté, sinon une lettre (E1)
-                pa, pb = A[o.a[0]].has_pron, B[o.b[0]].has_pron
-                out.append(NATURES_FINES[1] if pa != pb else NATURES_FINES[0])
-            elif o.code == 2:
-                out.append(NATURES_FINES[2])
-            elif o.code == 3:
-                out.append(NATURES_FINES[3])
-            else:
-                ra, rb = A[o.a[0]].kind == "root", B[o.b[0]].kind == "root"
-                out.append(NATURES_FINES[4] if ra and rb else NATURES_FINES[5] if ra or rb else NATURES_FINES[6])
+            out.append(nature_o2(A, B, o))
         elif o.kind == "O1":
             pos, X = (o.a, A) if o.a else (o.b, B)
             if len(pos) > 1:
@@ -242,7 +247,7 @@ def lire_trous(A: list[P.El], B: list[P.El], res: P.PairResult, f: Forme) -> lis
     inv = {j: i for i, (j, _) in res.matches.items()}
     out = []
     for (a0, a1), (b0, b1) in bornes:
-        nat, couples, deplaces = [], 0, []
+        nat, couples, deplaces, cp = [], 0, [], []
         for i in range(a0, a1):
             if i not in res.matches:
                 continue
@@ -250,6 +255,7 @@ def lire_trous(A: list[P.El], B: list[P.El], res: P.PairResult, f: Forme) -> lis
             if b0 <= j < b1:
                 if c:
                     nat.append(_nature_couple(A[i], B[j], c))
+                    cp.append((i, j, nat[-1]))
                     couples += 1
             else:
                 deplaces.append(i)
@@ -261,6 +267,7 @@ def lire_trous(A: list[P.El], B: list[P.El], res: P.PairResult, f: Forme) -> lis
             if ra == 1 and rb == 1:
                 ka, kb = A[libres_a[0]].kind == "root", B[libres_b[0]].kind == "root"
                 nat.append(NATURES[4] if ka and kb else NATURES[5] if ka or kb else NATURES[6])
+                cp.append((libres_a[0], libres_b[0], nat[-1]))
             else:
                 nat.append(NATURES[10] if min(ra, rb) == 1 else NATURES[11])
         elif ra or rb:
@@ -279,7 +286,7 @@ def lire_trous(A: list[P.El], B: list[P.El], res: P.PairResult, f: Forme) -> lis
             sorte = TROU_SORTES[1]
         else:
             sorte = TROU_SORTES[2]
-        out.append(Trou((a0, a1), (b0, b1), sorte, nat))
+        out.append(Trou((a0, a1), (b0, b1), sorte, nat, sorted(cp)))
     return out
 
 
