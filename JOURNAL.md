@@ -2750,3 +2750,40 @@ la fiche convient-elle (case du côté ouvert lue sur le seul mot voisin ; group
 ce qui manque) ? Reste à faire, dans l'ordre : M-63 (l'échantillon de rejugement, à préparer puis à juger) ; trancher ;
 appliquer ; refaire le calcul entier ; les cadres passés par les règles (à partir des cases des fiches) ; plus tard, le
 rapprochement des mots qui changent peu.
+
+### M-63 — Vos jugements évoluent-ils ? Rejugement à l'aveugle et zone incertaine (2026-12-01, protocole fixé avant le tirage)
+**Remarque de l'auteur** (2026-12-01) : « mes jugements à l'aveugle évoluent : entre les 100 premières paires (M-31), les
+80 (M-47), puis les 70 (M-50) ». **Décision** : « oui, prépare M-63 ». Les relectures M-57, M-59 et M-62 cumulent les 290
+jugements des quatre validations (M-31, M-47, M-48 bis, M-50) ; M-63 dit si ce cumul tient. M-48 bis (40 paires, entre
+M-47 et M-50) est pris aussi, puisqu'il est dans le cumul.
+**Échantillon** (segments souples ; graine 20261203 ; 80 paires) :
+1. **58 paires déjà jugées** : dans chacune des quatre validations, 5 paires tirées au hasard parmi celles jugées « oui »,
+   5 parmi « non », 5 parmi « incertain » (toutes s'il y en a moins : M-48 bis n'a que 3 incertains). Les paires sans
+   réponse sont laissées. Chaque paire est présentée comme la première fois (les deux mêmes textes, dans le même ordre).
+2. **22 paires nouvelles de la zone incertaine** (M-59 (3) : une seule partie commune de 2 mots, au moins la moitié des
+   mots identiques, un trou de plusieurs mots sans couple mot pour mot ; 1 130 paires), jamais jugées.
+3. Les 80 paires mêlées au hasard ; la page ne dit pas d'où vient une paire ; même question (« ces deux textes forment-ils
+   une vraie متشابهة ? »), mêmes réponses (oui, non, incertain, commentaire) ; le verset entier à portée de clic (comme
+   M-47 à M-50 ; M-31 ne l'avait pas : écart noté). La clé (`validation_m63_cle.csv`, avec les anciennes réponses) n'est
+   pas à ouvrir avant la fin.
+**Mesures** :
+1. Pour chaque validation : le tableau ancienne réponse × nouvelle (3 × 3) ; la part de réponses identiques et le kappa de
+   Cohen (trois réponses) ; parmi les paires **tranchées les deux fois** (oui ou non), la part qui garde le même sens ; les
+   sortes de changements : incertain → tranché, non → oui, oui → non, tranché → incertain.
+2. Une estimation pour toute la validation : la part de réponses identiques, pondérée par la part de chaque ancienne
+   réponse dans la validation (l'échantillon est tiré par ancienne réponse, pas au hasard dans la validation).
+3. La zone incertaine : part de oui parmi les réponses tranchées et part d'incertains, sur toutes les paires de la zone
+   jugées dans M-63 (nouvelles et rejugées), avec la marge de Wilson.
+**Règles, fixées avant le tirage** :
+- **R1 (cumuler ou lire par période)** : les 290 jugements se cumulent si, parmi les paires tranchées les deux fois, au
+  moins 90 % gardent le même sens sur l'ensemble, et au moins 75 % dans chaque validation. Sinon, on les lit par
+  période : les relectures (M-57, M-59, M-62) sont refaites validation par validation. Dans les deux cas, pour une paire
+  rejugée, la réponse de M-63 est ajoutée à côté de l'ancienne ; aucune n'est effacée. Un ancien « incertain » devenu oui
+  ou non n'est pas un désaccord : il est compté à part (un doute levé).
+- **R2 (zone incertaine, M-59 (3))** : si au moins un tiers des réponses de la zone sont « incertain », ou si la part de
+  oui parmi les tranchées est sous 2 sur 3, la proposition « la zone devient la vue à vérifier » est soutenue ; sinon (au
+  moins 2 oui sur 3 tranchées et moins d'un tiers d'incertains), la zone reste dans la vue 1. La décision reste à
+  l'auteur.
+**Sortie** : page à remplir `validation_m63.html` (réponses enregistrées dans le projet par le serveur, comme M-50) ;
+après vos réponses, `python -m etude.validation lire63` écrit `validation_m63_resultats.html` et
+`tables/validation_m63_resultats.json`. Description de vos jugements, pas du Coran.
