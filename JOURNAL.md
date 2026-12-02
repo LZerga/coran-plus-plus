@@ -2794,3 +2794,48 @@ après vos réponses, `python -m etude.validation lire63` écrit `validation_m63
 22 nouvelles de la zone incertaine ; 13 des paires rejugées sont aussi dans la zone : 35 paires de la zone en tout. Par
 vue proposée (M-59) : vue 1 23, vue 2 6, vue 3 16, vue 4 35. La page `validation_m63.html` ne dit pas d'où vient une
 paire ; la clé `tables/validation_m63_cle.csv` garde les anciennes réponses. En attente de vos réponses.
+
+**Résultats M-63** (2026-12-02 ; vos 80 réponses, aucune manquante ; `python -m etude.validation lire63` ; page
+`validation_m63_resultats.html`, avec un graphique ajouté : ce que chaque ancienne réponse est devenue ; table
+`tables/validation_m63_resultats.json`). Description de vos jugements, pas du Coran.
+- **Ancienne réponse → nouvelle, les 58 paires rejugées** : anciens « oui » (20) → 18 oui, 1 non, 1 incertain ; anciens
+  « non » (20) → **9 oui, 1 non, 10 incertains** ; anciens « incertain » (18) → 15 oui, 3 incertains. Réponses
+  identiques 38 % (22 sur 58) ; kappa 0,06.
+- **Par validation** (même sens parmi les paires tranchées les deux fois) : M-31 5 sur 8, M-47 5 sur 8, M-48 bis 4 sur 7,
+  M-50 5 sur 6 ; ensemble 19 sur 29 (66 %). Estimation de la part de réponses identiques pour toute la validation : M-31
+  70 %, M-47 77 %, M-48 bis 50 %, M-50 60 %. (M-31 et M-47 ont le même tableau 3 × 3 : vérifié, ce sont des paires
+  différentes, la coïncidence est réelle.)
+- **Le sens du changement** : il va presque toujours dans le même sens : 1 seul « oui » devenu « non », 19 « non » sur 20
+  devenus « oui » ou « incertain », 15 incertains sur 18 devenus « oui ». Vos jugements récents sont **plus larges** :
+  vous acceptez aujourd'hui des paires que vous refusiez.
+- **R1** : 66 % de même sens (sous 90 %), et chaque validation sous ou près de 75 % → **les jugements se lisent par
+  période**. Les relectures M-57, M-59, M-62 sont à refaire validation par validation ; pour chaque paire rejugée, la
+  réponse de M-63 est à côté de l'ancienne.
+- **R2** (zone incertaine, 35 réponses dont 22 nouvelles) : 24 oui, 3 non, 8 incertains ; oui parmi les tranchées 89 %
+  (marge de Wilson 72 à 96 %), incertains 23 % → **non soutenue : la zone reste dans la vue 1**. Avant M-63, la zone
+  avait 19 incertains sur 40 de vos réponses : l'écart suit le même élargissement.
+- **Vos commentaires** (3) : paire n° 1 (`و مَا يُضِلّ بِه إِلَّا ٱلْفَٰسِقِين` 2:26 / `و مَا تَوْفِيقى إِلَّا بِٱللَّه` 11:88) :
+  « peut-être cette forme est une forme de تشابه : وما … إلا » ; n° 5 (2:283 / 22:68) et n° 9 (2:218 / 9:88) : « peut-être
+  un autre type de forme ». Voir M-66.
+
+### M-66 — Une autre forme : le squelette de petits mots (« formes logiques ») (2026-12-02, question, rien calculé)
+**Votre remarque** (2026-12-02, avec M-63) : « peut-être qu'il y a d'autres formes à découvrir (plutôt des formes
+logiques) ? »
+**Constat dans le calcul actuel** : M-58 (point 5, votre décision) ne garde un petit mot surveillé isolé (و, مَا, إِلَّا,
+ٱللَّه, مِن…) comme partie commune que s'il tient un bord. Pour la paire n° 1, la partie commune retenue est donc
+`و مَا` (début commun) ; le `إِلَّا` du milieu, présent dans les deux textes à la même place, est laissé de côté. C'est
+exactement ce que vous voyez : `و مَا … إِلَّا …`. La forme que vous appelez « logique » est faite de petits mots isolés
+dans le même ordre, avec des trous entre eux ; le calcul actuel la coupe à son premier mot.
+**Ce que montrent vos 80 réponses** (observation après coup sur 17 paires, pas un test) : dans les deux groupes
+`و مَا` (S00001, S00002), les 7 paires où les deux textes ont `و مَا … إِلَّا …` dans cet ordre ont reçu 6 oui et 1
+incertain ; les 10 autres paires des mêmes groupes, 2 oui, 2 non, 6 incertains. Ailleurs (`و ٱللَّه …`, `و كَان …`),
+les paires sont trop peu nombreuses pour dire quelque chose.
+**Proposition (à valider : c'est une notion nouvelle)** : une seconde lecture de chaque paire, à côté de la typologie
+M-58 (qui ne change pas) : le **squelette**, c'est-à-dire tous les mots identiques des deux textes, dans le même ordre, y
+compris les petits mots isolés au milieu ; les trous entre eux sont des cases (comme les cadres de M-65). Seulement des
+formes, pas de catégorie grammaticale. Puis : (1) le recensement des squelettes qui reviennent (combien de textes,
+de paires) ; (2) pour chacun, le contrôle au hasard interne au Coran (les mêmes textes appariés au hasard : un squelette
+de petits mots fréquents apparaît souvent par hasard ; c'est une marque, pas un filtre) ; (3) une fiche par squelette,
+avec ses cases lues par les ensembles (racines, صيغ) ; (4) graphiques ; (5) un échantillon à l'aveugle.
+**Défaut en attendant** : rien ne change dans le calcul ; le protocole de M-66 sera écrit ici avant tout calcul, après
+votre accord.

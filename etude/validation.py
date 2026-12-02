@@ -635,6 +635,47 @@ def verdict63(res: dict) -> dict[str, str]:
     return {"R1 (cumuler ou lire par période)": r1, "R2 (zone incertaine, M-59 (3))": r2}
 
 
+COUL_63 = {"oui": "var(--s3)", "non": "var(--s2)", "incertain": "var(--grey)"}
+
+
+def barres63(res: dict) -> str:
+    """Graphique de M-63 : pour chaque ancienne réponse (toutes validations, puis validation par validation), ce
+    qu'elle est devenue ; une dernière barre pour la zone incertaine. Barres empilées, en part des paires."""
+    lignes = []
+    for nom, a in [("toutes", res["ensemble"])] + list(res["validations"].items()):
+        for r in REPONSES:
+            lignes.append((f"{nom} · {r}", a["matrice"][r], nom == "toutes"))
+    z = res["zone"]
+    lignes.append(("zone incertaine", {k: z[k] for k in REPONSES}, True))
+    G, L, H, ECART = 150, 420, 16, 5
+    y, svg = 22, ""
+    for k, (lab, m, fort) in enumerate(lignes):
+        if k and (k % 3 == 0):
+            y += 8
+        n = sum(m.values())
+        x = G
+        svg += (f"<text x='{G - 6}' y='{y + 12}' text-anchor='end' class='{'t' if fort else ''}'>{E(lab)} "
+                f"({n})</text>")
+        for r in REPONSES:
+            if not m[r]:
+                continue
+            w = L * m[r] / n
+            svg += (f"<rect x='{x:.1f}' y='{y}' width='{w:.1f}' height='{H}' style='fill:{COUL_63[r]}'>"
+                    f"<title>{E(lab)} → {r} : {m[r]}</title></rect>")
+            if w > 16:
+                svg += f"<text x='{x + w / 2:.1f}' y='{y + 12}' text-anchor='middle' style='fill:#fff'>{m[r]}</text>"
+            x += w
+        y += H + ECART
+    for q in (0, .5, 1):
+        svg += (f"<line x1='{G + L * q}' x2='{G + L * q}' y1='16' y2='{y}' style='stroke:var(--line)'/>"
+                f"<text x='{G + L * q}' y='12' text-anchor='middle'>{100 * q:.0f} %</text>")
+    leg = "".join(f"<span style='display:inline-block;width:11px;height:11px;margin:0 4px 0 12px;"
+                  f"background:{COUL_63[r]}'></span>{r}" for r in REPONSES)
+    return (f"<p class='small'>Ligne : l'ancienne réponse (entre parenthèses, le nombre de paires) ; couleur : la "
+            f"nouvelle réponse. {leg}</p><svg class='chart' viewBox='0 0 {G + L + 26} {y + 4}' "
+            f"style='max-width:{G + L + 26}px;width:100%'>{svg}</svg>")
+
+
 def page_resultats63(res: dict, cle: list[dict], reponses: dict) -> str:
     from .pages import page as page_etude
     v = verdict63(res)
@@ -681,6 +722,8 @@ ancienne réponse (5 oui, 5 non, 5 incertains par validation) : la part brute de
 <div class='wrap'><table><tr><th>validation</th><th>paires</th><th>réponses identiques</th><th>estimation pour toute la
 validation</th><th>kappa</th><th>même sens (tranchées les deux fois)</th>{''.join(f'<th>{E(k)}</th>' for k in res['ensemble']['changements'])}</tr>
 {lignes}</table></div>
+<h2>Ce que chaque ancienne réponse est devenue</h2>
+{barres63(res)}
 {mats}
 <h2>La zone incertaine</h2>
 <p>{z['reponses']} réponses ({z['nouvelles']} paires nouvelles, les autres rejugées) : {z['oui']} oui, {z['non']} non,
