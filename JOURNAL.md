@@ -2934,3 +2934,7 @@ Même page et même question que d'habitude ; la page ne dit pas d'où vient une
   A3, A4, A5 (M-50 ; 14 paires) : 8 oui, 1 non, 5 incertains (dont 3 en A4) ; vue « variation » (M-31 ; 3 paires) : 3 oui.
   Elles tiennent.
 - Ces nombres sont petits (l'échantillon M-63 n'était pas tiré par décision) : l'échantillon M-67 tranche.
+
+**Tirage M-67 fait** (2026-12-04, `python -m etude.validation tirer67` ; `tirer67`, `verdict67`, `page_resultats67` dans
+`etude/validation.py` ; 2 tests) : 80 paires, sans doublon, aucune déjà jugée : G3 15, G5 15, G1 20, G2 20, G4 10. Page
+`validation_m67.html` ; clé `tables/validation_m67_cle.csv`. En attente de vos réponses.

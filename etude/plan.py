@@ -30,6 +30,7 @@ ETAGES = [
      "phrase": "Ce qui revient à l'identique : parties communes, formules, أجزاء, cadres à trou, répétitions.",
      "pages": [
          ("parties_souple.html", "Parties communes", "une fiche par partie commune : prolongements, cases, place, clôture (M-65)", True),
+         ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris, cherchés dans tout le Coran contre le hasard (M-66)", False),
          ("formules_souple.html", "Formules", "une fiche par formule : place, fin de verset, avant, après, dégradé", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("cadres_courts_souple.html", "Cadres courts", "cadres des textes de 2 ou 3 mots", True),

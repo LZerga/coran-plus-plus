@@ -1,16 +1,21 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-02.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-04.
 
-## À trancher (8)
+## À faire de votre côté
+
+- **M-67 : 80 paires à juger à l'aveugle**, page `validation_m67.html` (ouvrir `ouvrir_pages.bat`, ou l'adresse
+  `http://127.0.0.1:8765/validation_m67.html`). Même question que d'habitude : « ces deux textes forment-ils une vraie
+  متشابهة ? » (oui, non, incertain, un commentaire si vous voulez). Jugez avec votre regard d'aujourd'hui. Chaque réponse
+  est enregistrée aussitôt dans le projet ; dites-moi quand c'est fini. N'ouvrez pas `validation_m67_cle.csv` avant.
+
+## À trancher (6)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
 | M-59 (1) | **Les vues, et la moitié.** Le dégradé (M-62, page `typologie_degrade.html`) montre que les paires forment un continu : les vues en sont des zones voisines, sans bord naturel. La moitié compte surtout pour les paires en **morceaux courts** : vos « oui » y montent en pente (33 %, 50 %, 80 %, 94 %, 100 % de moins de 30 % à 60 % de mots identiques). Pour une partie **d'un seul tenant**, vos « oui » restent hauts des deux côtés de la moitié (84 à 100 %). Et 3 644 paires (12 %) sont exactement sur la moitié. Proposition : garder les quatre vues pour ranger (1 variation, 2 partie partagée, 3 morceaux, 4 à vérifier), avec la moitié comme frontière de la vue 1, et donner à chaque paire sa **place sur la carte** (part des mots identiques, plus long bloc, nombre de blocs), pour que la lecture garde le dégradé. D'accord ? | vues actuelles |
 | M-59 (2) | **Les familles de proche en proche** (si A est relié à B et B à C, A, B, C sont ensemble) : seulement sur la vue 1, « un même texte qui varie » ? Sur toutes les paires, le proche en proche fait une seule partie de 5 196 textes. Les autres paires sont rangées par leur partie commune (M-64, fait). | vue « variation » actuelle |
-| M-66 | **Une autre forme : le squelette de petits mots** (votre « forme logique », `و مَا … إِلَّا …`). Aujourd'hui, un petit mot isolé au milieu (`إِلَّا`, `مِن`, `بِمَا`…) n'est pas gardé dans la partie commune (votre décision M-58, point 5) : pour `و مَا يُضِلّ بِه إِلَّا ٱلْفَٰسِقِين` / `و مَا تَوْفِيقى إِلَّا بِٱللَّه`, le calcul ne garde que `و مَا`. Dans M-63, les 7 paires `و مَا … إِلَّا …` ont reçu 6 oui et 1 incertain ; les 10 autres paires `و مَا`, 2 oui, 2 non, 6 incertains. Proposition : ajouter, **à côté** de la typologie (qui ne change pas), une seconde lecture : le **squelette**, c'est-à-dire tous les mots identiques dans le même ordre, petits mots isolés compris, avec des cases entre eux. Puis le recensement des squelettes qui reviennent, chacun comparé au hasard (marque, pas filtre), une fiche par squelette, des graphiques, un échantillon à l'aveugle. D'accord pour cette notion ? | rien ne change |
-| M-63 (1) | **Vos jugements se sont élargis** (M-63 : 19 de vos 20 anciens « non » sont devenus « oui » ou « incertain » ; 1 seul « oui » devenu « non »). Faut-il revoir les décisions prises sur les anciens jugements (seuil de 3 mots de M-48 bis, porte 3 de M-50, portes de M-47) ? | décisions maintenues ; les relectures par période diront si un seuil bouge |
 | M-59 (3) | **La zone incertaine** (une ouverture ou une clôture courte, le reste autre : 1 130 paires). **M-63** : sur 35 réponses de la zone, 24 oui, 3 non, 8 incertains (oui 89 % des tranchées). La règle R2 fixée d'avance dit : **la zone reste dans la vue 1**. D'accord ? | la zone reste dans la vue 1 |
 | M-59 (5) | **Les noms des lignes** : « le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu », « l'ordre change » ? | ces noms |
 | M-60 (3) | **Une marque « partie sans mot ancré »** pour les groupes dont la partie commune n'a que des mots surveillés (`و مَا`, `و لَا`, `و ٱللَّه`…) : 935 groupes, 6 172 paires, 85 % de la vue « à vérifier » ? Une marque, pas un filtre. | pas de marque |
@@ -18,14 +23,18 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-02.
 
 ## Reste à faire, dans l'ordre
 
-1. **Trancher** les huit questions ci-dessus.
-2. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
-3. **Appliquer ces décisions dans le calcul** : les vues comme zones du tableau (et la place de chaque paire sur la carte, si M-59 (1) est adoptée), les familles de proche en proche sur la vue 1, la vue « à vérifier », les noms des lignes, la marque, les retouches de la fiche.
-4. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
-5. **Les cadres passés par les règles** (remaniement 4). Les fiches donnent maintenant à chaque cadre ses cases (ce qui change entre ses morceaux) : les règles pourront partir de là.
-6. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement (aujourd'hui « un autre pronom », alors que seule la `ف` change).
+1. **M-67** (ci-dessus) : vos 80 réponses diront si la scission « formule partagée » / « partage faible » (M-48 bis) tient encore, et si le squelette (M-66) sépare vos « oui ». Les règles sont écrites au journal avant le tirage.
+2. **Trancher** les six questions ci-dessus, puis ce que M-67 proposera.
+3. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
+4. **Appliquer ces décisions dans le calcul** : les vues comme zones du tableau (et la place de chaque paire sur la carte, si M-59 (1) est adoptée), les familles de proche en proche sur la vue 1, la vue « à vérifier », les noms des lignes, la marque, les retouches de la fiche.
+5. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
+6. **Les cadres passés par les règles** (remaniement 4). Les fiches donnent maintenant à chaque cadre ses cases (ce qui change entre ses morceaux) : les règles pourront partir de là.
+7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement (aujourd'hui « un autre pronom », alors que seule la `ف` change).
 
 ## Fait
+- **M-66 fait (2026-12-04), votre « forme logique »** : le squelette de chaque paire (tous les mots identiques dans le même ordre, petits mots isolés compris), page `squelettes_souple.html` (étage « Les suites fixes »). 5 353 paires ont un squelette plus riche que leur partie commune. Sur 1 543 squelettes cherchés dans tout le Coran, 6 seulement ne dépassent pas le hasard. Exemple : `و مَا … إِلَّا ▢` est porté par 103 textes du Coran, contre 2 au hasard ; la porte n'en apparie que 35.
+- **M-67, relecture (2026-12-04)** : la seule décision qui reposait sur des « non » est le seuil de 3 mots (M-48 bis). Sur les 12 paires à bloc court rejugées en M-63, vous aviez dit 1 oui, 7 non, 4 incertains ; aujourd'hui 8 oui, 4 incertains, 0 non. Les décisions qui acceptaient des paires (M-31, M-47, M-50) tiennent. L'échantillon M-67 tranche.
+- **Tranché le 2026-12-04** : M-66 (la notion de squelette est validée) ; M-63 (1) (revoir les décisions prises sur vos anciens jugements : M-67).
 - **M-63 fait (2026-12-02)** : vos 80 réponses lues (page `validation_m63_resultats.html`, avec un graphique). Sur 58 paires rejugées, 38 % de réponses identiques ; parmi les paires tranchées les deux fois, 66 % gardent le même sens. Le changement va presque toujours vers « oui » : vos jugements récents sont plus larges. Règle R1 : vos jugements se lisent par période. Règle R2 : la zone incertaine reste dans la vue 1 (24 oui, 3 non, 8 incertains).
 - **M-65 fait (2026-12-01), étape 6** (M-60 (2), fiche commune de M-49, remaniements 2 et 3) : une fiche par partie commune, pages `parties_souple.html` et `parties_aya.html`, tables `parties_*.csv`. Chaque fiche : la partie ; ses prolongements (l'arbre) ou ses morceaux (un cadre mène à ses morceaux : cadres et أجزاء dans une seule liste) ; les cases autour, lues par les ensembles ; la place et la clôture. Dans les cases entre deux morceaux, deux remplissages différents à racine sont de même racine dans 38 % des couples (0,7 % au hasard) ; avant et après, 8,6 % (0,7 % au hasard).
 - **M-64 fait (2026-12-01), étape 5** (M-60 (1)) : chaque paire porte sa partie commune et son groupe dans les tables de la typologie (colonnes `partie_commune`, `groupe`, `groupe_paires`, `groupe_textes`) et dans les pages ; 9 290 groupes en segments souples (ceux de M-60), 16 982 en versets.
