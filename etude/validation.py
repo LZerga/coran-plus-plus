@@ -10,6 +10,8 @@
     ../.venv/Scripts/python.exe -m etude.validation lire50 [FICHIER]
     ../.venv/Scripts/python.exe -m etude.validation tirer63        # M-63 : rejugement à l'aveugle et zone incertaine (80 paires)
     ../.venv/Scripts/python.exe -m etude.validation lire63 [FICHIER]
+    ../.venv/Scripts/python.exe -m etude.validation tirer67        # M-67 : seuil de 3 mots revu, squelette (80 paires)
+    ../.venv/Scripts/python.exe -m etude.validation lire67 [FICHIER]
 
 Le tirage part de `sorties/tables/fiches_souple.csv` (lot 1 bis). La page ne dit pas de quelle vue vient une paire ;
 la clé est dans `sorties/tables/validation_cle.csv`, à ne pas ouvrir avant d'avoir répondu.
@@ -736,7 +738,129 @@ Description de vos jugements, pas du Coran.</p>"""
     return page_etude("Validation M-63 : résultats", corps)
 
 
+# M-67 : revoir les décisions prises sur vos anciens jugements (seuil de 3 mots de M-48 bis) et le squelette (M-66)
+GRAINE_67 = 20261205
+_SQ = lambda x: x.get("sans_mot_ancre") == "1" and x.get("croisee") == "0"  # noqa: E731
+_VAR = lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) >= 0.5  # noqa: E731
+GROUPES_67 = {      # groupe -> (source, critère, nombre de paires) ; tirés dans cet ordre, sans doublon
+    "G3 squelette enrichi": ("squelettes", lambda x: _SQ(x) and int(x["mots_ajoutes"]) >= 1 and " … " in x["squelette"], 15),
+    "G5 squelette non enrichi": ("squelettes", lambda x: _SQ(x) and x["mots_ajoutes"] == "0", 15),
+    "G1 partage faible": ("fiches", lambda f: _PARTAGE(f) and _bloc(f) < 3, 20),
+    "G2 formule partagée": ("fiches", lambda f: _PARTAGE(f) and _bloc(f) >= 3, 20),
+    "G4 témoin variation": ("fiches", _VAR, 10),
+}
+CHAMPS_67 = ["num", "groupe", "texte_a", "refs_a", "texte_b", "refs_b", "partie_commune", "squelette", "mots_ajoutes",
+             "porte", "degre", "suites"]
+CLES_JUGEES = ("validation_cle.csv", "validation_m47_cle.csv", "validation_m48_cle.csv", "validation_m50_cle.csv",
+               "validation_m63_cle.csv")
+
+
+def deja_jugees(tables) -> set[frozenset]:
+    return {_paire(c) for nom in CLES_JUGEES if (tables / nom).exists() for c in _lire_csv(tables / nom)}
+
+
+def squelettes_et_paires(typologie: list[dict], squel: list[dict]) -> list[dict]:
+    """Les deux tables ont les paires dans le même ordre (`squelettes.py` écrit une ligne par ligne de la typologie)."""
+    assert len(typologie) == len(squel)
+    out = []
+    for t, s in zip(typologie, squel):
+        assert (t["texte_a"], t["texte_b"]) == (s["texte_a"], s["texte_b"])
+        out.append({**t, **s})
+    return out
+
+
+def tirer67(sources: dict[str, list[dict]], deja: set[frozenset], graine: int = GRAINE_67,
+            groupes: dict = GROUPES_67) -> list[dict]:
+    rng = random.Random(graine)
+    pris, choix = set(deja), []
+    for g, (src, crit, n) in groupes.items():
+        cands = {}
+        for x in sources[src]:
+            k = _paire(x)
+            if k not in pris and k not in cands and crit(x):
+                cands[k] = x
+        for x in rng.sample(sorted(cands.values(), key=lambda x: (x["texte_a"], x["texte_b"])), min(n, len(cands))):
+            pris.add(_paire(x))
+            choix.append({**x, "groupe": g})
+    rng.shuffle(choix)
+    for i, c in enumerate(choix, 1):
+        c["num"] = i
+    return choix
+
+
+def verdict67(res: dict) -> dict[str, str]:
+    """Règles fixées avant le tirage (M-67)."""
+    R = res["groupes"]
+    p = lambda g: R[g]["part_oui"]  # noqa: E731
+    t = p("G4 témoin variation")
+    if t is None or t < 2 / 3:
+        x = "le témoin « variation » est sous 2 sur 3 : rien n'est appliqué, on en parle d'abord"
+        return {"R1 (M-48 bis revue)": x, "R2 (le squelette, M-66)": x}
+    g1, g2, g3, g5 = p("G1 partage faible"), p("G2 formule partagée"), p("G3 squelette enrichi"), p("G5 squelette non enrichi")
+    if g1 is None or g2 is None:
+        r1 = "pas assez de réponses tranchées"
+    elif g2 >= 2 / 3 and g1 < 1 / 2:
+        r1 = "la décision tient : « formule partagée » et « partage faible » restent séparées"
+    elif g1 >= 2 / 3:
+        r1 = ("la scission ne suit plus votre jugement : proposition de fondre « partage faible » dans « formule "
+              "partagée » (à vous de trancher)")
+    else:
+        r1 = "la scission tient, avec la note « zone où l'identité des mots ne décide pas »"
+    if g3 is None or g5 is None:
+        r2 = "pas assez de réponses tranchées"
+    elif g3 >= 2 / 3 and g3 - g5 >= 0.20:
+        r2 = ("le squelette sépare vos réponses : proposition de le donner à chaque paire de la typologie, à côté de la "
+              "partie commune (à vous de trancher)")
+    else:
+        r2 = "le squelette ne sépare pas vos réponses : il reste une page d'exploration"
+    return {"R1 (M-48 bis revue)": r1, "R2 (le squelette, M-66)": r2}
+
+
+def page_resultats67(res: dict, cle: list[dict], reponses: dict) -> str:
+    from .pages import barres, page as page_etude
+    gs = list(GROUPES_67)
+    R = res["groupes"]
+    v = verdict67(res)
+    g1 = intervalles(gs, [R[g]["part_oui"] for g in gs], [tuple(R[g]["wilson"]) for g in gs],
+                     "Part de « oui » parmi les réponses tranchées, avec la marge à 95 %")
+    g2 = barres([g.split(" ", 1)[0] for g in gs],
+                [("oui", [R[g]["oui"] for g in gs], "var(--s3)"), ("non", [R[g]["non"] for g in gs], "var(--s2)"),
+                 ("incertain", [R[g]["incertain"] for g in gs], "var(--grey)")],
+                "Vos réponses par groupe (nombre de paires)")
+    pc = lambda x: "—" if x is None else f"{100 * x:.0f} %"  # noqa: E731
+    tab = "".join(f"<tr><td>{E(g)}</td><td class='n'>{R[g]['paires']}</td><td class='n'>{R[g]['oui']}</td>"
+                  f"<td class='n'>{R[g]['non']}</td><td class='n'>{R[g]['incertain']}</td><td class='n'>{pc(R[g]['part_oui'])}</td>"
+                  f"<td class='n'>{100 * R[g]['wilson'][0]:.0f}–{100 * R[g]['wilson'][1]:.0f} %</td></tr>" for g in gs)
+    autres = [c for c in cle if reponses.get(int(c["num"]), ("",))[0] in ("non", "incertain")]
+    autres.sort(key=lambda c: (gs.index(c["groupe"]), reponses[int(c["num"])][0], int(c["num"])))
+    lignes = "".join(
+        f"<tr><td class='n'>{c['num']}</td><td>{E(c['groupe'])}</td><td>{E(reponses[int(c['num'])][0])}"
+        f"<div class='small'>{E(reponses[int(c['num'])][1])}</div></td>"
+        f"<td class='ar'>{E(c['texte_a'])}<div class='refs'>{E(c['refs_a'])}</div>{E(c['texte_b'])}"
+        f"<div class='refs'>{E(c['refs_b'])}</div></td>"
+        f"<td class='ar' style='font-size:15px'>{E(c.get('squelette', ''))}</td></tr>" for c in autres)
+    corps = f"""
+<h1>Revoir les décisions prises sur vos anciens jugements : les résultats (M-67)</h1>
+<p>80 paires jamais jugées, tirées au sort (graine {GRAINE_67}) et mêlées : G1 « partage faible » et G2 « formule
+partagée » (comme M-48 bis), G3 et G5 parmi les paires dont la partie commune n'a que des mots surveillés, avec ou sans
+squelette enrichi (M-66), G4 témoins « variation ». Réponses : {len(cle) - res['sans_reponse']} sur {len(cle)}.</p>
+<h2>Règles fixées avant le tirage</h2>
+<ul>{''.join(f'<li><b>{E(k)}</b> : {E(x)}</li>' for k, x in v.items())}</ul>
+<div class='wrap'><table><tr><th>groupe</th><th>paires</th><th>oui</th><th>non</th><th>incertain</th>
+<th>part de oui (sans incertains)</th><th>marge à 95 %</th></tr>{tab}</table></div>
+{g1}{g2}
+<p>Repères : M-48 bis (2026-11-28) : bloc de 3 mots ou plus 15 oui sur 16 ; bloc de moins de 3 mots 7 sur 16.</p>
+<h2>Les paires jugées « non » ou « incertain »</h2>
+<div class='wrap'><table><tr><th>n°</th><th>groupe</th><th>réponse</th><th>la paire</th><th>squelette</th></tr>{lignes}
+</table></div>
+<p class='small'>Clé : <code>tables/validation_m67_cle.csv</code> ; mesures : <code>tables/validation_m67_resultats.json</code>.
+Description de vos jugements, pas du Coran.</p>"""
+    return page_etude("Validation M-67 : résultats", corps)
+
+
 VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
+    ("M-67", "validation_m67.html", "validation_m67", 80, "validation_m67_resultats.html",
+     "revoir le seuil de 3 mots (partage faible, formule partagée) avec vos jugements d'aujourd'hui ; le squelette (M-66)"),
     ("M-63", "validation_m63.html", "validation_m63", 80, "validation_m63_resultats.html",
      "vos jugements évoluent-ils ? des paires déjà jugées (rejugées sans le savoir), mêlées à des paires de la zone incertaine"),
     ("M-50", "validation_m50.html", "validation_m50", 70, "validation_m50_resultats.html",
@@ -888,6 +1012,30 @@ def main(argv: list[str]) -> None:
         (tables / "validation_m63_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(res, ensure_ascii=False, indent=1))
         (SORTIES / "validation_m63_resultats.html").write_text(page_resultats63(res, cle, rep_), encoding="utf-8")
+    elif argv[:1] == ["tirer67"]:
+        from .pages import SCRIPTS
+        sources = {"fiches": _lire_csv(tables / "fiches_souple.csv"),
+                   "squelettes": squelettes_et_paires(_lire_csv(tables / "typologie_souple.csv"),
+                                                      _lire_csv(tables / "squelettes_paires_souple.csv"))}
+        choix = tirer67(sources, deja_jugees(tables))
+        (SORTIES / "validation_m67.html").write_text(
+            page(choix, f"Validation à l'aveugle — {len(choix)} paires (M-67)", "validation_m67",
+                 "validation_m67_reponses.csv", "validation_m67_cle.csv", SCRIPTS), encoding="utf-8")
+        with open(tables / "validation_m67_cle.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=CHAMPS_67)
+            w.writeheader()
+            for c in sorted(choix, key=lambda c: c["num"]):
+                w.writerow({k: c.get(k, "") for k in w.fieldnames})
+        print("écrit :", SORTIES / "validation_m67.html", len(choix), "paires")
+    elif argv[:1] == ["lire67"]:
+        cle = _lire_csv(tables / "validation_m67_cle.csv")
+        src = argv[1] if len(argv) == 2 else tables / "validation_m67_reponses.csv"
+        rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(src)}
+        res = mesurer_groupes(cle, rep_, GROUPES_67)
+        res["verdicts"] = verdict67(res)
+        (tables / "validation_m67_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        (SORTIES / "validation_m67_resultats.html").write_text(page_resultats67(res, cle, rep_), encoding="utf-8")
     elif argv[:1] == ["lire47"] and len(argv) == 2:
         cle = _lire_csv(tables / "validation_m47_cle.csv")
         rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(argv[1])}

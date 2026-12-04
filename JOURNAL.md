@@ -2903,3 +2903,34 @@ Même page et même question que d'habitude ; la page ne dit pas d'où vient une
   le donner à chaque paire de la typologie (comme une lecture à côté de la partie commune). Sinon, il reste une page
   d'exploration.
 **Sortie** : `validation_m67.html` ; après vos réponses, `python -m etude.validation lire67`.
+
+**Résultats M-66** (2026-12-04 ; `python -m etude.squelettes`, 36 s ; page `squelettes_souple.html` ; tables
+`squelettes_souple.csv`, `squelettes_paires_souple.csv`, `squelettes.json` ; 4 tests). Segments souples.
+- **Écart au protocole, noté** : le point 4 demandait un trou d'au moins 1 mot entre deux blocs. Au premier calcul, des
+  textes des paires elles-mêmes n'étaient pas retrouvés : deux blocs séparés dans un texte peuvent se toucher dans l'autre
+  (`و كَان ٱللَّه عَلِيما حَكِيما` / `و كَان ذَٰلِك عَلَى ٱللَّه يَسِيرا` : `و كَان … ٱللَّه`). Corrigé : trou de 0 mot
+  jusqu'au plus grand trou vu. Vérification : tous les textes des paires sont retrouvés (0 groupe en défaut).
+- **Paires** : 29 443 ; 7 339 croisées (sans squelette) ; 22 103 avec squelette, dont **5 353 enrichies** (le squelette
+  ajoute 1 mot à 4 560, 2 mots à 681, 3 à 99, 4 ou plus à 13). Parmi les 4 545 paires dont la partie commune n'a que des
+  mots surveillés, 1 454 sont enrichies.
+- **Squelettes** : 7 850 différents ; 1 543 ont au moins 2 blocs et 2 paires, cherchés dans tout le Coran : **6 seulement
+  sont « dans le hasard »** (par exemple `▢ و … و ▢` : 1 826 textes, 1 886 au hasard ; `▢ مِن … و ▢` : 430 contre 525).
+- **Exemples** (textes du Coran qui le portent, contre la moyenne de 20 tirages au hasard) : `و مَا … إِلَّا ▢` 103 textes
+  (110 occurrences) contre 2,2 (au plus 4) ; il est porté par 223 paires, mais celles-ci ne relient que 35 de ces textes :
+  la porte n'en apparie qu'un tiers. `و مَا … مِن ▢` 85 contre 3,3 ; `و مَا … ٱللَّه ▢` 64 contre 3,0 ;
+  `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا … لَا ▢` 37 contre 0,05 ; `و كَان … ٱللَّه ▢` 28 contre 1,6.
+- **Vos jugements par période** (365 réponses retrouvées ; oui sur tranchées, squelette enrichi / non enrichi) : M-31 11/12
+  et 47/50 ; M-47 13/14 et 39/39 ; M-48 bis 4/4 et 15/20 ; M-50 14/17 (14 incertains) et 19/20 ; M-63 28/31 et 17/17.
+  Parmi les paires dont la partie commune n'a que des mots surveillés : M-50 8/11 (14 incertains) et 6/6 ; M-63 20/22 et
+  7/7. Dans ces échantillons, qui n'ont pas été tirés pour cette question, une paire enrichie n'a pas plus de « oui » ;
+  elle a plus d'incertains (M-50). M-67 le mesure sur un échantillon tiré pour cela.
+
+**M-67, relecture** (sans nouveau jugement ; les 58 paires rejugées en M-63, rangées par la décision qu'elles portaient) :
+- **Bloc commun de moins de 3 mots** (M-48 bis « moins de 3 mots » et témoin « partage faible » de M-47 ; 12 paires) :
+  avant, 1 oui, 7 non, 4 incertains ; **aujourd'hui, 8 oui, 4 incertains, 0 non**. C'est la décision qui reposait sur des
+  « non » : vos jugements d'aujourd'hui ne la soutiennent plus sur ces 12 paires.
+- **Bloc de 3 mots ou plus** (M-48 bis ; 4 paires) : avant 4 oui ; aujourd'hui 3 oui, 1 non.
+- **Décisions qui acceptent** : portes « bases », « racines », « courte » (M-47 ; 12 paires) : 9 oui, 3 incertains, 0 non ;
+  A3, A4, A5 (M-50 ; 14 paires) : 8 oui, 1 non, 5 incertains (dont 3 en A4) ; vue « variation » (M-31 ; 3 paires) : 3 oui.
+  Elles tiennent.
+- Ces nombres sont petits (l'échantillon M-63 n'était pas tiré par décision) : l'échantillon M-67 tranche.

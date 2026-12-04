@@ -206,3 +206,36 @@ def test_accord_et_regles_63():
     assert "<table" in VA.page_resultats63(VA.mesurer63(cle, rep, anc), [{**c, "num_ancien": "1", "commentaire_ancien": "",
                                                                           "texte_a": "x", "refs_a": "1:1", "texte_b": "y",
                                                                           "refs_b": "1:2"} for c in cle], rep)
+
+
+def test_tirage_67():
+    from etude import validation as V
+    fiches = [{"texte_a": f"f{k}a", "texte_b": f"f{k}b", "refs_a": "1:1", "refs_b": "1:2", "porte": "1",
+               "degre": "0.3" if k < 40 else "0.7", "suites": "2" if k < 20 else "3"} for k in range(60)]
+    sq = [{"texte_a": f"s{k}a", "texte_b": f"s{k}b", "refs_a": "1:1", "refs_b": "1:2", "sans_mot_ancre": "1",
+           "croisee": "0", "mots_ajoutes": "1" if k < 20 else "0", "squelette": "x … y ▢" if k < 20 else "x ▢"}
+          for k in range(40)]
+    sq.append({**sq[0], "texte_a": "f0a", "texte_b": "f0b"})           # une paire présente dans les deux sources
+    deja = {frozenset(("f1a", "f1b"))}
+    ch = V.tirer67({"fiches": fiches, "squelettes": sq}, deja)
+    n = {g: sum(c["groupe"] == g for c in ch) for g in V.GROUPES_67}
+    f0_en_g3 = any(c["texte_a"] == "f0a" and c["groupe"].startswith("G3") for c in ch)
+    assert n["G1 partage faible"] == 19 - f0_en_g3           # f1 déjà jugée ; f0, si G3 l'a prise, n'est pas reprise
+    assert [n[g] for g in ("G3 squelette enrichi", "G5 squelette non enrichi", "G2 formule partagée",
+                           "G4 témoin variation")] == [15, 15, 20, 10]
+    assert len({V._paire(c) for c in ch}) == len(ch) and frozenset(("f1a", "f1b")) not in {V._paire(c) for c in ch}
+    assert sorted(c["num"] for c in ch) == list(range(1, len(ch) + 1))
+    assert ch == V.tirer67({"fiches": fiches, "squelettes": sq}, deja)      # même graine, même tirage
+
+
+def test_regles_67():
+    from etude import validation as V
+
+    def res(**parts):
+        return {"groupes": {g: {"part_oui": parts.get(g.split()[0], 0.9)} for g in V.GROUPES_67}}
+    v = V.verdict67(res(G1=0.4, G2=0.9, G3=0.9, G5=0.6))
+    assert "tient" in v["R1 (M-48 bis revue)"] and "sépare" in v["R2 (le squelette, M-66)"]
+    v = V.verdict67(res(G1=0.8, G3=0.9, G5=0.8))
+    assert "fondre" in v["R1 (M-48 bis revue)"] and "ne sépare pas" in v["R2 (le squelette, M-66)"]
+    assert "zone" in V.verdict67(res(G1=0.6))["R1 (M-48 bis revue)"]
+    assert "rien" in V.verdict67(res(G4=0.5))["R1 (M-48 bis revue)"]
