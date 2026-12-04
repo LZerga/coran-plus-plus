@@ -2839,3 +2839,67 @@ de petits mots fréquents apparaît souvent par hasard ; c'est une marque, pas u
 avec ses cases lues par les ensembles (racines, صيغ) ; (4) graphiques ; (5) un échantillon à l'aveugle.
 **Défaut en attendant** : rien ne change dans le calcul ; le protocole de M-66 sera écrit ici avant tout calcul, après
 votre accord.
+
+**Décisions de l'auteur (2026-12-04)** : « oui on lance m-66 et on revoie les decisions prises sur mes anciens
+jugements ». M-66 (la notion de squelette) est validée ; M-63 (1) : les décisions prises sur les anciens jugements sont
+revues (M-67).
+
+**Protocole M-66, fixé avant le calcul** (segments souples ; paires de `typologie_souple.csv` ; graine 20261204).
+Exploratoire : la typologie M-58 et le calcul principal ne changent pas.
+1. **Le squelette d'une paire** : tous les blocs de mots identiques alignés par le comparateur (le même alignement que
+   M-58), **sans** la règle M-58 (5) : les petits mots surveillés isolés au milieu sont gardés. Seulement si les blocs
+   sont dans le même ordre dans les deux textes (une paire croisée n'a pas de squelette : comptée à part). Écrit mot pour
+   mot dans l'ordre du texte, les blocs séparés par « … » ; un bord ouvert est marqué « ▢ » : pas de « ▢ » au début si le
+   premier bloc ouvre les deux textes, pas de « ▢ » à la fin si le dernier bloc les ferme tous les deux. Exemple : pour
+   2:26 / 11:88 (`و مَا يُضِلّ بِه إِلَّا ٱلْفَٰسِقِين` / `و مَا تَوْفِيقى إِلَّا بِٱللَّه`), le squelette est `و مَا … إِلَّا ▢`.
+2. **Ce que le squelette ajoute** : le nombre de mots du squelette qui ne sont pas dans la partie commune M-64. Une paire
+   est « enrichie » si ce nombre est au moins 1.
+3. **Les squelettes qui reviennent** : groupés par squelette identique (sans proche en proche, comme M-64), avec leur
+   nombre de paires et de textes.
+4. **Dans tout le Coran** : pour chaque squelette d'au moins 2 blocs porté par au moins 2 paires, les textes (segments
+   souples) qui le portent : les blocs dans l'ordre, chaque bloc d'un seul tenant, un trou d'au moins 1 mot et d'au plus
+   le plus grand trou vu dans les paires du groupe, les bords respectés (sans « ▢ » au début, le premier bloc ouvre le
+   texte ; sans « ▢ » à la fin, le dernier le ferme). On compte les textes et les occurrences.
+5. **Contrôle au hasard, interne au Coran** : le même compte sur le Coran dont les mots sont mélangés à l'intérieur de
+   chaque texte (mêmes mots, mêmes longueurs ; 20 tirages). Pour chaque squelette : le compte observé, la moyenne au
+   hasard, le rapport, et la marque « dans le hasard » si l'observé ne dépasse pas le plus haut des 20 tirages. Une marque,
+   pas un filtre.
+6. **Vos jugements** : toutes vos réponses retrouvées dans la table (M-31, M-47, M-48 bis, M-50, M-63), **par période** (règle
+   R1 de M-63) : part de « oui » des paires enrichies et non enrichies, et parmi les paires dont la partie commune n'a que
+   des mots surveillés (M-60 (3)).
+7. **Sorties** : page `squelettes_souple.html` (graphiques : ce que le squelette ajoute ; les squelettes les plus portés,
+   observé contre hasard ; vos jugements par période ; une table des squelettes avec deux textes exemples et leurs
+   références), table `tables/squelettes_souple.csv`, mesures `tables/squelettes.json`. Description, pas
+   d'interprétation.
+
+### M-67 — Revoir les décisions prises sur vos anciens jugements (2026-12-04, protocole fixé avant le tirage)
+**Pourquoi** : M-63 montre que vos jugements se sont élargis (19 anciens « non » sur 20 devenus « oui » ou « incertain » ;
+1 seul « oui » devenu « non »).
+**1. Relecture** (sans nouveau jugement) : la liste des décisions qui reposent sur vos jugements, le sens dans lequel
+chacune a tranché (accepter ou refuser des paires), et ce que les 58 paires rejugées en M-63 en disent :
+- M-31 : vue « variation » validée (accepter) ; M-47 : portes « bases », « racines », « courte » gardées dans « variation »
+  (accepter) ; M-50 : A3, A4, A5 passent dans « variation » (accepter) ; M-63 R2 : la zone incertaine reste dans la vue 1
+  (accepter, déjà avec vos réponses récentes) ;
+- M-48 bis : seuil de 3 mots, la vue « partage » scindée en « formule partagée » et « partage faible » (refuser les paires
+  à bloc court) : **la seule qui repose sur des « non »**.
+Un jugement plus large ne peut que renforcer une décision qui accepte ; il peut défaire une décision qui refuse. Les
+décisions qui acceptent ne sont donc pas rejugées ; M-48 bis l'est.
+**2. Échantillon à l'aveugle** (graine 20261205 ; 80 paires jamais jugées dans M-31, M-47, M-48 bis, M-50, M-63 ; tiré
+après le calcul M-66, dans cet ordre, sans doublon) :
+- G3 : 15 paires **enrichies** par le squelette (M-66), parmi celles dont la partie commune n'a que des mots surveillés,
+  et dont le squelette a au moins 2 blocs ;
+- G5 : 15 paires **non enrichies**, parmi celles dont la partie commune n'a que des mots surveillés ;
+- G1 : 20 paires « partage faible » (comme M-48 bis : portes 1, 2, 1+2, moins de la moitié de mots identiques, plus long
+  bloc commun de moins de 3 mots, dans `fiches_souple.csv`) ;
+- G2 : 20 paires « formule partagée » (mêmes conditions, plus long bloc d'au moins 3 mots) ;
+- G4 : 10 témoins « variation » (portes 1, 2, 1+2, au moins la moitié de mots identiques).
+Même page et même question que d'habitude ; la page ne dit pas d'où vient une paire.
+**Règles, fixées avant le tirage** (part de « oui » parmi les réponses tranchées) :
+- **Témoin** : si G4 est sous 2 sur 3, rien n'est appliqué et on en parle.
+- **R1 (M-48 bis revue)** : si G2 ≥ 2/3 et G1 < 1/2, la décision tient. Si G1 ≥ 2/3, la scission ne suit plus votre
+  jugement : proposition de fondre « partage faible » dans « formule partagée » (à vous de trancher). Entre les deux, la
+  scission tient, avec la note « zone où l'identité des mots ne décide pas ».
+- **R2 (M-66)** : si G3 ≥ 2/3 et que G3 dépasse G5 d'au moins 20 points, le squelette sépare vos réponses : proposition de
+  le donner à chaque paire de la typologie (comme une lecture à côté de la partie commune). Sinon, il reste une page
+  d'exploration.
+**Sortie** : `validation_m67.html` ; après vos réponses, `python -m etude.validation lire67`.
