@@ -1,0 +1,212 @@
+"""La page « état de l'étude » (JOURNAL M-70) : sur une seule page, ce qui est décidé, la typologie en un tableau, les
+chiffres clés, vos validations, les questions ouvertes (lues dans A_TRANCHER.md), les ponts avec l'étude des racines et
+des صيغ, le tri des pages. Présentation seulement : rien n'est recalculé ; la page est refaite avec l'accueil
+(`plan.ecrire`)."""
+
+from __future__ import annotations
+
+import collections
+import csv
+import html
+import json
+import re
+from pathlib import Path
+
+from .chemins import ETUDE_DIR
+
+E = html.escape
+
+# registre court des décisions en vigueur : (journal, date, décision, état)
+DECISIONS = [
+    ("règle", "—", "Rester dans le Coran : les contrôles au hasard sont internes (mots mélangés, moitiés de sourates).", "appliquée"),
+    ("M-22, M-40", "2026-11-24", "Le hasard est une marque, jamais un filtre.", "appliquée"),
+    ("—", "2026-11-20", "Pas de tradition (exégèse) comme donnée.", "appliquée"),
+    ("M-30 (2)", "2026-11-30", "Pas d'étiquettes de sens.", "appliquée"),
+    ("M-31", "2026-11-20", "La vue « variation » (au moins la moitié des mots identiques) est validée.", "appliquée"),
+    ("M-40 bis", "2026-11-29", "La surgénération se mesure sur des moitiés de sourates.", "appliquée"),
+    ("M-46, M-47", "2026-11-28", "L'échelle des portes (formes, bases, racines, porte courte) ; les trois portes restent dans « variation ».", "appliquée"),
+    ("M-48", "2026-11-28", "La formule : une suite fixe d'au moins 3 mots, ou de 2 mots dont un non surveillé ; la واو seule en fin de formule est coupée.", "appliquée"),
+    ("M-49", "2026-11-28", "Deux logiques, deux moteurs séparés sur une même base (formes, racines, références), une fiche commune.", "appliquée"),
+    ("M-50", "2026-11-28", "A3, A4, A5 passent dans « variation » ; la porte 3 construit les familles (coupées en noyaux).", "appliquée"),
+    ("M-52", "2026-11-30", "Une صيغة écrite autrement est une autre صيغة.", "appliquée"),
+    ("M-58", "2026-11-30", "La typologie par la forme : forme, composition (continue ou non ; mot, جزء court, formule), trous, 14 natures ; la quantité n'est qu'une mesure ; un petit mot isolé ne compte qu'au bord.", "appliquée"),
+    ("M-59 (4), M-61", "2026-12-01", "Les mots qui changent : tous les couples « un mot pour un mot » des trous, par natures.", "appliquée"),
+    ("M-60, M-64, M-65", "2026-12-01", "Chaque paire porte sa partie commune ; une fiche par partie commune.", "appliquée"),
+    ("M-61 (1)", "2026-12-01", "فَأَقِيمُوا et أَقِيمُوا restent deux formes ; le rapprochement viendra plus tard.", "appliquée"),
+    ("M-63", "2026-12-02", "Vos jugements se lisent par période (ils se sont élargis).", "appliquée"),
+    ("M-66", "2026-12-04", "La notion de squelette (tous les mots identiques dans l'ordre) ; page d'exploration (M-67, R2).", "appliquée"),
+    ("M-68 (1)", "2026-12-04", "« Partage faible » est fondu dans « formule partagée » : une seule vue « partage » (remplace M-48 bis).", "à appliquer avec les vues"),
+    ("M-68 (2)", "2026-12-04", "La واو isolée ne compte pas dans le squelette.", "appliquée"),
+    ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine.", "protocole à écrire"),
+    ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte.", "protocole à écrire"),
+]
+
+# validations à l'aveugle : (journal, objet, résultat, décision)
+VALIDATIONS = [
+    ("M-31", "les trois vues de la porte (100 paires)", "variation 38 oui, 0 non ; formule 14 oui, 7 non", "la vue « variation » est validée"),
+    ("M-47", "les portes « bases », « racines », « courte »", "15/16, 13/16, 19/19 ; témoins 9/9", "les trois portes restent dans « variation »"),
+    ("M-48 bis", "le seuil de 3 mots de la formule", "bloc ≥ 3 mots 15/16 ; bloc plus court 7/16", "la vue « partage » scindée (défaite par M-67)"),
+    ("M-50", "la vue « à vérifier », par sous-type", "A4 17/19, A5 15/16, A3 5/7 (13 incertains)", "A3, A4, A5 passent dans « variation »"),
+    ("M-63", "vos jugements évoluent-ils ? la zone incertaine", "38 % de réponses identiques ; presque tout va vers « oui »", "jugements lus par période ; la zone reste dans la vue 1"),
+    ("M-67", "les décisions revues : seuil de 3 mots, squelette", "partage faible 16/17 ; formule 20/20 ; squelette 13/13 contre 14/15", "fusion du partage ; le squelette reste exploratoire"),
+]
+
+# ponts avec l'étude des racines et des صيغ : (journal, ce qui relie, page)
+PONTS = [
+    ("M-49", "deux moteurs séparés sur une même base (formes, racines, références), une fiche commune", "ensembles.html"),
+    ("M-52", "l'ensemble des صيغ de chaque racine ; les substitutions de même racine des paires dans ces ensembles", "ensembles.html"),
+    ("M-53, M-54", "chaque case d'un cadre ou d'une formule, lue par les racines et les صيغ où elle puise", "cases.html"),
+    ("M-58", "les natures تشابه (même base, même racine : une autre صيغة) dans les trous des paires", "typologie_souple.html"),
+    ("M-61", "les mots qui changent dans les trous, par natures et par lettres", "mots_souple.html"),
+    ("M-65", "les cases des fiches de parties communes, lues par les ensembles", "parties_souple.html"),
+    ("M-68 (3)", "à venir : la forme lue par racine (une place de la forme marquée par sa racine)", ""),
+]
+
+# tri des pages encore exploratoires (M-70) : (page, journal, ce qui décidera de sa place)
+EN_ATTENTE = [
+    ("typologie_tableau.html", "M-59", "deviendra l'entrée de la typologie quand les vues seront refaites (étape 4)"),
+    ("typologie_degrade.html", "M-62", "la carte des paires : entre dans la typologie si M-59 (1) est adoptée, sinon archives"),
+    ("vue_formule_partagee_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
+    ("vue_partage_faible_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
+    ("squelettes_souple.html", "M-66", "reste une page d'exploration (M-67, R2) ; sa sorte de mots entre dans la typologie (M-68 (4))"),
+]
+
+FORMES = ["début commun x ▢", "fin commune ▢ y", "milieu ▢ x ▢", "cadre x ▢ y", "chaîne x ▢ y ▢ z", "croisée", "sans partie commune"]
+
+
+def _lire_csv(p: Path) -> list[dict]:
+    if not p.exists():
+        return []
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def questions_ouvertes(a_trancher: Path) -> list[tuple[str, str]]:
+    """Les lignes du tableau « À trancher » : (numéro, première phrase en gras)."""
+    if not a_trancher.exists():
+        return []
+    out = []
+    for ligne in a_trancher.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\| (M-[^|]+?) \| (.+?) \|", ligne)
+        if m and m.group(1) != "N°":
+            g = re.search(r"\*\*(.+?)\*\*", m.group(2))
+            out.append((m.group(1).strip(), (g.group(1) if g else m.group(2)[:120]).strip()))
+    return out
+
+
+def tableau_typologie(rows: list[dict]) -> str:
+    """Forme × composition : nombre de paires, case colorée selon la part du total."""
+    if not rows:
+        return "<p class='small'>Table de la typologie absente (lancer le calcul).</p>"
+    c = collections.Counter((r["forme"], r["composition"] or "—") for r in rows)
+    formes = [f for f in FORMES if any(k[0] == f for k in c)] + sorted({k[0] for k in c} - set(FORMES))
+    comps = sorted({k[1] for k in c}, key=lambda x: (x.startswith("discontinue"), x))
+    mx = max(c.values())
+    tete = "".join(f"<th>{E(x)}</th>" for x in comps)
+    corps = ""
+    for f in formes:
+        cases = ""
+        for k in comps:
+            v = c.get((f, k), 0)
+            a = 0.08 + 0.4 * v / mx
+            cases += (f"<td class='n' style='background:color-mix(in srgb,var(--s1) {100 * a:.0f}%,transparent)'>"
+                      f"{_n(v)}</td>" if v else "<td class='n'>·</td>")
+        tot = sum(c.get((f, k), 0) for k in comps)
+        corps += f"<tr><th style='text-align:left'>{E(f)}</th>{cases}<td class='n'><b>{_n(tot)}</b></td></tr>"
+    return (f"<div class='wrap'><table><tr><th>forme</th>{tete}<th>total</th></tr>{corps}</table></div>"
+            f"<p class='small'>{_n(len(rows))} paires (segments souples), table <code>tables/typologie_souple.csv</code>. "
+            f"Plus la case est foncée, plus elle a de paires.</p>")
+
+
+def _n(x: int) -> str:
+    return f"{x:,}".replace(",", " ")
+
+
+def _chiffres(sorties: Path) -> list[tuple[str, str]]:
+    jf = sorties / "journal_calcul.json"
+    j = json.loads(jf.read_text(encoding="utf-8")) if jf.exists() else {}
+    p = (j.get("lot1bis") or {}).get("souple") or {}
+    fo = (j.get("formules") or {}).get("souple") or {}
+    en = j.get("ensembles") or {}
+    sq = {}
+    sf = sorties / "tables" / "squelettes.json"
+    if sf.exists():
+        s = json.loads(sf.read_text(encoding="utf-8"))
+        sq = s.get("resume", s)
+    n = lambda x: f"{x:,}".replace(",", " ") if isinstance(x, (int, float)) else "—"  # noqa: E731
+    return [
+        ("paires trouvées par la porte (segments souples)", n(p.get("fiches"))),
+        ("dans la vue « variation »", n(p.get("vue_variation"))),
+        ("dans la vue « partage »", n(p.get("vue_formule"))),
+        ("dans la vue « à vérifier »", n(p.get("vue_a_verifier"))),
+        ("formules (et formules courtes)", f"{n(fo.get('formules'))} ({n(fo.get('courtes'))})"),
+        ("paires au squelette plus riche que leur partie commune", n(sq.get("enrichies"))),
+        ("racines et صيغ (second moteur)", f"{n(en.get('racines'))} et {n(en.get('sigha'))}"),
+        ("calcul complet", f"{j.get('date', '—')}, code {j.get('code', '—')}"),
+    ]
+
+
+def tri_des_pages() -> str:
+    from . import plan
+    lig = ""
+    for f, m, raison in EN_ATTENTE:
+        lig += (f"<tr><td><a href='{f}'>{E(f)}</a></td><td>{E(m)}</td><td>exploratoire, en attente</td>"
+                f"<td>{E(raison)}</td></tr>")
+    for f, m, d, r in plan.RANGEES:
+        lig += (f"<tr><td><a href='{f}'>{E(f)}</a></td><td>{E(m)}</td><td>rangée aux archives</td>"
+                f"<td>{E(d)} ; repris par {E(r)}</td></tr>")
+    principales = sum(len(e["pages"]) for e in plan.ETAGES if e["id"] not in ("validations", "archives"))
+    return (f"<p>{principales} pages restent sur le chemin de lecture (étages de la navigation). "
+            f"{len(plan.RANGEES)} pages exploratoires sont rangées aux archives (leur travail est repris ailleurs) ; "
+            f"{len(EN_ATTENTE)} attendent une décision. Toutes restent consultables.</p>"
+            f"<div class='wrap'><table><tr><th>page</th><th>journal</th><th>état</th><th>pourquoi, et la suite</th></tr>"
+            f"{lig}</table></div>")
+
+
+def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
+    from .pages import barres, page
+    a_trancher = a_trancher or ETUDE_DIR / "A_TRANCHER.md"
+    rows = _lire_csv(sorties / "tables" / "typologie_souple.csv")
+    qs = questions_ouvertes(a_trancher)
+    etats = collections.Counter(d[3] for d in DECISIONS)
+    graphe = barres(["appliquées", "à appliquer", "protocole à écrire", "questions ouvertes"],
+                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"], etats["protocole à écrire"], len(qs)],
+                      "var(--s1)")], "Décisions et questions", hauteur=170)
+    chif = "".join(f"<tr><td>{E(a)}</td><td class='n'>{E(b)}</td></tr>" for a, b in _chiffres(sorties))
+    dec = "".join(f"<tr><td>{E(m)}</td><td>{E(d)}</td><td>{E(t)}</td><td class='small'>{E(e)}</td></tr>"
+                  for m, d, t, e in DECISIONS)
+    val = "".join(f"<tr><td>{E(m)}</td><td>{E(o)}</td><td>{E(r)}</td><td>{E(d)}</td></tr>" for m, o, r, d in VALIDATIONS)
+    que = "".join(f"<li><b>{E(n)}</b> — {E(t)}</li>" for n, t in qs) or "<li>aucune</li>"
+    pon = "".join(f"<tr><td>{E(m)}</td><td>{E(t)}</td><td>" + (f"<a href='{p}'>{E(p)}</a>" if p else "—") + "</td></tr>"
+                  for m, t, p in PONTS)
+    corps = f"""
+<h1>L'état de l'étude des المتشابهات</h1>
+<p><b>La méthode en une ligne.</b> Une porte trouve les paires de textes qui partagent des mots ; chaque paire est
+décrite par sa forme (ce qui est identique, où, en quels blocs) et par ce qui change dans ses trous ; les paires sont
+rangées en vues, réunies en familles, puis lues comme des règles (ce qui varie, ce qui ne varie jamais). Un second
+moteur lit les racines et leurs صيغ. Tout est comparé au hasard, à l'intérieur du Coran. Description, pas
+d'interprétation.</p>
+<h2>Ce qui attend votre décision</h2>
+{graphe}
+<ul>{que}</ul>
+<p class='small'>Lu dans <code>A_TRANCHER.md</code>, le seul fichier à lire ; chaque question y a son défaut.</p>
+<h2>La typologie en un tableau</h2>
+<p>Chaque paire a une <b>forme</b> (lignes : où est ce qui est commun) et une <b>composition</b> (colonnes : d'un seul
+tenant ou en morceaux ; le plus long bloc commun : un mot, un جزء court de 2 mots, une formule de 3 mots ou plus). À
+côté, dans les tables : ses trous, ses natures (تشابه, اختلاف, ajout, remplacement, déplacement), sa quantité. À venir
+(M-68) : la sorte de la partie commune et la lecture par racine.</p>
+{tableau_typologie(rows)}
+<h2>Les chiffres clés</h2>
+<div class='wrap'><table>{chif}</table></div>
+<h2>Vos validations à l'aveugle</h2>
+<div class='wrap'><table><tr><th>journal</th><th>objet</th><th>résultat (oui sur réponses tranchées)</th>
+<th>décision</th></tr>{val}</table></div>
+<h2>Le registre des décisions en vigueur</h2>
+<p>Une ligne par décision ; le détail est au journal (<code>JOURNAL.md</code>, entrée M-nn).</p>
+<div class='wrap'><table><tr><th>journal</th><th>date</th><th>décision</th><th>état</th></tr>{dec}</table></div>
+<h2>Les ponts avec l'étude des racines et des صيغ</h2>
+<p>Les deux études se rejoignent à ces endroits (M-49 : deux moteurs, une même base, une fiche commune).</p>
+<div class='wrap'><table><tr><th>journal</th><th>ce qui relie</th><th>page</th></tr>{pon}</table></div>
+<h2>Le tri des pages (M-70)</h2>
+{tri_des_pages()}"""
+    return page("État de l'étude", corps)

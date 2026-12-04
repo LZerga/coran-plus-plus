@@ -31,3 +31,15 @@ def test_carte_et_archives(tmp_path):
     assert all(e["nom"] in h for e in plan.ETAGES) and "—" in h
     plan.ecrire(tmp_path)
     assert (tmp_path / "archives.html").exists() and not (tmp_path / "index.html").exists()
+
+
+def test_page_etat(tmp_path):
+    """M-70 : la page « état de l'étude » se fait sans tables, et lit les questions ouvertes d'A_TRANCHER."""
+    from etude import etat
+    a = tmp_path / "A_TRANCHER.md"
+    a.write_text("| N° | Question | Défaut |\n|---|---|---|\n| M-1 (2) | **Une question.** Suite. | rien |\n", encoding="utf-8")
+    assert etat.questions_ouvertes(a) == [("M-1 (2)", "Une question.")]
+    h = etat.page_etat(tmp_path, a)
+    assert "Une question." in h and "Table de la typologie absente" in h and "etat.html" in plan.nav()
+    plan.ecrire(tmp_path)
+    assert (tmp_path / "etat.html").exists()

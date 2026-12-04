@@ -3060,3 +3060,35 @@ Le projet devient très grand : comment faire ?
    Y = `مِن شَىْء`). À fixer avant le calcul : ce qui compte comme répétition (au moins un mot à racine dans la suite
    répétée, ou une suite de 2 mots ou plus ; jamais une واو seule ni un petit mot seul), la répétition dans un même
    texte (segment) seulement. Description de la forme, pas du sens.
+
+**Décisions de l'auteur sur M-69** (2026-12-04) : « je suis d'accord pour ce qui concerne les cas comme la paire 71 » ;
+« d'accord aussi pour intégrer les formes dans la typologie (mais ça va se compliquer encore !) » ; « pour le واو je suis
+d'accord » ; « oui, prépare la page et ton tri des pages exploratoires ». Sur la répétition : « j'hésite un peu sur ce
+qui compte pour le calcul : peut-être oui pour 2 mots, ou un mot à racine, mais aussi sur un mot isolé ? ».
+- **M-68 (3) tranchée** : une seconde lecture de la forme, où un couple aligné de même racine (تشابه) compte comme une
+  place marquée par sa racine ; la première lecture (mots identiques) reste. Protocole à écrire avant le calcul ; puis un
+  jugement à l'aveugle.
+- **M-68 (4) tranchée** : la sorte de la partie commune (mots sans racine seulement, mots à racine seulement, mêlée ;
+  racine lue dans l'annotation) devient une colonne de la typologie, cachée par défaut dans les pages (règle des tableaux
+  allégés). La règle des mots surveillés garde son rôle à la porte et ne sert plus à décrire la forme. Protocole à écrire
+  avant le calcul.
+- **M-68 (5) reste ouverte** : ce qui compte comme répétition. Proposition : un essai à trois variantes, décrit et
+  comparé au hasard avant de choisir : (a) une suite d'au moins 2 mots ; (b) (a) plus un mot à racine seul ; (c) (b) plus
+  un petit mot seul (sans la واو).
+- Question de l'auteur : deux études au départ distinctes (les متشابهات ; la logique des racines et des صيغ) se
+  chevauchent ici ; une discussion séparée pour les ponts, deux pages et deux moteurs ? Réponse : c'est la décision M-49
+  (deux logiques, deux moteurs séparés sur une même base, une fiche commune) ; les ponts sont listés sur la page
+  `etat.html`.
+
+### M-70 — La page « état de l'étude » et le tri des pages exploratoires (2026-12-04, présentation, rien de recalculé)
+Une page `etat.html`, refaite à chaque calcul et sans recalcul (`plan.ecrire`) : la méthode en une ligne ; la typologie
+en un tableau (forme × composition, lu dans `typologie_souple.csv`) ; les chiffres clés ; les validations et ce qu'elles
+ont décidé ; le registre court des décisions en vigueur (une ligne par décision) ; les questions ouvertes (lues dans
+`A_TRANCHER.md`) ; les ponts avec l'étude des racines et des صيغ ; le tri des pages. Lien en tête de la navigation.
+**Tri** (une page exploratoire entre dans le chemin de lecture ou va aux archives) : aux archives, les pages dont le
+travail est repris ailleurs : `typologie_revue.html` (M-57, repris par M-58), `typologie_contenus.html` (M-60, repris par
+les fiches M-64/M-65), `portes_elargies.html` (M-45, repris par l'échelle des portes M-46), `arbres_souple.html` et
+`lecture_arbres_souple.html` (M-39, M-41, fondus dans M-49 et les prolongements des fiches M-65). En attente d'une
+décision : `typologie_degrade.html` (M-59 (1)), `typologie_tableau.html` (étape 4), les pages « formule partagée » et
+« partage faible » (fusion M-68 (1)), `squelettes_souple.html` (exploration, R2 de M-67). Les pages restent consultables ;
+les résultats M-63 et M-67 entrent dans l'étage « Validations ».

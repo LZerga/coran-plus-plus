@@ -20,12 +20,9 @@ ETAGES = [
          ("typologie_souple.html", "Typologie", "les paires par forme, composition, trous et natures (M-58)", True),
          ("typologie_tableau.html", "Tableau général", "la typologie en un tableau, sa lecture, les vues proposées (M-59)", False),
          ("typologie_degrade.html", "Le dégradé des vues", "la carte continue des paires, les vues tracées dessus, vos jugements placés dessus (M-62)", False),
-         ("typologie_contenus.html", "Forme et contenu", "un groupe par partie commune identique, sans proche en proche ; les arbres (M-60)", False),
          ("typologie_exemples.html", "Typologie en exemples", "chaque forme et chaque composition avec des paires (M-58)", False),
-         ("typologie_revue.html", "Revoir la typologie", "la forme de ce que les paires partagent, vos jugements relus, une proposition (M-57)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),
-         ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
-         ("portes_elargies.html", "Portes élargies", "les portes par bases et par racines (essai M-45)", False)]},
+         ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
     {"id": "suites", "nom": "Les suites fixes",
      "phrase": "Ce qui revient à l'identique : parties communes, formules, أجزاء, cadres à trou, répétitions.",
      "pages": [
@@ -54,15 +51,12 @@ ETAGES = [
      "pages": [
          ("ensembles.html", "Ensembles des صيغ", "une fiche par racine : ses صيغ, ses formes, ses substitutions dans les paires", False),
          ("cases.html", "Cases", "chaque case d'un cadre ou autour d'une formule, et les ensembles où elle puise", False)]},
-    {"id": "arbres", "nom": "Les arbres",
-     "phrase": "Une formule et toutes ses suites, lues comme un arbre (essais).",
-     "pages": [
-         ("arbres_souple.html", "Arbres", "les arbres des suites qui partent d'un mot ou d'une formule", False),
-         ("lecture_arbres_souple.html", "Lecture d'arbres", "trois arbres lus pas à pas", False)]},
     {"id": "validations", "nom": "Validations",
      "phrase": "Vos jugements à l'aveugle, et ce qu'ils ont décidé.",
      "pages": [
          ("validations.html", "Validations", "les pages à remplir et leurs résultats", False),
+         ("validation_m67_resultats.html", "M-67", "les décisions revues : le seuil de 3 mots, le squelette", False),
+         ("validation_m63_resultats.html", "M-63", "vos jugements évoluent-ils ? la zone incertaine", False),
          ("validation_m50_resultats.html", "M-50", "la vue « à vérifier », par sous-type", False),
          ("validation_m48_resultats.html", "M-48 bis", "le seuil de 3 mots de la formule", False),
          ("validation_m47_resultats.html", "M-47", "les portes « bases », « racines », « courte »", False),
@@ -73,6 +67,14 @@ ETAGES = [
          ("archives.html", "Archives", "la liste des pages anciennes", False),
          ("chiffres.html", "Tous les chiffres", "le premier recensement (lots 1 et 2) et les résumés de chaque calcul", False),
          ("paires_souple.html", "Ancien recensement", "les paires du lot 1, avant la porte (caduc)", True)]},
+]
+
+RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) : (fichier, journal, objet, repris par)
+    ("typologie_revue.html", "M-57", "revoir la typologie : la forme de ce que les paires partagent", "la typologie M-58"),
+    ("typologie_contenus.html", "M-60", "forme et contenu : un groupe par partie commune identique", "les fiches des parties communes (M-64, M-65)"),
+    ("portes_elargies.html", "M-45", "les portes par bases et par racines (essai)", "l'échelle des portes (M-46)"),
+    ("arbres_souple.html", "M-39", "les arbres des suites qui partent d'un mot ou d'une formule", "M-49 et les prolongements des fiches (M-65)"),
+    ("lecture_arbres_souple.html", "M-41", "trois arbres lus pas à pas", "M-49 et les prolongements des fiches (M-65)"),
 ]
 
 ARCHIVES = [   # pages datées des premiers essais
@@ -123,7 +125,8 @@ def nav() -> str:
     sous = "".join(f"<div class='sous' data-e='{e['id']}'>" + "".join(
         f"<a href='{f}' title='{E(d)}'{' data-v=1' if v else ''}>{E(n)}</a>" for f, n, d, v in e["pages"]) + "</div>"
         for e in ETAGES)
-    return (f"<nav class='nav'>{NAV_CSS}<div class='et'><a href='index.html'>Accueil</a>{et}</div>{sous}"
+    return (f"<nav class='nav'>{NAV_CSS}<div class='et'><a href='index.html'>Accueil</a><a href='etat.html'>État de l'étude</a>"
+            f"{et}</div>{sous}"
             f"<div class='fil'></div>{NAV_JS}</nav>")
 
 
@@ -148,8 +151,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
         "ensembles": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ ; {_n(en.get('racines_en_substitution'))} "
                       f"racines substituées dans les paires ; {_n((ca.get('cadre') or {}).get('cases'))} cases de cadres, "
                       f"{_n((ca.get('formule') or {}).get('cases'))} autour des formules" if en else "page du second moteur (M-52)"),
-        "arbres": "pages d'essai (M-39, M-41)",
-        "validations": "quatre validations faites : M-31, M-47, M-48 bis, M-50",
+        "validations": "six validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67",
         "archives": "rien n'est perdu : tout reste consultable",
     }
 
@@ -171,7 +173,9 @@ def page_carte(j: dict) -> str:
 .carte .ch{{font-size:13px;color:var(--ink);background:var(--soft);border-radius:4px;padding:3px 6px}}
 .carte ul{{padding-left:18px;margin:6px 0}}.carte li{{font-size:14px;color:var(--ink2);margin:3px 0}}</style>
 <h1>Étude des المتشابهات dans tout le Coran</h1>
-<p>Les pages se lisent par étages, de 1 à 8 : d'abord les paires, puis ce qui revient à l'identique, puis les familles,
+<p><b>Pour commencer : <a href='etat.html'>l'état de l'étude</a></b> (ce qui est décidé, la typologie en un
+tableau, vos validations, ce qui attend votre décision), sur une seule page.</p>
+<p>Les pages se lisent par étages : d'abord les paires, puis ce qui revient à l'identique, puis les familles,
 puis les règles. Chaque page a en haut la ligne des étages, les pages de l'étage où vous êtes, et une phrase qui dit à
 quoi elle sert. Chiffres des segments souples ; chaque page existe aussi, quand c'est le cas, en versets. Calcul du
 {E(str(j.get('date', '')))}, code {E(str(j.get('code', '')))}.</p>
@@ -184,6 +188,8 @@ sans recalcul : <code>ouvrir_pages.bat</code>.</p>"""
 def page_archives() -> str:
     from .pages import page
     lignes = "".join(f"<tr><td>{E(m)}</td><td><a href='{f}'>{E(f)}</a></td><td>{E(d)}</td></tr>" for f, m, d in ARCHIVES)
+    rangees = "".join(f"<tr><td>{E(m)}</td><td><a href='{f}'>{E(f)}</a></td><td>{E(d)}</td><td>{E(r)}</td></tr>"
+                      for f, m, d, r in RANGEES)
     corps = f"""
 <h1>Archives</h1>
 <p>Pages des premiers essais et chiffres détaillés. Elles restent justes pour le moment où elles ont été faites, mais
@@ -192,6 +198,9 @@ le chemin de lecture passe par l'accueil.</p>
 chaque calcul (l'ancien accueil).</li>
 <li><a href='paires_souple.html'><b>Ancien recensement</b></a> (<a href='paires_aya.html'>versets</a>) : les paires du
 lot 1, avant la porte (caduc depuis M-16).</li></ul>
+<h2>Pages exploratoires rangées (tri du 2026-12-04, M-70)</h2>
+<p>Leur travail est repris ailleurs ; elles restent justes pour le moment où elles ont été faites.</p>
+<div class='wrap'><table><tr><th>journal</th><th>page</th><th>objet</th><th>repris par</th></tr>{rangees}</table></div>
 <h2>Essais datés</h2>
 <div class='wrap'><table><tr><th>journal</th><th>page</th><th>objet</th></tr>{lignes}</table></div>"""
     return page("Archives", corps)
@@ -203,3 +212,5 @@ def ecrire(sorties) -> None:
     if jf.exists():
         (sorties / "index.html").write_text(page_carte(json.loads(jf.read_text(encoding="utf-8"))), encoding="utf-8")
     (sorties / "archives.html").write_text(page_archives(), encoding="utf-8")
+    from . import etat
+    (sorties / "etat.html").write_text(etat.page_etat(sorties), encoding="utf-8")

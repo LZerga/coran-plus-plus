@@ -7,7 +7,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-04.
 
 Rien pour l'instant.
 
-## À trancher (9)
+## À trancher (7)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
@@ -17,14 +17,12 @@ Rien pour l'instant.
 | M-59 (5) | **Les noms des lignes** : « le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu », « l'ordre change » ? | ces noms |
 | M-60 (3) | **Une marque « partie sans mot ancré »** pour les groupes dont la partie commune n'a que des mots surveillés (`و مَا`, `و لَا`, `و ٱللَّه`…) : 935 groupes, 6 172 paires, 85 % de la vue « à vérifier » ? Une marque, pas un filtre. | pas de marque |
 | M-65 (1) | **La fiche de chaque partie commune** (page `parties_souple.html`) vous convient-elle ? En particulier : (a) du côté ouvert, la case lit le **seul mot voisin** (avant ou après la partie), comme les formules de M-53 ; le trou d'un cadre est lu **en entier** ; (b) les groupes d'une seule paire (6 422 sur 9 290 en segments souples) sont des **lignes d'un tableau** plutôt que des fiches à déplier ; (c) ce qui manque ou ce qui est de trop. | la fiche telle qu'elle est |
-| M-68 (3) | **Le تشابه dans la forme** (n° 71 : `و مَا أَنفَقْتُم مِن …` / `و مَا تُنفِقُوا مِن …`). Pas un problème d'écriture : aujourd'hui la forme ne retient que les mots identiques (تطابق) ; le couple de même racine (تشابه) est rangé dans le trou. Proposition : une **seconde lecture** de la forme où ce couple compte comme une place, marquée par sa racine (`و مَا [نفق] مِن … فَإِنّ ٱللَّه`) ; les paires qui ont la même structure avec la même racine à cette place se retrouveraient ensemble. La première lecture reste. Puis un jugement à l'aveugle. D'accord ? | non, le couple reste dans le trou |
-| M-68 (4) | **Formes de contenu, « logiques », mêlées.** Proposition : (a) une **colonne de la typologie**, « sorte de la partie commune » : mots sans racine seulement, mots à racine seulement, mêlée (notion du document : la racine, lue dans l'annotation ; `ٱللَّه`, `كَان`, `قَال` y sont des mots à racine) ; pas un nouvel axe premier avant un jugement à l'aveugle ; (b) la règle des mots surveillés **garde son rôle à la porte** (une paire n'entre pas par des mots très fréquents seuls) mais ne sert plus à décrire la forme. D'accord ? | rien de calculé |
-| M-68 (5) | **La répétition comme structure** (votre « x qui se répète dans une équation »). Proposition : écrire chaque texte avec des variables pour ce qui s'y répète : 64:1 `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض` et 6:12 `قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض` (X = `مَا فِى`) : X devant les deux termes une fois, ou devant chacun, comme a(b + c) et ab + ac. Compte comme répétition : une suite d'au moins 2 mots, ou un mot à racine, revenue dans le même texte ; jamais une واو ni un petit mot seul. D'accord, et ce seuil vous convient-il ? | pas de répétition marquée |
+| M-68 (5) | **Ce qui compte comme répétition** (votre « x qui se répète dans une équation » : 64:1 `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض`, 6:12 `قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض`, X = `مَا فِى`). Vous hésitez sur le mot isolé. Proposition : un **essai à trois variantes**, décrit et comparé au hasard, avant de choisir : (a) une suite d'au moins 2 mots ; (b) (a) plus un mot à racine seul ; (c) (b) plus un petit mot seul (jamais la واو). Pour chacune : combien de textes ont une variable, quelles structures reviennent, combien de paires deviennent « même structure ». D'accord pour l'essai ? | rien de calculé |
 
 ## Reste à faire, dans l'ordre
 
-1. **Trancher** les neuf questions ci-dessus.
-2. **Ce que vous adopterez dans M-68 (3) à (5)** : la seconde lecture de la forme par racine, la sorte de la partie commune, la répétition comme structure, chacune avec un protocole écrit avant le calcul.
+1. **Trancher** les sept questions ci-dessus.
+2. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie), puis l'essai de la répétition si vous l'acceptez.
 3. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
 4. **Appliquer ces décisions dans le calcul** : les vues comme zones du tableau (et la place de chaque paire sur la carte, si M-59 (1) est adoptée), les familles de proche en proche sur la vue 1, la vue « à vérifier », les noms des lignes, la marque, les retouches de la fiche, **la vue « partage » d'un seul tenant (M-68 (1))**.
 5. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
@@ -32,6 +30,8 @@ Rien pour l'instant.
 7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement (aujourd'hui « un autre pronom », alors que seule la `ف` change).
 
 ## Fait
+- **M-70 fait (2026-12-04)** : la page `etat.html` (« État de l'étude », en tête de la navigation) : ce qui attend votre décision, la typologie en un tableau, les chiffres clés, vos validations, le registre des décisions, les ponts avec l'étude des racines et des صيغ, le tri des pages. Tri : 5 pages exploratoires rangées aux archives (`typologie_revue`, `typologie_contenus`, `portes_elargies`, `arbres_souple`, `lecture_arbres_souple`), 5 en attente d'une décision ; les résultats M-63 et M-67 entrent dans l'étage « Validations ».
+- **Tranché le 2026-12-04** : M-68 (3) (une seconde lecture de la forme, le couple de même racine marqué par sa racine) ; M-68 (4) (la sorte de la partie commune devient une colonne de la typologie ; les mots surveillés restent à la porte). Protocoles à écrire.
 - **Tranché le 2026-12-04** : M-68 (1) (« partage faible » fondu dans « formule partagée » : appliqué avec les vues, étape 4) ; M-68 (2) (la واو isolée ne compte pas dans le squelette : fait, 3 627 paires enrichies au lieu de 5 353 ; `و مَا … إِلَّا` reste à 103 textes contre 2 au hasard).
 - **M-67 fait (2026-12-04)** : vos 80 réponses lues (page `validation_m67_resultats.html`). Témoins 10 sur 10. « Partage faible » 94 % de oui (16, 1 non, 3 incertains), « formule partagée » 100 % : la scission de M-48 bis ne suit plus votre jugement (question M-68 (1)). Squelette enrichi 100 %, non enrichi 93 % : le squelette ne sépare pas vos réponses, il reste une page d'exploration.
 - **M-66 fait (2026-12-04), votre « forme logique »** : le squelette de chaque paire (tous les mots identiques dans le même ordre, petits mots isolés compris), page `squelettes_souple.html` (étage « Les suites fixes »). 5 353 paires ont un squelette plus riche que leur partie commune. Sur 1 543 squelettes cherchés dans tout le Coran, 6 seulement ne dépassent pas le hasard. Exemple : `و مَا … إِلَّا ▢` est porté par 103 textes du Coran, contre 2 au hasard ; la porte n'en apparie que 35.
