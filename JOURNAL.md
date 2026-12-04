@@ -2938,3 +2938,68 @@ Même page et même question que d'habitude ; la page ne dit pas d'où vient une
 **Tirage M-67 fait** (2026-12-04, `python -m etude.validation tirer67` ; `tirer67`, `verdict67`, `page_resultats67` dans
 `etude/validation.py` ; 2 tests) : 80 paires, sans doublon, aucune déjà jugée : G3 15, G5 15, G1 20, G2 20, G4 10. Page
 `validation_m67.html` ; clé `tables/validation_m67_cle.csv`. En attente de vos réponses.
+
+**Résultats M-67** (2026-12-04 ; `python -m etude.validation lire67` ; page `validation_m67_resultats.html`, deux
+graphiques ; `tables/validation_m67_resultats.json`). 80 réponses sur 80. Part de « oui » parmi les réponses tranchées :
+- G4 témoins « variation » : 10 oui sur 10 (marge 72–100 %) : le témoin tient, les règles s'appliquent.
+- G2 « formule partagée » : 20 sur 20 (84–100 %) ; **G1 « partage faible » : 16 oui, 1 non, 3 incertains, soit 94 %
+  (73–99 %)**. En M-48 bis, le même groupe avait 7 oui sur 16.
+- G3 squelette enrichi : 13 oui, 2 incertains, 0 non (100 %, 77–100 %) ; G5 non enrichi : 14 oui, 1 non (93 %, 70–99 %).
+- **R1** : G1 ≥ 2/3 → la scission ne suit plus votre jugement : **proposition de fondre « partage faible » dans « formule
+  partagée »** (à vous de trancher : M-68 (1)).
+- **R2** : G3 ne dépasse G5 que de 7 points (moins de 20) → le squelette ne sépare pas vos réponses : **il reste une page
+  d'exploration**.
+- Description de G1 par ses suites communes (la porte 1 demande au moins une suite de 2 mots ; chaque paire de G1 en a donc
+  une) : deux suites de 2 mots, 17 paires : 15 oui, 1 non, 1 incertain ; une seule suite de 2 mots, 3 paires : 1 oui,
+  2 incertains. Trop peu de paires dans le second cas pour en tirer une règle.
+- G3 et G5, la واو seule : parmi les 15 paires de G3, 3 ont un squelette qui n'ajoute qu'une واو (n° 16, 35 : oui ; n° 61 :
+  incertain, avec votre commentaire) ; les 12 autres ajoutent `إِلَّا`, `مِن`, `مَا`, `كَان`, `لِأُولِى`, `بِمَا`… : 11 oui,
+  1 incertain (n° 68, `و مَا … مِن`). Sur tout le Coran, **1 628 des 5 353 paires enrichies n'ont qu'une واو seule en
+  plus** de leur partie commune.
+
+**Vos commentaires** (2026-12-04, recopiés) :
+- message : « je pense que j'ai accepté le seuil de deux mots avec quelques incertitudes (quand les deux se suivent je les
+  prends ; quand ils ne se suivent pas ? j'hésite aussi sur la واو si elle est seule). Dans l'exemple 71 il y a deux mots
+  qui sont identiques et un autre qui est de la même racine : faut-il distinguer cela comme une forme à part ? Faut-il
+  aussi distinguer des formes plutôt de contenu, des formes plutôt de type logique, et des formes mélangées, par exemple
+  un mot de racine et avec lui des mots connecteurs ? »
+- n° 11 (6:12 / 64:1) : « ما se répète 2 fois : est-ce que ces cas sont identifiés en prenant en considération leurs
+  répétitions ? » ; n° 30 (16:35 / 17:56) : « من دونه se répète 2 fois dans un segment : comment le traiter ? » ;
+- n° 23 (17:95 / 34:2) : « forme complexe de تشابه » ;
+- n° 29 (11:104 / 19:64, `و مَا … إِلَّا`) : « ce sont des formes qui ressemblent à la logique moderne avec des "si",
+  "sauf", "quel que soit"… c'est plus en relation avec la forme qu'avec le contenu » ;
+- n° 61 (20:73 / 73:20) : « j'hésite sur la deuxième واو : est-ce qu'on la traite comme ما ou non ? » ;
+- n° 74 (3:97 / 4:6) : « كان ici se déplace ».
+
+**Ce que le calcul fait aujourd'hui de ces cas** (lu dans les tables, rien de recalculé) :
+- **n° 71** (2:270 / 3:92) : partie commune `و مَا … فَإِنّ ٱللَّه` ; squelette `و مَا … مِن … فَإِنّ ٱللَّه ▢` ; le couple
+  `أَنفَقْتُم` / `تُنفِقُوا` (même racine) est lu dans le premier trou, comme une nature (تشابه : « une autre صيغة »). Il
+  n'entre ni dans la forme ni dans le squelette.
+- **Répétition** (n° 11, 30) : chaque mot est aligné une seule fois. n° 11 : `مَا فِى ٱلسَّمَٰوَٰت و … ٱلْأَرْض`, la seconde
+  `مَا فِى` de 64:1 est lue comme un « ajout de plusieurs mots ». n° 30 : partie commune `مِن دُونه … و لَا`, le second
+  `مِن دُونه` de 16:35 reste dans un trou. Rien ne marque qu'un mot du trou répète un mot commun.
+- **n° 74** : `و مَن دَخَلَه كَان` / `و مَن كَان` : l'ordre est le même, un mot (`دَخَلَه`) est inséré avant `كَان`. La
+  typologie ne voit pas `كَان` (mot surveillé isolé, hors bord, M-58 point 5) ; le squelette le voit (`و مَن … كَان`).
+  Ce n'est pas un déplacement au sens de M-58 (un mot dont le partenaire est hors du trou).
+
+### M-68 — Vos remarques sur M-67 : questions (2026-12-04, rien calculé)
+1. **R1 : fondre « partage faible » dans « formule partagée »** (une seule vue « partage ») ? Variante : ne fondre que les
+   paires qui ont au moins deux suites de 2 mots (15 oui sur 17), les autres restant « partage faible » (1 oui sur 3 :
+   trop peu pour décider). Défaut : la scission reste jusqu'à votre décision.
+2. **Deux mots qui ne se suivent pas, et la واو seule.** Aujourd'hui, la typologie ne garde un petit mot isolé que s'il
+   tient un bord (M-58, point 5) ; le squelette les garde tous. Proposition : dans le squelette, une **واو isolée** (qui
+   ne touche aucun autre mot commun) ne compte pas, comme M-48 a coupé la واو seule en fin de formule ; les autres petits
+   mots isolés (`إِلَّا`, `مِن`, `مَا`, `كَان`…) restent. Défaut : le squelette reste tel qu'il est (page d'exploration).
+3. **Un mot de même racine dans la forme** (n° 71). Proposition : une écriture de la forme où un couple aligné de même
+   racine compte comme une place de la forme, écrite par sa racine (par exemple `و مَا [نفق] مِن … فَإِنّ ٱللَّه`), à côté
+   de la forme actuelle (mots identiques seulement). Les outils existent (composition M-46 : mots alignés de même racine ;
+   écriture par racines des portes). Défaut : non, le couple reste une nature du trou.
+4. **Formes de contenu, formes « logiques », formes mêlées.** Les notions du document permettent de le dire sans
+   interpréter : un mot **à racine** ou **sans racine** (annotation du corpus). Proposition : ranger chaque partie
+   commune (et chaque squelette) en « mots sans racine seulement », « mots à racine seulement », « mêlée », et lire vos
+   jugements et les groupes par ces trois sortes. Attention : `ٱللَّه`, `كَان`, `قَال` ont une racine dans l'annotation ;
+   `و كَان ٱللَّه` serait donc « mêlée ». Autre liste possible : les mots surveillés (sans racine, ou dans au moins 2 % des
+   textes), qui comptent `ٱللَّه` et `كَان` parmi les petits mots. Le nom « logique » n'est pas repris dans les pages
+   (règle 5). Défaut : rien n'est calculé (nouvelle notion à valider, règle 4) ; si oui, laquelle des deux listes.
+5. **La répétition dans un texte** (n° 11, 30). Proposition : une marque « répétition » quand un mot (ou une suite) d'un
+   trou est identique à un mot commun du même texte. Une marque, pas un filtre. Défaut : pas de marque.

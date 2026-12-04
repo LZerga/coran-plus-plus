@@ -5,12 +5,9 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-04.
 
 ## À faire de votre côté
 
-- **M-67 : 80 paires à juger à l'aveugle**, page `validation_m67.html` (ouvrir `ouvrir_pages.bat`, ou l'adresse
-  `http://127.0.0.1:8765/validation_m67.html`). Même question que d'habitude : « ces deux textes forment-ils une vraie
-  متشابهة ? » (oui, non, incertain, un commentaire si vous voulez). Jugez avec votre regard d'aujourd'hui. Chaque réponse
-  est enregistrée aussitôt dans le projet ; dites-moi quand c'est fini. N'ouvrez pas `validation_m67_cle.csv` avant.
+Rien pour l'instant.
 
-## À trancher (6)
+## À trancher (11)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
@@ -20,11 +17,16 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-04.
 | M-59 (5) | **Les noms des lignes** : « le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu », « l'ordre change » ? | ces noms |
 | M-60 (3) | **Une marque « partie sans mot ancré »** pour les groupes dont la partie commune n'a que des mots surveillés (`و مَا`, `و لَا`, `و ٱللَّه`…) : 935 groupes, 6 172 paires, 85 % de la vue « à vérifier » ? Une marque, pas un filtre. | pas de marque |
 | M-65 (1) | **La fiche de chaque partie commune** (page `parties_souple.html`) vous convient-elle ? En particulier : (a) du côté ouvert, la case lit le **seul mot voisin** (avant ou après la partie), comme les formules de M-53 ; le trou d'un cadre est lu **en entier** ; (b) les groupes d'une seule paire (6 422 sur 9 290 en segments souples) sont des **lignes d'un tableau** plutôt que des fiches à déplier ; (c) ce qui manque ou ce qui est de trop. | la fiche telle qu'elle est |
+| M-68 (1) | **Fondre « partage faible » dans « formule partagée »** (une seule vue « partage ») ? M-67 : partage faible 16 oui, 1 non, 3 incertains (94 % des tranchées ; 7 sur 16 en M-48 bis) ; formule partagée 20 sur 20. La règle fixée d'avance propose la fusion. Variante : ne fondre que les paires qui ont au moins deux suites communes de 2 mots (15 oui sur 17), les autres (une seule suite de 2 mots : 1 oui, 2 incertains) restant à part. | la scission reste |
+| M-68 (2) | **La واو seule dans le squelette.** 1 628 des 5 353 paires enrichies n'ajoutent qu'une واو isolée (comme n° 61, `و ٱللَّه … و`). Proposition : une واو isolée (qui ne touche aucun autre mot commun) ne compte pas dans le squelette, comme la واو seule en fin de formule (M-48) ; `إِلَّا`, `مِن`, `مَا`, `كَان`… isolés restent. | le squelette tel qu'il est |
+| M-68 (3) | **Un mot de même racine dans la forme** (n° 71 : `و مَا أَنفَقْتُم مِن …` / `و مَا تُنفِقُوا مِن …`). Aujourd'hui, le couple de même racine est lu dans le trou (« une autre صيغة »). Proposition : une seconde écriture de la forme où ce couple compte comme une place, écrite par sa racine : `و مَا [نفق] مِن … فَإِنّ ٱللَّه`, à côté de la forme actuelle. | non, le couple reste dans le trou |
+| M-68 (4) | **Formes de contenu, « logiques », mêlées.** Sans interpréter, avec les notions du document : ranger chaque partie commune et chaque squelette en « mots sans racine seulement », « mots à racine seulement », « mêlée », puis y lire vos jugements et les groupes. Quelle liste de petits mots : (a) les mots **sans racine** de l'annotation (alors `ٱللَّه`, `كَان`, `قَال` sont des mots à racine, et `و كَان ٱللَّه` est « mêlée ») ; (b) les **mots surveillés** (sans racine, ou dans au moins 2 % des textes : `ٱللَّه` et `كَان` y sont) ? | rien de calculé |
+| M-68 (5) | **La répétition dans un texte** (n° 11 : `مَا فِى` deux fois dans 64:1 ; n° 30 : `مِن دُونه` deux fois dans 16:35). Aujourd'hui chaque mot est aligné une fois ; la répétition est lue comme un ajout ou reste dans un trou, sans rien qui la signale. Proposition : une marque « répétition » quand un mot d'un trou est identique à un mot commun du même texte. Une marque, pas un filtre. | pas de marque |
 
 ## Reste à faire, dans l'ordre
 
-1. **M-67** (ci-dessus) : vos 80 réponses diront si la scission « formule partagée » / « partage faible » (M-48 bis) tient encore, et si le squelette (M-66) sépare vos « oui ». Les règles sont écrites au journal avant le tirage.
-2. **Trancher** les six questions ci-dessus, puis ce que M-67 proposera.
+1. **Trancher** les onze questions ci-dessus (les cinq de M-68 viennent de vos remarques sur M-67).
+2. **Ce que vous adopterez dans M-68** : la fusion des vues de partage, le squelette sans واو isolée, la forme par racine, les trois sortes de formes, la marque de répétition, chacune avec un protocole écrit avant le calcul.
 3. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
 4. **Appliquer ces décisions dans le calcul** : les vues comme zones du tableau (et la place de chaque paire sur la carte, si M-59 (1) est adoptée), les familles de proche en proche sur la vue 1, la vue « à vérifier », les noms des lignes, la marque, les retouches de la fiche.
 5. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
@@ -32,6 +34,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-04.
 7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement (aujourd'hui « un autre pronom », alors que seule la `ف` change).
 
 ## Fait
+- **M-67 fait (2026-12-04)** : vos 80 réponses lues (page `validation_m67_resultats.html`). Témoins 10 sur 10. « Partage faible » 94 % de oui (16, 1 non, 3 incertains), « formule partagée » 100 % : la scission de M-48 bis ne suit plus votre jugement (question M-68 (1)). Squelette enrichi 100 %, non enrichi 93 % : le squelette ne sépare pas vos réponses, il reste une page d'exploration.
 - **M-66 fait (2026-12-04), votre « forme logique »** : le squelette de chaque paire (tous les mots identiques dans le même ordre, petits mots isolés compris), page `squelettes_souple.html` (étage « Les suites fixes »). 5 353 paires ont un squelette plus riche que leur partie commune. Sur 1 543 squelettes cherchés dans tout le Coran, 6 seulement ne dépassent pas le hasard. Exemple : `و مَا … إِلَّا ▢` est porté par 103 textes du Coran, contre 2 au hasard ; la porte n'en apparie que 35.
 - **M-67, relecture (2026-12-04)** : la seule décision qui reposait sur des « non » est le seuil de 3 mots (M-48 bis). Sur les 12 paires à bloc court rejugées en M-63, vous aviez dit 1 oui, 7 non, 4 incertains ; aujourd'hui 8 oui, 4 incertains, 0 non. Les décisions qui acceptaient des paires (M-31, M-47, M-50) tiennent. L'échantillon M-67 tranche.
 - **Tranché le 2026-12-04** : M-66 (la notion de squelette est validée) ; M-63 (1) (revoir les décisions prises sur vos anciens jugements : M-67).
