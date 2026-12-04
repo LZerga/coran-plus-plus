@@ -1,6 +1,7 @@
 """Le squelette de chaque paire (JOURNAL M-66) : tous les mots identiques alignés, dans le même ordre, y compris les petits
 mots surveillés isolés que M-58 (5) laisse hors de la partie commune ; les squelettes qui reviennent, cherchés dans tout
 le Coran, comparés au hasard (mots mélangés dans chaque texte) ; vos jugements par période.
+M-68 (2), décision de l'auteur : un bloc fait d'une seule واو (واو isolée) ne compte pas dans le squelette.
 Exploratoire : la typologie M-58 et le calcul principal ne changent pas. (python -m etude.squelettes)"""
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ BORD = "▢"
 SEP = " … "
 MIN_BLOCS = 2            # squelettes cherchés dans le Coran : au moins 2 blocs …
 MIN_PAIRES = 2           # … portés par au moins 2 paires
+WAW = "و"                # M-68 (2) : la واو isolée (un bloc d'un seul mot « و ») est retirée du squelette
 
 
 @dataclass
@@ -35,6 +37,7 @@ class Squel:
     croisee: bool
     sans_ancre: bool                   # la partie commune M-64 n'a que des mots surveillés (M-60 (3))
     partie: str
+    waw: int = 0                       # blocs « و » retirés (M-68 (2))
 
 
 def ecrire(A, la: int, lb: int, blocs: list[tuple[int, int, int]]) -> str:
@@ -58,10 +61,14 @@ def squelette(A, B, Q: set[str], res=None) -> Squel:
     sans_ancre = bool(part.blocs) and part.ancres == 0
     if not plein.blocs or not plein.parallele:
         return Squel("", [], 0, 0, bool(plein.blocs), sans_ancre, partie)
-    bl = list(plein.blocs)
-    ajout = sum(n for *_, n in bl) - sum(n for *_, n in part.blocs)
+    bl = [b for b in plein.blocs if not (b[2] == 1 and A[b[0]].form == WAW)]
+    waw = len(plein.blocs) - len(bl)
+    if not bl:
+        return Squel("", [], 0, 0, False, sans_ancre, partie, waw)
+    dans_partie = {i + k for i, _, n in part.blocs for k in range(n)}
+    ajout = sum(i + k not in dans_partie for i, _, n in bl for k in range(n))
     trous = [max(b1[0] - (b0[0] + b0[2]), b1[1] - (b0[1] + b0[2])) for b0, b1 in zip(bl, bl[1:])]
-    return Squel(ecrire(A, len(A), len(B), bl), bl, ajout, max(trous, default=0), False, sans_ancre, partie)
+    return Squel(ecrire(A, len(A), len(B), bl), bl, ajout, max(trous, default=0), False, sans_ancre, partie, waw)
 
 
 def lire(s: str) -> tuple[bool, list[list[str]], bool]:
@@ -197,6 +204,8 @@ def resume(sq: list[Squel], groupes: dict[str, Groupe], jug: list[dict]) -> dict
     cherches = [g for g in groupes.values() if g.coran_textes or g.hasard]
     out = {"paires": len(sq), "croisees": sum(s.croisee for s in sq), "sans_bloc": sum(not s.blocs and not s.croisee
                                                                                          for s in sq),
+           "waw_retiree": sum(s.waw > 0 for s in sq),
+           "vides_apres_waw": sum(s.waw > 0 and not s.blocs for s in sq),
            "avec_squelette": len(avec), "enrichies": sum(s.ajout > 0 for s in avec),
            "ajout": {("4 et plus" if k == 4 else str(k)): ajouts[k] for k in range(5)},
            "sans_ancre": sum(s.sans_ancre for s in avec),

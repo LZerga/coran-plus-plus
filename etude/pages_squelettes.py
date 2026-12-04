@@ -115,8 +115,10 @@ def page_squelettes(s: dict, tab: list[dict]) -> str:
 isolés au milieu (<bdi class='ar' style='font-size:15px'>إِلَّا، مِن، بِمَا</bdi>…) que la partie commune laisse de
 côté (M-58, point 5). « … » sépare deux blocs ; « ▢ » marque un bord ouvert (un texte continue). Exemple : 2:26 / 11:88,
 partie commune <bdi class='ar' style='font-size:15px'>و مَا</bdi>, squelette
-<bdi class='ar' style='font-size:15px'>و مَا … إِلَّا ▢</bdi>. Segments souples. Exploratoire : la typologie ne change
-pas.</p>
+<bdi class='ar' style='font-size:15px'>و مَا … إِلَّا ▢</bdi>. Une <bdi class='ar' style='font-size:15px'>و</bdi>
+isolée (un bloc d'un seul mot <bdi class='ar' style='font-size:15px'>و</bdi>) ne compte pas (M-68 (2), votre décision du
+2026-12-04) : elle a été retirée de {s['waw_retiree']:,} paires ; {s['vides_apres_waw']:,} n'ont plus de squelette.
+Segments souples. Exploratoire : la typologie ne change pas.</p>
 <h2>Ce que le squelette ajoute à la partie commune</h2>
 <p>{s['paires']:,} paires ; {s['avec_squelette']:,} ont un squelette ({s['croisees']:,} croisées n'en ont pas) ;
 <b>{s['enrichies']:,}</b> ont un squelette plus riche que leur partie commune. Parmi les {s['sans_ancre']:,} paires dont

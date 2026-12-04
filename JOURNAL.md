@@ -3003,3 +3003,60 @@ graphiques ; `tables/validation_m67_resultats.json`). 80 réponses sur 80. Part 
    (règle 5). Défaut : rien n'est calculé (nouvelle notion à valider, règle 4) ; si oui, laquelle des deux listes.
 5. **La répétition dans un texte** (n° 11, 30). Proposition : une marque « répétition » quand un mot (ou une suite) d'un
    trou est identique à un mot commun du même texte. Une marque, pas un filtre. Défaut : pas de marque.
+
+**Décisions de l'auteur sur M-68** (2026-12-04) : « je suis d'accord, on ne compte pas la واو isolée dans le squelette » ;
+« oui tu peux fondre tout ».
+- **M-68 (1) tranchée** : « partage faible » est fondu dans « formule partagée » (une seule vue « partage »). Appliqué à
+  l'étape « appliquer les décisions » (A_TRANCHER), avec les vues comme zones du tableau (M-59 (1)), pour ne pas refaire
+  les vues deux fois ; d'ici là, les pages gardent la scission.
+- **M-68 (2) tranchée** : la واو isolée ne compte pas dans le squelette.
+- M-68 (3), (4), (5) : questions et réponses en cours (ci-dessous, M-69).
+
+**Protocole M-68 (2)** (fixé avant le calcul) : dans `etude/squelettes.py`, un bloc du squelette fait d'une seule `و`
+est retiré, où qu'il soit (au milieu, ou au bord quand la partie commune le garde, M-58 point 5) ; la typologie et la
+partie commune ne changent pas. Les bords ouverts (« ▢ ») se lisent sur les blocs qui restent ; le trou entre deux blocs
+compte la `و` retirée comme un mot du trou. Les mots ajoutés = les mots du squelette qui ne sont pas dans la partie
+commune. Une paire dont il ne reste aucun bloc est « sans squelette » (comptée à part). Tout M-66 est refait (recherche
+dans le Coran, 20 tirages, graine 20261204) ; on compare avec le premier calcul : paires enrichies, squelettes cherchés,
+squelettes « dans le hasard ». Les résultats M-67 ne sont pas relus (échantillon tiré sur l'ancien squelette ; R2 reste
+ce qu'elle est).
+
+**Résultats M-68 (2)** (2026-12-04 ; `python -m etude.squelettes`, 33 s ; page `squelettes_souple.html` refaite ; 1 test
+nouveau). Avant → après :
+- une واو isolée est retirée dans **4 087 paires** ; 37 n'ont plus de squelette (seule la واو était en commun) ;
+- paires enrichies **5 353 → 3 627** (ajout de 1 mot 4 560 → 3 362 ; 2 mots 681 → 249 ; 3 mots 99 → 16 ; 4 ou plus
+  13 → 0) ; parmi les paires sans mot ancré, 1 454 → 1 231 enrichies ;
+- squelettes différents 7 850 → 7 147 ; cherchés dans le Coran 1 543 → 1 137 ; « dans le hasard » 6 → 5 (par exemple
+  `▢ مَن … مَن ▢` : 31 textes, 30,5 au hasard) ; tous les textes des paires retrouvés (0 groupe en défaut) ;
+- inchangés : `و مَا … إِلَّا ▢` 103 textes contre 2,2 ; `و مَا … مِن ▢` 85 contre 3,3 ;
+- vos jugements par période (oui sur tranchées, enrichi / non enrichi) : M-31 8/9 et 50/53 ; M-47 9/10 et 43/43 ;
+  M-48 bis 2/2 et 17/22 ; M-50 13/16 (14 incertains) et 20/21 ; M-63 25/27 et 20/21. Même lecture qu'avant.
+
+**Questions de l'auteur** (2026-12-04) : « pour la paire 71, je n'ai pas compris : est-ce juste un problème d'écriture ?
+Pour les formes (de contenu, logiques…), est-ce qu'elles seront intégrées dans la typologie ? Et que faire dans ce cas de
+la règle des mots surveillés ? Pour la répétition (n° 11 et 30), je ne suis pas satisfait de la façon de traiter ce cas
+(tu le traites avec une logique de comptage) ; je préfère le traiter dans une logique de type de structure ; qu'en
+penses-tu ? Je le vois peut-être comme un x qui se répète dans une équation. » Et deux questions générales : les formes
+de type logique ont-elles été traitées dans la rhétorique et la grammaire arabes, et quelle relation avec ce travail ?
+Le projet devient très grand : comment faire ?
+
+### M-69 — Réponses et propositions (2026-12-04, rien calculé)
+1. **M-68 (3), paire 71 : pas un problème d'écriture**, une question de définition. La forme ne retient aujourd'hui que
+   le تطابق (mots identiques) ; le تشابه (même racine, autre صيغة) est rangé dans le trou. La proposition fait entrer le
+   تشابه dans la forme comme une place marquée par sa racine. Effet : 2:270 / 3:92 rejoindrait les paires qui ont la
+   même structure avec la même racine à cette place ; les groupes par partie commune changeraient. Avis : le faire comme
+   une **seconde lecture** de la forme, à côté de la première, puis la juger à l'aveugle.
+2. **M-68 (4), formes et typologie ; mots surveillés.** Avis : une **colonne de la typologie** (« sorte de la partie
+   commune » : sans racine seulement, à racine seulement, mêlée), pas un nouvel axe premier, jusqu'à un échantillon à
+   l'aveugle. La règle des mots surveillés a deux rôles qu'on séparerait : (a) **à la porte**, elle reste (règle
+   technique contre le bruit : une paire n'entre pas par des mots très fréquents seuls) ; (b) **dans la description de la
+   forme**, elle serait remplacée par la seule notion du document, mot à racine ou sans racine (annotation). Le point 5
+   de M-58 (un petit mot isolé ne compte qu'au bord) resterait pour la partie commune ; le squelette garde déjà tous les
+   petits mots sauf la واو isolée.
+3. **M-68 (5), la répétition comme structure.** Avis : d'accord. Écrire chaque texte avec des **variables** pour ce qui
+   s'y répète : 64:1 `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض` avec X = `مَا فِى` ; 6:12 `قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض`.
+   La relation entre les deux est alors une relation de structure (X une fois, devant les deux termes ; X répété devant
+   chacun), comme a(b + c) et ab + ac, et non un « ajout de deux mots ». Pour 16:35 : `X Y … X Y` (X = `مِن دُونه`,
+   Y = `مِن شَىْء`). À fixer avant le calcul : ce qui compte comme répétition (au moins un mot à racine dans la suite
+   répétée, ou une suite de 2 mots ou plus ; jamais une واو seule ni un petit mot seul), la répétition dans un même
+   texte (segment) seulement. Description de la forme, pas du sens.

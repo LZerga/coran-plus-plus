@@ -44,3 +44,17 @@ def test_hasard_et_groupes():
     SQ.chercher([g], T, [1, 2, 1], tirages=5)
     assert (g.coran_textes, g.coran_occ) == (2, 3) and len(g.hasard) == 5
     assert all(0 <= h <= 2 for h in g.hasard)
+
+
+def test_la_waw_isolee_ne_compte_pas():
+    """M-68 (2) : un bloc fait d'une seule واو est retiré du squelette ; la partie commune ne change pas."""
+    W = SQ.WAW
+    Qw = Q | {W}
+    mk = lambda p: [El(w, w, None if w in Qw else "r" + w, "harf" if w in Qw else "root", False, False, "1:1:1")
+                    for w in p.split()]
+    s = SQ.squelette(mk(f"w m a {W} b"), mk(f"w m c d {W} e"), Qw)
+    assert s.texte == "w m ▢" and s.ajout == 0 and s.waw == 1 and s.trou_max == 0
+    s = SQ.squelette(mk(f"w m a {W} b il"), mk(f"w m c {W} d il"), Qw)
+    assert s.texte == "w m … il" and s.ajout == 0 and s.trou_max == 3   # « il » tient le bord : dans la partie
+    s = SQ.squelette(mk(f"{W} a b"), mk(f"{W} c d"), Qw)            # seule la واو en commun : plus de squelette
+    assert s.texte == "" and not s.croisee and s.waw == 1
