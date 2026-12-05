@@ -3173,3 +3173,29 @@ fixes », quatre graphiques ; tables `variables_unites_souple.csv`, `variables_p
    textes, et `مِن`, `مَا`, `لَا` seuls dans le hasard H2. Défaut : rien n'est choisi ; la page reste un essai.
 2. **Une lecture par paire** pour les variables (n° 30) : chercher d'abord, dans chaque texte, les suites répétées qui
    sont aussi dans l'autre texte, puis les autres. Défaut : texte par texte, comme au protocole.
+
+**Décision de l'auteur sur M-72** (2026-12-05) : « on laisse cette question pour après ». M-72 (1) et (2) sont
+reportées ; la page `variables_souple.html` reste un essai.
+
+### M-73 — Ranger l'étude par niveaux : description, analyse (2026-12-05, question, rien changé)
+Question de l'auteur : « concernant le problème de la quantité des données et des entrées, est-ce qu'il serait
+intéressant de réorganiser la page générale et le travail à travers le critère de distinction description / analyse ?
+Par exemple, les paires et les familles font partie de la description ; les règles, les réseaux, les groupes… font
+partie de l'analyse. Est-ce qu'il serait intéressant de mettre deux niveaux ou plus ? »
+Proposition de Claude Code (à trancher) :
+- **Critère** : la **description** se lit sur une paire ou un texte, avec les seules notions du document (forme,
+  racine) : ce qui est commun, ce qui change, où. L'**analyse** met beaucoup de paires ensemble pour en tirer une
+  régularité (règle, réseau, classe, ensemble des صيغ) et doit passer le hasard. Le **contrôle** (hasard, validations à
+  l'aveugle) traverse les deux.
+- **Niveau 1, description** : les paires (porte, couverture, vues), la typologie (forme, composition, natures), les
+  suites fixes (parties communes, formules, أجزاء, répétitions, squelettes, variables), les familles (qui est relié à
+  qui), les mots qui changent dans les trous, les ensembles des صيغ de chaque racine.
+- **Niveau 2, analyse** : matrices et cadres des familles, réseau, règles, catalogue, classes, cases, surgénération.
+- **Contrôle** : validations, et la marque du hasard sur chaque page.
+- Les deux moteurs (M-49) croisent les deux niveaux : l'ensemble des صيغ d'une racine est une description, les cases
+  (une case d'un cadre lue par ces ensembles) sont une analyse.
+- Effet sur le travail : la description d'abord, l'analyse ensuite ; les questions ouvertes portent presque toutes sur la
+  description (M-59, M-60 (3), M-65 (1), M-68 (3)(4), M-72) ; l'analyse se refait une fois la description arrêtée
+  (étapes 5 et 6 de A_TRANCHER).
+- À préciser : « les groupes » de la question (la page « Familles » s'appelle `groupes_souple.html` ; les groupes par
+  partie commune de M-64 sont dans la typologie).
