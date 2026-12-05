@@ -3092,3 +3092,84 @@ les fiches M-64/M-65), `portes_elargies.html` (M-45, repris par l'échelle des p
 décision : `typologie_degrade.html` (M-59 (1)), `typologie_tableau.html` (étape 4), les pages « formule partagée » et
 « partage faible » (fusion M-68 (1)), `squelettes_souple.html` (exploration, R2 de M-67). Les pages restent consultables ;
 les résultats M-63 et M-67 entrent dans l'étage « Validations ».
+
+### M-71 — L'essai de la répétition à trois variantes (M-68 (5)) : protocole (2026-12-05, fixé avant le calcul)
+Accord de l'auteur (2026-12-05) : « Oui, lance l'essai ». Exploratoire : la typologie, la partie commune et le squelette
+ne changent pas ; rien n'est choisi avant votre lecture. Segments souples ; formes telles qu'écrites (la واو collée à
+part, D-02) ; textes distincts (`recensement`).
+1. **Les répétitions d'un texte.** Dans chaque texte, une **unité** est un mot ou une suite de mots qui y apparaît au
+   moins deux fois, sans chevauchement. Lecture des plus longues d'abord : on prend la plus longue suite répétée, on
+   marque ses places, puis on cherche les suivantes dans les places restantes (une suite plus courte prise dans une plus
+   longue n'est pas une unité de plus). Trois variantes, emboîtées :
+   - **(a)** une suite d'au moins 2 mots ;
+   - **(b)** (a), plus un mot seul **à racine** (racine lue dans l'annotation : `ٱللَّه`, `كَان`, `قَال` en ont une) ;
+   - **(c)** (b), plus un mot seul **sans racine** (`مَا`, `مِن`, `لَا`…), **jamais la واو seule**.
+   Les suites sont toujours cherchées avant les mots seuls.
+2. **L'écriture à variables d'une paire** (les 29 443 paires de la typologie). Les unités répétées dans l'un ou l'autre
+   texte reçoivent une lettre (X, Y, Z…), la même dans les deux textes ; chaque texte est réécrit avec ces lettres (dans
+   l'autre texte, l'unité est cherchée de gauche à droite, sans chevauchement). Pour chaque unité, la **relation** entre
+   les deux textes, d'après ses nombres d'apparitions (n dans A, m dans B) :
+   - **même structure** : répétée des deux côtés, autant de fois ;
+   - **une fois / répétée** : une fois d'un côté, deux fois ou plus de l'autre (votre a(b + c) / ab + ac : 6:12 / 64:1) ;
+   - **répétée des deux côtés, pas autant** ;
+   - **répétée d'un côté, absente de l'autre**.
+   Une paire est « même structure » quand toutes ses unités le sont.
+3. **Contrôle au hasard, interne au Coran** (20 tirages, graine 20261205), pour le nombre de textes qui ont au moins une
+   unité, par variante, et pour les unités les plus fréquentes :
+   - **H1** : les mots mélangés à l'intérieur de chaque texte (mêmes mots, même longueur) ; il ne touche que l'ordre,
+     donc surtout les suites (a) ;
+   - **H2** : les mots de tout le Coran mélangés entre les textes (chaque texte garde sa longueur) ; il dit si un mot
+     revient dans un même texte plus souvent que par le seul jeu des fréquences.
+   Marque « dans le hasard » quand l'observé ne dépasse pas le plus haut des 20 tirages. Une marque, pas un filtre. Les
+   comptes de paires (point 2) sont une description : aucun n'est présenté comme significatif.
+4. **Vos jugements** : les paires déjà jugées (M-31, M-47, M-48 bis, M-50, M-63, M-67) qui ont une unité, par variante et
+   par relation, avec vos réponses ; n° 11 (6:12 / 64:1) et n° 30 (16:35 / 17:56) de M-67 montrés en premier. Description.
+5. **Sorties** : `etude/variables.py` (`python -m etude.variables`), page `variables_souple.html` (graphiques :
+   textes avec une unité, observé et hasard, par variante ; les paires par relation et par variante ; les unités les plus
+   fréquentes contre le hasard ; vos jugements), tables `variables_unites_souple.csv`, `variables_paires_souple.csv`,
+   `variables.json` (le nom « répétitions » est déjà pris par la page des textes répétés tels quels). Rien n'entre dans les autres pages.
+6. **Ce qui servira à choisir** (à vous) : pour chaque variante, combien de textes et de paires sont touchés, ce qui
+   dépasse le hasard, et si les cas que vous avez cités (n° 11, 30) sont vus. Aucune règle de choix fixée d'avance : la
+   question M-68 (5) reste ouverte jusqu'à votre décision.
+
+**Résultats M-71** (2026-12-05 ; `python -m etude.variables`, 76 s ; page `variables_souple.html`, étage « Les suites
+fixes », quatre graphiques ; tables `variables_unites_souple.csv`, `variables_paires_souple.csv`, `variables.json` ;
+6 tests nouveaux). 9 567 textes distincts, 29 443 paires.
+- **Textes qui ont au moins une unité** (observé ; H1 moyenne, max ; H2 moyenne, max) :
+  (a) **340** ; 107,5, 119 ; 63,0, 75 : au-dessus des deux contrôles, trois fois le hasard ;
+  (b) **751** ; 657,7, 666 ; 403,9, 438 : au-dessus des deux ;
+  (c) **1 570** ; 1 581,2, 1 584 ; 1 182,2, 1 229 : au-dessus de H2, dans le hasard pour H1.
+- **Unités différentes** : (a) 210, (b) 477, (c) 573 ; au-dessus du hasard : 153, 344, 385. Les suites qui reviennent le
+  plus : `و لَا` (62 textes ; 4,4 en H1, 1,4 en H2), `و مَا` (27 ; 3,2 ; 1,1), `مَا فِى` (20 ; 0,3 ; 0,05), `مَن يَشَاء` (6),
+  `أَنّ ٱللَّه` (5). Les mots seuls les plus répétés sont des mots sans racine (`مِن` 296 textes, `مَا` 136, `لَا` 131), tous
+  dans le hasard H2. **`ٱللَّه` revient dans 129 textes, contre 228 au hasard H2** : moins qu'au hasard, comme `ٱلَّذِين`
+  (44 contre 54), `قَال`, `ٱلْأَرْض`, `إِنّ`.
+- **Paires** (rangées par leur relation la plus marquée ; sans unité : (a) 24 142, (b) 21 011, (c) 15 377) :
+  « une fois / répétée » (a) 1 840, (b) 3 562, (c) 8 076 ; « absente de l'autre » 3 150, 4 482, 5 074 ; « même
+  structure » 264, 344, 775 ; « pas autant » 47, 44, 141. Motifs les plus fréquents en (a) : `— / X X` (1 205),
+  `X X / —` (1 136), `X X / X` (663), `X / X X` (631), `X X / X X` (258).
+- **n° 11 de M-67** (6:12 / 64:1) : vue dès (a), « une fois / répétée », `قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض` /
+  `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض`, X = `مَا فِى`. **n° 30** (16:35 / 17:56) : vue dès (a), mais pas comme
+  vous l'aviez lue : la plus longue suite répétée de 16:35 est `مِن دُونه مِن شَىْء` (4 mots, X), absente telle quelle de
+  17:56 ; le `مِن دُونه` que les deux textes partagent n'est donc pas une variable ; la relation « une fois / répétée »
+  vient de Y = `و لَا`. C'est l'effet de la règle « les plus longues d'abord » fixée au protocole.
+- **Vos jugements** (445 réponses retrouvées ; oui / non / incertain) : en (c), paires sans unité 235 / 14 / 49 ; « une
+  fois / répétée » 48 / 15 / 16 ; « absente de l'autre » 26 / 10 / 8 ; « même structure » 13 / 1 / 6. En (a) : sans
+  unité 290 / 30 / 70 ; « une fois / répétée » 16 / 5 / 3 ; « absente » 15 / 5 / 5 ; « même structure » 4 / 0 / 1.
+  Description : les échantillons n'ont pas été tirés pour cette question.
+- **Écarts au protocole**, dits ici : (1) une marque de plus, « moins qu'au hasard » (l'observé sous le plus bas des
+  tirages) ; (2) pour un mot seul, H1 n'est pas un contrôle (il garde les mots de chaque texte : il ne change pas le
+  nombre de répétitions d'un mot ; il l'augmente même, les suites cassées rendant leurs mots aux mots seuls) ; « au-dessus
+  du hasard » se lit donc sur H1 et H2 pour une suite, sur H2 seul pour un mot seul.
+- **Incertain** : la règle « les plus longues d'abord » se lit texte par texte ; elle cache une partie répétée partagée
+  avec l'autre texte quand une suite plus longue l'englobe (n° 30). Une lecture par paire (prendre d'abord la plus longue
+  suite répétée qui est aussi dans l'autre texte) la verrait : question M-71 (2). Les petits mots seuls (c) touchent
+  beaucoup de paires (8 076 « une fois / répétée ») mais restent dans le hasard H1 pour le compte des textes.
+
+### M-72 — Questions sur l'essai de la répétition (2026-12-05, rien calculé)
+1. **Quelle variante ?** Proposition : **(b)**, suites de 2 mots ou plus et mot seul à racine. Elle dépasse les deux
+   contrôles (751 textes contre 666 au plus haut de H1 et 438 de H2) ; (a) aussi, mais laisse de côté un mot à racine
+   répété (`رَبّ`, `ٱلنَّاس`, `ٱلَّيْل`, `ٱلنَّهَار`) ; (c) ajoute les petits mots seuls, dans le hasard H1 au compte des
+   textes, et `مِن`, `مَا`, `لَا` seuls dans le hasard H2. Défaut : rien n'est choisi ; la page reste un essai.
+2. **Une lecture par paire** pour les variables (n° 30) : chercher d'abord, dans chaque texte, les suites répétées qui
+   sont aussi dans l'autre texte, puis les autres. Défaut : texte par texte, comme au protocole.

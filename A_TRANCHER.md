@@ -1,13 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-04.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-05.
 
 ## À faire de votre côté
 
 Rien pour l'instant.
 
-## À trancher (7)
+## À trancher (8)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
@@ -17,12 +17,13 @@ Rien pour l'instant.
 | M-59 (5) | **Les noms des lignes** : « le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu », « l'ordre change » ? | ces noms |
 | M-60 (3) | **Une marque « partie sans mot ancré »** pour les groupes dont la partie commune n'a que des mots surveillés (`و مَا`, `و لَا`, `و ٱللَّه`…) : 935 groupes, 6 172 paires, 85 % de la vue « à vérifier » ? Une marque, pas un filtre. | pas de marque |
 | M-65 (1) | **La fiche de chaque partie commune** (page `parties_souple.html`) vous convient-elle ? En particulier : (a) du côté ouvert, la case lit le **seul mot voisin** (avant ou après la partie), comme les formules de M-53 ; le trou d'un cadre est lu **en entier** ; (b) les groupes d'une seule paire (6 422 sur 9 290 en segments souples) sont des **lignes d'un tableau** plutôt que des fiches à déplier ; (c) ce qui manque ou ce qui est de trop. | la fiche telle qu'elle est |
-| M-68 (5) | **Ce qui compte comme répétition** (votre « x qui se répète dans une équation » : 64:1 `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض`, 6:12 `قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض`, X = `مَا فِى`). Vous hésitez sur le mot isolé. Proposition : un **essai à trois variantes**, décrit et comparé au hasard, avant de choisir : (a) une suite d'au moins 2 mots ; (b) (a) plus un mot à racine seul ; (c) (b) plus un petit mot seul (jamais la واو). Pour chacune : combien de textes ont une variable, quelles structures reviennent, combien de paires deviennent « même structure ». D'accord pour l'essai ? | rien de calculé |
+| M-72 (1) | **La répétition comme structure : quelle variante ?** L'essai est fait (M-71, page `variables_souple.html`). Textes qui ont une unité répétée, contre le plus haut des 20 tirages au hasard (H1 : mots mélangés dans chaque texte ; H2 : entre les textes) : (a) suites de 2 mots ou plus, **340** textes (119 ; 75) ; (b) + mot seul à racine, **751** (666 ; 438) ; (c) + petit mot seul, **1 570** (1 584 ; 1 229) : (c) reste dans le hasard H1. Votre n° 11 (6:12 / 64:1) est vu dès (a) : `قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض` / `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض`, X = `مَا فِى`. Remarque : `ٱللَّه` revient dans 129 textes, contre 228 au hasard (moins qu'au hasard). Proposition : **(b)**. D'accord ? | rien de choisi ; la page reste un essai |
+| M-72 (2) | **Votre n° 30 (16:35 / 17:56)** n'est pas lu comme vous l'aviez vu : la plus longue suite répétée de 16:35 est `مِن دُونه مِن شَىْء` (X), absente telle quelle de 17:56, donc le `مِن دُونه` que les deux textes partagent n'est pas une variable. Proposition : chercher les variables **par paire** (d'abord les suites répétées qui sont aussi dans l'autre texte, puis les autres). D'accord ? | texte par texte |
 
 ## Reste à faire, dans l'ordre
 
-1. **Trancher** les sept questions ci-dessus.
-2. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie), puis l'essai de la répétition si vous l'acceptez.
+1. **Trancher** les huit questions ci-dessus.
+2. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie) ; la répétition selon vos réponses à M-72.
 3. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
 4. **Appliquer ces décisions dans le calcul** : les vues comme zones du tableau (et la place de chaque paire sur la carte, si M-59 (1) est adoptée), les familles de proche en proche sur la vue 1, la vue « à vérifier », les noms des lignes, la marque, les retouches de la fiche, **la vue « partage » d'un seul tenant (M-68 (1))**.
 5. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
@@ -30,6 +31,7 @@ Rien pour l'instant.
 7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement (aujourd'hui « un autre pronom », alors que seule la `ف` change).
 
 ## Fait
+- **M-71 fait (2026-12-05)** : l'essai de la répétition à trois variantes (page `variables_souple.html`, étage « Les suites fixes ») : chaque paire réécrite avec des variables (X, Y) pour ce qui se répète dans un texte, et la relation entre ses deux textes (même structure ; une fois d'un côté, répétée de l'autre ; absente de l'autre). (a) et (b) dépassent les deux contrôles au hasard ; (c) non. Questions M-72.
 - **M-70 fait (2026-12-04)** : la page `etat.html` (« État de l'étude », en tête de la navigation) : ce qui attend votre décision, la typologie en un tableau, les chiffres clés, vos validations, le registre des décisions, les ponts avec l'étude des racines et des صيغ, le tri des pages. Tri : 5 pages exploratoires rangées aux archives (`typologie_revue`, `typologie_contenus`, `portes_elargies`, `arbres_souple`, `lecture_arbres_souple`), 5 en attente d'une décision ; les résultats M-63 et M-67 entrent dans l'étage « Validations ».
 - **Tranché le 2026-12-04** : M-68 (3) (une seconde lecture de la forme, le couple de même racine marqué par sa racine) ; M-68 (4) (la sorte de la partie commune devient une colonne de la typologie ; les mots surveillés restent à la porte). Protocoles à écrire.
 - **Tranché le 2026-12-04** : M-68 (1) (« partage faible » fondu dans « formule partagée » : appliqué avec les vues, étape 4) ; M-68 (2) (la واو isolée ne compte pas dans le squelette : fait, 3 627 paires enrichies au lieu de 5 353 ; `و مَا … إِلَّا` reste à 103 textes contre 2 au hasard).

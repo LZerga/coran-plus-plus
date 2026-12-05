@@ -69,6 +69,7 @@ EN_ATTENTE = [
     ("vue_formule_partagee_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
     ("vue_partage_faible_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
     ("squelettes_souple.html", "M-66", "reste une page d'exploration (M-67, R2) ; sa sorte de mots entre dans la typologie (M-68 (4))"),
+    ("variables_souple.html", "M-71", "l'essai de la répétition : sa place dépend de la variante que vous choisirez (M-68 (5))"),
 ]
 
 FORMES = ["début commun x ▢", "fin commune ▢ y", "milieu ▢ x ▢", "cadre x ▢ y", "chaîne x ▢ y ▢ z", "croisée", "sans partie commune"]
