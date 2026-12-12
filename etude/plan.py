@@ -17,10 +17,8 @@ ETAGES = [
          ("vue_formule_partagee_souple.html", "Formule partagée", "les deux textes partagent un bloc d'au moins 3 mots", True),
          ("vue_partage_faible_souple.html", "Partage faible", "plus long bloc commun de moins de 3 mots", True),
          ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
-         ("typologie_souple.html", "Typologie", "les paires par forme, composition, trous et natures (M-58)", True),
-         ("typologie_tableau.html", "Tableau général", "la typologie en un tableau, sa lecture, les vues proposées (M-59)", False),
+         ("typologie_souple.html", "Typologie", "une seule page : lire une paire en trois questions, le tableau général, les formes avec leurs exemples, trous, natures (M-58, M-74)", True),
          ("typologie_degrade.html", "Le dégradé des vues", "la carte continue des paires, les vues tracées dessus, vos jugements placés dessus (M-62)", False),
-         ("typologie_exemples.html", "Typologie en exemples", "chaque forme et chaque composition avec des paires (M-58)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
     {"id": "suites", "nom": "Les suites fixes",
@@ -70,12 +68,14 @@ ETAGES = [
          ("paires_souple.html", "Ancien recensement", "les paires du lot 1, avant la porte (caduc)", True)]},
 ]
 
-RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) : (fichier, journal, objet, repris par)
+RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et par M-74 : (fichier, journal, objet, repris par)
     ("typologie_revue.html", "M-57", "revoir la typologie : la forme de ce que les paires partagent", "la typologie M-58"),
     ("typologie_contenus.html", "M-60", "forme et contenu : un groupe par partie commune identique", "les fiches des parties communes (M-64, M-65)"),
     ("portes_elargies.html", "M-45", "les portes par bases et par racines (essai)", "l'échelle des portes (M-46)"),
     ("arbres_souple.html", "M-39", "les arbres des suites qui partent d'un mot ou d'une formule", "M-49 et les prolongements des fiches (M-65)"),
     ("lecture_arbres_souple.html", "M-41", "trois arbres lus pas à pas", "M-49 et les prolongements des fiches (M-65)"),
+    ("typologie_tableau.html", "M-59", "le tableau général de la typologie, sa lecture, les vues proposées", "la page unique de la typologie (M-74)"),
+    ("typologie_exemples.html", "M-55", "la typologie en exemples", "la page unique de la typologie (M-74)"),
 ]
 
 ARCHIVES = [   # pages datées des premiers essais

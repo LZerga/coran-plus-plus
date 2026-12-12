@@ -174,15 +174,13 @@ def main() -> None:
         FO.table(fo[d]).to_csv(tables / f"formules_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"formules_{d}.html").write_text(PFO.page_formules(fo[d], d), encoding="utf-8")
         TY.table(typ[d], r).to_csv(tables / f"typologie_{d}.csv", index=False, encoding="utf-8-sig")
-        (SORTIES / f"typologie_{d}.html").write_text(PTY.page_typologie(r, typ[d]), encoding="utf-8")
+        PTY.ecrire(d)                                                            # M-74 : une seule page de la typologie
         CPA.ecrire(d, r, pa[d], res_pa[d])                                       # M-65 : les fiches des parties communes
         MO.table(mo[d], r).to_csv(tables / f"mots_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"mots_{d}.html").write_text(PMO.page_mots(r, mo[d]), encoding="utf-8")
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
     from . import calcul_ensembles as CEN
     journal["ensembles"] = CEN.calculer(units)                 # M-52 : second moteur, ensembles des صيغ
-    from . import typologie_exemples as TEX                    # M-55 : la typologie en exemples
-    journal["typologie_exemples"] = TEX.ecrire()
     from . import calcul_cases as CCA                          # M-53 : les cases et leurs ensembles
     journal["cases"] = CCA.calculer(units, rec["souple"], cxy["souple"], fo["souple"], por["souple"].surveilles)
     pages.ecrire_versets(units, SORTIES)                      # M-42 : les références s'ouvrent sur le verset

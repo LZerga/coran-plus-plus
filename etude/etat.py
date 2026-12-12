@@ -64,7 +64,6 @@ PONTS = [
 
 # tri des pages encore exploratoires (M-70) : (page, journal, ce qui décidera de sa place)
 EN_ATTENTE = [
-    ("typologie_tableau.html", "M-59", "deviendra l'entrée de la typologie quand les vues seront refaites (étape 4)"),
     ("typologie_degrade.html", "M-62", "la carte des paires : entre dans la typologie si M-59 (1) est adoptée, sinon archives"),
     ("vue_formule_partagee_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
     ("vue_partage_faible_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),

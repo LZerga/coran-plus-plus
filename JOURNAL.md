@@ -3199,3 +3199,28 @@ Proposition de Claude Code (à trancher) :
   (étapes 5 et 6 de A_TRANCHER).
 - À préciser : « les groupes » de la question (la page « Familles » s'appelle `groupes_souple.html` ; les groupes par
   partie commune de M-64 sont dans la typologie).
+
+### M-74 — Une seule page pour la typologie (2026-12-12, présentation, rien de recalculé)
+Demande de l'auteur : « dans l'entrée paires il y a "typologie", "tableau général" et "typologie en exemples" ; je me
+perds dans tout ça ; peux-tu fusionner les 3 entrées en une seule, bien détaillée et très claire ? »
+Protocole (fixé avant d'écrire) :
+- Une page `typologie_souple.html` (et `typologie_aya.html`), lue dans `tables/typologie_*.csv` : aucun chiffre nouveau,
+  seulement ceux des trois pages.
+- Ordre : (1) lire une paire en trois questions (forme, composition, trous et natures), avec un exemple ; (2) le tableau
+  général forme × composition, chaque case menant à sa fiche ; (3) les sept formes, chacune avec ses compositions
+  (nombre, trous et natures les plus fréquents, vos « oui », deux paires tirées au hasard, graine 20261201) ; (4) la
+  composition ; (5) les trous ; (6) les natures, chacune avec un exemple ; (7) la partie commune et les groupes (M-64) ;
+  (8) ce qui attend votre décision (les vues comme zones du tableau, M-59) ; (9) les mesures annexes (quantité, ancien
+  classement), repliées ; (10) les limites connues.
+- Vos « oui » par case : les mêmes réponses que l'ancien tableau (M-31, M-47, M-48 bis, M-50), pour ne rien changer aux
+  chiffres ; les avis déjà réglés (M-37, fait en M-61) sont retirés.
+- `typologie_tableau.html` et `typologie_exemples.html` vont aux archives (« repris par `typologie_souple.html` ») ; la
+  navigation n'a plus qu'une entrée « Typologie ».
+
+**Fait M-74** (2026-12-12 ; `python -m etude.pages_typologie` ; aussi refaite par le calcul entier et par
+`python -m etude.tableau` ; 2 tests nouveaux). Une seule entrée « Typologie » dans l'étage « Les paires ». La page a un
+sommaire et dix sections ; chaque case du tableau général ouvre sa fiche (nombre de paires, part au-dessus de la moitié,
+trous et natures les plus fréquents, vos « oui », deux paires tirées au hasard) ; les exemples des trous et des natures
+sont repliés (un clic pour les ouvrir). Aucun chiffre ne change : 29 443 paires, les mêmes cases et les mêmes « oui » que
+l'ancien tableau. `typologie_tableau.html` et `typologie_exemples.html` sont aux archives ; l'avis sur M-37 (fait en
+M-61) n'est pas repris.

@@ -1,96 +1,413 @@
-"""Page de la typologie des متشابهات (JOURNAL M-33 à M-36 ; M-58 : la typologie par la forme)."""
+"""La page de la typologie des متشابهات (JOURNAL M-58 ; M-74 : une seule page, qui réunit l'ancienne page « Typologie »,
+le « Tableau général » (M-59) et la « Typologie en exemples » (M-55)). Lue dans `tables/typologie_*.csv` : présentation
+seulement, aucun chiffre nouveau. (python -m etude.pages_typologie)"""
 
 from __future__ import annotations
 
+import collections
+import csv
+import random
+import statistics
+
 from . import formes as FM
+from . import tableau as TB
 from . import typologie as TY
+from .chemins import SORTIES
 from .pages import E, NOMS, barres, page
-from .recensement import Recensement
+from .pages_tableau import DEFINITIONS_VUES, NOMS_FORMES, SCHEMA
+from .typologie_exemples import GRAINE, SCHEMAS, marquer
+
+N_EX = 2                 # paires tirées au hasard par case
+CASE_MIN = 20            # une case a ses exemples à partir de 20 paires
+DEF_COMPOSITION = {
+    "formule": "son plus long bloc commun a 3 mots ou plus",
+    "جزء court": "son plus long bloc commun a 2 mots",
+    "mot": "ses blocs communs n'ont qu'un mot chacun"}
+DEF_TROUS = {
+    "vide d'un côté": "un texte a des mots là où l'autre n'a rien : un ajout ou un retrait",
+    "un mot pour un mot": "un mot d'un côté, un mot de l'autre : un remplacement",
+    "plusieurs mots": "plusieurs mots d'un côté ou des deux : un remplacement plus large",
+    "déplacement seulement": "les mêmes mots, dans un autre ordre"}
+DEF_GROUPES = {
+    "تشابه": "les deux mots se ressemblent : même base ou même racine",
+    "اختلاف": "les deux mots n'ont pas la même racine",
+    "ajout ou retrait": "un ou plusieurs mots d'un côté seulement",
+    "remplacement de plusieurs mots": "un mot contre plusieurs, ou plusieurs contre plusieurs",
+    "déplacement": "un mot ou un جزء change de place"}
 
 
-def chaleur(m: dict[str, dict[str, int]], cols: list[str], titre: str, noms_lignes=None) -> str:
+def _n(v) -> str:
+    return f"{v:,}".replace(",", "\u00a0")
+
+
+def _pc(v) -> str:
+    return "—" if v is None else f"{100 * v:.0f} %"
+
+
+def _ancre(f: str, c: str) -> str:
+    return f"c{FM.FORMES.index(f)}-{(list(FM.COMPOSITIONS) + ['—']).index(c)}"
+
+
+def lire(d: str) -> list[dict]:
+    csv.field_size_limit(10 ** 9)
+    with open(SORTIES / "tables" / f"typologie_{d}.csv", encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def natures(x: dict) -> list[str]:
+    return [n for n in x["natures"].split(" | ") if n]
+
+
+def trous(x: dict) -> list[str]:
+    return [s for s in FM.TROU_SORTES if s in x["trous"].split(" + ")]
+
+
+def jugements(rows: list[dict]) -> dict[tuple[str, str], dict]:
+    """Vos réponses par case (forme, composition) : les validations M-31, M-47, M-48 bis et M-50, comme l'ancien tableau."""
+    par = {}
+    for x in rows:
+        par[(x["texte_a"], x["texte_b"])] = par[(x["texte_b"], x["texte_a"])] = x
+    rs = collections.defaultdict(list)
+    for _, cle_p, rep_p in TB.VALIDATIONS:
+        if not (cle_p.exists() and rep_p.exists()):
+            continue
+        rep = {int(z["num"]): z["reponse"].strip() for z in TB._lire(rep_p)}
+        for c in TB._lire(cle_p):
+            x = par.get((c["texte_a"], c["texte_b"]))
+            if x:
+                rs[(x["forme"], x["composition"])].append(rep.get(int(c["num"]), ""))
+    out = {}
+    for k, v in rs.items():
+        oui, non, inc = v.count("oui"), v.count("non"), v.count("incertain")
+        out[k] = {"oui": oui, "non": non, "incertain": inc}
+    return out
+
+
+def _oui(j: dict | None) -> str:
+    if not j or not j["oui"] + j["non"]:
+        return ""
+    inc = f" · {j['incertain']} inc." if j["incertain"] else ""
+    return f"vos oui : {j['oui']}/{j['oui'] + j['non']}{inc}"
+
+
+def exemple(x: dict, avec_type: bool = True) -> str:
+    ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
+    pc = (f"partie commune : <bdi class='ar' style='font-size:15px'>{E(x['partie_commune'])}</bdi> · "
+          if x.get("partie_commune") else "")
+    ty = f"{E(x['type'])} · " if avec_type else ""
+    info = (f"{pc}{ty}trous : {E(x['trous'] or '—')} · natures : {E(x['natures'] or '—')} · "
+            f"{100 * float(x['quantite'] or 0):.0f} % de mots identiques")
+    return (f"<div class='ex'><div class='ar t'>{ta}</div><div class='refs'>{E(x['refs_a'])}</div>"
+            f"<div class='ar t'>{tb}</div><div class='refs'>{E(x['refs_b'])}</div><div class='small'>{info}</div></div>")
+
+
+def tirer(xs: list[dict], n: int, rng: random.Random) -> list[dict]:
+    xs = sorted(xs, key=lambda x: (x["texte_a"], x["texte_b"]))
+    return rng.sample(xs, min(n, len(xs)))
+
+
+def chaleur(m: dict[str, dict[str, int]], cols: list[str], titre: str, noms_lignes=None, noms_cols=None) -> str:
     """Tableau croisé ; chaque case teintée selon sa part dans la ligne."""
-    tete = "".join(f"<th>{E(c)}</th>" for c in cols)
+    tete = "".join(f"<th>{E((noms_cols or {}).get(c, c))}</th>" for c in cols)
     lignes = []
     for l, row in m.items():
         tot = sum(row.get(c, 0) for c in cols)
         if not tot:
             continue
         cases = "".join(
-            f"<td class='n' style='background:color-mix(in srgb, var(--s1) {min(85, 100 * v / tot):.0f}%, transparent)'>"
-            f"{v:,}</td>" if v else "<td class='n small'>·</td>" for v in (row.get(c, 0) for c in cols))
-        lignes.append(f"<tr><th>{E((noms_lignes or {}).get(l, l))}</th>{cases}<td class='n'><b>{tot:,}</b></td></tr>")
+            f"<td class='n' style='background:color-mix(in srgb,var(--s1) {min(85, 100 * v / tot):.0f}%,transparent)'>"
+            f"{_n(v)}</td>" if v else "<td class='n small'>·</td>" for v in (row.get(c, 0) for c in cols))
+        lignes.append(f"<tr><th>{E((noms_lignes or {}).get(l, l))}</th>{cases}<td class='n'><b>{_n(tot)}</b></td></tr>")
     return (f"<p class='small'><b>{E(titre)}</b> (la teinte suit la part de chaque case dans sa ligne)</p>"
             f"<div class='wrap'><table><tr><th></th>{tete}<th>total</th></tr>{''.join(lignes)}</table></div>")
 
 
-def _court(f: str) -> str:
-    return {"sans partie commune": "sans partie"}.get(f, f.split(" ")[0] if not f.startswith("fin") else "fin")
+def grille(cases: dict, jug: dict, total: int) -> str:
+    """Le tableau général : une ligne par forme, une colonne par composition ; chaque case mène à sa fiche."""
+    vmax = max(len(v) for v in cases.values())
+    tete = "".join(f"<th>{E(c)}</th>" for c in FM.COMPOSITIONS)
+    lignes = []
+    for f in FM.FORMES:
+        tot = sum(len(v) for (ff, _), v in cases.items() if ff == f)
+        tf = f"<th class='f'><a href='#forme{FM.FORMES.index(f)}'><span class='sch'>{E(SCHEMA[f])}</span><br>{E(NOMS_FORMES[f])}</a></th>"
+        if f == "sans partie commune":
+            jt = _oui(jug.get((f, "—")))
+            lignes.append(f"<tr>{tf}<td colspan='{len(FM.COMPOSITIONS)}' class='m'><a href='#{_ancre(f, '—')}'>{_n(tot)} "
+                          f"paires, aucune composition (trouvées par bases ou par racines)</a>{' · ' + jt if jt else ''}</td>"
+                          f"<td class='tot'>{_n(tot)}</td></tr>")
+            continue
+        tds = []
+        for c in FM.COMPOSITIONS:
+            xs = cases.get((f, c))
+            if not xs:
+                tds.append("<td class='vide'>·</td>")
+                continue
+            m = sum(float(x["quantite"]) >= .5 for x in xs) / len(xs)
+            jt = _oui(jug.get((f, c)))
+            fond = f"color-mix(in srgb,var(--s1) {8 + 60 * (len(xs) / vmax) ** .5:.0f}%,transparent)"
+            tds.append(f"<td style='background:{fond}'><a href='#{_ancre(f, c)}'><div class='n'>{_n(len(xs))}</div></a>"
+                       f"<div class='m'>≥ ½ : {_pc(m)}</div>{'<div class=j>' + jt + '</div>' if jt else ''}</td>")
+        lignes.append(f"<tr>{tf}{''.join(tds)}<td class='tot'>{_n(tot)}</td></tr>")
+    tot_c = "".join(f"<td class='tot'>{_n(sum(len(v) for (_, c2), v in cases.items() if c2 == c))}</td>"
+                    for c in FM.COMPOSITIONS)
+    return (f"<div class='wrap'><table class='grille'><tr><th>forme \\ composition</th>{tete}<th>total</th></tr>"
+            f"{''.join(lignes)}<tr><th>total</th>{tot_c}<td class='tot'>{_n(total)}</td></tr></table></div>")
 
 
-def page_typologie(r: Recensement, cl: list[TY.Classe]) -> str:
-    s = TY.resume(cl)
-    g1 = barres([_court(f) for f in FM.FORMES], [("paires", [s["formes"][f] for f in FM.FORMES], "var(--s1)")],
-                "Les paires de la porte, par forme")
-    xy = s["xy"]
-    ks = [k for k in ("mot … mot", "mot … جزء", "جزء … mot", "جزء … جزء") if k in xy]
-    g2 = barres(ks, [("cadres et chaînes", [xy[k] for k in ks], "var(--s3)")],
-                "Cadres et chaînes : x et y, mot ou جزء") if ks else ""
-    t_comp = chaleur(s["forme_composition"], list(FM.COMPOSITIONS), "Forme × composition (paires)")
-    t_trous = chaleur(s["forme_trous"], list(FM.TROU_SORTES),
-                      "Forme × sorte des trous (paires qui ont au moins un trou de chaque sorte)")
-    nat_formes = {n: {f: s["forme_natures"][f][n] for f in FM.FORMES} for n in FM.NATURES}
-    t_nat = chaleur(nat_formes, list(FM.FORMES), "Natures × formes (paires qui ont au moins un changement de chaque nature)")
-    groupes = "".join(f"<tr><td>{E(g)}</td><td>{E(n)}</td><td class='n'>{s['natures'][n]:,}</td></tr>"
-                      for g, ns in FM.GROUPES_NATURES for n in ns)
-    t_q = chaleur(s["forme_quantite"], list(FM.BANDES), "Forme × part des mots identiques (une mesure, plus une frontière)")
-    t_anc = chaleur(s["ancien_forme"], list(FM.FORMES), "Ancien type × forme (paires)", TY.NOMS_TYPES)
-    suf = r.decoupage
-    pa = s["parties"]
-    gp = "".join(f"<tr><td class='small'><a href='parties_{suf}.html#{E(g)}'>{E(g)}</a></td><td class='small'>{E(f)}</td>"
-                 f"<td class='ar' style='font-size:16px'>{E(c)}</td><td class='n'>{t:,}</td><td class='n'>{n:,}</td></tr>"
-                 for g, n, t, f, c in pa["plus_grands"])
-    parties = f"""
-<h2>La partie commune de chaque paire (M-64)</h2>
-<p>Décision de l'auteur (M-60 (1), 2026-12-01) : chaque paire est rangée sous sa <b>partie commune</b>, après sa forme et
-sa composition (la ligne et la colonne du tableau général). La partie commune : les blocs communs mot pour mot, tels
-qu'écrits, séparés par « … ». Les paires de même forme et de même partie commune forment un <b>groupe</b>, sans proche en
-proche : {pa['groupes']:,} groupes pour {pa['paires_avec_partie']:,} paires ; {pa['groupes_de_2_paires_ou_plus']:,} groupes
-ont au moins 2 paires et en rassemblent {pa['paires_dans_un_groupe_de_2_paires_ou_plus']:,} ; le plus grand a
-{pa['plus_grand_groupe_textes']:,} textes. Chaque groupe a sa fiche : <a href='parties_{suf}.html'>les parties
-communes</a> (M-65).</p>
+def fiche_case(f: str, c: str, xs: list[dict], jug: dict, rng: random.Random) -> str:
+    tr = collections.Counter(x["trous"] or "—" for x in xs).most_common(3)
+    na = collections.Counter(n for x in xs for n in set(natures(x))).most_common(4)
+    m = sum(float(x["quantite"]) >= .5 for x in xs) / len(xs)
+    med = statistics.median(float(x["quantite"]) for x in xs)
+    jt = _oui(jug.get((f, c)))
+    ex = "".join(exemple(x, avec_type=False) for x in tirer(xs, N_EX, rng)) if len(xs) >= CASE_MIN else \
+        "<p class='small'>Moins de 20 paires : pas d'exemple tiré.</p>"
+    nom = "aucune composition" if c == "—" else c
+    return (f"<details class='fiche' id='{_ancre(f, c)}'><summary><span class='sch'>{E(SCHEMA[f])}</span> · <b>{E(nom)}</b> <span class='small'>— {_n(len(xs))} paires ; "
+            f"au moins la moitié de mots identiques : {_pc(m)} (médiane {100 * med:.0f} %){' ; ' + jt if jt else ''}"
+            f"</span></summary><div class='corps'><p class='small'>Trous les plus fréquents : "
+            f"{' ; '.join(f'<bdi>{E(t)}</bdi> {_n(n)}' for t, n in tr)}<br>Natures les plus fréquentes : "
+            f"{' ; '.join(f'<bdi>{E(t)}</bdi> {_n(n)}' for t, n in na) or '—'}</p>{ex}</div></details>")
+
+
+def lecture(x: dict) -> str:
+    if not x:
+        return ""
+    return f"""
+{exemple(x, avec_type=False)}
+<ol class='lect'>
+<li><b>La forme : où est la partie commune ?</b> Les deux textes ont le même début, la suite change : forme
+<span class='sch'>x ▢</span>, « {E(NOMS_FORMES[x['forme']])} ». C'est la <b>ligne</b> du tableau général.</li>
+<li><b>La composition : de quoi est-elle faite ?</b> {E(x['composition'])} : une seule partie commune (continue), de 3 mots
+ou plus (formule). C'est la <b>colonne</b>. Le <b>type</b> de la paire est la case : « {E(x['type'])} ».</li>
+<li><b>Les trous et leurs natures : que se passe-t-il là où les textes diffèrent ?</b> Trous : {E(x['trous'] or '—')} ;
+natures : {E(x['natures'] or '—')}.</li></ol>
+<p>Une paire s'écrit donc en une ligne : <b>forme · composition | trous et natures</b>. La part des mots identiques
+({100 * float(x['quantite']):.0f} % ici) n'est qu'une mesure, rangée à part (§ 9).</p>"""
+
+
+def section_vues(o: dict | None) -> str:
+    if not o:
+        return "<p>Cette section n'est faite qu'en segments souples.</p>"
+    v = o["vues"]
+    lignes = "".join(
+        f"<tr><th>{E(k)}</th><td>{E(DEFINITIONS_VUES[k])}</td><td class='n'>{_n(v[k]['paires'])}</td>"
+        f"<td class='n'>{v[k]['jugements']['oui']}/{v[k]['jugements']['oui'] + v[k]['jugements']['non']}"
+        f" ({_pc(v[k]['jugements']['part_oui'])})</td><td class='n'>{v[k]['jugements']['incertain']}</td></tr>"
+        for k in TB.VUES)
+    fam = o["familles"]
+    return f"""
+<div class='avis'>
+<p>La typologie dit la <b>forme</b> d'une paire. Une <b>vue</b> dit la <b>relation</b> entre ses deux textes : un même
+texte qui varie, un passage partagé par des textes différents, un partage faible. Proposition M-59 : des vues définies
+dans les termes du tableau (part des mots identiques et composition), et dans chaque vue les paires rangées par forme.
+Les quatre vues retrouvent presque les anciennes lettres (vue 1 ≈ A, vue 2 ≈ B, vue 3 ≈ C et D) : les anciennes lettres
+étaient des vues, pas des types.</p>
+<div class='wrap'><table><tr><th>vue proposée</th><th>définition</th><th>paires</th><th>vos oui</th><th>incertains</th></tr>{lignes}</table></div>
+<p>Les familles de proche en proche (A relié à B, B à C : A, B, C ensemble) ne se construisent que sur la vue 1 : sur
+toutes les paires continues, elles feraient une seule famille de {_n(fam['toutes les paires continues']['plus_grande'])}
+textes. La carte continue des paires, où les vues sont tracées : <a href='typologie_degrade.html'>le dégradé des
+vues</a> (M-62).</p>
+<p><b>Questions ouvertes</b> (dans <code>A_TRANCHER.md</code>) : M-59 (1) les vues et la moitié ; M-59 (2) les familles
+sur la vue 1 ; M-59 (3) la zone incertaine (une ouverture ou une clôture courte, le reste autre) ; M-59 (5) les noms
+des lignes (« le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu »,
+« l'ordre change »).</p></div>"""
+
+
+def section_parties(rows: list[dict], d: str) -> str:
+    g = {}
+    for x in rows:
+        if x["groupe"]:
+            g[x["groupe"]] = (int(x["groupe_paires"] or 0), int(x["groupe_textes"] or 0), x["forme"], x["partie_commune"])
+    avec = sum(bool(x["groupe"]) for x in rows)
+    g2 = [v for v in g.values() if v[0] >= 2]
+    gp = "".join(f"<tr><td class='small'><a href='parties_{d}.html#{E(k)}'>{E(k)}</a></td><td class='small'>{E(f)}</td>"
+                 f"<td class='ar' style='font-size:16px'>{E(c)}</td><td class='n'>{_n(t)}</td><td class='n'>{_n(n)}</td></tr>"
+                 for k, (n, t, f, c) in sorted(g.items())[:15])
+    return f"""
+<p>Chaque paire est rangée sous sa <b>partie commune</b> (M-60 (1), M-64) : ses blocs communs mot pour mot, tels
+qu'écrits, séparés par « … ». Les paires de même forme et de même partie commune forment un <b>groupe</b> (sans proche
+en proche) : {_n(len(g))} groupes pour {_n(avec)} paires ; {_n(len(g2))} groupes ont au moins 2 paires et en rassemblent
+{_n(sum(v[0] for v in g2))} ; le plus grand a {_n(max((v[1] for v in g.values()), default=0))} textes. Chaque groupe a
+sa fiche : <a href='parties_{d}.html'>les parties communes</a> (M-65).</p>
+<details><summary class='small'>Les 15 premiers groupes</summary>
 <div class='wrap'><table><tr><th>groupe</th><th>forme</th><th>partie commune</th><th>textes</th><th>paires</th></tr>{gp}</table></div>
-<p class='small'>Colonnes de la table : <code>partie_commune</code>, <code>groupe</code>, <code>groupe_paires</code>,
-<code>groupe_textes</code>.</p>"""
+</details>"""
+
+
+CSS = """<style>
+.grille td,.grille th{text-align:center;vertical-align:middle;padding:6px 8px;border:1px solid var(--line)}
+.grille .n{font-size:17px;font-weight:700}.grille .m,.grille .j{font-size:11.5px;color:var(--ink2)}.grille .j{color:var(--s3)}
+.grille .vide{color:var(--line)}.grille th.f{text-align:left;white-space:nowrap}.grille .tot{font-weight:700}
+.grille a{color:inherit;text-decoration:none}.grille td a:hover .n{text-decoration:underline}
+.sch{font-family:monospace;font-size:15px}.ex{border-left:3px solid var(--s1);padding:4px 10px;margin:8px 0}
+.ex .t{font-size:19px;line-height:1.9}mark{background:var(--soft);color:var(--s2);font-weight:600;padding:0 2px;border-radius:3px}
+.fiche{border-bottom:1px solid var(--line);padding:4px 0}.fiche summary{cursor:pointer}.fiche .corps{padding:2px 0 8px 18px}
+.forme{border-top:1px solid var(--line);margin-top:18px}.lect li{margin:6px 0}
+.avis{border:1px solid var(--line);border-radius:8px;padding:4px 16px 10px;background:var(--soft);margin:14px 0}
+.sommaire{border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin:12px 0}.sommaire ol{margin:4px 0;columns:2}
+td.n{white-space:nowrap}dl.defs dt{font-weight:700;margin-top:6px}dl.defs dd{margin:0 0 0 18px}
+</style>
+<script>
+// une case du tableau mène à sa fiche : la fiche s'ouvre
+function ouvrir(){var e=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView();}}
+addEventListener('hashchange',ouvrir);addEventListener('DOMContentLoaded',ouvrir);
+</script>"""
+
+
+def page_typologie_unique(rows: list[dict], d: str, o: dict | None = None) -> str:
+    rng = random.Random(GRAINE)
+    jug = jugements(rows)
+    cases = collections.defaultdict(list)
+    for x in rows:
+        cases[(x["forme"], x["composition"] if x["forme"] != "sans partie commune" else "—")].append(x)
+    par_forme = collections.Counter(x["forme"] for x in rows)
+
+    # 1. lecture d'une paire
+    xs0 = cases.get(("début commun x ▢", "continue · formule"), [])
+    x0 = tirer(xs0, 1, random.Random(GRAINE))[0] if xs0 else None
+
+    # 3. les formes
+    g_formes = barres([SCHEMA[f] for f in FM.FORMES], [("paires", [par_forme[f] for f in FM.FORMES], "var(--s1)")],
+                      "Les paires par forme", fmt=lambda v: _n(round(v)))
+    formes = []
+    for i, f in enumerate(FM.FORMES):
+        comps = [c for c in list(FM.COMPOSITIONS) + ["—"] if cases.get((f, c))]
+        fiches = "".join(fiche_case(f, c, cases[(f, c)], jug, rng) for c in comps)
+        formes.append(f"<section class='forme' id='forme{i}'><h3><span class='sch'>{E(SCHEMA[f])}</span> "
+                      f"{E(NOMS_FORMES[f])} <span class='small'>({E(f)}) — {_n(par_forme[f])} paires</span></h3>"
+                      f"<p>{E(SCHEMAS[f])}. Ses compositions (cliquez pour ouvrir) :</p>{fiches}</section>")
+
+    # 4. composition
+    xy = collections.Counter(x["xy"] for x in rows if x["xy"])
+    ks = [k for k in ("mot … mot", "mot … جزء", "جزء … mot", "جزء … جزء") if k in xy]
+    g_xy = barres(ks, [("cadres et chaînes", [xy[k] for k in ks], "var(--s3)")],
+                  "Cadres et chaînes : le bord x et le bord y, mot ou جزء", fmt=lambda v: _n(round(v))) if ks else ""
+    tot_c = {c: sum(len(v) for (_, c2), v in cases.items() if c2 == c) for c in FM.COMPOSITIONS}
+    g_comp = barres([c.replace("continue", "cont.").replace("discontinue", "disc.") for c in FM.COMPOSITIONS],
+                    [("paires", [tot_c[c] for c in FM.COMPOSITIONS], "var(--s1)")], "Les paires par composition",
+                    fmt=lambda v: _n(round(v)))
+
+    # 5. trous
+    ft = {f: collections.Counter() for f in FM.FORMES}
+    for x in rows:
+        ft[x["forme"]].update(trous(x))
+    t_trous = chaleur({f: dict(ft[f]) for f in FM.FORMES}, list(FM.TROU_SORTES),
+                      "Forme × sorte des trous (paires qui ont au moins un trou de chaque sorte)", NOMS_FORMES)
+    ex_trous = ""
+    for s_ in FM.TROU_SORTES:
+        xs = [x for x in rows if x["trous"] == s_]
+        if xs:
+            ex_trous += (f"<details class='fiche'><summary><b>{E(s_)}</b> <span class='small'>— {_n(len(xs))} paires dont "
+                         f"tous les trous sont de cette sorte</span></summary><div class='corps'>"
+                         f"{''.join(exemple(x) for x in tirer(xs, 1, rng))}</div></details>")
+
+    # 6. natures
+    nat = collections.Counter(n for x in rows for n in set(natures(x)))
+    fn = {n: {f: 0 for f in FM.FORMES} for n in FM.NATURES}
+    for x in rows:
+        for n in set(natures(x)):
+            if n in fn:
+                fn[n][x["forme"]] += 1
+    blocs = ""
+    for g, ns in FM.GROUPES_NATURES:
+        items = ""
+        for n in ns:
+            xs = [x for x in rows if x["natures"] == n]
+            ex = "".join(exemple(x) for x in tirer(xs, 1, rng)) if xs else "<p class='small'>Aucune paire n'a ce seul changement.</p>"
+            items += (f"<details class='fiche'><summary><bdi>{E(n)}</bdi> <span class='small'>— {_n(nat[n])} paires "
+                      f"({_n(len(xs))} n'ont que ce changement)</span></summary><div class='corps'>{ex}</div></details>")
+        blocs += f"<h3>{E(g)} <span class='small'>— {E(DEF_GROUPES[g])}</span></h3>{items}"
+    t_nat = chaleur(fn, list(FM.FORMES), "Natures × formes (paires qui ont au moins un changement de chaque nature)",
+                    noms_cols={f: SCHEMA[f] for f in FM.FORMES})
+
+    # 9. mesures annexes
+    fq = {f: collections.Counter() for f in FM.FORMES}
+    for x in rows:
+        fq[x["forme"]][FM.bande(float(x["quantite"]))] += 1
+    t_q = chaleur({f: dict(fq[f]) for f in FM.FORMES}, list(FM.BANDES), "Forme × part des mots identiques", NOMS_FORMES)
+    af = {t: collections.Counter() for t in TY.TYPES}
+    for x in rows:
+        if x["type_ancien"] in af:
+            af[x["type_ancien"]][x["forme"]] += 1
+    t_anc = chaleur({t: dict(af[t]) for t in TY.TYPES}, list(FM.FORMES), "Ancien type × forme (paires)", TY.NOMS_TYPES,
+                    {f: SCHEMA[f] for f in FM.FORMES})
+
+    def_formes = "".join(f"<dt><span class='sch'>{E(SCHEMA[f])}</span> {E(NOMS_FORMES[f])}</dt><dd>{E(SCHEMAS[f])}.</dd>"
+                         for f in FM.FORMES)
+    def_comp = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}.</dd>" for k, v in DEF_COMPOSITION.items())
+    def_trous = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}.</dd>" for k, v in DEF_TROUS.items())
     corps = f"""
-<h1>Typologie des متشابهات — {NOMS[suf]}</h1>
-<p><b>M-58, décision de l'auteur (2026-11-30)</b> : la typologie se lit par la <b>forme</b> de ce que les deux textes
-partagent, et non plus par le seuil de la moitié des mots (revue M-57). Chaque paire est réalignée ; ses mots identiques
-alignés forment des <b>parties communes</b> (un petit mot surveillé isolé n'en est une que s'il tient un bord). Trois axes :</p>
-<ol><li><b>La forme</b> : où est la partie commune. Cadre « x ▢ y » (les deux bords communs, un trou), chaîne « x ▢ y ▢ z »
-(plusieurs trous), début commun « x ▢ » (la clôture change), fin commune « ▢ y » (l'ouverture change), milieu « ▢ x ▢ »,
-croisée (l'ordre change), sans partie commune.</li>
-<li><b>La composition</b> : continue (une seule partie commune) ou discontinue (plusieurs) ; son plus long bloc : un mot, un
-جزء court (2 mots) ou une formule (3 mots ou plus). Pour un cadre ou une chaîne : x et y, chacun mot ou جزء.</li>
-<li><b>Chaque trou</b>, lu des deux côtés : vide d'un côté (ajout ou retrait), un mot pour un mot, plusieurs mots ; et la
-<b>nature</b> de chaque changement, en cinq groupes (تشابه, اختلاف, ajout ou retrait, remplacement de plusieurs mots,
-déplacement).</li></ol>
-<p>Le <b>type</b> d'une paire s'écrit forme · composition (par exemple « fin commune ▢ y · continue · formule »). La part des
-mots identiques n'est plus qu'une mesure. L'ancien type (A1 à A6, B, C, D) reste dans la table (colonne
-<code>type_ancien</code>). {s['paires']:,} paires.</p>
-{g1}
-<h2>La composition</h2>{t_comp}{g2}
-<h2>Les trous</h2>{t_trous}
-<h2>Les natures</h2>
-<div class='wrap'><table><tr><th>groupe</th><th>nature</th><th>paires</th></tr>{groupes}</table></div>
+{CSS}
+<h1>La typologie des متشابهات — {NOMS[d]}</h1>
+<p>Toute paire de متشابهات (deux textes presque identiques) est décrite par <b>trois questions</b>, du plus large au plus
+fin : <b>où</b> est ce que les deux textes ont en commun (la forme), <b>de quoi</b> c'est fait (la composition), et
+<b>ce qui change</b> ailleurs (les trous et leurs natures). Décision de l'auteur M-58 (2026-11-30). {_n(len(rows))}
+paires. Cette page réunit les trois anciennes entrées « Typologie », « Tableau général » et « Typologie en exemples »
+(M-74).</p>
+<div class='sommaire'><b>Sommaire</b><ol>
+<li><a href='#lire'>Lire une paire en trois questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
+<li><a href='#formes'>Les sept formes, avec des exemples</a></li><li><a href='#composition'>La composition</a></li>
+<li><a href='#trous'>Les trous</a></li><li><a href='#natures'>Les natures</a></li>
+<li><a href='#parties'>La partie commune et les groupes</a></li><li><a href='#vues'>Ce qui attend votre décision</a></li>
+<li><a href='#mesures'>Mesures annexes</a></li><li><a href='#limites'>Limites connues</a></li></ol></div>
+
+<h2 id='lire'>1. Lire une paire en trois questions</h2>
+<p>Les mots qui changent sont surlignés ; les références ouvrent le verset. Exemple tiré au hasard dans la plus grande
+case :</p>
+{lecture(x0)}
+
+<h2 id='tableau'>2. Le tableau général</h2>
+<p>Chaque paire est une case : sa <b>ligne</b> est sa forme, sa <b>colonne</b> sa composition. Dans chaque case : le
+nombre de paires (cliquez pour ouvrir la fiche de la case et ses exemples), « ≥ ½ » la part des paires dont la partie
+commune fait au moins la moitié du plus long texte, et vos réponses à l'aveugle dans cette case (vos « oui » sur vos
+réponses tranchées, validations M-31 à M-50).</p>
+{grille(cases, jug, len(rows))}
+
+<h2 id='formes'>3. Les sept formes, avec des exemples</h2>
+<p>La forme dit <b>où</b> se trouve la partie commune. « x », « y », « z » : des parties communes ; « ▢ » : un trou (là où
+les deux textes diffèrent). Un petit mot isolé (<bdi class='ar'>و</bdi>, <bdi class='ar'>مَا</bdi>…) ne compte comme
+partie commune que s'il tient un bord.</p>
+<dl class='defs'>{def_formes}</dl>
+{g_formes}
+<p>Chaque forme ci-dessous, avec ses compositions. Dans chaque composition : ses trous et natures les plus fréquents, vos
+« oui », et {N_EX} paires tirées au hasard (graine {GRAINE}).</p>
+{''.join(formes)}
+
+<h2 id='composition'>4. La composition</h2>
+<p>La composition dit <b>de quoi</b> est faite la partie commune. Deux choses : <b>continue</b> (une seule partie
+commune, d'un seul tenant) ou <b>discontinue</b> (plusieurs morceaux) ; et la taille de son plus long bloc :</p>
+<dl class='defs'>{def_comp}</dl>
+{g_comp}
+<p>Pour un cadre ou une chaîne, chaque bord (x et y) est un mot ou un جزء :</p>
+{g_xy}
+
+<h2 id='trous'>5. Les trous</h2>
+<p>Un trou est un endroit où les deux textes diffèrent ; il est lu des deux côtés à la fois :</p>
+<dl class='defs'>{def_trous}</dl>
+{t_trous}
+<p class='small'>Un exemple de chaque sorte (cliquez) :</p>
+{ex_trous}
+
+<h2 id='natures'>6. Les natures</h2>
+<p>La nature dit <b>ce qui change</b> dans un trou, mot par mot, avec les seules notions du document (forme, base,
+racine). Cinq groupes, quatorze natures. Sous chaque nature, une paire qui n'a que ce changement (cliquez).</p>
+{blocs}
 {t_nat}
-{parties}
-<h2>La quantité, comme mesure</h2>{t_q}
-<h2>D'où viennent les formes : l'ancien classement</h2>{t_anc}
-<p>Exemples de chaque forme et de chaque composition : <a href='typologie_exemples.html'>la typologie en exemples</a>
-(segments souples). Vos jugements à l'aveugle relus par forme et par composition : <a href='typologie_revue.html'>revoir la
-typologie</a> (M-57).</p>
-<h2>Limites connues</h2>
+
+<h2 id='parties'>7. La partie commune et les groupes</h2>
+{section_parties(rows, d)}
+
+<h2 id='vues'>8. Ce qui attend votre décision : les vues</h2>
+{section_vues(o)}
+
+<h2 id='mesures'>9. Mesures annexes</h2>
+<details><summary>La part des mots identiques (une mesure, plus une frontière entre types)</summary>{t_q}</details>
+<details><summary>D'où viennent les formes : l'ancien classement (A1 à A6, B, C, D ; colonne <code>type_ancien</code>)</summary>
+{t_anc}</details>
+
+<h2 id='limites'>10. Limites connues</h2>
 <ul>
 <li>Pour une paire croisée, les trous ne se lisent pas : ses natures viennent des opérations du comparateur, qui compte un
 remplacement de plusieurs mots en ajouts et retraits.</li>
@@ -98,11 +415,17 @@ remplacement de plusieurs mots en ajouts et retraits.</li>
 « autre racine » ou « deux mots sans racine ».</li>
 <li>La base coupe parfois une même صيغة en deux (ة / ت devant un pronom ; <bdi class='ar'>لِلَّه</bdi>, M-52) : ces cas
 comptent comme « autre صيغة ».</li>
-<li>La vue « variation » de la porte 3 garde son critère par anciens sous-types (A4, A5 ; M-50) ; la typologie des mots
-(M-37) reste sur l'ancien classement.</li>
+<li>La vue « variation » de la porte 3 garde son critère par anciens sous-types (A4, A5 ; M-50).</li>
 </ul>
-<p class='small'>Toutes les paires, leur type et leur ancien type sont dans <code>tables/typologie_{suf}.csv</code>.</p>"""
-    return page(f"Typologie — {NOMS[suf]}", corps)
+<p class='small'>Toutes les paires, leur type, leur partie commune et leur ancien type : <code>tables/typologie_{d}.csv</code>.
+Description, pas d'interprétation.</p>"""
+    return page(f"Typologie — {NOMS[d]}", corps)
+
+
+def ecrire(d: str, sorties=SORTIES) -> None:
+    rows = lire(d)
+    o = TB.calculer()[0] if d == "souple" else None
+    (sorties / f"typologie_{d}.html").write_text(page_typologie_unique(rows, d, o), encoding="utf-8")
 
 
 def section_accueil(res: dict) -> str:
@@ -111,3 +434,18 @@ def section_accueil(res: dict) -> str:
     return f"""
 <h2>Typologie des متشابهات, par la forme (M-58)</h2>
 <div class='wrap'><table><tr><th>découpage</th>{''.join(f'<th>{E(f)}</th>' for f in FM.FORMES)}<th></th></tr>{rows}</table></div>"""
+
+
+def main() -> None:
+    import sys
+    from . import pages
+    sys.stdout.reconfigure(encoding="utf-8")
+    for d in ("souple", "aya"):
+        if (SORTIES / "tables" / f"typologie_{d}.csv").exists():
+            ecrire(d)
+            print(f"typologie_{d}.html")
+    pages.refaire_nav(SORTIES)
+
+
+if __name__ == "__main__":
+    main()

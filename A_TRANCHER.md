@@ -1,7 +1,7 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-05.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-12.
 
 ## À faire de votre côté
 
@@ -31,6 +31,7 @@ Rien pour l'instant.
 7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement (aujourd'hui « un autre pronom », alors que seule la `ف` change).
 
 ## Fait
+- **M-74 fait (2026-12-12)** : une seule page pour la typologie (`typologie_souple.html`) au lieu de trois (« Typologie », « Tableau général », « Typologie en exemples »). Lire une paire en trois questions, le tableau général (chaque case ouvre sa fiche et ses exemples), les sept formes, la composition, les trous, les natures, ce qui attend votre décision. Les deux anciennes pages sont aux archives.
 - **M-71 fait (2026-12-05)** : l'essai de la répétition à trois variantes (page `variables_souple.html`, étage « Les suites fixes ») : chaque paire réécrite avec des variables (X, Y) pour ce qui se répète dans un texte, et la relation entre ses deux textes (même structure ; une fois d'un côté, répétée de l'autre ; absente de l'autre). (a) et (b) dépassent les deux contrôles au hasard ; (c) non. Questions M-72.
 - **M-70 fait (2026-12-04)** : la page `etat.html` (« État de l'étude », en tête de la navigation) : ce qui attend votre décision, la typologie en un tableau, les chiffres clés, vos validations, le registre des décisions, les ponts avec l'étude des racines et des صيغ, le tri des pages. Tri : 5 pages exploratoires rangées aux archives (`typologie_revue`, `typologie_contenus`, `portes_elargies`, `arbres_souple`, `lecture_arbres_souple`), 5 en attente d'une décision ; les résultats M-63 et M-67 entrent dans l'étage « Validations ».
 - **Tranché le 2026-12-04** : M-68 (3) (une seconde lecture de la forme, le couple de même racine marqué par sa racine) ; M-68 (4) (la sorte de la partie commune devient une colonne de la typologie ; les mots surveillés restent à la porte). Protocoles à écrire.

@@ -165,7 +165,8 @@ def calculer() -> tuple[dict, dict]:
         for n in filter(None, x["natures"].split(" | ")):
             if n in COUPLES:
                 couples[x["forme"]] += 1
-    j = json.loads((SORTIES / "journal_calcul.json").read_text(encoding="utf-8"))
+    jf = SORTIES / "journal_calcul.json"
+    j = json.loads(jf.read_text(encoding="utf-8")) if jf.exists() else {}
     out["m37"] = {"couples_dans_les_trous": sum(couples.values()), "par_forme": dict(couples),
                   "remplacements_m37_aujourdhui": j.get("mots", {}).get("souple", {}).get("remplacements")}
     return out, exemples
@@ -176,13 +177,9 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     out, ex = calculer()
     (SORTIES / "tables" / "tableau.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    try:
-        from . import pages_tableau as PTB
-        (SORTIES / "typologie_tableau.html").write_text(PTB.page_tableau(out, ex), encoding="utf-8")
-        from . import pages
-        pages.refaire_nav(SORTIES)
-    except ImportError:
-        pass
+    from . import pages, pages_typologie as PTY          # M-74 : le tableau est dans la page de la typologie
+    PTY.ecrire("souple")
+    pages.refaire_nav(SORTIES)
     print(json.dumps({k: out[k] for k in ("familles", "a_verifier", "m37")}, ensure_ascii=False, indent=1))
 
 
