@@ -3373,3 +3373,39 @@ qu'après votre avis.
   les 8 premiers). Question M-78 dans `A_TRANCHER.md`.
 - `A_TRANCHER.md` ne garde que trois questions : M-59 (2) (avec la réponse à votre question), M-72 (2) (réexpliquée
   avec votre n° 30), M-78.
+
+**Décisions de l'auteur** (2026-12-12) : « oui pour 2 et 9 ».
+- **M-59 (2) tranchée** : les familles de proche en proche se construisent sur la vue 1 seulement ; les autres paires
+  ont leur chemin, les parties communes. Appliqué à l'étape 4, avec les vues.
+- **M-72 (2) tranchée** : les variables se cherchent par paire.
+
+### M-79 — La répétition lue par paire (M-72 (2)) : protocole (2026-12-12, fixé avant le calcul)
+1. Pour chaque paire, variante (c) (M-72 (1)) : **premier temps**, les unités qui se répètent dans un texte (au moins
+   deux fois) **et** se trouvent dans l'autre (au moins une fois), les plus longues d'abord, à longueur égale la plus
+   fréquente dans les deux textes puis la première dans le texte A ; chaque unité prend ses places dans les deux textes.
+   **Second temps** : dans les places restantes, les unités qui ne se répètent que dans un texte, comme en M-71.
+2. Le reste ne change pas : lettres X, Y… dans l'ordre d'apparition, relations (même structure ; une fois / répétée ;
+   pas autant ; absente de l'autre), contrôles au hasard des textes (ils portent sur les textes seuls, pas sur les
+   paires : inchangés).
+3. On compare avec la lecture texte par texte : paires par relation, motifs, n° 11 et n° 30 de M-67, vos jugements par
+   relation. La page `variables_souple.html` montre la lecture par paire ; la table garde les deux lectures.
+
+**Résultats M-79** (2026-12-13 ; `python -m etude.variables` ; page `variables_souple.html`, nouvelle section « La
+lecture par paire » avec un graphique ; la table `variables_paires_souple.csv` garde les deux lectures, colonnes `_c`
+(par paire) et `_c_texte` ; 2 tests nouveaux). Variante (c), 29 443 paires :
+- **par paire / texte par texte** : « une fois / répétée » **9 000** / 8 094 ; « absente de l'autre » 4 083 / 5 056 ;
+  « pas autant » 207 / 141 ; « même structure » 776 / 775 ; sans unité 15 377 dans les deux. La lecture par paire change
+  l'écriture de 2 131 paires et la relation de 1 011 : surtout des unités « absentes de l'autre » qui deviennent « une
+  fois / répétée », comme votre n° 30.
+- **n° 30** (16:35 / 17:56) : `… X Y نَحْن Z ءَابَاؤنَا Z حَرَّمْنَا X Y` / `قُل ٱدْعُوا ٱلَّذِين زَعَمْتُم X فَلَا يَمْلِكُون …
+  Z تَحْوِيلا`, X = `مِن دُونه`, Y = `مِن شَىْء`, Z = `و لَا` : X une fois d'un côté, répétée de l'autre. **n° 11** ne
+  change pas.
+- **Vos jugements** (par paire ; oui / non / incertain) : « une fois / répétée » 53 / 19 / 19 ; « absente de l'autre »
+  21 / 6 / 4 ; « même structure » 13 / 1 / 7 ; sans unité 235 / 14 / 49. Description.
+- **Écart et correction** : à longueur égale, l'ordre de placement des unités dépendait de l'ordre d'un ensemble Python,
+  qui change d'un lancement à l'autre ; corrigé (ordre d'apparition dans les textes), vérifié par deux lancements aux
+  graines de hachage différentes : résultats identiques. Effet sur les chiffres de M-71 (texte par texte, (c)) : « une
+  fois / répétée » 8 076 → 8 094, « absente de l'autre » 5 074 → 5 056 ; les comptes de textes et le hasard ne changent
+  pas.
+- Suite : la répétition devient la quatrième question de la typologie (M-75 (1)), avec la variante (c) lue par paire ;
+  protocole à écrire.

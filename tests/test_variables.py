@@ -60,3 +60,24 @@ def test_relations_et_classe():
     assert e.classe == "même structure" and e.motif == "X X / X X"
     e = V.ecrire_paire(["a"], [True], ["b"], [True], "c")
     assert e.classe == "sans unité" and e.legende == ""
+
+
+def test_lecture_par_paire_n30():
+    """M-72 (2), M-79 : ce qui se répète et se trouve dans l'autre texte passe d'abord (votre n° 30, 16:35 / 17:56)."""
+    A = ("و قَال ٱلَّذِين أَشْرَكُوا لَو شَاء ٱللَّه مَا عَبَدْنَا مِن دُونه مِن شَىْء نَحْن و لَا ءَابَاؤنَا و لَا حَرَّمْنَا "
+         "مِن دُونه مِن شَىْء").split()
+    B = "قُل ٱدْعُوا ٱلَّذِين زَعَمْتُم مِن دُونه فَلَا يَمْلِكُون كَشْف ٱلضُّرّ عَنكُم و لَا تَحْوِيلا".split()
+    sans = {"و", "لَا", "مِن", "مَا", "لَو", "فَلَا", "عَنكُم", "ٱلَّذِين", "نَحْن"}
+    texte = V.ecrire_paire(A, _r(A, sans), B, _r(B, sans), "c", par_paire=False)
+    assert texte.legende.startswith("X = مِن دُونه مِن شَىْء")              # texte par texte : le مِن دُونه commun est caché
+    e = V.ecrire_paire(A, _r(A, sans), B, _r(B, sans), "c")
+    assert e.legende == "X = مِن دُونه ; Y = مِن شَىْء ; Z = و لَا"
+    assert e.b == "قُل ٱدْعُوا ٱلَّذِين زَعَمْتُم X فَلَا يَمْلِكُون كَشْف ٱلضُّرّ عَنكُم Z تَحْوِيلا"
+    assert e.relations[0] == "une fois / répétée"
+
+
+def test_lecture_par_paire_ne_change_pas_n11():
+    A = "قُل لِمَن مَا فِى ٱلسَّمَٰوَٰت و ٱلْأَرْض".split()
+    B = "يُسَبِّح لِلَّه مَا فِى ٱلسَّمَٰوَٰت و مَا فِى ٱلْأَرْض".split()
+    e = V.ecrire_paire(A, _r(A, SANS), B, _r(B, SANS), "c")
+    assert e.b == "يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض" and e.classe == "une fois / répétée"

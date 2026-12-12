@@ -8,7 +8,7 @@ import html
 import math
 
 from . import pages
-from .variables import NOMS_VARIANTES, RELATIONS, VARIANTES
+from .variables import NOMS_VARIANTES, RELATIONS, TEXTE, VARIANTES
 
 E = html.escape
 COURT = {"une fois / répétée": "une fois / répétée", "répétée des deux côtés, pas autant": "pas autant",
@@ -125,6 +125,30 @@ def exemples(c: dict, v: str) -> str:
     return out
 
 
+def section_lecture(s: dict, c: dict) -> str:
+    """Variante (c) : par paire contre texte par texte ; vos n° 11 et 30 de M-67."""
+    lec = s["lecture"]
+    g = pages.barres([COURT[r] for r in RELATIONS],
+                     [("texte par texte (M-71)", [lec[TEXTE][r] for r in RELATIONS], "var(--grey)"),
+                      ("par paire (M-79)", [lec["c"][r] for r in RELATIONS], "var(--s2)")],
+                     "Variante (c) : paires par relation, selon la lecture", fmt=lambda v: _n(round(v)), hauteur=240)
+    ex = []
+    for j in c["jug"]:
+        if j["periode"] == "M-67" and j["num"] in (11, 30):
+            k = j["paire"]
+            ex.append(ligne_paire(c, k, TEXTE, f"<td class='small'>n° {j['num']}<br>texte par texte</td>")
+                      + ligne_paire(c, k, "c", f"<td class='small'>n° {j['num']}<br><b>par paire</b></td>"))
+    t = (f"<div class='wrap'><table><tr><th></th><th>relation</th><th>écriture</th><th>variables</th></tr>{''.join(ex)}"
+         f"</table></div>") if ex else ""
+    texte = (f"<p>Votre décision (M-72 (2)) : on cherche d'abord ce qui se répète dans un texte <b>et</b> se trouve aussi "
+             f"dans l'autre, puis ce qui ne se répète que dans un texte. Lu texte par texte, votre n° 30 cachait le "
+             f"<bdi class='ar'>مِن دُونه</bdi> commun aux deux textes, pris dans une suite plus longue. Sur "
+             f"{_n(s['paires'])} paires, la lecture par paire change l'écriture de {_n(s['lecture_ecriture_changee'])} "
+             f"paires et la relation de {_n(s['lecture_changees'])}. Les comptes des textes et le hasard (plus haut) ne "
+             f"changent pas : ils portent sur les textes seuls.</p>")
+    return texte + g + t
+
+
 def page_variables(s: dict, c: dict, tu: list[dict]) -> str:
     t = s["textes_avec_unite"]
     pc = s["paires_par_classe"]
@@ -144,7 +168,7 @@ une lettre par unité, la même dans les deux textes : par exemple 6:12 {ar("ق�
 Trois variantes de ce qui compte comme unité : <b>(a)</b> une suite d'au moins 2 mots ; <b>(b)</b> (a) plus un mot seul
 à racine (racine de l'annotation : {ar("ٱللَّه", 15)}, {ar("كَان", 15)} en ont une) ; <b>(c)</b> (b) plus un mot seul
 sans racine, jamais la {ar("و", 15)} seule. Segments souples ; {_n(s['textes'])} textes distincts ;
-{_n(s['paires'])} paires de la typologie. Exploratoire : rien d'autre ne change ; le choix de la variante est le vôtre.</p>
+{_n(s['paires'])} paires de la typologie. Votre choix : la variante <b>(c)</b> (M-72 (1)), lue <b>par paire</b> (M-72 (2), section plus bas). Les trois variantes restent montrées pour mémoire.</p>
 <h2>En bref</h2>
 <div class='wrap'><table><tr><th>variante</th><th>textes avec une unité</th><th>H1 (moyenne)</th><th>H2 (moyenne)</th>
 <th>unités différentes</th><th>dont au-dessus du hasard (suite : H1 et H2 ; mot seul : H2)</th><th>paires avec une unité</th><th>même structure</th>
@@ -170,6 +194,8 @@ significatif.</p>
 <h2>Les unités les plus répétées (les {UNITES} premières), contre le hasard</h2>
 <p>Nombre de textes où l'unité revient au moins deux fois ; « variante » : la première qui la compte. Pour un mot seul, seul H2 est un contrôle (H1 garde les mots de chaque texte) ; « moins qu'au hasard » : sous le plus bas des tirages.</p>
 {barres_unites(tu)}
+<h2>La lecture par paire (M-72 (2), M-79)</h2>
+{section_lecture(s, c)}
 <h2>Vos jugements</h2>
 <p>{s['jugements_retrouves']} de vos réponses retrouvées (M-31, M-47, M-48 bis, M-50, M-63, M-67), par variante et par
 relation de la paire. n° 11 et 30 de M-67 en tête. Les échantillons n'ont pas été tirés pour cette question.</p>

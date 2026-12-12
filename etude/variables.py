@@ -26,6 +26,7 @@ VARIANTES = ("a", "b", "c")
 NOMS_VARIANTES = {"a": "(a) suites de 2 mots ou plus", "b": "(b) + mot seul à racine",
                   "c": "(c) + mot seul sans racine"}
 WAW = "و"
+TEXTE = "c_texte"        # la variante (c) lue texte par texte (M-71), gardée pour comparer (M-79)
 LETTRES = "XYZUVWPQRST"
 RELATIONS = ("une fois / répétée", "répétée des deux côtés, pas autant", "répétée d'un côté, absente de l'autre",
              "même structure", "prise dans une unité plus longue")
@@ -55,11 +56,13 @@ def _placer(forms: list[str], u: tuple[str, ...], pris: list[bool]) -> list[int]
     return out
 
 
-def unites(forms: list[str], racines: list[bool], variante: str) -> list[tuple[tuple[str, ...], list[int]]]:
+def unites(forms: list[str], racines: list[bool], variante: str,
+           pris: list[bool] | None = None) -> list[tuple[tuple[str, ...], list[int]]]:
     """Les unités répétées d'un texte : les plus longues d'abord ; à longueur égale, la plus fréquente puis la première
-    dans le texte. Une unité prend ses places ; les suivantes ne cherchent que dans les places restantes."""
+    dans le texte. Une unité prend ses places ; les suivantes ne cherchent que dans les places restantes (`pris` : des
+    places déjà prises, qui sont alors remplies en place)."""
     L = len(forms)
-    pris = [False] * L
+    pris = pris if pris is not None else [False] * L
     out = []
     for n in range(L // 2, 0, -1):
         if n == 1 and variante == "a":
@@ -106,19 +109,60 @@ class Ecriture:
     classe: str                 # « sans unité », ou la relation la plus forte (ordre de RELATIONS)
 
 
-def ecrire_paire(A: list[str], ra: list[bool], B: list[str], rb: list[bool], variante: str) -> Ecriture:
-    us = {u for u, _ in unites(A, ra, variante)} | {u for u, _ in unites(B, rb, variante)}
-    if not us:
-        return Ecriture(" ".join(A), " ".join(B), "", "", [], "sans unité")
-    ordre = sorted(us, key=lambda u: -len(u))
-    pa, pb = [False] * len(A), [False] * len(B)
+def _prendre(pos: list[int], n: int, pris: list[bool]) -> None:
+    for p in pos:
+        for k in range(p, p + n):
+            pris[k] = True
+
+
+def communes(A: list[str], ra: list[bool], B: list[str], rb: list[bool], variante: str, pa: list[bool],
+             pb: list[bool]) -> dict[tuple[str, ...], tuple[list[int], list[int]]]:
+    """M-72 (2), lecture par paire, premier temps : les unités qui se répètent dans un texte **et** se trouvent dans
+    l'autre, les plus longues d'abord (à longueur égale : la plus fréquente, puis la première dans A)."""
     places = {}
-    for u in ordre:                                 # les plus longues d'abord, dans les deux textes
+    for n in range(max(len(A), len(B)) // 2, 0, -1):
+        if n == 1 and variante == "a":
+            break
+        def grams(T, pris):
+            return {tuple(T[i:i + n]): i for i in range(len(T) - n, -1, -1) if not any(pris[i:i + n])}
+        ga, gb = grams(A, pa), grams(B, pb)
+        cands = []
+        for u in set(ga) & set(gb):
+            if not admise(u, ra[ga[u]], variante):
+                continue
+            xa, xb = _placer(A, u, pa), _placer(B, u, pb)
+            if xa and xb and max(len(xa), len(xb)) >= 2:
+                cands.append((-(len(xa) + len(xb)), ga[u], u))
+        for _, _, u in sorted(cands):
+            xa, xb = _placer(A, u, pa), _placer(B, u, pb)       # les places ont pu être prises par une unité voisine
+            if xa and xb and max(len(xa), len(xb)) >= 2:
+                _prendre(xa, n, pa)
+                _prendre(xb, n, pb)
+                places[u] = (xa, xb)
+    return places
+
+
+def ecrire_paire(A: list[str], ra: list[bool], B: list[str], rb: list[bool], variante: str,
+                 par_paire: bool = True) -> Ecriture:
+    """La paire écrite avec des variables. Par paire (M-72 (2), décision de l'auteur) : d'abord ce qui se répète et se
+    trouve aussi dans l'autre texte, puis ce qui ne se répète que dans un texte. Texte par texte (M-71) :
+    `par_paire=False`."""
+    pa, pb = [False] * len(A), [False] * len(B)
+    places = communes(A, ra, B, rb, variante, pa, pb) if par_paire else {}
+    ca, cb = list(pa), list(pb)
+    us = {u for u, _ in unites(A, ra, variante, ca)} | {u for u, _ in unites(B, rb, variante, cb)}
+    if not us and not places:
+        return Ecriture(" ".join(A), " ".join(B), "", "", [], "sans unité")
+    def premiere(u):                       # ordre fixe à longueur égale (M-79 : l'ordre d'un ensemble varie d'un lancement à l'autre)
+        n = len(u)
+        ia = next((i for i in range(len(A) - n + 1) if tuple(A[i:i + n]) == u), len(A))
+        ib = next((i for i in range(len(B) - n + 1) if tuple(B[i:i + n]) == u), len(B))
+        return (ia, ib, u)
+
+    for u in sorted(us - set(places), key=lambda u: (-len(u), premiere(u))):   # les plus longues d'abord, dans les deux textes
         xa, xb = _placer(A, u, pa), _placer(B, u, pb)
-        for pos, pris in ((xa, pa), (xb, pb)):
-            for p in pos:
-                for k in range(p, p + len(u)):
-                    pris[k] = True
+        _prendre(xa, len(u), pa)
+        _prendre(xb, len(u), pb)
         places[u] = (xa, xb)
     debuts_a = {p: u for u, (xa, _) in places.items() for p in xa}
     debuts_b = {p: u for u, (_, xb) in places.items() for p in xb}
@@ -232,7 +276,8 @@ def calculer(r, rows: list[dict], graine: int = GRAINE, tirages: int = TIRAGES) 
     paires = []
     for x in rows:
         a, b = idx[x["texte_a"]], idx[x["texte_b"]]
-        e = {v: ecrire_paire(*txt[a], *txt[b], v) for v in VARIANTES}
+        e = {v: ecrire_paire(*txt[a], *txt[b], v) for v in VARIANTES}            # par paire (M-72 (2), M-79)
+        e[TEXTE] = ecrire_paire(*txt[a], *txt[b], "c", par_paire=False)           # (c) texte par texte (M-71), pour comparer
         paires.append({"a": a, "b": b, "ecr": e})
     par_textes = {frozenset((rows[k]["texte_a"], rows[k]["texte_b"])): k for k in range(len(rows))}
     jug = jugements(par_textes)
@@ -286,6 +331,16 @@ def resume(c: dict) -> dict:
             jc[c["paires"][j["paire"]]["ecr"][v].classe][j["reponse"]] += 1
         s["jugements"][v] = {k: dict(jc[k]) for k in ("sans unité",) + RELATIONS if jc[k]}
     s["jugements_retrouves"] = len(c["jug"])
+    # M-79 : la variante (c) lue par paire, contre la même variante lue texte par texte
+    cp = {k: collections.Counter(p["ecr"][k].classe for p in c["paires"]) for k in ("c", TEXTE)}
+    s["lecture"] = {k: {r: cp[k][r] for r in ("sans unité",) + RELATIONS} for k in cp}
+    s["lecture_changees"] = sum(p["ecr"]["c"].classe != p["ecr"][TEXTE].classe for p in c["paires"])
+    s["lecture_ecriture_changee"] = sum((p["ecr"]["c"].a, p["ecr"]["c"].b) != (p["ecr"][TEXTE].a, p["ecr"][TEXTE].b)
+                                        for p in c["paires"])
+    jt = collections.defaultdict(collections.Counter)
+    for j in c["jug"]:
+        jt[c["paires"][j["paire"]]["ecr"][TEXTE].classe][j["reponse"]] += 1
+    s["jugements_texte_par_texte"] = {k: dict(jt[k]) for k in ("sans unité",) + RELATIONS if jt[k]}
     tu = table_unites(c)
     s["unites"] = {v: sum(x["variante"] <= v for x in tu) for v in VARIANTES}
     s["unites_marques"] = {v: {h: dict(collections.Counter(x[f"marque_{h}"] or "au-dessus" for x in tu
@@ -321,7 +376,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(tu)
     with open(tables / f"variables_paires_{d}.csv", "w", encoding="utf-8-sig", newline="") as f:
-        cols = ["texte_a", "refs_a", "texte_b", "refs_b"] + [f"{k}_{v}" for v in VARIANTES
+        cols = ["texte_a", "refs_a", "texte_b", "refs_b"] + [f"{k}_{v}" for v in VARIANTES + (TEXTE,)
                                                              for k in ("classe", "ecriture_a", "ecriture_b", "legende")]
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -331,7 +386,7 @@ def main() -> None:
             ta, tb = c["T"][p["a"]], c["T"][p["b"]]
             z = {"texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs), "texte_b": " ".join(tb.forms),
                  "refs_b": " ".join(tb.refs)}
-            for v in VARIANTES:
+            for v in VARIANTES + (TEXTE,):
                 e = p["ecr"][v]
                 z.update({f"classe_{v}": e.classe, f"ecriture_a_{v}": e.a, f"ecriture_b_{v}": e.b, f"legende_{v}": e.legende})
             w.writerow(z)

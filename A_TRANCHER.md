@@ -1,32 +1,31 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-12.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-13.
 
 ## À faire de votre côté
 
 Rien pour l'instant.
 
-## À trancher (3)
+## À trancher (1)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-59 (2) | **Les familles seulement sur la vue 1 (« un même texte qui varie ») ?** Votre question : que se passe-t-il quand une paire de la vue 1 croise une partie commune ? Réponse : rien ne se casse, la paire est dans les deux chemins à la fois. Ses deux textes sont dans une famille (la paire sert à les relier) ; la paire elle-même est rangée sous sa partie commune, avec les autres paires qui ont la même partie à la même place. Sur 13 082 paires dont les deux textes sont dans la même famille, 7 586 ont une partie commune qui reste dans cette famille ; 5 496 la partagent avec des paires hors de la famille. Exemple : `و مَا … مِن دُون ٱللَّه` réunit 5 paires : 3 dans une même famille (2:107, 10:66, 42:46), 2 avec 10:37, qui n'est dans aucune famille. Avis : **oui**, les familles sur la vue 1 seulement ; les autres paires ont leur chemin, les parties communes. D'accord ? | vue « variation » actuelle |
-| M-72 (2) | **Chercher les « variables » (X, Y) dans les deux textes ensemble, et non dans chaque texte seul ?** Exemple, votre n° 30. 16:35 : « … مَا عَبَدْنَا **مِن دُونه مِن شَىْء** نَحْن و لَا ءَابَاؤنَا و لَا حَرَّمْنَا **مِن دُونه مِن شَىْء** » ; 17:56 : « قُل ٱدْعُوا ٱلَّذِين زَعَمْتُم **مِن دُونه** فَلَا يَمْلِكُون … ». *Texte par texte* (aujourd'hui) : dans 16:35, ce qui se répète de plus long est `مِن دُونه مِن شَىْء` (4 mots) ; c'est X ; 17:56 n'a pas ces 4 mots, donc pour le programme X est « absent de 17:56 », et le `مِن دُونه` que les deux textes ont en commun n'est pas vu. *Par paire* (proposition) : on cherche d'abord ce qui se répète **et** se trouve dans l'autre texte : X = `مِن دُونه` (deux fois dans 16:35, une fois dans 17:56), puis le reste : Y = `مِن شَىْء`. On lit alors 16:35 « … X Y … X Y » et 17:56 « … X … » : X une fois d'un côté, répétée de l'autre, comme vous l'aviez vu. Avis : **par paire**. D'accord ? | texte par texte |
 | M-78 | **Les nouvelles fiches des parties communes** (page `fiches_essai.html`, six exemples, avec le lien vers l'ancienne fiche) : la partie en tête, ses textes alignés sur elle (ce qui précède, la partie en couleur, le trou, ce qui suit), ce qui change en phrases simples, ses prolongements écrits en arabe, ses familles. Cette forme vous convient-elle ? Ce qui manque, ce qui est de trop ? Si oui, toutes les fiches sont refaites ainsi. | l'ancienne fiche |
 
 ## Reste à faire, dans l'ordre
 
-1. **Trancher** les trois questions ci-dessus.
-2. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie) ; puis **la répétition** dans la typologie (variante (c), lecture selon M-72 (2)), comme quatrième question (M-75 (1)).
+1. **Trancher** la question ci-dessus.
+2. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie) ; puis **la répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
 3. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
-4. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (si M-59 (2) est adoptée), la vue « partage » d'un seul tenant (M-68 (1)), les nouvelles fiches (si M-78 est adoptée).
+4. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)), les nouvelles fiches (si M-78 est adoptée).
 5. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
 6. **Les cadres passés par les règles** (remaniement 4).
 7. **La typologie comme analyse des familles** (M-76 (1), votre idée, acceptée pour plus tard) : les formes des paires d'une famille et leurs enchaînements, contre le hasard.
 8. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **Tranché le 2026-12-12** : M-59 (2) (les familles sur la vue 1 seulement : étape 4) ; M-72 (2) (les variables cherchées par paire). **M-79 fait (2026-12-13)** : la répétition lue par paire ; votre n° 30 se lit « … X Y … X Y » / « … X … », X = `مِن دُونه` ; 9 000 paires « une fois / répétée » (8 094 texte par texte).
 - **Tranché le 2026-12-12 (M-77)** : M-59 (1) (les quatre vues et la carte : étape 4) ; M-59 (3) (la zone reste dans la vue 1) ; M-59 (5) (« le milieu commun » : fait) ; M-60 (3) (fermée : remplacée par la sorte de la partie commune) ; M-73 (deux niveaux : fait, accueil et navigation) ; M-75 (1) (la répétition dans la typologie, après M-72) ; M-72 (1) (variante (c)) ; M-76 (1) (acceptée, pour plus tard) ; M-76 (2) (« Formule partagée » et « Partage faible » hors de la navigation : fait).
 - **M-78 (2026-12-12)** : essai de nouvelles fiches de parties communes, page `fiches_essai.html`.
 - **M-76 fait (2026-12-12), votre décision M-75 (2)** : familles et parties communes séparées. La page des familles s'appelle `familles_souple.html` ; le mot « groupe » ne désigne plus ni une famille ni une partie commune ; chaque étage dit son chemin (famille → matrice, cadre → règles ; partie commune → fiche → cases → ensembles des صيغ). Aucun chiffre ne change (vérifié).
