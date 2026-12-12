@@ -3224,3 +3224,29 @@ trous et natures les plus fréquents, vos « oui », deux paires tirées au hasa
 sont repliés (un clic pour les ouvrir). Aucun chiffre ne change : 29 443 paires, les mêmes cases et les mêmes « oui » que
 l'ancien tableau. `typologie_tableau.html` et `typologie_exemples.html` sont aux archives ; l'avis sur M-37 (fait en
 M-61) n'est pas repris.
+
+### M-75 — La répétition dans la typologie ? Groupes et familles (2026-12-12, questions, rien changé)
+Questions de l'auteur : « 1. J'ai l'impression que "la répétition comme structure" fait partie de "la typologie" ; si
+c'est le cas, est-ce qu'on peut les fusionner ? 2. J'ai un problème entre les "groupes" et les "familles" : un groupe peut
+faire partie d'une famille, et peut-être une famille peut être un groupe ! J'ai du mal. Est-ce qu'il ne serait pas plus
+intéressant de les séparer, la famille conduisant à un type d'analyse, et les groupes aussi ? »
+Constats (lus dans `typologie_souple.csv` et `noyaux_souple.csv`, rien de recalculé) :
+- Le mot « groupe » a deux sens dans l'étude : (a) au lot 2, la partie de proche en proche des paires « variation »,
+  découpée en noyaux (colonne `groupe` de `noyaux_*.csv`, page `groupes_souple.html` intitulée « Familles ») ; (b) en
+  M-64, les paires de même forme et de même partie commune (colonne `groupe` de `typologie_*.csv`, fiches
+  `parties_*.csv`).
+- Une famille réunit des **textes** (un même texte qui varie, de proche en proche) ; un groupe M-64 réunit des **paires**
+  (la même partie fixe, à la même place, dans des textes qui peuvent être différents). Aucun ne contient l'autre : sur
+  les 2 868 groupes M-64 d'au moins 2 paires, 939 sont dans une seule famille, 1 027 touchent une famille et des textes
+  hors famille, 693 traversent plusieurs familles, 209 ne touchent aucune famille ; sur les 735 familles, 522 n'ont leurs
+  paires que dans un groupe, 213 en ont plusieurs (54 en ont 5 ou plus).
+Propositions (à trancher) :
+1. **La répétition** décrit une paire, comme la typologie, mais pose une autre question (ce qui se répète dans chaque
+   texte, puis comment les deux textes se répondent). Elle deviendrait la **quatrième question** de la page de la
+   typologie et une colonne de sa table, **après** M-72 (le choix de la variante et la lecture par paire) ; la page
+   d'essai irait alors aux archives. Défaut : la page d'essai reste à part.
+2. **Séparer familles et groupes**, deux chemins : la **famille** (textes d'un même texte qui varie) mène à la matrice,
+   au gabarit, au cadre, puis aux règles (ce qui varie dans un même texte) ; la **partie commune** (le groupe M-64) mène
+   à sa fiche, à ses cases et aux ensembles des صيغ (ce qui remplit les places autour d'une partie fixe). Le mot
+   « groupe » disparaît des pages : on dit « famille » (lot 2) et « partie commune » (M-64) ; la page
+   `groupes_souple.html` devient `familles_souple.html`. Défaut : les noms actuels.

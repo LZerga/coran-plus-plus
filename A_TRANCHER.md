@@ -7,7 +7,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-12.
 
 Rien pour l'instant.
 
-## À trancher (8)
+## À trancher (10)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
@@ -19,10 +19,12 @@ Rien pour l'instant.
 | M-65 (1) | **La fiche de chaque partie commune** (page `parties_souple.html`) vous convient-elle ? En particulier : (a) du côté ouvert, la case lit le **seul mot voisin** (avant ou après la partie), comme les formules de M-53 ; le trou d'un cadre est lu **en entier** ; (b) les groupes d'une seule paire (6 422 sur 9 290 en segments souples) sont des **lignes d'un tableau** plutôt que des fiches à déplier ; (c) ce qui manque ou ce qui est de trop. | la fiche telle qu'elle est |
 | M-72 (1) | *(reportée par vous le 2026-12-05)* **La répétition comme structure : quelle variante ?** L'essai est fait (M-71, page `variables_souple.html`). Textes qui ont une unité répétée, contre le plus haut des 20 tirages au hasard (H1 : mots mélangés dans chaque texte ; H2 : entre les textes) : (a) suites de 2 mots ou plus, **340** textes (119 ; 75) ; (b) + mot seul à racine, **751** (666 ; 438) ; (c) + petit mot seul, **1 570** (1 584 ; 1 229) : (c) reste dans le hasard H1. Votre n° 11 (6:12 / 64:1) est vu dès (a) : `قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض` / `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض`, X = `مَا فِى`. Remarque : `ٱللَّه` revient dans 129 textes, contre 228 au hasard (moins qu'au hasard). Proposition : **(b)**. D'accord ? | rien de choisi ; la page reste un essai |
 | M-72 (2) | *(reportée)* **Votre n° 30 (16:35 / 17:56)** n'est pas lu comme vous l'aviez vu : la plus longue suite répétée de 16:35 est `مِن دُونه مِن شَىْء` (X), absente telle quelle de 17:56, donc le `مِن دُونه` que les deux textes partagent n'est pas une variable. Proposition : chercher les variables **par paire** (d'abord les suites répétées qui sont aussi dans l'autre texte, puis les autres). D'accord ? | texte par texte |
+| M-75 (1) | **La répétition dans la typologie.** Elle décrit une paire, comme la typologie, mais pose une autre question : ce qui se répète dans chaque texte, puis comment les deux textes se répondent. Proposition : elle devient la **quatrième question** de la page de la typologie (et une colonne de sa table) **une fois M-72 tranchée** (la variante, la lecture par paire) ; la page d'essai va alors aux archives. D'accord ? | la page d'essai reste à part |
+| M-75 (2) | **Familles et groupes : deux chemins.** Une **famille** réunit des textes (un même texte qui varie, de proche en proche) ; un **groupe** (M-64) réunit des paires qui ont la même partie fixe à la même place, dans des textes qui peuvent être différents. Aucun ne contient l'autre : sur 2 868 groupes d'au moins 2 paires, 939 sont dans une seule famille, 693 en traversent plusieurs, 209 n'en touchent aucune. Proposition : la famille mène à la matrice, au cadre et aux règles ; la partie commune mène à sa fiche, à ses cases et aux ensembles des صيغ. Le mot « groupe » (qui a aujourd'hui deux sens) disparaît : « famille » et « partie commune ». D'accord ? | les noms actuels |
 
 ## Reste à faire, dans l'ordre
 
-1. **Trancher** les huit questions ci-dessus.
+1. **Trancher** les dix questions ci-dessus.
 2. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie) ; la répétition selon vos réponses à M-72.
 3. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
 4. **Appliquer ces décisions dans le calcul** : les vues comme zones du tableau (et la place de chaque paire sur la carte, si M-59 (1) est adoptée), les familles de proche en proche sur la vue 1, la vue « à vérifier », les noms des lignes, la marque, les retouches de la fiche, **la vue « partage » d'un seul tenant (M-68 (1))**.
