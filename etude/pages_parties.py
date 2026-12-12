@@ -1,4 +1,5 @@
-"""Page « Les parties communes » (JOURNAL M-65) : la fiche de chaque groupe (même forme, même partie commune), rangée
+"""Page « Les parties communes » (JOURNAL M-65 ; M-76 : on ne dit plus « groupe ») : la fiche de chaque partie commune
+(même forme, même partie commune), rangée
 avec ses prolongements ; recherche par mot, filtre par forme."""
 
 from __future__ import annotations
@@ -55,7 +56,7 @@ def _cle(partie: str) -> str:
 
 def _lien(g: str | None, par: dict[str, PA.Partie], liens: set[str] | None = None) -> str:
     if not g:
-        return "<span class='small'>pas de groupe</span>"
+        return "<span class='small'>aucune</span>"
     p = par[g]
     a = f"<a href='#{g}'>{g}</a>" if liens is None or g in liens else f"<span class='small'>{g}</span>"
     return f"{a} <bdi class='arx'>{E(p.partie)}</bdi> <span class='small'>({p.textes} textes)</span>"
@@ -94,14 +95,14 @@ def fiche(p: PA.Partie, par: dict[str, PA.Partie], T, liens: set[str] | None = N
     corps = [f"<p class='small'>Composition : {E(p.composition)}"
              + (f" ; formule de l'inventaire M-48 : {p.formule} segments dans tout le Coran" if p.formule else "") + "</p>"]
     if p.continue_ and p.forme in PA.CO.CONTINUES:
-        pl = (f"plus court : {_lien(p.parent, par, liens)}" if p.parent else "pas de groupe plus court du côté fixe")
+        pl = (f"plus courte : {_lien(p.parent, par, liens)}" if p.parent else "pas de partie commune plus courte du côté fixe")
         if p.enfants:
             en = "<br>".join(_lien(g, par, liens) for g in p.enfants[:12])
-            pl += f"<br>plus longs ({len(p.enfants)}) :<br>{en}" + (" …" if len(p.enfants) > 12 else "")
+            pl += f"<br>plus longues ({len(p.enfants)}) :<br>{en}" + (" …" if len(p.enfants) > 12 else "")
         corps.append(f"<p class='small'><b>Prolongements</b> : {pl}</p>")
     elif p.morceaux:
         corps.append("<p class='small'><b>Ses morceaux</b> : "
-                     + " ; ".join(f"<bdi class='arx'>{E(m)}</bdi> → {_lien(g, par, liens) if g else 'pas de groupe'}"
+                     + " ; ".join(f"<bdi class='arx'>{E(m)}</bdi> → {_lien(g, par, liens) if g else 'aucune'}"
                                   for m, g in p.morceaux) + "</p>")
     if p.cases:
         lignes = "".join(f"<tr><td class='small'>{E(PA.NOM_SORTE[c.sorte])}<br><bdi class='arx'>{E(c.fixe)}</bdi></td>"
@@ -147,10 +148,10 @@ def page_parties(r, ps: list[PA.Partie], s: dict) -> str:
     par = {p.groupe: p for p in ps}
     T = r.textes
     d = r.decoupage
-    g1 = barres([COURTS[f] for f in ORDRE_FORMES], [("groupes", [s["par_forme"].get(f, 0) for f in ORDRE_FORMES],
-                                                     "var(--s1)")], "Les groupes, par forme")
+    g1 = barres([COURTS[f] for f in ORDRE_FORMES], [("parties communes", [s["par_forme"].get(f, 0) for f in ORDRE_FORMES],
+                                                     "var(--s1)")], "Les parties communes, par forme")
     tp = s["textes_par_groupe"]
-    g2 = barres(list(tp), [("groupes", list(tp.values()), "var(--s1)")], "Les groupes, par nombre de textes")
+    g2 = barres(list(tp), [("parties communes", list(tp.values()), "var(--s1)")], "Les parties communes, par nombre de textes")
     gen = s["genres"]
     cols = ("var(--s3)", "var(--s1)", "var(--s2)", "var(--grey)")
     g3 = barres([PA.NOM_SORTE[x] for x in PA.SORTES], [(g, [gen[x][g] for x in PA.SORTES], col)
@@ -158,7 +159,7 @@ def page_parties(r, ps: list[PA.Partie], s: dict) -> str:
                 "Les cases des fiches, par sorte", hauteur=220,
                 notes=[f"{s['cases'][x]:,} cases" for x in PA.SORTES])
     g4 = barres(list(PA.PLACES), [("textes", [s["places"][x] for x in PA.PLACES], "var(--s3)")],
-                "La place de la partie dans chaque texte (un texte compte dans chacun de ses groupes)")
+                "La place de la partie dans chaque texte (un texte compte dans chacune de ses parties communes)")
     ctl = s.get("controle", {})
     lc = s.get("lecture_cases", {})
 
@@ -188,12 +189,18 @@ def page_parties(r, ps: list[PA.Partie], s: dict) -> str:
 <h1>Les parties communes — {NOMS[d]}</h1>
 <p><b>M-65</b> (2026-12-01), décision de l'auteur M-60 (2) ; c'est la fiche commune de M-49, qui réunit les cadres et les
 أجزاء en une seule liste (remaniement 2) et porte l'analyse du جزء : avant, après, place, clôture (remaniement 3). Une fiche
-par <b>groupe</b> : les paires de même forme et de même partie commune (M-64), sans proche en proche. {s['groupes']:,}
-groupes. Chaque texte d'un groupe compte une fois. Description seulement.</p>
+par <b>partie commune</b> : toutes les paires qui ont la même partie commune à la même place (même forme ; M-64), sans
+proche en proche. {s['groupes']:,} parties communes. Chaque texte compte une fois. Description seulement.</p>
+<p><b>Deux chemins (M-76).</b> Une partie commune n'est pas une <b>famille</b> (des textes reliés de proche en proche :
+un même texte qui varie ; page <a href='familles_{d}.html'>Familles</a>). Une partie commune peut être dans une famille,
+en traverser plusieurs, ou n'en toucher aucune. Chemin d'analyse : la partie commune → sa fiche → ses cases → les
+ensembles des صيغ (<a href='cases.html'>Cases</a>, <a href='ensembles.html'>Ensembles</a>). Les parties communes sont
+rangées par leur <b>forme</b> (où elles sont dans les textes), puis par leurs <b>prolongements</b> (de la plus courte à la
+plus longue), et par leur nombre de textes.</p>
 <ol><li><b>La partie</b> : ses mots (les morceaux séparés par « … »), sa forme, sa composition, ses textes et ses paires.</li>
-<li><b>Ses prolongements</b> : pour une partie d'un seul tenant, le groupe plus court du côté fixe et les groupes plus longs
+<li><b>Ses prolongements</b> : pour une partie d'un seul tenant, la partie plus courte du côté fixe et les parties plus longues
 qui en partent (l'arbre de M-60) ; pour une partie en plusieurs morceaux (un cadre « x … y », une chaîne…), ses morceaux,
-quand ils sont eux-mêmes la partie d'un groupe.</li>
+quand ils sont eux-mêmes une partie commune.</li>
 <li><b>Ce qui change autour</b> : les cases. Le trou entre deux morceaux (tout son remplissage) ; du côté ouvert, le mot
 <b>avant</b> (fin commune, milieu) ou <b>après</b> (début commun, milieu) la partie ; « bord » quand la partie touche le
 bord du texte. Chaque case est lue par les ensembles, comme les cases de M-53 : mots à racine, part « même racine » parmi
@@ -203,10 +210,10 @@ assez).</li>
 occurrences, celles qui finissent un verset.</li></ol>
 {g1}{g2}
 <h2>Prolongements et morceaux</h2>
-<p>Parties d'un seul tenant (début commun, fin commune, milieu) : {s['continues']:,} ; {s['avec_parent']:,} ont un groupe
-plus court du côté fixe, {s['avec_enfants']:,} ont des groupes plus longs. Parties en plusieurs morceaux : {s['en_morceaux']:,}
-({s['morceaux']:,} morceaux) ; {s['morceaux_avec_groupe']:,} morceaux sont eux-mêmes la partie d'un groupe d'un seul tenant,
-et {s['en_morceaux_tous_trouves']:,} parties ont tous leurs morceaux dans un groupe. {s['formules']:,} parties sont des
+<p>Parties d'un seul tenant (début commun, fin commune, milieu) : {s['continues']:,} ; {s['avec_parent']:,} ont une partie
+plus courte du côté fixe, {s['avec_enfants']:,} ont des parties plus longues. Parties en plusieurs morceaux : {s['en_morceaux']:,}
+({s['morceaux']:,} morceaux) ; {s['morceaux_avec_groupe']:,} morceaux sont eux-mêmes une partie commune d'un seul tenant,
+et {s['en_morceaux_tous_trouves']:,} parties ont tous leurs morceaux parmi les parties communes. {s['formules']:,} parties sont des
 formules de l'inventaire M-48.</p>
 <p class='small'>Les plus grandes branches (du plus court au plus long ; six prolongements au plus par niveau) :</p>
 <ul class='arbre'>{branches}</ul>
@@ -215,7 +222,7 @@ formules de l'inventaire M-48.</p>
 <ul>{_ctl('cadre', 'Entre deux morceaux (comme les cadres de M-53)')}{_ctl('formule', 'Avant et après (comme les formules de M-53)')}</ul>
 <h2>Place et clôture</h2>
 {g4}
-<p>La partie finit {clo['textes']:,} textes (dans leurs groupes) ; leurs {clo['occurrences']:,} occurrences dans le Coran
+<p>La partie finit {clo['textes']:,} textes (dans leurs parties communes) ; leurs {clo['occurrences']:,} occurrences dans le Coran
 finissent un verset {clo['fin_de_verset']:,} fois.{' Ici chaque texte est un verset : la clôture du texte est toujours une fin de verset.' if d == 'aya' else ''}</p>
 <h2>Les fiches</h2>
 <div id='barre' class='filters'>
@@ -223,15 +230,15 @@ finissent un verset {clo['fin_de_verset']:,} fois.{' Ici chaque texte est un ver
 <label>Forme <select id='ff'><option value=''>toutes</option>{opts}</select></label>
 <label>Textes <select id='ft'><option value='0'>tous</option><option>3</option><option>5</option><option>10</option>
 <option>20</option></select></label>
-<span class='small'><span id='nb'></span> groupes affichés</span></div>
+<span class='small'><span id='nb'></span> parties communes affichées</span></div>
 <p class='small'>Un remplissage de plus de {MOTS_MAX} mots est coupé à l'affichage. La recherche se fait sur les lettres
 (sans les signes). À partir de {TEXTES_FICHE} textes, une fiche à
-déplier ({len(grands):,} groupes) ; les groupes de deux textes (une paire, {len(petits):,} groupes) sont dans le tableau
+déplier ({len(grands):,} parties) ; les parties de deux textes (une paire, {len(petits):,} parties) sont dans le tableau
 plus bas.</p>
 {fiches}
-<h3>Les groupes de deux textes</h3>
-{f"<div class='wrap'><table><tr><th>groupe</th><th>forme</th><th>partie commune</th><th>textes</th><th>cases</th><th>place</th></tr>{lignes}</table></div>" if lignes else f"<p class='small'>Les {len(petits):,} groupes de deux textes sont dans la table <code>tables/parties_{d}.csv</code> seulement : avec eux, la page dépasserait 14 Mo.</p>"}
-<p class='small'>Tous les groupes sont dans <code>tables/parties_{d}.csv</code>. Place de la partie qui diffère d'une paire à
+<h3>Les parties communes de deux textes</h3>
+{f"<div class='wrap'><table><tr><th>n°</th><th>forme</th><th>partie commune</th><th>textes</th><th>cases</th><th>place</th></tr>{lignes}</table></div>" if lignes else f"<p class='small'>Les {len(petits):,} parties communes de deux textes sont dans la table <code>tables/parties_{d}.csv</code> seulement : avec eux, la page dépasserait 14 Mo.</p>"}
+<p class='small'>Toutes les parties communes sont dans <code>tables/parties_{d}.csv</code>. Place de la partie qui diffère d'une paire à
 l'autre pour un même texte : {s['ecarts_de_place']} (la première est gardée).</p>
 {SCRIPT}"""
     return page(f"Parties communes — {NOMS[d]}", corps)
@@ -243,4 +250,4 @@ def section_accueil(res: dict) -> str:
                    for d, x in res.items())
     return f"""
 <h2>Les parties communes (M-64, M-65)</h2>
-<div class='wrap'><table><tr><th>découpage</th><th>groupes</th><th>d'un seul tenant</th><th>en morceaux</th><th></th></tr>{rows}</table></div>"""
+<div class='wrap'><table><tr><th>découpage</th><th>parties communes</th><th>d'un seul tenant</th><th>en morceaux</th><th></th></tr>{rows}</table></div>"""

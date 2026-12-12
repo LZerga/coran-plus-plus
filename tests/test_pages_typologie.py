@@ -26,3 +26,16 @@ def test_page_unique():
 def test_ancre_stable():
     assert PTY._ancre("cadre x ▢ y", "continue · formule") == "c0-0"
     assert PTY._ancre("sans partie commune", "—") == "c6-6"
+
+
+def test_familles_redirection():
+    """M-76 : l'ancien nom de la page des familles renvoie vers le nouveau."""
+    from etude import pages_groupes as PG
+    h = PG.REDIRECTION.format(n="familles_souple.html")
+    assert "url=familles_souple.html" in h and "href='familles_souple.html'" in h
+
+
+def test_plus_de_groupe_dans_la_section_des_parties():
+    rows = [ligne("début commun x ▢", "continue · formule", "a b c", "a b c d")]
+    h = PTY.section_parties(rows, "souple")
+    assert "groupe" not in h.replace("groupe_", "") and "famille" in h

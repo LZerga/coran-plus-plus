@@ -226,12 +226,15 @@ def section_parties(rows: list[dict], d: str) -> str:
                  for k, (n, t, f, c) in sorted(g.items())[:15])
     return f"""
 <p>Chaque paire est rangée sous sa <b>partie commune</b> (M-60 (1), M-64) : ses blocs communs mot pour mot, tels
-qu'écrits, séparés par « … ». Les paires de même forme et de même partie commune forment un <b>groupe</b> (sans proche
-en proche) : {_n(len(g))} groupes pour {_n(avec)} paires ; {_n(len(g2))} groupes ont au moins 2 paires et en rassemblent
-{_n(sum(v[0] for v in g2))} ; le plus grand a {_n(max((v[1] for v in g.values()), default=0))} textes. Chaque groupe a
-sa fiche : <a href='parties_{d}.html'>les parties communes</a> (M-65).</p>
-<details><summary class='small'>Les 15 premiers groupes</summary>
-<div class='wrap'><table><tr><th>groupe</th><th>forme</th><th>partie commune</th><th>textes</th><th>paires</th></tr>{gp}</table></div>
+qu'écrits, séparés par « … ». Toutes les paires qui ont la même partie commune, à la même place (même forme), sont
+réunies sous elle, sans proche en proche : {_n(len(g))} parties communes pour {_n(avec)} paires ; {_n(len(g2))} sont
+partagées par au moins 2 paires et en rassemblent {_n(sum(v[0] for v in g2))} ; la plus partagée est dans
+{_n(max((v[1] for v in g.values()), default=0))} textes. À ne pas confondre avec une <b>famille</b> (des textes reliés de
+proche en proche : un même texte qui varie) : une partie commune peut être dans une famille, en traverser plusieurs, ou
+n'en toucher aucune (M-75). Chaque partie commune a sa fiche : <a href='parties_{d}.html'>les parties communes</a>
+(M-65), qui mène à ses cases et aux ensembles des صيغ.</p>
+<details><summary class='small'>Les 15 premières parties communes</summary>
+<div class='wrap'><table><tr><th>n°</th><th>forme</th><th>partie commune</th><th>textes</th><th>paires</th></tr>{gp}</table></div>
 </details>"""
 
 
@@ -350,7 +353,7 @@ paires. Cette page réunit les trois anciennes entrées « Typologie », « Tabl
 <li><a href='#lire'>Lire une paire en trois questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
 <li><a href='#formes'>Les sept formes, avec des exemples</a></li><li><a href='#composition'>La composition</a></li>
 <li><a href='#trous'>Les trous</a></li><li><a href='#natures'>Les natures</a></li>
-<li><a href='#parties'>La partie commune et les groupes</a></li><li><a href='#vues'>Ce qui attend votre décision</a></li>
+<li><a href='#parties'>Les parties communes</a></li><li><a href='#vues'>Ce qui attend votre décision</a></li>
 <li><a href='#mesures'>Mesures annexes</a></li><li><a href='#limites'>Limites connues</a></li></ol></div>
 
 <h2 id='lire'>1. Lire une paire en trois questions</h2>
@@ -392,11 +395,11 @@ commune, d'un seul tenant) ou <b>discontinue</b> (plusieurs morceaux) ; et la ta
 
 <h2 id='natures'>6. Les natures</h2>
 <p>La nature dit <b>ce qui change</b> dans un trou, mot par mot, avec les seules notions du document (forme, base,
-racine). Cinq groupes, quatorze natures. Sous chaque nature, une paire qui n'a que ce changement (cliquez).</p>
+racine). Cinq catégories, quatorze natures. Sous chaque nature, une paire qui n'a que ce changement (cliquez).</p>
 {blocs}
 {t_nat}
 
-<h2 id='parties'>7. La partie commune et les groupes</h2>
+<h2 id='parties'>7. Les parties communes</h2>
 {section_parties(rows, d)}
 
 <h2 id='vues'>8. Ce qui attend votre décision : les vues</h2>

@@ -1,4 +1,5 @@
-"""Pages du lot 2 : groupes et noyaux (matrices, gabarits), cadres retrouvés dans tout le Coran."""
+"""Pages du lot 2 : familles et noyaux (matrices, gabarits), cadres retrouvés dans tout le Coran. M-76 : la page s'appelle
+`familles_*.html` ; le code et les tables gardent le nom `groupe` pour une famille."""
 
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ def page_groupes(r: Recensement, e: G.Etage2) -> str:
         else:
             etat, a_txt = "diff", f"<span class='gab'>{E(n.gab_a)}</span>"
         cad = f"<span class='gab'>{E(str(n.cadre))}</span>" if n.cadre else "<i>aucune colonne fixe</i>"
-        decoupe = f" · groupe de {taille[n.groupe]} textes en {nb_noyaux[n.groupe]} noyaux" if nb_noyaux[n.groupe] > 1 else ""
+        decoupe = f" · famille de {taille[n.groupe]} textes en {nb_noyaux[n.groupe]} noyaux" if nb_noyaux[n.groupe] > 1 else ""
         mat_a = f"<p class='small'>Matrice A seul :</p>{table_matrice(r, n.m_a)}" if n.m_a and etat == "diff" else ""
         blocs.append(
             f"<details class='nx' id='{n.nid}' data-e='{etat}' data-d='{int(nb_noyaux[n.groupe] > 1)}' data-n='{len(n.membres)}'>"
@@ -64,9 +65,10 @@ def page_groupes(r: Recensement, e: G.Etage2) -> str:
             f"<p class='small'>Gabarit A seul : {a_txt}<br>Cadre (colonnes fixes) : {cad}</p>"
             f"{table_matrice(r, n.m_ab)}{mat_a}</details>")
     corps = f"""<style>{CSS2}</style>
-<h1>Groupes et noyaux — {NOMS[r.decoupage]}</h1>
-<p>Un <b>groupe</b> réunit les textes reliés de proche en proche par des paires de la vue « variation » (lot 2 bis,
-M-18) : c'est une partie du réseau (voir la page Réseau). Pour l'affichage seulement, un groupe étendu est découpé
+<h1>Familles et noyaux — {NOMS[r.decoupage]}</h1>
+<p>Une <b>famille</b> réunit les textes reliés de proche en proche par des paires de la vue « variation » (lot 2 bis,
+M-18) : un même texte qui varie. Chemin d'analyse : la famille → sa matrice, son gabarit, son cadre → les règles (M-76).
+C'est une partie du réseau (voir la page Réseau). Pour l'affichage seulement, une famille étendue est découpée
 en <b>noyaux</b> : un texte central (ligne en gras) et les textes qui forment une paire avec lui (M-08). Chaque noyau a sa <b>matrice</b> : les textes alignés sur le centre, colonne par
 colonne. Sorte de colonne (chaque ligne pèse le nombre de sourates de son texte, M-04) :
 <span class='k-fixe'>fixe</span> (même forme partout), <span class='k-quasi-fixe'>q-fixe</span>
@@ -78,7 +80,7 @@ Il est calculé sur A + B, puis sur A seul (M-03).</p>
 <div class='filters'>
 <label>Voir <select id='fe'><option value=''>tous les noyaux</option><option value='diff'>gabarit A seul différent</option>
 <option value='eq'>gabarit A seul identique</option><option value='b'>n'existe qu'avec B</option></select></label>
-<label><input type='checkbox' id='fd'> groupes découpés seulement</label>
+<label><input type='checkbox' id='fd'> familles découpées seulement</label>
 <label>Chercher <input id='fq' placeholder='mot ou référence'></label><span id='cnt' class='small'></span></div>
 {''.join(blocs)}
 <script>
@@ -89,11 +91,11 @@ for(const x of document.querySelectorAll('details.nx')){{
 fe.onchange=f;fd.onchange=f;fq.oninput=f;f();
 if(location.hash){{const x=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(x)x.open=true;}}
 </script>"""
-    return page(f"Groupes — {NOMS[r.decoupage]}", corps)
+    return page(f"Familles — {NOMS[r.decoupage]}", corps)
 
 
 def page_cadres(r: Recensement, e: G.Etage2) -> str:
-    lien = f"groupes_{r.decoupage}.html"
+    lien = f"familles_{r.decoupage}.html"
     vmax = max((len(c.textes) for c in e.cadres), default=1)
     rows = []
     for c in e.cadres:
@@ -115,7 +117,7 @@ def page_cadres(r: Recensement, e: G.Etage2) -> str:
 <h1>Cadres retrouvés dans tout le Coran — {NOMS[r.decoupage]}</h1>
 <p>Le <b>cadre</b> d'un noyau est fait de ses colonnes fixes, dans l'ordre ; <code>…2</code> marque un
 écart d'au plus deux cases entre deux formes fixes. On le cherche ensuite dans <b>tous</b> les textes du
-Coran : on retrouve ainsi des textes que les paires n'avaient pas reliés à ce groupe (trop d'opérations,
+Coran : on retrouve ainsi des textes que les paires n'avaient pas reliés à cette famille (trop d'opérations,
 ou trop peu de cases communes). Barres : <span class='bar' style='width:12px;background:var(--s1)'></span> textes du
 noyau, <span class='bar' style='width:12px;background:var(--s3)'></span> textes trouvés en plus par le
 cadre. Hasard : textes porteurs du cadre quand les mots sont mélangés entre segments (longueurs gardées,
@@ -135,7 +137,7 @@ def section_accueil(res2: dict, e: dict, rec: dict) -> str:
     tailles = barres([b for b, _ in bins],
                      [(NOMS[d], [sum(1 for g in e[d].groupes if f(len(g))) for _, f in bins], col)
                       for d, col in (("souple", "var(--s1)"), ("aya", "var(--s2)"))],
-                     "Groupes selon leur nombre de textes")
+                     "Familles selon leur nombre de textes")
     s = res2["souple"]
     tot_ab = sum(s["sortes_colonnes"].values()) or 1
     tot_a = sum(s["sortes_colonnes_A"].values()) or 1
@@ -157,10 +159,10 @@ def section_accueil(res2: dict, e: dict, rec: dict) -> str:
         f"<span class='small'>{len(c.textes) - len(c.hors_paires)} + {len(c.hors_paires)} · {G.sourates(r, c.textes)} sourates · "
         f"hasard {c.hasard['moyenne']:.1f}</span></td></tr>" for c in top)
     return f"""<style>{CSS2}</style>
-<h2>Lot 2 bis : groupes, matrices, cadres</h2>
-<p>Les paires de la vue « variation » relient {s['textes_groupes']:,} textes en <b>{s['groupes']} groupes</b> (segments). La plupart
-sont petits ; quelques-uns s'étendent de proche en proche (le plus grand compte {s['plus_grand_groupe']} textes) :
-{s['groupes_decoupes']} groupes sont découpés en noyaux, d'où <b>{s['noyaux']} noyaux</b> (M-08).</p>{tailles}
+<h2>Lot 2 bis : familles, matrices, cadres</h2>
+<p>Les paires de la vue « variation » relient {s['textes_groupes']:,} textes en <b>{s['groupes']} familles</b> (segments). La plupart
+sont petits ; quelques-uns s'étendent de proche en proche (la plus grande compte {s['plus_grand_groupe']} textes) :
+{s['groupes_decoupes']} familles sont découpées en noyaux, d'où <b>{s['noyaux']} noyaux</b> (M-08).</p>{tailles}
 <p>Les matrices sont faites surtout de colonnes fixes et de cases facultatives (ajouts) ; les alternances
 sont les cases où une forme en remplace une autre.</p>{sortes}
 <p>Sur A seul, {s['gabarit_A_egal_AB']} des {s['noyaux_avec_A']} noyaux qui ont au moins deux textes A gardent le même
@@ -169,10 +171,22 @@ gabarit, et {s['cadre_A_egal_AB']} le même cadre. {s['noyaux'] - s['noyaux_avec
 <h3>Les cadres retrouvés dans tout le Coran</h3>
 <p>{s['cadres']} cadres de 3 cases ou plus ({s['cadres_courts']} cadres plus courts vont au lot 4). Cherchés dans
 tous les textes, ils en retrouvent {s['cadres_textes']:,} (un texte peut porter plusieurs cadres), dont
-{s['cadres_hors_paires']} hors du groupe qui a donné le cadre. <b>{s['textes_sans_paire_trouves']} textes</b> distincts ne
+{s['cadres_hors_paires']} hors de la famille qui a donné le cadre. <b>{s['textes_sans_paire_trouves']} textes</b> distincts ne
 sont reliés par aucune paire et ne sont retrouvés que par un cadre. Les plus fréquents
 (<span class='bar' style='width:12px;background:var(--s1)'></span> dans le noyau,
 <span class='bar' style='width:12px;background:var(--s3)'></span> trouvés en plus) :</p>
 <div class='wrap'><table>{lignes}</table></div>
-<p class='small'>Pages : <a href='groupes_souple.html'>groupes (segments)</a>, <a href='cadres_souple.html'>cadres (segments)</a>,
-<a href='groupes_aya.html'>groupes (versets)</a>, <a href='cadres_aya.html'>cadres (versets)</a>.</p>"""
+<p class='small'>Pages : <a href='familles_souple.html'>familles (segments)</a>, <a href='cadres_souple.html'>cadres (segments)</a>,
+<a href='familles_aya.html'>familles (versets)</a>, <a href='cadres_aya.html'>cadres (versets)</a>.</p>"""
+
+
+REDIRECTION = ("<!doctype html><html lang=fr><head><meta charset=utf-8><meta http-equiv='refresh' content='0; url={n}'>"
+               "<title>Familles</title></head><body><p>Cette page s'appelle maintenant <a href='{n}'>{n}</a> (M-76).</p>"
+               "</body></html>")
+
+
+def ecrire(d: str, r: Recensement, e: G.Etage2, sorties) -> None:
+    """Les pages des familles et de leurs cadres ; l'ancien nom `groupes_*.html` renvoie vers `familles_*.html` (M-76)."""
+    (sorties / f"familles_{d}.html").write_text(page_groupes(r, e), encoding="utf-8")
+    (sorties / f"cadres_{d}.html").write_text(page_cadres(r, e), encoding="utf-8")
+    (sorties / f"groupes_{d}.html").write_text(REDIRECTION.format(n=f"familles_{d}.html"), encoding="utf-8")

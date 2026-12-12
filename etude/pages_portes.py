@@ -220,7 +220,7 @@ def section_accueil(res: dict, has: dict, crit: dict) -> str:
 <h2>Lot 1 bis : la porte, les fiches, les vues (M-16)</h2>
 <p>La porte (union des portes 1, 2 et 3) remplace la règle d'admission du lot 1 (60 %, inclusion, filtre de 6 cases).
 Aucune paire n'est rejetée après la porte : chacune a sa fiche, et les vues sont des tris. La vue « à vérifier » réunit
-les paires de la seule porte 3 (M-20). Les groupes, les cadres et le réseau (lot 2 bis) sont construits sur la vue
+les paires de la seule porte 3 (M-20). Les familles, les cadres et le réseau (lot 2 bis) sont construits sur la vue
 « variation ».</p>
 <div class='wrap'><table><tr><th>découpage</th><th>paires (fiches)</th><th>hasard</th><th>vue « variation »</th><th>hasard</th>
 <th>vue « partage »</th><th>vue « à vérifier »</th><th>hasard</th><th>par suites surveillées</th><th></th></tr>{rows}</table></div>"""

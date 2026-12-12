@@ -22,7 +22,7 @@ ETAGES = [
          ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
     {"id": "suites", "nom": "Les suites fixes",
-     "phrase": "Ce qui revient à l'identique : parties communes, formules, أجزاء, cadres à trou, répétitions.",
+     "phrase": "Ce qui revient à l'identique : parties communes, formules, أجزاء, cadres à trou, répétitions. Chemin des parties communes (M-76) : la partie commune → sa fiche → ses cases → les ensembles des صيغ.",
      "pages": [
          ("parties_souple.html", "Parties communes", "une fiche par partie commune : prolongements, cases, place, clôture (M-65)", True),
          ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris, cherchés dans tout le Coran contre le hasard (M-66)", False),
@@ -32,11 +32,11 @@ ETAGES = [
          ("cadres_courts_souple.html", "Cadres courts", "cadres des textes de 2 ou 3 mots", True),
          ("repetitions.html", "Répétitions", "segments répétés tels quels : refrains et formules entières", False)]},
     {"id": "familles", "nom": "Familles et réseau",
-     "phrase": "Les paires de variation réunies : familles, matrices, cadres, et le réseau des changements.",
+     "phrase": "Un même texte qui varie : les textes reliés de proche en proche par les paires « variation ». Chemin des familles (M-76) : la famille → sa matrice, son gabarit, son cadre → les règles. Une famille n'est pas une partie commune.",
      "pages": [
-         ("reseau_souple.html", "Réseau", "flèches, axes et carrés des changements", True),
-         ("groupes_souple.html", "Familles", "familles de textes, noyaux, matrices et gabarits", True),
-         ("cadres_souple.html", "Cadres des familles", "le cadre de chaque famille, cherché dans tout le Coran", True)]},
+         ("familles_souple.html", "Familles", "familles de textes, noyaux, matrices et gabarits", True),
+         ("cadres_souple.html", "Cadres des familles", "le cadre de chaque famille, cherché dans tout le Coran", True),
+         ("reseau_souple.html", "Réseau", "flèches, axes et carrés des changements dans les familles", True)]},
     {"id": "regles", "nom": "Les règles",
      "phrase": "Dans chaque cadre : ce qui varie, ce qui ne varie jamais, ce qui va ensemble.",
      "pages": [
@@ -70,7 +70,7 @@ ETAGES = [
 
 RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et par M-74 : (fichier, journal, objet, repris par)
     ("typologie_revue.html", "M-57", "revoir la typologie : la forme de ce que les paires partagent", "la typologie M-58"),
-    ("typologie_contenus.html", "M-60", "forme et contenu : un groupe par partie commune identique", "les fiches des parties communes (M-64, M-65)"),
+    ("typologie_contenus.html", "M-60", "forme et contenu : les paires réunies par partie commune identique", "les fiches des parties communes (M-64, M-65)"),
     ("portes_elargies.html", "M-45", "les portes par bases et par racines (essai)", "l'échelle des portes (M-46)"),
     ("arbres_souple.html", "M-39", "les arbres des suites qui partent d'un mot ou d'une formule", "M-49 et les prolongements des fiches (M-65)"),
     ("lecture_arbres_souple.html", "M-41", "trois arbres lus pas à pas", "M-49 et les prolongements des fiches (M-65)"),
@@ -80,7 +80,7 @@ RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et 
 
 ARCHIVES = [   # pages datées des premiers essais
     ("2026-11-13_exemple_inna_fi_dhalika.html", "M-04", "exemple travaillé : le cadre إِنّ فِى ذَٰلِك لَـ…"),
-    ("2026-11-14_exemple_noyaux.html", "M-08", "découper un groupe trop étendu en noyaux"),
+    ("2026-11-14_exemple_noyaux.html", "M-08", "découper une famille trop étendue en noyaux"),
     ("2026-11-15_M-11_zones.html", "M-11", "compter les zones de changement au lieu des opérations"),
     ("2026-11-15_mesure_carres.html", "M-10", "mesure des carrés du réseau"),
     ("2026-11-16_M-13_sac.html", "M-13", "le sac de mots : partage, ordre, dispersion"),

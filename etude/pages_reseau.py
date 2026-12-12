@@ -27,7 +27,7 @@ def page_reseau(r: Recensement, rs: RS.Reseau) -> str:
     top = sorted(par, key=lambda g: -sum(par[g].values()))[:10]
     g2 = barres([f"G{g}" for g in top], [("fermés", [par[g]["fermé"] for g in top], "var(--s3)"),
                                          ("ouverts", [par[g]["ouvert"] for g in top], "var(--s2)")],
-                "Les dix groupes qui portent le plus de carrés",
+                "Les dix familles qui portent le plus de carrés",
                 notes=[f"{len(rs.groupes[g - 1])} textes" for g in top])
     carres = sorted(rs.carres, key=lambda c: (c.groupe, not c.ferme, c.t))
     rows = []
@@ -51,12 +51,12 @@ est écrit (comme segment, ou comme suite dans un verset) ; <b>ouvert</b> : il n
 n'est jamais écrit ici comme une phrase : il est décrit par ses deux changements et leurs références. Aucun test
 statistique sur cette page : les carrés seront comparés au hasard à l'échelle d'un cadre (lot 3).</p>
 <p><b>{s['fleches']:,}</b> flèches, {s['axes']:,} places de changement ; <b>{s['carres']:,}</b> carrés dans
-{s['groupes_avec_carres']} groupes : {s['fermes_segment'] + s['fermes_verset']:,} fermés, {s['ouverts']:,} ouverts.</p>
+{s['groupes_avec_carres']} familles : {s['fermes_segment'] + s['fermes_verset']:,} fermés, {s['ouverts']:,} ouverts.</p>
 {g1}{g2}
-<div class='filters'><label>Groupe <input id='fg' size='5' placeholder='ex. 1'></label>
+<div class='filters'><label>Famille <input id='fg' size='5' placeholder='ex. 1'></label>
 <label>État <select id='fe'><option value=''>tous</option><option value='1'>fermés</option><option value='0'>ouverts</option></select></label>
 <span id='cnt' class='small'></span></div>
-{note}<div class='wrap'><table id='t'><tr><th>groupe</th><th>texte de départ</th><th>premier changement</th>
+{note}<div class='wrap'><table id='t'><tr><th>famille</th><th>texte de départ</th><th>premier changement</th>
 <th>second changement</th><th>quatrième coin</th></tr>{''.join(rows)}</table></div>
 <script>
 const f=()=>{{const g=fg.value.trim().replace(/^G/i,'');let c=0;
@@ -74,6 +74,6 @@ def section_accueil(res: dict) -> str:
         f"<td><a href='reseau_{d}.html'>réseau</a></td></tr>" for d, x in res.items())
     return f"""
 <h2>Lot 2 bis : le réseau de variations (M-08)</h2>
-<p>Flèches (paires de la vue « variation » à une zone), carrés et quatrième coin. Les groupes sont les parties du
+<p>Flèches (paires de la vue « variation » à une zone), carrés et quatrième coin. Les familles sont les parties du
 réseau ; les noyaux ne servent qu'à l'affichage.</p>
 <div class='wrap'><table><tr><th>découpage</th><th>flèches</th><th>carrés</th><th>fermés</th><th>ouverts</th><th></th></tr>{rows}</table></div>"""

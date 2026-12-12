@@ -335,7 +335,7 @@ ailleurs. Le segment voit beaucoup plus de variations que le verset.</p>{graph_r
 <h2>Pages</h2><ul>
 <li><a href='paires_souple.html'>Paires de segments</a> et <a href='paires_aya.html'>paires de versets</a> (filtres par niveau, opération, mot)</li>
 <li><a href='repetitions.html'>Répétitions : refrains et formules</a></li>
-<li><a href='groupes_souple.html'>Groupes et noyaux : matrices et gabarits</a> (<a href='groupes_aya.html'>versets</a>)</li>
+<li><a href='familles_souple.html'>Familles et noyaux : matrices et gabarits</a> (<a href='familles_aya.html'>versets</a>)</li>
 <li><a href='cadres_souple.html'>Cadres retrouvés dans tout le Coran</a> (<a href='cadres_aya.html'>versets</a>)</li>
 <li><a href='2026-11-13_exemple_inna_fi_dhalika.html'>Exemple travaillé : <span class='ar'>إِنّ فِى ذَٰلِك لَـ…</span></a> (avant le lot 1)</li></ul>
 <p class='small'>Tables : <code>tables/</code> (CSV). Journal du calcul : <code>journal_calcul.json</code>.

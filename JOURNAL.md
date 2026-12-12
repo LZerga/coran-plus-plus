@@ -3250,3 +3250,50 @@ Propositions (à trancher) :
    à sa fiche, à ses cases et aux ensembles des صيغ (ce qui remplit les places autour d'une partie fixe). Le mot
    « groupe » disparaît des pages : on dit « famille » (lot 2) et « partie commune » (M-64) ; la page
    `groupes_souple.html` devient `familles_souple.html`. Défaut : les noms actuels.
+
+**Décision de l'auteur sur M-75 (2)** (2026-12-12) : « oui, sépare-les ». Et trois questions : « quand tu les sépares,
+comment les parties communes seront-elles classées ? Je pense que la typologie peut devenir un type d'analyse des
+familles (par exemple le passage d'une forme x … y à un autre type de forme). Autre chose : dans les entrées il y a
+"formules" et "formule partagée" : est-ce la même chose ? »
+
+### M-76 — Familles et parties communes séparées (2026-12-12, présentation et noms, rien de recalculé)
+Protocole (fixé avant d'écrire) :
+1. **Les mots.** « Famille » : les textes reliés de proche en proche par les paires « variation » (lot 2 ; ce que le
+   code et les tables appellent `groupe` dans `noyaux_*.csv`). « Partie commune » : les paires de même forme et de même
+   partie commune (M-64 ; colonne `groupe` de `typologie_*.csv`, fiches `parties_*`). Le mot « groupe » disparaît des
+   pages pour ces deux objets ; les noms de colonnes des tables restent (traçabilité, aucun programme cassé) ; les
+   numéros (`G12`, `S06630`) restent. Les « groupes » des validations (G1 à G5 d'un échantillon) ne sont pas touchés ;
+   les cinq « groupes » de natures deviennent cinq « catégories ».
+2. **Les pages.** `groupes_*.html` devient `familles_*.html` (« Familles et noyaux ») ; l'ancien nom renvoie vers le
+   nouveau. Pages refaites sans le calcul entier : familles, cadres des familles et réseau (`python -m
+   etude.calcul_familles` : recensement, porte, familles, réseau, mêmes fonctions et mêmes paramètres que le calcul
+   principal), parties communes (`python -m etude.calcul_parties`), typologie (`python -m etude.pages_typologie`). On
+   vérifie que les chiffres sont les mêmes qu'avant (nombre de familles, de noyaux, de cadres ; nombre de parties
+   communes).
+3. **Deux chemins dans la navigation** : la famille (un même texte qui varie) → matrice, gabarit, cadre → règles ; la
+   partie commune (une partie fixe partagée) → sa fiche → ses cases → les ensembles des صيغ. Chaque étage le dit en une
+   phrase.
+
+**Fait M-76** (2026-12-12). Pages `familles_souple.html` et `familles_aya.html` (« Familles et noyaux » ; l'ancien nom
+renvoie vers le nouveau), cadres des familles et réseau refaits par `python -m etude.calcul_familles` (547 s) : **aucun
+écart** avec le dernier calcul entier (familles, noyaux, cadres, flèches, carrés). Parties communes refaites par
+`python -m etude.calcul_parties` (158 s) : tables `parties_*.csv` et `parties.json` identiques octet pour octet. Le mot
+« groupe » ne désigne plus, dans les pages, ni une famille ni une partie commune ; la page des parties communes dit
+comment elles sont rangées et leur chemin ; l'étage « Familles et réseau » commence par les familles. Restent : la page
+« Tous les chiffres » (`chiffres.html`, archives) garde l'ancien mot jusqu'au prochain calcul entier ; les noms de
+colonnes des tables (`groupe`) ne changent pas. 2 tests nouveaux.
+
+**Réponses aux trois questions** (rien calculé) :
+1. **Comment les parties communes sont rangées** : par leur forme (où elles sont dans les textes : début commun, fin
+   commune, milieu, cadre, chaîne, croisée), puis par leurs prolongements (de la plus courte à la plus longue, l'arbre de
+   M-60), et par leur nombre de textes ; plus tard par leur sorte de mots (M-68 (4), protocole à écrire).
+2. **La typologie comme analyse des familles** : une famille relie des textes par des paires ; chaque paire a sa forme.
+   Lire, dans chaque famille, les formes de ses paires et leurs enchaînements (A et B ont un début commun, B et C un
+   cadre…) serait une analyse au sens de M-73 : la typologie décrit une paire, son usage dans les familles analyse.
+   Question M-76 (1).
+3. **« Formules » et « Formule partagée » ne sont pas la même chose.** « Formules » (`formules_souple.html`, étage « Les
+   suites fixes », M-48) : l'inventaire des **suites de mots** qui reviennent (3 mots ou plus, ou 2 dont un non surveillé),
+   une fiche par formule. « Formule partagée » (`vue_formule_partagee_souple.html`, étage « Les paires », M-48 bis) : une
+   **vue de paires** dont les deux textes partagent un bloc d'au moins 3 mots. Cette vue et « Partage faible » sont déjà
+   fondues dans « Partage » par votre décision M-68 (1), appliquée à l'étape 4 ; d'ici là, les deux sous-entrées peuvent
+   quitter la navigation (question M-76 (2)).
