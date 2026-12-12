@@ -3297,3 +3297,79 @@ colonnes des tables (`groupe`) ne changent pas. 2 tests nouveaux.
    **vue de paires** dont les deux textes partagent un bloc d'au moins 3 mots. Cette vue et « Partage faible » sont déjà
    fondues dans « Partage » par votre décision M-68 (1), appliquée à l'étape 4 ; d'ici là, les deux sous-entrées peuvent
    quitter la navigation (question M-76 (2)).
+
+### M-77 — Vos décisions sur les douze questions (2026-12-12)
+Réponse de l'auteur : « oui pour 1 - 3 - 4 - 5 - 6 - 11 - 10 ; pour la question 2 : qu'est-ce qui se passe quand un
+segment ou une paire de la vue 1 croise une partie commune ? Pour la 8 : j'opte pour la (c). Je n'ai pas compris la
+question 9. Pour la question 7, déjà je n'aime pas la façon d'écrire les fiches ; je suis d'accord pour (c), mais dans
+l'ensemble je ne suis pas très satisfait de ces fiches : fais un effort pour les améliorer. Je suis d'accord pour 12 (on
+laisse après). »
+- **M-59 (1) tranchée** : les quatre vues restent pour ranger (1 variation, 2 partie partagée, 3 morceaux, 4 à
+  vérifier), la moitié comme frontière de la vue 1 ; chaque paire reçoit sa place sur la carte du dégradé. Appliqué à
+  l'étape 4.
+- **M-59 (3) tranchée** : la zone incertaine reste dans la vue 1 (c'était déjà le cas).
+- **M-60 (3) fermée** : pas de marque « partie sans mot ancré » ; la colonne « sorte de la partie commune » (M-68 (4))
+  la remplace.
+- **M-76 (2) tranchée** : « Formule partagée » et « Partage faible » quittent la navigation (les pages restent, reliées
+  depuis « Partage »).
+- **M-59 (5) tranchée** : les noms des formes restent, sauf « un جزء commun au milieu », qui devient **« le milieu
+  commun »**.
+- **M-73 tranchée** : l'étude se range en deux niveaux, la description puis l'analyse ; le contrôle (hasard,
+  validations) traverse les deux.
+- **M-75 (1) tranchée** : la répétition deviendra la quatrième question de la typologie, une fois M-72 réglée.
+- **M-72 (1) tranchée** : la variante **(c)** (suites de 2 mots ou plus, mot seul à racine, petit mot seul sauf la واو).
+  Noté : en (c), le compte des textes ne dépasse pas le contrôle H1 (1 570 contre 1 584 au plus haut) ; les petits mots
+  seuls restent marqués « dans le hasard » sur la page (une marque, pas un filtre).
+- **M-76 (1) acceptée, reportée** : la typologie comme analyse des familles, après la stabilisation des familles.
+- En attente : M-59 (2) (question de l'auteur, réponse ci-dessous) ; M-72 (2) (à réexpliquer) ; M-65 (1) (les fiches à
+  refaire : prototype d'abord).
+
+**Réponse à la question de l'auteur sur M-59 (2)** (lue dans `typologie_souple.csv` et `noyaux_souple.csv`, rien de
+recalculé) : une paire de la vue 1 appartient aux deux chemins à la fois, sans conflit. Ses deux textes sont dans une
+famille (la paire sert à les relier) ; la paire elle-même est rangée sous sa partie commune (avec les autres paires qui
+ont la même partie à la même place). Sur 13 082 paires dont les deux textes sont dans la même famille, 7 586 ont une
+partie commune qui ne sort pas de cette famille ; 5 496 partagent leur partie commune avec des paires hors de la
+famille (autre famille, ou textes hors famille). Exemple : la partie `و مَا … مِن دُون ٱللَّه` (début commun) réunit
+5 paires, dont 3 dans une même famille (2:107 / 10:66, 2:107 / 42:46, 10:66 / 42:46) et 2 hors de toute famille
+(avec 10:37).
+
+### M-78 — Des fiches de parties communes plus claires : protocole de l'essai (2026-12-12, présentation)
+Demande de l'auteur (M-65 (1)) : « je n'aime pas la façon d'écrire les fiches ; d'accord pour (c) ; dans l'ensemble je ne
+suis pas très satisfait de ces fiches : fais un effort pour les améliorer ». Constat de Claude Code sur la fiche
+actuelle : elle ne montre pas les textes ; elle parle par numéros (`S00936`) ; la lecture des cases est en jargon
+(« genre », « dispersée », « pas assez ») ; tout est sur une ligne serrée.
+Protocole (fixé avant d'écrire ; présentation seulement, aucun chiffre nouveau) :
+1. **En tête** : la partie commune en grand, sa forme en mots (« le cadre », « la clôture change »…), et une phrase :
+   dans combien de textes, réunis par combien de paires ; combien de textes elle finit.
+2. **Les textes** : chaque texte sur une ligne, aligné sur la partie commune (avant · partie · trou · partie · après),
+   la partie fixe en couleur, ce qui change en clair, la référence au bout ; les 15 premiers visibles, les autres
+   repliés.
+3. **Ce qui change** : pour chaque case (avant, après, entre deux morceaux), ses remplissages avec leur nombre, et une
+   phrase sans jargon (combien de remplissages différents ; combien de racines ; part des couples de même racine).
+4. **Elle se prolonge** : la partie plus courte et les parties plus longues, écrites en arabe (pas en numéros), cliquables.
+5. **Ses familles** (M-65 (1) (c)) : dans combien de familles sont ses textes, combien n'en ont aucune ; lien vers la
+   famille.
+6. En petit, à la fin : le numéro, la composition, la formule de l'inventaire.
+Essai : une page `fiches_essai.html` avec la fiche de 6 parties communes (segments souples) : `و مَا … مِن دُون ٱللَّه`
+(l'exemple ci-dessus) et, pour chaque forme (cadre, chaîne, début commun, fin commune, milieu), la partie la plus portée
+parmi celles qui ont de 5 à 25 textes ; à côté, le lien vers l'ancienne fiche. Toutes les fiches ne seront refaites
+qu'après votre avis.
+
+**Fait (M-77, M-78)** (2026-12-12 ; présentation seulement, rien de recalculé) :
+- **M-73** : l'accueil et la navigation se rangent en deux niveaux. *Décrire* : les paires (typologie d'abord, vues,
+  mots qui changent, dégradé, porte, couverture), les parties communes (fiches, formules, أجزاء, squelettes,
+  répétition, répétitions), les familles, les ensembles des صيغ. *Analyser* : le chemin des familles (cadres des
+  familles, réseau, règles, catalogue, classes, cadres courts, surgénération), le chemin des parties communes (cases).
+  *Contrôle* : les validations. Puis les archives. Les pages ne changent pas d'adresse.
+- **M-76 (2)** : « Formule partagée » et « Partage faible » ne sont plus dans la navigation ; la page « Partage » y
+  mène toujours.
+- **M-59 (5)** : « le milieu commun » dans la typologie et les fiches des parties communes (pages refaites ; tables
+  identiques).
+- **M-78, essai** : `python -m etude.fiches_parties` (60 s) écrit `fiches_essai.html`, six fiches (segments
+  souples) : `و مَا … مِن دُون ٱللَّه` (S00936), et la partie la plus portée de 5 à 25 textes pour chaque forme :
+  `و مَا … ٱللَّه` (cadre, 17 textes), `و … فِى ٱلسَّمَٰوَٰت و … ٱلْأَرْض` (chaîne), `إِنّ فِى ذَٰلِك` (début commun, 25
+  textes), `إِن كُنتُم صَٰدِقِين` (fin commune, 22 textes), `جَنَّٰت تَجْرِى مِن تَحْتهَا ٱلْأَنْهَٰر` (milieu). Écart
+  au protocole : dans « avant la partie », un long remplissage garde les 8 mots les plus proches de la partie (et non
+  les 8 premiers). Question M-78 dans `A_TRANCHER.md`.
+- `A_TRANCHER.md` ne garde que trois questions : M-59 (2) (avec la réponse à votre question), M-72 (2) (réexpliquée
+  avec votre n° 30), M-78.

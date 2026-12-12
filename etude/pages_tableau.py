@@ -10,7 +10,7 @@ from .pages_formes import taux as graphe_taux
 from .typologie_exemples import marquer
 
 NOMS_FORMES = {"cadre x ▢ y": "le cadre", "chaîne x ▢ y ▢ z": "la chaîne", "début commun x ▢": "la clôture change",
-               "fin commune ▢ y": "l'ouverture change", "milieu ▢ x ▢": "un جزء commun au milieu",
+               "fin commune ▢ y": "l'ouverture change", "milieu ▢ x ▢": "le milieu commun",                 # M-59 (5), M-77
                "croisée": "l'ordre change", "sans partie commune": "sans partie commune"}
 SCHEMA = {"cadre x ▢ y": "x ▢ y", "chaîne x ▢ y ▢ z": "x ▢ y ▢ z", "début commun x ▢": "x ▢", "fin commune ▢ y": "▢ y",
           "milieu ▢ x ▢": "▢ x ▢", "croisée": "x … y croisés", "sans partie commune": "▢"}

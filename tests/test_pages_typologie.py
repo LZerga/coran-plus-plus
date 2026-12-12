@@ -39,3 +39,27 @@ def test_plus_de_groupe_dans_la_section_des_parties():
     rows = [ligne("début commun x ▢", "continue · formule", "a b c", "a b c d")]
     h = PTY.section_parties(rows, "souple")
     assert "groupe" not in h.replace("groupe_", "") and "famille" in h
+
+
+def test_fiche_claire_decoupe_et_phrase():
+    """M-78 : un texte coupé sur sa partie commune ; la lecture d'une case sans jargon."""
+    import collections
+    from etude import cases as CA
+    from etude import fiches_parties as FP
+    f = "a b c d e f".split()
+    assert FP.decouper(f, [(1, 1), (3, 2)]) == [("av", ["a"]), ("fixe", ["b"]), ("tr", ["c"]), ("fixe", ["d", "e"]),
+                                                ("ap", ["f"])]
+    c = CA.Case("après", "x", 3, collections.Counter({"w": 2, "bord": 1}))
+    c.autres["bord"] = 1
+    t = FP.phrase_case(c)
+    assert "2 remplissages différents pour 3 textes" in t and "bord" in t and "genre" not in t
+
+
+def test_niveaux_du_plan():
+    """M-73 : chaque étage a un niveau connu ; la navigation les nomme."""
+    from etude import plan
+    ids = {n for n, _, _ in plan.NIVEAUX}
+    assert all(e["niveau"] in ids for e in plan.ETAGES)
+    n = plan.nav()
+    assert "décrire" in n and "analyser" in n
+    assert "vue_formule_partagee_souple.html" not in n and "familles_souple.html" in n

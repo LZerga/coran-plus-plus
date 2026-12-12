@@ -39,6 +39,11 @@ DECISIONS = [
     ("M-68 (2)", "2026-12-04", "La واو isolée ne compte pas dans le squelette.", "appliquée"),
     ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine.", "protocole à écrire"),
     ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte.", "protocole à écrire"),
+    ("M-72 (1)", "2026-12-12", "La répétition : variante (c) (suites, mot seul à racine, petit mot seul sauf la واو) ; elle deviendra la 4e question de la typologie (M-75 (1)).", "protocole à écrire"),
+    ("M-73", "2026-12-12", "L'étude se range en deux niveaux : décrire, puis analyser ; le contrôle traverse les deux.", "appliquée"),
+    ("M-74", "2026-12-12", "Une seule page pour la typologie.", "appliquée"),
+    ("M-76", "2026-12-12", "Familles et parties communes séparées : deux chemins ; le mot « groupe » n'est plus employé.", "appliquée"),
+    ("M-59 (1), (3), (5)", "2026-12-12", "Les quatre vues restent pour ranger, avec la place de chaque paire sur la carte ; la zone incertaine reste dans la vue 1 ; « le milieu commun ».", "à appliquer avec les vues"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)

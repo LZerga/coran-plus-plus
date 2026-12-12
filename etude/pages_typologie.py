@@ -208,10 +208,10 @@ Les quatre vues retrouvent presque les anciennes lettres (vue 1 ≈ A, vue 2 ≈
 toutes les paires continues, elles feraient une seule famille de {_n(fam['toutes les paires continues']['plus_grande'])}
 textes. La carte continue des paires, où les vues sont tracées : <a href='typologie_degrade.html'>le dégradé des
 vues</a> (M-62).</p>
-<p><b>Questions ouvertes</b> (dans <code>A_TRANCHER.md</code>) : M-59 (1) les vues et la moitié ; M-59 (2) les familles
-sur la vue 1 ; M-59 (3) la zone incertaine (une ouverture ou une clôture courte, le reste autre) ; M-59 (5) les noms
-des lignes (« le cadre », « la chaîne », « la clôture change », « l'ouverture change », « un جزء commun au milieu »,
-« l'ordre change »).</p></div>"""
+<p><b>Décidé (M-77, 2026-12-12)</b> : les quatre vues restent pour ranger, la moitié comme frontière de la vue 1, et
+chaque paire aura sa place sur la carte (M-59 (1)) ; la zone incertaine reste dans la vue 1 (M-59 (3)) ; les noms des
+formes restent, « le milieu commun » remplaçant « un جزء commun au milieu » (M-59 (5)). Appliqué à l'étape 4.
+<b>Encore ouverte</b> : M-59 (2), les familles sur la vue 1 seulement.</p></div>"""
 
 
 def section_parties(rows: list[dict], d: str) -> str:
@@ -353,7 +353,7 @@ paires. Cette page réunit les trois anciennes entrées « Typologie », « Tabl
 <li><a href='#lire'>Lire une paire en trois questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
 <li><a href='#formes'>Les sept formes, avec des exemples</a></li><li><a href='#composition'>La composition</a></li>
 <li><a href='#trous'>Les trous</a></li><li><a href='#natures'>Les natures</a></li>
-<li><a href='#parties'>Les parties communes</a></li><li><a href='#vues'>Ce qui attend votre décision</a></li>
+<li><a href='#parties'>Les parties communes</a></li><li><a href='#vues'>Les vues</a></li>
 <li><a href='#mesures'>Mesures annexes</a></li><li><a href='#limites'>Limites connues</a></li></ol></div>
 
 <h2 id='lire'>1. Lire une paire en trois questions</h2>
@@ -402,7 +402,7 @@ racine). Cinq catégories, quatorze natures. Sous chaque nature, une paire qui n
 <h2 id='parties'>7. Les parties communes</h2>
 {section_parties(rows, d)}
 
-<h2 id='vues'>8. Ce qui attend votre décision : les vues</h2>
+<h2 id='vues'>8. Les vues : ce qui est décidé, ce qui attend</h2>
 {section_vues(o)}
 
 <h2 id='mesures'>9. Mesures annexes</h2>
