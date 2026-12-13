@@ -5,7 +5,15 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-13.
 
 ## À faire de votre côté
 
-Rien pour l'instant.
+**Relire les deux protocoles** (journal, M-83 et M-84) et me dire « lance » ou ce qu'il faut changer. Rien n'est
+calculé avant. Les choix par défaut à regarder :
+- **M-83, la forme lue par racine** : un couple aligné de même racine (par exemple `أَنفَقْتُم` / `تُنفِقُوا`) devient une
+  place de la forme, écrite `[نفق]` ; deux mots de même base **sans** racine (deux pronoms) restent dans le trou. Puis
+  40 paires à juger à l'aveugle : laquelle des deux écritures dit le mieux ce que les deux textes ont en commun.
+- **M-84, la sorte de la partie commune** : « sans racine seulement », « à racine seulement », « mêlée », d'après
+  l'annotation ; une colonne cachée par défaut ; vos jugements déjà faits relus par sorte. Et, dans la forme, la règle
+  des mots surveillés devient « un mot **sans racine** seul ne compte qu'au bord » ; un mot à racine seul (même
+  fréquent) compte partout. Si plus de 5 % des paires changent de forme, je vous montre les exemples avant d'appliquer.
 
 ## À trancher (0)
 
@@ -13,7 +21,7 @@ Rien pour l'instant.
 
 ## Reste à faire, dans l'ordre
 
-1. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie) ; puis **la répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
+1. **Calculer M-83 et M-84** (protocoles écrits, en attente de votre accord) ; puis **la répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
 2. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
 3. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)).
 4. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.

@@ -3495,3 +3495,64 @@ quinze parties en morceaux qui ont le plus de textes. Constat en passant : une p
 textes que la plus courte (dans le plus grand arbre, `و` 74 textes, `و مَا` 131) ; la page ne dit donc pas « moins de
 textes ». Pages : `parties_souple.html` 13,2 Mo (12,1 avant), `parties_aya.html` 16,1 Mo (14,6) ; la page des segments
 se charge en 3,7 s.
+
+### M-83 — Protocole de M-68 (3) : une seconde lecture de la forme, avec les couples de même racine (2026-12-13, fixé avant le calcul)
+Décision de l'auteur (M-68 (3), 2026-12-04) : « d'accord pour ce qui concerne les cas comme la paire 71 ». Aujourd'hui,
+la forme ne retient que le تطابق (mots identiques alignés) ; un couple de même racine (تشابه) reste dans le trou.
+Protocole (rien n'est calculé avant votre accord sur ce texte ; segments souples et versets ; toutes les paires de la
+porte) :
+1. **Même alignement.** Le comparateur aligne la paire comme aujourd'hui ; rien ne change dans l'alignement.
+2. **Seconde lecture.** Un couple aligné dont les deux mots ont **la même racine** dans l'annotation (mêmes mots à une
+   lettre, un pronom ou une صيغة près : codes 1, 2 et 3 du comparateur) devient une **place de la forme**, au même titre
+   qu'un mot identique ; il se colle aux mots identiques voisins s'il les touche dans les deux textes. Il s'écrit par sa
+   racine entre crochets : `و مَا [نفق] مِن … فَإِنّ ٱللَّه` (n° 71, 2:270 / 3:92). **Valeur par défaut** : un couple de même
+   base **sans racine** (par exemple deux pronoms) n'entre pas ; il reste dans le trou, et on compte ces couples.
+3. **Le reste comme la première lecture** : forme, continue ou discontinue, plus long bloc, trous et leurs natures (M-58).
+   Une place de racine seule, sans mot identique à côté, compte comme un mot à racine (elle n'est pas un petit mot isolé).
+4. **Ce qu'on décrit** (deux lectures côte à côte, la première reste la référence) : pour chaque paire, la forme, la
+   composition et la partie commune dans les deux lectures ; combien de paires changent de forme, de composition, de
+   partie commune ; le passage d'une forme à l'autre (tableau et graphique) ; combien de couples de même racine entrent
+   dans la forme, et lesquels reviennent le plus (racines, avec exemples et références) ; les parties communes de la
+   seconde lecture : combien, et combien de paires rejoignent une partie commune plus grande grâce à une place de racine.
+5. **Contrôle interne** (une marque, pas un filtre) : le nombre de parties communes d'au moins 3 textes qui ont une place
+   de racine, comparé au même nombre quand les racines sont rebattues entre les places de racine de même forme (200
+   tirages, graine fixe).
+6. **Jugement à l'aveugle** : 40 paires tirées (graine fixe) parmi celles dont la forme ou la partie commune change, en
+   proportion des changements de forme ; pour chacune, les deux écritures de la partie commune, dans un ordre tiré au
+   hasard, sans dire laquelle est laquelle. Question : « laquelle dit le mieux ce que les deux textes ont en commun ? »
+   (A, B, les deux pareil). Fichiers `validation_m83_cle.csv` et `validation_m83_reponses.csv`, comme M-50.
+7. **Sorties** : table `seconde_lecture_{d}.csv`, page `seconde_lecture_souple.html` (niveau description, étage
+   « paires »), graphiques ; tests. La seconde lecture n'entre dans la typologie et dans les fiches qu'après votre
+   jugement.
+
+### M-84 — Protocole de M-68 (4) : la sorte de la partie commune ; les mots surveillés hors de la forme (2026-12-13, fixé avant le calcul)
+Décision de l'auteur (M-68 (4), 2026-12-04) : « d'accord aussi pour intégrer les formes dans la typologie ». Tranché :
+la sorte de la partie commune devient une colonne de la typologie, cachée par défaut ; la règle des mots surveillés
+garde son rôle à la porte et ne sert plus à décrire la forme.
+Protocole (rien n'est calculé avant votre accord sur ce texte ; segments souples et versets) :
+1. **Mot à racine, mot sans racine** : lu dans l'annotation de chaque occurrence (la racine du mot dans le corpus). Sans
+   racine : les particules, pronoms, démonstratifs, relatifs, et les noms propres que l'annotation donne sans racine.
+   On ne se fie pas à une liste : le calcul donne, pour les 20 mots les plus fréquents des parties communes, s'ils ont une
+   racine (pour vérifier ce que M-68 avançait de `ٱللَّه`, `كَان`, `قَال`). Une forme qui a une racine dans un texte et
+   pas dans l'autre est comptée et montrée (écart).
+2. **La sorte de la partie commune** d'une paire (première lecture) : « sans racine seulement », « à racine seulement »
+   ou « mêlée », d'après les mots identiques de ses blocs. Colonne `sorte` dans `typologie_*.csv` et `parties_*.csv`.
+   Dans les pages, cachée par défaut : une ligne « détail » dans le pied de chaque fiche, et un filtre dans la page des
+   parties communes.
+3. **Ce qu'on décrit** : les paires et les parties communes par sorte, croisées avec la forme et la composition
+   (tableaux et graphiques) ; vos jugements déjà faits (M-31, M-47, M-48 bis, M-50, M-63, M-67) lus par sorte : la part de
+   « oui » dans chaque sorte, comparée au hasard (les sortes rebattues entre les paires jugées de la même validation,
+   1 000 tirages, graine fixe ; une marque, pas un filtre).
+4. **Les mots surveillés hors de la forme.** Aujourd'hui, dans la description de la forme (M-58, point 5), un bloc d'un
+   seul mot **surveillé** (sans racine, ou dans au moins 2 % des textes) ne compte que s'il tient un bord. Nouvelle règle :
+   un bloc d'un seul mot **sans racine** ne compte que s'il tient un bord ; un mot à racine seul compte partout, même très
+   fréquent. Le compte des blocs « ancrés » de la forme suit la même règle. La porte ne change pas.
+5. **Mesure avant d'appliquer** : on calcule les deux règles côte à côte et on compte les paires dont la forme, la
+   composition ou la partie commune change, avec les mots qui en sont la cause (les plus fréquents, avec exemples). Le
+   constat de M-39 (un mot très fréquent isolé est souvent un appariement de hasard) est vérifié : pour ces mots seuls
+   au milieu, la part des paires où ils tombent à la même place, comparée au hasard (les mêmes paires, un des deux
+   textes remplacé par un texte tiré de même longueur, 200 tirages, graine fixe). **Valeur par défaut** : si plus de 5 %
+   des paires changent de forme, je vous montre les exemples avant d'appliquer ; sinon la règle est appliquée au
+   recalcul entier (étape « recalcul » de A_TRANCHER).
+6. **Sorties** : table `sortes_{d}.csv`, page `sortes_souple.html` (niveau description, étage « paires »), graphiques ;
+   tests. Les squelettes (page d'exploration) ne sont pas touchés ici.
