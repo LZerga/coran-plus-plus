@@ -90,3 +90,34 @@ def test_fiche_de_la_page_des_parties():
     h = PPA.fiche(p, {"S1": p}, T, {}, {"S1"}, "aya")
     assert h.startswith("<details class='fiche fcd' id='S1'") and "data-t='3'" in h
     assert "class='mxp'" in h and "Ses familles" in h and "aucune famille" not in h.split("Ses familles")[0]
+
+
+def test_fiche_de_proche_en_proche():
+    """M-82 : lignes rangées mot par mot depuis la partie, un seul ordre par place ; un mot par case, aligné."""
+    from types import SimpleNamespace
+    from etude import fiches_parties as FP
+    textes = ["x a q s", "x b q s", "x a r", "x b q t", "x a q t", "x a", "x b r"]
+    T = {k: SimpleNamespace(forms=v.split(), refs=[f"1:{k + 1}"]) for k, v in enumerate(textes)}
+    p = SimpleNamespace(pos={k: [(0, 1)] for k in T})
+    h, couleurs = FP.matrice(p, T)
+    ordre = [h.index(f">1:{k}<") for k in (6, 1, 5, 3, 2, 4, 7)]
+    # « x a » s'arrête : d'abord ; puis a q s, a q t, a r ; puis b q s, b q t, b r (même ordre sous a et sous b)
+    assert ordre == sorted(ordre)
+    assert "colspan='3'>après" in h and set(couleurs["ap"]) == {"a", "b"}
+    assert h.count("class='v k0'") == 4 and "class='p0'" in h          # « q » revient plus loin : couleur pâle
+
+
+def test_prolongements_en_arbre():
+    """M-82 : la partie plus courte, la fiche, les plus longues ; les mots ajoutés en couleur ; les morceaux en tableau."""
+    from etude import fiches_parties as FP
+    from etude import parties as PA
+    assert FP.ajoutes("b c", "a b c d") == "<span class='aj'>a</span> <span class='gr'>b c</span> <span class='aj'>d</span>"
+    a = PA.Partie("S1", "début commun x ▢", "x y", pos=dict.fromkeys(range(5), []))
+    b = PA.Partie("S2", "début commun x ▢", "x y z", pos=dict.fromkeys(range(3), []), parent="S1")
+    a.enfants = ["S2"]
+    par = {"S1": a, "S2": b}
+    h = FP.prolongements(a, par, "", {"S1", "S2"})
+    assert "cette fiche" in h and "plus longue" in h and "<a href='#S2'>" in h and "<span class='aj'>z</span>" in h
+    c = PA.Partie("S3", "cadre x ▢ y", "x … w", pos=dict.fromkeys(range(4), []), morceaux=[("x", None), ("w", "S1")])
+    h = FP.prolongements(c, par, "", {"S1"})
+    assert "morceau 1" in h and "pas une partie commune à lui seul" in h and "<a href='#S1'>" in h

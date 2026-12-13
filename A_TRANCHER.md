@@ -23,6 +23,7 @@ Rien pour l'instant.
 
 ## Fait
 - **M-78 tranchée, M-81 fait (2026-12-13)** : toutes les fiches des parties communes sont des tableaux colorés (une ligne par texte, un même remplissage de la même couleur), avec ce qui change, les prolongements et les familles.
+- **M-82 fait (2026-12-13)** : dans chaque fiche, les lignes sont rangées de proche en proche (mot par mot depuis la partie ; un mot par case, un même mot de la même couleur) ; « Prolongements et morceaux » réécrit, dans chaque fiche (petit arbre, mots ajoutés en couleur) et sur la page (exemples, chiffres en tableau, arbres dessinés).
 - **Tranché le 2026-12-12** : M-59 (2) (les familles sur la vue 1 seulement : étape 4) ; M-72 (2) (les variables cherchées par paire). **M-79 fait (2026-12-13)** : la répétition lue par paire ; votre n° 30 se lit « … X Y … X Y » / « … X … », X = `مِن دُونه` ; 9 000 paires « une fois / répétée » (8 094 texte par texte).
 - **Tranché le 2026-12-12 (M-77)** : M-59 (1) (les quatre vues et la carte : étape 4) ; M-59 (3) (la zone reste dans la vue 1) ; M-59 (5) (« le milieu commun » : fait) ; M-60 (3) (fermée : remplacée par la sorte de la partie commune) ; M-73 (deux niveaux : fait, accueil et navigation) ; M-75 (1) (la répétition dans la typologie, après M-72) ; M-72 (1) (variante (c)) ; M-76 (1) (acceptée, pour plus tard) ; M-76 (2) (« Formule partagée » et « Partage faible » hors de la navigation : fait).
 - **M-78 (2026-12-12)** : essai de nouvelles fiches de parties communes, page `fiches_essai.html`.

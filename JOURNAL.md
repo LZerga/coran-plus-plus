@@ -3451,3 +3451,47 @@ identiques octet pour octet. Pour la taille des pages : avant et après la parti
 sous le tableau, seuls les remplissages colorés sont repris (les autres se lisent dans le tableau) ; couleurs par
 classes courtes. Pages : `parties_souple.html` 12,1 Mo (8,2 avant), `parties_aya.html` 14,6 Mo (7,9 avant) ; chargées
 en 3,8 s et 2,2 s dans le navigateur de l'étude. La page d'essai `fiches_essai.html` va aux archives.
+
+### M-82 — Fiches rangées de proche en proche ; prolongements et morceaux réécrits (2026-12-13, présentation)
+Demande de l'auteur sur M-81 : « est-ce qu'il est possible de les classer de proche en proche (par exemple, dans la
+fiche de إن في ذلك il y a يسمعون deux fois dans la suite du segment, et d'autres dans la case « après », qui peuvent
+être regroupés) ? Cela peut faciliter la lecture et créer un peu plus d'ordre. Est-ce que tu peux réécrire les
+"prolongements et morceaux" d'une façon plus claire et plus présentable ? »
+Constat : dans M-81, les lignes de même couleur se suivent (le mot voisin), mais à l'intérieur d'une couleur elles sont
+rangées par référence ; les mots suivants ne comptent pas.
+Protocole (fixé avant d'écrire ; présentation, aucun chiffre nouveau, tables inchangées octet pour octet) :
+1. **Rangement de proche en proche.** Les lignes d'une fiche sont rangées mot par mot en partant de la partie : d'abord
+   le mot voisin, puis le mot suivant, puis le suivant… (après la partie, on lit vers la fin du texte ; avant, vers le
+   début ; un trou se lit depuis son début). Deux textes qui ont les mêmes premiers mots se suivent donc ; un texte qui
+   s'arrête vient avant ceux qui continuent. À chaque place, les mots sont pris dans un seul ordre pour toute la
+   colonne (le plus fréquent à cette place d'abord, puis l'ordre des lettres) : sous `لَـَٔايَة` et sous `لَـَٔايَٰت`,
+   les mêmes suites (par exemple `لِقَوْم يَسْمَعُون`) viennent dans le même ordre, et se lisent en parallèle. Ordre des
+   colonnes : les trous, puis après, puis avant ; à égalité, la première référence.
+2. **Un mot par case.** Avant et après, le texte est coupé en mots alignés sur la partie (le mot voisin contre la
+   partie, puis le 2ᵉ, le 3ᵉ, le 4ᵉ ; au-delà, « … ») : un même mot à la même place a la même couleur dans sa colonne.
+   Le mot voisin garde les couleurs fortes (c'est lui que lit la case, M-65 (1) (a)) ; les mots plus loin ont une
+   couleur pâle. Les trous restent une seule case (la case lit tout le trou).
+3. **Prolongements et morceaux, dans chaque fiche** : un petit arbre — la partie plus courte au-dessus, la partie de la
+   fiche, puis les parties plus longues ; dans chaque partie, les mots ajoutés sont en couleur et le reste en gris, avec
+   le nombre de textes. Pour une partie en morceaux : un tableau, un morceau par ligne, avec sa fiche (ou « n'est pas une
+   partie commune à lui seul »).
+4. **Prolongements et morceaux, sur la page** : une explication courte avec un exemple lu dans la table, les chiffres en
+   petit tableau, les plus grands arbres dessinés de la même façon (dépliables), et les parties en morceaux qui ont le
+   plus de textes, en tableau.
+
+**Fait M-82** (2026-12-13 ; `python -m etude.calcul_parties`, 160 s ; 2 tests nouveaux). Tables `parties_*.csv`
+identiques octet pour octet. Dans chaque fiche, les lignes sont rangées mot par mot depuis la partie, avec un seul ordre
+par place : dans la fiche de `إِنّ فِى ذَٰلِك`, sous `لَـَٔايَة` comme sous `لَـَٔايَٰت`, on lit d'abord le texte qui
+s'arrête, puis `لِقَوْم يَتَفَكَّرُون`, `لِقَوْم يَسْمَعُون`, `لِقَوْم يَعْقِلُون`… dans le même ordre (formes lues dans la
+page). Avant et après, un mot par case, alignés sur la partie ; titre de colonne « avant » ou « après » sur toutes ses
+cases. **Écart au protocole (point 2)** : à l'essai, une couleur pâle par place donnait la même couleur à deux mots
+voisins différents (`لِقَوْم` à la 2ᵉ place, `يَتَفَكَّرُون` à la 3ᵉ) ; la couleur pâle suit donc le mot dans tout le
+côté (après, ou avant), quelle que soit sa place, et il y en a dix (six ne suffisaient pas : `يَسْمَعُون` restait sans
+couleur). Prolongements et morceaux : dans chaque fiche, une rubrique « Plus courte, plus longues » (petit tableau : la
+partie plus courte, la fiche, les plus longues ; mots ajoutés en couleur, le reste en gris ; une barre pour les textes)
+ou « Ses morceaux » (un morceau par ligne). Sur la page, la section est réécrite : deux sortes de liens expliquées avec
+un exemple lu dans les données, les chiffres en tableau, les dix plus grands arbres dessinés (trois ouverts), et les
+quinze parties en morceaux qui ont le plus de textes. Constat en passant : une partie plus longue peut réunir plus de
+textes que la plus courte (dans le plus grand arbre, `و` 74 textes, `و مَا` 131) ; la page ne dit donc pas « moins de
+textes ». Pages : `parties_souple.html` 13,2 Mo (12,1 avant), `parties_aya.html` 16,1 Mo (14,6) ; la page des segments
+se charge en 3,7 s.

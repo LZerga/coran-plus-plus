@@ -47,6 +47,7 @@ DECISIONS = [
     ("M-59 (2)", "2026-12-12", "Les familles de proche en proche se construisent sur la vue 1 seulement.", "à appliquer avec les vues"),
     ("M-72 (2), M-79", "2026-12-13", "La répétition se lit par paire : ce qui se répète et se trouve dans l'autre texte d'abord.", "appliquée"),
     ("M-78, M-81", "2026-12-13", "Les fiches des parties communes sont des tableaux colorés (un même remplissage, une même couleur).", "appliquée"),
+    ("M-82", "2026-12-13", "Les lignes des fiches sont rangées de proche en proche (mot par mot depuis la partie) ; prolongements et morceaux réécrits.", "appliquée"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)

@@ -35,7 +35,13 @@ STYLE = """<style>
 .cas .rem span{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:0 9px;margin:2px 3px}
 .cas .rem span b{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:11px;color:var(--ink2);font-weight:400;margin-right:4px}
 .cas .phrase{font-size:14px;color:var(--ink2)}
-.pro a,.pro span.ar{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:18px}
+.pro{border-collapse:collapse;margin:2px 0 6px;width:auto}.pro td{padding:2px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pro td.qui{font-size:12px;color:var(--ink2);white-space:nowrap}.pro td.nb{font-size:12px;color:var(--ink2);white-space:nowrap}
+.pro td.ar{direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:19px}
+.pro td.ar a{text-decoration:none}.pro td.ar a:hover{text-decoration:underline}
+.pro tr.ici td{background:var(--soft)}.pro tr.ici td.ar{font-weight:700;color:var(--s1)}
+.pro .gr{color:var(--grey)}.pro .aj{color:var(--s1);font-weight:700}.pro tr.ici .gr{color:var(--ink2)}
+.bt{display:inline-block;height:8px;background:var(--s3);border-radius:2px;vertical-align:middle}
 .mxp{border-collapse:collapse;direction:rtl;margin:4px 0 4px auto}
 .mxp th{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:11px;color:var(--ink2);font-weight:400;padding:2px 6px;border:1px solid var(--line)}
 .mxp td{border:1px solid var(--line);padding:2px 8px;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:18px;vertical-align:middle;max-width:24em}
@@ -43,6 +49,10 @@ STYLE = """<style>
 .mxp td.av{text-align:left;color:var(--ink2)}.mxp td.ap{text-align:right;color:var(--ink2)}.mxp td.tr{text-align:center}
 .mxp td b{color:var(--ink);font-weight:600}.mxp td.vide{color:var(--grey);text-align:center;font-size:13px}
 .mxp td.k0{background:color-mix(in srgb,var(--s1) 30%,transparent)}.mxp td.k1{background:color-mix(in srgb,var(--s2) 30%,transparent)}.mxp td.k2{background:color-mix(in srgb,var(--s3) 30%,transparent)}.mxp td.k3{background:color-mix(in srgb,#9b59b6 30%,transparent)}.mxp td.k4{background:color-mix(in srgb,#d4a017 30%,transparent)}.mxp td.k5{background:color-mix(in srgb,#16a5a5 30%,transparent)}
+.mxp td{text-align:center}.mxp td:empty{border-left-color:transparent;border-right-color:transparent}
+.mxp td.v{color:var(--ink);font-weight:600}
+""" + "".join(f".mxp td.p{i}{{background:color-mix(in srgb,{c} 20%,transparent)}}" for i, c in enumerate(
+    ("var(--s1)", "var(--s2)", "var(--s3)", "#9b59b6", "#d4a017", "#16a5a5", "#e67e22", "#e84393", "#27ae60", "#7f8c8d"))) + """
 .mxp td.ref{direction:ltr;font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:12px;color:var(--ink2);white-space:nowrap}
 .fc .pied{font-size:12px;color:var(--ink2);margin-top:10px;border-top:1px dashed var(--line);padding-top:4px}
 </style>"""
@@ -73,6 +83,7 @@ def decouper(forms: list[str], pos: list[tuple[int, int]]) -> list[tuple[str, li
 
 
 COULEURS = ("var(--s1)", "var(--s2)", "var(--s3)", "#9b59b6", "#d4a017", "#16a5a5")   # un même remplissage, une couleur
+PALES = 10                                                                         # couleurs pâles (mots plus loin, M-82)
 TEINTE = 30                                                                        # % de la couleur dans le fond
 
 
@@ -88,9 +99,21 @@ def _cle(sorte: str, mots: list[str]) -> str:
     return mots[-1] if sorte == "av" else mots[0] if sorte == "ap" else " ".join(mots)
 
 
+def _suite(col: str, mots: list[str]) -> list[str]:
+    """Les mots lus depuis la partie (M-82) : avant, vers le début du texte ; après et dans un trou, dans l'ordre."""
+    return mots[::-1] if col == "av" else mots
+
+
+def _ordre(cnt: collections.Counter) -> list[str]:
+    """Un seul ordre par colonne (et par place) : le plus fréquent d'abord, puis l'ordre des lettres."""
+    return [f for f, _ in sorted(cnt.items(), key=lambda x: (-x[1], x[0]))]
+
+
 def matrice(p: PA.Partie, T, contexte: int = MOTS_MAX) -> tuple[str, dict[str, dict[str, str]]]:
     """La fiche en tableau : une ligne par texte ; de droite à gauche avant, morceaux de la partie, trous, après ; un même
-    remplissage a la même couleur dans sa colonne (M-80). Rend aussi les couleurs, par colonne (av, tr0, tr1…, ap)."""
+    remplissage a la même couleur dans sa colonne (M-80). Avant et après, un mot par case, alignés sur la partie ; les
+    lignes rangées de proche en proche, mot par mot depuis la partie (M-82). Rend aussi les couleurs du mot voisin (ou du
+    trou), par colonne (av, tr0, tr1…, ap)."""
     lignes = []
     for t, pos in p.pos.items():
         cells, k = [], 0
@@ -104,23 +127,48 @@ def matrice(p: PA.Partie, T, contexte: int = MOTS_MAX) -> tuple[str, dict[str, d
     vides = {c for c in cols if c != "fixe" and all(not dict(cells).get(c) for _, cells in lignes)}
     cols = [c for c in cols if c not in vides]
     lignes = [(t, [(c, m) for c, m in cells if c not in vides]) for t, cells in lignes]
-    compte = {c: collections.Counter() for c in cols if c != "fixe"}
+    variables = [c for c in cols if c != "fixe"]
+    compte = {c: collections.Counter() for c in variables}          # le mot voisin (ou le trou) : couleurs fortes
+    loin = {c: collections.Counter() for c in variables if c in ("av", "ap")}   # les mots plus loin : couleurs pâles
+    place = {c: collections.defaultdict(collections.Counter) for c in variables}  # le mot à chaque place : rangement
     for _, cells in lignes:
         for c, mots in cells:
-            if c != "fixe":
-                compte[c][_cle(c[:2], mots)] += 1
-    couleurs = {c: {f: COULEURS[i] for i, (f, n) in enumerate(
-        [(f, n) for f, n in cnt.most_common() if f and n >= 2][:len(COULEURS)])} for c, cnt in compte.items()}
+            if c == "fixe":
+                continue
+            compte[c][_cle(c[:2], mots)] += 1
+            s = _suite(c, mots)
+            for k, w in enumerate(s):
+                place[c][k][w] += 1
+            if c in loin:
+                loin[c].update(s[1:contexte])
+    couleurs = {c: {f: COULEURS[i] for i, f in enumerate([f for f in _ordre(cnt) if f and cnt[f] >= 2][:len(COULEURS)])}
+                for c, cnt in compte.items()}
+    pales = {c: {f: i for i, f in enumerate([f for f in _ordre(cnt) if cnt[f] >= 2][:PALES])}
+             for c, cnt in loin.items()}
+    rangs = {c: {k: {w: i for i, w in enumerate(_ordre(cnt))} for k, cnt in pl.items()} for c, pl in place.items()}
 
-    def rang(c, mots):
-        f = _cle(c[:2], mots)
-        return list(couleurs[c]).index(f) if f in couleurs[c] else len(COULEURS) + (0 if f else 1)
+    def cle_ligne(x):
+        d = dict(x[1])
+        return (tuple(tuple(rangs[c][k][w] for k, w in enumerate(_suite(c, d.get(c, []))))
+                      for c in ordre_cols), tuple(int(z) for z in T[x[0]].refs[0].split(":")))
 
-    ordre_cols = [c for c in ("ap", "av") if c in compte] + [c for c in compte if c.startswith("tr")]
-    lignes.sort(key=lambda x: (tuple(rang(c, dict(x[1])[c] if c in dict(x[1]) else []) for c in ordre_cols),
-                               tuple(int(z) for z in T[x[0]].refs[0].split(":"))))
+    # de proche en proche (M-82) : les trous, puis après, puis avant ; à chaque place, un seul ordre par colonne
+    ordre_cols = [c for c in variables if c.startswith("tr")] + [c for c in ("ap", "av") if c in compte]
+    lignes.sort(key=cle_ligne)
+    larg = {c: min(contexte, max((len(dict(cells).get(c, [])) for _, cells in lignes), default=0)) or 1
+            for c in ("av", "ap") if c in compte}
     noms = {"av": "avant", "ap": "après", "fixe": "partie"}
-    tete = "".join(f"<th>{noms.get(c, 'trou')}</th>" for c in cols) + "<th>référence</th>"
+    tete = "".join(f"<th colspan='{larg[c]}'>{noms[c]}</th>" if c in larg else f"<th>{noms.get(c, 'trou')}</th>"
+                   for c in cols) + "<th>référence</th>"
+
+    def mot(c, w, k, debut="", fin=""):
+        """Une case d'un mot ; k = 0 pour le mot voisin (couleur forte), sinon couleur pâle."""
+        if k == 0:
+            cl = "v" + (f" k{COULEURS.index(couleurs[c][w])}" if w in couleurs[c] else "")
+        else:
+            cl = f"p{pales[c][w]}" if w in pales[c] else ""
+        return f"<td{(chr(32) + 'class=' + chr(39) + cl + chr(39)) if cl else ''}>{debut}{E(w)}{fin}</td>"
+
     rows = []
     for t, cells in lignes:
         tds = []
@@ -128,20 +176,22 @@ def matrice(p: PA.Partie, T, contexte: int = MOTS_MAX) -> tuple[str, dict[str, d
             if c == "fixe":
                 tds.append(f"<td class='fixe'>{E(' '.join(mots))}</td>")
                 continue
+            if c in larg:                                        # un mot par case, aligné sur la partie
+                n = larg[c]
+                s = _suite(c, mots)
+                vus = [mot(c, w, k, "… " if c == "av" and k == n - 1 and len(s) > n else "",
+                           " …" if c == "ap" and k == n - 1 and len(s) > n else "") for k, w in enumerate(s[:n])]
+                if not s:
+                    vus = ["<td class='vide'>Ø</td>"]
+                vus += ["<td></td>"] * (n - len(vus))
+                tds.extend(vus[::-1] if c == "av" else vus)
+                continue
             if not mots:
                 tds.append("<td class='vide'>Ø</td>")
                 continue
             f = _cle(c[:2], mots)
             st = f" k{COULEURS.index(couleurs[c][f])}" if f in couleurs[c] else ""      # une classe courte (taille)
-            if c == "av":
-                autour = mots[:-1][-(contexte - 1):] if contexte > 1 else []
-                txt = ("… " if len(mots) > contexte else "") + E(" ".join(autour)) + f" <b>{E(mots[-1])}</b>"
-            elif c == "ap":
-                reste = mots[1:contexte]
-                txt = f"<b>{E(mots[0])}</b> " + E(" ".join(reste)) + (" …" if len(mots) > contexte else "")
-            else:
-                txt = f"<b>{E(_court(mots))}</b>"
-            tds.append(f"<td class='{c[:2]}{st}'>{txt}</td>")
+            tds.append(f"<td class='tr{st}'><b>{E(_court(mots))}</b></td>")
         refs = T[t].refs
         r = ", ".join(refs[:3]) + (f" (+{len(refs) - 3})" if len(refs) > 3 else "")
         rows.append(f"<tr>{''.join(tds)}<td class='ref'>{E(r)}</td></tr>")
@@ -207,18 +257,67 @@ def _lien(g: str, par: dict, page: str = "", liens: set[str] | None = None) -> s
     return f"<a href='{page}#{g}'>{E(q.partie)}</a>{n}"
 
 
+ENFANTS_MAX = 10          # parties plus longues montrées dans une fiche
+
+
+def ajoutes(court: str | None, long: str) -> str:
+    """La partie `long`, les mots de `court` en gris, les mots ajoutés en couleur (M-82). Sans `court`, tout en couleur."""
+    w = long.split()
+    c = court.split() if court else []
+    i = next((k for k in range(len(w) - len(c) + 1) if c and w[k:k + len(c)] == c), None)
+    if i is None:
+        return f"<span class='aj'>{E(long)}</span>"
+    morceaux = [("aj", w[:i]), ("gr", c), ("aj", w[i + len(c):])]
+    return " ".join(f"<span class='{k}'>{E(' '.join(m))}</span>" for k, m in morceaux if m)
+
+
+def _barre(n: int, haut: int) -> str:
+    return f"<span class='bt' style='width:{max(2, round(70 * n / max(haut, 1)))}px'></span> {_pl(n, 'texte')}"
+
+
+def _rang_pro(nom: str, contenu: str, n: int, haut: int, ici: bool = False) -> str:
+    return (f"<tr{' class=ici' if ici else ''}><td class='qui'>{nom}</td><td class='ar'>{contenu}</td>"
+            f"<td class='nb'>{_barre(n, haut)}</td></tr>")
+
+
+def _vers(g: str, par: dict, page: str, liens: set[str] | None, contenu: str) -> str:
+    if liens is not None and g not in liens:
+        return contenu
+    return f"<a href='{page}#{g}'>{contenu}</a>"
+
+
 def prolongements(p: PA.Partie, par: dict, page: str = "", liens: set[str] | None = None) -> str:
-    out = []
+    """M-82 : un petit arbre (la partie plus courte, la partie de la fiche, les parties plus longues ; les mots ajoutés en
+    couleur), ou, pour une partie en morceaux, un tableau de ses morceaux."""
     if p.continue_ and p.forme in PA.CO.CONTINUES:
-        out.append("Plus courte : " + (_lien(p.parent, par, page, liens) if p.parent else "<span class='small'>aucune</span>"))
-        if p.enfants:
-            out.append(f"Plus longues ({len(p.enfants)}) : " + " · ".join(_lien(g, par, page, liens) for g in p.enfants[:10])
-                       + (" …" if len(p.enfants) > 10 else ""))
-    elif p.morceaux:
-        out.append("Ses morceaux : " + " · ".join(
-            (_lien(g, par, page, liens) if g else f"<span class='ar'>{E(m)}</span> <span class='small'>(pas une partie commune à lui seul)</span>")
-            for m, g in p.morceaux))
-    return "<div class='pro'>" + "<br>".join(out) + "</div>" if out else ""
+        if not p.parent and not p.enfants:
+            return ""
+        haut = max([p.textes] + [par[g].textes for g in p.enfants] + ([par[p.parent].textes] if p.parent else []))
+        rows = []
+        if p.parent:
+            q = par[p.parent]
+            rows.append(_rang_pro("plus courte", _vers(q.groupe, par, page, liens, f"<span class='gr'>{E(q.partie)}</span>"),
+                                  q.textes, haut))
+        rows.append(_rang_pro("cette fiche", ajoutes(par[p.parent].partie, p.partie) if p.parent else E(p.partie),
+                              p.textes, haut, True))
+        for g in p.enfants[:ENFANTS_MAX]:
+            q = par[g]
+            rows.append(_rang_pro("plus longue", _vers(g, par, page, liens, ajoutes(p.partie, q.partie)), q.textes, haut))
+        reste = len(p.enfants) - ENFANTS_MAX
+        plus = f"<p class='small'>et {_pl(reste, 'autre partie plus longue', 'autres parties plus longues')}.</p>" if reste > 0 else ""
+        return f"<table class='pro'>{''.join(rows)}</table>{plus}"
+    if p.morceaux:
+        rows = []
+        for k, (m, g) in enumerate(p.morceaux, 1):
+            if g:
+                q = par[g]
+                rows.append(f"<tr><td class='qui'>morceau {k}</td><td class='ar'>{_vers(g, par, page, liens, E(m))}</td>"
+                            f"<td class='nb'>partie commune à lui seul : {_pl(q.textes, 'texte')}</td></tr>")
+            else:
+                rows.append(f"<tr><td class='qui'>morceau {k}</td><td class='ar'><span class='gr'>{E(m)}</span></td>"
+                            f"<td class='nb'>pas une partie commune à lui seul</td></tr>")
+        return f"<table class='pro'>{''.join(rows)}</table>"
+    return ""
 
 
 def familles_de(p: PA.Partie, T, fam: dict[str, tuple[str, str]], d: str = "souple") -> str:
@@ -263,7 +362,7 @@ def corps(p: PA.Partie, par: dict, T, fam: dict, page: str = "", liens: set[str]
     return f"""<p class='resume'>{resume}</p>
 <h4>Les textes</h4>{table}
 <h4>Ce qui change</h4>{cases}
-{'<h4>Elle se prolonge</h4>' + pro if pro else ''}
+{('<h4>' + ('Ses morceaux' if p.morceaux and not p.continue_ else 'Plus courte, plus longues') + '</h4>' + pro) if pro else ''}
 <h4>Ses familles</h4>{familles_de(p, T, fam, d)}
 <div class='pied'>{pied}</div>"""
 
