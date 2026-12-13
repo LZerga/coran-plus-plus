@@ -3435,3 +3435,19 @@ colonne vide dans tous les textes est retirée (par exemple « avant » pour un 
 quatre couleurs après la partie (`لَـَٔايَة` 10, `لَـَٔايَٰت` 10, `لَعِبْرَة` 2, `لَذِكْرَى` 2) et un mot qui ne revient
 pas ; pour `إِن كُنتُم صَٰدِقِين`, trois couleurs avant la partie (`ٱللَّه` 3, `ٱلْمَوْت` 3, `بِـَٔابَائنَا` 2), les autres
 mots ne reviennent pas.
+
+### M-81 — Toutes les fiches en tableaux colorés (2026-12-13, présentation)
+Décision de l'auteur sur M-78 (après lecture de l'essai) : « oui, refais toutes les fiches ainsi ».
+Protocole (présentation, aucun chiffre nouveau) : dans `parties_souple.html` et `parties_aya.html`, chaque fiche de 3
+textes ou plus prend la forme de M-80 (tableau coloré, ce qui change, prolongements, familles), repliée sous une ligne
+de titre (la partie, sa forme, ses textes et paires) ; la recherche par mot, le filtre par forme et par nombre de textes
+restent. Les parties de deux textes restent des lignes de tableau (souples), ou seulement dans la table (versets), pour
+la taille des pages. Un prolongement est un lien quand sa fiche est sur la page, sinon il est écrit en arabe. Les
+familles se lisent dans `noyaux_*.csv` du même découpage. Tables inchangées : on le vérifie octet pour octet.
+
+**Fait M-81** (2026-12-13 ; `python -m etude.calcul_parties`, 158 s ; 1 test nouveau). Toutes les fiches de 3 textes ou
+plus sont des tableaux colorés : 2 868 fiches en segments souples, 4 233 en versets ; tables `parties_*.csv`
+identiques octet pour octet. Pour la taille des pages : avant et après la partie, le mot voisin et 3 mots autour ;
+sous le tableau, seuls les remplissages colorés sont repris (les autres se lisent dans le tableau) ; couleurs par
+classes courtes. Pages : `parties_souple.html` 12,1 Mo (8,2 avant), `parties_aya.html` 14,6 Mo (7,9 avant) ; chargées
+en 3,8 s et 2,2 s dans le navigateur de l'étude. La page d'essai `fiches_essai.html` va aux archives.

@@ -7,24 +7,22 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-13.
 
 Rien pour l'instant.
 
-## À trancher (1)
+## À trancher (0)
 
-| N° | Question | Défaut appliqué en attendant |
-|---|---|---|
-| M-78 | **Les nouvelles fiches des parties communes, en tableaux colorés** (entrée « Fiches (essai) » de l'étage « Les parties communes », six exemples, avec le lien vers l'ancienne fiche). Chaque fiche : une ligne par texte, de droite à gauche ce qui précède, la partie (fond gris), le trou, ce qui suit ; **un même remplissage a la même couleur** ; puis ce qui change, les prolongements, les familles. Cette forme vous convient-elle ? Ce qui manque, ce qui est de trop ? Si oui, toutes les fiches sont refaites ainsi. | l'ancienne fiche |
+Rien pour l'instant.
 
 ## Reste à faire, dans l'ordre
 
-1. **Trancher** la question ci-dessus.
-2. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie) ; puis **la répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
-3. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
-4. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)), les nouvelles fiches (si M-78 est adoptée).
-5. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
-6. **Les cadres passés par les règles** (remaniement 4).
-7. **La typologie comme analyse des familles** (M-76 (1), votre idée, acceptée pour plus tard) : les formes des paires d'une famille et leurs enchaînements, contre le hasard.
-8. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
+1. **Écrire les protocoles de M-68 (3) et (4)** (la forme lue par racine ; la sorte de la partie commune, colonne de la typologie) ; puis **la répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
+2. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
+3. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)).
+4. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
+5. **Les cadres passés par les règles** (remaniement 4).
+6. **La typologie comme analyse des familles** (M-76 (1), votre idée, acceptée pour plus tard) : les formes des paires d'une famille et leurs enchaînements, contre le hasard.
+7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-78 tranchée, M-81 fait (2026-12-13)** : toutes les fiches des parties communes sont des tableaux colorés (une ligne par texte, un même remplissage de la même couleur), avec ce qui change, les prolongements et les familles.
 - **Tranché le 2026-12-12** : M-59 (2) (les familles sur la vue 1 seulement : étape 4) ; M-72 (2) (les variables cherchées par paire). **M-79 fait (2026-12-13)** : la répétition lue par paire ; votre n° 30 se lit « … X Y … X Y » / « … X … », X = `مِن دُونه` ; 9 000 paires « une fois / répétée » (8 094 texte par texte).
 - **Tranché le 2026-12-12 (M-77)** : M-59 (1) (les quatre vues et la carte : étape 4) ; M-59 (3) (la zone reste dans la vue 1) ; M-59 (5) (« le milieu commun » : fait) ; M-60 (3) (fermée : remplacée par la sorte de la partie commune) ; M-73 (deux niveaux : fait, accueil et navigation) ; M-75 (1) (la répétition dans la typologie, après M-72) ; M-72 (1) (variante (c)) ; M-76 (1) (acceptée, pour plus tard) ; M-76 (2) (« Formule partagée » et « Partage faible » hors de la navigation : fait).
 - **M-78 (2026-12-12)** : essai de nouvelles fiches de parties communes, page `fiches_essai.html`.

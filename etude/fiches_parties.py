@@ -42,6 +42,7 @@ STYLE = """<style>
 .mxp td.fixe{background:var(--soft);color:var(--s1);font-weight:700;white-space:nowrap}
 .mxp td.av{text-align:left;color:var(--ink2)}.mxp td.ap{text-align:right;color:var(--ink2)}.mxp td.tr{text-align:center}
 .mxp td b{color:var(--ink);font-weight:600}.mxp td.vide{color:var(--grey);text-align:center;font-size:13px}
+.mxp td.k0{background:color-mix(in srgb,var(--s1) 30%,transparent)}.mxp td.k1{background:color-mix(in srgb,var(--s2) 30%,transparent)}.mxp td.k2{background:color-mix(in srgb,var(--s3) 30%,transparent)}.mxp td.k3{background:color-mix(in srgb,#9b59b6 30%,transparent)}.mxp td.k4{background:color-mix(in srgb,#d4a017 30%,transparent)}.mxp td.k5{background:color-mix(in srgb,#16a5a5 30%,transparent)}
 .mxp td.ref{direction:ltr;font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:12px;color:var(--ink2);white-space:nowrap}
 .fc .pied{font-size:12px;color:var(--ink2);margin-top:10px;border-top:1px dashed var(--line);padding-top:4px}
 </style>"""
@@ -87,7 +88,7 @@ def _cle(sorte: str, mots: list[str]) -> str:
     return mots[-1] if sorte == "av" else mots[0] if sorte == "ap" else " ".join(mots)
 
 
-def matrice(p: PA.Partie, T) -> tuple[str, dict[str, dict[str, str]]]:
+def matrice(p: PA.Partie, T, contexte: int = MOTS_MAX) -> tuple[str, dict[str, dict[str, str]]]:
     """La fiche en tableau : une ligne par texte ; de droite à gauche avant, morceaux de la partie, trous, après ; un même
     remplissage a la même couleur dans sa colonne (M-80). Rend aussi les couleurs, par colonne (av, tr0, tr1…, ap)."""
     lignes = []
@@ -131,15 +132,16 @@ def matrice(p: PA.Partie, T) -> tuple[str, dict[str, dict[str, str]]]:
                 tds.append("<td class='vide'>Ø</td>")
                 continue
             f = _cle(c[:2], mots)
-            st = f" style='{_fond(couleurs[c][f])}'" if f in couleurs[c] else ""
+            st = f" k{COULEURS.index(couleurs[c][f])}" if f in couleurs[c] else ""      # une classe courte (taille)
             if c == "av":
-                autour = mots[:-1][-(MOTS_MAX - 1):]
-                txt = ("… " if len(mots) > MOTS_MAX else "") + E(" ".join(autour)) + f" <b>{E(mots[-1])}</b>"
+                autour = mots[:-1][-(contexte - 1):] if contexte > 1 else []
+                txt = ("… " if len(mots) > contexte else "") + E(" ".join(autour)) + f" <b>{E(mots[-1])}</b>"
             elif c == "ap":
-                txt = f"<b>{E(mots[0])}</b> " + E(_court(mots[1:]) if len(mots) > 1 else "")
+                reste = mots[1:contexte]
+                txt = f"<b>{E(mots[0])}</b> " + E(" ".join(reste)) + (" …" if len(mots) > contexte else "")
             else:
                 txt = f"<b>{E(_court(mots))}</b>"
-            tds.append(f"<td class='{c[:2]}'{st}>{txt}</td>")
+            tds.append(f"<td class='{c[:2]}{st}'>{txt}</td>")
         refs = T[t].refs
         r = ", ".join(refs[:3]) + (f" (+{len(refs) - 3})" if len(refs) > 3 else "")
         rows.append(f"<tr>{''.join(tds)}<td class='ref'>{E(r)}</td></tr>")
@@ -183,37 +185,43 @@ def phrase_case(c: CA.Case) -> str:
 BORD = {"avant": "(début du texte)", "après": "(fin du texte)", "cadre": "(rien)"}
 
 
-def bloc_case(c: CA.Case, couleurs: dict[str, str] | None = None) -> str:
+def bloc_case(c: CA.Case, couleurs: dict[str, str] | None = None, colores_seulement: bool = False) -> str:
+    """Une case : ses remplissages (les mêmes couleurs que le tableau) et une phrase. Avec `colores_seulement`, seuls les
+    remplissages colorés sont repris (les autres se lisent dans le tableau ; taille des pages, M-81)."""
     couleurs = couleurs or {}
+    rem = [(w, k) for w, k in c.remplissages.most_common() if not colores_seulement or w in couleurs][:REMPLISSAGES]
     items = "".join(f"<span{(chr(32) + 'style=' + chr(39) + _fond(couleurs[w]) + chr(39)) if w in couleurs else ''}>"
-                    f"{E(BORD[c.sorte] if w == 'bord' else _court(w.split()))}<b>×{k}</b></span>"
-                    for w, k in c.remplissages.most_common(REMPLISSAGES))
-    reste = len(c.remplissages) - REMPLISSAGES
-    plus = f" <i class='small' dir='ltr'>(et {reste} autres)</i>" if reste > 0 else ""
+                    f"{E(BORD[c.sorte] if w == 'bord' else _court(w.split()))}<b>×{k}</b></span>" for w, k in rem)
+    reste = len(c.remplissages) - len(rem)
+    plus = f" <i class='small' dir='ltr'>(et {reste} autres{', dans le tableau' if colores_seulement else ''})</i>" if reste > 0 else ""
     return (f"<div class='cas'><div class='nom'>{E(NOM_CASE[c.sorte])}</div><div class='rem'>{items}{plus}</div>"
             f"<div class='phrase'>{E(phrase_case(c))}</div></div>")
 
 
-def _lien(g: str, par: dict, page: str = "") -> str:
+def _lien(g: str, par: dict, page: str = "", liens: set[str] | None = None) -> str:
+    """Un lien vers la fiche quand elle est sur la page (`liens`), sinon la partie écrite en arabe."""
     q = par[g]
-    return f"<a href='{page}#{g}'>{E(q.partie)}</a> <span class='small'>({_pl(q.textes, 'texte')})</span>"
+    n = f" <span class='small'>({_pl(q.textes, 'texte')})</span>"
+    if liens is not None and g not in liens:
+        return f"<span class='ar'>{E(q.partie)}</span>{n}"
+    return f"<a href='{page}#{g}'>{E(q.partie)}</a>{n}"
 
 
-def prolongements(p: PA.Partie, par: dict, page: str = "") -> str:
+def prolongements(p: PA.Partie, par: dict, page: str = "", liens: set[str] | None = None) -> str:
     out = []
     if p.continue_ and p.forme in PA.CO.CONTINUES:
-        out.append("Plus courte : " + (_lien(p.parent, par, page) if p.parent else "<span class='small'>aucune</span>"))
+        out.append("Plus courte : " + (_lien(p.parent, par, page, liens) if p.parent else "<span class='small'>aucune</span>"))
         if p.enfants:
-            out.append(f"Plus longues ({len(p.enfants)}) : " + " · ".join(_lien(g, par, page) for g in p.enfants[:10])
+            out.append(f"Plus longues ({len(p.enfants)}) : " + " · ".join(_lien(g, par, page, liens) for g in p.enfants[:10])
                        + (" …" if len(p.enfants) > 10 else ""))
     elif p.morceaux:
         out.append("Ses morceaux : " + " · ".join(
-            (_lien(g, par, page) if g else f"<span class='ar'>{E(m)}</span> <span class='small'>(pas une partie commune à lui seul)</span>")
+            (_lien(g, par, page, liens) if g else f"<span class='ar'>{E(m)}</span> <span class='small'>(pas une partie commune à lui seul)</span>")
             for m, g in p.morceaux))
     return "<div class='pro'>" + "<br>".join(out) + "</div>" if out else ""
 
 
-def familles_de(p: PA.Partie, T, fam: dict[str, tuple[str, str]]) -> str:
+def familles_de(p: PA.Partie, T, fam: dict[str, tuple[str, str]], d: str = "souple") -> str:
     """fam : texte -> (famille, premier noyau). Dans combien de familles sont les textes de la partie."""
     c = collections.Counter()
     noyau = {}
@@ -227,41 +235,47 @@ def familles_de(p: PA.Partie, T, fam: dict[str, tuple[str, str]]) -> str:
             hors += 1
     if not c:
         return "<p>Aucun de ses textes n'est dans une famille.</p>"
-    liens = " · ".join(f"<a href='familles_souple.html#{E(noyau[f])}'>famille n° {E(f)}</a> : {_pl(n, 'texte')}"
+    liens = " · ".join(f"<a href='familles_{d}.html#{E(noyau[f])}'>famille n° {E(f)}</a> : {_pl(n, 'texte')}"
                        for f, n in c.most_common(8)) + (" …" if len(c) > 8 else "")
     h = f" {_pl(hors, 'texte')} n'{'est' if hors == 1 else 'sont'} dans aucune famille." if hors else ""
     return f"<p>Ses textes sont dans {_pl(len(c), 'famille')} ({liens}).{h}</p>"
 
 
-def fiche(p: PA.Partie, par: dict, T, fam: dict, page: str = "") -> str:
-    nom = NOMS_FORMES.get(p.forme, p.forme)
+def corps(p: PA.Partie, par: dict, T, fam: dict, page: str = "", liens: set[str] | None = None, d: str = "souple",
+          contexte: int = MOTS_MAX, colores_seulement: bool = False) -> str:
+    """Le corps d'une fiche (M-80) : résumé, tableau coloré, ce qui change, prolongements, familles, pied."""
     clo = (f" Elle finit {_pl(p.cloture_textes, 'texte')} ; dans le Coran, ces textes ont "
            f"{_pl(p.cloture_occ, 'occurrence')}, dont {p.cloture_fin_verset} en fin de verset."
            if p.cloture_textes else " Elle ne finit aucun texte.")
     resume = f"Dans {_pl(p.textes, 'texte')}, réunis par {_pl(len(p.paires), 'paire')}.{clo}"
     places = ", ".join(f"{k} ({v})" for k, v in p.places.most_common())
-    table, couleurs = matrice(p, T)
+    table, couleurs = matrice(p, T, contexte)
     cles, k = [], 0
     for c in p.cases:                                  # la case et sa colonne dans le tableau
         cles.append("av" if c.sorte == "avant" else "ap" if c.sorte == "après" else f"tr{k}")
         k += c.sorte == "cadre"
-    cases = "".join(bloc_case(c, couleurs.get(cl)) for c, cl in zip(p.cases, cles)) or \
+    cases = "".join(bloc_case(c, couleurs.get(cl), colores_seulement) for c, cl in zip(p.cases, cles)) or \
         "<p class='small'>Forme croisée : l'ordre change, pas de case.</p>"
-    pro = prolongements(p, par, page)
+    pro = prolongements(p, par, page, liens)
     pied = (f"n° {E(p.groupe)} · composition : {E(p.composition)}"
             + (f" · formule de l'inventaire (M-48) : {p.formule} segments dans tout le Coran" if p.formule else "")
             + f" · place dans les textes : {E(places)}")
-    return f"""
-<section class='fc' id='{E(p.groupe)}'>
-<div class='tete'><span class='partie'>{E(p.partie)}</span>
-<span class='forme'><span class='sch'>{E(SCHEMA[p.forme])}</span> {E(nom)}</span></div>
-<p class='resume'>{resume}</p>
+    return f"""<p class='resume'>{resume}</p>
 <h4>Les textes</h4>{table}
 <h4>Ce qui change</h4>{cases}
 {'<h4>Elle se prolonge</h4>' + pro if pro else ''}
-<h4>Ses familles</h4>{familles_de(p, T, fam)}
-<div class='pied'>{pied}</div>
-</section>"""
+<h4>Ses familles</h4>{familles_de(p, T, fam, d)}
+<div class='pied'>{pied}</div>"""
+
+
+def tete(p: PA.Partie) -> str:
+    return (f"<span class='partie'>{E(p.partie)}</span> <span class='forme'><span class='sch'>{E(SCHEMA[p.forme])}</span> "
+            f"{E(NOMS_FORMES.get(p.forme, p.forme))}</span>")
+
+
+def fiche(p: PA.Partie, par: dict, T, fam: dict, page: str = "") -> str:
+    return (f"<section class='fc' id='{E(p.groupe)}'><div class='tete'>{tete(p)}</div>"
+            f"{corps(p, par, T, fam, page)}</section>")
 
 
 def lire_familles(d: str) -> dict[str, tuple[str, str]]:

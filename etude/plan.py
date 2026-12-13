@@ -34,8 +34,7 @@ ETAGES = [
     {"id": "suites", "niveau": "description", "nom": "Les parties communes",
      "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les formules, les أجزاء, les répétitions.",
      "pages": [
-         ("parties_souple.html", "Parties communes", "une fiche par partie commune : ses textes, ses prolongements, ce qui change autour, sa place (M-65)", True),
-         ("fiches_essai.html", "Fiches (essai)", "essai de fiches en tableaux colorés, six exemples, à juger (M-78, M-80)", False),
+         ("parties_souple.html", "Parties communes", "une fiche par partie commune, en tableau coloré : ses textes, ce qui change autour, ses prolongements, ses familles (M-65, M-81)", True),
          ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48)", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris, cherchés dans tout le Coran contre le hasard (M-66)", False),
@@ -89,6 +88,7 @@ RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et 
     ("lecture_arbres_souple.html", "M-41", "trois arbres lus pas à pas", "M-49 et les prolongements des fiches (M-65)"),
     ("typologie_tableau.html", "M-59", "le tableau général de la typologie, sa lecture, les vues proposées", "la page unique de la typologie (M-74)"),
     ("typologie_exemples.html", "M-55", "la typologie en exemples", "la page unique de la typologie (M-74)"),
+    ("fiches_essai.html", "M-78, M-80", "l'essai des fiches en tableaux colorés (six exemples)", "toutes les fiches des parties communes (M-81)"),
 ]
 
 ARCHIVES = [   # pages datées des premiers essais

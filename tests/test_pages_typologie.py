@@ -77,3 +77,16 @@ def test_fiche_en_tableau_colore():
     assert couleurs["ap"] == {"a": FP.COULEURS[0]}             # « a » revient deux fois : une couleur ; « b » une fois : aucune
     assert "<th>avant</th>" not in h                           # la partie ouvre toujours le texte : pas de colonne « avant »
     assert h.count("Ø") == 1 and h.index("1:1") < h.index("1:3")
+
+
+def test_fiche_de_la_page_des_parties():
+    """M-81 : la fiche de la page des parties communes est le tableau coloré, repliée, avec les filtres."""
+    from types import SimpleNamespace
+    from etude import pages_parties as PPA
+    from etude import parties as PA
+    T = {0: SimpleNamespace(forms="x y a".split(), refs=["1:1"]), 1: SimpleNamespace(forms="x y a".split(), refs=["1:2"]),
+         2: SimpleNamespace(forms="x y b".split(), refs=["1:3"])}
+    p = PA.Partie("S1", "début commun x ▢", "x y", paires=[(0, 2), (1, 2)], pos={k: [(0, 2)] for k in T})
+    h = PPA.fiche(p, {"S1": p}, T, {}, {"S1"}, "aya")
+    assert h.startswith("<details class='fiche fcd' id='S1'") and "data-t='3'" in h
+    assert "class='mxp'" in h and "Ses familles" in h and "aucune famille" not in h.split("Ses familles")[0]

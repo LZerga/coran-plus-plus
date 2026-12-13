@@ -46,6 +46,7 @@ DECISIONS = [
     ("M-59 (1), (3), (5)", "2026-12-12", "Les quatre vues restent pour ranger, avec la place de chaque paire sur la carte ; la zone incertaine reste dans la vue 1 ; « le milieu commun ».", "à appliquer avec les vues"),
     ("M-59 (2)", "2026-12-12", "Les familles de proche en proche se construisent sur la vue 1 seulement.", "à appliquer avec les vues"),
     ("M-72 (2), M-79", "2026-12-13", "La répétition se lit par paire : ce qui se répète et se trouve dans l'autre texte d'abord.", "appliquée"),
+    ("M-78, M-81", "2026-12-13", "Les fiches des parties communes sont des tableaux colorés (un même remplissage, une même couleur).", "appliquée"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)

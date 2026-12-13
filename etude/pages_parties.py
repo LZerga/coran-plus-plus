@@ -7,6 +7,7 @@ from __future__ import annotations
 import collections
 
 from . import cases as CA
+from . import fiches_parties as FP
 from . import parties as PA
 from .mots import lettres
 from .pages import E, NOMS, barres, page
@@ -16,7 +17,8 @@ COURTS = {"cadre x ▢ y": "cadre", "chaîne x ▢ y ▢ z": "chaîne", "début 
           "fin commune ▢ y": "fin commune", "milieu ▢ x ▢": "milieu", "croisée": "croisée"}
 ORDRE_FORMES = tuple(COURTS)
 STYLE = """<style>
-.fiche{border-bottom:1px solid var(--line);padding:3px 0}.fiche>summary{cursor:pointer;font-size:14px}
+.fiche{border-bottom:1px solid var(--line);padding:3px 0}.fcd>summary .partie{font-size:21px}
+.fcd .fc{border:none;padding:4px 0 8px 18px;margin:0}.fiche>summary{cursor:pointer;font-size:14px}
 .fiche .corps{padding:4px 0 8px 18px}.fiche .corps p{margin:4px 0}
 .arx{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:17px;unicode-bidi:isolate}
 .sch{display:inline-block;min-width:54px;font-size:12px;color:var(--ink2)}
@@ -62,6 +64,7 @@ def _lien(g: str | None, par: dict[str, PA.Partie], liens: set[str] | None = Non
     return f"{a} <bdi class='arx'>{E(p.partie)}</bdi> <span class='small'>({p.textes} textes)</span>"
 
 
+CONTEXTE = 4              # avant et après la partie : le mot voisin et 3 mots autour (taille des pages, M-81)
 MOTS_MAX = 8              # un remplissage plus long est coupé à l'affichage (il est entier dans la table)
 
 
@@ -70,55 +73,12 @@ def _court(w: str) -> str:
     return w if len(m) <= MOTS_MAX else " ".join(m[:MOTS_MAX]) + " …"
 
 
-def _remplissages(c: CA.Case, n: int = 10) -> str:
-    items = [f"{E(_court(w))} <span class='k'>×{k}</span>" for w, k in c.remplissages.most_common(n)]
-    reste = len(c.remplissages) - n
-    return " · ".join(items) + (f" <span class='k'>… et {reste} autres</span>" if reste > 0 else "")
-
-
-def _lecture(c: CA.Case) -> str:
-    ar = sum(c.a_racine.values())
-    pm = c.part_meme_racine
-    out = f"{ar} à racine ({len(c.racines)} racines)"
-    if c.autres:
-        out += " ; " + ", ".join(f"{k} {v}" for k, v in c.autres.most_common())
-    out += f" ; même racine : {'—' if pm is None else f'{100 * pm:.0f} %'} ; <b>{E(c.genre)}</b>"
-    if c.sorte == "cadre" and c.etendu:
-        out += f" ; lecture étendue (M-54) : {E(c.etendu['genre'])}"
-    return out
-
-
-def fiche(p: PA.Partie, par: dict[str, PA.Partie], T, liens: set[str] | None = None) -> str:
-    refs = sorted({T[t].refs[0] for t in p.pos}, key=lambda s: tuple(int(z) for z in s.split(":")))
-    tete = (f"<b>{p.groupe}</b> <span class='sch'>{E(SCHEMA[p.forme])}</span> <bdi class='arx'>{E(p.partie)}</bdi> "
-            f"<span class='small'>— {p.textes} textes, {len(p.paires)} paires · {E(NOMS_FORMES[p.forme])}</span>")
-    corps = [f"<p class='small'>Composition : {E(p.composition)}"
-             + (f" ; formule de l'inventaire M-48 : {p.formule} segments dans tout le Coran" if p.formule else "") + "</p>"]
-    if p.continue_ and p.forme in PA.CO.CONTINUES:
-        pl = (f"plus courte : {_lien(p.parent, par, liens)}" if p.parent else "pas de partie commune plus courte du côté fixe")
-        if p.enfants:
-            en = "<br>".join(_lien(g, par, liens) for g in p.enfants[:12])
-            pl += f"<br>plus longues ({len(p.enfants)}) :<br>{en}" + (" …" if len(p.enfants) > 12 else "")
-        corps.append(f"<p class='small'><b>Prolongements</b> : {pl}</p>")
-    elif p.morceaux:
-        corps.append("<p class='small'><b>Ses morceaux</b> : "
-                     + " ; ".join(f"<bdi class='arx'>{E(m)}</bdi> → {_lien(g, par, liens) if g else 'aucune'}"
-                                  for m, g in p.morceaux) + "</p>")
-    if p.cases:
-        lignes = "".join(f"<tr><td class='small'>{E(PA.NOM_SORTE[c.sorte])}<br><bdi class='arx'>{E(c.fixe)}</bdi></td>"
-                         f"<td class='rem'>{_remplissages(c)}</td><td class='small'>{_lecture(c)}</td></tr>"
-                         for c in p.cases)
-        corps.append(f"<div class='wrap'><table><tr><th>case</th><th>remplissages (un par texte)</th><th>lecture</th></tr>"
-                     f"{lignes}</table></div>")
-    else:
-        corps.append("<p class='small'>Forme croisée : l'ordre change, pas de case.</p>")
-    pl = ", ".join(f"{k} {v}" for k, v in p.places.most_common())
-    clo = (f"la partie finit {_n(p.cloture_textes, 'texte')} ({_n(p.cloture_occ, 'occurrence')}, dont "
-           f"{p.cloture_fin_verset} en fin de verset)" if p.cloture_textes else "la partie ne finit aucun texte")
-    corps.append(f"<p class='small'><b>Place</b> : {pl} ; <b>clôture</b> : {clo}.</p>")
-    corps.append(f"<div class='refs' style='max-width:none'>{E(' '.join(refs[:60]))}{' …' if len(refs) > 60 else ''}</div>")
-    return (f"<details class='fiche' id='{p.groupe}' data-l='{E(_cle(p.partie))}' data-f='{ORDRE_FORMES.index(p.forme)}' "
-            f"data-t='{p.textes}'><summary>{tete}</summary><div class='corps'>{''.join(corps)}</div></details>")
+def fiche(p: PA.Partie, par: dict[str, PA.Partie], T, fam: dict, liens: set[str] | None = None, d: str = "souple") -> str:
+    """M-81 : la fiche en tableau coloré (M-80), repliée sous une ligne de titre."""
+    return (f"<details class='fiche fcd' id='{p.groupe}' data-l='{E(_cle(p.partie))}' "
+            f"data-f='{ORDRE_FORMES.index(p.forme)}' data-t='{p.textes}'><summary>{FP.tete(p)} "
+            f"<span class='small'>— {p.textes} textes, {len(p.paires)} paires</span></summary>"
+            f"<div class='fc'>{FP.corps(p, par, T, fam, '', liens, d, CONTEXTE, True)}</div></details>")
 
 
 def ligne(p: PA.Partie, T) -> str:
@@ -181,11 +141,12 @@ def page_parties(r, ps: list[PA.Partie], s: dict) -> str:
     petits = [p for p in ps if p.textes < TEXTES_FICHE]
     liens = {p.groupe for p in (ps if d == "souple" else grands)}     # les groupes présents sur la page
     branches = "".join(f"<li>{_branche(g, par, liens)}</li>" for g in racines[:10])
-    fiches = "".join(fiche(p, par, T, liens) for p in grands)
+    fam = FP.lire_familles(d)
+    fiches = "".join(fiche(p, par, T, fam, liens, d) for p in grands)
     # versets : les groupes de deux textes restent dans la table seulement (la page dépasserait 14 Mo)
     lignes = "".join(ligne(p, T) for p in petits) if d == "souple" else ""
     opts = "".join(f"<option value='{i}'>{E(COURTS[f])}</option>" for i, f in enumerate(ORDRE_FORMES))
-    corps = f"""{STYLE}
+    corps = f"""{STYLE}{FP.STYLE}
 <h1>Les parties communes — {NOMS[d]}</h1>
 <p><b>M-65</b> (2026-12-01), décision de l'auteur M-60 (2) ; c'est la fiche commune de M-49, qui réunit les cadres et les
 أجزاء en une seule liste (remaniement 2) et porte l'analyse du جزء : avant, après, place, clôture (remaniement 3). Une fiche
@@ -197,19 +158,16 @@ en traverser plusieurs, ou n'en toucher aucune. Chemin d'analyse : la partie com
 ensembles des صيغ (<a href='cases.html'>Cases</a>, <a href='ensembles.html'>Ensembles</a>). Les parties communes sont
 rangées par leur <b>forme</b> (où elles sont dans les textes), puis par leurs <b>prolongements</b> (de la plus courte à la
 plus longue), et par leur nombre de textes.</p>
-<ol><li><b>La partie</b> : ses mots (les morceaux séparés par « … »), sa forme, sa composition, ses textes et ses paires.</li>
-<li><b>Ses prolongements</b> : pour une partie d'un seul tenant, la partie plus courte du côté fixe et les parties plus longues
-qui en partent (l'arbre de M-60) ; pour une partie en plusieurs morceaux (un cadre « x … y », une chaîne…), ses morceaux,
-quand ils sont eux-mêmes une partie commune.</li>
-<li><b>Ce qui change autour</b> : les cases. Le trou entre deux morceaux (tout son remplissage) ; du côté ouvert, le mot
-<b>avant</b> (fin commune, milieu) ou <b>après</b> (début commun, milieu) la partie ; « bord » quand la partie touche le
-bord du texte. Chaque case est lue par les ensembles, comme les cases de M-53 : mots à racine, part « même racine » parmi
-les couples de remplissages différents, sorte de la case (un seul ensemble, un ensemble dominant, dispersée, pas
-assez).</li>
-<li><b>Place et clôture</b> : où la partie se trouve dans chaque texte ; les textes qu'elle finit, et parmi leurs
-occurrences, celles qui finissent un verset.</li></ol>
+<p><b>Chaque fiche</b> (M-81, sur le modèle des matrices des familles) : en titre, la partie, sa forme, ses textes et
+ses paires ; dépliée, <b>un tableau</b> avec une ligne par texte, de droite à gauche ce qui précède la partie, la partie
+(fond gris), le trou, ce qui suit, et la référence ; <b>un même remplissage a la même couleur</b> dans sa colonne (avant
+et après, la couleur suit le mot voisin, en gras). Puis <b>ce qui change</b> (les mêmes couleurs, et une phrase), <b>ses
+prolongements</b> (les parties plus courtes ou plus longues qui commencent ou finissent pareil) ou <b>ses morceaux</b>
+(pour une partie en plusieurs morceaux, chaque morceau pris seul), et <b>ses familles</b>.</p>
 {g1}{g2}
 <h2>Prolongements et morceaux</h2>
+<p class='small'>Vue d'ensemble : chaque fiche donne ses propres prolongements et morceaux ; ici, les chiffres pour toutes
+les parties, et les plus grands arbres de prolongements (une partie, puis les parties plus longues qui en partent).</p>
 <p>Parties d'un seul tenant (début commun, fin commune, milieu) : {s['continues']:,} ; {s['avec_parent']:,} ont une partie
 plus courte du côté fixe, {s['avec_enfants']:,} ont des parties plus longues. Parties en plusieurs morceaux : {s['en_morceaux']:,}
 ({s['morceaux']:,} morceaux) ; {s['morceaux_avec_groupe']:,} morceaux sont eux-mêmes une partie commune d'un seul tenant,
