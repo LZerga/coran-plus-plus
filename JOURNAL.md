@@ -3556,3 +3556,55 @@ Protocole (rien n'est calculé avant votre accord sur ce texte ; segments souple
    recalcul entier (étape « recalcul » de A_TRANCHER).
 6. **Sorties** : table `sortes_{d}.csv`, page `sortes_souple.html` (niveau description, étage « paires »), graphiques ;
    tests. Les squelettes (page d'exploration) ne sont pas touchés ici.
+
+**Fait M-83** (2026-12-13 ; `python -m etude.seconde_lecture`, 102 s ; 4 tests nouveaux). **Précision au protocole
+(point 2)**, à l'essai : en prenant tous les couples alignés de même racine, 2 412 paires de segments changeaient de forme,
+dont au moins 1 542 devenaient « croisées », parce qu'un mot de même racine aligné **hors de son trou** entrait dans la forme. Or,
+dans M-58, un couple تشابه est dans le même trou ; un partenaire hors du trou fait un **déplacement**. Seuls les couples
+d'un même trou entrent donc dans la seconde lecture ; les autres restent des déplacements (comptés). Le tirage à
+l'aveugle a été refait après cette précision (il n'avait pas été montré). Résultats (segments souples ; versets entre
+parenthèses), 29 443 paires (40 063) :
+- 5 963 paires ont au moins une place de racine, 20,3 % (10 588, 26,4 %) ; 7 792 places (14 332) ; 2 569 couples de même
+  base sans racine restent dans le trou (6 660) ; 2 730 couples de même racine hors de leur trou restent des déplacements
+  (16 341).
+- La forme change pour 1 036 paires, 3,5 % (1 572, 3,9 %) ; la composition pour 3 393 (4 389) ; la partie commune pour
+  toutes les paires qui ont une place. Passages les plus fréquents : milieu → fin commune 186, début commun → cadre 163,
+  cadre → chaîne 163, milieu → début commun 85.
+- Racines les plus fréquentes dans les places : أله 723, قول 487, أمن 469, كون 263, أيي 222.
+- Parties communes : 9 290 → 11 235 (16 982 → 21 290), dont 3 892 avec une place de racine (8 262). Contrôle : 776 parties
+  d'au moins 3 textes ont une place de racine (1 016) ; racines rebattues entre les places de même forme, 200 tirages,
+  graine 83 : 220,6 en moyenne, 262 au plus (315,2 ; 349) ; p = 0,005 (le plus petit possible avec 200 tirages), au-dessus
+  du hasard. Les plus grandes : `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا … [أله]` 39 textes ; `[جنن] … تَجْرِى مِن تَحْتهَا ٱلْأَنْهَٰر`
+  29 ; `إِنّ فِى ذَٰلِك [أيي]` 20 ; `و لَٰكِنّ [كثر] … لَا يَعْلَمُون` 19.
+- 129 paires rejoignent une partie commune plus grande (24).
+- N° 71 (2:270 / 3:92) : `و مَا … فَإِنّ ٱللَّه` (début commun) devient `و مَا [نفق] مِن … فَإِنّ ٱللَّه … [علم]` (chaîne) :
+  `أَنفَقْتُم` / `تُنفِقُوا` font `[نفق]`, et `يَعْلَمه` / `عَلِيم`, à la fin, `[علم]`.
+- Page `seconde_lecture_souple.html` (étage « Les paires ») ; tables `seconde_lecture_*.csv`, `seconde_lecture.json` ;
+  **jugement à l'aveugle** : `validation_m83.html`, 40 paires (graine 83), clé `validation_m83_cle.csv`. La première
+  lecture reste la référence jusqu'à ce jugement.
+
+**Fait M-84** (2026-12-13 ; `python -m etude.sortes`, 239 s ; 2 tests nouveaux). Tables `typologie_*.csv` et
+`parties_*.csv` : une colonne `sorte` en plus, toutes les autres colonnes identiques (vérifié ligne à ligne).
+- **L'annotation** : parmi les 20 mots les plus fréquents des parties communes, `ٱللَّه` (أله), `ٱلْأَرْض`, `ءَامَنُوا`,
+  `ٱلسَّمَٰوَٰت`, `يَٰأَيُّهَا`, `عَمِلُوا`, `ٱلصَّٰلِحَٰت`, `كَان` ont une racine dans toutes leurs occurrences ; `و`, `ٱلَّذِين`,
+  `مَا`, `مِن`, `لَا`, `فِى`, `إِنّ`, `مَن`, `إِلَّا`, `إِن`, `عَلَى`, `هُو` n'en ont jamais. Ce que M-68 avançait de `ٱللَّه` et `كَان`
+  est vérifié. Aucun mot identique aligné n'a une racine dans un texte et pas dans l'autre.
+- **La sorte**, segments (versets) : mêlée 26 504, 90,0 % (37 994, 94,8 %) ; sans racine seulement 2 295, 7,8 % (1 616) ;
+  à racine seulement 513, 1,7 % (428). « Sans racine seulement » est surtout un début commun (1 733) ; « à racine
+  seulement » surtout une fin commune (282). Parties communes : mêlée 8 601, sans racine 390, à racine 299.
+- **Vos jugements par sorte** (439 jugements, M-31 à M-67 ; sortes rebattues dans chaque validation, 1 000 tirages,
+  graine 84) : sans racine seulement, 52,9 % de « oui » sur 85, contre 73,9 % au hasard : **moins qu'au hasard**
+  (p = 0,001) ; à racine seulement, 17 sur 17, contre 73,0 % : plus qu'au hasard (p = 0,001) ; mêlée, 76,9 % sur 337,
+  contre 72,9 % : un peu plus (p = 0,002). Une marque, pas un filtre.
+- **La règle « un mot sans racine seul ne compte qu'au bord »**, mesurée à côté de la règle actuelle : la forme change
+  pour 822 paires de segments, 2,8 %, mais **4 286 paires de versets, 10,7 %** ; au-delà de 5 %, **la règle n'est pas
+  appliquée** (protocole, point 5) et les exemples sont dans la page. Causes : un mot à racine fréquent qui entre seul,
+  `ٱللَّه` 1 969 paires, `ٱلْأَرْض` 460, `قَالُوا` 59 ; un nom propre sans racine qui sort, `مُوسَى` 24, `فِرْعَوْن` 14,
+  `إِبْرَٰهِيم` 11. Passages : milieu → croisée 524, début commun → croisée 124, cadre → chaîne 67.
+- **Le hasard (constat de M-39)** : 3 748 paires ont un mot fréquent à racine dans les deux textes, hors des blocs de
+  plusieurs mots ; avec la règle proposée, il devient un bloc seul au milieu dans 65,9 % d'entre elles ; avec le second
+  texte remplacé par un texte de même longueur qui contient ce mot (200 tirages, graine 84) : 80,3 % en moyenne,
+  81,8 % au plus. **Moins qu'au hasard** : tous les tirages donnent au moins autant. Ce mot seul au milieu tombe à la
+  même place au moins aussi souvent entre deux textes pris au hasard ; c'est le constat de M-39.
+- Page `sortes_souple.html` (étage « Les paires ») ; tables `sortes_*.csv`, `sortes.json` ; filtre « Mots » et pied des
+  fiches dans `parties_*.html`.

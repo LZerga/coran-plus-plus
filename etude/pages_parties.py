@@ -31,15 +31,15 @@ div.pro details{margin:4px 0}div.pro summary{cursor:pointer}table.pro{width:auto
 </style>"""
 SCRIPT = r"""<script>
 (function(){
-const q=document.getElementById('q'),ff=document.getElementById('ff'),ft=document.getElementById('ft'),nb=document.getElementById('nb');
+const q=document.getElementById('q'),ff=document.getElementById('ff'),ft=document.getElementById('ft'),fs=document.getElementById('fs'),nb=document.getElementById('nb');
 const els=[...document.querySelectorAll('[data-l]')];
 const norm=s=>s.replace(/[\p{Mn}ـ]/gu,'').replace(/ٱ/g,'ا').trim();
 let minuteur=null;
-function filtrer(){const v=norm(q.value),f=ff.value,t=+ft.value||0;let n=0;
- for(const e of els){const ok=(!v||e.dataset.l.includes(v))&&(!f||e.dataset.f===f)&&(+e.dataset.t>=t);
+function filtrer(){const v=norm(q.value),f=ff.value,t=+ft.value||0,so=fs.value;let n=0;
+ for(const e of els){const ok=(!v||e.dataset.l.includes(v))&&(!f||e.dataset.f===f)&&(+e.dataset.t>=t)&&(!so||e.dataset.s===so);
   e.style.display=ok?'':'none';n+=ok;}nb.textContent=n.toLocaleString('fr');}
 q.addEventListener('input',()=>{clearTimeout(minuteur);minuteur=setTimeout(filtrer,200);});
-ff.addEventListener('change',filtrer);ft.addEventListener('change',filtrer);
+ff.addEventListener('change',filtrer);ft.addEventListener('change',filtrer);fs.addEventListener('change',filtrer);
 function ouvrir(){const id=decodeURIComponent(location.hash.slice(1));const e=id&&document.getElementById(id);if(!e)return;
  e.style.display='';if(e.tagName==='DETAILS')e.open=true;document.querySelectorAll('.vu').forEach(x=>x.classList.remove('vu'));
  e.classList.add('vu');e.scrollIntoView({block:'center'});}
@@ -51,6 +51,11 @@ TEXTES_FICHE = 3          # à partir de 3 textes, une fiche dépliable ; à 2 t
 
 def _n(k: int, mot: str) -> str:
     return f"{k} {mot}{'s' if k > 1 else ''}"
+
+
+def _sorte(p: PA.Partie) -> str:
+    """M-84 : le numéro de la sorte de la partie (filtre caché par défaut : « toutes »)."""
+    return str(PA.CO.SORTES.index(p.sorte)) if getattr(p, "sorte", "") in PA.CO.SORTES else ""
 
 
 def _cle(partie: str) -> str:
@@ -77,7 +82,7 @@ def _court(w: str) -> str:
 def fiche(p: PA.Partie, par: dict[str, PA.Partie], T, fam: dict, liens: set[str] | None = None, d: str = "souple") -> str:
     """M-81 : la fiche en tableau coloré (M-80), repliée sous une ligne de titre."""
     return (f"<details class='fiche fcd' id='{p.groupe}' data-l='{E(_cle(p.partie))}' "
-            f"data-f='{ORDRE_FORMES.index(p.forme)}' data-t='{p.textes}'><summary>{FP.tete(p)} "
+            f"data-f='{ORDRE_FORMES.index(p.forme)}' data-t='{p.textes}' data-s='{_sorte(p)}'><summary>{FP.tete(p)} "
             f"<span class='small'>— {p.textes} textes, {len(p.paires)} paires</span></summary>"
             f"<div class='fc'>{FP.corps(p, par, T, fam, '', liens, d, CONTEXTE, True)}</div></details>")
 
@@ -86,7 +91,8 @@ def ligne(p: PA.Partie, T) -> str:
     refs = " ; ".join(sorted({T[t].refs[0] for t in p.pos}, key=lambda s: tuple(int(z) for z in s.split(":"))))
     cases = "<br>".join(f"<span class='small'>{E(PA.NOM_SORTE[c.sorte])} :</span> "
                         + " / ".join(E(_court(w)) for w in c.remplissages) for c in p.cases) or "<span class='small'>croisée</span>"
-    return (f"<tr id='{p.groupe}' data-l='{E(_cle(p.partie))}' data-f='{ORDRE_FORMES.index(p.forme)}' data-t='{p.textes}'>"
+    return (f"<tr id='{p.groupe}' data-l='{E(_cle(p.partie))}' data-f='{ORDRE_FORMES.index(p.forme)}' data-t='{p.textes}' "
+            f"data-s='{_sorte(p)}'>"
             f"<td class='small'>{p.groupe}</td><td class='small'>{E(SCHEMA[p.forme])}</td>"
             f"<td class='rem'>{E(p.partie)}</td><td class='refs'>{E(refs)}</td><td class='rem'>{cases}</td>"
             f"<td class='small'>{E(', '.join(p.places))}</td></tr>")
@@ -238,6 +244,7 @@ def page_parties(r, ps: list[PA.Partie], s: dict) -> str:
     # versets : les groupes de deux textes restent dans la table seulement (la page dépasserait 14 Mo)
     lignes = "".join(ligne(p, T) for p in petits) if d == "souple" else ""
     opts = "".join(f"<option value='{i}'>{E(COURTS[f])}</option>" for i, f in enumerate(ORDRE_FORMES))
+    sortes = "".join(f"<option value='{i}'>{E(x)}</option>" for i, x in enumerate(PA.CO.SORTES))
     corps = f"""{STYLE}{FP.STYLE}
 <h1>Les parties communes — {NOMS[d]}</h1>
 <p><b>M-65</b> (2026-12-01), décision de l'auteur M-60 (2) ; c'est la fiche commune de M-49, qui réunit les cadres et les
@@ -271,6 +278,7 @@ finissent un verset {clo['fin_de_verset']:,} fois.{' Ici chaque texte est un ver
 <div id='barre' class='filters'>
 <label>Mot <input id='q' placeholder='ex. يَٰأَيُّهَا' size='22'></label>
 <label>Forme <select id='ff'><option value=''>toutes</option>{opts}</select></label>
+<label>Mots <select id='fs'><option value=''>toutes sortes</option>{sortes}</select></label>
 <label>Textes <select id='ft'><option value='0'>tous</option><option>3</option><option>5</option><option>10</option>
 <option>20</option></select></label>
 <span class='small'><span id='nb'></span> parties communes affichées</span></div>

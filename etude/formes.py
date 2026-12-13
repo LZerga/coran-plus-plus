@@ -173,11 +173,17 @@ class Forme:
         return " ".join(s)
 
 
-def _blocs(res: P.PairResult) -> list[tuple[int, int, int]]:
+def meme_racine(A: list[P.El], B: list[P.El], i: int, j: int, c: int) -> bool:
+    """M-83 : un couple aligné de même racine (codes 1, 2, 3 du comparateur), les deux mots ayant une racine."""
+    return c in (1, 2, 3) and A[i].root is not None and A[i].root == B[j].root
+
+
+def _blocs(res: P.PairResult, garder=None) -> list[tuple[int, int, int]]:
+    """Les blocs de mots alignés identiques ; avec `garder(i, j, c)` (M-83), d'autres couples alignés comptent aussi."""
     out: list[list[int]] = []
     for i in sorted(res.matches):
         j, c = res.matches[i]
-        if c != 0:
+        if c != 0 and not (garder and garder(i, j, c)):
             continue
         if out and out[-1][0] + out[-1][2] == i and out[-1][1] + out[-1][2] == j:
             out[-1][2] += 1
@@ -291,22 +297,30 @@ def lire_trous(A: list[P.El], B: list[P.El], res: P.PairResult, f: Forme) -> lis
 
 
 def forme(A: list[P.El], B: list[P.El], Q: set[str], res: P.PairResult | None = None,
-          sans_isoles: bool = False) -> Forme:
+          sans_isoles: bool = False, racines: bool | set = False, regle: str = "surveilles") -> Forme:
     """`sans_isoles` (variante, M-57) : un bloc d'un seul mot surveillé (و, ٱللَّه…) ne compte comme partie fixe que s'il
     tient un bord (il ouvre les deux textes, ou les ferme) ; ailleurs, il est le plus souvent un appariement de hasard
-    qui fait des discontinuités et des croisements factices (constat de M-39)."""
+    qui fait des discontinuités et des croisements factices (constat de M-39).
+    `racines` (M-83, seconde lecture) : un couple aligné de même racine compte comme une place de la forme ; seul, il
+    compte comme un mot à racine. Avec un ensemble de couples (i, j), seuls ceux-là (les couples d'un même trou). `regle` (M-84) : « surveilles » (un petit mot est un mot surveillé, Q) ou
+    « sans_racine » (un petit mot est un mot sans racine dans l'annotation)."""
     res = res or P.compare(A, B)
-    bl = _blocs(res)
+    if isinstance(racines, (set, frozenset)):            # M-83 : seulement ces couples (ceux d'un même trou)
+        garder = lambda i, j, c: (i, j) in racines and meme_racine(A, B, i, j, c)  # noqa: E731
+    else:
+        garder = (lambda i, j, c: meme_racine(A, B, i, j, c)) if racines else None
+    bl = _blocs(res, garder)
     la, lb = len(A), len(B)
+    petit = (lambda k: A[k].root is None) if regle == "sans_racine" else (lambda k: A[k].form in Q)
     if sans_isoles:
-        bl = [b for b in bl if not (b[2] == 1 and A[b[0]].form in Q)
+        bl = [b for b in bl if not (b[2] == 1 and res.matches[b[0]][1] == 0 and petit(b[0]))
               or (b[0] == 0 and b[1] == 0) or (b[0] + 1 == la and b[1] + 1 == lb)]
     par = all(b1[1] > b0[1] for b0, b1 in zip(bl, bl[1:]))
     debut = any(i == 0 and j == 0 for i, j, _ in bl)
     fin = any(i + n == la and j + n == lb for i, j, n in bl)
     trous = sum(1 for b0, b1 in zip(bl, bl[1:]) if par)
     ident = sum(n for _, _, n in bl)
-    anc = sum(1 for i, _, n in bl if any(A[k].form not in Q for k in range(i, i + n)))
+    anc = sum(1 for i, _, n in bl if any(not petit(k) for k in range(i, i + n)))
     tous = sum(1 for _, c in res.matches.values() if c == 0)
     f = Forme(la, lb, bl, anc, par, debut, fin, trous, par and ident == min(la, lb), ident, natures(A, B, res), tous)
     f.trous_lus = lire_trous(A, B, res, f)

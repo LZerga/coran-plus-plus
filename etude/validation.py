@@ -202,14 +202,27 @@ def mesurer_groupes(cle: list[dict], reponses: dict[int, tuple[str, str]], group
     return out
 
 
+QUESTION = ("Pour chaque paire, une seule question : <b>ces deux textes forment-ils une vraie متشابهة ?</b> Répondez "
+            "oui, non ou incertain ; un commentaire est possible. La page ne dit pas comment l'outil a classé la paire.")
+
+
+def _ecritures(c: dict) -> str:
+    """M-83 : deux écritures de ce que la paire a en commun, A et B, quand la clé les donne."""
+    if "ecriture_A" not in c:
+        return ""
+    return "".join(f"<div class='ecr'><span class='lettre'>{k}</span> <span class='ar2'>{E(c['ecriture_' + k])}</span></div>"
+                   for k in ("A", "B"))
+
+
 def page(choix: list[dict], titre: str = "Validation à l'aveugle — 100 paires", stockage: str = "validation_m31",
-         fichier: str = "validation_reponses.csv", cle_fichier: str = "validation_cle.csv", scripts: str = "") -> str:
+         fichier: str = "validation_reponses.csv", cle_fichier: str = "validation_cle.csv", scripts: str = "",
+         question: str = QUESTION, valeurs: tuple[str, ...] = ("oui", "non", "incertain")) -> str:
     items = "".join(
         f"<div class='item' data-n='{c['num']}'><div class='num'>{c['num']}</div>"
         f"<div class='ar'>{E(c['texte_a'])}</div><div class='refs'>{E(c['refs_a'])}</div>"
-        f"<div class='ar'>{E(c['texte_b'])}</div><div class='refs'>{E(c['refs_b'])}</div>"
+        f"<div class='ar'>{E(c['texte_b'])}</div><div class='refs'>{E(c['refs_b'])}</div>{_ecritures(c)}"
         f"<div class='rep'>" + "".join(f"<label><input type='radio' name='r{c['num']}' value='{v}'> {v}</label>"
-                                       for v in ("oui", "non", "incertain")) +
+                                       for v in valeurs) +
         f"<input class='com' placeholder='commentaire (facultatif)'></div></div>" for c in choix)
     return f"""<!doctype html><html lang=fr><head><meta charset=utf-8>
 <meta name=viewport content='width=device-width,initial-scale=1'><title>Validation à l'aveugle</title>
@@ -225,13 +238,13 @@ p{{color:var(--ink2);font-size:14px;line-height:1.55}}
 .refs{{font-size:12px;color:var(--ink2);text-align:right;margin-bottom:6px}}
 .rep{{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:15px;margin-top:6px}}
 .com{{flex:1;min-width:200px;font-size:14px;padding:3px}}
+.ecr{{display:flex;gap:10px;align-items:baseline;justify-content:flex-end;border-top:1px dashed var(--line);padding:4px 0}}
+.lettre{{font-weight:700;color:var(--s1)}}.ar2{{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:21px}}
 .barre{{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}}
 button{{font-size:15px;padding:5px 12px}}
 </style></head><body>
 <h1>{E(titre)}</h1>
-<p>Pour chaque paire, une seule question : <b>ces deux textes forment-ils une vraie متشابهة ?</b> Répondez oui, non ou
-incertain ; un commentaire est possible. La page ne dit pas comment l'outil a classé la paire. N'ouvrez pas
-<code>{E(cle_fichier)}</code> avant d'avoir fini.</p>
+<p>{question} N'ouvrez pas <code>{E(cle_fichier)}</code> avant d'avoir fini.</p>
 <p>Ouverte depuis Claude Code (adresse <code>http://127.0.0.1:8765/…</code>), la page <b>enregistre chaque réponse
 aussitôt dans le projet</b> : rien à télécharger, dites seulement à Claude Code que vous avez fini. Ouverte comme simple
 fichier, elle garde les réponses dans ce navigateur ; à la fin, « Copier mes réponses » puis collez le texte dans la
@@ -859,6 +872,8 @@ Description de vos jugements, pas du Coran.</p>"""
 
 
 VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
+    ("M-83", "validation_m83.html", "validation_m83", 40, "validation_m83_resultats.html",
+     "la seconde lecture de la forme : deux écritures de la partie commune (A, B), laquelle dit le mieux ce qui est commun"),
     ("M-67", "validation_m67.html", "validation_m67", 80, "validation_m67_resultats.html",
      "revoir le seuil de 3 mots (partage faible, formule partagée) avec vos jugements d'aujourd'hui ; le squelette (M-66)"),
     ("M-63", "validation_m63.html", "validation_m63", 80, "validation_m63_resultats.html",
@@ -886,8 +901,8 @@ def page_validations() -> str:
                       f"<td>{E(objet)}</td><td>{etat}</td><td>{lien_res}</td></tr>")
     corps = f"""
 <h1>Validations à l'aveugle</h1>
-<p>Chaque page présente des paires mêlées, sans dire d'où elles viennent ; une seule question : « ces deux textes
-forment-ils une vraie متشابهة ? ». Ouvertes à l'adresse <code>http://127.0.0.1:8765/…</code> (le fichier
+<p>Chaque page présente des paires mêlées, sans dire d'où elles viennent ; le plus souvent, une seule question :
+« ces deux textes forment-ils une vraie متشابهة ? » (M-83 pose une autre question, dite dans sa page). Ouvertes à l'adresse <code>http://127.0.0.1:8765/…</code> (le fichier
 <code>ouvrir_pages.bat</code>, ou Claude Code), les pages enregistrent chaque réponse dans le projet dès qu'elle est
 donnée : il suffit de dire à Claude Code que c'est fini.</p>
 <div class='wrap'><table><tr><th>journal</th><th>page à remplir</th><th>paires</th><th>objet</th><th>état</th><th></th></tr>

@@ -31,6 +31,16 @@ def contenu(A, f: FM.Forme) -> str:
     return min(SEP.join(blocs), SEP.join(ordre_b))
 
 
+SORTES = ("sans racine seulement", "à racine seulement", "mêlée")
+
+
+def sorte(A, f: FM.Forme) -> str:
+    """M-84 : la sorte de la partie commune, d'après la racine de ses mots dans l'annotation (texte A) : sans racine
+    seulement, à racine seulement, ou mêlée ; « » sans partie commune."""
+    r = {A[k].root is not None for i, _, n in f.blocs for k in range(i, i + n)}
+    return "" if not r else SORTES[2] if len(r) == 2 else SORTES[1] if True in r else SORTES[0]
+
+
 def parent(forme: str, c: str, cles: set[tuple[str, str]]) -> str | None:
     """Le groupe le plus proche qui a un contenu plus court du côté fixe, dans la même forme : fin commune, même fin ;
     début commun, même début ; milieu, contenu inclus. Seulement pour une partie continue."""

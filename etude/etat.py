@@ -37,8 +37,8 @@ DECISIONS = [
     ("M-66", "2026-12-04", "La notion de squelette (tous les mots identiques dans l'ordre) ; page d'exploration (M-67, R2).", "appliquée"),
     ("M-68 (1)", "2026-12-04", "« Partage faible » est fondu dans « formule partagée » : une seule vue « partage » (remplace M-48 bis).", "à appliquer avec les vues"),
     ("M-68 (2)", "2026-12-04", "La واو isolée ne compte pas dans le squelette.", "appliquée"),
-    ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine (protocole M-83).", "protocole écrit"),
-    ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte (protocole M-84).", "protocole écrit"),
+    ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine (M-83 : les couples d'un même trou) ; calculée, à juger à l'aveugle.", "calculée, à juger"),
+    ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte (M-84 ; la règle de la forme : M-84 (5), à trancher).", "appliquée"),
     ("M-72 (1)", "2026-12-12", "La répétition : variante (c) (suites, mot seul à racine, petit mot seul sauf la واو) ; elle deviendra la 4e question de la typologie (M-75 (1)).", "protocole à écrire"),
     ("M-73", "2026-12-12", "L'étude se range en deux niveaux : décrire, puis analyser ; le contrôle traverse les deux.", "appliquée"),
     ("M-74", "2026-12-12", "Une seule page pour la typologie.", "appliquée"),
@@ -48,6 +48,7 @@ DECISIONS = [
     ("M-72 (2), M-79", "2026-12-13", "La répétition se lit par paire : ce qui se répète et se trouve dans l'autre texte d'abord.", "appliquée"),
     ("M-78, M-81", "2026-12-13", "Les fiches des parties communes sont des tableaux colorés (un même remplissage, une même couleur).", "appliquée"),
     ("M-82", "2026-12-13", "Les lignes des fiches sont rangées de proche en proche (mot par mot depuis la partie) ; prolongements et morceaux réécrits.", "appliquée"),
+    ("M-83, M-84", "2026-12-13", "La seconde lecture de la forme (à juger) ; la sorte de la partie commune, colonne cachée par défaut ; vos jugements lus par sorte.", "appliquée"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)
@@ -178,9 +179,9 @@ def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
     rows = _lire_csv(sorties / "tables" / "typologie_souple.csv")
     qs = questions_ouvertes(a_trancher)
     etats = collections.Counter(d[3] for d in DECISIONS)
-    graphe = barres(["appliquées", "à appliquer", "protocole écrit", "protocole à écrire", "questions ouvertes"],
-                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"], etats["protocole écrit"],
-                                 etats["protocole à écrire"], len(qs)],
+    graphe = barres(["appliquées", "à appliquer", "à juger", "protocole écrit", "protocole à écrire", "questions ouvertes"],
+                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"], etats["calculée, à juger"],
+                                 etats["protocole écrit"], etats["protocole à écrire"], len(qs)],
                       "var(--s1)")], "Décisions et questions", hauteur=170)
     chif = "".join(f"<tr><td>{E(a)}</td><td class='n'>{E(b)}</td></tr>" for a, b in _chiffres(sorties))
     dec = "".join(f"<tr><td>{E(m)}</td><td>{E(d)}</td><td>{E(t)}</td><td class='small'>{E(e)}</td></tr>"

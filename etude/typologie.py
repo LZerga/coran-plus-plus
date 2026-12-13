@@ -57,6 +57,7 @@ class Classe:
     groupe: str = ""
     groupe_paires: int = 0
     groupe_textes: int = 0
+    sorte: str = ""                          # M-84 : sans racine seulement, à racine seulement, mêlée
 
     @property
     def nouveau(self) -> str:
@@ -105,6 +106,7 @@ def decrire(c: Classe, E, Q: set[str]) -> Classe:
     c.forme, c.composition, c.xy, c.trous = f.forme, f.composition, f.xy, f.sorte_trous
     c.natures_lues, c.quantite, c.signature = f.natures_lues, f.quantite, f.signature
     c.partie, c.blocs = CO.contenu(E[c.a], f), list(f.blocs)                  # M-64
+    c.sorte = CO.sorte(E[c.a], f)                                              # M-84
     return c
 
 
@@ -228,4 +230,4 @@ def table(cl: list[Classe], r) -> "pd.DataFrame":
                           "natures": " | ".join(c.natures_lues), "quantite": round(c.quantite, 3), "signature": c.signature,
                           "type_ancien": c.type, "nature_ancienne": " | ".join(c.natures), "cadre": c.cadre, "tous_les_cadres": " || ".join(c.cadres), "marques": " | ".join(c.marques),
                           "texte_a": " ".join(r.textes[c.a].forms), "refs_a": " ".join(r.textes[c.a].refs),
-                          "texte_b": " ".join(r.textes[c.b].forms), "refs_b": " ".join(r.textes[c.b].refs)} for c in cl])
+                          "texte_b": " ".join(r.textes[c.b].forms), "refs_b": " ".join(r.textes[c.b].refs), "sorte": c.sorte} for c in cl])

@@ -5,23 +5,21 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-13.
 
 ## À faire de votre côté
 
-**Relire les deux protocoles** (journal, M-83 et M-84) et me dire « lance » ou ce qu'il faut changer. Rien n'est
-calculé avant. Les choix par défaut à regarder :
-- **M-83, la forme lue par racine** : un couple aligné de même racine (par exemple `أَنفَقْتُم` / `تُنفِقُوا`) devient une
-  place de la forme, écrite `[نفق]` ; deux mots de même base **sans** racine (deux pronoms) restent dans le trou. Puis
-  40 paires à juger à l'aveugle : laquelle des deux écritures dit le mieux ce que les deux textes ont en commun.
-- **M-84, la sorte de la partie commune** : « sans racine seulement », « à racine seulement », « mêlée », d'après
-  l'annotation ; une colonne cachée par défaut ; vos jugements déjà faits relus par sorte. Et, dans la forme, la règle
-  des mots surveillés devient « un mot **sans racine** seul ne compte qu'au bord » ; un mot à racine seul (même
-  fréquent) compte partout. Si plus de 5 % des paires changent de forme, je vous montre les exemples avant d'appliquer.
+**Juger 40 paires à l'aveugle (M-83)** : page `validation_m83.html` (entrée « Validations »). Pour chaque paire, deux
+écritures A et B de ce que les deux textes ont en commun ; une racine entre crochets, `[نفق]`, tient la place de deux mots
+de même racine. Une question : laquelle dit le mieux ce que les deux textes ont en commun (A, B ou « pareil ») ? Les
+réponses s'enregistrent seules ; dites-moi quand c'est fini. Les chiffres de cette seconde lecture sont dans la page
+« Seconde lecture (racine) » ; mieux vaut juger avant de la lire.
 
-## À trancher (0)
+## À trancher (1)
 
-Rien pour l'instant.
+| N° | Question | Défaut appliqué en attendant |
+|---|---|---|
+| M-84 (5) | **Dans la forme, garder la règle actuelle des petits mots isolés ?** La règle proposée (« un mot **sans racine** seul ne compte qu'au bord » ; un mot à racine seul compte partout) change la forme de 2,8 % des paires de segments, mais de **10,7 % des paires de versets** : au-delà de 5 %, le protocole demandait de vous montrer les exemples (page « Sorte des mots », section 4). Cause : surtout `ٱللَّه` seul au milieu (1 969 paires de segments, 12 697 de versets) et `ٱلْأَرْض` (460 ; 1 249), qui ajoutent un bloc d'un mot loin du reste et rendent la forme « croisée » (milieu → croisée : 524 paires de segments, 3 235 de versets) ; en sens inverse, des noms propres sans racine sortent (`مُوسَى` 24, `فِرْعَوْن` 14). Et le hasard : un tel mot fréquent tombe seul à la même place **moins souvent** dans vos paires (65,9 %) qu'entre deux textes tirés au hasard (80,3 %) ; c'est le constat de M-39 : son alignement seul n'est pas plus fréquent qu'au hasard. Avis : **garder la règle actuelle dans la forme**, en la justifiant désormais par ce contrôle (une règle technique contre le hasard, comme à la porte), et non par la notion de « mot surveillé » ; la sorte (sans racine, à racine, mêlée) reste la seule description des mots. D'accord ? | la règle actuelle (rien n'est changé) |
 
 ## Reste à faire, dans l'ordre
 
-1. **Calculer M-83 et M-84** (protocoles écrits, en attente de votre accord) ; puis **la répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
+1. **La répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
 2. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
 3. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)).
 4. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
@@ -30,6 +28,7 @@ Rien pour l'instant.
 7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-83 et M-84 faits (2026-12-13)** : la seconde lecture de la forme (les couples de même racine d'un même trou écrits `[racine]` ; n° 71 : `و مَا [نفق] مِن … فَإِنّ ٱللَّه … [علم]`), à juger à l'aveugle ; la sorte de la partie commune (mêlée 90 %, sans racine seulement 7,8 %, à racine seulement 1,7 % des paires de segments), colonne de la typologie cachée par défaut ; vos jugements par sorte : « sans racine seulement » a moins de « oui » qu'au hasard (52,9 % contre 73,9 %).
 - **M-78 tranchée, M-81 fait (2026-12-13)** : toutes les fiches des parties communes sont des tableaux colorés (une ligne par texte, un même remplissage de la même couleur), avec ce qui change, les prolongements et les familles.
 - **M-82 fait (2026-12-13)** : dans chaque fiche, les lignes sont rangées de proche en proche (mot par mot depuis la partie ; un mot par case, un même mot de la même couleur) ; « Prolongements et morceaux » réécrit, dans chaque fiche (petit arbre, mots ajoutés en couleur) et sur la page (exemples, chiffres en tableau, arbres dessinés).
 - **Tranché le 2026-12-12** : M-59 (2) (les familles sur la vue 1 seulement : étape 4) ; M-72 (2) (les variables cherchées par paire). **M-79 fait (2026-12-13)** : la répétition lue par paire ; votre n° 30 se lit « … X Y … X Y » / « … X … », X = `مِن دُونه` ; 9 000 paires « une fois / répétée » (8 094 texte par texte).

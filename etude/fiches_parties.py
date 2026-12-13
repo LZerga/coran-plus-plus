@@ -358,7 +358,8 @@ def corps(p: PA.Partie, par: dict, T, fam: dict, page: str = "", liens: set[str]
     pro = prolongements(p, par, page, liens)
     pied = (f"n° {E(p.groupe)} · composition : {E(p.composition)}"
             + (f" · formule de l'inventaire (M-48) : {p.formule} segments dans tout le Coran" if p.formule else "")
-            + f" · place dans les textes : {E(places)}")
+            + f" · place dans les textes : {E(places)}"
+            + (f" · mots : {E(p.sorte)} (M-84)" if getattr(p, "sorte", "") else ""))
     return f"""<p class='resume'>{resume}</p>
 <h4>Les textes</h4>{table}
 <h4>Ce qui change</h4>{cases}

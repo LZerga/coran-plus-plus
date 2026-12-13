@@ -47,6 +47,7 @@ class Partie:
     cloture_occ: int = 0                    # leurs occurrences dans le Coran
     cloture_fin_verset: int = 0             # dont celles qui finissent un verset
     formule: int | None = None              # segments de la formule M-48 de mêmes mots, dans tout le Coran
+    sorte: str = ""                         # M-84 : sans racine seulement, à racine seulement, mêlée
 
     @property
     def textes(self) -> int:
@@ -121,6 +122,7 @@ def parties(T, classes, occ: dict[int, list[tuple[str, bool]]], formules: dict[s
         p = par.get(c.groupe)
         if p is None:
             p = par[c.groupe] = Partie(c.groupe, c.forme, c.partie)
+            p.sorte = getattr(c, "sorte", "")
         p.paires.append((c.a, c.b))
         p.compositions[c.composition] += 1
         for t, ps in ((c.a, sorted((i, n) for i, _, n in c.blocs)), (c.b, sorted((j, n) for _, j, n in c.blocs))):
@@ -208,5 +210,6 @@ def table(ps: list[Partie], T) -> "pd.DataFrame":
         "places": " | ".join(f"{k} ({v})" for k, v in p.places.most_common()),
         "cloture_textes": p.cloture_textes, "cloture_occurrences": p.cloture_occ,
         "cloture_fin_de_verset": p.cloture_fin_verset, "ecarts_de_place": p.ecarts,
-        "refs": " ".join(sorted({T[t].refs[0] for t in p.pos}, key=lambda s: tuple(int(z) for z in s.split(":"))))[:600]}
+        "refs": " ".join(sorted({T[t].refs[0] for t in p.pos}, key=lambda s: tuple(int(z) for z in s.split(":"))))[:600],
+        "sorte": p.sorte}
         for p in ps])

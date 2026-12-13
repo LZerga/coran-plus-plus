@@ -41,7 +41,8 @@ def classes_de_la_table(r, rows: list[dict], Q: set[str]) -> tuple[list[SimpleNa
         f = FM.forme(A, B, Q, P.compare(A, B), sans_isoles=True)
         ecarts += f.forme != x["forme"]
         out.append(SimpleNamespace(a=a, b=b, forme=f.forme, composition=f.composition, partie=CO.contenu(A, f),
-                                   blocs=list(f.blocs), groupe="", groupe_paires=0, groupe_textes=0))
+                                   blocs=list(f.blocs), groupe="", groupe_paires=0, groupe_textes=0,
+                                   sorte=CO.sorte(A, f)))
     TY.numeroter(out, "S" if r.decoupage == "souple" else "V")
     return out, ecarts
 
