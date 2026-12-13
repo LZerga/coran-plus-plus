@@ -3409,3 +3409,29 @@ lecture par paire » avec un graphique ; la table `variables_paires_souple.csv` 
   pas.
 - Suite : la répétition devient la quatrième question de la typologie (M-75 (1)), avec la variante (c) lue par paire ;
   protocole à écrire.
+
+### M-80 — La fiche en tableau coloré (2026-12-13, présentation)
+Remarques de l'auteur sur M-78 : « je n'ai pas vu la différence ! peut-être que je travaille sur l'ancienne page !
+Est-ce que ça peut prendre la forme de tableaux avec des couleurs (comme ce que tu as fait dans les matrices : c'est
+facile à lire) ? Aussi, je n'ai pas compris la différence entre "prolongements et morceaux" d'un côté et les fiches. »
+Constat : la page d'essai `fiches_essai.html` n'était dans aucune entrée de la navigation.
+Protocole (fixé avant d'écrire ; présentation, aucun chiffre nouveau) :
+1. Chaque fiche devient un **tableau** comme les matrices des familles : une ligne par texte, de droite à gauche les
+   colonnes « avant », chaque morceau de la partie, chaque trou, « après », puis la référence. Les colonnes de la partie
+   sont sur fond fixe ; dans les colonnes qui changent, **un même remplissage a la même couleur** (les six remplissages
+   les plus fréquents de la colonne qui reviennent au moins deux fois ; les autres sans couleur ; une case vide « Ø » en
+   gris). Avant et après, la couleur suit le seul mot voisin de la partie (celui que lit la case, M-65 (1) (a)) ; le
+   texte autour reste lisible. Les lignes sont triées pour que les mêmes couleurs se suivent.
+2. « Ce qui change » reprend les mêmes couleurs dans la liste des remplissages.
+3. La page d'essai entre dans l'étage « Les parties communes » (« Fiches (essai) »).
+
+**Fait M-80** (2026-12-13 ; `python -m etude.fiches_parties`, 60 s ; 1 test nouveau). Les six fiches de
+`fiches_essai.html` sont des tableaux colorés : une ligne par texte, de droite à gauche avant · partie · trou · partie ·
+après · référence ; un même remplissage a la même couleur (six couleurs au plus par colonne, pour ce qui revient au
+moins deux fois) ; avant et après, la couleur suit le mot voisin, en gras ; les lignes de même couleur se suivent ; une
+colonne vide dans tous les textes est retirée (par exemple « avant » pour un début commun). Les mêmes couleurs dans
+« ce qui change ». La page explique en tête la différence entre une fiche, ses prolongements et ses morceaux. Entrée
+« Fiches (essai) » dans l'étage « Les parties communes ». Exemples (formes lues dans la page) : pour `إِنّ فِى ذَٰلِك`,
+quatre couleurs après la partie (`لَـَٔايَة` 10, `لَـَٔايَٰت` 10, `لَعِبْرَة` 2, `لَذِكْرَى` 2) et un mot qui ne revient
+pas ; pour `إِن كُنتُم صَٰدِقِين`, trois couleurs avant la partie (`ٱللَّه` 3, `ٱلْمَوْت` 3, `بِـَٔابَائنَا` 2), les autres
+mots ne reviennent pas.

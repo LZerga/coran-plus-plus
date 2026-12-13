@@ -11,7 +11,7 @@ Rien pour l'instant.
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-78 | **Les nouvelles fiches des parties communes** (page `fiches_essai.html`, six exemples, avec le lien vers l'ancienne fiche) : la partie en tête, ses textes alignés sur elle (ce qui précède, la partie en couleur, le trou, ce qui suit), ce qui change en phrases simples, ses prolongements écrits en arabe, ses familles. Cette forme vous convient-elle ? Ce qui manque, ce qui est de trop ? Si oui, toutes les fiches sont refaites ainsi. | l'ancienne fiche |
+| M-78 | **Les nouvelles fiches des parties communes, en tableaux colorés** (entrée « Fiches (essai) » de l'étage « Les parties communes », six exemples, avec le lien vers l'ancienne fiche). Chaque fiche : une ligne par texte, de droite à gauche ce qui précède, la partie (fond gris), le trou, ce qui suit ; **un même remplissage a la même couleur** ; puis ce qui change, les prolongements, les familles. Cette forme vous convient-elle ? Ce qui manque, ce qui est de trop ? Si oui, toutes les fiches sont refaites ainsi. | l'ancienne fiche |
 
 ## Reste à faire, dans l'ordre
 

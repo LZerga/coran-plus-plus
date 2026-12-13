@@ -35,6 +35,7 @@ ETAGES = [
      "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les formules, les أجزاء, les répétitions.",
      "pages": [
          ("parties_souple.html", "Parties communes", "une fiche par partie commune : ses textes, ses prolongements, ce qui change autour, sa place (M-65)", True),
+         ("fiches_essai.html", "Fiches (essai)", "essai de fiches en tableaux colorés, six exemples, à juger (M-78, M-80)", False),
          ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48)", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris, cherchés dans tout le Coran contre le hasard (M-66)", False),

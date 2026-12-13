@@ -36,6 +36,13 @@ STYLE = """<style>
 .cas .rem span b{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:11px;color:var(--ink2);font-weight:400;margin-right:4px}
 .cas .phrase{font-size:14px;color:var(--ink2)}
 .pro a,.pro span.ar{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:18px}
+.mxp{border-collapse:collapse;direction:rtl;margin:4px 0 4px auto}
+.mxp th{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:11px;color:var(--ink2);font-weight:400;padding:2px 6px;border:1px solid var(--line)}
+.mxp td{border:1px solid var(--line);padding:2px 8px;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:18px;vertical-align:middle;max-width:24em}
+.mxp td.fixe{background:var(--soft);color:var(--s1);font-weight:700;white-space:nowrap}
+.mxp td.av{text-align:left;color:var(--ink2)}.mxp td.ap{text-align:right;color:var(--ink2)}.mxp td.tr{text-align:center}
+.mxp td b{color:var(--ink);font-weight:600}.mxp td.vide{color:var(--grey);text-align:center;font-size:13px}
+.mxp td.ref{direction:ltr;font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:12px;color:var(--ink2);white-space:nowrap}
 .fc .pied{font-size:12px;color:var(--ink2);margin-top:10px;border-top:1px dashed var(--line);padding-top:4px}
 </style>"""
 
@@ -64,27 +71,84 @@ def decouper(forms: list[str], pos: list[tuple[int, int]]) -> list[tuple[str, li
     return out
 
 
-def concordance(p: PA.Partie, T) -> str:
-    """Les textes de la partie, alignés sur elle (de droite à gauche : avant, partie, trou, partie, après)."""
+COULEURS = ("var(--s1)", "var(--s2)", "var(--s3)", "#9b59b6", "#d4a017", "#16a5a5")   # un même remplissage, une couleur
+TEINTE = 30                                                                        # % de la couleur dans le fond
+
+
+def _fond(c: str) -> str:
+    return f"background:color-mix(in srgb,{c} {TEINTE}%,transparent)"
+
+
+def _cle(sorte: str, mots: list[str]) -> str:
+    """Ce que lit la case (M-65 (1) (a)) : avant, le mot voisin (le dernier) ; après, le mot voisin (le premier) ;
+    dans un trou, tout le trou ; « » quand il n'y a rien."""
+    if not mots:
+        return ""
+    return mots[-1] if sorte == "av" else mots[0] if sorte == "ap" else " ".join(mots)
+
+
+def matrice(p: PA.Partie, T) -> tuple[str, dict[str, dict[str, str]]]:
+    """La fiche en tableau : une ligne par texte ; de droite à gauche avant, morceaux de la partie, trous, après ; un même
+    remplissage a la même couleur dans sa colonne (M-80). Rend aussi les couleurs, par colonne (av, tr0, tr1…, ap)."""
     lignes = []
-    for t, pos in sorted(p.pos.items(), key=lambda kv: tuple(int(z) for z in T[kv[0]].refs[0].split(":"))):
-        cells = []
+    for t, pos in p.pos.items():
+        cells, k = [], 0
         for sorte, mots in decouper(T[t].forms, pos):
-            if sorte == "fixe":
-                cells.append(f"<td class='fixe'>{E(' '.join(mots))}</td>")
+            col = sorte if sorte != "tr" else f"tr{k}"
+            k += sorte == "tr"
+            cells.append((col, mots))
+        lignes.append((t, cells))
+    cols = [c for c, _ in lignes[0][1]] if lignes else []
+    # une colonne vide dans tous les textes (par exemple « avant » quand la partie ouvre toujours le texte) est retirée
+    vides = {c for c in cols if c != "fixe" and all(not dict(cells).get(c) for _, cells in lignes)}
+    cols = [c for c in cols if c not in vides]
+    lignes = [(t, [(c, m) for c, m in cells if c not in vides]) for t, cells in lignes]
+    compte = {c: collections.Counter() for c in cols if c != "fixe"}
+    for _, cells in lignes:
+        for c, mots in cells:
+            if c != "fixe":
+                compte[c][_cle(c[:2], mots)] += 1
+    couleurs = {c: {f: COULEURS[i] for i, (f, n) in enumerate(
+        [(f, n) for f, n in cnt.most_common() if f and n >= 2][:len(COULEURS)])} for c, cnt in compte.items()}
+
+    def rang(c, mots):
+        f = _cle(c[:2], mots)
+        return list(couleurs[c]).index(f) if f in couleurs[c] else len(COULEURS) + (0 if f else 1)
+
+    ordre_cols = [c for c in ("ap", "av") if c in compte] + [c for c in compte if c.startswith("tr")]
+    lignes.sort(key=lambda x: (tuple(rang(c, dict(x[1])[c] if c in dict(x[1]) else []) for c in ordre_cols),
+                               tuple(int(z) for z in T[x[0]].refs[0].split(":"))))
+    noms = {"av": "avant", "ap": "après", "fixe": "partie"}
+    tete = "".join(f"<th>{noms.get(c, 'trou')}</th>" for c in cols) + "<th>référence</th>"
+    rows = []
+    for t, cells in lignes:
+        tds = []
+        for c, mots in cells:
+            if c == "fixe":
+                tds.append(f"<td class='fixe'>{E(' '.join(mots))}</td>")
+                continue
+            if not mots:
+                tds.append("<td class='vide'>Ø</td>")
+                continue
+            f = _cle(c[:2], mots)
+            st = f" style='{_fond(couleurs[c][f])}'" if f in couleurs[c] else ""
+            if c == "av":
+                autour = mots[:-1][-(MOTS_MAX - 1):]
+                txt = ("… " if len(mots) > MOTS_MAX else "") + E(" ".join(autour)) + f" <b>{E(mots[-1])}</b>"
+            elif c == "ap":
+                txt = f"<b>{E(mots[0])}</b> " + E(_court(mots[1:]) if len(mots) > 1 else "")
             else:
-                # avant la partie, on garde les mots les plus proches d'elle (les derniers)
-                txt = (_court(mots) if sorte != "av" or len(mots) <= MOTS_MAX else "… " + " ".join(mots[-MOTS_MAX:]))
-                cells.append(f"<td class='{sorte}'>{E(txt)}</td>" if mots else f"<td class='{sorte} vide'>—</td>")
+                txt = f"<b>{E(_court(mots))}</b>"
+            tds.append(f"<td class='{c[:2]}'{st}>{txt}</td>")
         refs = T[t].refs
         r = ", ".join(refs[:3]) + (f" (+{len(refs) - 3})" if len(refs) > 3 else "")
-        lignes.append(f"<tr>{''.join(cells)}<td class='ref'>{E(r)}</td></tr>")
-    vis = "".join(lignes[:VISIBLES])
+        rows.append(f"<tr>{''.join(tds)}<td class='ref'>{E(r)}</td></tr>")
+    vis = "".join(rows[:VISIBLES])
     reste = ""
-    if len(lignes) > VISIBLES:
-        reste = (f"<details><summary class='small'>les {len(lignes) - VISIBLES} autres textes</summary>"
-                 f"<table class='conc'>{''.join(lignes[VISIBLES:])}</table></details>")
-    return f"<div class='wrap'><table class='conc'>{vis}</table></div>{reste}"
+    if len(rows) > VISIBLES:
+        reste = (f"<details><summary class='small'>les {len(rows) - VISIBLES} autres textes</summary>"
+                 f"<div class='wrap'><table class='mxp'><tr>{tete}</tr>{''.join(rows[VISIBLES:])}</table></div></details>")
+    return f"<div class='wrap'><table class='mxp'><tr>{tete}</tr>{vis}</table></div>{reste}", couleurs
 
 
 NOM_CASE = {"avant": "Avant la partie (le mot qui la précède)", "après": "Après la partie (le mot qui la suit)",
@@ -119,11 +183,13 @@ def phrase_case(c: CA.Case) -> str:
 BORD = {"avant": "(début du texte)", "après": "(fin du texte)", "cadre": "(rien)"}
 
 
-def bloc_case(c: CA.Case) -> str:
-    items = "".join(f"<span>{E(BORD[c.sorte] if w == 'bord' else _court(w.split()))}<b>×{k}</b></span>"
+def bloc_case(c: CA.Case, couleurs: dict[str, str] | None = None) -> str:
+    couleurs = couleurs or {}
+    items = "".join(f"<span{(chr(32) + 'style=' + chr(39) + _fond(couleurs[w]) + chr(39)) if w in couleurs else ''}>"
+                    f"{E(BORD[c.sorte] if w == 'bord' else _court(w.split()))}<b>×{k}</b></span>"
                     for w, k in c.remplissages.most_common(REMPLISSAGES))
     reste = len(c.remplissages) - REMPLISSAGES
-    plus = f" <span class='small'>… et {reste} autres</span>" if reste > 0 else ""
+    plus = f" <i class='small' dir='ltr'>(et {reste} autres)</i>" if reste > 0 else ""
     return (f"<div class='cas'><div class='nom'>{E(NOM_CASE[c.sorte])}</div><div class='rem'>{items}{plus}</div>"
             f"<div class='phrase'>{E(phrase_case(c))}</div></div>")
 
@@ -174,7 +240,13 @@ def fiche(p: PA.Partie, par: dict, T, fam: dict, page: str = "") -> str:
            if p.cloture_textes else " Elle ne finit aucun texte.")
     resume = f"Dans {_pl(p.textes, 'texte')}, réunis par {_pl(len(p.paires), 'paire')}.{clo}"
     places = ", ".join(f"{k} ({v})" for k, v in p.places.most_common())
-    cases = "".join(bloc_case(c) for c in p.cases) or "<p class='small'>Forme croisée : l'ordre change, pas de case.</p>"
+    table, couleurs = matrice(p, T)
+    cles, k = [], 0
+    for c in p.cases:                                  # la case et sa colonne dans le tableau
+        cles.append("av" if c.sorte == "avant" else "ap" if c.sorte == "après" else f"tr{k}")
+        k += c.sorte == "cadre"
+    cases = "".join(bloc_case(c, couleurs.get(cl)) for c, cl in zip(p.cases, cles)) or \
+        "<p class='small'>Forme croisée : l'ordre change, pas de case.</p>"
     pro = prolongements(p, par, page)
     pied = (f"n° {E(p.groupe)} · composition : {E(p.composition)}"
             + (f" · formule de l'inventaire (M-48) : {p.formule} segments dans tout le Coran" if p.formule else "")
@@ -184,7 +256,7 @@ def fiche(p: PA.Partie, par: dict, T, fam: dict, page: str = "") -> str:
 <div class='tete'><span class='partie'>{E(p.partie)}</span>
 <span class='forme'><span class='sch'>{E(SCHEMA[p.forme])}</span> {E(nom)}</span></div>
 <p class='resume'>{resume}</p>
-<h4>Les textes</h4>{concordance(p, T)}
+<h4>Les textes</h4>{table}
 <h4>Ce qui change</h4>{cases}
 {'<h4>Elle se prolonge</h4>' + pro if pro else ''}
 <h4>Ses familles</h4>{familles_de(p, T, fam)}
@@ -219,12 +291,21 @@ def page_essai(choisies: list[PA.Partie], par: dict, T, fam: dict) -> str:
                        f"{E(NOMS_FORMES.get(p.forme, p.forme))} · <a href='parties_souple.html#{E(p.groupe)}'>l'ancienne fiche</a></li>"
                        for p in choisies)
     corps = f"""{STYLE}
-<h1>Essai : des fiches de parties communes plus claires (M-78)</h1>
-<p>Votre demande (M-65 (1)) : des fiches mieux écrites. Chaque fiche montre d'abord <b>la partie</b> et sa forme, puis
-<b>ses textes alignés sur elle</b> (de droite à gauche : ce qui précède, la partie en couleur, le trou, ce qui suit),
-puis <b>ce qui change</b> autour en phrases simples, <b>ses prolongements</b> écrits en arabe et <b>ses familles</b>.
-Six exemples (segments souples) ; le lien « l'ancienne fiche » permet de comparer. Rien n'est recalculé : ce sont les
-mêmes chiffres. Si la forme vous convient, toutes les fiches seront refaites ainsi.</p>
+<h1>Essai : des fiches de parties communes plus claires (M-78, M-80)</h1>
+<p>Chaque fiche est un <b>tableau</b>, comme les matrices des familles : une ligne par texte, de droite à gauche ce qui
+précède la partie, la partie (fond gris, en bleu), le trou s'il y en a un, ce qui suit, puis la référence. Dans les
+colonnes qui changent, <b>un même remplissage a la même couleur</b> : on voit d'un coup d'œil ce qui revient. Avant et
+après, la couleur suit le mot voisin de la partie (en gras). Sous le tableau, les mêmes couleurs dans « ce qui change »,
+puis les prolongements et les familles. Six exemples (segments souples) ; « l'ancienne fiche » permet de comparer.
+Rien n'est recalculé.</p>
+<p><b>Prolongements, morceaux et fiches.</b> Une <b>fiche</b> décrit une seule partie commune. Ses
+<b>prolongements</b> sont d'autres parties communes, plus longues ou plus courtes, qui commencent ou finissent pareil :
+<bdi class='ar'>إِنّ فِى ذَٰلِك</bdi> se prolonge en <bdi class='ar'>إِنّ فِى ذَٰلِك لَءَايَة</bdi> et
+<bdi class='ar'>إِنّ فِى ذَٰلِك لَءَايَٰت</bdi>, qui ont chacune leur fiche. Ses <b>morceaux</b> : une partie faite de
+plusieurs morceaux (un cadre <bdi class='ar'>و مَا … مِن دُون ٱللَّه</bdi>) a chaque morceau pris seul
+(<bdi class='ar'>و مَا</bdi>, <bdi class='ar'>مِن دُون ٱللَّه</bdi>), lui aussi partie commune avec sa fiche. Dans
+l'ancienne page, la section « Prolongements et morceaux » montrait les plus grands arbres de prolongements à part ; ici,
+chaque fiche donne les siens.</p>
 <ol>{sommaire}</ol>
 {''.join(fiche(p, par, T, fam, 'parties_souple.html') for p in choisies)}"""
     return page("Essai de fiches (M-78)", corps)

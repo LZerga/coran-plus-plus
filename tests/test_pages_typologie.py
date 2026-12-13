@@ -63,3 +63,17 @@ def test_niveaux_du_plan():
     n = plan.nav()
     assert "décrire" in n and "analyser" in n
     assert "vue_formule_partagee_souple.html" not in n and "familles_souple.html" in n
+
+
+def test_fiche_en_tableau_colore():
+    """M-80 : un même remplissage a la même couleur dans sa colonne ; une colonne toujours vide est retirée."""
+    import collections
+    from types import SimpleNamespace
+    from etude import fiches_parties as FP
+    textes = {0: "x y a", 1: "x y a", 2: "x y b", 3: "x y"}
+    T = {k: SimpleNamespace(forms=v.split(), refs=[f"1:{k + 1}"]) for k, v in textes.items()}
+    p = SimpleNamespace(pos={k: [(0, 2)] for k in T})
+    h, couleurs = FP.matrice(p, T)
+    assert couleurs["ap"] == {"a": FP.COULEURS[0]}             # « a » revient deux fois : une couleur ; « b » une fois : aucune
+    assert "<th>avant</th>" not in h                           # la partie ouvre toujours le texte : pas de colonne « avant »
+    assert h.count("Ø") == 1 and h.index("1:1") < h.index("1:3")
