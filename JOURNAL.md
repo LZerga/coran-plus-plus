@@ -3734,3 +3734,22 @@ table pour toutes les paires). Page `structure_souple.html` (étage des paires, 
   un clic sur `[نفق]` ouvre `أَنفَقْتُم · تُنفِقُوا` (exemple d'introduction), sur `[أله]` de `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا … [أله]`
   `ٱللَّه 32 · لِلَّه 4 · بِٱللَّه 3` ; idem dans le tableau des racines. Chiffres de M-83 inchangés (recalcul, 107 s).
 - Tests : `tests/test_m87.py` (+2).
+
+### M-89 — La répétition, quatrième question de la typologie : protocole (2026-12-14, fixé avant le calcul)
+Accord de l'auteur : « Oui, continue » (étape 1 de A_TRANCHER). Décisions appliquées : M-75 (1) (la répétition est la
+quatrième question de la typologie), M-72 (1) (variante (c) : suites de 2 mots ou plus, mot seul à racine, petit mot
+seul sauf la واو), M-72 (2) et M-79 (lecture par paire).
+1. Paires : celles de `tables/typologie_{souple,aya}.csv` (les deux découpages ; l'essai M-71 / M-79 ne lisait que les
+   segments). Pour chaque paire, `variables.ecrire_paire(…, "c")` (par paire), sans rien changer à la méthode de M-79 ;
+   en segments, on vérifie que le résultat est celui de `variables_paires_souple.csv` (colonne `classe_c`) ; sinon, arrêt.
+2. Colonnes ajoutées à la table de typologie (les autres inchangées, vérifié) : `repetition` (sans répétition ; une fois
+   / répétée ; pas autant ; absente de l'autre ; même structure), `repetition_a`, `repetition_b` (les deux textes écrits
+   avec X, Y…), `repetition_legende` (X = …). « Sans unité » s'écrit « sans répétition ».
+3. Page de la typologie : « lire une paire » passe de trois à **quatre questions** ; une section « La répétition » :
+   ce qu'elle décrit, les paires par relation (graphique, par découpage), le croisement forme × répétition (carte de
+   chaleur), deux exemples par relation (la paire en couleur, M-88, puis son écriture à variables). La page d'essai
+   `variables_souple.html` (contrôles au hasard des textes, deux lectures, vos jugements par relation) passe aux
+   archives, avec un lien depuis la section (M-75 (1)).
+4. Pas de hasard nouveau : ce sont des comptes de description ; les contrôles des textes de M-71 restent sur la page
+   d'essai, comme marque.
+5. Rien d'autre ne change : forme, composition, trous, natures, parties communes.
