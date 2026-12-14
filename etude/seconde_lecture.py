@@ -37,6 +37,22 @@ def ecriture(A: list[P.El], res: P.PairResult, f: FM.Forme) -> str:
     return min(SEP.join(blocs), SEP.join(ordre_b))
 
 
+def formes_des_places(A: list[P.El], B: list[P.El], res: P.PairResult, f: FM.Forme) -> list[tuple[str, str, str]]:
+    """M-88 : la racine et les deux formes de chaque place de racine, dans l'ordre où `ecriture` écrit les crochets."""
+    if not f.blocs:
+        return []
+    mot = lambda k: f"[{A[k].root}]" if res.matches[k][1] != 0 else A[k].form  # noqa: E731
+    blocs = [(" ".join(mot(k) for k in range(i, i + n)),
+              [(A[k].root, A[k].form, B[res.matches[k][0]].form) for k in range(i, i + n) if res.matches[k][1] != 0])
+             for i, _, n in f.blocs]
+    choix = blocs
+    if not f.parallele:
+        ordre_b = [b for _, b in sorted(zip((j for _, j, _ in f.blocs), blocs), key=lambda z: z[0])]
+        if SEP.join(b for b, _ in ordre_b) < SEP.join(b for b, _ in blocs):
+            choix = ordre_b
+    return [p for _, ps in choix for p in ps]
+
+
 def lire_paire(A: list[P.El], B: list[P.El], Q: set[str]) -> dict:
     """Les deux lectures d'une paire, et les couples de même racine (entrés dans la forme) ou de même base sans racine
     (restés dans le trou)."""
@@ -51,7 +67,8 @@ def lire_paire(A: list[P.El], B: list[P.El], Q: set[str]) -> dict:
     hors_trou = sum(1 for i, (j, c) in res.matches.items() if FM.meme_racine(A, B, i, j, c) and (i, j) not in dans_trou)
     return {"forme_1": f1.forme, "composition_1": f1.composition, "partie_1": CO.contenu(A, f1),
             "forme_2": f2.forme, "composition_2": f2.composition, "partie_2": ecriture(A, res, f2),
-            "places": places, "meme_base_sans_racine": sans_racine, "hors_trou": hors_trou}
+            "places": places, "meme_base_sans_racine": sans_racine, "hors_trou": hors_trou,
+            "formes_places": formes_des_places(A, B, res, f2)}
 
 
 def numeroter(lignes: list[dict], k: str) -> dict[tuple[str, str], set]:
@@ -98,8 +115,32 @@ def controle(lignes: list[dict], graine: int = GRAINE, tirages: int = TIRAGES) -
             "p": (1 + sum(v >= obs for v in h)) / (1 + len(h)), "tirages": tirages, "graine": graine}
 
 
+def formes_par_partie(lignes: list[dict]) -> dict[tuple[str, str], list[collections.Counter]]:
+    """M-88 : pour chaque partie commune de la seconde lecture, à chaque place de racine, les formes qui s'y trouvent et
+    le nombre de textes de chacune."""
+    g: dict[tuple[str, str], list[dict]] = {}
+    for x in lignes:
+        if not x["formes_places"]:
+            continue
+        places = g.setdefault((x["forme_2"], x["partie_2"]), [collections.defaultdict(set) for _ in x["formes_places"]])
+        for k, (_, fa, fb) in enumerate(x["formes_places"][:len(places)]):
+            places[k][fa].add(x["a"])
+            places[k][fb].add(x["b"])
+    return {c: [collections.Counter({f: len(t) for f, t in p.items()}) for p in ps] for c, ps in g.items()}
+
+
+def _formes(fp: dict, cle: tuple[str, str]) -> list[list]:
+    return [c.most_common(12) for c in fp.get(cle, [])]
+
+
 def resumer(lignes: list[dict], T) -> dict:
     n = len(lignes)
+    fp = formes_par_partie(lignes)
+    formes_racine: dict[str, dict[str, set]] = collections.defaultdict(lambda: collections.defaultdict(set))
+    for x in lignes:
+        for r, fa, fb in x["formes_places"]:
+            formes_racine[r][fa].add(x["a"])
+            formes_racine[r][fb].add(x["b"])
     g1, g2 = numeroter(lignes, "1"), numeroter(lignes, "2")
     trans = collections.Counter((x["forme_1"], x["forme_2"]) for x in lignes)
     racines = collections.Counter(r for x in lignes for r in x["places"])
@@ -128,12 +169,15 @@ def resumer(lignes: list[dict], T) -> dict:
         "transitions": {f"{a} → {b}": v for (a, b), v in trans.most_common() if a != b},
         "parties_1": len(g1), "parties_2": len(g2),
         "parties_2_avec_racine": sum(1 for (_, p) in g2 if "[" in p),
-        "grandes_avec_racine": grandes[:40],
+        "grandes_avec_racine": [(f, p, t, _formes(fp, (f, p))) for f, p, t in grandes[:40]],
         "rejoignent_plus_grande": len(rejoint),
         "exemples_rejoint": [{"refs": f"{T[x['a']].refs[0]} / {T[x['b']].refs[0]}", "partie_1": x["partie_1"],
-                              "textes_1": t1, "partie_2": x["partie_2"], "textes_2": t2}
+                              "textes_1": t1, "partie_2": x["partie_2"], "textes_2": t2,
+                              "formes": _formes(fp, (x["forme_2"], x["partie_2"]))}
                              for x, t1, t2 in sorted(rejoint, key=lambda z: (-z[2], z[0]["partie_2"]))[:20]],
         "racines": [(r, v, exemples[r]) for r, v in racines.most_common(25)],
+        "formes_racine": {r: collections.Counter({f: len(t) for f, t in formes_racine[r].items()}).most_common(15)
+                          for r, _ in racines.most_common(25)},
     }
 
 

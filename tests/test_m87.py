@@ -31,3 +31,20 @@ def test_description_garde_chaque_mot_seul_avec_sa_place():
     assert y["seuls"] == [("و", "bord"), ("كِتَٰب", "milieu")]
     assert y["retires_c"] == ["كِتَٰب"]
     assert y["partie_a"] != y["partie_c"]
+
+
+def test_couleurs_des_mots_communs():
+    """M-88 : suite identique, mot seul partagé, couple تشابه d'un même trou ; le reste sans couleur."""
+    from etude import couleurs as CL
+    a = [_e("و"), _e("مَا"), _e("أَنفَقْتُم", "نفق"), _e("مِن"), _e("نَفَقَة", "نفق"), _e("فَإِنّ"), _e("ٱللَّه", "أله")]
+    b = [_e("و"), _e("مَا"), _e("تُنفِقُوا", "نفق"), _e("مِن"), _e("شَىْء", "شيأ"), _e("فَإِنّ"), _e("ٱللَّه", "أله")]
+    ca, cb = CL.codes(a, b, {"و", "مَا", "مِن", "فَإِنّ", "ٱللَّه"})
+    assert ca == ["b", "b", "r:نفق", "s", ".", "b", "b"] and cb == ["b", "b", "r:نفق", "s", ".", "b", "b"]
+    assert CL.lire(CL.ecrire(ca, cb)) == (ca, cb)
+
+
+def test_crochets_cliquables():
+    from etude import pages_seconde_lecture as PSL
+    h = PSL.crochets("و مَا [نفق] مِن", [[("أَنفَقْتُم", 1), ("تُنفِقُوا", 1)]])
+    assert "class='rac'" in h and "أَنفَقْتُم" in h and "تُنفِقُوا" in h and h.count("[نفق]") == 1
+    assert PSL.crochets("و مَا [نفق]", None) == "و مَا [نفق]"

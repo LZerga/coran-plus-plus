@@ -15,7 +15,7 @@ from . import typologie as TY
 from .chemins import SORTIES
 from .pages import E, NOMS, barres, page
 from .pages_tableau import DEFINITIONS_VUES, NOMS_FORMES, SCHEMA
-from .typologie_exemples import GRAINE, SCHEMAS, marquer
+from .typologie_exemples import GRAINE, LEGENDE, SCHEMAS, colorer
 
 N_EX = 2                 # paires tirées au hasard par case
 CASE_MIN = 20            # une case a ses exemples à partir de 20 paires
@@ -91,7 +91,7 @@ def _oui(j: dict | None) -> str:
 
 
 def exemple(x: dict, avec_type: bool = True) -> str:
-    ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
+    ta, tb = colorer(x)
     pc = (f"partie commune : <bdi class='ar' style='font-size:15px'>{E(x['partie_commune'])}</bdi> · "
           if x.get("partie_commune") else "")
     ty = f"{E(x['type'])} · " if avec_type else ""
@@ -357,11 +357,13 @@ paires. Cette page réunit les trois anciennes entrées « Typologie », « Tabl
 <li><a href='#mesures'>Mesures annexes</a></li><li><a href='#limites'>Limites connues</a></li></ol></div>
 
 <h2 id='lire'>1. Lire une paire en trois questions</h2>
-<p>Les mots qui changent sont surlignés ; les références ouvrent le verset. Exemple tiré au hasard dans la plus grande
+<p>Les mots communs sont en couleur ; les références ouvrent le verset. Exemple tiré au hasard dans la plus grande
 case :</p>
+{LEGENDE}
 {lecture(x0)}
 
 <h2 id='tableau'>2. Le tableau général</h2>
+{LEGENDE}
 <p>Chaque paire est une case : sa <b>ligne</b> est sa forme, sa <b>colonne</b> sa composition. Dans chaque case : le
 nombre de paires (cliquez pour ouvrir la fiche de la case et ses exemples), « ≥ ½ » la part des paires dont la partie
 commune fait au moins la moitié du plus long texte, et vos réponses à l'aveugle dans cette case (vos « oui » sur vos
@@ -369,6 +371,7 @@ réponses tranchées, validations M-31 à M-50).</p>
 {grille(cases, jug, len(rows))}
 
 <h2 id='formes'>3. Les sept formes, avec des exemples</h2>
+{LEGENDE}
 <p>La forme dit <b>où</b> se trouve la partie commune. « x », « y », « z » : des parties communes ; « ▢ » : un trou (là où
 les deux textes diffèrent). Un petit mot isolé (<bdi class='ar'>و</bdi>, <bdi class='ar'>مَا</bdi>…) ne compte comme
 partie commune que s'il tient un bord.</p>

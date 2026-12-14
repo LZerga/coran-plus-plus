@@ -9,7 +9,7 @@ from . import formes as FM
 from . import typologie as TY
 from .calcul_formes import BANDES
 from .pages import E, barres, page
-from .typologie_exemples import marquer
+from .typologie_exemples import colorer
 
 GRAINE = 20261201
 SCHEMAS = {"cadre x ▢ y": "les deux bords sont communs, un trou au milieu",
@@ -70,7 +70,7 @@ def chaleur(m: dict[str, dict[str, int]], cols: list[str], titre: str, noms_lign
 
 
 def _paire(x: dict) -> str:
-    ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
+    ta, tb = colorer(x)
     return (f"<div class='ex'><div class='ar t'>{ta}</div><div class='refs'>{E(x['refs_a'])}</div>"
             f"<div class='ar t'>{tb}</div><div class='refs'>{E(x['refs_b'])}</div></div>")
 

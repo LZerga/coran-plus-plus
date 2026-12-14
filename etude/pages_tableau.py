@@ -7,7 +7,7 @@ from . import formes as FM
 from . import tableau as TB
 from .pages import E, barres, page
 from .pages_formes import taux as graphe_taux
-from .typologie_exemples import marquer
+from .typologie_exemples import colorer
 
 NOMS_FORMES = {"cadre x ▢ y": "le cadre", "chaîne x ▢ y ▢ z": "la chaîne", "début commun x ▢": "la clôture change",
                "fin commune ▢ y": "l'ouverture change", "milieu ▢ x ▢": "le milieu commun",                 # M-59 (5), M-77
@@ -29,7 +29,7 @@ def _pc(v) -> str:
 
 
 def _paire(x: dict) -> str:
-    ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
+    ta, tb = colorer(x)
     return (f"<div class='ex'><div class='ar t'>{ta}</div><div class='refs'>{E(x['refs_a'])}</div>"
             f"<div class='ar t'>{tb}</div><div class='refs'>{E(x['refs_b'])}</div>"
             f"<div class='small'>trous : {E(x['trous'])} · natures : {E(x['natures'] or '—')} · "

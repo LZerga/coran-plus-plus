@@ -9,7 +9,7 @@ import random
 from . import degrade as DG
 from . import tableau as TB
 from .pages import E, page
-from .typologie_exemples import marquer
+from .typologie_exemples import colorer
 
 COUL_VUES = {TB.VUES[0]: "var(--v1)", TB.VUES[1]: "var(--v2)", TB.VUES[2]: "var(--v3)", TB.VUES[3]: "var(--v4)"}
 COURTS_VUES = {TB.VUES[0]: "1 · variation", TB.VUES[1]: "2 · partie partagée", TB.VUES[2]: "3 · morceaux",
@@ -267,7 +267,7 @@ def evolution(o: dict) -> str:
 def _paire(x: dict | None) -> str:
     if not x:
         return "<span class='small'>aucune paire</span>"
-    ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
+    ta, tb = colorer(x)
     return (f"<div class='ar'>{ta}</div><div class='refs'>{E(x['refs_a'])}</div><div class='ar'>{tb}</div>"
             f"<div class='refs'>{E(x['refs_b'])}</div><div class='small'>{100 * float(x['quantite']):.0f} % · "
             f"{x['blocs']} blocs, plus long {x['plus_long']} · {E(COURTS_VUES[x['vue']])}</div>")

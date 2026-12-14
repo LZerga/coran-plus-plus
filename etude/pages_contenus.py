@@ -7,7 +7,7 @@ from . import formes as FM
 from . import tableau as TB
 from .pages import E, barres, page
 from .pages_tableau import NOMS_FORMES, SCHEMA
-from .typologie_exemples import marquer
+from .typologie_exemples import colorer
 
 SEP = " … "
 COURTS = {"cadre x ▢ y": "cadre", "chaîne x ▢ y ▢ z": "chaîne", "début commun x ▢": "clôture change",
@@ -19,7 +19,7 @@ def _ar(s: str) -> str:
 
 
 def _paire(x: dict) -> str:
-    ta, tb = marquer(x["texte_a"].split(), x["texte_b"].split())
+    ta, tb = colorer(x)
     return (f"<div class='ex'><div class='ar t'>{ta}</div><div class='refs'>{E(x['refs_a'])}</div>"
             f"<div class='ar t'>{tb}</div><div class='refs'>{E(x['refs_b'])}</div>"
             f"<div class='small'>{E(NOMS_FORMES[x['forme']])} ({E(SCHEMA[x['forme']])}) · partie commune : "

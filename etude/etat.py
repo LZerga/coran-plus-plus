@@ -37,7 +37,7 @@ DECISIONS = [
     ("M-66", "2026-12-04", "La notion de squelette (tous les mots identiques dans l'ordre) ; page d'exploration (M-67, R2).", "appliquée"),
     ("M-68 (1)", "2026-12-04", "« Partage faible » est fondu dans « formule partagée » : une seule vue « partage » (remplace M-48 bis).", "à appliquer avec les vues"),
     ("M-68 (2)", "2026-12-04", "La واو isolée ne compte pas dans le squelette.", "appliquée"),
-    ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine (M-83 : les couples d'un même trou) ; jugée : la lecture par racine choisie 38 fois sur 40 ; elle ira dans l'analyse, volet des صيغ (M-86, à confirmer).", "jugée"),
+    ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine (M-83 : les couples d'un même trou) ; jugée : la lecture par racine choisie 38 fois sur 40 ; elle va dans l'analyse, volet indépendant des صيغ (M-86).", "appliquée"),
     ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte (M-84).", "appliquée"),
     ("M-72 (1)", "2026-12-12", "La répétition : variante (c) (suites, mot seul à racine, petit mot seul sauf la واو) ; elle deviendra la 4e question de la typologie (M-75 (1)).", "protocole à écrire"),
     ("M-73", "2026-12-12", "L'étude se range en deux niveaux : décrire, puis analyser ; le contrôle traverse les deux.", "appliquée"),
@@ -50,6 +50,8 @@ DECISIONS = [
     ("M-82", "2026-12-13", "Les lignes des fiches sont rangées de proche en proche (mot par mot depuis la partie) ; prolongements et morceaux réécrits.", "appliquée"),
     ("M-83, M-84", "2026-12-13", "La seconde lecture de la forme (à juger) ; la sorte de la partie commune, colonne cachée par défaut ; vos jugements lus par sorte.", "appliquée"),
     ("M-84 (5), M-86", "2026-12-14", "Proposition (d) : la forme sans mot seul au milieu, quel qu'il soit (règle (c)) ; chaque mot seul partagé gardé dans la description (M-87 : mesurée).", "au recalcul entier"),
+    ("M-86", "2026-12-14", "La description d'une paire montre tout ce qui est commun ; l'analyse choisit (la forme, les parties communes, les familles ; à part, le volet des صيغ).", "au recalcul entier"),
+    ("M-87, M-88", "2026-12-14", "La description nomme « deux mots seuls en ordre inverse » ; les mots communs en couleur ; les crochets cliquables (صيغ de la place).", "appliquée en partie"),
     ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "appliquée"),
 ]
 
@@ -183,7 +185,7 @@ def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
     qs = questions_ouvertes(a_trancher)
     etats = collections.Counter(d[3] for d in DECISIONS)
     graphe = barres(["appliquées", "à appliquer", "à juger", "protocole écrit", "protocole à écrire", "questions ouvertes"],
-                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"] + etats["au recalcul entier"] + etats["jugée"],
+                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"] + etats["au recalcul entier"] + etats["appliquée en partie"],
                                  etats["calculée, à juger"],
                                  etats["protocole écrit"], etats["protocole à écrire"], len(qs)],
                       "var(--s1)")], "Décisions et questions", hauteur=170)

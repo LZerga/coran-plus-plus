@@ -3706,3 +3706,31 @@ table pour toutes les paires). Page `structure_souple.html` (étage des paires, 
   se voit plus que dans la description. Votre remarque sur le n° 36 de M-83 (« l'ordre des mots très différent ») porte
   sur ce même fait.
 - Tests : `tests/test_m87.py` (3).
+
+### M-88 — M-86 et M-87 acceptées ; crochets cliquables, couleur des mots communs (2026-12-14, présentation)
+- **M-86 acceptée** : la description d'une paire montre tout ce qui est commun, sans rien choisir ; l'analyse choisit (la
+  forme sans mot seul au milieu, les parties communes et familles qui en découlent ; à part, le volet des صيغ). La forme
+  passe dans l'analyse (M-73 corrigé) ; elle reste faite des mots identiques seuls. Appliqué au rangement des pages et
+  au recalcul entier (étape 4).
+- **M-87 acceptée** : la description nommera « deux mots seuls en ordre inverse » (au recalcul entier).
+- Demande 1 : « sur les crochets, il faut qu'on puisse cliquer pour voir les صيغ qui s'y trouvent ». Fait sur la page de
+  la seconde lecture : un clic sur `[نفق]` ouvre les formes de cette place, avec leur nombre de paires.
+- Demande 2 (M-84, M-85) : « dans la description d'une paire, les mots communs prennent une couleur spécifique ». Trois
+  couleurs, lues sur l'alignement du comparateur (pas de nouvelle notion) : mots identiques en suite (deux mots ou
+  plus) ; mot seul partagé (bord ou milieu) ; couple d'un même trou de même racine ou de même base (تشابه, M-58), la
+  racine au survol. Les mots qui diffèrent restent sans couleur. Calculé une fois dans une colonne `couleurs` de
+  `tables/typologie_*.csv` (les autres colonnes inchangées), lue par toutes les pages qui montrent une paire.
+
+**Fait M-88 (2026-12-14)** :
+- Couleurs : `python -m etude.couleurs` (74 s) ajoute la colonne `couleurs` aux deux tables de typologie (vérifié : les
+  autres colonnes sont identiques, ligne par ligne). Segments : 225 220 mots en suite identique, 52 002 mots seuls
+  partagés, 20 730 mots de couples تشابه, 415 037 mots sans couleur. Lue par `typologie_exemples.colorer` dans la page
+  de la typologie (légende aux sections 1, 2 et 3) et dans les pages d'archives qui montrent une paire. Les couples
+  تشابه d'un même trou sont lus avec la règle actuelle (a) ; ils suivront la règle (c) au recalcul entier. Les pages
+  des vues (`vue_*`) et les validations à l'aveugle ne changent pas (les vues au recalcul entier ; les validations
+  restent sans couleur, pour ne pas orienter le jugement).
+- Crochets : `seconde_lecture` garde la racine et les deux formes de chaque place (`formes_places`) ; pour chaque partie
+  commune de la seconde lecture, à chaque place, les formes et leur nombre de textes. Page `seconde_lecture_souple.html` :
+  un clic sur `[نفق]` ouvre `أَنفَقْتُم · تُنفِقُوا` (exemple d'introduction), sur `[أله]` de `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا … [أله]`
+  `ٱللَّه 32 · لِلَّه 4 · بِٱللَّه 3` ; idem dans le tableau des racines. Chiffres de M-83 inchangés (recalcul, 107 s).
+- Tests : `tests/test_m87.py` (+2).

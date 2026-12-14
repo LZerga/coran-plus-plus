@@ -32,6 +32,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.filters select,.filters input{font-size:14px;padding:3px}
 .chart text{font-size:11px;fill:var(--ink2)}.chart .t{font-size:12px;fill:var(--ink)}
 .small{font-size:12px;color:var(--ink2)}
+.cb{background:color-mix(in srgb,var(--s1) 20%,transparent);border-radius:3px;padding:0 2px}
+.cs{background:color-mix(in srgb,var(--s3) 24%,transparent);border-radius:3px;padding:0 2px}
+.cr{background:color-mix(in srgb,var(--s2) 20%,transparent);border-bottom:2px solid var(--s2);border-radius:3px;padding:0 2px;cursor:help}
 .ref{border-bottom:1px dotted var(--s1);cursor:pointer;white-space:nowrap}
 #verset{display:none;position:fixed;left:16px;right:16px;bottom:16px;max-width:900px;margin:0 auto;z-index:20;
 background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.18);padding:10px 14px}
