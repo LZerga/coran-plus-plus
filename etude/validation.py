@@ -12,6 +12,9 @@
     ../.venv/Scripts/python.exe -m etude.validation lire63 [FICHIER]
     ../.venv/Scripts/python.exe -m etude.validation tirer67        # M-67 : seuil de 3 mots revu, squelette (80 paires)
     ../.venv/Scripts/python.exe -m etude.validation lire67 [FICHIER]
+    ../.venv/Scripts/python.exe -m etude.validation lire83 [FICHIER]   # M-83 : la seconde lecture (40 paires)
+    ../.venv/Scripts/python.exe -m etude.validation tirer92        # M-92 : 20 paires A3 et 5 témoins (25 paires)
+    ../.venv/Scripts/python.exe -m etude.validation lire92 [FICHIER]
 
 Le tirage part de `sorties/tables/fiches_souple.csv` (lot 1 bis). La page ne dit pas de quelle vue vient une paire ;
 la clé est dans `sorties/tables/validation_cle.csv`, à ne pas ouvrir avant d'avoir répondu.
@@ -19,6 +22,7 @@ la clé est dans `sorties/tables/validation_cle.csv`, à ne pas ouvrir avant d'a
 
 from __future__ import annotations
 
+import collections
 import csv
 import html
 import json
@@ -871,7 +875,120 @@ Description de vos jugements, pas du Coran.</p>"""
     return page_etude("Validation M-67 : résultats", corps)
 
 
+# ---------------------------------------------------------------- M-83 : les résultats (lus en M-86)
+
+def mesurer83(cle: list[dict], reponses: dict[int, tuple[str, str]]) -> dict:
+    """Chaque réponse A ou B rapportée à la lecture qu'elle désigne (la clé dit laquelle est A)."""
+    out = collections.Counter()
+    par_forme = collections.defaultdict(collections.Counter)
+    for c in cle:
+        r = reponses.get(int(c["num"]), ("", ""))[0]
+        if r in ("A", "B"):
+            choix = c["A_est"] if r == "A" else ("seconde lecture" if c["A_est"] == "première lecture" else "première lecture")
+        else:
+            choix = r or "sans réponse"
+        out[choix] += 1
+        par_forme["la forme change" if c["forme_1"] != c["forme_2"] else "même forme"][choix] += 1
+    return {"choix": dict(out), "par_forme": {k: dict(v) for k, v in par_forme.items()}}
+
+
+def page_resultats83(res: dict, cle: list[dict], reponses: dict) -> str:
+    from .pages import barres, page as page_etude
+    ch = res["choix"]
+    cats = ["seconde lecture", "première lecture", "pareil"]
+    g = barres(["même forme", "la forme change"],
+               [(c, [res["par_forme"].get(k, {}).get(c, 0) for k in ("même forme", "la forme change")], col)
+                for c, col in zip(cats, ("var(--s2)", "var(--s1)", "var(--grey)"))],
+               "Vos choix, selon que la forme change ou non entre les deux lectures")
+    par = {int(c["num"]): c for c in cle}
+    com = "".join(f"<li>n° {n} ({E(par[n]['refs_a'])} / {E(par[n]['refs_b'])}) : {E(t)}</li>"
+                  for n, (_, t) in sorted(reponses.items()) if t and n in par)
+    corps = f"""
+<h1>Validation M-83 : résultats</h1>
+<p>40 paires ; pour chacune, deux écritures de ce que les deux textes ont en commun : les mots identiques seuls
+(première lecture), ou avec les places de racine <code>[racine]</code> (seconde lecture), dans un ordre tiré au hasard.
+Question : laquelle dit le mieux ce que les deux textes ont en commun ?</p>
+<p><b>Seconde lecture</b> (avec les places de racine) : <b>{ch.get('seconde lecture', 0)}</b> ; première lecture :
+{ch.get('première lecture', 0)} ; pareil : {ch.get('pareil', 0)} ; sans réponse : {ch.get('sans réponse', 0)}.</p>
+{g}
+<p>Limite : les crochets désignent la lecture par racine ; le jugement n'est donc pas aveugle sur ce point. Il dit que
+vous voyez ces places comme communes. Votre décision (M-85, M-86) : la lecture par racine va dans l'analyse, volet
+indépendant des صيغ.</p>
+{f"<p>Vos commentaires :</p><ul>{com}</ul>" if com else ""}
+<p class='small'>Clé : <code>tables/validation_m83_cle.csv</code> ; réponses : <code>tables/validation_m83_reponses.csv</code>.
+Description de vos jugements, pas du Coran.</p>"""
+    return page_etude("Validation M-83 : résultats", corps)
+
+
+# ---------------------------------------------------------------- M-92 : 20 paires A3, la marque « à vérifier »
+
+GRAINE_92 = 20261214
+
+
+def _courte(f: dict) -> bool:
+    """La longueur des paires A3 : 10 à 12 mots pour les deux textes."""
+    return 10 <= len(f["texte_a"].split()) + len(f["texte_b"].split()) <= 12
+
+
+GROUPES_92 = {
+    "A3 ajout ou retrait": (lambda f: _AV(f, "A3"), 20),
+    "témoin variation": (lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) >= 0.5 and _courte(f), 5),
+}
+CLES_TOUTES = CLES_JUGEES + ("validation_m67_cle.csv", "validation_m83_cle.csv")
+M50_A3 = {"oui": 5, "non": 2, "incertain": 13}
+
+
+def verdict92(res: dict) -> dict[str, str]:
+    """Règle fixée avant le tirage (M-92), celle de M-50 appliquée à la marque « à vérifier (A3) »."""
+    R = res["groupes"]
+    tv, p = R["témoin variation"]["part_oui"], R["A3 ajout ou retrait"]["part_oui"]
+    if tv is None or tv < 2 / 3:
+        v = "rien n'est appliqué (les témoins sont sous 2 sur 3)"
+    elif p is None:
+        v = "pas de réponse tranchée"
+    else:
+        v = ("la marque « à vérifier (A3) » est retirée : ces paires construisent les familles" if p >= 2 / 3 else
+             "la marque reste ; elles ne construisent pas les familles" if p < 0.5 else "la marque reste")
+    g = R["A3 ajout ou retrait"]
+    tranche = g["oui"] + g["non"] + g["incertain"]
+    inc = g["incertain"] / tranche if tranche else 0
+    return {"A3 ajout ou retrait": v, "incertains": f"{100 * inc:.0f} %" + (" (au moins un tiers : noté)" if inc >= 1 / 3 else "")}
+
+
+def page_resultats92(res: dict, cle: list[dict], reponses: dict) -> str:
+    from .pages import barres, page as page_etude
+    gs = list(GROUPES_92)
+    R = res["groupes"]
+    dec = verdict92(res)
+
+    def pc(v):
+        return "—" if v is None else f"{100 * v:.0f} %"
+    tab = "".join(f"<tr><td>{E(g)}</td><td class='n'>{R[g]['paires']}</td><td class='n'>{R[g]['oui']}</td>"
+                  f"<td class='n'>{R[g]['non']}</td><td class='n'>{R[g]['incertain']}</td><td class='n'>{pc(R[g]['part_oui'])}</td>"
+                  f"<td class='n'>{100 * R[g]['wilson'][0]:.0f}–{100 * R[g]['wilson'][1]:.0f} %</td></tr>" for g in gs)
+    g1 = barres(["A3, M-50 (2026-11-28)", "A3, M-92", "témoins, M-92"],
+                [("oui", [M50_A3["oui"], R[gs[0]]["oui"], R[gs[1]]["oui"]], "var(--s3)"),
+                 ("non", [M50_A3["non"], R[gs[0]]["non"], R[gs[1]]["non"]], "var(--s2)"),
+                 ("incertain", [M50_A3["incertain"], R[gs[0]]["incertain"], R[gs[1]]["incertain"]], "var(--grey)")],
+                "Vos réponses (nombre de paires) ; M-50 pour mémoire, d'autres paires A3")
+    com = "".join(f"<li>n° {n} : {E(c)}</li>" for n, (_, c) in sorted(reponses.items()) if c)
+    corps = f"""
+<h1>Validation M-92 : résultats</h1>
+<p>20 paires A3 (seule porte 3, ajout ou retrait ; jamais jugées) et 5 témoins « variation » de même longueur, mêlés.
+Question : « ces deux textes forment-ils une vraie متشابهة ? ». Règle fixée avant le tirage (M-92).</p>
+<div class='wrap'><table><tr><th>groupe</th><th>paires</th><th>oui</th><th>non</th><th>incertain</th><th>oui parmi les
+tranchées</th><th>marge à 95 %</th></tr>{tab}</table></div>
+{g1}
+<p><b>Décision selon la règle</b> : {E(dec['A3 ajout ou retrait'])}. Incertains parmi les A3 : {E(dec['incertains'])}.</p>
+{f"<p>Vos commentaires :</p><ul>{com}</ul>" if com else ""}
+<p class='small'>Clé : <code>tables/validation_m92_cle.csv</code> ; réponses : <code>tables/validation_m92_reponses.csv</code>.
+Description de vos jugements, pas du Coran.</p>"""
+    return page_etude("Validation M-92 : résultats", corps)
+
+
 VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
+    ("M-92", "validation_m92.html", "validation_m92", 25, "validation_m92_resultats.html",
+     "les paires A3 (seule porte 3, ajout ou retrait) : la marque « à vérifier » reste-t-elle ? avec des témoins de même longueur"),
     ("M-83", "validation_m83.html", "validation_m83", 40, "validation_m83_resultats.html",
      "la seconde lecture de la forme : deux écritures de la partie commune (A, B), laquelle dit le mieux ce qui est commun"),
     ("M-67", "validation_m67.html", "validation_m67", 80, "validation_m67_resultats.html",
@@ -1059,6 +1176,42 @@ def main(argv: list[str]) -> None:
         print(json.dumps(res, ensure_ascii=False, indent=1))
         (SORTIES / "validation_m47_resultats.html").write_text(page_resultats47(res, cle, rep_), encoding="utf-8")
         print("écrit :", SORTIES / "validation_m47_resultats.html")
+    elif argv[:1] == ["lire83"]:
+        cle = _lire_csv(tables / "validation_m83_cle.csv")
+        src = argv[1] if len(argv) == 2 else tables / "validation_m83_reponses.csv"
+        rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(src)}
+        res = mesurer83(cle, rep_)
+        (tables / "validation_m83_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        (SORTIES / "validation_m83_resultats.html").write_text(page_resultats83(res, cle, rep_), encoding="utf-8")
+    elif argv[:1] == ["tirer92"]:
+        from .pages import SCRIPTS
+        if (tables / "validation_m92_cle.csv").exists():
+            print("clé M-92 déjà écrite : le tirage n'est pas refait")
+            return
+        deja = {(c["texte_a"], c["texte_b"]) for nom in CLES_TOUTES if (tables / nom).exists()
+                for c in _lire_csv(tables / nom)}
+        fiches = joindre_types(_lire_csv(tables / "fiches_souple.csv"), _lire_csv(tables / "typologie_souple.csv"))
+        choix = tirer_groupes(fiches, GROUPES_92, GRAINE_92, deja)
+        (SORTIES / "validation_m92.html").write_text(
+            page(choix, "Validation à l'aveugle — 25 paires (M-92)", "validation_m92", "validation_m92_reponses.csv",
+                 "validation_m92_cle.csv", SCRIPTS), encoding="utf-8")
+        with open(tables / "validation_m92_cle.csv", "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["num", "groupe", "type", "porte", "texte_a", "refs_a", "texte_b", "refs_b",
+                                              "degre", "zones", "composition"])
+            w.writeheader()
+            for c in sorted(choix, key=lambda c: c["num"]):
+                w.writerow({k: c.get(k, "") for k in w.fieldnames})
+        print("écrit :", SORTIES / "validation_m92.html", len(choix), "paires")
+    elif argv[:1] == ["lire92"]:
+        cle = _lire_csv(tables / "validation_m92_cle.csv")
+        src = argv[1] if len(argv) == 2 else tables / "validation_m92_reponses.csv"
+        rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(src)}
+        res = mesurer_groupes(cle, rep_, GROUPES_92)
+        res["verdicts"] = verdict92(res)
+        (tables / "validation_m92_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        (SORTIES / "validation_m92_resultats.html").write_text(page_resultats92(res, cle, rep_), encoding="utf-8")
     elif argv[:1] == ["index"]:
         ecrire_validations()
         print("écrit :", SORTIES / "validations.html")

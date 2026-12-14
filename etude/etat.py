@@ -53,6 +53,8 @@ DECISIONS = [
     ("M-86", "2026-12-14", "La description d'une paire montre tout ce qui est commun ; l'analyse choisit (la forme, les parties communes, les familles ; à part, le volet des صيغ).", "au recalcul entier"),
     ("M-87, M-88", "2026-12-14", "La description nomme « deux mots seuls en ordre inverse » ; les mots communs en couleur ; les crochets cliquables (صيغ de la place).", "appliquée en partie"),
     ("M-75 (1), M-89", "2026-12-14", "La répétition est la quatrième question de la typologie (variante (c), lue par paire) ; colonnes de la table, section de la page.", "appliquée"),
+    ("M-91", "2026-12-14", "Toute la typologie va dans l'analyse ; « à vérifier » devient une marque ; la description est arrêtée d'abord, l'analyse et la synthèse viennent après.", "au recalcul entier"),
+    ("M-92", "2026-12-14", "20 paires A3 (et 5 témoins) à juger à l'aveugle : la marque « à vérifier (A3) » reste-t-elle ?", "calculée, à juger"),
     ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "appliquée"),
 ]
 
@@ -198,20 +200,21 @@ def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
                   for m, t, p in PONTS)
     corps = f"""
 <h1>L'état de l'étude des المتشابهات</h1>
-<p><b>La méthode en une ligne.</b> Une porte trouve les paires de textes qui partagent des mots ; chaque paire est
-décrite par sa forme (ce qui est identique, où, en quels blocs) et par ce qui change dans ses trous ; les paires sont
-rangées en vues, réunies en familles, puis lues comme des règles (ce qui varie, ce qui ne varie jamais). Un second
-moteur lit les racines et leurs صيغ. Tout est comparé au hasard, à l'intérieur du Coran. Description, pas
-d'interprétation.</p>
+<p><b>La méthode en une ligne.</b> Une porte trouve les paires de textes qui partagent des mots. La
+<b>description</b> montre chaque paire mot à mot, sans rien classer : ce qui est identique, ce qui est de même base ou de
+même racine, ce qui diffère (M-86, M-88). L'<b>analyse</b> range et regroupe : la typologie, les vues, les parties
+communes, les familles, les règles, et le volet des صيغ (M-91). Le hasard est une marque à côté d'un résultat, jamais la
+raison d'une règle (M-85). Description, pas d'interprétation. Où en est la description : la
+<a href='evaluation_description.html'>revue systématique</a> (M-93).</p>
 <h2>Ce qui attend votre décision</h2>
 {graphe}
 <ul>{que}</ul>
 <p class='small'>Lu dans <code>A_TRANCHER.md</code>, le seul fichier à lire ; chaque question y a son défaut.</p>
-<h2>La typologie en un tableau</h2>
+<h2>La typologie en un tableau (analyse, M-91)</h2>
 <p>Chaque paire a une <b>forme</b> (lignes : où est ce qui est commun) et une <b>composition</b> (colonnes : d'un seul
 tenant ou en morceaux ; le plus long bloc commun : un mot, un جزء court de 2 mots, une formule de 3 mots ou plus). À
-côté, dans les tables : ses trous, ses natures (تشابه, اختلاف, ajout, remplacement, déplacement), sa quantité. À venir
-(M-68) : la sorte de la partie commune et la lecture par racine.</p>
+côté, dans les tables : ses trous, ses natures (تشابه, اختلاف, ajout, remplacement, déplacement), sa quantité, sa sorte
+de mots (M-84) et sa répétition (M-89).</p>
 {tableau_typologie(rows)}
 <h2>Les chiffres clés</h2>
 <div class='wrap'><table>{chif}</table></div>

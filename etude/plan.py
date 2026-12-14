@@ -23,7 +23,7 @@ ETAGES = [
     {"id": "paires", "niveau": "description", "nom": "Les paires",
      "phrase": "Deux textes presque identiques : comment on les trouve, comment on les range (vues, typologie), ce qui change dans leurs trous, ce qu'ils couvrent du Coran.",
      "pages": [
-         ("typologie_souple.html", "Typologie", "une seule page : lire une paire en trois questions, le tableau général, les formes avec leurs exemples, trous, natures (M-58, M-74)", True),
+         ("typologie_souple.html", "Typologie", "une seule page : lire une paire en quatre questions, le tableau général, les formes avec leurs exemples, trous, natures, répétition (M-58, M-74, M-89)", True),
          ("vue_variation_souple.html", "Variations", "paires d'un même texte qui varie (au moins la moitié des mots identiques)", True),
          ("vue_formule_souple.html", "Partage", "paires qui partagent moins : formule partagée ou partage faible", True),
          ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
@@ -68,6 +68,8 @@ ETAGES = [
      "phrase": "Vos jugements à l'aveugle, et ce qu'ils ont décidé.",
      "pages": [
          ("validations.html", "Validations", "les pages à remplir et leurs résultats", False),
+         ("evaluation_description.html", "Revue de la description", "la description revue maillon par maillon : ses entrées, ses données (contrôles), ses problèmes, ce qui est proposé (M-93)", False),
+         ("validation_m83_resultats.html", "M-83", "deux écritures de ce qui est commun : la lecture par racine choisie 38 fois sur 40", False),
          ("validation_m67_resultats.html", "M-67", "les décisions revues : le seuil de 3 mots, le squelette", False),
          ("validation_m63_resultats.html", "M-63", "vos jugements évoluent-ils ? la zone incertaine", False),
          ("validation_m50_resultats.html", "M-50", "la vue « à vérifier », par sous-type", False),
@@ -178,7 +180,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
                       f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),
         "cases": (f"{_n((ca.get('cadre') or {}).get('cases'))} cases de cadres, "
                   f"{_n((ca.get('formule') or {}).get('cases'))} autour des formules" if ca else "—"),
-        "validations": "six validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67",
+        "validations": "sept validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67, M-83 ; M-92 à juger",
         "archives": "rien n'est perdu : tout reste consultable",
     }
 

@@ -3805,3 +3805,89 @@ relire mes jugements ? que devient "à vérifier" avec les nouveaux changements 
   synthèse** : un document qui présente la méthode et ses résultats, exemples à l'appui, chaque chiffre traçable ; et
   moins de pages (les entrées d'essai aux archives). Le risque actuel est l'accumulation : beaucoup de pages, beaucoup
   de colonnes ; la coupe description / analyse doit servir aussi à alléger.
+
+### M-91 — Vos décisions : la typologie dans l'analyse, « à vérifier » en marque, la description d'abord (2026-12-14)
+Réponse de l'auteur : « pour la typologie je préfère la garder dans l'analyse pour ne pas alourdir la description
+(est-ce une bonne idée ?). Je suis partant pour les 20 paires. Je suis pour que "à vérifier" devienne une marque plutôt
+qu'une vue, mais où est-ce que ces segments seront lus ? […] Je ne suis pas pressé pour l'analyse. Je veux arrêter la
+description (l'analyse et la synthèse viennent après). Je veux que tu revoies la description d'une façon systématique
+(sa logique, ses entrées…) et que tu l'évalues. S'il y a des problèmes, on les règle d'abord. On crée une description
+parfaite et on aborde le reste après. »
+- **M-90 (1) tranchée autrement : toute la typologie va dans l'analyse** (forme, composition, trous et natures comme
+  classes, répétition). Avis : c'est une bonne idée, plus nette que la coupe proposée. Toute classe, même simple, est un
+  choix de catégories ; la description n'en garde aucune. Elle ne perd rien : les couleurs (M-88) portent déjà, mot par
+  mot, ce que la typologie classe (تطابق en bleu et vert, تشابه en orange, اختلاف sans couleur). Conséquence à tenir :
+  ce qui est construit sur la typologie (parties communes, familles) la suit dans l'analyse (déjà dit en M-86).
+- **M-90 (2) acceptée** : 20 paires A3 à juger à l'aveugle (protocole M-92) ; l'étape « relire par période » est retirée.
+- **M-90 (3) acceptée** : « à vérifier » devient une marque. Où ces paires seront lues : comme toutes les paires, dans
+  la description (chaque paire en couleur), avec l'étiquette « à vérifier (A3) » et un filtre pour les retrouver. Les
+  120 paires A3 de segments (et 2 de versets) sont courtes (5 ou 6 mots par texte), à moitié identiques, presque toutes
+  « début commun » ; la règle générale les range dans la vue 1 (117 sont dans la zone incertaine, qui y reste : M-59
+  (3)). Elles ne construisent pas les familles tant que le jugement M-92 ne l'a pas décidé. Une paire A2 de la seule
+  porte 3 est aussi dans la vue « à vérifier » (`و كَان ٱللَّه عَلَى ذَٰلِك قَدِيرا` / `و كَان أَمْر ٱللَّه قَدَرا مَقْدُورا`) : elle
+  prend la même marque.
+- **La suite** : l'analyse et la synthèse attendent. D'abord une revue systématique de la description (M-93) : sa
+  logique, ses entrées, ses données ; les problèmes trouvés sont réglés avant tout le reste.
+
+### M-92 — 20 paires A3 à l'aveugle : protocole (2026-12-14, fixé avant le tirage)
+Accord de l'auteur (M-91). Reprend le dispositif de M-50, dans la période actuelle de vos jugements (R1 de M-63).
+1. **Paires** : les paires de la seule porte 3, de sous-type A3 (`fiches_souple.csv` joint à `typologie_souple.csv`),
+   **sans les paires déjà jugées** dans une validation (M-31 à M-83) : 98 sur 120. Tirage de 20 (graine 20261214).
+2. **Témoins** : 5 paires de la vue « variation » (portes 1, 2 ou 1+2, au moins la moitié des mots identiques) **de la
+   même longueur** que les paires A3 (10 à 12 mots pour les deux textes), jamais jugées, pour le repère et pour que la
+   longueur ne trahisse pas l'origine d'une paire. 25 paires mêlées.
+3. **Question** (celle de M-50) : « ces deux textes forment-ils une vraie متشابهة ? » ; oui, non, incertain ; le verset
+   s'ouvre d'un clic. Pas de couleurs (une validation reste sans couleur, M-88).
+4. **Mesures** : part de « oui » parmi les réponses tranchées (marge de Wilson), part d'incertains ; à côté, pour
+   mémoire, M-50 (A3 : 5 oui, 2 non, 13 incertains), sans test.
+5. **Règle** (celle de M-50, appliquée à la marque) : si les témoins sont sous 2 « oui » sur 3, rien n'est appliqué.
+   A3 à au moins 2 sur 3 : la marque « à vérifier (A3) » est retirée, ces paires sont lues comme les autres et
+   construisent les familles ; sous la moitié : la marque reste et elles ne construisent pas les familles ; entre les
+   deux : la marque reste. Au moins un tiers d'incertains : c'est noté.
+6. Sorties : `validation_m92.html` (entrée « Validations »), clé `tables/validation_m92_cle.csv`, réponses enregistrées
+   par le serveur ; résultats `validation_m92_resultats.html` quand vous avez fini.
+
+### M-93 — Revue systématique de la description (2026-12-14, évaluation, rien de recalculé)
+Demande de l'auteur (M-91) : revoir la description de façon systématique (sa logique, ses entrées, ses données),
+l'évaluer, régler d'abord ses problèmes. Page « Revue de la description » (`evaluation_description.html`, étage
+« Validations ») ; chaque chiffre vient de `tables/audit.json` (`python -m etude.audit`, 84 s ; code 344dc72 avec les
+changements de M-92 et M-93 non encore enregistrés).
+- **Le critère** (M-73, M-86, M-91) : la description lit un objet à la fois (un texte, une paire, une racine) et montre
+  tout ce qu'en disent le comparateur et l'annotation, sans classe ni seuil choisi ; l'analyse range, regroupe, classe ;
+  le contrôle est à part. Avant la description, le matériau (source, forme, découpages, porte) dit ce qu'on décrit.
+- **La logique, neuf maillons** : texte (Tanzil uthmani 1.0.2, حفص), annotation (Quranic Arabic Corpus 0.4), forme
+  (D-02, D-04), découpages (M-01), textes (M-04), paires (porte : M-16, M-20, M-46, M-50), alignement (M-17), description
+  d'une paire (couleurs : M-86, M-88), ce qui est montré. Les maillons 1 à 7 sont justes ; les problèmes sont aux
+  maillons 8 et 9, et dans ce que les pages disent (sources, forme, version du code).
+- **Les données : 21 contrôles, tous justes** (segments 11, versets 10) : aucun texte en double, toutes les références
+  existent, les mêmes paires dans la porte et dans la typologie (29 443 ; 40 063), aucune paire d'un texte avec lui-même,
+  le texte A toujours avant le texte B, couleurs et répétition complètes, « sans partie commune » cohérent (131 ; 25),
+  toutes les paires jugées depuis M-31 encore présentes.
+- **Les problèmes**, du plus grave au plus léger :
+  1. Une grande part des paires n'est dans aucune page : les listes « formule partagée » et « partage faible »
+     s'arrêtent à 3 000 paires chacune ; segments 15 520 montrées sur 29 443 (13 923 cachées, 47 %) ; versets 8 013 sur
+     40 063 (32 050, 80 %).
+  2. Les couleurs dépendent d'une règle de l'analyse : un couple de même base ou racine n'est orange que dans un même
+     trou de la forme (règle (a)) ; 3 866 couples alignés sur 14 231 sans couleur en segments (27 %), 25 489 sur
+     46 486 en versets (55 %) ; exemple 2:3 / 13:22, `يُنفِقُون` / `أَنفَقُوا`.
+  3. L'entrée « Les paires » mêle matériau, description, analyse et essais (11 pages, la typologie en tête) ; « Les
+     parties communes » et « Les familles » sont construites par des règles.
+  4. Deux définitions des vues coexistent : la porte (variation 9 399, partage 19 923, à vérifier 121) et le tableau de
+     M-59 (1) (8 390, 14 391, 5 532, 1 130) ; « variation » désigne deux ensembles.
+  5. Traçabilité : aucune page sauf l'accueil ne dit la source, l'annotation, la forme, le code, la date ; le dernier
+     calcul entier (2026-12-01) avait un code modifié non enregistré ; une vingtaine de calculs partiels depuis.
+  6. Mot seul partagé : 12 824 sur 26 001 (49 %) reviennent dans un des textes, leur place est un choix du comparateur
+     (3 504 sans la واو) ; versets 74 565 sur 104 412.
+  7. La واو seule : 10 981 des 26 001 mots seuls partagés (42 %) ; versets 45 381.
+  8. Textes dépassés (8 endroits : navigation, état de l'étude, vue « à vérifier », README, accueil) ; M-83 sans page de
+     résultats.
+  9. Présentation : nombres à virgule dans 9 pages ; pages lourdes (parties communes 13,4 Mo, variation 9,2 Mo) ;
+     colonnes techniques de la porte dans les listes.
+- **Propositions** : la description en trois entrées (le matériau ; les paires, un registre complet par sourate ; les
+  racines) ; les couleurs prises au seul comparateur ; deux marques discrètes (la واو seule, la place non unique) ; un
+  pied commun de traçabilité ; le calcul entier depuis un code enregistré, puis une étiquette « description arrêtée ».
+  Décisions : M-93 (1) à (3) (A_TRANCHER). Le reste se corrige sans décision.
+- **Fait tout de suite** (sans décision) : la page des résultats de M-83 (`python -m etude.validation lire83` ; 38
+  seconde lecture, 2 première ; 32 sur 33 quand la forme ne change pas, 6 sur 7 quand elle change) ; l'entrée
+  « Typologie » de la navigation dit « quatre questions » ; l'accueil compte sept validations ; la page « État de
+  l'étude » dit la méthode selon M-85, M-86, M-91 et ne dit plus « à venir (M-68) ».
