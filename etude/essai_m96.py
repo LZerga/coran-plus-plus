@@ -141,19 +141,19 @@ def avec_marques(ca: list[str], cb: list[str], ma: set[int], mb: set[int]) -> st
 
 
 def categorie(ca: list[str]) -> str:
-    """Ce que sont les voisins marqués par (f), lu sur les jetons marqués."""
+    """Ce que sont les voisins marqués par (f), lu sur les jetons marqués de A : un couple de même base ou racine ; une
+    suite marquée (deux suites échangées) ; deux mots seuls marqués côte à côte (rien entre eux, ou une واو) ; sinon un
+    mot seul marqué, dont le voisin, plus long, est une suite (un mot et une suite)."""
     marques = [(i, CL.analyser(t)[0]) for i, t in enumerate(ca) if "+x" in t]
     sortes = {k for _, k in marques}
     if "r" in sortes:
         return "f_base_racine"
-    if sortes == {"b"}:
+    if "b" in sortes:
         return "f_deux_suites"
-    for i, k in marques:            # un mot seul marqué à côté d'une suite (rien entre, ou une واو) : un mot et une suite
-        if k == "s":
-            for d in (-2, -1, 1, 2):
-                if 0 <= i + d < len(ca) and CL.analyser(ca[i + d])[0] == "b":
-                    return "f_mot_suite"
-    return "f_mot_suite" if "b" in sortes else "f_deux_mots"
+    mots = sorted(i for i, k in marques if k in "sw")
+    if any(0 < j - i <= 2 for i, j in zip(mots, mots[1:])):
+        return "f_deux_mots"
+    return "f_mot_suite"
 
 
 def mesurer(d: str, r=None) -> tuple[dict, dict]:
