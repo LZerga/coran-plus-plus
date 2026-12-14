@@ -34,12 +34,13 @@ def test_description_garde_chaque_mot_seul_avec_sa_place():
 
 
 def test_couleurs_des_mots_communs():
-    """M-88 : suite identique, mot seul partagé, couple تشابه d'un même trou ; le reste sans couleur."""
+    """M-88, règle de M-95 : suite identique, mot seul partagé, couple de même racine ; chaque mot coloré porte la place
+    de son vis-à-vis ; le reste sans couleur."""
     from etude import couleurs as CL
     a = [_e("و"), _e("مَا"), _e("أَنفَقْتُم", "نفق"), _e("مِن"), _e("نَفَقَة", "نفق"), _e("فَإِنّ"), _e("ٱللَّه", "أله")]
     b = [_e("و"), _e("مَا"), _e("تُنفِقُوا", "نفق"), _e("مِن"), _e("شَىْء", "شيأ"), _e("فَإِنّ"), _e("ٱللَّه", "أله")]
-    ca, cb = CL.codes(a, b, {"و", "مَا", "مِن", "فَإِنّ", "ٱللَّه"})
-    assert ca == ["b", "b", "r:نفق", "s", ".", "b", "b"] and cb == ["b", "b", "r:نفق", "s", ".", "b", "b"]
+    ca, cb = CL.codes(a, b)
+    assert ca == ["b0", "b1", "r2=3:نفق", "s3", ".", "b5", "b6"] and cb == ["b0", "b1", "r2=3:نفق", "s3", ".", "b5", "b6"]
     assert CL.lire(CL.ecrire(ca, cb)) == (ca, cb)
 
 

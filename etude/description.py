@@ -1,0 +1,111 @@
+"""La description des paires (M-95, décisions M-93 et M-94) : chaque paire de la porte, ses deux textes en couleur (lus
+sur le seul alignement du comparateur, `couleurs.codes`), ses marques ; sans classe ni seuil.
+
+Table `tables/description_<découpage>.csv` : une ligne par paire de la porte (mêmes paires, même ordre, mêmes
+numéros que `fiches_<découpage>.csv`) : `id`, `porte`, les deux textes et leurs références, `couleurs`, `marque`.
+`python -m etude.description` : la table et le registre, depuis les tables de la porte (sans refaire la porte)."""
+
+from __future__ import annotations
+
+import collections
+import csv
+import sys
+import time
+from types import SimpleNamespace
+
+from . import couleurs as CL
+from . import portes as PO
+from .chemins import ETUDE_DIR, SORTIES
+
+MARQUE_A3 = "à vérifier (A3)"
+COLONNES = ["id", "porte", "texte_a", "refs_a", "texte_b", "refs_b", "couleurs", "marque"]
+
+
+def ligne(n: int, prefixe: str, r, f, params: dict) -> dict:
+    ta, tb = r.textes[f.a], r.textes[f.b]
+    ca, cb = CL.codes(ta.seg.els, tb.seg.els)
+    return {"id": f"{prefixe}{n:05d}", "porte": f.porte, "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs),
+            "texte_b": " ".join(tb.forms), "refs_b": " ".join(tb.refs), "couleurs": CL.ecrire(ca, cb),
+            "marque": MARQUE_A3 if PO.nom_vue(f, params) == "a_verifier" else "", "a": f.a, "b": f.b}
+
+
+def lignes(r, fiches, params: dict) -> list[dict]:
+    """Une ligne par paire de la porte, dans l'ordre de la porte (les numéros de `fiches_<d>.csv`)."""
+    prefixe = "S" if r.decoupage == "souple" else "V"
+    return [ligne(n, prefixe, r, f, params) for n, f in enumerate(fiches, 1)]
+
+
+def fiches_de_la_table(r, rows: list[dict]) -> list[SimpleNamespace]:
+    """Les paires de `fiches_<d>.csv`, avec ce qu'il faut pour les décrire (sans refaire la porte)."""
+    idx = {" ".join(t.forms): k for k, t in enumerate(r.textes)}
+    return [SimpleNamespace(a=idx[x["texte_a"]], b=idx[x["texte_b"]], porte=x["porte"], zones=int(x["zones"]),
+                            degre=float(x["degre"]), contenu=[z for z in x["contenu"].split(" | ") if z])
+            for x in rows]
+
+
+def ecrire_table(rows: list[dict], chemin) -> None:
+    with open(chemin, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLONNES, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    CL.oublier()
+
+
+def resume(rows: list[dict]) -> dict:
+    """Ce que montrent les couleurs, compté sur toutes les paires (les deux textes ; côté A à part, pour comparer avec la
+    revue M-93)."""
+    c = collections.Counter()
+    for x in rows:
+        ca, cb = CL.lire(x["couleurs"])
+        c["paires"] += 1
+        c["paires_a3"] += bool(x["marque"])
+        marques_paire = set()
+        for cote, toks, mots in (("a", ca, x["texte_a"].split()), ("b", cb, x["texte_b"].split())):
+            for t, w in zip(toks, mots):
+                k, _, code, _, mq = CL.analyser(t)
+                c[f"mots_{k}"] += 1
+                if cote == "a":
+                    c[f"a_mots_{k}"] += 1
+                    if k in "sw":
+                        c["a_mots_seuls"] += 1
+                        c["a_place_non_unique"] += "nu" in mq
+                    if k == "r":
+                        c["a_couples_r"] += 1
+                    c["a_ordre_inverse"] += "x" in mq
+                marques_paire |= mq
+        c["paires_ordre_inverse"] += "x" in marques_paire
+        c["paires_place_non_unique"] += "nu" in marques_paire
+        c["paires_sans_mot_commun"] += all(t == "." for t in ca)
+    return dict(c)
+
+
+def main() -> None:
+    import json
+
+    import yaml
+
+    from . import corpus as C
+    from . import pages_registre as PRE
+    from . import recensement as R
+    sys.stdout.reconfigure(encoding="utf-8")
+    t0 = time.time()
+    params = yaml.safe_load((ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8"))
+    units = C.load()
+    csv.field_size_limit(10 ** 9)
+    res = {}
+    for d in params["decoupages"]:
+        r = R.recenser(units, d, params)
+        with open(SORTIES / "tables" / f"fiches_{d}.csv", encoding="utf-8-sig", newline="") as f:
+            fiches = fiches_de_la_table(r, list(csv.DictReader(f)))
+        rows = lignes(r, fiches, params)
+        ecrire_table(rows, SORTIES / "tables" / f"description_{d}.csv")
+        res[d] = resume(rows)
+        PRE.ecrire(units, r, rows, SORTIES)
+        print(d, len(rows), round(time.time() - t0), flush=True)
+    (SORTIES / "tables" / "description.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+    print("durée", round(time.time() - t0), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,8 +1,10 @@
-"""M-93 : contrôles de cohérence de la description (revue systématique demandée par l'auteur, M-91).
+"""M-93, M-95 : les contrôles de la description (revue systématique demandée par l'auteur, M-91 ; refaite à l'arrêt de
+la description, M-95).
 
-`python -m etude.audit` : relit le corpus et les tables, vérifie que les données de la description se tiennent, écrit
-`tables/audit.json`. Ne change rien : ni le texte, ni les tables. Chaque contrôle dit ce qu'il vérifie, ce qu'il trouve,
-et donne des exemples."""
+`python -m etude.audit` : relit le corpus et les tables, vérifie que la description se tient (données, couleurs refaites
+sur toutes les paires, registre, pages), écrit `tables/audit.json`. Ne change rien : ni le texte, ni les tables. Chaque
+contrôle dit ce qu'il vérifie, ce qu'il trouve, et donne des exemples. (La revue M-93 elle-même est gardée dans
+`tables/audit_m93.json`.)"""
 
 from __future__ import annotations
 
@@ -29,7 +31,7 @@ def _lire(nom: str) -> list[dict]:
 
 
 def _n(v: int) -> str:
-    return f"{v:,}".replace(",", "\u202f")
+    return f"{v:,}".replace(",", " ")
 
 
 def _cle(a: str, b: str) -> frozenset:
@@ -40,13 +42,15 @@ def controle(nom: str, objet: str, ok: bool, trouve: str, exemples: list | None 
     return {"nom": nom, "objet": objet, "ok": bool(ok), "trouve": trouve, "exemples": (exemples or [])[:EXEMPLES]}
 
 
-def verifier(d: str, r, nb_versets: dict[int, int]) -> list[dict]:
-    """Les contrôles d'un découpage. `r` : le recensement ; `nb_versets` : sourate -> nombre de versets."""
+def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
+    """Les contrôles des données d'un découpage. `r` : le recensement ; `nb_versets` : sourate -> nombre de versets."""
+    from . import couleurs as CL
+    from . import description as DS
+    from . import portes as PO
     out = []
     T = r.textes
     textes = {" ".join(t.forms): t for t in T}
-    typo = _lire(f"typologie_{d}.csv")
-    fiches = _lire(f"fiches_{d}.csv")
+    typo, fiches, desc = _lire(f"typologie_{d}.csv"), _lire(f"fiches_{d}.csv"), _lire(f"description_{d}.csv")
 
     # 1. les textes : chacun une seule fois, avec toutes ses références
     doublons = len(T) - len(textes)
@@ -63,19 +67,23 @@ def verifier(d: str, r, nb_versets: dict[int, int]) -> list[dict]:
     out.append(controle("références valides", "chaque référence est un verset qui existe (sourate:verset)",
                         not mauvaises, f"{len(mauvaises)} référence(s) invalide(s)", mauvaises))
 
-    # 3. les paires : la même liste dans la porte (fiches) et dans la typologie
+    # 3. les paires : la même liste dans la porte, la description et la typologie
     kt = [_cle(x["texte_a"], x["texte_b"]) for x in typo]
     kf = [_cle(x["texte_a"], x["texte_b"]) for x in fiches]
-    st, sf = set(kt), set(kf)
-    out.append(controle("mêmes paires partout", "les paires de la porte (fiches) sont celles de la typologie",
-                        st == sf and len(kt) == len(st) and len(kf) == len(sf),
-                        f"typologie {_n(len(kt))}, porte {_n(len(kf))} ; en double : {len(kt) - len(st)} / {len(kf) - len(sf)} ; "
-                        f"seulement dans l'une : {len(st - sf)} / {len(sf - st)}",
-                        [" / ".join(sorted(k)) for k in list(st ^ sf)]))
-    soi = [x["texte_a"] for x in typo if x["texte_a"] == x["texte_b"]]
+    kd = [_cle(x["texte_a"], x["texte_b"]) for x in desc]
+    st, sf, sd = set(kt), set(kf), set(kd)
+    out.append(controle("mêmes paires partout", "les paires de la porte sont celles de la description et de la typologie",
+                        st == sf == sd and len(kt) == len(st) and len(kf) == len(sf) and len(kd) == len(sd),
+                        f"porte {_n(len(kf))}, description {_n(len(kd))}, typologie {_n(len(kt))} ; seulement dans l'une : "
+                        f"{len(sf ^ sd)} (porte / description), {len(sf ^ st)} (porte / typologie)",
+                        [" / ".join(sorted(k)) for k in list((sf ^ sd) | (sf ^ st))]))
+    memes_num = all(x["id"] == y["id"] and x["texte_a"] == y["texte_a"] for x, y in zip(fiches, desc)) and len(fiches) == len(desc)
+    out.append(controle("mêmes numéros", "chaque paire de la description a le numéro et l'ordre de la porte (S00001…)",
+                        memes_num, "identiques" if memes_num else "différents"))
+    soi = [x["texte_a"] for x in desc if x["texte_a"] == x["texte_b"]]
     out.append(controle("pas de paire d'un texte avec lui-même", "les deux textes d'une paire sont différents",
                         not soi, f"{len(soi)} paire(s)", soi))
-    absents = [x["texte_a"] for x in typo if x["texte_a"] not in textes] + [x["texte_b"] for x in typo if x["texte_b"] not in textes]
+    absents = [x["texte_a"] for x in desc if x["texte_a"] not in textes] + [x["texte_b"] for x in desc if x["texte_b"] not in textes]
     out.append(controle("textes des paires connus", "chaque texte d'une paire est un texte du découpage, mot pour mot",
                         not absents, f"{len(absents)} texte(s) inconnu(s)", absents))
 
@@ -83,74 +91,173 @@ def verifier(d: str, r, nb_versets: dict[int, int]) -> list[dict]:
     def premiere(t):
         s, a = t.refs[0].split(":")
         return int(s), int(a)
-    desordre = [x for x in typo if x["texte_a"] in textes and x["texte_b"] in textes
+    desordre = [x for x in desc if x["texte_a"] in textes and x["texte_b"] in textes
                 and premiere(textes[x["texte_a"]]) > premiere(textes[x["texte_b"]])]
     out.append(controle("ordre des textes", "le texte A vient avant le texte B dans le Coran (première référence)",
                         not desordre, f"{_n(len(desordre))} paire(s) où A vient après B",
                         [f"{x['refs_a']} / {x['refs_b']}" for x in desordre]))
 
-    # 5. les couleurs (M-88) : une par mot, pour chaque paire
+    # 5. les couleurs : une par mot, pour chaque paire
     sans, faux = 0, []
-    for x in typo:
-        c = x.get("couleurs") or ""
-        if "|" not in c:
+    for x in desc:
+        c = CL.lire(x.get("couleurs") or "")
+        if not c:
             sans += 1
-            continue
-        a, b = c.split("|", 1)
-        if len(a.split()) != len(x["texte_a"].split()) or len(b.split()) != len(x["texte_b"].split()):
+        elif len(c[0]) != len(x["texte_a"].split()) or len(c[1]) != len(x["texte_b"].split()):
             faux.append(f"{x['refs_a']} / {x['refs_b']}")
-    out.append(controle("couleurs complètes", "chaque mot de chaque paire a sa couleur (colonne `couleurs`)",
+    out.append(controle("couleurs complètes", "chaque mot de chaque paire a sa couleur (table de la description)",
                         sans == 0 and not faux, f"{sans} paire(s) sans couleurs, {len(faux)} de longueur fausse", faux))
 
-    # 6. ce que les couleurs disent, comparé à la partie commune
+    # 6. les vis-à-vis : réciproques, et de même sorte ; un mot identique fait face au même mot
+    mauvais = []
+    for x in desc:
+        c = CL.lire(x.get("couleurs") or "")
+        if not c:
+            continue
+        a, b = x["texte_a"].split(), x["texte_b"].split()
+        for i, t in enumerate(c[0]):
+            k, j, _, _, _ = CL.analyser(t)
+            if k == ".":
+                continue
+            ok = j is not None and j < len(b) and CL.analyser(c[1][j])[:2] == (k, i) and (k == "r" or a[i] == b[j])
+            if not ok:
+                mauvais.append(f"{x['id']} : {a[i]}")
+        nb_a = sum(1 for t in c[0] if CL.sorte(t) != ".")
+        nb_b = sum(1 for t in c[1] if CL.sorte(t) != ".")
+        if nb_a != nb_b:
+            mauvais.append(f"{x['id']} : {nb_a} mots colorés en A, {nb_b} en B")
+    out.append(controle("vis-à-vis réciproques", "chaque mot coloré a un vis-à-vis qui le désigne en retour, de la même "
+                        "sorte ; un mot identique fait face au même mot", not mauvais, f"{len(mauvais)} écart(s)", mauvais))
+
+    # 7. la marque « à vérifier (A3) » : exactement la vue « à vérifier » de la porte
+    ns = DS.fiches_de_la_table(r, fiches)
+    av = {x["id"] for x, f in zip(fiches, ns) if PO.nom_vue(f, params) == "a_verifier"}
+    marques = {x["id"] for x in desc if x["marque"]}
+    out.append(controle("marque « à vérifier (A3) »", "la marque est sur les paires de la vue « à vérifier » de la porte, et "
+                        "sur elles seules (M-91, M-94 (1))", av == marques,
+                        f"{len(marques)} paires marquées ; vue de la porte : {len(av)}", sorted(av ^ marques)))
+
+    # 8. la typologie (analyse) d'accord avec la description
     vides = [x for x in typo if x["forme"] == "sans partie commune"]
     incoh = [x for x in typo if (x["forme"] == "sans partie commune") != (not x["partie_commune"])]
     out.append(controle("forme et partie commune", "« sans partie commune » si et seulement si la partie commune est vide",
                         not incoh, f"{len(incoh)} paire(s) ; {len(vides)} paires sans partie commune",
                         [f"{x['refs_a']} / {x['refs_b']}" for x in incoh]))
-    bleu_vide = [x for x in vides if "b" in (x.get("couleurs") or "").split()]
+    couleurs = {(x["texte_a"], x["texte_b"]): x["couleurs"] for x in desc}
+    bleu_vide = [x for x in vides if any(CL.sorte(t) == "b" for t in (couleurs.get((x["texte_a"], x["texte_b"])) or "").split())]
     out.append(controle("paires sans partie commune", "une paire sans partie commune n'a pas de suite identique (bleu)",
                         not bleu_vide, f"{len(bleu_vide)} paire(s) sans partie commune ont pourtant une suite identique",
                         [f"{x['refs_a']} / {x['refs_b']} : {x['texte_a']} / {x['texte_b']}" for x in bleu_vide]))
-
-    # 7. la répétition (M-89)
     sans_rep = sum(1 for x in typo if not x.get("repetition"))
-    out.append(controle("répétition complète", "chaque paire a sa répétition (colonne `repetition`)", sans_rep == 0,
-                        f"{sans_rep} paire(s) sans répétition calculée"))
+    out.append(controle("répétition complète", "chaque paire a sa répétition (colonne `repetition` de la typologie)",
+                        sans_rep == 0, f"{sans_rep} paire(s) sans répétition calculée"))
 
-    # 8. les jugements : les paires jugées sont-elles encore des paires ?
-    perdues = []
-    for nom in sorted(p.name for p in TABLES.glob("validation*_cle.csv")):
-        for c in _lire(nom):
-            if d == "souple" and _cle(c["texte_a"], c["texte_b"]) not in st:
-                perdues.append(f"{nom} n° {c['num']} : {c.get('refs_a', '')} / {c.get('refs_b', '')}")
+    # 9. les jugements : les paires jugées sont-elles encore des paires ?
     if d == "souple":
+        perdues = []
+        for nom in sorted(p.name for p in TABLES.glob("validation*_cle.csv")):
+            for c in _lire(nom):
+                if _cle(c["texte_a"], c["texte_b"]) not in sd:
+                    perdues.append(f"{nom} n° {c['num']} : {c.get('refs_a', '')} / {c.get('refs_b', '')}")
         out.append(controle("paires jugées toujours présentes", "chaque paire d'une validation est une paire d'aujourd'hui",
                             not perdues, f"{len(perdues)} paire(s) jugée(s) absente(s) des paires actuelles", perdues))
     return out
 
 
-def _code() -> str:
-    """La version du code : le commit, et « (modifié) » si l'arbre de travail a des changements."""
-    import subprocess
-    try:
-        h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ETUDE_DIR, capture_output=True, text=True).stdout.strip()
-        m = subprocess.run(["git", "status", "--porcelain", "--", "etude", "parametres.yaml"], cwd=ETUDE_DIR,
-                           capture_output=True, text=True).stdout.strip()
-        return h + (" (modifié)" if m else "")
-    except OSError:
-        return "inconnu"
+def couleurs_refaites(r, desc: list[dict]) -> tuple[dict, dict]:
+    """M-95 : les couleurs de chaque paire refaites depuis le comparateur, comparées à la table ; et ce que montre
+    l'alignement (couples de même base ou de même racine, tous en orange)."""
+    from . import couleurs as CL
+    from . import pairs as P
+    idx = {" ".join(t.forms): t for t in r.textes}
+    ecarts, c = [], collections.Counter()
+    for x in desc:
+        A, B = idx[x["texte_a"]].seg.els, idx[x["texte_b"]].seg.els
+        res = P.compare(A, B)
+        ca, cb = CL.codes(A, B, res=res)
+        if CL.ecrire(ca, cb) != x["couleurs"]:
+            ecarts.append(f"{x['id']} : {x['refs_a']} / {x['refs_b']}")
+        for i, (j, k) in res.matches.items():
+            if k in (1, 2, 3):
+                c["alignes"] += 1
+                c["orange"] += CL.sorte(ca[i]) == "r"
+    ctl = controle("couleurs refaites", "les couleurs de chaque paire, refaites depuis le seul comparateur, sont celles de "
+                   "la table ; tout couple aligné de même base ou de même racine est en orange (M-93 (2))",
+                   not ecarts and c["alignes"] == c["orange"],
+                   f"{len(ecarts)} paire(s) différente(s) ; {_n(c['orange'])} couples en orange sur {_n(c['alignes'])} alignés",
+                   ecarts)
+    return ctl, dict(c)
 
 
-# ---------------------------------------------------------------- mesures (ce que la description montre, et comment)
+def registre(d: str, desc: list[dict], n_textes: int, n_segments: int) -> tuple[list[dict], dict]:
+    """M-95 : le registre (pages `registre_<d>_*.html`) contient toutes les paires, chacune sous ses deux textes ; chaque
+    texte a une première place, et une seule ; chaque segment (ou verset) est à sa place."""
+    out = []
+    vus, places, renvois, tailles = collections.Counter(), collections.Counter(), 0, {}
+    pages = sorted(SORTIES.glob(f"registre_{d}_[0-9][0-9][0-9].html"))
+    for p in pages:
+        h = p.read_text(encoding="utf-8")
+        tailles[p.name] = round(p.stat().st_size / 1e6, 2)
+        m = re.search(r"<script type='application/json' id='donnees'>(.*?)</script>", h, re.S)
+        D = json.loads(m.group(1).replace("<\\/", "</")) if m else {"p": {}}
+        for k, ps in D["p"].items():
+            for x in ps:
+                vus[x[5]] += 1
+        for k in re.findall(r"class='e(?: e0)?' id='t(\d+)'", h):
+            places[int(k)] += 1
+        renvois += h.count("class='e er'")
+    ids = [x["id"] for x in desc]
+    mal = [i for i in ids if vus[i] != 2] + [i for i in vus if i not in set(ids)]
+    out.append(controle("chaque paire sous ses deux textes", "dans le registre, chaque paire de la porte se lit sous ses deux "
+                        "textes (deux fois), et aucune autre", not mal,
+                        f"{_n(sum(1 for i in ids if vus[i] == 2))} paires sur {_n(len(ids))} lues deux fois ; {len(mal)} écart(s)",
+                        mal))
+    sans = [k for k in range(n_textes) if places[k] != 1]
+    out.append(controle("chaque texte à sa première place", "chaque texte du découpage a une première place dans le registre, "
+                        "et une seule", not sans, f"{_n(n_textes - len(sans))} textes sur {_n(n_textes)} ; {len(sans)} écart(s)",
+                        [f"texte {k} : {places[k]} place(s)" for k in sans]))
+    total = sum(places.values()) + renvois
+    out.append(controle("chaque segment à sa place", "le registre suit tout le texte : une ligne par segment (ou verset), "
+                        "première place ou renvoi", total == n_segments,
+                        f"{_n(total)} lignes ({_n(renvois)} renvois) pour {_n(n_segments)} {'segments' if d == 'souple' else 'versets'}"))
+    entree = SORTIES / f"registre_{d}.html"
+    n_a3 = entree.read_text(encoding="utf-8").count("class='pr a3'") if entree.exists() else 0
+    m_a3 = sum(1 for x in desc if x["marque"])
+    out.append(controle("liste des paires « à vérifier (A3) »", "la page d'entrée du registre réunit les paires marquées",
+                        n_a3 == m_a3, f"{n_a3} paires listées, {m_a3} marquées"))
+    return out, {"pages": len(pages), "paires_lues_deux_fois": sum(1 for i in ids if vus[i] == 2), "renvois": renvois,
+                 "taille_max_mo": max(tailles.values()) if tailles else 0,
+                 "taille_totale_mo": round(sum(tailles.values()), 1)}
 
-VUES_PAGES = ("variation", "a_verifier", "formule_partagee", "partage_faible")
-PAGES_DESCRIPTION = ("typologie_souple", "vue_variation_souple", "vue_formule_souple", "vue_formule_partagee_souple",
-                     "vue_partage_faible_souple", "vue_a_verifier_souple", "mots_souple", "seconde_lecture_souple",
-                     "structure_souple", "sortes_souple", "typologie_degrade", "portes_souple", "couverture",
-                     "parties_souple", "formules_souple", "ajza_souple", "squelettes_souple", "repetitions",
-                     "familles_souple", "ensembles")
-PERIMES = {   # textes dépassés par une décision : (fichier, motif, ce qu'il contredit)
+
+def mots_seuls(desc: list[dict]) -> dict:
+    """Les mots seuls partagés (côté A), les واو, les « place non unique », l'ordre inverse (M-93 (3), M-87)."""
+    from . import couleurs as CL
+    c = collections.Counter()
+    ex = []
+    for x in desc:
+        a = x["texte_a"].split()
+        ca = CL.lire(x["couleurs"])[0]
+        inv = False
+        for w, t in zip(a, ca):
+            k, _, _, _, mq = CL.analyser(t)
+            inv |= "x" in mq
+            c["mots_inverses"] += "x" in mq
+            if k not in "sw":
+                continue
+            c["tous"] += 1
+            c["waw"] += k == "w"
+            if "nu" in mq:
+                c["place_non_unique"] += 1
+                c["place_non_unique_sans_waw"] += k != "w"
+        c["paires_ordre_inverse"] += inv
+        if inv and len(ex) < EXEMPLES:
+            ex.append(f"{x['refs_a']} / {x['refs_b']} : " + " ".join(w for w, t in zip(a, ca) if "x" in CL.analyser(t)[4]))
+        c["paires_a3"] += bool(x["marque"])
+    return {**dict(c), "exemples_ordre_inverse": ex}
+
+
+PERIMES = {   # textes dépassés par une décision (M-93) : (fichier, motif, ce qu'il contredit)
     "plan.py (navigation)": ("etude/plan.py", "trois questions", "M-89 : quatre questions"),
     "état de l'étude (méthode)": ("sorties/etat.html", "décrite par sa forme", "M-91 : la forme est dans l'analyse"),
     "état de l'étude (hasard)": ("sorties/etat.html", "Tout est comparé au hasard", "M-85 : le hasard est une marque"),
@@ -162,81 +269,72 @@ PERIMES = {   # textes dépassés par une décision : (fichier, motif, ce qu'il 
     "README (méthode)": ("README.md", "On les range selon les", "M-58, M-73, M-86 : la méthode a changé"),
     "README (groupes)": ("README.md", "en groupes", "M-76 : le mot « groupe » n'est plus employé"),
     "accueil (validations)": ("sorties/index.html", "six validations faites", "M-83 jugée"),
+    "version du texte": ("etude/corpus.py", "1.0.2", "le fichier Tanzil lu est la version 1.1"),
 }
 
 
-def montrees(d: str) -> dict:
-    """Combien de paires une page de la description montre (les listes des vues)."""
-    out = {}
-    for v in VUES_PAGES:
-        p = SORTIES / f"vue_{v}_{d}.html"
-        out[v] = p.read_text(encoding="utf-8").count("<tr data-n") if p.exists() else 0
-    return out
-
-
-def mots_seuls(typo: list[dict]) -> dict:
-    """Les mots seuls partagés (couleur `s`) : combien, combien de واو, combien dont la place n'est pas unique (le mot
-    revient dans un des deux textes : sa place est celle que choisit le comparateur)."""
-    c = collections.Counter()
-    ex = []
-    for x in typo:
-        a, b = x["texte_a"].split(), x["texte_b"].split()
-        ca = (x.get("couleurs") or "|").split("|")[0].split()
-        for w, k in zip(a, ca):
-            if k != "s":
+def pages_du_calcul() -> list[str]:
+    """Les pages que le calcul entier écrit (M-95) : la navigation (sauf les résultats des anciennes validations), le
+    registre, l'accueil, l'état, les archives, le matériau. Les pages d'essai rangées ne sont pas refaites."""
+    from . import plan
+    anciennes = {"validation_resultats.html", "validation_m47_resultats.html", "validation_m48_resultats.html",
+                 "validation_m50_resultats.html", "validation_m63_resultats.html", "validation_m67_resultats.html"}
+    noms = ["index.html", "etat.html", "archives.html", "materiau.html", "chiffres.html", "vue_a_verifier_souple.html",
+            "vue_a_verifier_aya.html", "registre_souple.html", "registre_aya.html"]
+    for e in plan.ETAGES:
+        for f, _, _, v in e["pages"]:
+            if f in anciennes or f == "archives.html":
                 continue
-            c["tous"] += 1
-            c["waw"] += w == "و"
-            if a.count(w) > 1 or b.count(w) > 1:
-                c["place_non_unique"] += 1
-                c["place_non_unique_sans_waw"] += w != "و"
-                if w != "و" and len(ex) < EXEMPLES:
-                    ex.append(f"{x['refs_a']} / {x['refs_b']} : {w}")
-    return {**dict(c), "exemples": ex}
-
-
-def tashabuh(d: str, r, Q: set[str], typo: list[dict]) -> dict:
-    """Les couples alignés de même base ou de même racine (codes 1 à 3 du comparateur) : colorés aujourd'hui seulement
-    s'ils sont dans un même trou de la forme (règle (a)), c'est-à-dire selon une règle de l'analyse."""
-    from . import formes as FM
-    from . import pairs as P
-    T = r.textes
-    idx = {" ".join(t.forms): k for k, t in enumerate(T)}
-    c = collections.Counter()
-    ex = []
-    for x in typo:
-        A, B = T[idx[x["texte_a"]]].seg.els, T[idx[x["texte_b"]]].seg.els
-        res = P.compare(A, B)
-        f = FM.forme(A, B, Q, res, sans_isoles=True)
-        trou = {(i, j) for t in f.trous_lus for i, j, nat in t.couples if nat in FM.NATURES[:4]}
-        for i, (j, k) in res.matches.items():
-            if k in (1, 2, 3):
-                c["alignes"] += 1
-                if (i, j) in trou:
-                    c["colores"] += 1
-                else:
-                    c["sans_couleur"] += 1
-                    if len(ex) < EXEMPLES:
-                        ex.append(f"{x['refs_a']} / {x['refs_b']} : {A[i].form} / {B[j].form}")
-    return {**dict(c), "exemples": ex}
+            noms.append(f)
+            if v:
+                noms.append(f.replace("_souple.html", "_aya.html"))
+    noms += sorted(p.name for p in SORTIES.glob("registre_*_[0-9][0-9][0-9].html"))
+    return list(dict.fromkeys(noms))
 
 
 def pages_et_textes() -> dict:
-    tailles, virgules = {}, {}
-    for p in PAGES_DESCRIPTION:
-        f = SORTIES / f"{p}.html"
+    """Les pieds de page, les nombres à virgule, les textes dépassés, le poids des pages."""
+    sans_pied, virgules, tailles, absentes = [], {}, {}, []
+    for nom in pages_du_calcul():
+        f = SORTIES / nom
         if not f.exists():
+            absentes.append(nom)
             continue
         h = f.read_text(encoding="utf-8")
-        tailles[p] = round(f.stat().st_size / 1e6, 2)
+        tailles[nom] = round(f.stat().st_size / 1e6, 2)
+        if "class='pied'" not in h:
+            sans_pied.append(nom)
         t = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", h, flags=re.S)
-        virgules[p] = len(re.findall(r"(?<![\d:.,])\d{1,3},\d{3}(?!\d)", t))
+        n = len(re.findall(r"(?<![\d:.,])[1-9]\d{0,2},\d{3}(?!\d)", t))
+        if n:
+            virgules[nom] = n
     perimes = []
     for nom, (fichier, motif, raison) in PERIMES.items():
         f = ETUDE_DIR / fichier
         if f.exists() and motif in f.read_text(encoding="utf-8"):
             perimes.append({"ou": nom, "fichier": fichier, "texte": motif, "contredit": raison})
-    return {"tailles_mo": tailles, "nombres_a_virgule": virgules, "perimes": perimes}
+    lourdes = sorted(((v, k) for k, v in tailles.items() if v >= 5), reverse=True)
+    return {"pages": len(tailles), "absentes": absentes, "sans_pied": sans_pied, "nombres_a_virgule": virgules,
+            "perimes": perimes, "lourdes_mo": [[k, v] for v, k in lourdes]}
+
+
+def controles_pages(p: dict) -> list[dict]:
+    return [
+        controle("pages présentes", "chaque page de la navigation et du registre existe", not p["absentes"],
+                 f"{p['pages']} pages ; {len(p['absentes'])} absente(s)", p["absentes"]),
+        controle("pied de traçabilité", "chaque page écrite par le calcul dit le texte, l'annotation, la forme, le code et "
+                 "la date (M-93, M-95)", not p["sans_pied"], f"{len(p['sans_pied'])} page(s) sans pied", p["sans_pied"]),
+        controle("nombres écrits avec une espace", "aucun nombre écrit avec une virgule de milliers (12 824, pas 12,824)",
+                 not p["nombres_a_virgule"], f"{len(p['nombres_a_virgule'])} page(s)",
+                 [f"{k} : {v}" for k, v in p["nombres_a_virgule"].items()]),
+        controle("textes à jour", "aucun des textes dépassés relevés par la revue M-93", not p["perimes"],
+                 f"{len(p['perimes'])} texte(s) dépassé(s)", [f"{x['ou']} : « {x['texte']} »" for x in p["perimes"]]),
+    ]
+
+
+def _code() -> str:
+    from . import trace
+    return trace.code()
 
 
 def main() -> None:
@@ -248,28 +346,28 @@ def main() -> None:
     t0 = time.time()
     params = yaml.safe_load((ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8"))
     units = C.load()
-    nb = units.groupby("sura")["aya"].max().to_dict() if "sura" in units else {}
+    nb = {int(k): int(v) for k, v in units.groupby("sura")["aya"].max().to_dict().items()}
     res = {}
     for d in params["decoupages"]:
         r = R.recenser(units, d, params)
-        from . import portes as PO
-        Q = PO.surveilles(r.textes, params)
-        typo = _lire(f"typologie_{d}.csv")
-        res[d] = {"controles": verifier(d, r, {int(k): int(v) for k, v in nb.items()}),
-                  "paires": len(typo), "montrees": montrees(d), "mots_seuls": mots_seuls(typo),
-                  "tashabuh": tashabuh(d, r, Q, typo)}
+        desc = _lire(f"description_{d}.csv")
+        ctl = verifier(d, r, nb, params)
+        c_coul, alignement = couleurs_refaites(r, desc)
+        c_reg, reg = registre(d, desc, len(r.textes), r.n_segments)
+        res[d] = {"controles": ctl + [c_coul] + c_reg, "paires": len(desc), "alignement": alignement, "registre": reg,
+                  "mots_seuls": mots_seuls(desc)}
         for c in res[d]["controles"]:
             print(d, "OK " if c["ok"] else "NON", c["nom"], "—", c["trouve"], flush=True)
-        print(d, {k: v for k, v in res[d].items() if k != "controles"}, flush=True)
-    from . import tableau as TB
-    o = TB.calculer()[0]
-    res["vues_tableau"] = {k: o["vues"][k]["paires"] for k in TB.VUES}     # M-59 (1), segments
     res["pages"] = pages_et_textes()
+    res["controles_pages"] = controles_pages(res["pages"])
+    for c in res["controles_pages"]:
+        print("pages", "OK " if c["ok"] else "NON", c["nom"], "—", c["trouve"], flush=True)
     res["date"] = time.strftime("%Y-%m-%d")
     res["code"] = _code()
-    print(res["pages"]["perimes"], flush=True)
+    tous = [c for d in params["decoupages"] for c in res[d]["controles"]] + res["controles_pages"]
+    res["justes"], res["total"] = sum(c["ok"] for c in tous), len(tous)
     (TABLES / "audit.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("durée", round(time.time() - t0), flush=True)
+    print(f"{res['justes']} contrôles justes sur {res['total']} ; durée {round(time.time() - t0)} s", flush=True)
 
 
 if __name__ == "__main__":

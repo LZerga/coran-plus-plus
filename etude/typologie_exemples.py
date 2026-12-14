@@ -46,11 +46,11 @@ def marquer(a: list[str], b: list[str]) -> tuple[str, str]:
 
 
 def colorer(x: dict) -> tuple[str, str]:
-    """M-88 : les deux textes d'une paire, les mots communs en couleur (colonne `couleurs` de la typologie) ; sans cette
-    colonne, l'ancienne marque (les mots hors des blocs communs mis en évidence)."""
+    """Les deux textes d'une paire, les mots communs en couleur, lus dans la table de la description (M-95 : le seul
+    comparateur) ; une paire absente de la table garde l'ancienne marque (les mots hors des blocs communs)."""
     from . import couleurs as CL
     a, b = x["texte_a"].split(), x["texte_b"].split()
-    c = CL.lire(x.get("couleurs") or "")
+    c = CL.couleurs_de(x["texte_a"], x["texte_b"], "souple") or CL.couleurs_de(x["texte_a"], x["texte_b"], "aya")
     if not c or len(c[0]) != len(a) or len(c[1]) != len(b):
         return marquer(a, b)
     return CL.html(a, c[0]), CL.html(b, c[1])

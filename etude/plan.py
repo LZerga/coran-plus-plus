@@ -8,48 +8,55 @@ import json
 E = html.escape
 
 # étage -> pages, dans l'ordre de lecture ; (fichier, nom court, à quoi elle sert, existe aussi en versets)
-NIVEAUX = [   # M-73 (décision de l'auteur, 2026-12-12) : décrire d'abord, analyser ensuite ; le contrôle traverse les deux
+NIVEAUX = [   # M-73, M-91, M-93 (1) : décrire d'abord, analyser ensuite ; le contrôle traverse les deux
     ("description", "Niveau 1 · Décrire",
-     "Ce qui se lit sur une paire ou un texte, avec les seules notions du document (forme, racine) : ce qui est commun, ce "
-     "qui change, où ; qui va avec qui."),
+     "Un objet à la fois (un texte, une paire, une racine), avec les seules notions du document (forme, racine) : tout ce "
+     "qui est commun, ce qui diffère, où ; sans classe ni seuil (M-91, M-93)."),
     ("analyse", "Niveau 2 · Analyser",
-     "Ce qui met beaucoup de paires ensemble pour en tirer une régularité, toujours comparée au hasard. Deux chemins : "
-     "celui des familles, celui des parties communes."),
-    ("controle", "Contrôle", "Vos jugements à l'aveugle ; le hasard est une marque sur chaque page."),
+     "Ce qui range ou regroupe les paires (la typologie, les vues, les parties communes, les familles) pour en tirer des "
+     "régularités ; le hasard en marque seulement (M-85). Deux chemins : celui des familles, celui des parties communes."),
+    ("controle", "Contrôle", "Vos jugements à l'aveugle, et la revue de la description."),
     ("archives", "Archives", "Les premiers essais et les pages remplacées."),
 ]
 
 ETAGES = [
+    {"id": "materiau", "niveau": "description", "nom": "Le matériau",
+     "phrase": "Ce que l'on décrit : le texte et son annotation, la forme des mots, les découpages, les textes et leurs répétitions, la porte qui trouve les paires, la couverture.",
+     "pages": [
+         ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
+         ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit (en marque)", True),
+         ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
+         ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
     {"id": "paires", "niveau": "description", "nom": "Les paires",
-     "phrase": "Deux textes presque identiques : comment on les trouve, comment on les range (vues, typologie), ce qui change dans leurs trous, ce qu'ils couvrent du Coran.",
+     "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
+     "pages": [
+         ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True)]},
+    {"id": "racines", "niveau": "description", "nom": "Les racines",
+     "phrase": "Chaque racine et l'ensemble de ses صيغ dans le Coran (M-52).",
+     "pages": [
+         ("ensembles.html", "Ensembles des صيغ", "une fiche par racine : ses صيغ, ses formes, ses substitutions dans les paires", False)]},
+    {"id": "typologie", "niveau": "analyse", "nom": "La typologie",
+     "phrase": "Ranger les paires : la forme de ce qu'elles partagent, la composition, les trous et leurs natures, la répétition ; les vues de la porte (M-58, M-89, M-91).",
      "pages": [
          ("typologie_souple.html", "Typologie", "une seule page : lire une paire en quatre questions, le tableau général, les formes avec leurs exemples, trous, natures, répétition (M-58, M-74, M-89)", True),
-         ("vue_variation_souple.html", "Variations", "paires d'un même texte qui varie (au moins la moitié des mots identiques)", True),
-         ("vue_formule_souple.html", "Partage", "paires qui partagent moins : formule partagée ou partage faible", True),
-         ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
+         ("vue_variation_souple.html", "Variations", "vue de la porte : paires d'un même texte qui varie (au moins la moitié des mots identiques)", True),
+         ("vue_formule_souple.html", "Partage", "vue de la porte : paires qui partagent moins (formule partagée ou partage faible)", True),
          ("mots_souple.html", "Mots", "les mots qui changent dans les trous, par natures et par lettres (M-61)", True),
-         ("seconde_lecture_souple.html", "Seconde lecture (racine)", "la forme lue avec les couples de même racine d'un même trou, écrits [racine] ; à juger à l'aveugle (M-83)", False),
-         ("structure_souple.html", "Mot seul au milieu", "la forme sans mot seul au milieu (règle (c)), mesurée à côté des règles (a) et (b) ; les mots seuls partagés gardés dans la description (M-87)", False),
-         ("sortes_souple.html", "Sorte des mots", "la partie commune sans racine, à racine ou mêlée ; vos jugements par sorte ; la règle « sans racine » mesurée (M-84)", False),
-         ("typologie_degrade.html", "Le dégradé des vues", "la carte continue des paires, les vues tracées dessus, vos jugements placés dessus (M-62)", False),
-         ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),
-         ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
-    {"id": "suites", "niveau": "description", "nom": "Les parties communes",
-     "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les formules, les أجزاء, les répétitions.",
+         ("seconde_lecture_souple.html", "Seconde lecture (racine)", "la forme lue avec les couples de même racine d'un même trou, écrits [racine] (M-83)", False),
+         ("structure_souple.html", "Mot seul au milieu", "la forme sans mot seul au milieu (règle (c)), mesurée à côté des règles (a) et (b) (M-87)", False),
+         ("sortes_souple.html", "Sorte des mots", "la partie commune sans racine, à racine ou mêlée ; vos jugements par sorte (M-84)", False),
+         ("typologie_degrade.html", "Le dégradé des vues", "la carte continue des paires, les vues tracées dessus, vos jugements placés dessus (M-62)", False)]},
+    {"id": "suites", "niveau": "analyse", "nom": "Les parties communes",
+     "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les formules, les أجزاء, les squelettes.",
      "pages": [
          ("parties_souple.html", "Parties communes", "une fiche par partie commune, en tableau coloré : ses textes, ce qui change autour, ses prolongements, ses familles (M-65, M-81)", True),
          ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48)", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
-         ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris, cherchés dans tout le Coran contre le hasard (M-66)", False),
-         ("repetitions.html", "Répétitions", "segments répétés tels quels : refrains et formules entières", False)]},
-    {"id": "familles", "niveau": "description", "nom": "Les familles",
+         ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris (M-66)", False)]},
+    {"id": "familles", "niveau": "analyse", "nom": "Les familles",
      "phrase": "Un même texte qui varie : les textes reliés de proche en proche par les paires « variation ». Une famille n'est pas une partie commune (M-76).",
      "pages": [
          ("familles_souple.html", "Familles", "familles de textes, noyaux, matrices et gabarits", True)]},
-    {"id": "ensembles", "niveau": "description", "nom": "Les ensembles des صيغ",
-     "phrase": "Le second moteur (M-49) : chaque racine et l'ensemble de ses صيغ, et ses substitutions dans les paires.",
-     "pages": [
-         ("ensembles.html", "Ensembles des صيغ", "une fiche par racine : ses صيغ, ses formes, ses substitutions dans les paires", False)]},
     {"id": "regles", "niveau": "analyse", "nom": "Chemin des familles",
      "phrase": "La famille → son cadre → les règles : dans chaque cadre, ce qui varie, ce qui ne varie jamais, ce qui va ensemble.",
      "pages": [
@@ -68,7 +75,8 @@ ETAGES = [
      "phrase": "Vos jugements à l'aveugle, et ce qu'ils ont décidé.",
      "pages": [
          ("validations.html", "Validations", "les pages à remplir et leurs résultats", False),
-         ("evaluation_description.html", "Revue de la description", "la description revue maillon par maillon : ses entrées, ses données (contrôles), ses problèmes, ce qui est proposé (M-93)", False),
+         ("controle_description.html", "Contrôles de la description", "la description arrêtée : tous les contrôles refaits, et chaque problème de la revue M-93 avec ce qui est fait (M-95)", False),
+         ("evaluation_description.html", "Revue de la description", "la revue M-93 telle qu'elle était : la logique maillon par maillon, les entrées, les données, les problèmes", False),
          ("validation_m92_resultats.html", "M-92", "les paires A3 : 18 incertains sur 20 ; toutes ont la même forme (une ouverture, puis un mot partagé décalé)", False),
          ("validation_m83_resultats.html", "M-83", "deux écritures de ce qui est commun : la lecture par racine choisie 38 fois sur 40", False),
          ("validation_m67_resultats.html", "M-67", "les décisions revues : le seuil de 3 mots, le squelette", False),
@@ -94,6 +102,7 @@ RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et 
     ("typologie_tableau.html", "M-59", "le tableau général de la typologie, sa lecture, les vues proposées", "la page unique de la typologie (M-74)"),
     ("typologie_exemples.html", "M-55", "la typologie en exemples", "la page unique de la typologie (M-74)"),
     ("fiches_essai.html", "M-78, M-80", "l'essai des fiches en tableaux colorés (six exemples)", "toutes les fiches des parties communes (M-81)"),
+    ("vue_a_verifier_souple.html", "M-50, M-91", "la vue « à vérifier » (paires de la seule porte 3 hors des sous-types passés dans « variation »)", "la marque « à vérifier (A3) » du registre (M-95)"),
     ("variables_souple.html", "M-71, M-79", "l'essai de la répétition : contrôles au hasard des textes, lecture texte par texte et par paire, vos jugements par relation", "la quatrième question de la typologie (M-89)"),
 ]
 
@@ -129,14 +138,15 @@ NAV_CSS = """<style>
 
 NAV_JS = """<script>(function(){
 var f=(location.pathname.split('/').pop()||'index.html'),fs=f.replace('_aya.html','_souple.html'),nav=document.currentScript.parentNode;
+var rm=f.match(/^registre_(souple|aya)_(\\d+)\\.html$/);if(rm)fs='registre_souple.html';
 var a=nav.querySelector(".sous a[href='"+fs+"']");
 if(!a){var e0=nav.querySelector(".et a[href='"+f+"']");if(e0)e0.classList.add('on');return}
 var s=a.parentNode;s.classList.add('on');a.classList.add('on');
 var e=nav.querySelector(".et a[data-e='"+s.dataset.e+"']");if(e)e.classList.add('on');
 var fil=nav.querySelector('.fil'),t=(e?e.textContent+' › ':'')+a.textContent+(a.title?' — '+a.title:'');
 fil.textContent=t;
-if(a.dataset.v){var aya=f.indexOf('_aya.html')>0,l=document.createElement('a');
- l.href=aya?fs:fs.replace('_souple.html','_aya.html');l.textContent=aya?'voir en segments souples':'voir en versets';
+if(a.dataset.v){var aya=rm?rm[1]==='aya':f.indexOf('_aya.html')>0,l=document.createElement('a');
+ l.href=rm?'registre_'+(aya?'souple':'aya')+'_'+rm[2]+'.html':(aya?fs:fs.replace('_souple.html','_aya.html'));l.textContent=aya?'voir en segments souples':'voir en versets';
  fil.appendChild(document.createTextNode(aya?' (en versets) · ':' (en segments souples) · '));fil.appendChild(l)}
 })();</script>"""
 
@@ -160,28 +170,32 @@ def nav() -> str:
 
 
 def _n(x) -> str:
-    return f"{x:,}".replace(",", " ") if isinstance(x, (int, float)) else "—"
+    return f"{x:,}".replace(",", "\u202f") if isinstance(x, (int, float)) else "—"
 
 
 def chiffres_etages(j: dict) -> dict[str, str]:
     """Une ligne de chiffres par étage, lue dans journal_calcul.json (segments souples)."""
     g = lambda k: (j.get(k) or {}).get("souple") or {}  # noqa: E731
     p, fo, aj, rs, rg, ct, l2 = g("lot1bis"), g("formules"), g("ajza"), g("reseau"), g("regles"), g("catalogue"), g("lot2")
+    r, ds = g("resultats"), g("description")
     en, ca = j.get("ensembles") or {}, j.get("cases") or {}
     return {
-        "paires": f"{_n(p.get('fiches'))} paires : {_n(p.get('vue_variation'))} variations, {_n(p.get('vue_formule'))} en partage, "
-                  f"{_n(p.get('vue_a_verifier'))} à vérifier",
+        "materiau": f"{_n(r.get('textes'))} textes ({_n(r.get('segments'))} segments souples), {_n(p.get('fiches'))} paires "
+                    f"trouvées par la porte",
+        "paires": (f"{_n(ds.get('paires'))} paires, toutes décrites, dont {_n(ds.get('paires_a3'))} « à vérifier (A3) »"
+                   if ds else f"{_n(p.get('fiches'))} paires"),
+        "racines": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ ; {_n(en.get('racines_en_substitution'))} "
+                    f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),
+        "typologie": f"vues de la porte : {_n(p.get('vue_variation'))} variations, {_n(p.get('vue_formule'))} en partage",
         "suites": f"{_n(fo.get('formules'))} formules (et {_n(fo.get('courtes'))} courtes), {_n(aj.get('ajza'))} أجزاء fermés, "
                   f"{_n(aj.get('cadres'))} cadres « x … y »",
         "familles": f"{_n(l2.get('groupes'))} familles ({_n(l2.get('textes_groupes'))} textes), {_n(l2.get('noyaux'))} noyaux",
         "regles": f"réseau : {_n(rs.get('fleches'))} flèches, {_n(rs.get('carres'))} carrés ; {_n(rg.get('cadres'))} cadres, "
                   f"{_n(rg.get('points_de_choix'))} points de choix ; catalogue : {_n(ct.get('fiches'))} fiches, "
                   f"{_n(ct.get('invariants'))} invariants",
-        "ensembles": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ ; {_n(en.get('racines_en_substitution'))} "
-                      f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),
         "cases": (f"{_n((ca.get('cadre') or {}).get('cases'))} cases de cadres, "
                   f"{_n((ca.get('formule') or {}).get('cases'))} autour des formules" if ca else "—"),
-        "validations": "huit validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67, M-83, M-92",
+        "validations": "huit validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67, M-83, M-92 ; la revue de la description",
         "archives": "rien n'est perdu : tout reste consultable",
     }
 
@@ -212,11 +226,13 @@ def page_carte(j: dict) -> str:
 <h1>Étude des المتشابهات dans tout le Coran</h1>
 <p><b>Pour commencer : <a href='etat.html'>l'état de l'étude</a></b> (ce qui est décidé, la typologie en un
 tableau, vos validations, ce qui attend votre décision), sur une seule page.</p>
-<p>L'étude se lit en deux niveaux (M-73) : d'abord <b>décrire</b> (les paires, leurs parties communes, les familles,
-les ensembles des صيغ), puis <b>analyser</b> (le chemin des familles jusqu'aux règles ; le chemin des parties communes
-jusqu'aux cases). Le contrôle (vos validations, le hasard) traverse les deux. Chaque page a en haut la ligne des étages,
-les pages de l'étage où vous êtes, et une phrase qui dit à quoi elle sert. Chiffres des segments souples ; chaque page existe aussi, quand c'est le cas, en versets. Calcul du
-{E(str(j.get('date', '')))}, code {E(str(j.get('code', '')))}.</p>
+<p>L'étude se lit en deux niveaux (M-73, M-91) : d'abord <b>décrire</b> (le matériau ; les paires, toutes, dans un
+registre par sourate ; les racines), sans classe ni seuil ; puis <b>analyser</b> (la typologie, les parties communes, les
+familles, et leurs chemins jusqu'aux règles et aux cases). Le contrôle (vos validations, la revue de la description)
+traverse les deux. Chaque page a en haut la ligne des étages, les pages de l'étage où vous êtes, et une phrase qui dit à
+quoi elle sert ; en bas, d'où viennent ses chiffres (le texte, l'annotation, la forme, le code, la date). Chiffres des
+segments souples ; chaque page existe aussi, quand c'est le cas, en versets. Calcul du {E(str(j.get('date', '')))}, code
+{E(str(j.get('code', '')))}.</p>
 {''.join(blocs)}
 <p class='small'>Tables complètes : <code>sorties/tables/</code> (CSV). Le calcul : <code>lancer.bat</code> ; les pages
 sans recalcul : <code>ouvrir_pages.bat</code>.</p>"""
@@ -250,5 +266,7 @@ def ecrire(sorties) -> None:
     if jf.exists():
         (sorties / "index.html").write_text(page_carte(json.loads(jf.read_text(encoding="utf-8"))), encoding="utf-8")
     (sorties / "archives.html").write_text(page_archives(), encoding="utf-8")
+    from . import pages_materiau                                # M-95 : la page du matériau, lue dans les tables
+    pages_materiau.ecrire(sorties)
     from . import etat
     (sorties / "etat.html").write_text(etat.page_etat(sorties), encoding="utf-8")

@@ -36,7 +36,10 @@ def lire(r, rows: list[dict]) -> list[dict]:
 
 
 def verifier(rows: list[dict], lignes: list[dict]) -> int:
-    """Les écarts avec l'essai M-79 (segments)."""
+    """Les écarts avec l'essai M-79 (segments) ; sans la table de l'essai (aux archives), rien n'est comparé."""
+    if not (SORTIES / "tables" / "variables_paires_souple.csv").exists():
+        print("table de l'essai M-79 absente : la répétition n'est pas comparée à l'essai")
+        return 0
     with open(SORTIES / "tables" / "variables_paires_souple.csv", encoding="utf-8-sig", newline="") as f:
         ref = {(y["texte_a"], y["texte_b"]): y for y in csv.DictReader(f)}
     ecarts = 0

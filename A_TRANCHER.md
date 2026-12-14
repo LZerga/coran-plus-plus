@@ -3,35 +3,27 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-14.
 
-## À trancher (5)
+## À trancher (0)
 
-La revue systématique de la description (M-93) est sur la page « Revue de la description » (étage « Validations ») :
-les données sont saines (21 contrôles sur 21), les problèmes sont dans ce que la description montre et dans son
-rangement.
-
-| N° | Question | Défaut appliqué en attendant |
-|---|---|---|
-| M-93 (1) | **La forme de la description** : trois entrées. « Le matériau » (la source, la forme, les découpages, les textes et leurs répétitions, la porte, la couverture) ; « Les paires » : un **registre complet**, par sourate et dans l'ordre du texte, chaque texte puis ses paires, chaque paire en couleur avec ses marques (aujourd'hui 47 % des paires de segments et 80 % des paires de versets ne sont dans aucune page) ; « Les racines » (les ensembles des صيغ). Tout le reste va à l'analyse ou aux archives. Avis : oui. | la navigation actuelle |
-| M-93 (2) | **Les couleurs sans les trous** : tout couple aligné de même base ou de même racine en orange, où qu'il soit. Aujourd'hui un tel couple n'est coloré que s'il est dans un même trou de la forme (une règle de l'analyse) : 3 866 couples sur 14 231 restent sans couleur en segments (27 %), 25 489 sur 46 486 en versets (55 %), par exemple `يُنفِقُون` / `أَنفَقُوا` (2:3 / 13:22). Avis : oui. | l'orange dans un même trou |
-| M-93 (3) | **Deux marques discrètes** : (a) la واو seule partagée (42 % des mots seuls partagés en segments) soulignée au lieu d'un fond vert, toujours visible ; (b) un mot seul partagé qui revient dans un des textes (49 % : sa place est un choix du comparateur) marqué « place non unique ». Avis : oui pour les deux. | fond vert pour tous |
-| M-94 (1) | **Les paires A3 (vos 25 réponses : 18 incertains sur 20)** : la marque « à vérifier (A3) » reste et ces paires ne construisent pas les familles ? Les 120 paires A3 ont toutes la même forme : une ouverture de deux mots, puis un mot partagé décalé (`و كَان ٱللَّه عَلِيما حَكِيما` / `و كَان عِند ٱللَّه وَجِيها`) ; elles partagent un cadre court, pas un texte. La lettre de la règle de M-92 dirait « marque retirée », mais sur 2 réponses tranchées seulement. Avis : la marque reste. | la marque reste |
-| M-94 (2) | **Votre « forme nouvelle »** (l'ouverture et le mot décalé) : une forme de l'analyse, cas le plus simple du squelette (M-66) `x … w ▢`, à mesurer sur toutes les paires quand l'analyse commencera ? Dans la description, le mot décalé reste visible ; au survol d'un mot coloré, son vis-à-vis s'éclairerait (avec le registre, M-93 (1)). Avis : oui. | notée pour l'analyse |
+Rien n'attend votre décision. La description est en cours d'arrêt (M-95) ; vous serez prévenu quand elle sera prête à
+relire.
 
 ## Reste à faire, dans l'ordre
 
-**La description d'abord (M-91)** :
-1. Vos décisions M-93 (1) à (3) et M-94 (1), (2).
-2. Les corrections sans décision (M-93) : un pied commun de traçabilité (texte, annotation, forme, découpage, code, date) ; les textes dépassés (README, accueil, vue « à vérifier ») ; les nombres écrits avec une espace ; « l'ordre inverse » nommé (M-87).
-3. Appliquer les décisions dans le calcul et **refaire le calcul entier** depuis un code enregistré : la règle (c) de la forme (M-87), les vues de M-59 (1) et « partage » d'un seul tenant (M-68 (1)), les familles sur la vue 1 (M-59 (2)), les couleurs, le registre ; les contrôles de la revue refaits et verts ; une étiquette « description arrêtée ».
+**La description d'abord (M-91), protocole M-95** :
+1. En cours : les couleurs prises au seul comparateur, les marques (la واو seule, place non unique, ordre inverse, à vérifier (A3)), le vis-à-vis au survol ; le registre des paires par sourate ; la page du matériau ; le rangement en trois entrées ; un pied commun de traçabilité ; les nombres écrits avec une espace ; les textes dépassés.
+2. Le calcul entier depuis un code enregistré (une seule commande), la revue refaite et verte, une étiquette « description arrêtée ». Puis votre relecture de la description.
 
 **Ensuite, l'analyse et la synthèse** :
+3. Appliquer les décisions déjà prises pour l'analyse, au calcul entier : la règle (c) de la forme (M-87), les vues de M-59 (1) et « partage » d'un seul tenant (M-68 (1)), les familles sur la vue 1 (M-59 (2)), sans les paires « à vérifier (A3) » (M-94 (1)).
 4. Les cadres passés par les règles (remaniement 4).
-5. La forme « ouverture et mot décalé » (M-94 (2)), avec le squelette (M-66), si vous l'acceptez.
+5. La forme « ouverture et mot décalé » (M-94 (2)), mesurée sur toutes les paires avec le squelette (M-66).
 6. Le volet des صيغ (M-86) : à chaque place de racine, quelle صيغة en face de quelle صيغة ; le pont avec votre étude des racines.
 7. La typologie comme analyse des familles (M-76 (1)) : les formes des paires d'une famille et leurs enchaînements (le hasard en marque seulement, M-85).
 8. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-93 et M-94 tranchées (2026-12-14, M-95)** : la description en trois entrées (le matériau, les paires en registre complet, les racines) ; les couleurs prises au seul comparateur (tout couple de même base ou de même racine en orange) ; la واو seule soulignée et la marque « place non unique » ; la marque « à vérifier (A3) » reste et ces paires ne construisent pas les familles ; « l'ouverture et le mot décalé » ira dans l'analyse, et le vis-à-vis d'un mot s'éclairera au survol. Protocole de l'arrêt de la description : M-95.
 - **M-92 jugée (2026-12-14, M-94)** : A3 : 2 oui, 0 non, 18 incertains ; témoins 5 sur 5. Le jugement ne tranche pas ; les 120 paires A3 ont toutes la même forme (une ouverture de deux mots, puis un mot partagé décalé). Page des résultats faite, avec les paires en couleur.
 - **M-91 (2026-12-14)** : toute la typologie va dans l'analyse ; « à vérifier » devient une marque ; la description est arrêtée d'abord. **M-90 (2)** : l'étape « relire vos jugements par période » est remplacée par le jugement M-92.
 - **M-93 (2026-12-14) : la revue systématique de la description** (page « Revue de la description ») : la logique maillon par maillon, les entrées, 21 contrôles des données (tous justes), 9 problèmes classés, 3 décisions. **Page des résultats de M-83** faite (38 sur 40 pour la lecture par racine).

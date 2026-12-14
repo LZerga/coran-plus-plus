@@ -1,0 +1,81 @@
+"""Le calcul entier (M-95) : une seule commande refait toute l'étude, dans l'ordre, depuis un code enregistré.
+
+    ../.venv/Scripts/python.exe -m etude.tout [--essai] [--ouvrir]
+
+- refuse de partir si le code de l'étude (`etude/`, `parametres.yaml`) n'est pas enregistré dans git, sauf `--essai`
+  (le calcul est alors marqué « essai » et ne peut pas servir à arrêter la description) ;
+- lance chaque étape dans un processus à part, dans l'ordre ci-dessous, et s'arrête à la première erreur ;
+- écrit `tables/calcul_entier.json` : le code, la date, chaque étape avec sa durée et son code de retour.
+
+Ne sont pas refaits : les pages d'archives (essais rangés) et les résultats des anciennes validations (comptes rendus
+datés ; leurs clés et vos réponses ne changent pas). Les tirages à l'aveugle ne sont jamais refaits."""
+
+from __future__ import annotations
+
+import datetime
+import json
+import subprocess
+import sys
+import time
+import webbrowser
+
+from . import trace
+from .chemins import ETUDE_DIR, SORTIES
+
+ETAPES = [   # (nom, arguments de python)
+    ("calcul principal : recensement, porte, description, registre, analyse", ["-m", "etude"]),
+    ("sorte des mots de la partie commune (M-84)", ["-m", "etude.sortes"]),
+    ("répétition (M-89)", ["-m", "etude.repetition"]),
+    ("seconde lecture (M-83)", ["-m", "etude.seconde_lecture"]),
+    ("mot seul au milieu (M-87)", ["-m", "etude.structure"]),
+    ("squelettes (M-66)", ["-m", "etude.squelettes"]),
+    ("tableau général de la typologie (M-59)", ["-m", "etude.tableau"]),
+    ("pages de la typologie (M-74)", ["-m", "etude.pages_typologie"]),
+    ("dégradé des vues (M-62)", ["-m", "etude.degrade"]),
+    ("couverture (M-42)", ["-m", "etude.calcul_couverture"]),
+    ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
+    ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
+    ("revue de la description (M-93, M-95)", ["-m", "etude.audit"]),
+    ("pages de la revue", ["-m", "etude.pages_audit"]),
+]
+
+
+def code_enregistre() -> bool:
+    sale = subprocess.run(["git", "status", "--porcelain", "--", "etude", "parametres.yaml"], cwd=ETUDE_DIR,
+                          capture_output=True, text=True).stdout.strip()
+    return not sale
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    essai = "--essai" in sys.argv
+    if not code_enregistre() and not essai:
+        raise SystemExit("arrêt : le code de l'étude n'est pas enregistré (git status etude parametres.yaml) ; "
+                         "enregistrez-le, ou lancez avec --essai")
+    t0 = time.time()
+    journal = {"code": trace.code(), "date": datetime.date.today().isoformat(), "essai": essai, "etapes": []}
+    fichier = SORTIES / "tables" / "calcul_entier.json"
+    fichier.parent.mkdir(parents=True, exist_ok=True)
+    for nom, args in ETAPES:
+        t = time.time()
+        print(f"— {nom} …", flush=True)
+        p = subprocess.run([sys.executable, "-X", "utf8", *args], cwd=ETUDE_DIR)
+        journal["etapes"].append({"nom": nom, "commande": "python " + " ".join(args), "secondes": round(time.time() - t, 1),
+                                  "code_retour": p.returncode})
+        fichier.write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
+        if p.returncode:
+            raise SystemExit(f"arrêt : l'étape « {nom} » a échoué (code {p.returncode})")
+    from . import pages, plan
+    pages.refaire_nav(SORTIES)
+    plan.ecrire(SORTIES)
+    journal["secondes"] = round(time.time() - t0, 1)
+    journal["fini"] = True
+    fichier.write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"calcul entier fait en {journal['secondes']} s, code {journal['code']}"
+          + (" (essai)" if essai else ""), flush=True)
+    if "--ouvrir" in sys.argv:
+        webbrowser.open((SORTIES / "index.html").as_uri())
+
+
+if __name__ == "__main__":
+    main()

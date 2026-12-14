@@ -28,7 +28,7 @@ def _pc(a: int, b: int) -> str:
 
 
 CHAINE = [   # (maillon, ce qu'il fait, décisions, constat ; le constat peut renvoyer à un problème)
-    ("1. Le texte", "Tanzil, texte uthmani 1.0.2 (lecture حفص), lu sans jamais être modifié", "règles 1 et 2 du projet",
+    ("1. Le texte", "Tanzil, texte uthmani, version 1.1 (lecture de حفص), lu sans jamais être modifié", "règles 1 et 2 du projet",
      "juste ; mais aucune page de la description ne nomme la source (problème 5)"),
     ("2. L'annotation", "Quranic Arabic Corpus, morphologie 0.4 (copie en écriture arabe de mustafa0x) : la racine et la "
      "base de chaque mot", "règle 4 ; M-46", "juste ; même remarque (problème 5)"),
@@ -241,15 +241,132 @@ inverse, le registre ; tous les contrôles de cette page refaits et verts ; une 
     return page("La description : revue systématique (M-93)", corps)
 
 
+def page_controle(a: dict, m: dict) -> str:
+    """M-95 : la description arrêtée ; les contrôles refaits, et chaque problème de la revue M-93 avec ce qui est fait
+    (`a` : tables/audit.json ; `m` : la revue M-93, tables/audit_m93.json)."""
+    from .pages import nb
+    ds = ("souple", "aya")
+    s, v = a["souple"], a["aya"]
+    ms, mv = m.get("souple", {}), m.get("aya", {})
+    vu = lambda x: sum((x.get("montrees") or {}).values())  # noqa: E731
+    tous = [c for d in ds for c in a[d]["controles"]] + a["controles_pages"]
+    ctl = ""
+    for d in ds:
+        for c in a[d]["controles"]:
+            ctl += (f"<tr><td>{E(NOMS[d])}</td><td>{E(c['nom'])}</td><td>{E(c['objet'])}</td>"
+                    f"<td class='{'ok' if c['ok'] else 'non'}'>{'oui' if c['ok'] else 'non'}</td><td>{E(c['trouve'])}</td></tr>")
+    for c in a["controles_pages"]:
+        ctl += (f"<tr><td>pages</td><td>{E(c['nom'])}</td><td>{E(c['objet'])}</td>"
+                f"<td class='{'ok' if c['ok'] else 'non'}'>{'oui' if c['ok'] else 'non'}</td><td>{E(c['trouve'])}</td></tr>")
+    ma, mo = s["mots_seuls"], v["mots_seuls"]
+    al, alv = s["alignement"], v["alignement"]
+    p = a["pages"]
+    lourdes = ", ".join(f"{k} {str(x).replace('.', ',')} Mo" for k, x in p["lourdes_mo"][:4]) or "aucune"
+    rs, rv = s["registre"], v["registre"]
+    lignes = [
+        ("1", "Une grande part des paires n'était dans aucune page",
+         f"segments : {nb(vu(ms))} paires montrées sur {nb(ms.get('paires', 0))} ; versets : {nb(vu(mv))} sur "
+         f"{nb(mv.get('paires', 0))}",
+         f"le registre : toutes les paires, chacune sous ses deux textes ({nb(rs['paires_lues_deux_fois'])} sur "
+         f"{nb(s['paires'])} en segments, {nb(rv['paires_lues_deux_fois'])} sur {nb(v['paires'])} en versets), "
+         f"114 pages par découpage (la plus lourde : {str(rv['taille_max_mo']).replace('.', ',')} Mo)", "réglé"),
+        ("2", "Les couleurs dépendaient d'une règle de l'analyse",
+         f"{nb((ms.get('tashabuh') or {}).get('sans_couleur', 0))} couples de même base ou racine sans couleur en segments, "
+         f"{nb((mv.get('tashabuh') or {}).get('sans_couleur', 0))} en versets",
+         f"le seul comparateur : {nb(al['orange'])} couples en orange sur {nb(al['alignes'])} en segments, "
+         f"{nb(alv['orange'])} sur {nb(alv['alignes'])} en versets", "réglé"),
+        ("3", "L'entrée « Les paires » mêlait matériau, description, analyse et essais",
+         "onze pages, la typologie en tête", "trois entrées pour décrire : le matériau, les paires (le registre), les "
+         "racines ; tout le reste dans « Analyser » ; la vue « à vérifier » aux archives", "réglé"),
+        ("4", "Deux définitions des vues coexistaient", "la porte et le tableau de M-59 (1)",
+         "la description n'emploie plus aucune vue ; « à vérifier » est une marque "
+         f"({nb(ma.get('paires_a3', 0))} paires de segments, {nb(mo.get('paires_a3', 0))} de versets) ; dans l'analyse, "
+         "les vues de M-59 (1) s'appliqueront à l'étape de l'analyse", "réglé pour la description"),
+        ("5", "La traçabilité n'était pas complète", "aucune page ne disait la source, la forme, le code ; dernier calcul "
+         "entier avec un code modifié", f"un pied sur chaque page du calcul ; le calcul entier en une commande, depuis le "
+         f"code {a.get('code', '?')} ; la version du texte corrigée (Tanzil 1.1, et non 1.0.2)", "réglé"),
+        ("6", "La place d'un mot seul partagé n'est pas toujours unique",
+         f"{nb((ms.get('mots_seuls') or {}).get('place_non_unique', 0))} mots seuls partagés (côté A, segments)",
+         f"marqués « place non unique » : {nb(ma.get('place_non_unique', 0))} en segments, "
+         f"{nb(mo.get('place_non_unique', 0))} en versets", "réglé"),
+        ("7", "La واو seule colorait presque toutes les paires",
+         f"{nb((ms.get('mots_seuls') or {}).get('waw', 0))} واو seules sur fond vert (segments, côté A)",
+         f"soulignées, sans fond : {nb(ma.get('waw', 0))} en segments, {nb(mo.get('waw', 0))} en versets", "réglé"),
+        ("8", "Des textes étaient dépassés", f"{len((m.get('pages') or {}).get('perimes', []))} endroits",
+         f"{len(p['perimes'])} restant(s) ; « ordre inverse » nommé (M-87) : {nb(ma.get('paires_ordre_inverse', 0))} "
+         f"paires de segments, {nb(mo.get('paires_ordre_inverse', 0))} de versets", "réglé" if not p["perimes"] else "en partie"),
+        ("9", "La présentation n'était pas uniforme",
+         f"nombres à virgule dans {sum(1 for k in ((m.get('pages') or {}).get('nombres_a_virgule') or {}).values() if k)} pages",
+         f"nombres à virgule : {len(p['nombres_a_virgule'])} page(s) ; pages lourdes (5 Mo et plus, de l'analyse) : {lourdes}",
+         "réglé pour la description"),
+    ]
+    probs = "".join(f"<tr><td class='n'>{n}</td><td><b>{E(t)}</b></td><td>{E(av)}</td><td>{E(ap)}</td>"
+                    f"<td class='{'ok' if st == 'réglé' else 'moyen'}'>{E(st)}</td></tr>" for n, t, av, ap, st in lignes)
+    g1 = barres([f"{NOMS[d]}, M-93" for d in ds] + [f"{NOMS[d]}, M-95" for d in ds],
+                [("montrées dans une page", [vu(ms), vu(mv), a["souple"]["registre"]["paires_lues_deux_fois"],
+                                             a["aya"]["registre"]["paires_lues_deux_fois"]], "var(--s1)"),
+                 ("dans aucune page", [ms.get("paires", 0) - vu(ms), mv.get("paires", 0) - vu(mv),
+                                       s["paires"] - rs["paires_lues_deux_fois"], v["paires"] - rv["paires_lues_deux_fois"]],
+                  "var(--s2)")],
+                "Problème 1 : les paires dans les pages de la description (nombre de paires)", fmt=lambda x: _n(round(x)))
+    g2 = barres([f"{NOMS[d]}, M-93" for d in ds] + [f"{NOMS[d]}, M-95" for d in ds],
+                [("en orange", [(ms.get("tashabuh") or {}).get("colores", 0), (mv.get("tashabuh") or {}).get("colores", 0),
+                                al["orange"], alv["orange"]], "var(--s2)"),
+                 ("sans couleur", [(ms.get("tashabuh") or {}).get("sans_couleur", 0),
+                                   (mv.get("tashabuh") or {}).get("sans_couleur", 0),
+                                   al["alignes"] - al["orange"], alv["alignes"] - alv["orange"]], "var(--grey)")],
+                "Problème 2 : les couples alignés de même base ou de même racine", fmt=lambda x: _n(round(x)))
+    g3 = barres([NOMS[d] for d in ds],
+                [("واو seule (soulignée)", [ma.get("waw", 0), mo.get("waw", 0)], "var(--grey)"),
+                 ("autre mot seul, place unique", [ma.get("tous", 0) - ma.get("waw", 0) - ma.get("place_non_unique_sans_waw", 0),
+                                                   mo.get("tous", 0) - mo.get("waw", 0) - mo.get("place_non_unique_sans_waw", 0)],
+                  "var(--s3)"),
+                 ("autre mot seul, place non unique", [ma.get("place_non_unique_sans_waw", 0),
+                                                       mo.get("place_non_unique_sans_waw", 0)], "var(--s1)")],
+                "Problèmes 6 et 7 : les mots seuls partagés (côté A) et leurs marques", fmt=lambda x: _n(round(x)))
+    ex = "".join(f"<li>{E(x)}</li>" for x in ma.get("exemples_ordre_inverse", []))
+    corps = f"""{STYLE}
+<h1>La description arrêtée : contrôles (M-95)</h1>
+<div class='prop'><b>{a['justes']} contrôles justes sur {a['total']}</b>, dans les deux découpages et sur les pages.
+Calcul et contrôles du {E(a.get('date', ''))}, code {E(a.get('code', ''))}. Chaque chiffre vient de
+<code>tables/audit.json</code> (<code>python -m etude.audit</code>) ; ceux de la revue M-93 viennent de
+<code>tables/audit_m93.json</code> (<a href='evaluation_description.html'>la revue M-93</a>, gardée telle quelle).</div>
+
+<h2>1. Les problèmes de la revue M-93, et ce qui est fait</h2>
+<div class='wrap'><table><tr><th>n°</th><th>problème (M-93)</th><th>avant</th><th>maintenant (M-95)</th><th>état</th></tr>{probs}</table></div>
+{g1}{g2}{g3}
+
+<h2>2. L'ordre inverse (M-87)</h2>
+<p>Deux mots seuls partagés, chacun à une place unique (sa forme n'apparaît qu'une fois dans chaque texte), dont l'ordre
+s'inverse d'un texte à l'autre ; les deux portent un petit ⇄. Segments : {nb(ma.get('paires_ordre_inverse', 0))} paires
+({nb(ma.get('mots_inverses', 0))} mots côté A) ; versets : {nb(mo.get('paires_ordre_inverse', 0))} paires. La place étant
+unique, l'inversion est un fait du texte et non un choix du comparateur. (Écrite d'abord pour tout couple qui en croise
+un autre, la marque touchait 8 949 paires de segments sur 29 443 : un bloc entier était marqué dès qu'un mot seul le
+croisait, et la place d'un mot qui revient est un choix du comparateur ; elle a été ramenée aux mots de M-87.) Les autres
+déplacements se voient au survol : le vis-à-vis d'un mot s'éclaire.</p>
+<ul class='small'>{ex}</ul>
+
+<h2>3. Les contrôles</h2>
+<div class='wrap'><table><tr><th>découpage</th><th>contrôle</th><th>ce qu'il vérifie</th><th>juste ?</th><th>trouvé</th></tr>{ctl}</table></div>"""
+    return page("La description arrêtée : contrôles (M-95)", corps)
+
+
 def main() -> None:
     import sys
 
     from . import pages
     sys.stdout.reconfigure(encoding="utf-8")
-    a = json.loads((SORTIES / "tables" / "audit.json").read_text(encoding="utf-8"))
-    (SORTIES / "evaluation_description.html").write_text(page_evaluation(a), encoding="utf-8")
+    t = SORTIES / "tables"
+    m93 = t / "audit_m93.json"
+    if m93.exists():           # la revue M-93, gardée telle quelle (ses données sont figées)
+        (SORTIES / "evaluation_description.html").write_text(
+            page_evaluation(json.loads(m93.read_text(encoding="utf-8"))), encoding="utf-8")
+    a = json.loads((t / "audit.json").read_text(encoding="utf-8"))
+    if "controles_pages" in a:
+        m = json.loads(m93.read_text(encoding="utf-8")) if m93.exists() else {}
+        (SORTIES / "controle_description.html").write_text(page_controle(a, m), encoding="utf-8")
     pages.refaire_nav(SORTIES)
-    print("écrit :", SORTIES / "evaluation_description.html")
+    print("écrit :", SORTIES / "controle_description.html")
 
 
 if __name__ == "__main__":

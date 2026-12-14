@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import re
 import json
 
 from .recensement import Recensement
@@ -35,6 +36,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .cb{background:color-mix(in srgb,var(--s1) 20%,transparent);border-radius:3px;padding:0 2px}
 .cs{background:color-mix(in srgb,var(--s3) 24%,transparent);border-radius:3px;padding:0 2px}
 .cr{background:color-mix(in srgb,var(--s2) 20%,transparent);border-bottom:2px solid var(--s2);border-radius:3px;padding:0 2px;cursor:help}
+.cw{text-decoration:underline;text-decoration-color:var(--s3);text-decoration-thickness:2px;text-underline-offset:7px;padding:0 2px}
+.nu{outline:1px dashed var(--ink2);outline-offset:1px}
+.inv::after{content:'⇄';font-size:11px;vertical-align:super;color:var(--ink2);margin-inline-start:2px}
+.hl{box-shadow:0 0 0 2px var(--ink);border-radius:3px}
+.pied{margin-top:36px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--ink2);line-height:1.5}
 .ref{border-bottom:1px dotted var(--s1);cursor:pointer;white-space:nowrap}
 #verset{display:none;position:fixed;left:16px;right:16px;bottom:16px;max-width:900px;margin:0 auto;z-index:20;
 background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.18);padding:10px 14px}
@@ -112,6 +118,20 @@ REFS_JS = r"""(function () {
     if (r) { e.preventDefault(); montrer(r.getAttribute("data-v")); }
   });
   document.addEventListener("toggle", function (e) { if (e.target.open) parcourir(e.target); }, true);
+  // M-95 : au survol d'un mot coloré d'une paire, son vis-à-vis dans l'autre texte s'éclaire
+  document.addEventListener("mouseover", function (e) {
+    var w = e.target.closest && e.target.closest("[data-p]");
+    document.querySelectorAll(".hl").forEach(function (x) { x.classList.remove("hl"); });
+    if (!w) return;
+    var t = w.closest(".tx"), c = t && t.parentElement;
+    while (c && c.querySelectorAll(".tx").length < 2) c = c.parentElement;
+    if (!c) return;
+    var l = c.querySelectorAll(".tx");
+    if (l.length !== 2) return;
+    var o = l[0] === t ? l[1] : l[0], p = o.querySelector("[data-i='" + w.getAttribute("data-p") + "']");
+    w.classList.add("hl");
+    if (p) p.classList.add("hl");
+  });
   document.body.appendChild(box);
   parcourir(document.body);
 })();
@@ -163,10 +183,30 @@ def refaire_nav(dossier) -> int:
     return n
 
 
+_MILLIERS = re.compile(r"(?<![\d.,:])([1-9]\d{0,2})((?:,\d{3})+)(?![\d,])")
+_BALISES = re.compile(r"(<script.*?</script>|<style.*?</style>|<[^>]+>)", re.S)
+FINE = "\u202f"     # espace fine insécable
+
+
+def milliers(h: str) -> str:
+    """M-93 (correction sans décision) : un nombre écrit avec des virgules de milliers (12,824) s'écrit avec une espace
+    fine (12 824), dans le texte seulement (pas dans les scripts, les styles, ni les balises)."""
+    out = []
+    for k, x in enumerate(_BALISES.split(h)):
+        out.append(x if k % 2 else _MILLIERS.sub(lambda m: m.group(1) + m.group(2).replace(",", FINE), x))
+    return "".join(out)
+
+
+def nb(x) -> str:
+    """Un nombre entier, les milliers séparés par une espace fine."""
+    return f"{x:,}".replace(",", FINE) if isinstance(x, (int, float)) else "—"
+
+
 def page(titre: str, corps: str) -> str:
+    from .trace import pied
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
-            f"<style>{CSS}</style></head><body>{NAV}{corps}{SCRIPTS}</body></html>")
+            f"<style>{CSS}</style></head><body>{NAV}{milliers(corps)}{pied()}{SCRIPTS}</body></html>")
 
 
 def barres(cats: list[str], series: list[tuple[str, list[float], str]], titre: str,

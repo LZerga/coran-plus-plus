@@ -6,12 +6,12 @@ from etude import validation as VA
 
 
 def test_mots_seuls_waw_et_place_non_unique():
-    rows = [{"texte_a": "و قَال مَا مَا", "texte_b": "و قَال مَا", "refs_a": "1:1", "refs_b": "1:2",
-             "couleurs": "s . s . | s . s"},
-            {"texte_a": "إِنّ ٱللَّه عَلِيم", "texte_b": "إِنّ ٱللَّه حَكِيم", "refs_a": "1:3", "refs_b": "1:4",
-             "couleurs": "b b . | b b ."}]
+    rows = [{"texte_a": "و قَال مَا مَا", "texte_b": "و قَال مَا", "refs_a": "1:1", "refs_b": "1:2", "marque": "",
+             "couleurs": "w0 . s2+nu . | w0 . s2+nu"},
+            {"texte_a": "إِنّ ٱللَّه عَلِيم", "texte_b": "إِنّ ٱللَّه حَكِيم", "refs_a": "1:3", "refs_b": "1:4", "marque": "x",
+             "couleurs": "b0 b1 . | b0 b1 ."}]
     m = AU.mots_seuls(rows)
-    assert m["tous"] == 2 and m["waw"] == 1
+    assert m["tous"] == 2 and m["waw"] == 1 and m["paires_a3"] == 1
     assert m["place_non_unique"] == 1 and m["place_non_unique_sans_waw"] == 1      # مَا revient dans le texte A
 
 
@@ -48,8 +48,16 @@ def test_page_de_la_revue():
 
 
 def test_forme_a3_ouverture_et_mot_decale():
-    fiches = [{"porte": "3", "type": "A3", "texte_a": "و كَان ٱللَّه عَلِيما", "texte_b": "و كَان عِند ٱللَّه وَجِيها"}]
-    typo = [{"texte_a": "و كَان ٱللَّه عَلِيما", "texte_b": "و كَان عِند ٱللَّه وَجِيها", "couleurs": "b b s . | b b . s ."}]
-    fa = VA.forme_a3(fiches, typo)
+    from etude import couleurs as CL
+    a, b = "و كَان ٱللَّه عَلِيما", "و كَان عِند ٱللَّه وَجِيها"
+    fiches = [{"porte": "3", "type": "A3", "texte_a": a, "texte_b": b}]
+    typo = [{"texte_a": a, "texte_b": b}]
+    garde = dict(CL._TABLES)
+    try:
+        CL._TABLES["souple"] = {(a, b): {"couleurs": "b0 b1 s3 . | b0 b1 . s2 ."}}
+        fa = VA.forme_a3(fiches, typo)
+    finally:
+        CL._TABLES.clear()
+        CL._TABLES.update(garde)
     assert fa["comptes"]["ouverture de 2 mot(s)"] == 1 and fa["comptes"]["mot partagé décalé"] == 1
     assert fa["mots"] == [("ٱللَّه", 1)] and fa["ouvertures"] == [("و كَان", 1)]

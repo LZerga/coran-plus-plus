@@ -959,6 +959,7 @@ def forme_a3(fiches: list[dict], typologie: list[dict]) -> dict:
     """M-94 : ce que les paires A3 (seule porte 3) ont en commun, lu dans leurs couleurs (M-88), sans rien calculer de
     nouveau : l'ouverture identique (les premiers mots, identiques et à la même place), puis les mots partagés plus loin,
     et si leur place diffère d'un texte à l'autre (décalée)."""
+    from . import couleurs as CL
     typo = {(x["texte_a"], x["texte_b"]): x for x in typologie}
     c, ouv, mots = collections.Counter(), collections.Counter(), collections.Counter()
     for f in fiches:
@@ -966,17 +967,18 @@ def forme_a3(fiches: list[dict], typologie: list[dict]) -> dict:
             continue
         x = typo[(f["texte_a"], f["texte_b"])]
         a, b = x["texte_a"].split(), x["texte_b"].split()
-        ca, cb = (z.split() for z in x["couleurs"].split("|"))
+        ca, cb = CL.couleurs_de(x["texte_a"], x["texte_b"], "souple") or ([], [])
+        ca = [CL.sorte(t) for t in ca]
         n = 0
-        while n < min(len(a), len(b)) and ca[n] in ("b", "s") and a[n] == b[n]:
+        while n < min(len(a), len(b)) and ca[n] in ("b", "s", "w") and a[n] == b[n]:
             n += 1
         c["paires"] += 1
         c[f"ouverture de {n} mot(s)"] += 1
         ouv[" ".join(a[:n]) or "(aucune)"] += 1
-        apres = [(i, w) for i, w in enumerate(a) if i >= n and ca[i] in ("b", "s")]
+        apres = [(i, w) for i, w in enumerate(a) if i >= n and ca[i] in ("b", "s", "w")]
         c["un mot partagé après l'ouverture"] += bool(apres)
         c["mot partagé décalé"] += any(w in b and a.index(w) != b.index(w) for _, w in apres)
-        c["même racine après l'ouverture"] += any(k.startswith("r") for k in ca[n:])
+        c["même racine après l'ouverture"] += any(k == "r" for k in ca[n:])
         mots.update(w for _, w in apres)
     return {"comptes": dict(c), "ouvertures": ouv.most_common(10), "mots": mots.most_common(12)}
 

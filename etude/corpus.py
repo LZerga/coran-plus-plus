@@ -1,4 +1,4 @@
-"""The corpus, rebuilt from the raw files (Tanzil Uthmani 1.0.2 + Quranic Arabic Corpus
+"""The corpus, rebuilt from the raw files (Tanzil Uthmani 1.1 + Quranic Arabic Corpus
 morphology 0.4, Arabic-script fork by mustafa0x). Nothing in data/raw is changed.
 
 Output: one table of *units* (cases). A unit is a written word, except that a detached

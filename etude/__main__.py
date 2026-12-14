@@ -5,7 +5,6 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
-import subprocess
 import sys
 import time
 import webbrowser
@@ -40,17 +39,14 @@ from . import calcul_parties as CPA
 from . import pages_parties as PPA
 from . import variations as V
 from . import recensement as R
+from . import description as DS
+from . import pages_registre as PRE
+from . import trace
 from .chemins import ETUDE_DIR, SORTIES
 
 
 def version_du_code() -> str:
-    try:
-        h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ETUDE_DIR, capture_output=True, text=True).stdout.strip()
-        sale = subprocess.run(["git", "status", "--porcelain", "etude", "parametres.yaml"], cwd=ETUDE_DIR,
-                              capture_output=True, text=True).stdout.strip()
-        return h + (" (modifié)" if sale else "")
-    except OSError:
-        return "inconnue"
+    return trace.code()
 
 
 def main() -> None:
@@ -135,6 +131,7 @@ def main() -> None:
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
+    desc = {}
     for d, r in rec.items():
         R.table_paires(r).to_csv(tables / f"paires_{d}.csv", index=False, encoding="utf-8-sig")
         R.table_paires(r, r.paires_c).to_csv(tables / f"paires_niveau_C_{d}.csv", index=False, encoding="utf-8-sig")
@@ -145,6 +142,10 @@ def main() -> None:
         PG.ecrire(d, r, e2[d], SORTIES)                                          # M-76 : familles_*.html
         PO.table_fiches(r, por[d]).to_csv(tables / f"fiches_{d}.csv", index=False, encoding="utf-8-sig")
         PO.table_tachabuh(r, por[d]).to_csv(tables / f"tachabuh_{d}.csv", index=False, encoding="utf-8-sig")   # M-46
+        lignes_d = DS.lignes(r, por[d].fiches, params)                          # M-95 : la description des paires
+        DS.ecrire_table(lignes_d, tables / f"description_{d}.csv")
+        desc[d] = DS.resume(lignes_d)
+        PRE.ecrire(units, r, lignes_d, SORTIES)                                  # M-95 : le registre, par sourate
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], has_p[d], params, (crit[d]["hasard_deux_zones"], crit[d]["gardees"])), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":
@@ -177,6 +178,7 @@ def main() -> None:
         CPA.ecrire(d, r, pa[d], res_pa[d])                                       # M-65 : les fiches des parties communes
         MO.table(mo[d], r).to_csv(tables / f"mots_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"mots_{d}.html").write_text(PMO.page_mots(r, mo[d]), encoding="utf-8")
+    journal["description"] = desc
     (SORTIES / "repetitions.html").write_text(pages.page_repetitions(rec["souple"]), encoding="utf-8")
     from . import calcul_ensembles as CEN
     journal["ensembles"] = CEN.calculer(units)                 # M-52 : second moteur, ensembles des صيغ

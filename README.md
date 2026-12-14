@@ -1,57 +1,54 @@
 # Étude des المتشابهات dans tout le Coran
 
-On recense, dans tout le Coran, les segments presque identiques : ceux qui ne diffèrent que
-par une ou deux opérations (ajout, remplacement, inversion). On les range selon les
-opérations O1 à O5 du document, on les réunit en groupes, et on en tire un **catalogue des
-règles de variation** : quel élément varie, dans quel cadre, et lequel ne varie jamais. On
-compare enfin ce catalogue avec ce que la tradition a relevé (الإسكافي، الكرماني، ابن الزبير).
+On recense, dans tout le Coran, les paires de textes presque identiques (segments ou versets), et on les décrit sans
+rien interpréter. L'étude se lit en deux niveaux (JOURNAL M-73, M-91) :
 
-Cette étude est indépendante du projet initial (`../src/`) et de la reconstruction v2
-(`../v2/`) : elle a son dossier, sa branche git (`mutashabihat`), son code, son journal et
-ses pages. Elle partage avec eux les données brutes (`../data/raw/`, en lecture seule) et les
-règles du projet.
+1. **Décrire** (arrêtée en M-95) : un objet à la fois, avec les seules notions du document (forme, racine), sans classe
+   ni seuil.
+   - **Le matériau** : le texte et son annotation, la forme des mots, les découpages, les textes et leurs répétitions,
+     la porte qui trouve les paires, la couverture.
+   - **Les paires** : un registre complet, sourate par sourate, dans l'ordre du texte. Chaque texte est à sa place, avec
+     toutes ses paires. Chaque paire est en couleur : ce qui est commun (mots identiques en suite, mot seul partagé, même
+     base ou même racine), ce qui diffère ; avec ses marques (la واو seule, la place non unique, l'ordre inverse,
+     « à vérifier (A3) »).
+   - **Les racines** : chaque racine et l'ensemble de ses صيغ.
+2. **Analyser** : ranger et regrouper les paires (la typologie, les vues, les parties communes, les formules, les
+   أجزاء, les squelettes, les familles, les règles, les cases). Le hasard n'y est qu'une marque (M-85).
+
+Vos jugements à l'aveugle (les validations) contrôlent l'une et l'autre.
+
+Cette étude est indépendante du projet initial (`../src/`) et de la reconstruction v2 (`../v2/`). Elle a son dossier, sa
+branche git (`mutashabihat`), son code, son journal et ses pages. Elle partage avec eux les données brutes
+(`../data/raw/`, en lecture seule) et les règles du projet.
 
 ## Fichiers
 | Fichier | Rôle |
 |---|---|
 | `A_TRANCHER.md` | ce qui attend votre décision, pour cette étude seulement |
-| `JOURNAL.md` | décisions et questions de l'étude (M-01, M-02…) |
+| `JOURNAL.md` | décisions, protocoles et constats de l'étude (M-01, M-02…) |
 | `CLAUDE.md` | consignes de travail pour Claude Code dans ce dossier |
 | `etude/` | le code (socle copié de la v2, commit b3b6884) |
 | `tests/` | les tests |
-| `sorties/` | les pages et graphiques produits (non versionnés) |
-
-## Avancement
-| Lot | Contenu | État |
-|---|---|---|
-| 0 | Mise en place : dossier, branche, socle, contrôle (2 079 paires) | fait |
-| 1 | Recensement selon M-01 à M-04 et M-07 (niveaux A/B/C, un texte par sourate, verset, inclusions) | fait |
-| 1 bis | Porte (union des portes 1, 2 et 3), fiche de chaque paire, vues « variation », « formule » et « à vérifier », hasard par case (M-13 à M-20) | fait |
-| 2 | Groupes, noyaux, matrices, gabarits (A + B et A seul) ; cadres cherchés dans tout le Coran — sur l'ancien recensement, caduc | fait |
-| 2 bis | Groupes, cadres et réseau (flèches, axes, carrés) sur la vue « variation » ; noyaux pour l'affichage seulement (M-08, M-18) | fait |
-| 3 | Règles : points de choix, liberté, liens cherchés sur une moitié des sourates et confirmés sur l'autre (M-21 à M-23) | fait (M-23 à M-25, marques « la grammaire décide » comprises) |
-| 4 | Cadres courts (niveau C) dans tout le Coran : répétition contre le hasard, points de choix, liens (M-26) | fait |
-| 5 | Catalogue, changements liés et indépendants, invariants (M-28) ; tradition et validation humaine selon l'auteur | fait (sans la tradition) |
-| 7 | Surgénération et prédiction à l'aveugle : règles apprises sur A, vérifiées sur B (M-29) | fait |
-| 6 | Classes de substitution : chaque remplacement compté une fois par paire de textes, confirmé sur l'autre moitié (M-30 bis) | fait |
-| — | Typologie, أجزاء, cadres « x … y », arbres (M-33 à M-41) ; A6 (M-56) ; la typologie par la forme (M-57, M-58) ; le tableau général et les vues proposées (M-59) | fait ; vues à décider |
-| — | Couverture, pourcentages sur le Coran entier, échelle des portes (bases, racines), porte courte (M-42 à M-46) | fait |
-| — | Validations à l'aveugle : vues de la porte (M-31), nouvelles portes (M-47), seuil de 3 mots (M-48 bis), vue « à vérifier » par sous-type (M-50) | fait |
-| — | La formule : un seul sens, page « Formules » ; vue « partage » scindée (M-48) | fait |
-| — | Pages lisibles : navigation par étages, accueil en carte, archives (M-51) | fait |
-| — | Deux logiques : أجزاء et ensembles des صيغ, deux moteurs, une fiche commune (M-49) ; ensembles des صيغ par racine (M-52), cases et ensembles (M-53) | en cours |
+| `sorties/` | les pages, les tables (`sorties/tables/`) et les graphiques produits (non versionnés) |
 
 ## Voir les pages
-Double-clic sur `ouvrir_pages.bat` : les pages s'ouvrent dans le navigateur, sans recalcul, à partir de l'accueil
-(la carte des étages). La petite fenêtre « serveur » enregistre les réponses aux validations à l'aveugle.
+Double-clic sur `ouvrir_pages.bat` : les pages s'ouvrent dans le navigateur, sans recalcul, depuis l'accueil (la carte
+des étages). La petite fenêtre « serveur » enregistre les réponses aux validations à l'aveugle. Chaque page dit en bas
+d'où viennent ses chiffres (le texte, l'annotation, la forme, la version du code, la date).
 
 ## Recalculer
-Double-clic sur `lancer.bat` (environ 20 minutes), ou :
+Le calcul entier tient en une seule commande (M-95), environ 45 minutes. Il refuse de partir si le code n'est pas
+enregistré dans git, et il note chaque étape dans `sorties/tables/calcul_entier.json`. Double-clic sur `lancer.bat`, ou :
 ```bash
-../.venv/Scripts/python.exe -m etude --ouvrir
+../.venv/Scripts/python.exe -m etude.tout --ouvrir
 ```
 
 ## Lancer les tests
 ```bash
 ../.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests
 ```
+
+## Historique
+Les lots 0 à 7 (recensement, porte, familles, règles, catalogue, surgénération, classes) et tout ce qui a suivi (la
+typologie par la forme, les formules, les parties communes, les ensembles des صيغ, les validations) sont décrits pas à
+pas dans `JOURNAL.md`.

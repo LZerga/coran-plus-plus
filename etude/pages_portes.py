@@ -150,11 +150,12 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
             f"les paires des portes « bases », « racines » et « courte » (M-46)"
             + (f", et les paires de la seule porte 3 de type {p3} (M-50, marque « porte 3 »)." if p3 else ".")
             if nom == "variation" else
-            "Paires qui n'entrent que par la porte 3 (M-20) : au plus deux zones, le reste identique, au moins la moitié des "
-            "mots identiques. Pour les textes courts, le hasard en produit presque autant (voir la page de la porte) : "
-            "chacune est une متشابهة possible, à confirmer par la répétition de son cadre (lot 3) ou par la lecture. "
-            "Les résultats du lot 3 seront donnés avec et sans elles."
-            + (f" Depuis M-50, les paires de type {p3} sont passées dans la vue « variation » ; restent ici les autres." if p3 else "")
+            "Page rangée aux archives (M-95) : ces paires portent la marque « à vérifier (A3) » dans le registre des paires "
+            "(registre_souple.html), où elles sont décrites comme les autres et réunies dans une liste. Ce sont les paires qui "
+            "n'entrent que par la porte 3 (M-20 : au plus deux zones, le reste identique, au moins la moitié des mots "
+            "identiques), hors des sous-types passés dans « variation » (M-50). Vous ne les avez pas tranchées (M-50 ; M-92 : "
+            "18 incertains sur 20) : elles ne construisent pas les familles (M-91, M-94 (1))."
+            + (f" Sous-types passés dans « variation » : {p3}." if p3 else "")
             if nom == "a_verifier" else
             f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules (page « Formules ») prises dans "
             f"des textes différents ; cette vue s'appelait « formule » avant M-48. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "

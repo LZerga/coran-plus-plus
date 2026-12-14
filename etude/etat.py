@@ -43,19 +43,23 @@ DECISIONS = [
     ("M-73", "2026-12-12", "L'étude se range en deux niveaux : décrire, puis analyser ; le contrôle traverse les deux.", "appliquée"),
     ("M-74", "2026-12-12", "Une seule page pour la typologie.", "appliquée"),
     ("M-76", "2026-12-12", "Familles et parties communes séparées : deux chemins ; le mot « groupe » n'est plus employé.", "appliquée"),
-    ("M-59 (1), (3), (5)", "2026-12-12", "Les quatre vues restent pour ranger, avec la place de chaque paire sur la carte ; la zone incertaine reste dans la vue 1 ; « le milieu commun ».", "à appliquer avec les vues"),
-    ("M-59 (2)", "2026-12-12", "Les familles de proche en proche se construisent sur la vue 1 seulement.", "à appliquer avec les vues"),
+    ("M-59 (1), (3), (5)", "2026-12-12", "Les quatre vues restent pour ranger, avec la place de chaque paire sur la carte ; la zone incertaine reste dans la vue 1 ; « le milieu commun ».", "à l'étape de l'analyse"),
+    ("M-59 (2)", "2026-12-12", "Les familles de proche en proche se construisent sur la vue 1 seulement.", "à l'étape de l'analyse"),
     ("M-72 (2), M-79", "2026-12-13", "La répétition se lit par paire : ce qui se répète et se trouve dans l'autre texte d'abord.", "appliquée"),
     ("M-78, M-81", "2026-12-13", "Les fiches des parties communes sont des tableaux colorés (un même remplissage, une même couleur).", "appliquée"),
     ("M-82", "2026-12-13", "Les lignes des fiches sont rangées de proche en proche (mot par mot depuis la partie) ; prolongements et morceaux réécrits.", "appliquée"),
     ("M-83, M-84", "2026-12-13", "La seconde lecture de la forme (à juger) ; la sorte de la partie commune, colonne cachée par défaut ; vos jugements lus par sorte.", "appliquée"),
-    ("M-84 (5), M-86", "2026-12-14", "Proposition (d) : la forme sans mot seul au milieu, quel qu'il soit (règle (c)) ; chaque mot seul partagé gardé dans la description (M-87 : mesurée).", "au recalcul entier"),
-    ("M-86", "2026-12-14", "La description d'une paire montre tout ce qui est commun ; l'analyse choisit (la forme, les parties communes, les familles ; à part, le volet des صيغ).", "au recalcul entier"),
-    ("M-87, M-88", "2026-12-14", "La description nomme « deux mots seuls en ordre inverse » ; les mots communs en couleur ; les crochets cliquables (صيغ de la place).", "appliquée en partie"),
+    ("M-84 (5), M-86", "2026-12-14", "Proposition (d) : la forme sans mot seul au milieu, quel qu'il soit (règle (c)) ; chaque mot seul partagé gardé dans la description (M-87 : mesurée).", "à l'étape de l'analyse"),
+    ("M-86", "2026-12-14", "La description d'une paire montre tout ce qui est commun ; l'analyse choisit (la forme, les parties communes, les familles ; à part, le volet des صيغ).", "appliquée"),
+    ("M-87, M-88", "2026-12-14", "La description nomme « deux mots seuls en ordre inverse » ; les mots communs en couleur ; les crochets cliquables (صيغ de la place).", "appliquée"),
     ("M-75 (1), M-89", "2026-12-14", "La répétition est la quatrième question de la typologie (variante (c), lue par paire) ; colonnes de la table, section de la page.", "appliquée"),
-    ("M-91", "2026-12-14", "Toute la typologie va dans l'analyse ; « à vérifier » devient une marque ; la description est arrêtée d'abord, l'analyse et la synthèse viennent après.", "au recalcul entier"),
+    ("M-91", "2026-12-14", "Toute la typologie va dans l'analyse ; « à vérifier » devient une marque ; la description est arrêtée d'abord, l'analyse et la synthèse viennent après.", "appliquée"),
     ("M-92", "2026-12-14", "20 paires A3 (et 5 témoins) jugées : 18 incertains sur 20, le jugement ne tranche pas ; toutes les paires A3 ont la même forme (une ouverture, puis un mot partagé décalé) ; décision M-94.", "jugée"),
     ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "appliquée"),
+    ("M-93 (1), M-95", "2026-12-14", "La description en trois entrées : le matériau, les paires (un registre complet par sourate, chaque paire sous ses deux textes), les racines ; tout le reste dans l'analyse.", "appliquée"),
+    ("M-93 (2), (3), M-95", "2026-12-14", "Les couleurs prises au seul comparateur (tout couple de même base ou de même racine en orange) ; la واو seule soulignée ; la marque « place non unique » ; l'ordre inverse (M-87) ; le vis-à-vis au survol.", "appliquée"),
+    ("M-94 (1)", "2026-12-14", "La marque « à vérifier (A3) » reste ; ces paires ne construisent pas les familles.", "appliquée"),
+    ("M-94 (2)", "2026-12-14", "« L'ouverture et le mot décalé » : une forme de l'analyse, à mesurer avec le squelette (M-66) sur toutes les paires.", "à l'étape de l'analyse"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)
@@ -84,8 +88,8 @@ PONTS = [
 # tri des pages encore exploratoires (M-70) : (page, journal, ce qui décidera de sa place)
 EN_ATTENTE = [
     ("typologie_degrade.html", "M-62", "la carte des paires : entre dans la typologie si M-59 (1) est adoptée, sinon archives"),
-    ("vue_formule_partagee_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
-    ("vue_partage_faible_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
+    ("vue_formule_partagee_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape de l'analyse, puis archives"),
+    ("vue_partage_faible_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape de l'analyse, puis archives"),
     ("squelettes_souple.html", "M-66", "reste une page d'exploration (M-67, R2) ; sa sorte de mots entre dans la typologie (M-68 (4))"),
 ]
 
@@ -188,7 +192,7 @@ def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
     qs = questions_ouvertes(a_trancher)
     etats = collections.Counter(d[3] for d in DECISIONS)
     graphe = barres(["appliquées", "à appliquer", "à juger", "protocole écrit", "protocole à écrire", "questions ouvertes"],
-                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"] + etats["au recalcul entier"] + etats["appliquée en partie"],
+                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"] + etats["au recalcul entier"] + etats["appliquée en partie"] + etats["à l'étape de l'analyse"],
                                  etats["calculée, à juger"],
                                  etats["protocole écrit"], etats["protocole à écrire"], len(qs)],
                       "var(--s1)")], "Décisions et questions", hauteur=170)
@@ -205,8 +209,10 @@ def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
 <b>description</b> montre chaque paire mot à mot, sans rien classer : ce qui est identique, ce qui est de même base ou de
 même racine, ce qui diffère (M-86, M-88). L'<b>analyse</b> range et regroupe : la typologie, les vues, les parties
 communes, les familles, les règles, et le volet des صيغ (M-91). Le hasard est une marque à côté d'un résultat, jamais la
-raison d'une règle (M-85). Description, pas d'interprétation. Où en est la description : la
-<a href='evaluation_description.html'>revue systématique</a> (M-93).</p>
+raison d'une règle (M-85). Description, pas d'interprétation. La description est arrêtée (M-95) : le
+<a href='materiau.html'>matériau</a>, le <a href='registre_souple.html'>registre des paires</a>, les
+<a href='ensembles.html'>racines</a> ; ses <a href='controle_description.html'>contrôles</a> (et la
+<a href='evaluation_description.html'>revue M-93</a> qui les a demandés).</p>
 <h2>Ce qui attend votre décision</h2>
 {graphe}
 <ul>{que}</ul>

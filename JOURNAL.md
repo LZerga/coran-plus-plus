@@ -3925,3 +3925,72 @@ Réponse de l'auteur : « j'ai fini les 25 questions avec de la perplexité ; on
   3. Dans la description, rien ne se perd : le mot décalé est déjà visible (en vert). Pour rendre l'ordre visible sans
      le nommer, une aide de lecture : au survol d'un mot coloré, son vis-à-vis dans l'autre texte s'éclaire (l'alignement
      du comparateur). À faire avec le registre des paires (M-93 (1)).
+
+### M-95 — Vos décisions M-93 et M-94 ; arrêter la description : protocole (2026-12-14, fixé avant le calcul)
+Réponse de l'auteur : « ok pour M-93 et M-94, tu continues ».
+- **Tranché** : M-93 (1) (la description en trois entrées : le matériau, les paires en registre complet, les racines) ;
+  M-93 (2) (les couleurs prises au seul comparateur) ; M-93 (3) (la واو seule soulignée ; la marque « place non
+  unique ») ; M-94 (1) (la marque « à vérifier (A3) » reste ; ces paires ne construisent pas les familles) ; M-94 (2)
+  (« l'ouverture et le mot décalé » est une forme de l'analyse, à mesurer avec le squelette quand l'analyse
+  commencera ; dans la description, le vis-à-vis d'un mot s'éclaire au survol).
+- **Ce qui est fait maintenant : la description seulement** (M-91 : la description d'abord). Les décisions déjà prises
+  pour l'analyse (la règle (c) de la forme, M-87 ; les vues de M-59 (1) et « partage » d'un seul tenant, M-68 (1) ; les
+  familles sur la vue 1, M-59 (2)) attendent l'étape de l'analyse. Les pages de l'analyse sont refaites telles qu'elles
+  sont, depuis le même code, pour que toute l'étude ait une seule version.
+
+**Protocole** :
+1. **Les paires décrites** : toutes les paires de la porte (29 443 en segments, 40 063 en versets), sans seuil.
+2. **Les couleurs d'une paire**, lues sur le seul alignement du comparateur (`pairs.compare`), sans forme ni trou :
+   - un mot identique aligné dans une suite d'au moins deux mots identiques alignés, qui se suivent des deux côtés :
+     « mots identiques en suite » (bleu) ;
+   - un mot identique aligné seul : « mot seul partagé » (vert) ; si c'est la واو : soulignée, sans fond ;
+   - un couple aligné de même base ou de même racine (codes 1, 2, 3 du comparateur), où qu'il soit : orange, la racine
+     au survol (« même base » sans racine) ;
+   - le reste : sans couleur.
+3. **Les marques**, discrètes :
+   - « place non unique » : un mot seul partagé dont la forme revient dans l'un des deux textes (sa place est celle que
+     choisit le comparateur) ; un trait pointillé autour ;
+   - « ordre inverse » (M-87) : un mot aligné dont le couple en croise un autre (avant lui dans un texte, après lui dans
+     l'autre ; ex. 10:107 / 34:2, `ٱلْغَفُور ٱلرَّحِيم` / `ٱلرَّحِيم ٱلْغَفُور`) ; un petit ⇄ ;
+   - pour la paire : « à vérifier (A3) », les paires de la vue « à vérifier » de la porte (121 en segments, 2 en
+     versets ; M-50, M-91, M-94 (1)).
+4. **Le vis-à-vis** : au survol d'un mot coloré, le mot aligné de l'autre texte s'éclaire.
+5. **Le registre** (entrée « Les paires ») : une page par sourate et par découpage, et une page d'entrée (les sourates
+   avec leurs nombres de textes et de paires ; les paires « à vérifier (A3) », lues là). Dans la page d'une sourate,
+   chaque texte à sa place, dans l'ordre du texte, avec toutes ses références. Un texte déjà donné plus tôt (dans la
+   même page ou dans une sourate précédente) renvoie à sa première place. Sous chaque texte, toutes ses paires : une
+   paire se lit donc sous ses deux textes. Chaque paire est en couleur, avec ses marques. Les références s'ouvrent sur
+   le verset.
+6. **Le matériau** (entrée « Le matériau ») : une page pour la source et l'annotation (avec leurs empreintes), la forme
+   (D-02, D-04), les découpages, les textes et leurs répétitions, la porte (les paires décrites, par porte) et la
+   couverture. Elle renvoie aux pages de détail (porte, répétitions, couverture).
+7. **Les racines** (entrée « Les racines ») : la page des ensembles des صيغ (M-52), inchangée.
+8. **Le rangement** :
+   - « Décrire » : le matériau, les paires, les racines ;
+   - « Analyser » : tout le reste (typologie, vues, mots, seconde lecture, mot seul au milieu, sorte des mots, dégradé ;
+     parties communes, formules, أجزاء, squelettes, répétitions ; familles et leur chemin ; cases) ;
+   - « Contrôle » ; « Archives » (dont la page de la vue « à vérifier », remplacée par la marque).
+9. **Un pied commun** sur chaque page écrite par le calcul : le texte (Tanzil, empreinte), l'annotation (empreinte), la
+   forme, la version du code (« modifié » s'il n'est pas enregistré), la date.
+10. **Corrections sans décision** : les nombres écrits avec une espace fine (plus de virgule) ; les textes dépassés
+    (README, accueil, vue « à vérifier »).
+11. **Le calcul entier** : une seule commande (`python -m etude.tout`, ou `lancer.bat`).
+    - Elle refait tout, dans l'ordre : le calcul principal, puis les calculs faits à part depuis le 2026-12-01 (sorte,
+      répétition, seconde lecture, mot seul au milieu, squelettes, tableau, typologie, dégradé, couverture), puis la
+      revue.
+    - Elle refuse de partir sur un code non enregistré, et écrit `tables/calcul_entier.json` (étapes, durées, code,
+      date).
+    - Ne sont pas refaits : les pages d'archives et les résultats des anciennes validations (des comptes rendus datés).
+      M-83 et M-92 sont refaits, parce que leurs paires sont montrées en couleur.
+12. **Contrôles** : la revue M-93, refaite et complétée.
+    - Les mêmes paires dans la porte, la description et la typologie.
+    - Chaque mot de chaque paire a sa couleur, d'accord avec le comparateur (refait sur toutes les paires).
+    - Chaque paire est dans le registre sous ses deux textes ; chaque texte du Coran y a une première place, et une
+      seule.
+    - La marque A3 est sur 121 et 2 paires.
+    - Chaque page du calcul a son pied ; plus de nombre à virgule.
+    - Tous justes : alors une étiquette git `description-arretee`.
+13. Attendu, pour mémoire (aucun seuil) :
+    - couples orange : de 10 365 à 14 231 en segments, de 20 997 à 46 486 en versets ;
+    - côté A, des 26 001 mots seuls partagés en segments, 10 981 واو soulignées et 12 824 mots marqués « place non
+      unique » (104 412, 45 381 et 74 565 en versets).
