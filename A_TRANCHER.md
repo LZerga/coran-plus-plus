@@ -3,26 +3,24 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-14.
 
-## À trancher (0)
+## À trancher (1)
 
-Rien n'attend votre décision. La description est en cours d'arrêt (M-95) ; vous serez prévenu quand elle sera prête à
-relire.
+| N° | Question | Défaut appliqué en attendant |
+|---|---|---|
+| M-95 (1) | **La description est arrêtée : votre relecture.** Elle tient en trois entrées de « Décrire » : le matériau ; les paires (le registre complet, sourate par sourate : chaque texte à sa place, toutes ses paires en couleur, la واو soulignée, les marques « place non unique », « ordre inverse » ⇄ et « à vérifier (A3) », le vis-à-vis au survol) ; les racines. Ses contrôles : 41 justes sur 41 (page « Contrôles de la description »). Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
 
 ## Reste à faire, dans l'ordre
 
-**La description d'abord (M-91), protocole M-95** :
-1. En cours : les couleurs prises au seul comparateur, les marques (la واو seule, place non unique, ordre inverse, à vérifier (A3)), le vis-à-vis au survol ; le registre des paires par sourate ; la page du matériau ; le rangement en trois entrées ; un pied commun de traçabilité ; les nombres écrits avec une espace ; les textes dépassés.
-2. Le calcul entier depuis un code enregistré (une seule commande), la revue refaite et verte, une étiquette « description arrêtée ». Puis votre relecture de la description.
-
-**Ensuite, l'analyse et la synthèse** :
-3. Appliquer les décisions déjà prises pour l'analyse, au calcul entier : la règle (c) de la forme (M-87), les vues de M-59 (1) et « partage » d'un seul tenant (M-68 (1)), les familles sur la vue 1 (M-59 (2)), sans les paires « à vérifier (A3) » (M-94 (1)).
-4. Les cadres passés par les règles (remaniement 4).
-5. La forme « ouverture et mot décalé » (M-94 (2)), mesurée sur toutes les paires avec le squelette (M-66).
-6. Le volet des صيغ (M-86) : à chaque place de racine, quelle صيغة en face de quelle صيغة ; le pont avec votre étude des racines.
-7. La typologie comme analyse des familles (M-76 (1)) : les formes des paires d'une famille et leurs enchaînements (le hasard en marque seulement, M-85).
-8. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
+**L'analyse et la synthèse, après votre relecture (M-91)** :
+1. Appliquer les décisions déjà prises pour l'analyse, au calcul entier : la règle (c) de la forme (M-87), les vues de M-59 (1) et « partage » d'un seul tenant (M-68 (1)), les familles sur la vue 1 (M-59 (2)), sans les paires « à vérifier (A3) » (M-94 (1)).
+2. Les cadres passés par les règles (remaniement 4).
+3. La forme « ouverture et mot décalé » (M-94 (2)), mesurée sur toutes les paires avec le squelette (M-66).
+4. Le volet des صيغ (M-86) : à chaque place de racine, quelle صيغة en face de quelle صيغة ; le pont avec votre étude des racines.
+5. La typologie comme analyse des familles (M-76 (1)) : les formes des paires d'une famille et leurs enchaînements (le hasard en marque seulement, M-85).
+6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-95 fait (2026-12-14) : la description est arrêtée.** Le calcul entier en une commande (`python -m etude.tout`, `lancer.bat`), depuis le code enregistré `6a9ba55` (étiquette `description-arretee`), 38 minutes ; 41 contrôles justes sur 41. Trois entrées pour décrire : le matériau, les paires (le registre complet par sourate : 29 443 paires de segments et 40 063 de versets, chacune sous ses deux textes), les racines. Les couleurs au seul comparateur (14 231 couples de même base ou racine en orange en segments, au lieu de 10 365) ; la واو seule soulignée ; « place non unique » ; « ordre inverse » ramené aux mots de M-87 (876 paires de segments) ; « à vérifier (A3) » sur 121 et 2 paires ; le vis-à-vis au survol. Un pied de traçabilité sur chaque page ; les nombres écrits avec une espace. Correction : le texte Tanzil lu est la version 1.1 (et non 1.0.2).
 - **M-93 et M-94 tranchées (2026-12-14, M-95)** : la description en trois entrées (le matériau, les paires en registre complet, les racines) ; les couleurs prises au seul comparateur (tout couple de même base ou de même racine en orange) ; la واو seule soulignée et la marque « place non unique » ; la marque « à vérifier (A3) » reste et ces paires ne construisent pas les familles ; « l'ouverture et le mot décalé » ira dans l'analyse, et le vis-à-vis d'un mot s'éclairera au survol. Protocole de l'arrêt de la description : M-95.
 - **M-92 jugée (2026-12-14, M-94)** : A3 : 2 oui, 0 non, 18 incertains ; témoins 5 sur 5. Le jugement ne tranche pas ; les 120 paires A3 ont toutes la même forme (une ouverture de deux mots, puis un mot partagé décalé). Page des résultats faite, avec les paires en couleur.
 - **M-91 (2026-12-14)** : toute la typologie va dans l'analyse ; « à vérifier » devient une marque ; la description est arrêtée d'abord. **M-90 (2)** : l'étape « relire vos jugements par période » est remplacée par le jugement M-92.

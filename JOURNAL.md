@@ -3994,3 +3994,43 @@ Réponse de l'auteur : « ok pour M-93 et M-94, tu continues ».
     - couples orange : de 10 365 à 14 231 en segments, de 20 997 à 46 486 en versets ;
     - côté A, des 26 001 mots seuls partagés en segments, 10 981 واو soulignées et 12 824 mots marqués « place non
       unique » (104 412, 45 381 et 74 565 en versets).
+
+**Fait M-95 (2026-12-14) : la description est arrêtée.**
+- **Le calcul entier**, en une commande (`python -m etude.tout`), depuis le code enregistré `6a9ba55` : 14 étapes, 2 271 s (38 minutes) ;
+  journal des étapes dans `tables/calcul_entier.json`. Étiquette git `description-arretee` sur ce commit.
+- **La revue refaite** (page « Contrôles de la description », étage « Validations ») : 41 contrôles justes sur 41.
+  - Les mêmes paires dans la porte, la description et la typologie (29 443 ; 40 063), avec les mêmes numéros.
+  - Les couleurs refaites depuis le comparateur sur toutes les paires : identiques à la table ; 14 231 couples de même
+    base ou de même racine en orange sur 14 231 alignés en segments (46 486 sur 46 486 en versets ; avant : 10 365 et
+    20 997).
+  - Chaque paire se lit sous ses deux textes dans le registre (29 443 et 40 063). Chaque texte a une première place, et
+    une seule (9 567 ; 6 056). Chaque segment est à sa place (10 515 lignes, dont 948 renvois ; 6 236 versets, dont 180
+    renvois).
+  - La marque « à vérifier (A3) » sur 121 et 2 paires, exactement la vue « à vérifier » de la porte.
+  - Un pied de traçabilité sur chaque page du calcul ; aucun nombre à virgule ; aucun texte dépassé.
+- **Ce que montrent les couleurs**, côté A (segments ; versets) :
+  - mots seuls partagés : 26 001 (104 412), dont 10 981 واو soulignées (45 381) et 12 824 « place non unique »
+    (74 565) ;
+  - « ordre inverse » : 876 paires (3 458), 1 947 mots (8 151).
+- **Écart au protocole : l'ordre inverse.** Le point 3 du protocole disait « tout mot aligné dont le couple en croise un
+  autre ». Mesurée sur la table, cette définition marquait 8 949 paires de segments sur 29 443 (30 %, et 72 % des paires
+  de versets), pour deux raisons :
+  - un bloc entier était marqué dès qu'un mot seul le croisait ;
+  - la place d'un mot seul qui revient (la واو surtout) est un choix du comparateur.
+  Elle est ramenée aux mots de M-87 (« deux mots seuls en ordre inverse »), et aux seuls mots dont la place est unique
+  dans chaque texte. L'inversion est alors un fait du texte : 876 paires. Sans la condition de place unique : 5 230. Les
+  autres déplacements se voient au survol (le vis-à-vis).
+- **Corrections trouvées en route** :
+  - le texte Tanzil lu est la **version 1.1**, et non 1.0.2 : la revue M-93 avait repris un commentaire du code ; le pied
+    lit désormais la version dans le fichier lui-même ;
+  - la revue M-93 comptait 14 pages à nombres à virgule (ses données), et non 9 comme l'écrit son entrée ci-dessus ;
+  - dans les lignes du registre, la référence et le nombre de paires sont isolés du texte arabe (le navigateur les
+    inversait) ; de même pour les chiffres des cartes de l'accueil ;
+  - la revue M-93 est gardée telle quelle (`tables/audit_m93.json`, page « Revue de la description ») ; la nouvelle page
+    dit, problème par problème, ce qui est fait.
+- **Rangement** : « Décrire » (le matériau, les paires, les racines) ; « Analyser » (la typologie et ses pages, les
+  parties communes, les familles, les deux chemins) ; « Contrôle » ; « Archives » (dont la vue « à vérifier »).
+- Tests : `tests/test_m95.py` (14) ; suite complète sur le code `6a9ba55` : 216 tests justes.
+- **Reste, pour l'analyse** (M-91 : après votre relecture de la description) : la règle (c), les vues de M-59 (1),
+  « partage » d'un seul tenant, les familles sur la vue 1 sans les paires A3 ; puis la forme « ouverture et mot décalé »
+  (M-94 (2)).
