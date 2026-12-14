@@ -40,7 +40,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .nu{outline:1px dashed var(--ink2);outline-offset:1px}
 .inv::after{content:'⇄';font-size:11px;vertical-align:super;color:var(--ink2);margin-inline-start:2px}
 .hl{box-shadow:0 0 0 2px var(--ink);border-radius:3px}
-.pied{margin-top:36px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--ink2);line-height:1.5}
+.trace{margin-top:36px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--ink2);line-height:1.5}
 .ref{border-bottom:1px dotted var(--s1);cursor:pointer;white-space:nowrap}
 #verset{display:none;position:fixed;left:16px;right:16px;bottom:16px;max-width:900px;margin:0 auto;z-index:20;
 background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.18);padding:10px 14px}

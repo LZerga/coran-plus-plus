@@ -56,6 +56,6 @@ def pied() -> str:
     from html import escape as E
     s = sources()
     t, a = s.get("texte", {}), s.get("annotation", {})
-    return (f"<footer class='pied'>Texte : {E(t.get('nom', ''))}, empreinte {E(t.get('empreinte', '')[:12])}… · "
+    return (f"<footer class='trace'>Texte : {E(t.get('nom', ''))}, empreinte {E(t.get('empreinte', '')[:12])}… · "
             f"annotation : {E(a.get('nom', ''))}, empreinte {E(a.get('empreinte', '')[:12])}… · {E(FORME)} · "
             f"code {E(code())} · page écrite le {datetime.date.today().isoformat()}.</footer>")

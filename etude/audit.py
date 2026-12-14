@@ -304,7 +304,7 @@ def pages_et_textes() -> dict:
             continue
         h = f.read_text(encoding="utf-8")
         tailles[nom] = round(f.stat().st_size / 1e6, 2)
-        if "class='pied'" not in h:
+        if "class='trace'" not in h:
             sans_pied.append(nom)
         t = re.sub(r"<script.*?</script>|<style.*?</style>|<code>.*?</code>|<[^>]+>", " ", h, flags=re.S)
         n = len(re.findall(r"(?<![\d:.,])[1-9]\d{0,2},\d{3}(?!\d)", t))

@@ -67,7 +67,7 @@ def test_milliers_espace_fine():
 def test_pied_de_page():
     from etude import trace
     h = pages.page("t", "<p>c</p>")
-    assert "class='pied'" in h and "version 1.1" in h and trace.code() in h
+    assert "class='trace'" in h and "version 1.1" in h and trace.code() in h
 
 
 def _rec():
