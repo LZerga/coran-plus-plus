@@ -3635,3 +3635,45 @@ sans racine (quels risques) ? » ; « pour tes seuils de hasard, je ne veux pas 
   trous lisibles, de 2 431 à 3 093 en segments et de 8 774 à 12 819 en versets (+46 %). Proposition (d) : la forme reste
   lue sans les mots seuls au milieu, mais chaque mot seul partagé est gardé dans la description de la paire (« mot seul
   partagé », colonne et fiche) : il reste visible comme متشابه sans déformer la forme.
+
+### M-86 — Vos décisions : les 40 paires, la proposition (d), description et analyse (2026-12-14)
+- **Les 40 paires de M-83, jugées** (`tables/validation_m83_reponses.csv`, croisées avec la clé) : la lecture par racine
+  est choisie **38 fois sur 40** (32 sur 33 quand la forme ne change pas, 6 sur 7 quand elle change) ; la première
+  lecture, 2 fois : n° 2 (4:40 / 33:29 ; `[كون]` تَك / كُنتُنّ et `[حسن]` حَسَنَة / لِلْمُحْسِنَٰت ; la forme passe de
+  cadre à chaîne) et n° 35 (30:6 / 52:47 ; `[كثر]` أَكْثَر / أَكْثَرهم). « Pareil » n'est jamais choisi. Limite : les
+  crochets désignent la lecture par racine, le jugement n'est donc pas aveugle sur ce point ; il dit que vous voyez ces
+  places comme communes. Vos commentaires : n° 17 (كُتِب / ٱلْكِتَٰب : « deux mots éloignés dans l'ensemble de كتب,
+  peut-être une différence de nom ou verbe ») ; n° 36 (« l'ordre des mots ici est très différent », forme croisée en
+  seconde lecture) ; n° 39 (ٱنظُرُوا / فَٱنظُرُوا : « grande ressemblance, différences dans la racine minimes »).
+  Constat : « nom ou verbe » est une catégorie de grammaire, admise dans l'analyse seulement (« Commence », règle 4).
+- **M-85, votre orientation** : la lecture par racine et le travail sur les صيغ vont dans l'analyse, « peut-être comme
+  volet indépendant ».
+- **M-84 (5) : la proposition (d) est retenue** : la forme se lit sans mot seul au milieu (règle de structure (c)), et
+  chaque mot seul partagé est gardé dans la description de la paire. Protocole de mesure : M-87.
+- **Description et analyse (votre angle)** : « tout apparaît dans la description, et la forme sera investie dans
+  l'analyse ». Lecture proposée, à confirmer :
+  - **description d'une paire** = tout ce qui est commun, sans rien choisir : les mots identiques à leur place (même
+    seuls, même au milieu), les places de racine d'un même trou (M-83), les mots de même base (pronom) ;
+  - **analyse** = les lectures qui choisissent : la forme (règle (c)), les parties communes et les familles qui en
+    découlent, le volet des صيغ (qui lit les places de racine : quelle صيغة en face de quelle صيغة) ;
+  - conséquences : M-73 rangeait la typologie (la forme) dans la description, elle passe dans l'analyse ; la seconde
+    lecture de M-83 ne fait pas une seconde forme : ses places de racine sont décrites, et le volet des صيغ les lit ; la
+    forme reste faite des mots identiques. À trancher (A_TRANCHER).
+
+### M-87 — Protocole de (d) : la forme sans mot seul au milieu ; le mot seul partagé gardé dans la description (2026-12-14, fixé avant le calcul)
+1. Paires : celles de `tables/typologie_{souple,aya}.csv`. Chaque paire est recalculée ; si la première lecture diffère
+   de la table, on s'arrête.
+2. **Description** : chaque bloc d'un seul mot identique (code 0) de l'alignement est noté « mot seul partagé », avec sa
+   place : bord (il ouvre les deux textes, ou les ferme) ou milieu. Rien n'est retiré de la description.
+3. **Forme, règle (c)** : un bloc d'un seul mot identique ne compte que s'il tient un bord ; au milieu, il ne compte
+   pas, quel que soit le mot (ni seuil de fréquence, ni annotation). Les blocs de deux mots ou plus sont inchangés.
+4. Mesures, à côté des règles (a) (actuelle, mots surveillés) et (b) (sans racine, M-84) : formes qui changent et
+   transitions ; parties communes (toutes, et de 3 textes ou plus) ; paires croisées ; paires sans partie commune
+   (celles dont il ne reste rien) ; les mots seuls du milieu que (c) retire et que (a) gardait.
+5. Exemples : 30 paires dont la forme change, tirées à pas régulier dans l'ordre des références.
+6. Graphiques : parties communes et paires croisées selon les trois règles, par découpage ; mots seuls partagés les plus
+   fréquents, au bord et au milieu.
+7. Pas de hasard : ce sont des comptes de description ; aucun résultat n'est présenté comme significatif, aucun choix
+   n'en dépend (M-85).
+8. Rien n'est appliqué : les tables restent inchangées ; la règle (c) entre dans le recalcul entier, après votre
+   lecture des mesures.
