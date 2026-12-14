@@ -206,9 +206,9 @@ def registre(d: str, desc: list[dict], n_textes: int, n_segments: int) -> tuple[
         for k, ps in D["p"].items():
             for x in ps:
                 vus[x[5]] += 1
-        for k in re.findall(r"class='e(?: e0)?' id='t(\d+)'", h):
+        for k in re.findall(r"class='e0?' id='t(\d+)'", h):          # M-96 : « e » (avec paires) ou « e0 » (sans)
             places[int(k)] += 1
-        renvois += h.count("class='e er'")
+        renvois += h.count("class='er'")
     ids = [x["id"] for x in desc]
     mal = [i for i in ids if vus[i] != 2] + [i for i in vus if i not in set(ids)]
     out.append(controle("chaque paire sous ses deux textes", "dans le registre, chaque paire de la porte se lit sous ses deux "
@@ -297,7 +297,7 @@ def pages_du_calcul() -> list[str]:
     return list(dict.fromkeys(noms))
 
 
-HISTOIRE = {"etat.html", "archives.html", "vue_a_verifier_souple.html", "vue_a_verifier_aya.html"}
+HISTOIRE = {"etat.html", "archives.html", "chiffres.html", "vue_a_verifier_souple.html", "vue_a_verifier_aya.html"}
 # pages qui gardent l'histoire des décisions (le registre, les archives, la vue rangée) : elles peuvent nommer le hasard
 
 

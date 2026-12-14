@@ -209,6 +209,26 @@ def milliers(h: str) -> str:
     return "".join(out)
 
 
+_ARABE = "\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF"
+_SUITE_ARABE = re.compile(f"[{_ARABE}]+(?:[ \u00a0]+[{_ARABE}]+)*")
+_LATIN = re.compile(r"[A-Za-zÀ-ÿ0-9]")
+_A_SAUTER = re.compile(r"(<script.*?</script>|<style.*?</style>|<code>.*?</code>|<svg.*?</svg>|<select.*?</select>|"
+                       r"<textarea.*?</textarea>|<bdi\b.*?</bdi>|<[^>]+>)", re.S)
+
+
+def isoler(h: str) -> str:
+    """M-96 : dans un texte où le français et l'arabe se mêlent, chaque suite de mots arabes est isolée (`<bdi>`) ; les
+    nombres et la ponctuation qui la touchent restent alors à leur place. Les textes tout arabes, les scripts, les
+    styles, le code cité, les graphiques et les balises ne sont pas touchés."""
+    out = []
+    for k, x in enumerate(_A_SAUTER.split(h)):
+        if k % 2 or not _LATIN.search(x) or not _SUITE_ARABE.search(x):
+            out.append(x)
+        else:
+            out.append(_SUITE_ARABE.sub(lambda m: f"<bdi>{m.group(0)}</bdi>", x))
+    return "".join(out)
+
+
 def nb(x) -> str:
     """Un nombre entier, les milliers séparés par une espace fine."""
     return f"{x:,}".replace(",", FINE) if isinstance(x, (int, float)) else "—"
@@ -218,7 +238,7 @@ def page(titre: str, corps: str) -> str:
     from .trace import pied
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
-            f"<style>{CSS}</style></head><body>{NAV}{milliers(corps)}{pied()}{SCRIPTS}</body></html>")
+            f"<style>{CSS}</style></head><body>{NAV}{milliers(isoler(corps))}{pied()}{SCRIPTS}</body></html>")
 
 
 def barres(cats: list[str], series: list[tuple[str, list[float], str]], titre: str,

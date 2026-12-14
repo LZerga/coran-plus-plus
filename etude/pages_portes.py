@@ -16,10 +16,12 @@ def graphiques(portes: PO.Portes, params: dict) -> str:
     """Les paires de la porte, par porte et par longueur du plus court texte ; et par part de mots identiques (M-96 :
     sans le hasard)."""
     c = PO._comptes(portes.fiches, params)
-    series = [(nom, [c[("porte", porte, t)] for t in range(len(PO.TRANCHES))], coul)
-              for porte, nom, coul in (("1", "porte 1 seulement", "var(--s1)"), ("2", "porte 2 seulement", "var(--s3)"),
-                                       ("1+2", "portes 1 et 2", "var(--s4)"), ("3", "porte 3 seulement", "var(--s2)"))]
-    out = [barres(PO.NOMS_TRANCHES, series, "Les paires, par porte et selon la longueur du plus court texte (mots)")]
+    portes4 = (("1", "porte 1 seulement", "var(--s1)"), ("2", "porte 2 seulement", "var(--s3)"),
+               ("1+2", "portes 1 et 2", "var(--s4)"), ("3", "porte 3 seulement", "var(--s2)"))
+    ts = [t for t in range(len(PO.TRANCHES)) if any(c[("porte", p, t)] for p, _, _ in portes4)]   # sans tranche vide
+    series = [(nom, [c[("porte", p, t)] for t in ts], coul) for p, nom, coul in portes4]
+    out = [barres([PO.NOMS_TRANCHES[t] for t in ts], series,
+                  "Les paires, par porte et selon la longueur du plus court texte (mots)")]
     out.append(barres(["< 25 %", "25–50 %", "50–75 %", "≥ 75 %"],
                       [("paires", [c[("degre", k)] for k in range(4)], "var(--s1)")],
                       "Les paires, selon la part des mots identiques du plus long texte"))
@@ -50,10 +52,10 @@ moins {pp['porte2_court_min']} mots, dont au moins {pp['porte2_identiques_min']}
 pour une zone), le reste identique, au moins {100 * v['variation_degre_min']:.0f} % de mots identiques</td>
 <td class='n'>{nb(n['3'])}</td></tr>
 <tr><td><b>bases</b></td><td>l'échelle (M-46) : les mots alignés identiques ou de même base (une lettre ou un pronom :
-<span class='ar-i'>غَفُور</span> / <span class='ar-i'>غَفُورا</span>) font la moitié du plus long texte</td>
+<span class='ar-i'>غَفُور / غَفُورا</span>) font la moitié du plus long texte</td>
 <td class='n'>{nb(n['bases'])}</td></tr>
 <tr><td><b>racines</b></td><td>la même chose en comptant aussi les mots de même racine, autre صيغة
-(<span class='ar-i'>يُجْزَوْن</span> / <span class='ar-i'>تُجْزَوْن</span>)</td><td class='n'>{nb(n['racines'])}</td></tr>
+(<span class='ar-i'>يُجْزَوْن / تُجْزَوْن</span>)</td><td class='n'>{nb(n['racines'])}</td></tr>
 <tr><td><b>courte</b></td><td>deux textes de 2 ou 3 mots, une seule zone, au moins 2 mots identiques dont un mot non
 surveillé (M-03 assouplie)</td><td class='n'>{nb(n['courte'])}</td></tr>
 <tr><td></td><td><b>toutes les paires</b></td><td class='n'><b>{nb(len(fs))}</b></td></tr>

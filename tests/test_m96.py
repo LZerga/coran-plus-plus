@@ -63,3 +63,18 @@ def test_legende_et_navigation():
     assert "Surgénération" not in noms and "Essai M-96" in noms
     assert not any("hasard" in d for e in plan.ETAGES for _, _, d, _ in e["pages"])
     assert not any("hasard" in t for _, _, t in plan.NIVEAUX)
+
+
+def test_arabe_isole_dans_le_francais():
+    """Un mot arabe pris dans une phrase en français est isolé : les nombres voisins restent à leur place ; l'arabe seul,
+    les graphiques et les scripts ne sont pas touchés."""
+    from etude import pages
+    h = pages.isoler("<p>même صيغة <b>34 %</b></p><span class='ar'>و ٱللَّه</span><svg><text>أله</text></svg>")
+    assert "même <bdi>صيغة</bdi> <b>34 %</b>" in h and "<span class='ar'>و ٱللَّه</span>" in h and "<text>أله</text>" in h
+
+
+def test_revue_lit_le_registre():
+    """La revue reconnaît les lignes du registre (avec paires, sans paire, renvoi)."""
+    import re
+    h = "<details class='e' id='t1'></details><div class='e0' id='t2'></div><div class='er'></div>"
+    assert re.findall(r"class='e0?' id='t(\d+)'", h) == ["1", "2"] and h.count("class='er'") == 1
