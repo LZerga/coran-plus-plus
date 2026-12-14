@@ -184,13 +184,13 @@ def refaire_nav(dossier) -> int:
 
 
 _MILLIERS = re.compile(r"(?<![\d.,:])([1-9]\d{0,2})((?:,\d{3})+)(?![\d,])")
-_BALISES = re.compile(r"(<script.*?</script>|<style.*?</style>|<[^>]+>)", re.S)
+_BALISES = re.compile(r"(<script.*?</script>|<style.*?</style>|<code>.*?</code>|<[^>]+>)", re.S)
 FINE = "\u202f"     # espace fine insécable
 
 
 def milliers(h: str) -> str:
     """M-93 (correction sans décision) : un nombre écrit avec des virgules de milliers (12,824) s'écrit avec une espace
-    fine (12 824), dans le texte seulement (pas dans les scripts, les styles, ni les balises)."""
+    fine (12 824), dans le texte seulement (pas dans les scripts, les styles, le code cité, ni les balises)."""
     out = []
     for k, x in enumerate(_BALISES.split(h)):
         out.append(x if k % 2 else _MILLIERS.sub(lambda m: m.group(1) + m.group(2).replace(",", FINE), x))

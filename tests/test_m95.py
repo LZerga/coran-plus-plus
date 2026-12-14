@@ -107,3 +107,15 @@ def test_calcul_entier_dans_l_ordre():
     assert noms[0] == "etude" and noms.index("etude.sortes") < noms.index("etude.pages_typologie")
     assert noms.index("etude.repetition") < noms.index("etude.pages_typologie") < noms.index("etude.audit")
     assert noms.index("etude.audit") < noms.index("etude.pages_audit")
+
+
+def test_code_cite_garde_sa_virgule_et_arabe_isole():
+    assert pages.milliers("<p>« <code>9,290</code> » et 9,290</p>") == "<p>« <code>9,290</code> » et 9 290</p>"
+    assert plan._iso("1 651 racines, 7 685 صيغ ; 430") == "1 651 racines, 7 685 <bdi>صيغ</bdi> ; 430"
+
+
+def test_les_pages_de_la_revue_ne_se_controlent_pas_elles_memes():
+    from etude import audit as AU
+    noms = AU.pages_du_calcul()
+    assert "controle_description.html" not in noms and "evaluation_description.html" not in noms
+    assert "materiau.html" in noms and "registre_souple.html" in noms

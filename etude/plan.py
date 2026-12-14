@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 
 E = html.escape
 
@@ -200,6 +201,14 @@ def chiffres_etages(j: dict) -> dict[str, str]:
     }
 
 
+_ARABE = re.compile(r"([\u0600-\u06FF]+(?:[ \u060C]+[\u0600-\u06FF]+)*)")
+
+
+def _iso(s: str) -> str:
+    """Le texte échappé, chaque suite arabe isolée (<bdi>) : les chiffres voisins gardent leur ordre."""
+    return _ARABE.sub(r"<bdi>\1</bdi>", E(s))
+
+
 def page_carte(j: dict) -> str:
     from .pages import page
     ch = chiffres_etages(j)
@@ -208,11 +217,11 @@ def page_carte(j: dict) -> str:
         cartes = []
         for e in (e for e in ETAGES if e["niveau"] == niv):
             i += 1
-            liens = "".join(f"<li><a href='{f}'><b>{E(n)}</b></a> — {E(d)}"
+            liens = "".join(f"<li><a href='{f}'><b>{_iso(n)}</b></a> — {_iso(d)}"
                             + (f" <span class='small'>(<a href='{f.replace('_souple.html', '_aya.html')}'>en versets</a>)</span>" if v else "")
                             + "</li>" for f, n, d, v in e["pages"])
-            cartes.append(f"<section class='carte'><h2><span class='num'>{i}</span> {E(e['nom'])}</h2><p>{E(e['phrase'])}</p>"
-                          f"<p class='ch'>{E(ch.get(e['id'], ''))}</p><ul>{liens}</ul></section>")
+            cartes.append(f"<section class='carte'><h2><span class='num'>{i}</span> {_iso(e['nom'])}</h2><p>{_iso(e['phrase'])}</p>"
+                          f"<p class='ch'>{_iso(ch.get(e['id'], ''))}</p><ul>{liens}</ul></section>")
         blocs.append(f"<section class='niveau n-{niv}'><h2 class='tn'>{E(titre)}</h2><p>{E(phrase)}</p>"
                      f"<div class='cartes'>{''.join(cartes)}</div></section>")
     corps = f"""

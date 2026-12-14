@@ -275,10 +275,12 @@ PERIMES = {   # textes dépassés par une décision (M-93) : (fichier, motif, ce
 
 def pages_du_calcul() -> list[str]:
     """Les pages que le calcul entier écrit (M-95) : la navigation (sauf les résultats des anciennes validations), le
-    registre, l'accueil, l'état, les archives, le matériau. Les pages d'essai rangées ne sont pas refaites."""
+    registre, l'accueil, l'état, les archives, le matériau. Les pages d'essai rangées ne sont pas refaites. Les deux pages
+    de la revue sont écrites depuis ces contrôles, après eux : elles ne se contrôlent pas elles-mêmes."""
     from . import plan
     anciennes = {"validation_resultats.html", "validation_m47_resultats.html", "validation_m48_resultats.html",
-                 "validation_m50_resultats.html", "validation_m63_resultats.html", "validation_m67_resultats.html"}
+                 "validation_m50_resultats.html", "validation_m63_resultats.html", "validation_m67_resultats.html",
+                 "controle_description.html", "evaluation_description.html"}
     noms = ["index.html", "etat.html", "archives.html", "materiau.html", "chiffres.html", "vue_a_verifier_souple.html",
             "vue_a_verifier_aya.html", "registre_souple.html", "registre_aya.html"]
     for e in plan.ETAGES:
@@ -304,7 +306,7 @@ def pages_et_textes() -> dict:
         tailles[nom] = round(f.stat().st_size / 1e6, 2)
         if "class='pied'" not in h:
             sans_pied.append(nom)
-        t = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", h, flags=re.S)
+        t = re.sub(r"<script.*?</script>|<style.*?</style>|<code>.*?</code>|<[^>]+>", " ", h, flags=re.S)
         n = len(re.findall(r"(?<![\d:.,])[1-9]\d{0,2},\d{3}(?!\d)", t))
         if n:
             virgules[nom] = n

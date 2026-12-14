@@ -172,7 +172,7 @@ def page_evaluation(a: dict) -> str:
     probs = "".join(
         f"<tr><td class='n'>{n}</td><td class='{ {'grave': 'grave', 'moyen': 'moyen', 'léger': 'leger'}[g]}'>{E(g)}</td>"
         f"<td><b>{E(t)}</b><br>{E(c.format(**mesures))}</td><td>{E(pr)}</td><td><span class='dec'>{E(dc)}</span></td></tr>"
-        for n, g, t, c, pr, dc in PROBLEMES)
+        for n, g, t, c, pr, dc in PROBLEMES).replace("« 9,290 »", "« <code>9,290</code> »")   # l'exemple garde sa virgule
     ds = ("souple", "aya")
     g1 = barres([NOMS[d] for d in ds],
                 [("montrées dans une page", [sum(a[d]["montrees"].values()) for d in ds], "var(--s1)"),
