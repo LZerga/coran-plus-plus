@@ -125,36 +125,6 @@ def recenser(units: pd.DataFrame, decoupage: str, params: dict) -> Recensement:
     return out
 
 
-def hasard(r: Recensement, params: dict) -> dict:
-    """Paires de variation minimale par niveau dans un texte aux mots mélangés entre segments,
-    longueurs gardées (M-03). Rend, par niveau : moyenne, minimum et maximum des tirages ;
-    sous "inclusion", la même chose pour les seules paires admises par inclusion (M-07)."""
-    h = params["hasard"]
-    rng = random.Random(h["graine"])
-    seuils = params["niveaux"]
-    types = [t.seg for t in r.textes]
-    pool = [e for t in types for e in t.els]
-    counts: dict[str, list[int]] = {n: [] for n in "ABC"}
-    incl: dict[str, list[int]] = {n: [] for n in "AB"}
-    for _ in range(h["tirages"]):
-        rng.shuffle(pool)
-        pos, mel = 0, []
-        for t in types:
-            mel.append(V.Seg(t.sid, t.label, pool[pos:pos + len(t.els)], t.aya_end))
-            pos += len(t.els)
-        trouve = [(niveau(min(len(mel[v.a].els), len(mel[v.b].els)), seuils), adm) for v, adm in chercher(mel, params)]
-        c = collections.Counter(n for n, _ in trouve)
-        ci = collections.Counter(n for n, adm in trouve if adm == "inclusion")
-        for n in counts:
-            counts[n].append(c[n])
-        for n in incl:
-            incl[n].append(ci[n])
-    stat = lambda v: {"moyenne": sum(v) / len(v), "min": min(v), "max": max(v)}  # noqa: E731
-    out = {n: stat(v) for n, v in counts.items()}
-    out["inclusion"] = {n: stat(v) for n, v in incl.items()}
-    return out
-
-
 def _paires_de_versets(r: Recensement, paires: list[Paire]) -> set[frozenset]:
     out = set()
     for p in paires:

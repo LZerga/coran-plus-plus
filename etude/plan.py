@@ -15,7 +15,7 @@ NIVEAUX = [   # M-73, M-91, M-93 (1) : décrire d'abord, analyser ensuite ; le c
      "qui est commun, ce qui diffère, où ; sans classe ni seuil (M-91, M-93)."),
     ("analyse", "Niveau 2 · Analyser",
      "Ce qui range ou regroupe les paires (la typologie, les vues, les parties communes, les familles) pour en tirer des "
-     "régularités ; le hasard en marque seulement (M-85). Deux chemins : celui des familles, celui des parties communes."),
+     "régularités, par la seule logique interne du texte (M-96). Deux chemins : celui des familles, celui des parties communes."),
     ("controle", "Contrôle", "Vos jugements à l'aveugle, et la revue de la description."),
     ("archives", "Archives", "Les premiers essais et les pages remplacées."),
 ]
@@ -25,13 +25,14 @@ ETAGES = [
      "phrase": "Ce que l'on décrit : le texte et son annotation, la forme des mots, les découpages, les textes et leurs répétitions, la porte qui trouve les paires, la couverture.",
      "pages": [
          ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
-         ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit (en marque)", True),
+         ("portes_souple.html", "Porte", "comment les paires sont trouvées : les portes, leurs paires", True),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
     {"id": "paires", "niveau": "description", "nom": "Les paires",
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
-         ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True)]},
+         ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
+         ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False)]},
     {"id": "racines", "niveau": "description", "nom": "Les racines",
      "phrase": "Chaque racine et l'ensemble de ses صيغ dans le Coran (M-52).",
      "pages": [
@@ -66,8 +67,7 @@ ETAGES = [
          ("regles_souple.html", "Règles", "points de choix, liberté, liens, en pourcentages sur tout le Coran", True),
          ("catalogue_souple.html", "Catalogue", "une fiche par cadre : changements liés, indépendants, invariants", True),
          ("classes_souple.html", "Classes", "les mots qui se remplacent les uns les autres", True),
-         ("cadres_courts_souple.html", "Cadres courts", "cadres des textes de 2 ou 3 mots, et leurs règles", True),
-         ("surgeneration_souple.html", "Surgénération", "les règles apprises sur une moitié devinent-elles l'autre ?", True)]},
+         ("cadres_courts_souple.html", "Cadres courts", "cadres des textes de 2 ou 3 mots, et leurs règles", True)]},
     {"id": "cases", "niveau": "analyse", "nom": "Chemin des parties communes",
      "phrase": "La partie commune → ses cases → les ensembles des صيغ où chaque case puise.",
      "pages": [
@@ -104,7 +104,8 @@ RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et 
     ("typologie_exemples.html", "M-55", "la typologie en exemples", "la page unique de la typologie (M-74)"),
     ("fiches_essai.html", "M-78, M-80", "l'essai des fiches en tableaux colorés (six exemples)", "toutes les fiches des parties communes (M-81)"),
     ("vue_a_verifier_souple.html", "M-50, M-91", "la vue « à vérifier » (paires de la seule porte 3 hors des sous-types passés dans « variation »)", "la marque « à vérifier (A3) » du registre (M-95)"),
-    ("variables_souple.html", "M-71, M-79", "l'essai de la répétition : contrôles au hasard des textes, lecture texte par texte et par paire, vos jugements par relation", "la quatrième question de la typologie (M-89)"),
+    ("variables_souple.html", "M-71, M-79", "l'essai de la répétition à trois variantes, lu texte par texte et par paire, vos jugements par relation", "la quatrième question de la typologie (M-89)"),
+    ("surgeneration_souple.html", "M-29, M-96", "la surgénération : les règles apprises sur une moitié devinent-elles l'autre, comparées au hasard", "rien : rangée avec le hasard (M-96)"),
 ]
 
 ARCHIVES = [   # pages datées des premiers essais
@@ -127,14 +128,15 @@ def _carte() -> dict:
 
 
 NAV_CSS = """<style>
-.nav{font-size:14px;border-bottom:1px solid var(--line,#ddd);padding-bottom:6px;margin-bottom:12px}
-.nav .et{display:flex;flex-wrap:wrap;gap:4px 6px;margin-bottom:5px}
-.nav .et a{padding:3px 9px;border-radius:12px;text-decoration:none;border:1px solid var(--line,#ddd);color:var(--ink,#111)}
-.nav .et a.on{background:var(--s1,#2a78d6);border-color:var(--s1,#2a78d6);color:#fff}
-.nav .sous{display:none;flex-wrap:wrap;gap:2px 14px}.nav .sous.on{display:flex}
-.nav .sous a{text-decoration:none}.nav .sous a.on{font-weight:600;text-decoration:underline}
-.nav .fil{font-size:12px;color:var(--ink2,#555);margin-top:4px}
-.nav .niv{font-size:11px;color:var(--ink2,#555);align-self:center;margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
+.nav{font-size:13.5px;border-bottom:1px solid var(--line,#ddd);padding:2px 0 8px;margin-bottom:14px}
+.nav .et{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px;margin-bottom:4px}
+.nav .et a{padding:3px 7px;text-decoration:none;color:var(--ink2,#555);border-bottom:2px solid transparent;margin:0}
+.nav .et a:hover{color:var(--ink,#111)}
+.nav .et a.on{color:var(--ink,#111);font-weight:600;border-bottom-color:var(--s1,#2a78d6)}
+.nav .sous{display:none;flex-wrap:wrap;gap:2px 16px;padding:2px 7px}.nav .sous.on{display:flex}
+.nav .sous a{text-decoration:none;margin:0;font-size:13px}.nav .sous a.on{font-weight:600;color:var(--ink,#111)}
+.nav .fil{font-size:12px;color:var(--grey,#999);margin-top:3px;padding:0 7px}
+.nav .niv{font-size:10.5px;color:var(--grey,#999);margin-left:12px;padding-left:12px;border-left:1px solid var(--line,#ddd);text-transform:uppercase;letter-spacing:.06em}
 </style>"""
 
 NAV_JS = """<script>(function(){

@@ -11,14 +11,14 @@ from .recensement import Recensement
 
 CSS2 = """
 .mx{border-collapse:collapse;direction:rtl;margin:6px 0}
-.mx td,.mx th{border:1px solid var(--line);padding:2px 6px;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:17px;white-space:nowrap}
+.mx td,.mx th{border:1px solid var(--line);padding:2px 6px;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:17px;white-space:nowrap}
 .mx th{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:11px;color:var(--ink2)}
 .mx td.lab{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:11px;color:var(--ink2);direction:ltr;text-align:left}
 .k-fixe,.k-quasi-fixe{background:var(--soft)}.k-alternance{background:var(--hl)}
 .k-facultatif{color:var(--s1)}.k-libre{color:var(--s2)}.vide{color:var(--grey);font-size:12px}
 .centre td{font-weight:600}
 details.nx{border-top:1px solid var(--line);padding:6px 0}details.nx summary{cursor:pointer}
-.gab{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:18px}
+.gab{direction:rtl;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:18px}
 .bar{display:inline-block;height:12px;vertical-align:middle;border-radius:2px}
 """
 
@@ -110,7 +110,7 @@ def page_cadres(r: Recensement, e: G.Etage2) -> str:
         nx = " ".join(f"<a href='{lien}#{E(i)}'>{E(i)}</a>" for i in c.noyaux)
         rows.append(f"<tr><td class='ar'>{E(str(c.cadre))}{det}</td><td class='n'>{len(c.textes)}</td><td class='n'>{occ}</td>"
                     f"<td class='n'>{G.sourates(r, c.textes)}</td><td>{bar} <span class='small'>{dans} + {len(c.hors_paires)}</span></td>"
-                    f"<td class='n'>{c.hasard['moyenne']:.1f} <span class='small'>(max {c.hasard['max']})</span></td><td class='small'>{nx}</td></tr>")
+                    f"<td class='small'>{nx}</td></tr>")
     courts = "".join(f"<tr><td class='ar'>{E(str(c))}</td><td class='small'>{' '.join(f'<a href={lien}#{E(i)}>{E(i)}</a>' for i in ns)}</td></tr>"
                      for c, ns in sorted(e.cadres_courts, key=lambda x: str(x[0])))
     corps = f"""<style>{CSS2}</style>
@@ -120,11 +120,9 @@ def page_cadres(r: Recensement, e: G.Etage2) -> str:
 Coran : on retrouve ainsi des textes que les paires n'avaient pas reliés à cette famille (trop d'opérations,
 ou trop peu de cases communes). Barres : <span class='bar' style='width:12px;background:var(--s1)'></span> textes du
 noyau, <span class='bar' style='width:12px;background:var(--s3)'></span> textes trouvés en plus par le
-cadre. Hasard : textes porteurs du cadre quand les mots sont mélangés entre segments (longueurs gardées,
-même graine que le lot 1). Ce contrôle montre seulement que le cadre est une vraie suite de mots et non
-une rencontre de mots fréquents ; il ne dit rien encore des règles (lot 3).</p>
+cadre.</p>
 <div class='wrap'><table><tr><th>cadre</th><th>textes</th><th>occurrences</th><th>sourates</th>
-<th>noyau + en plus</th><th>hasard</th><th>noyaux</th></tr>{''.join(rows)}</table></div>
+<th>noyau + en plus</th><th>noyaux</th></tr>{''.join(rows)}</table></div>
 <h2>Cadres de moins de 3 cases (renvoyés au lot 4)</h2>
 <div class='wrap'><table><tr><th>cadre</th><th>noyaux</th></tr>{courts}</table></div>"""
     return page(f"Cadres — {NOMS[r.decoupage]}", corps)
@@ -156,8 +154,8 @@ def section_accueil(res2: dict, e: dict, rec: dict) -> str:
         f"<tr><td class='ar'>{E(str(c.cadre))}</td><td>"
         f"<span class='bar' style='width:{260 * (len(c.textes) - len(c.hors_paires)) / vmax:.0f}px;background:var(--s1)'></span>"
         f"<span class='bar' style='width:{260 * len(c.hors_paires) / vmax:.0f}px;background:var(--s3)'></span> "
-        f"<span class='small'>{len(c.textes) - len(c.hors_paires)} + {len(c.hors_paires)} · {G.sourates(r, c.textes)} sourates · "
-        f"hasard {c.hasard['moyenne']:.1f}</span></td></tr>" for c in top)
+        f"<span class='small'>{len(c.textes) - len(c.hors_paires)} + {len(c.hors_paires)} · {G.sourates(r, c.textes)} sourates"
+        f"</span></td></tr>" for c in top)
     return f"""<style>{CSS2}</style>
 <h2>Lot 2 bis : familles, matrices, cadres</h2>
 <p>Les paires de la vue « variation » relient {s['textes_groupes']:,} textes en <b>{s['groupes']} familles</b> (segments). La plupart

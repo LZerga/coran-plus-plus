@@ -22,8 +22,8 @@ Celles de `../CLAUDE.md`, en particulier :
    est d'abord validée par l'auteur ;
 5. pas d'interprétation : le programme décrit, il ne dit jamais ce qu'un mot signifie ;
 6. toute sortie est traçable (sourate:verset:mot, découpage, version du code) ;
-7. tout résultat statistique est comparé à un contrôle aléatoire, interne au Coran (on ne sort
-   pas du Coran) ;
+7. aucun résultat n'est présenté comme significatif : on décrit et on compte, par la seule logique interne du
+   Coran ; aucune comparaison au hasard (M-96, décision de l'auteur) ; on ne sort pas du Coran ;
 8. documentation et messages en français, code en anglais ou en français, termes arabes en
    graphie arabe.
 

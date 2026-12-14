@@ -117,13 +117,6 @@ def test_fiches_completes_et_rien_rejete(souple, portes):
     assert all(f.porte == "3" for f in PO.vue(portes.fiches, "a_verifier", PARAMS))
 
 
-def test_hasard_reproductible(souple, portes):
-    p = dict(PARAMS, hasard={"graine": 1, "tirages": 1})
-    assert PO.hasard(souple, portes, p) == PO.hasard(souple, portes, p)
-
-
-# ---------------------------------------------------------------- M-46 : l'échelle des portes, M-03 assouplie, la composition
-
 def test_composition_jouet():
     from etude.pairs import El
     mk = lambda f, b, r: El(form=f, base=b, root=r, kind="root", has_pron=False, has_prefix=False, ref="1:1:1")  # noqa: E731

@@ -316,7 +316,7 @@ def _esc(s: str) -> str:
     return html.escape(s)
 
 
-_STYLE = ("<style>.arb .mot{font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:15px;fill:var(--ink);"
+_STYLE = ("<style>.arb .mot{font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:15px;fill:var(--ink);"
           "direction:rtl;unicode-bidi:plaintext}.arb .fin{font-size:11px;fill:var(--ink2)}"
           ".arb .nb{font-size:10px;fill:var(--ink2)}</style>")
 

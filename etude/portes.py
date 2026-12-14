@@ -65,7 +65,6 @@ class Fiche:
     tranche: int = 0                # index dans TRANCHES
     pos_a: list[int] = field(default_factory=list)   # cases changées dans le premier texte
     pos_b: list[int] = field(default_factory=list)
-    hasard: float | None = None     # part du hasard dans la case (porte, tranche) de la paire
     composition: dict = field(default_factory=dict)   # M-46 : mots alignés identiques, de même base, de même racine
     tachabuh: list[str] = field(default_factory=list)  # M-46 : « a → b (base | racine) », mots alignés non identiques
 
@@ -518,7 +517,7 @@ def ouvrir(r: Recensement, params: dict, sourates: set[int] | None = None) -> Po
     return Portes(Q, fiches, Qs)
 
 
-# ---------------------------------------------------------------- hasard et vues
+# ---------------------------------------------------------------- vues
 
 def vue(fiches: list[Fiche], nom: str, params: dict) -> list[Fiche]:
     """« variation » : portes 1 et 2, au moins `variation_degre_min` de mots identiques ; « formule » : portes 1 et 2,
@@ -583,48 +582,7 @@ def _comptes(fiches: list[Fiche], params: dict) -> dict:
     return c
 
 
-def hasard(r: Recensement, portes: Portes, params: dict) -> dict:
-    """Le même calcul sur des textes aux mots mélangés entre textes, longueurs gardées ; les mots surveillés
-    restent ceux du texte réel. Rend, pour chaque case (porte, tranche), vue, quart de degré et marque :
-    le réel, la moyenne du hasard, son minimum et son maximum."""
-    h = params["hasard"]
-    rng = random.Random(h["graine"])
-    types = [t.seg.els for t in r.textes]
-    pool = [e for t in types for e in t]
-    tirages = []
-    for _ in range(h["tirages"]):
-        rng.shuffle(pool)
-        pos, mel = 0, []
-        for t in types:
-            mel.append(pool[pos:pos + len(t)])
-            pos += len(t)
-        tirages.append(_comptes(_ouvrir(mel, portes.surveilles, params, portes.surveilles_ecritures), params))
-    reel = _comptes(portes.fiches, params)
-    cles = sorted(set(reel) | {k for t in tirages for k in t}, key=str)
-    out = {}
-    for k in cles:
-        v = [t[k] for t in tirages]
-        out["|".join(map(str, k))] = {"reel": reel[k], "moyenne": sum(v) / len(v), "min": min(v), "max": max(v)}
-    return out
-
-
-def noter_hasard(portes: Portes, has: dict) -> None:
-    """Chaque fiche reçoit la part du hasard dans sa case (porte, tranche)."""
-    for f in portes.fiches:
-        x = has.get(f"porte|{f.porte}|{f.tranche}")
-        f.hasard = x["moyenne"] / x["reel"] if x and x["reel"] else None
-
-
-def critere_deux_zones(has: dict, params: dict) -> tuple[float, bool]:
-    """Décision 3 (M-16) : les paires entrées seulement par deux zones restent si leur hasard ≤ le maximum fixé."""
-    x = has.get("deux_zones")
-    if not x or not x["reel"]:
-        return 0.0, True
-    t = x["moyenne"] / x["reel"]
-    return t, t <= params["porte"]["porte2_deux_zones_hasard_max"]
-
-
-def resume(portes: Portes, has: dict, params: dict) -> dict:
+def resume(portes: Portes, params: dict) -> dict:
     fs = portes.fiches
     c = collections.Counter
     return {
@@ -638,7 +596,6 @@ def resume(portes: Portes, has: dict, params: dict) -> dict:
         "vue_variation": len(vue(fs, "variation", params)), "vue_formule": len(vue(fs, "formule", params)),
         "vue_a_verifier": len(vue(fs, "a_verifier", params)),
         "zones_variation": dict(sorted(c(min(f.zones, 4) for f in vue(fs, "variation", params)).items())),
-        "hasard_total": has.get("total", {}).get("moyenne"),
     }
 
 
@@ -686,7 +643,6 @@ def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
             "ordre_blocs": round(f.ordre_blocs, 3), "disposition_blocs": f.disposition_blocs, "zones": f.zones, "contenu": " | ".join(f.contenu),
             "degre": round(f.degre, 3), "degre_court": round(f.degre_court, 3), "inclusion": f.inclusion,
             "poids": f.poids, "meme_sourate": f.meme_sourate, "tranche": NOMS_TRANCHES[f.tranche],
-            "hasard_tranche": None if f.hasard is None else round(f.hasard, 4),
             "identiques": f.composition.get("identiques", 0), "par_base": f.composition.get("base", 0),
             "par_racine": f.composition.get("racine", 0), "composition": composition_txt(f.composition),
             "mots_tachabuh": " | ".join(f.tachabuh),

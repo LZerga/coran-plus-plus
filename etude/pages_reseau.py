@@ -48,8 +48,7 @@ def page_reseau(r: Recensement, rs: RS.Reseau) -> str:
 zone de changement. Deux flèches qui partent du même texte et touchent deux places différentes forment un
 <b>carré</b> ; son quatrième coin (les deux changements ensemble) est cherché dans tout le Coran. <b>Fermé</b> : il
 est écrit (comme segment, ou comme suite dans un verset) ; <b>ouvert</b> : il ne l'est nulle part. Un coin manquant
-n'est jamais écrit ici comme une phrase : il est décrit par ses deux changements et leurs références. Aucun test
-statistique sur cette page : les carrés seront comparés au hasard à l'échelle d'un cadre (lot 3).</p>
+n'est jamais écrit ici comme une phrase : il est décrit par ses deux changements et leurs références.</p>
 <p><b>{s['fleches']:,}</b> flèches, {s['axes']:,} places de changement ; <b>{s['carres']:,}</b> carrés dans
 {s['groupes_avec_carres']} familles : {s['fermes_segment'] + s['fermes_verset']:,} fermés, {s['ouverts']:,} ouverts.</p>
 {g1}{g2}

@@ -21,30 +21,40 @@ NOMS_D = {"souple": "segments souples", "aya": "versets"}
 AUTRE = {"souple": "aya", "aya": "souple"}
 
 CSS_REG = """<style>
-.e{border-bottom:1px solid var(--line);padding:3px 0}
-.e summary{cursor:pointer;list-style-position:outside}
-.e .ar{font-size:19px}
-.e .np{font-size:12px;color:var(--s1);white-space:nowrap}
-.e .ar,.e .refs,.e .np,.er a,.pm .ref{unicode-bidi:isolate}
-.e0 .ar,.er .ar{color:var(--ink2)}.e0 .np{color:var(--grey)}
-.er{font-size:13px}.er .ar{font-size:16px}.er a{font-size:12px}
-.prs{margin:4px 0 10px;padding-right:18px;border-right:3px solid var(--soft)}
-.pr{border:1px solid var(--line);border-radius:6px;padding:4px 10px;margin:6px 0}
-.pr.a3{border-color:var(--s2)}
-.pr .ar{font-size:19px;line-height:1.9}
-.pm{font-size:12px;color:var(--ink2)}
+.e,.e0,.er{border-bottom:1px solid var(--line)}
+.e>summary,.e0,.er{display:grid;grid-template-columns:8em 1fr;column-gap:16px;align-items:baseline;padding:5px 0}
+.e>summary{cursor:pointer;list-style:none}.e>summary::-webkit-details-marker{display:none}
+.e>summary:hover{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.m{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--ink2);line-height:1.35;unicode-bidi:isolate}
+.m .rf{font-variant-numeric:tabular-nums;color:var(--ink2)}
+.m .np{color:var(--s1);white-space:nowrap}.m .np::before{content:'▸ '}.e[open]>summary .np::before{content:'▾ '}
+.m .ail{color:var(--grey)}.m .a3{color:var(--s2)}
+.e .ar,.e0 .ar,.er .ar{font-size:22px;line-height:1.8;unicode-bidi:isolate}
+.e0 .ar{color:var(--ink2)}.e0 .m .rf{color:var(--grey)}
+.er .ar{color:var(--grey);font-size:19px}.er .m a{font-size:12px}
+.prs{margin:2px 0 12px 8em;padding-left:16px;border-left:2px solid var(--soft)}
+.prs .tous{font-size:12px;color:var(--ink2);margin:4px 0}
+.pr{border:1px solid var(--line);border-radius:8px;padding:6px 14px 6px;margin:8px 0;background:var(--bg)}
+.pr.a3{border-color:color-mix(in srgb,var(--s2) 55%,var(--line))}
+.pr .ar{font-size:22px;line-height:1.95}
+.pr .ar+.ar{border-top:1px dashed var(--line)}
+.pm{font-size:12px;color:var(--ink2);margin-top:2px}.pm .ref,.pm a{unicode-bidi:isolate}
 .tag.a3{border-color:var(--s2);color:var(--s2)}
 .pid{color:var(--grey)}
 .outils{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0;font-size:13px}
-.outils button,.outils input{font-size:13px}
-.sour{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:6px 0 10px}
+.outils button,.outils input{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.sour{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:4px 0 12px}
+.souras{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:10px 0 18px}
+.so{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--ink2);font-size:12px;line-height:1.4}
+.so:hover{border-color:var(--s1);text-decoration:none;background:color-mix(in srgb,var(--s1) 5%,transparent)}
+.so b{font-size:17px;color:var(--ink);font-weight:600}.so .a3{color:var(--s2)}
 </style>"""
 
 JS_REG = r"""<script>(function(){
 var D=JSON.parse(document.getElementById('donnees').textContent),PRE=D.pre;
 var K={b:'cb',s:'cs',w:'cw',r:'cr'};
 var M={nu:"place non unique : ce mot revient dans l'un des deux textes ; sa place est celle que choisit le comparateur",
-x:"ordre inverse : ce mot seul partagé et un autre sont dans l'ordre inverse d'un texte à l'autre (chacun n'apparaît qu'une fois dans chaque texte)"};
+x:"ordre inverse : ce mot (ou cette suite) et son voisin échangent leur place d'un texte à l'autre"};
 var RE=/^([bswr])(\d+)(?:=(\d))?(?::([^+]*))?((?:\+[a-z]+)*)$/;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function texte(mots,codes){
@@ -53,7 +63,9 @@ function texte(mots,codes){
   var m=RE.exec(c[i]||'.');
   if(!m){o.push(esc(w[i]));continue}
   var mq=(m[5]||'').split('+'),cls=K[m[1]],ti=[];
-  if(m[1]==='r'){var cd=+m[3],r=m[4];ti.push(cd===1||cd===2?(r?'même base, racine '+r:'même base'):(r?'même racine '+r:'même racine'))}
+  if(m[1]==='r'){var cd=+m[3],r=m[4];
+   if(cd===3){cls='cq';ti.push(r?'même racine '+r+' (une autre صيغة)':'même racine (une autre صيغة)')}
+   else{var q=cd===1?'même base (une lettre ou un pronom change)':'même base (le pronom change)';ti.push(r?q+', racine '+r:q)}}
   if(mq.indexOf('nu')>=0){cls+=' nu';ti.push(M.nu)}
   if(mq.indexOf('x')>=0){cls+=' inv';ti.push(M.x)}
   o.push("<span class='"+cls+"' data-i='"+i+"' data-p='"+m[2]+"'"+(ti.length?" title='"+esc(ti.join(' · '))+"'":"")+">"+esc(w[i])+"</span>");
@@ -65,11 +77,12 @@ function lien(o){var s=D.t[o][2];return PRE+('00'+s).slice(-3)+'.html#t'+o}
 function paire(k,x){
  var me=D.t[k],ot=D.t[x[0]];
  return "<div class='pr"+(x[4]?" a3":"")+"'><div class='ar'>"+texte(me[0],x[1])+"</div><div class='ar'>"+texte(ot[0],x[2])+
-  "</div><div class='pm'>"+refs(ot[1])+" · <a href='"+lien(x[0])+"'>l'autre texte à sa place</a>"+
+  "</div><div class='pm'>"+refs(ot[1])+" · <a href='"+lien(x[0])+"'>à sa place</a>"+
   (x[4]?" · <span class='tag a3'>"+esc(x[4])+"</span>":"")+" · <span class='pid' title='porte "+esc(x[3])+"'>"+esc(x[5])+"</span></div></div>";
 }
 function remplir(d){var b=d.querySelector('.prs');if(!b||b.getAttribute('data-ok'))return;b.setAttribute('data-ok','1');
- var k=b.getAttribute('data-k');b.innerHTML=(D.p[k]||[]).map(function(x){return paire(k,x)}).join('')}
+ var k=b.getAttribute('data-k'),me=D.t[k],tous=me[1].split(' ').length>1?"<div class='tous'>Ce texte, à toutes ses places : "+refs(me[1])+"</div>":"";
+ b.innerHTML=tous+(D.p[k]||[]).map(function(x){return paire(k,x)}).join('')}
 document.addEventListener('toggle',function(e){var d=e.target;if(d.open&&d.classList&&d.classList.contains('e'))remplir(d)},true);
 function aller(){if(!location.hash)return;var x=document.getElementById(location.hash.slice(1));
  if(x&&x.tagName==='DETAILS'){x.open=true;remplir(x)}if(x)x.scrollIntoView()}
@@ -113,6 +126,14 @@ def construire(occ: list[tuple[int, str]], r, rows: list[dict]) -> dict:
     return {"premiere": premiere, "par_sourate": par_sourate, "paires": paires}
 
 
+def meta(ref: str, refs: list[str]) -> str:
+    """La colonne de gauche d'une ligne : la place (s:v), et combien d'autres places a ce texte (ouverte, non fermée)."""
+    autres = len(refs) - 1
+    ail = (f"<span class='ail' title='{E(' '.join(refs))}'>+ {nb(autres)} autre{'s' if autres > 1 else ''} "
+           f"place{'s' if autres > 1 else ''}</span>") if autres > 0 else ""
+    return f"<span class='m'><span class='rf'>{E(ref)}</span>{ail}"
+
+
 def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str, dict]:
     T, premiere, paires = r.textes, reg["premiere"], reg["paires"]
     lignes, vus, versets, donnees_t, donnees_p = [], set(), set(), {}, {}
@@ -140,20 +161,21 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
                 for p in ps:
                     tx(p[0])
                 donnees_p[k] = ps
-                a3 = " · <span class='tag a3'>à vérifier (A3)</span>" if any(p[4] for p in ps) else ""
-                lignes.append(f"{ancre}<details class='e' id='t{k}'><summary><span class='ar'>{texte}</span> "
-                              f"<span class='refs'>{E(' '.join(T[k].refs))}</span> <span class='np'>"
-                              f"{nb(len(ps))} paire{'s' if len(ps) > 1 else ''}{a3}</span></summary>"
+                a3 = "<span class='a3'>à vérifier (A3)</span>" if any(p[4] for p in ps) else ""
+                lignes.append(f"{ancre}<details class='e' id='t{k}'><summary>{meta(ref, T[k].refs)}"
+                              f"<span class='np'>{nb(len(ps))} paire{'s' if len(ps) > 1 else ''}</span>{a3}</span>"
+                              f"<span class='ar'>{texte}</span></summary>"
                               f"<div class='prs' data-k='{k}'></div></details>")
             else:
-                lignes.append(f"{ancre}<div class='e e0' id='t{k}'><span class='ar'>{texte}</span> "
-                              f"<span class='refs'>{E(' '.join(T[k].refs))}</span> <span class='np'>aucune paire</span></div>")
+                lignes.append(f"{ancre}<div class='e0' id='t{k}'>{meta(ref, T[k].refs)}</span>"
+                              f"<span class='ar'>{texte}</span></div>")
         else:
             c["renvois"] += 1
             s0 = premiere[k][0]
-            ou = "plus haut" if s0 == s else f"sourate {s0}"
-            lignes.append(f"{ancre}<div class='e er'><span class='ar'>{texte}</span> "
-                          f"<a href='{fichier(d, s0)}#t{k}'>même texte, déjà donné ({ou})</a></div>")
+            ou = "plus haut" if s0 == s else f"en {s0}"
+            lignes.append(f"{ancre}<div class='er'><span class='m'><span class='rf'>{E(ref)}</span>"
+                          f"<a href='{fichier(d, s0)}#t{k}' title='même texte, décrit à sa première place'>déjà donné "
+                          f"({ou})</a></span><span class='ar'>{texte}</span></div>")
     i = sourates.index(s)
     prec = f"<a href='{fichier(d, sourates[i - 1])}'>← sourate {sourates[i - 1]}</a>" if i else ""
     suiv = f"<a href='{fichier(d, sourates[i + 1])}'>sourate {sourates[i + 1]} →</a>" if i + 1 < len(sourates) else ""
@@ -164,9 +186,9 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
 <h1>Les paires · sourate {s} <span class='small'>({NOMS_D[d]})</span></h1>
 <div class='sour'>{prec}<a href='registre_{d}.html'>toutes les sourates</a>{suiv}
 <a href='{fichier(AUTRE[d], s)}'>la même sourate en {NOMS_D[AUTRE[d]]}</a></div>
-<p>{nb(c['segments'])} {'segments' if d == 'souple' else 'versets'} dans l'ordre du texte ; {nb(c['textes'])} textes à leur
-première place, dont {nb(c['textes_avec_paires'])} avec des paires ({nb(c['paires'])} paires, lues sous ces textes ;
-une paire se lit sous ses deux textes). Un clic sur un texte ouvre ses paires.</p>
+<p>{nb(c['segments'])} {'segments' if d == 'souple' else 'versets'}, dans l'ordre du texte ; {nb(c['textes_avec_paires'])}
+textes ont des paires ({nb(c['paires'])} paires). Un clic sur un texte ouvre ses paires ; chaque paire se lit aussi sous
+son autre texte. Un texte déjà donné plus haut renvoie à sa première place.</p>
 {CL.LEGENDE}
 <div class='outils'><button id='tout'>tout ouvrir</button><button id='rien'>tout fermer</button></div>
 {''.join(lignes)}
@@ -180,6 +202,11 @@ def page_entree(d: str, r, rows: list[dict], comptes: dict[int, dict], reg: dict
     tot = collections.Counter()
     for x in comptes.values():
         tot.update(x)
+    tuiles = "".join(
+        f"<a class='so' href='{fichier(d, s)}'><b>{s}</b><span>{nb(x.get('textes_avec_paires', 0))} textes en paire</span>"
+        f"<span>{nb(x.get('paires', 0))} paires</span>"
+        + (f"<span class='a3'>{nb(x['a3'])} à vérifier (A3)</span>" if x.get("a3") else "") + "</a>"
+        for s, x in sorted(comptes.items()))
     lignes = "".join(
         f"<tr><td class='n'><a href='{fichier(d, s)}'>{s}</a></td><td class='n'>{nb(x.get('segments', 0))}</td>"
         f"<td class='n'>{nb(x.get('textes', 0))}</td><td class='n'>{nb(x.get('textes_avec_paires', 0))}</td>"
@@ -193,27 +220,26 @@ def page_entree(d: str, r, rows: list[dict], comptes: dict[int, dict], reg: dict
         f"à sa place</a> · <span class='pid'>{E(x['id'])}</span></div></div>" for x in a3)
     mot = "segment" if d == "souple" else "verset"
     corps = f"""{CSS_REG}
-<h1>Les paires : le registre complet <span class='small'>({NOMS_D[d]})</span></h1>
-<p>La description de chaque paire, sans classe ni seuil (M-93, M-95) : <b>toutes les paires de la porte</b>
-({nb(len(rows))}), rangées par sourate, dans l'ordre du texte. Chaque {mot} du Coran est à sa place ; un texte est décrit
-à sa première place (avec toutes ses références), avec toutes ses paires ; une paire se lit donc sous ses deux textes.
-Les couleurs sont lues sur le seul alignement du comparateur (M-93 (2)).</p>
+<h1>Les paires <span class='small'>({NOMS_D[d]})</span></h1>
+<p>Toutes les paires de la porte ({nb(len(rows))}), décrites une à une, sans classe ni seuil. Elles sont rangées par
+sourate, dans l'ordre du texte : chaque {mot} du Coran est à sa place ; un texte est décrit à sa première place, avec
+toutes ses paires, et chaque paire se lit sous ses deux textes. Les couleurs disent ce que le comparateur aligne.</p>
 {CL.LEGENDE}
-<p class='small'>Comment les paires sont trouvées (la porte), ce qu'est un texte, la forme des mots : <a href='materiau.html'>le
-matériau</a>. Ce qui range ou classe les paires (la typologie, les vues, les familles) est dans l'analyse.</p>
 <div class='outils'><label>aller au verset <input id='va' placeholder='2:255' size='8'></label><button id='vab'>aller</button>
-<span class='small'>{nb(tot['segments'])} {mot}s · {nb(len(T))} textes · {nb(tot['textes_avec_paires'])} textes avec des
-paires · {nb(len(rows))} paires · {nb(len(a3))} paires « à vérifier (A3) »</span></div>
+<span class='small'>{nb(tot['segments'])} {mot}s · {nb(len(T))} textes · {nb(tot['textes_avec_paires'])} textes en paire ·
+{nb(len(rows))} paires</span></div>
 <script>(function(){{function go(){{var v=(document.getElementById('va').value||'').trim().split(':');
 if(v.length<2||!+v[0])return;location.href='registre_{d}_'+('00'+(+v[0])).slice(-3)+'.html#v'+(+v[1])}}
 document.getElementById('vab').onclick=go;document.getElementById('va').onkeydown=function(e){{if(e.key==='Enter')go()}}}})();</script>
 <h2>Les sourates</h2>
-<div class='wrap'><table><tr><th>sourate</th><th>{mot}s</th><th>textes à leur première place</th><th>dont avec des paires</th>
-<th>paires lues sous ces textes</th><th>dont « à vérifier (A3) »</th></tr>{lignes}</table></div>
+<div class='souras'>{tuiles}</div>
+<details><summary class='small'>Le tableau des sourates (avec les {mot}s et les textes à leur première place)</summary>
+<div class='wrap'><table><tr><th class='n'>sourate</th><th class='n'>{mot}s</th><th class='n'>textes à leur première place</th>
+<th class='n'>dont en paire</th><th class='n'>paires</th><th class='n'>dont « à vérifier (A3) »</th></tr>{lignes}</table></div>
+</details>
 <h2>Les paires « à vérifier (A3) » ({nb(len(a3))})</h2>
-<p>La marque « à vérifier (A3) » (M-91, M-94 (1)) : les paires de la seule porte 3 que vous n'avez pas tranchées (M-50,
-M-92 : 18 incertains sur 20). Elles sont décrites comme les autres, à leur place dans le registre ; elles ne construisent
-pas les familles. Les voici réunies.</p>
+<p>Les paires de la seule porte 3 que vous n'avez pas tranchées (M-50, M-92) : une ouverture commune, puis un mot partagé
+décalé (M-94). Elles sont décrites comme les autres, à leur place ; elles ne construisent pas les familles (M-94 (1)).</p>
 {liste or "<p>Aucune.</p>"}"""
     return page(f"Les paires · registre ({NOMS_D[d]})", corps)
 

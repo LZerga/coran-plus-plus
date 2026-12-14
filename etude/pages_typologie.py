@@ -18,7 +18,7 @@ from .pages import E, NOMS, barres, page
 from .pages_tableau import DEFINITIONS_VUES, NOMS_FORMES, SCHEMA
 from .typologie_exemples import GRAINE, LEGENDE, SCHEMAS, colorer
 
-N_EX = 2                 # paires tirées au hasard par case
+N_EX = 2                 # paires tirées au sort par case
 CASE_MIN = 20            # une case a ses exemples à partir de 20 paires
 DEF_COMPOSITION = {
     "formule": "son plus long bloc commun a 3 mots ou plus",
@@ -254,7 +254,7 @@ prend la relation la plus marquée de ses unités. Votre exemple, 6:12 / 64:1 : 
 {t}
 <p class='small'>Deux exemples de chaque relation (cliquez) : la paire en couleur, puis son écriture à variables.</p>
 {ex}
-<p class='small'>L'essai (contrôles au hasard des textes, lecture texte par texte et par paire, vos jugements par relation) :
+<p class='small'>L'essai (trois variantes, lecture texte par texte et par paire, vos jugements par relation) :
 <a href='variables_souple.html'>page d'essai de la répétition</a>, aux archives. Colonnes <code>repetition</code>,
 <code>repetition_a</code>, <code>repetition_b</code>, <code>repetition_legende</code> de <code>tables/typologie_{d}.csv</code>.</p>"""
 
@@ -432,7 +432,7 @@ paires. Cette page réunit les trois anciennes entrées « Typologie », « Tabl
 <li><a href='#mesures'>Mesures annexes</a></li><li><a href='#limites'>Limites connues</a></li></ol></div>
 
 <h2 id='lire'>1. Lire une paire en quatre questions</h2>
-<p>Les mots communs sont en couleur ; les références ouvrent le verset. Exemple tiré au hasard dans la plus grande
+<p>Les mots communs sont en couleur ; les références ouvrent le verset. Exemple tiré au sort dans la plus grande
 case :</p>
 {LEGENDE}
 {lecture(x0)}
@@ -453,7 +453,7 @@ partie commune que s'il tient un bord.</p>
 <dl class='defs'>{def_formes}</dl>
 {g_formes}
 <p>Chaque forme ci-dessous, avec ses compositions. Dans chaque composition : ses trous et natures les plus fréquents, vos
-« oui », et {N_EX} paires tirées au hasard (graine {GRAINE}).</p>
+« oui », et {N_EX} paires tirées au sort (graine {GRAINE}).</p>
 {''.join(formes)}
 
 <h2 id='composition'>4. La composition</h2>

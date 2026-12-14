@@ -24,7 +24,7 @@ def test_orange_ou_qu_il_soit_et_vis_a_vis():
     a = [_e("يُنفِقُون", "نفق"), _e("قَال", "قول"), _e("ٱلنَّاس", "نوس")]
     b = [_e("قَال", "قول"), _e("ٱلنَّاس", "نوس"), _e("أَنفَقُوا", "نفق")]
     ca, cb = CL.codes(a, b)
-    assert ca[0] == "r2=3:نفق" and cb[2] == "r0=3:نفق"
+    assert ca[0].startswith("r2=3:نفق") and cb[2].startswith("r0=3:نفق")   # M-96 (2) : passé de l'autre côté, marqué ⇄
     assert ca[1:] == ["b0", "b1"] and cb[:2] == ["b1", "b2"]
 
 
@@ -38,11 +38,12 @@ def test_waw_soulignee_et_place_non_unique():
 
 def test_ordre_inverse_deux_mots_seuls_a_place_unique():
     """M-87 : 10:107 / 34:2 ; les deux mots sont marqués. Un mot seul décalé, sans inversion, ne l'est pas."""
-    ca, cb = CL.codes(_t("و هُو ٱلْغَفُور ٱلرَّحِيم"), _t("و هُو ٱلرَّحِيم ٱلْغَفُور"))
-    assert ca == ["b0", "b1", "s3+x", "s2+x"] and cb == ["b0", "b1", "s3+x", "s2+x"]
-    ca, cb = CL.codes(_t("و كَان ٱللَّه عَلِيما حَكِيما"), _t("و كَان عِند ٱللَّه وَجِيها"))
-    assert ca == ["b0", "b1", "s3", ".", "."] and not any("x" in CL.analyser(t)[4] for t in ca + cb)
-    ca, _ = CL.codes(_t("مِن و مِن ثُمّ"), _t("ثُمّ مِن"))          # مِن revient : sa place n'est pas unique, pas d'inversion
+    for ordre in CL.REGLES_ORDRE:
+        ca, cb = CL.codes(_t("و هُو ٱلْغَفُور ٱلرَّحِيم"), _t("و هُو ٱلرَّحِيم ٱلْغَفُور"), ordre=ordre)
+        assert ca == ["b0", "b1", "s3+x", "s2+x"] and cb == ["b0", "b1", "s3+x", "s2+x"]
+        ca, cb = CL.codes(_t("و كَان ٱللَّه عَلِيما حَكِيما"), _t("و كَان عِند ٱللَّه وَجِيها"), ordre=ordre)
+        assert ca == ["b0", "b1", "s3", ".", "."] and not any("x" in CL.analyser(t)[4] for t in ca + cb)
+    ca, _ = CL.codes(_t("مِن و مِن ثُمّ"), _t("ثُمّ مِن"), ordre="places_uniques")   # M-95 : place non unique, rien
     assert not any("x" in CL.analyser(t)[4] for t in ca)
 
 
@@ -54,7 +55,9 @@ def test_croisements():
 def test_html_classes_et_vis_a_vis():
     h = CL.html(["و", "قَال", "كِتَٰب"], ["w0", ".", "r1=1:كتب+nu"])
     assert h.startswith("<span class='tx'>") and "class='cw' data-i='0' data-p='0'" in h
-    assert "class='cr nu' data-i='2' data-p='1'" in h and "même base, racine كتب" in h
+    assert "class='cr nu' data-i='2' data-p='1'" in h and "même base" in h and "racine كتب" in h
+    h = CL.html(["قَال"], ["r0=3:قول"])                  # M-96 (1) : la même racine a sa couleur
+    assert "class='cq'" in h and "même racine قول" in h
     assert CL.analyser("s12+nu+x") == ("s", 12, None, None, {"nu", "x"}) and CL.analyser(".")[0] == "."
 
 
@@ -93,7 +96,7 @@ def test_registre_chaque_paire_sous_ses_deux_textes():
         d = json.loads(h.split("id='donnees'>")[1].split("</script>")[0])
         vus += [x[5] for ps in d["p"].values() for x in ps]
     assert sorted(vus) == ["S00001", "S00001", "S00002", "S00002"]
-    assert "class='e e0' id='t2'" in h2                                          # « x y » : aucune paire
+    assert "class='e0' id='t2'" in h2                                          # « x y » : aucune paire
 
 
 def test_navigation_trois_entrees_pour_decrire():

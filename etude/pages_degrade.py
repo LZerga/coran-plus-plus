@@ -339,7 +339,7 @@ paire sur huit.</li>
 </ul>
 
 <h2>3. Deux traversées en exemples</h2>
-<p class='small'>Une paire tirée au hasard par case (graine {DG.GRAINE}). Les mots qui ne sont pas dans les blocs communs
+<p class='small'>Une paire tirée au sort par case (graine {DG.GRAINE}). Les mots qui ne sont pas dans les blocs communs
 sont surlignés.</p>
 {traversees(o)}
 

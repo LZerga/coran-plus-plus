@@ -6,7 +6,7 @@ from .pages import E, NOMS, barres, page as page_etude
 from .structure import NOMS_REGLES, REGLES
 
 STYLE = """<style>
-.arx{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:19px;unicode-bidi:isolate}
+.arx{direction:rtl;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:19px;unicode-bidi:isolate}
 td.arx{text-align:right}
 .bt{display:inline-block;height:9px;background:var(--s1);border-radius:2px;vertical-align:middle;margin-right:6px}
 .alerte{border-left:4px solid var(--s2);padding:4px 10px;background:var(--soft)}
@@ -63,8 +63,8 @@ fait de متشابه.</li>
 <li><b>Forme, règle (c)</b> : un mot seul ne compte qu'au bord, quel qu'il soit ; au milieu, il ne compte pas. Aucun
 seuil, aucune annotation : une règle de structure.</li></ul>
 <p>La règle (c) est mesurée à côté de (a), la règle actuelle (un mot <i>surveillé</i> seul ne compte qu'au bord), et de
-(b), la règle « sans racine » (M-84). <b>Rien n'est appliqué</b> : les tables de la typologie restent inchangées. Pas de
-hasard ici : ce sont des comptes, aucun choix n'en dépend (M-85).</p>
+(b), la règle « sans racine » (M-84). <b>Rien n'est appliqué</b> : les tables de la typologie restent inchangées. Ce sont
+des comptes ; aucun choix n'en dépend.</p>
 <h2>1. Les mots seuls partagés (description)</h2>
 <p>{seuls}.</p>
 <div style='display:flex;gap:30px;flex-wrap:wrap'>

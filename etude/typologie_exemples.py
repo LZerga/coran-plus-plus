@@ -1,6 +1,6 @@
 """La typologie en exemples (JOURNAL M-55 ; M-58 : la typologie par la forme).
 
-Lit `tables/typologie_souple.csv`. Pour chaque forme et chaque composition, des paires tirées au hasard (graine fixée),
+Lit `tables/typologie_souple.csv`. Pour chaque forme et chaque composition, des paires tirées au sort (graine fixée),
 les mots qui changent mis en évidence ; puis un exemple de chaque sorte de trou et de chaque nature. Présentation
 seulement. (python -m etude.typologie_exemples)
 """
@@ -118,7 +118,7 @@ h3{{font-size:15px;margin:12px 0 2px}}</style>
 <p>M-58 (décision de l'auteur) : chaque paire se lit par sa <b>forme</b> (où est la partie commune), sa <b>composition</b>
 (continue ou discontinue ; mot, جزء court ou formule) et ses <b>trous</b> (vide d'un côté, un mot pour un mot, plusieurs
 mots), avec la nature de chaque changement. Pour chaque forme et chaque composition d'au moins {COMPOSITION_MIN} paires :
-{N_EX} paires tirées au hasard (graine {GRAINE}). Les mots qui changent sont surlignés ; les références ouvrent le
+{N_EX} paires tirées au sort (graine {GRAINE}). Les mots qui changent sont surlignés ; les références ouvrent le
 verset ; sous chaque paire, son type, ses trous, ses natures, sa part de mots identiques et son ancien type.</p>
 {g1}
 {''.join(sections)}

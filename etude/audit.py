@@ -164,9 +164,9 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
     return out
 
 
-def couleurs_refaites(r, desc: list[dict]) -> tuple[dict, dict]:
-    """M-95 : les couleurs de chaque paire refaites depuis le comparateur, comparées à la table ; et ce que montre
-    l'alignement (couples de même base ou de même racine, tous en orange)."""
+def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins") -> tuple[dict, dict]:
+    """M-95, M-96 : les couleurs de chaque paire refaites depuis le comparateur, comparées à la table ; et ce que montre
+    l'alignement (couples de même base en orange, de même racine en violet)."""
     from . import couleurs as CL
     from . import pairs as P
     idx = {" ".join(t.forms): t for t in r.textes}
@@ -174,17 +174,20 @@ def couleurs_refaites(r, desc: list[dict]) -> tuple[dict, dict]:
     for x in desc:
         A, B = idx[x["texte_a"]].seg.els, idx[x["texte_b"]].seg.els
         res = P.compare(A, B)
-        ca, cb = CL.codes(A, B, res=res)
+        ca, cb = CL.codes(A, B, res=res, ordre=ordre)
         if CL.ecrire(ca, cb) != x["couleurs"]:
             ecarts.append(f"{x['id']} : {x['refs_a']} / {x['refs_b']}")
         for i, (j, k) in res.matches.items():
             if k in (1, 2, 3):
                 c["alignes"] += 1
                 c["orange"] += CL.sorte(ca[i]) == "r"
+                c["base" if k in (1, 2) else "racine"] += CL.sorte(ca[i]) == "r"
     ctl = controle("couleurs refaites", "les couleurs de chaque paire, refaites depuis le seul comparateur, sont celles de "
-                   "la table ; tout couple aligné de même base ou de même racine est en orange (M-93 (2))",
+                   "la table ; tout couple aligné de même base (orange) ou de même racine (violet) est en couleur "
+                   "(M-93 (2), M-96 (1))",
                    not ecarts and c["alignes"] == c["orange"],
-                   f"{len(ecarts)} paire(s) différente(s) ; {_n(c['orange'])} couples en orange sur {_n(c['alignes'])} alignés",
+                   f"{len(ecarts)} paire(s) différente(s) ; {_n(c['orange'])} couples en couleur sur {_n(c['alignes'])} "
+                   f"alignés ({_n(c['base'])} de même base, {_n(c['racine'])} de même racine)",
                    ecarts)
     return ctl, dict(c)
 
@@ -281,7 +284,7 @@ def pages_du_calcul() -> list[str]:
     anciennes = {"validation_resultats.html", "validation_m47_resultats.html", "validation_m48_resultats.html",
                  "validation_m50_resultats.html", "validation_m63_resultats.html", "validation_m67_resultats.html",
                  "controle_description.html", "evaluation_description.html"}
-    noms = ["index.html", "etat.html", "archives.html", "materiau.html", "chiffres.html", "vue_a_verifier_souple.html",
+    noms = ["index.html", "etat.html", "archives.html", "materiau.html", "vue_a_verifier_souple.html",
             "vue_a_verifier_aya.html", "registre_souple.html", "registre_aya.html"]
     for e in plan.ETAGES:
         for f, _, _, v in e["pages"]:
@@ -294,9 +297,13 @@ def pages_du_calcul() -> list[str]:
     return list(dict.fromkeys(noms))
 
 
+HISTOIRE = {"etat.html", "archives.html", "vue_a_verifier_souple.html", "vue_a_verifier_aya.html"}
+# pages qui gardent l'histoire des décisions (le registre, les archives, la vue rangée) : elles peuvent nommer le hasard
+
+
 def pages_et_textes() -> dict:
     """Les pieds de page, les nombres à virgule, les textes dépassés, le poids des pages."""
-    sans_pied, virgules, tailles, absentes = [], {}, {}, []
+    sans_pied, virgules, tailles, absentes, hasard = [], {}, {}, [], {}
     for nom in pages_du_calcul():
         f = SORTIES / nom
         if not f.exists():
@@ -310,6 +317,11 @@ def pages_et_textes() -> dict:
         n = len(re.findall(r"(?<![\d:.,])[1-9]\d{0,2},\d{3}(?!\d)", t))
         if n:
             virgules[nom] = n
+        if nom not in HISTOIRE:                     # M-96 : le hasard sort de l'étude
+            th = re.sub(r"<nav.*?</nav>|<script.*?</script>|<style.*?</style>|<code>.*?</code>|<[^>]+>", " ", h, flags=re.S)
+            k = len(re.findall(r"hasard", th, flags=re.I))
+            if k:
+                hasard[nom] = k
     perimes = []
     for nom, (fichier, motif, raison) in PERIMES.items():
         f = ETUDE_DIR / fichier
@@ -317,7 +329,7 @@ def pages_et_textes() -> dict:
             perimes.append({"ou": nom, "fichier": fichier, "texte": motif, "contredit": raison})
     lourdes = sorted(((v, k) for k, v in tailles.items() if v >= 5), reverse=True)
     return {"pages": len(tailles), "absentes": absentes, "sans_pied": sans_pied, "nombres_a_virgule": virgules,
-            "perimes": perimes, "lourdes_mo": [[k, v] for v, k in lourdes]}
+            "perimes": perimes, "lourdes_mo": [[k, v] for v, k in lourdes], "hasard": hasard}
 
 
 def controles_pages(p: dict) -> list[dict]:
@@ -329,6 +341,9 @@ def controles_pages(p: dict) -> list[dict]:
         controle("nombres écrits avec une espace", "aucun nombre écrit avec une virgule de milliers (12 824, pas 12,824)",
                  not p["nombres_a_virgule"], f"{len(p['nombres_a_virgule'])} page(s)",
                  [f"{k} : {v}" for k, v in p["nombres_a_virgule"].items()]),
+        controle("le hasard retiré", "aucune page vivante ne compare au hasard ni n'en parle (M-96) ; seuls le registre des "
+                 "décisions et les archives le nomment", not p.get("hasard"),
+                 f"{len(p.get('hasard') or {})} page(s)", [f"{k} : {v}" for k, v in (p.get("hasard") or {}).items()]),
         controle("textes à jour", "aucun des textes dépassés relevés par la revue M-93", not p["perimes"],
                  f"{len(p['perimes'])} texte(s) dépassé(s)", [f"{x['ou']} : « {x['texte']} »" for x in p["perimes"]]),
     ]
@@ -354,7 +369,8 @@ def main() -> None:
         r = R.recenser(units, d, params)
         desc = _lire(f"description_{d}.csv")
         ctl = verifier(d, r, nb, params)
-        c_coul, alignement = couleurs_refaites(r, desc)
+        from .description import ordre_inverse
+        c_coul, alignement = couleurs_refaites(r, desc, ordre_inverse(params))
         c_reg, reg = registre(d, desc, len(r.textes), r.n_segments)
         res[d] = {"controles": ctl + [c_coul] + c_reg, "paires": len(desc), "alignement": alignement, "registre": reg,
                   "mots_seuls": mots_seuls(desc)}

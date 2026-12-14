@@ -23,8 +23,6 @@ from . import regles as RG
 from . import pages_regles as PRG
 from . import catalogue as CT
 from . import pages_catalogue as PCT
-from . import surgeneration as SG
-from . import pages_surgeneration as PSG
 from . import classes as CL
 from . import pages_classes as PCL
 from . import ajza as AJ
@@ -55,10 +53,10 @@ def main() -> None:
     texte_params = (ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8")
     params = yaml.safe_load(texte_params)
     units = C.load()
-    rec, res, has, e2, res2 = {}, {}, {}, {}, {}
-    por, has_p, res_p, crit = {}, {}, {}, {}
+    rec, res, e2, res2 = {}, {}, {}, {}
+    por, res_p = {}, {}
     rese, res_r, t3, res3, t4, res4 = {}, {}, {}, {}, {}, {}
-    cat, res5, t7, res7, t6, res6 = {}, {}, {}, {}, {}, {}
+    cat, res5, t6, res6 = {}, {}, {}, {}
     aj, cxy, res_aj = {}, {}, {}
     typ, res_ty = {}, {}
     mo, res_mo = {}, {}
@@ -69,15 +67,9 @@ def main() -> None:
         print(f"recensement : {d} …", flush=True)
         rec[d] = R.recenser(units, d, params)
         res[d] = R.resume(rec[d])
-        print(f"contrôle au hasard : {d} …", flush=True)
-        has[d] = R.hasard(rec[d], params)
         print(f"porte et fiches : {d} …", flush=True)
         por[d] = PO.ouvrir(rec[d], params)
-        has_p[d] = PO.hasard(rec[d], por[d], params)
-        t, ok = PO.critere_deux_zones(has_p[d], params)
-        crit[d] = {"hasard_deux_zones": round(t, 4), "gardees": ok}
-        PO.noter_hasard(por[d], has_p[d])
-        res_p[d] = PO.resume(por[d], has_p[d], params)
+        res_p[d] = PO.resume(por[d], params)
         print(f"groupes et cadres : {d} …", flush=True)
         vue_var = PO.vue_familles(por[d].fiches, params)                        # M-46 : sans les ponts « bases », « racines »
         e2[d] = G.etage2(rec[d], params, aretes=[(f.a, f.b) for f in vue_var])      # lot 2 bis (M-18)
@@ -93,17 +85,8 @@ def main() -> None:
         res4[d] = RG.resume4(t4[d], params)
         cat[d] = CT.construire({"3": t3[d], "4": t4[d].analyse}, params)            # lot 5 (M-28, M-40)
         res5[d] = CT.resume(cat[d])
-        # étape 7 (M-29) : seule exception de M-40, elle garde ses règles apprises sur la moitié A (porte de travail
-        # et mots fréquents de la moitié A, M-23, M-24), car deviner un texte demande une partie cachée
-        print(f"surgénération : {d} …", flush=True)
-        moitie_a, _ = RG.moities(params)
-        por_a = PO.ouvrir(rec[d], params, moitie_a)
-        var_a, av_a = PO.vue_familles(por_a.fiches, params), PO.vue_a_part(por_a.fiches, params)
-        e2_a = G.etage2(rec[d], params, aretes=[(f.a, f.b) for f in var_a])
-        t3_test = RG.etage3(units, rec[d], e2_a, params, var_a, av_a, mode="test")
-        t4_test = RG.analyser(units, rec[d], [(c.cadre, c.textes, "variation") for c in t4[d].cadres], params, mode="test")
-        t7[d] = SG.etage7({"3": t3_test, "4": t4_test}, params)
-        res7[d] = SG.resume(t7[d])
+        # M-96 : la surgénération (étape 7, M-29) n'est plus calculée : elle comparait la réussite des règles à celle du
+        # hasard ; sa page est rangée aux archives telle qu'elle était
         t6[d] = CL.etage6(rec[d], vue_var, params)                                  # étape 6, en تكرارات (M-40)
         res6[d] = CL.resume(t6[d])
         F_d = [t.forms for t in rec[d].textes]                                       # أجزاء, cadres x … y (M-34)
@@ -126,8 +109,8 @@ def main() -> None:
     journal = {
         "date": datetime.date.today().isoformat(), "code": version_du_code(),
         "parametres": params, "parametres_empreinte": hashlib.sha256(texte_params.encode()).hexdigest()[:10],
-        "tirages": params["hasard"]["tirages"], "sources": units.attrs.get("sources", {}),
-        "resultats": res, "hasard": has, "lot1bis": res_p, "lot1bis_hasard": has_p, "deux_zones": crit, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "surgeneration": res7, "classes": res6, "ajza": res_aj, "typologie": res_ty, "parties": res_pa, "mots": res_mo, "formules": res_fo, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
+        "sources": units.attrs.get("sources", {}),
+        "resultats": res, "lot1bis": res_p, "lot2": res2, "reseau": res_r, "regles": res3, "cadres_courts": res4, "catalogue": res5, "classes": res6, "ajza": res_aj, "typologie": res_ty, "parties": res_pa, "mots": res_mo, "formules": res_fo, "recouvrement": recouv, "secondes": round(time.time() - t0, 1),
     }
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -146,7 +129,7 @@ def main() -> None:
         DS.ecrire_table(lignes_d, tables / f"description_{d}.csv")
         desc[d] = DS.resume(lignes_d)
         PRE.ecrire(units, r, lignes_d, SORTIES)                                  # M-95 : le registre, par sourate
-        (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], has_p[d], params, (crit[d]["hasard_deux_zones"], crit[d]["gardees"])), encoding="utf-8")
+        (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], params), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":
                 (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")
@@ -163,9 +146,6 @@ def main() -> None:
         (SORTIES / f"cadres_courts_{d}.html").write_text(PRG.page_cadres_courts(r, t4[d], params), encoding="utf-8")
         CT.table(cat[d]).to_csv(tables / f"catalogue_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"catalogue_{d}.html").write_text(PCT.page_catalogue(r, cat[d], params), encoding="utf-8")
-        SG.table_cadres(t7[d]).to_csv(tables / f"surgeneration_cadres_{d}.csv", index=False, encoding="utf-8-sig")
-        SG.table_predictions(t7[d]).to_csv(tables / f"predictions_{d}.csv", index=False, encoding="utf-8-sig")
-        (SORTIES / f"surgeneration_{d}.html").write_text(PSG.page_surgeneration(r, t7[d]), encoding="utf-8")
         CL.table(t6[d]).to_csv(tables / f"classes_{d}.csv", index=False, encoding="utf-8-sig")
         (SORTIES / f"classes_{d}.html").write_text(PCL.page_classes(r, t6[d], params), encoding="utf-8")
         AJ.table_ajza(aj[d], r).to_csv(tables / f"ajza_{d}.csv", index=False, encoding="utf-8-sig")
@@ -188,7 +168,7 @@ def main() -> None:
     pages.refaire_nav(SORTIES)                                # les pages faites hors du calcul gardent la même navigation
     from . import validation as VA
     VA.ecrire_validations()
-    (SORTIES / "chiffres.html").write_text(pages.page_accueil(res, has, recouv, journal, PP.section_accueil(res_p, has_p, crit) + PR.section_accueil(res_r) + PRG.section_accueil(res3) + PRG.section_accueil4(res4) + PCT.section_accueil(res5) + PSG.section_accueil(res7) + PCL.section_accueil(res6) + PAJ.section_accueil(res_aj) + PFO.section_accueil(res_fo["souple"]) + PTY.section_accueil(res_ty) + PPA.section_accueil(res_pa) + PMO.section_accueil(res_mo) + PG.section_accueil(res2, e2, rec)), encoding="utf-8")
+    # M-96 : « Tous les chiffres » (chiffres.html, l'ancien accueil) n'est plus refait : une archive datée, avec le hasard
     (SORTIES / "journal_calcul.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
     from . import plan as PL
     PL.ecrire(SORTIES)                                         # M-51 : accueil en carte, archives

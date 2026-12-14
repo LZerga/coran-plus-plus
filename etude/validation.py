@@ -238,12 +238,12 @@ p{{color:var(--ink2);font-size:14px;line-height:1.55}}
 .item{{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0}}
 .item.fait{{border-color:var(--s1)}}
 .num{{font-size:12px;color:var(--ink2)}}
-.ar{{direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:21px;line-height:1.8}}
+.ar{{direction:rtl;text-align:right;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:21px;line-height:1.8}}
 .refs{{font-size:12px;color:var(--ink2);text-align:right;margin-bottom:6px}}
 .rep{{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:15px;margin-top:6px}}
 .com{{flex:1;min-width:200px;font-size:14px;padding:3px}}
 .ecr{{display:flex;gap:10px;align-items:baseline;justify-content:flex-end;border-top:1px dashed var(--line);padding:4px 0}}
-.lettre{{font-weight:700;color:var(--s1)}}.ar2{{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:21px}}
+.lettre{{font-weight:700;color:var(--s1)}}.ar2{{direction:rtl;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:21px}}
 .barre{{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}}
 button{{font-size:15px;padding:5px 12px}}
 </style></head><body>
@@ -906,7 +906,7 @@ def page_resultats83(res: dict, cle: list[dict], reponses: dict) -> str:
     corps = f"""
 <h1>Validation M-83 : résultats</h1>
 <p>40 paires ; pour chacune, deux écritures de ce que les deux textes ont en commun : les mots identiques seuls
-(première lecture), ou avec les places de racine <code>[racine]</code> (seconde lecture), dans un ordre tiré au hasard.
+(première lecture), ou avec les places de racine <code>[racine]</code> (seconde lecture), dans un ordre tiré au sort.
 Question : laquelle dit le mieux ce que les deux textes ont en commun ?</p>
 <p><b>Seconde lecture</b> (avec les places de racine) : <b>{ch.get('seconde lecture', 0)}</b> ; première lecture :
 {ch.get('première lecture', 0)} ; pareil : {ch.get('pareil', 0)} ; sans réponse : {ch.get('sans réponse', 0)}.</p>

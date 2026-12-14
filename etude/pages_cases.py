@@ -98,19 +98,16 @@ def page_cases(cases: list[CA.Case], rb: dict, n_sigha: dict, s: dict, ctl: dict
                  for f, col in zip(fams, ("var(--s1)", "var(--s3)"))],
                 "Ce qui remplit les cases (nombre de remplissages)")
     g3 = barres(["cadres", "formules"],
-                [("observé", [100 * ctl[f]["part_meme_racine"] for f in fams], "var(--s3)"),
-                 ("hasard (moyenne)", [100 * ctl[f]["hasard_part_moyenne"] for f in fams], "var(--grey)")],
+                [("couples", [100 * ctl[f]["part_meme_racine"] for f in fams], "var(--s3)")],
                 "Même racine parmi les couples de remplissages différents (%)", fmt=lambda v: f"{v:.1f}")
     g4 = barres(["cadres", "formules"],
-                [("observé", [ctl[f]["un_seul_ensemble"] for f in fams], "var(--s3)"),
-                 ("hasard (moyenne)", [ctl[f]["hasard_seul_moyenne"] for f in fams], "var(--grey)")],
+                [("cases", [ctl[f]["un_seul_ensemble"] for f in fams], "var(--s3)")],
                 "Cases « un seul ensemble »", fmt=lambda v: f"{v:.0f}")
     ge = s["etendu"]
     g5 = barres(list(CA.SORTES_CASE), [("un mot seulement (M-53)", [ge["genres_avant"][g] for g in CA.SORTES_CASE], "var(--grey)"),
                                        ("tous les remplissages (M-54)", [ge["genres"][g] for g in CA.SORTES_CASE], "var(--s1)")],
                 "Cases de cadres : leur sorte, lue sur un mot ou sur tous les remplissages")
-    g6 = barres(["partagent une racine"], [("observé", [100 * ctl["etendu"]["part_partage"]], "var(--s3)"),
-                                           ("hasard (moyenne)", [100 * ctl["etendu"]["hasard_part_moyenne"]], "var(--grey)")],
+    g6 = barres(["partagent une racine"], [("couples", [100 * ctl["etendu"]["part_partage"]], "var(--s3)")],
                 "Cases de cadres : couples de remplissages différents qui partagent une racine (%)", fmt=lambda v: f"{v:.1f}")
     choix = {f: sorted((c for c in cases if c.famille == f and c.genre != "pas assez"),
                        key=lambda c: (-c.textes, c.fixe))[:N_FICHES] for f in fams}
@@ -131,24 +128,17 @@ ancré d'au moins {CA.TEXTES_MIN} textes, et le mot avant et après chaque formu
 fait de plusieurs mots, un mot sans racine ou le bord du segment sont comptés à part : ils ne sont pas lus par racine
 ici.</p>
 {g1}{g2}
-<h2>Les cases puisent-elles dans un même ensemble plus que le hasard ?</h2>
-<p>Contrôle : les remplissages d'un mot à racine sont rebattus entre les cases de même sorte (cadres ; formules), chaque
-case gardant sa taille ({ctl['cadre']['tirages']} tirages, graine {ctl['cadre']['graine']}). <b>Cadres</b> : même racine
-{100 * ctl['cadre']['part_meme_racine']:.1f} % des couples de remplissages différents, contre {100 * ctl['cadre']['hasard_part_moyenne']:.1f} %
-au hasard (au plus {100 * ctl['cadre']['hasard_part_max']:.1f} %) ; {ctl['cadre']['un_seul_ensemble']} cases « un seul ensemble »
-contre {ctl['cadre']['hasard_seul_moyenne']:.0f} (au plus {ctl['cadre']['hasard_seul_max']}). <b>Formules</b> :
-{100 * ctl['formule']['part_meme_racine']:.1f} % contre {100 * ctl['formule']['hasard_part_moyenne']:.1f} % ;
-{ctl['formule']['un_seul_ensemble']} cases « un seul ensemble » contre {ctl['formule']['hasard_seul_moyenne']:.0f}. Valeur p de
-permutation p &lt; {1 / (ctl['cadre']['tirages'] + 1):.3f} pour les quatre mesures.</p>
+<h2>Les cases puisent-elles dans un même ensemble ?</h2>
+<p><b>Cadres</b> : deux remplissages différents d'une case sont de même racine dans
+{100 * ctl['cadre']['part_meme_racine']:.1f} % des couples ; {ctl['cadre']['un_seul_ensemble']} cases puisent dans un seul
+ensemble. <b>Formules</b> : {100 * ctl['formule']['part_meme_racine']:.1f} % ; {ctl['formule']['un_seul_ensemble']} cases
+« un seul ensemble ».</p>
 {g3}{g4}
 <h2>Les remplissages de plusieurs mots (M-54)</h2>
 <p>Dans les cases de cadres, {s['etendu']['plusieurs']:,} remplissages font plusieurs mots ; {s['etendu']['plusieurs_a_racine']:,} ont au
 moins un mot à racine. Chaque remplissage est maintenant lu par <b>toutes ses racines</b> : deux remplissages différents
 « partagent » un ensemble s'ils ont au moins une racine commune. Couples de remplissages différents qui partagent une
-racine : <b>{100 * ctl['etendu']['part_partage']:.1f} %</b>, contre {100 * ctl['etendu']['hasard_part_moyenne']:.1f} % si les
-remplissages sont rebattus entre les cases (au plus {100 * ctl['etendu']['hasard_part_max']:.1f} %, {ctl['etendu']['tirages']} tirages) ;
-cases « un seul ensemble » : {ctl['etendu']['un_seul_ensemble']} contre {ctl['etendu']['hasard_seul_moyenne']:.0f} (au plus
-{ctl['etendu']['hasard_seul_max']}). {s['etendu']['plusieurs_avec_principale']:,} remplissages de plusieurs mots contiennent la racine
+racine : <b>{100 * ctl['etendu']['part_partage']:.1f} %</b> ; cases « un seul ensemble » : {ctl['etendu']['un_seul_ensemble']}. {s['etendu']['plusieurs_avec_principale']:,} remplissages de plusieurs mots contiennent la racine
 principale de leur case.</p>
 {g5}{g6}
 <h2>Les fiches</h2>

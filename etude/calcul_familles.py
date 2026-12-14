@@ -36,7 +36,6 @@ def main() -> None:
         print(f"familles : {d} …", flush=True)
         r = R.recenser(units, d, params)
         por = PO.ouvrir(r, params)
-        PO.noter_hasard(por, PO.hasard(r, por, params))
         vue_var = PO.vue_familles(por.fiches, params)
         e2 = G.etage2(r, params, aretes=[(f.a, f.b) for f in vue_var])
         rese = RS.construire(r, vue_var, e2.groupes, versets)

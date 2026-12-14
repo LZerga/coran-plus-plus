@@ -72,21 +72,21 @@ paires</a> (le registre) et <a href='ensembles.html'>les racines</a>.</p>
 <h2>1. Le texte et son annotation</h2>
 <div class='wrap'><table>
 <tr><th></th><th>source</th><th>empreinte SHA-256 du fichier lu</th></tr>
-<tr><td>texte</td><td>{E(t.get('nom', ''))} ; lu sans jamais être modifié (règles 1 et 2 du projet)</td><td><code>{E(t.get('empreinte', ''))}</code></td></tr>
-<tr><td>annotation</td><td>{E(a.get('nom', ''))} ; lue pour la racine et la base de chaque mot</td><td><code>{E(a.get('empreinte', ''))}</code></td></tr>
+<tr><td>texte</td><td>{E(t.get('nom', ''))} ; lu sans jamais être modifié (règles 1 et 2 du projet)</td><td class='small'><code>{E(t.get('empreinte', ''))}</code></td></tr>
+<tr><td>annotation</td><td>{E(a.get('nom', ''))} ; lue pour la racine et la base de chaque mot</td><td class='small'><code>{E(a.get('empreinte', ''))}</code></td></tr>
 </table></div>
 <p class='small'>Provenance, licences et dates de téléchargement : <code>data/SOURCES.md</code> du projet. La basmala en tête
 des sourates est mise à part (elle n'est un verset qu'en 1:1).</p>
 
 <h2>2. La forme d'un mot</h2>
 <ul>
-<li>Le mot est pris <b>tel qu'écrit</b> : un pronom ou une lettre collés restent dans le mot (لَقَٰدِرُون، لَه، عَلَيْه) ;
-<span class='ar' style='font-size:15px'>قَوْم</span> et <span class='ar' style='font-size:15px'>ٱلْقَوْم</span> sont deux
+<li>Le mot est pris <b>tel qu'écrit</b> : un pronom ou une lettre collés restent dans le mot (<span class='ar-i'>لَقَٰدِرُون، لَه، عَلَيْه</span>) ;
+<span class='ar-i'>قَوْم</span> et <span class='ar-i'>ٱلْقَوْم</span> sont deux
 formes (D-02).</li>
-<li>Seule la <b>واو</b> collée en tête de mot est un mot à part : <span class='ar' style='font-size:15px'>و يَقْدِر</span>
+<li>Seule la <b>واو</b> collée en tête de mot est un mot à part : <span class='ar-i'>و يَقْدِر</span>
 (D-02).</li>
-<li>Le الشكل intérieur est gardé (<span class='ar' style='font-size:15px'>يَقْدِر</span> et
-<span class='ar' style='font-size:15px'>يُقَدِّر</span> sont deux formes) ; les signes de récitation et de pause sont ôtés
+<li>Le الشكل intérieur est gardé (<span class='ar-i'>يَقْدِر</span> et
+<span class='ar-i'>يُقَدِّر</span> sont deux formes) ; les signes de récitation et de pause sont ôtés
 (D-03).</li>
 <li>La <b>voyelle finale</b> est mise à part, comme celle du pronom en ه qui la suit (D-04).</li>
 <li>De l'annotation, on lit seulement la <b>racine</b> d'un mot (s'il en a une) et sa <b>base</b> (le mot sans ses lettres et
@@ -94,21 +94,20 @@ pronoms collés), dont se sert le comparateur.</li>
 </ul>
 
 <h2>3. Les découpages et les textes</h2>
-<p>Deux découpages (M-01) : le <b>segment souple</b> (le verset coupé à ses pauses لازم، قلى، جائز، صلى) et le
+<p>Deux découpages (M-01) : le <b>segment souple</b> (le verset coupé à ses pauses <span class='ar-i'>لازم، قلى، جائز، صلى</span>) et le
 <b>verset</b>. Deux segments faits des mêmes formes dans le même ordre sont un seul <b>texte</b>, avec toutes ses
 références (M-04). Un texte répété dans une seule sourate est un refrain ; d'une sourate à l'autre, une formule
 entière.</p>
-<div class='wrap'><table><tr><th>découpage</th><th>segments</th><th>textes</th><th>textes répétés</th>
-<th>leurs occurrences</th><th>refrains</th><th>formules entières</th></tr>{lignes_textes}</table></div>
+<div class='wrap'><table><tr><th>découpage</th><th class='n'>segments</th><th class='n'>textes</th><th class='n'>textes répétés</th>
+<th class='n'>leurs occurrences</th><th class='n'>refrains</th><th class='n'>formules entières</th></tr>{lignes_textes}</table></div>
 <p class='small'>Les textes répétés, un par un : <a href='repetitions.html'>les répétitions</a>.</p>
 
 <h2>4. La porte : comment les paires sont trouvées</h2>
 <p>La porte dit quelles paires de textes on décrit ; elle ne conclut rien (M-16). Une paire est notée par les portes 1
-et 2 qui l'acceptent ; sinon par la porte 3 ; sinon par l'échelle (bases, puis racines) ; sinon par la porte « courte ».
-Le hasard (des textes mélangés) est une marque à côté, jamais un filtre (M-85).</p>
-<div class='wrap'><table><tr><th>porte</th><th>ce qu'elle demande</th><th>segments souples</th><th>versets</th></tr>
+et 2 qui l'acceptent ; sinon par la porte 3 ; sinon par l'échelle (bases, puis racines) ; sinon par la porte « courte ».</p>
+<div class='wrap'><table><tr><th>porte</th><th>ce qu'elle demande</th><th class='n'>segments souples</th><th class='n'>versets</th></tr>
 {lignes_portes}{total}</table></div>
-<p class='small'>Le détail, et ce que le hasard en produit : <a href='portes_souple.html'>la porte</a>
+<p class='small'>Le détail, avec deux graphiques : <a href='portes_souple.html'>la porte</a>
 (<a href='portes_aya.html'>en versets</a>).</p>
 
 <h2>5. La couverture</h2>

@@ -20,9 +20,9 @@ STYLE = """<style>
 .fiche{border-bottom:1px solid var(--line);padding:3px 0}.fcd>summary .partie{font-size:21px}
 .fcd .fc{border:none;padding:4px 0 8px 18px;margin:0}.fiche>summary{cursor:pointer;font-size:14px}
 .fiche .corps{padding:4px 0 8px 18px}.fiche .corps p{margin:4px 0}
-.arx{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:17px;unicode-bidi:isolate}
+.arx{direction:rtl;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:17px;unicode-bidi:isolate}
 .sch{display:inline-block;min-width:54px;font-size:12px;color:var(--ink2)}
-.rem{direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:16px;line-height:1.8}
+.rem{direction:rtl;text-align:right;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:16px;line-height:1.8}
 .rem .k{font-family:system-ui,sans-serif;font-size:11px;color:var(--ink2)}
 .vu{outline:2px solid var(--s2);outline-offset:2px}
 table.chiffres td{padding:2px 10px}table.chiffres td.sous{padding-left:28px;color:var(--ink2)}
@@ -229,11 +229,8 @@ def page_parties(r, ps: list[PA.Partie], s: dict) -> str:
             return ""
         c = ctl[fam]
         return (f"<li>{nom} : deux remplissages différents à racine sont de même racine dans "
-                f"<b>{100 * c['part_meme_racine']:.1f} %</b> des couples ; au hasard (les mêmes remplissages rebattus "
-                f"entre les cases de même sorte, {c['tirages']} tirages, graine {c['graine']}) : "
-                f"{100 * c['hasard_part_moyenne']:.1f} % en moyenne, {100 * c['hasard_part_max']:.1f} % au plus "
-                f"({c['cases']:,} cases, {c['remplissages_a_racine']:,} remplissages à racine). Une marque, pas un filtre."
-                f"</li>")
+                f"<b>{100 * c['part_meme_racine']:.1f} %</b> des couples ({c['cases']:,} cases, "
+                f"{c['remplissages_a_racine']:,} remplissages à racine).</li>")
 
     clo = s["cloture"]
     grands = [p for p in ps if p.textes >= TEXTES_FICHE]

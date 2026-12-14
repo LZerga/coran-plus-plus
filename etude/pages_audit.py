@@ -336,19 +336,20 @@ Calcul et contrôles du {E(a.get('date', ''))}, code {E(a.get('code', ''))}. Cha
 <div class='wrap'><table><tr><th>n°</th><th>problème (M-93)</th><th>avant</th><th>maintenant (M-95)</th><th>état</th></tr>{probs}</table></div>
 {g1}{g2}{g3}
 
-<h2>2. L'ordre inverse (M-87)</h2>
-<p>Deux mots seuls partagés, chacun à une place unique (sa forme n'apparaît qu'une fois dans chaque texte), dont l'ordre
-s'inverse d'un texte à l'autre ; les deux portent un petit ⇄. Segments : {nb(ma.get('paires_ordre_inverse', 0))} paires
-({nb(ma.get('mots_inverses', 0))} mots côté A) ; versets : {nb(mo.get('paires_ordre_inverse', 0))} paires. La place étant
-unique, l'inversion est un fait du texte et non un choix du comparateur. (Écrite d'abord pour tout couple qui en croise
-un autre, la marque touchait 8 949 paires de segments sur 29 443 : un bloc entier était marqué dès qu'un mot seul le
-croisait, et la place d'un mot qui revient est un choix du comparateur ; elle a été ramenée aux mots de M-87.) Les autres
-déplacements se voient au survol : le vis-à-vis d'un mot s'éclaire.</p>
+<h2>2. L'ordre inverse (M-87, M-96 (2))</h2>
+<p>Deux voisins (deux mots, un mot et une suite, deux suites, ou un couple de même base ou de même racine ; rien entre eux,
+ou une seule واو) qui échangent leur place d'un texte à l'autre, et jamais dans l'ordre de l'un dans l'autre ; le plus
+court des deux porte un petit ⇄ (les deux s'ils ont la même longueur). Segments : {nb(ma.get('paires_ordre_inverse', 0))}
+paires ({nb(ma.get('mots_inverses', 0))} mots côté A) ; versets : {nb(mo.get('paires_ordre_inverse', 0))} paires. La
+règle de M-95 (deux mots seuls à place unique, où qu'ils soient) marquait 876 paires de segments, surtout des mots
+éloignés l'un de l'autre, et laissait de côté des inversions célèbres (<span class='ar-i'>ٱلْكِتَٰب و قُرْءَان</span> /
+<span class='ar-i'>ٱلْقُرْءَان و كِتَاب</span>, 15:1 / 27:1) : voir la page d'essai M-96. Les autres déplacements se voient
+au survol : le vis-à-vis d'un mot s'éclaire.</p>
 <ul class='small'>{ex}</ul>
 
 <h2>3. Les contrôles</h2>
 <div class='wrap'><table><tr><th>découpage</th><th>contrôle</th><th>ce qu'il vérifie</th><th>juste ?</th><th>trouvé</th></tr>{ctl}</table></div>"""
-    return page("La description arrêtée : contrôles (M-95)", corps)
+    return page("La description : contrôles (M-95, M-96)", corps)
 
 
 def main() -> None:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from .pages import E, NOMS, barres, page as page_etude
 
 STYLE = """<style>
-.arx{direction:rtl;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:19px;unicode-bidi:isolate}
+.arx{direction:rtl;font-family:var(--ar,'Sakkal Majalla','Traditional Arabic',serif);font-size:19px;unicode-bidi:isolate}
 td.arx{text-align:right}
 .bt{display:inline-block;height:9px;background:var(--s1);border-radius:2px;vertical-align:middle;margin-right:6px}
 .rac{color:var(--s2);cursor:pointer;border-bottom:1px dotted var(--s2)}
@@ -71,9 +71,7 @@ def page(res: dict) -> str:
                 [(NOMS[d], [res[d]["forme_change"], res[d]["composition_change"], res[d]["partie_change"]], c)
                  for d, c in zip(ds, ("var(--s1)", "var(--s3)"))], "Paires qui changent avec la seconde lecture")
     ctl = barres([NOMS[d] for d in ds],
-                 [("observé", [res[d]["controle"]["observe"] for d in ds], "var(--s1)"),
-                  ("hasard, moyenne", [res[d]["controle"]["hasard_moyenne"] for d in ds], "var(--grey)"),
-                  ("hasard, au plus", [res[d]["controle"]["hasard_max"] for d in ds], "var(--s2)")],
+                 [("parties communes", [res[d]["controle"]["observe"] for d in ds], "var(--s1)")],
                  "Parties communes d'au moins 3 textes avec une place de racine")
     c = s["controle"]
     tr = list(s["transitions"].items())
@@ -115,9 +113,7 @@ changer).</p>
 textes de chacune (M-88).</p>
 <div class='wrap'><table><tr><th>racine</th><th>places</th><th>exemples (références)</th></tr>{rac}</table></div>
 <h2>Les parties communes de la seconde lecture</h2>
-<p>Contrôle (une marque, pas un filtre) : <b>{c['observe']}</b> parties communes d'au moins 3 textes ont une place de
-racine ; quand les racines sont rebattues entre les places de racine des paires de même forme ({c['tirages']} tirages,
-graine {c['graine']}) : {c['hasard_moyenne']:.1f} en moyenne, {c['hasard_max']} au plus (p = {str(round(c['p'], 3)).replace('.', ',')}).</p>
+<p><b>{c['observe']}</b> parties communes d'au moins 3 textes ont une place de racine.</p>
 {ctl}
 <h3>Les plus grandes parties communes qui ont une place de racine</h3>
 <div class='wrap'><table><tr><th>partie commune</th><th>forme</th><th>textes</th></tr>{gr}</table></div>

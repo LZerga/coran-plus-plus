@@ -73,11 +73,6 @@ def test_exemple_aya_ayat(souple):
     assert any([o.nom for o in p.ops] == ["O2-E3"] for p in found)
 
 
-def test_hasard_reproductible(souple):
-    p = dict(PARAMS, hasard={"graine": 1, "tirages": 1})
-    assert R.hasard(souple, p) == R.hasard(souple, p)
-
-
 def test_verset(units):
     v = R.recenser(units, "aya", PARAMS)
     assert R.resume(v)["paires"] == {"A": 277, "B": 76}

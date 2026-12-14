@@ -6,95 +6,68 @@ import collections
 
 from . import portes as PO
 from . import couleurs as CL
-from .pages import E, NOMS, barres, page, texte_marque
+from .pages import E, NOMS, barres, nb, page, texte_marque
 from .recensement import Recensement
 
 LIMITE_FORMULES = 3000      # la vue « formule » est longue : la page montre les premières, le CSV a tout
 
 
-def _m(has: dict, cle: str) -> tuple[float, float]:
-    x = has.get(cle)
-    return (x["reel"], x["moyenne"]) if x else (0, 0.0)
-
-
-def _pc(h: float, r: float) -> str:
-    return f"{100 * h / r:.1f} %" if r else "—"
-
-
-def graphiques(portes: PO.Portes, has: dict, params: dict) -> str:
-    out = []
-    for porte, nom in (("1", "porte 1 seulement"), ("2", "porte 2 seulement"), ("1+2", "les portes 1 et 2"),
-                       ("3", "la seule porte 3 (à vérifier)")):
-        rv = [_m(has, f"porte|{porte}|{t}") for t in range(len(PO.TRANCHES))]
-        out.append(barres(PO.NOMS_TRANCHES, [("texte réel", [a for a, _ in rv], "var(--s1)"),
-                                             ("hasard (moyenne)", [h for _, h in rv], "var(--grey)")],
-                          f"Paires entrées par {nom}, selon la longueur du plus court texte",
-                          notes=[f"hasard {_pc(h, a)}" for a, h in rv]))
-    q = [_m(has, f"degre|{k}") for k in range(4)]
+def graphiques(portes: PO.Portes, params: dict) -> str:
+    """Les paires de la porte, par porte et par longueur du plus court texte ; et par part de mots identiques (M-96 :
+    sans le hasard)."""
+    c = PO._comptes(portes.fiches, params)
+    series = [(nom, [c[("porte", porte, t)] for t in range(len(PO.TRANCHES))], coul)
+              for porte, nom, coul in (("1", "porte 1 seulement", "var(--s1)"), ("2", "porte 2 seulement", "var(--s3)"),
+                                       ("1+2", "portes 1 et 2", "var(--s4)"), ("3", "porte 3 seulement", "var(--s2)"))]
+    out = [barres(PO.NOMS_TRANCHES, series, "Les paires, par porte et selon la longueur du plus court texte (mots)")]
     out.append(barres(["< 25 %", "25–50 %", "50–75 %", "≥ 75 %"],
-                      [("texte réel", [a for a, _ in q], "var(--s1)"), ("hasard (moyenne)", [h for _, h in q], "var(--grey)")],
-                      "Toutes les paires : part des mots identiques du plus long texte",
-                      notes=[f"hasard {_pc(h, a)}" for a, h in q]))
-    var = PO.vue(portes.fiches, "variation", params)
-    z = collections.Counter(min(f.zones, 4) for f in var)
-    d = collections.Counter(f.disposition for f in var)
-    out.append(barres(["1", "2", "3", "4 +"], [("paires", [z[k] for k in (1, 2, 3, 4)], "var(--s3)")],
-                      "Vue « variation » : nombre de zones"))
-    out.append(barres(["groupés (deux)", "dispersés (un)", "dispersés (deux)"],
-                      [("paires", [d[k] for k in PO.DISPOSITIONS], "var(--s2)")],
-                      "Vue « variation » : disposition des mots comptés"))
+                      [("paires", [c[("degre", k)] for k in range(4)], "var(--s1)")],
+                      "Les paires, selon la part des mots identiques du plus long texte"))
     return "".join(out)
 
 
-def page_portes(r: Recensement, portes: PO.Portes, has: dict, params: dict, critere: tuple[float, bool]) -> str:
+def page_portes(r: Recensement, portes: PO.Portes, params: dict) -> str:
+    """La porte (M-16, M-20, M-46) : comment les paires sont trouvées ; présentation sans le hasard (M-96)."""
     fs = portes.fiches
     pp = params["porte"]
-    tot, toth = _m(has, "total")
-    av, avh = _m(has, "vue|a_verifier")
-    ps, psh = _m(has, "par_suites")
-    var, varh = _m(has, "vue|variation")
-    frm, frmh = _m(has, "vue|formule")
     d = NOMS[r.decoupage]
     suf = r.decoupage
+    v = params["vues"]
+    n = collections.Counter(f.porte for f in fs)
     corps = f"""
-<h1>La porte et les fiches — {d}</h1>
-<p>Trois étages (M-16). La <b>porte</b> dit quelles paires de textes on examine ; elle ne conclut rien. La
-<b>fiche</b> de chaque paire note tout, sans rien rejeter. Les <b>vues</b> trient les fiches ; leurs seuils sont des
-réglages, et le hasard (mots mélangés entre les textes, {params['hasard']['tirages']} tirages) est donné à côté.</p>
-<ul>
-<li><b>Porte 1</b> : au moins {pp['mots_comptes_min']} mots communs comptés, où qu'ils soient. Les {len(portes.surveilles)} mots
-surveillés (sans racine dans l'annotation, ou présents dans au moins {100 * pp['frequent']:.0f} % des textes) ne comptent que
-pris dans une suite commune d'au moins {pp['suite_min']} mots identiques.</li>
-<li><b>Porte 2</b> : une seule zone de changement, tout le reste identique et à la même place (plus court texte d'au
-moins {pp['porte2_court_min']} mots, au moins {pp['porte2_identiques_min']} mots identiques) ; ou deux zones d'un seul mot
-chacune — essai écarté : hasard 21,9 % (M-17).</li>
-<li><b>Porte 3</b> (M-20) : au plus {pp.get('porte3_zones_max', 2)} zones de toute taille (un mot déplacé compte pour une zone), le
-reste identique, au moins {100 * params['vues']['variation_degre_min']:.0f} % de mots identiques. Elle évite de perdre de vraies
-متشابهات, mais pour les textes courts sa structure seule ne les distingue pas d'une coïncidence : ses paires forment la
-vue « à vérifier », séparée, avec le hasard de leur case. <b>M-50</b> (validation à l'aveugle par sous-type) : les paires
-de type {', '.join(params['vues'].get('porte3_variation') or []) or 'aucun'} passent dans la vue « variation » (leur fiche
-garde la marque « porte 3 ») ; seules les autres restent « à vérifier ».</li>
-<li><b>L'échelle</b> (M-46, décision de l'auteur) : une paire qu'aucune porte par formes n'a fait entrer entre par la porte
-<b>« bases »</b> quand ses mots alignés identiques ou de même base (une lettre ou un pronom : <bdi class='ar'>غَفُور</bdi> /
-<bdi class='ar'>غَفُورا</bdi>) font au moins {100 * params['vues']['variation_degre_min']:.0f} % du plus long texte ; sinon par la porte
-<b>« racines »</b> en comptant aussi les mots de même racine, autre صيغة (<bdi class='ar'>يُجْزَوْن</bdi> / <bdi class='ar'>تُجْزَوْن</bdi>) :
-{sum(f.porte == 'bases' for f in fs):,} et {sum(f.porte == 'racines' for f in fs):,} paires, dans la vue « variation ».</li>
-<li><b>La porte « courte »</b> (M-46, M-03 assouplie) : deux textes de 2 ou 3 cases, une seule zone, au moins 2 mots
-identiques dont un mot non surveillé : {sum(f.porte == 'courte' for f in fs):,} paires (niveau C), dans la vue « variation ».</li>
-</ul>
-<p>Chaque fiche porte sa <b>composition</b> : le nombre de mots alignés identiques, de même base, de même racine. Tous
-les mots alignés non identiques sont réunis dans <code>tables/tachabuh_{suf}.csv</code> (forme, forme, nature, racine,
-nombre de paires) : la matière pour l'étude des صيغ.</p>
-<p><b>{tot:,}</b> paires entrent (hasard {toth:.0f}, {_pc(toth, tot)}). Vue « variation d'un même texte » (au moins
-{100 * params['vues']['variation_degre_min']:.0f} % de mots identiques) : <a href='vue_variation_{suf}.html'><b>{var:,}</b> paires</a>
-(hasard {varh:.0f}, {_pc(varh, var)}). Vue « partage » (moins de la moitié de mots identiques) : <a href='vue_formule_{suf}.html'>{frm:,} paires</a>
-(hasard {frmh:.0f}, {_pc(frmh, frm)}). Vue « à vérifier » (porte 3, hors des sous-types passés par M-50) : <a href='vue_a_verifier_{suf}.html'>{av:,}
-paires</a> (hasard {avh:.0f}, {_pc(avh, av)}).</p>
-<p>Marques : <b>par des suites de mots surveillés seulement</b> {ps:,} paires
-(hasard {psh:.0f}) ; inclusions {sum(f.inclusion for f in fs):,}.</p>
-{graphiques(portes, has, params)}
-<p class='small'>Le tableau complet des fiches est dans <code>tables/fiches_{suf}.csv</code>.</p>"""
-    return page(f"Porte et fiches — {d}", corps)
+<h1>La porte <span class='small'>({d})</span></h1>
+<p>La porte dit quelles paires de textes sont décrites ; elle ne conclut rien. Une paire entre par l'une des portes
+ci-dessous, et chacune est décrite, sans seuil, dans <a href='registre_{suf}.html'>le registre des paires</a>.</p>
+<div class='wrap'><table>
+<tr><th>porte</th><th>ce qu'elle demande</th><th class='n'>paires</th></tr>
+<tr><td><b>1</b></td><td>au moins {pp['mots_comptes_min']} mots communs, où qu'ils soient ; les {nb(len(portes.surveilles))} mots
+surveillés (sans racine dans l'annotation, ou présents dans au moins {100 * pp['frequent']:.0f} % des textes) ne comptent
+que pris dans une suite commune d'au moins {pp['suite_min']} mots identiques</td><td class='n'>{nb(n['1'])}</td></tr>
+<tr><td><b>2</b></td><td>une seule zone de changement, tout le reste identique et à la même place (le plus court texte a au
+moins {pp['porte2_court_min']} mots, dont au moins {pp['porte2_identiques_min']} identiques)</td><td class='n'>{nb(n['2'])}</td></tr>
+<tr><td><b>1 et 2</b></td><td>les deux à la fois</td><td class='n'>{nb(n['1+2'])}</td></tr>
+<tr><td><b>3</b></td><td>seulement elle : au plus {pp.get('porte3_zones_max', 2)} zones de toute taille (un mot déplacé compte
+pour une zone), le reste identique, au moins {100 * v['variation_degre_min']:.0f} % de mots identiques</td>
+<td class='n'>{nb(n['3'])}</td></tr>
+<tr><td><b>bases</b></td><td>l'échelle (M-46) : les mots alignés identiques ou de même base (une lettre ou un pronom :
+<span class='ar-i'>غَفُور</span> / <span class='ar-i'>غَفُورا</span>) font la moitié du plus long texte</td>
+<td class='n'>{nb(n['bases'])}</td></tr>
+<tr><td><b>racines</b></td><td>la même chose en comptant aussi les mots de même racine, autre صيغة
+(<span class='ar-i'>يُجْزَوْن</span> / <span class='ar-i'>تُجْزَوْن</span>)</td><td class='n'>{nb(n['racines'])}</td></tr>
+<tr><td><b>courte</b></td><td>deux textes de 2 ou 3 mots, une seule zone, au moins 2 mots identiques dont un mot non
+surveillé (M-03 assouplie)</td><td class='n'>{nb(n['courte'])}</td></tr>
+<tr><td></td><td><b>toutes les paires</b></td><td class='n'><b>{nb(len(fs))}</b></td></tr>
+</table></div>
+<p>La porte 2 a aussi été essayée avec deux zones d'un seul mot chacune ; cette variante n'est pas retenue (M-17). Les
+paires de la seule porte 3, hors des sous-types que vos jugements ont fait passer (M-50), portent dans le registre la marque
+« à vérifier (A3) » : une ouverture commune, puis un mot partagé décalé (M-94). Marques de la fiche :
+{nb(sum(f.par_suites_surveillees for f in fs))} paires entrées par des suites de mots surveillés seulement ;
+{nb(sum(f.inclusion for f in fs))} où le plus court texte est contenu en entier dans le long.</p>
+{graphiques(portes, params)}
+<p class='small'>Chaque fiche porte sa composition (mots alignés identiques, de même base, de même racine) : tableau complet
+dans <code>tables/fiches_{suf}.csv</code> ; tous les couples de mots alignés non identiques dans
+<code>tables/tachabuh_{suf}.csv</code>. Les vues (variation, partage) qui rangent ces paires sont dans l'analyse.</p>"""
+    return page(f"La porte — {d}", corps)
 
 
 SOUS_PARTAGE = {"formule_partagee": "Formule partagée", "partage_faible": "Partage faible"}   # M-48 bis
@@ -216,24 +189,3 @@ for(const tr of document.querySelectorAll('#t tr[data-n]')){{
 for(const el of [fn,fp,fz,fd]) el.onchange=f; fq.oninput=f; f();
 </script>"""
     return page(f"{titre} — {NOMS[r.decoupage]}", corps)
-
-
-def section_accueil(res: dict, has: dict, crit: dict) -> str:
-    rows = ""
-    for d, x in res.items():
-        h = has[d]
-        rows += (f"<tr><td>{NOMS[d]}</td><td class='n'>{x['fiches']:,}</td><td class='n'>{h['total']['moyenne']:.0f}</td>"
-                 f"<td class='n'><a href='vue_variation_{d}.html'>{x['vue_variation']:,}</a></td>"
-                 f"<td class='n'>{h['vue|variation']['moyenne']:.0f}</td>"
-                 f"<td class='n'><a href='vue_formule_{d}.html'>{x['vue_formule']:,}</a></td>"
-                 f"<td class='n'><a href='vue_a_verifier_{d}.html'>{x['vue_a_verifier']:,}</a></td>"
-                 f"<td class='n'>{h.get('vue|a_verifier', {}).get('moyenne', 0):.0f}</td><td class='n'>{x['par_suites_surveillees']:,}</td>"
-                 f"<td><a href='portes_{d}.html'>porte et graphiques</a></td></tr>")
-    return f"""
-<h2>Lot 1 bis : la porte, les fiches, les vues (M-16)</h2>
-<p>La porte (union des portes 1, 2 et 3) remplace la règle d'admission du lot 1 (60 %, inclusion, filtre de 6 cases).
-Aucune paire n'est rejetée après la porte : chacune a sa fiche, et les vues sont des tris. La vue « à vérifier » réunit
-les paires de la seule porte 3 (M-20). Les familles, les cadres et le réseau (lot 2 bis) sont construits sur la vue
-« variation ».</p>
-<div class='wrap'><table><tr><th>découpage</th><th>paires (fiches)</th><th>hasard</th><th>vue « variation »</th><th>hasard</th>
-<th>vue « partage »</th><th>vue « à vérifier »</th><th>hasard</th><th>par suites surveillées</th><th></th></tr>{rows}</table></div>"""

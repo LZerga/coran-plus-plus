@@ -17,9 +17,6 @@ TAG_GRAMMAIRE = ("<br><span class='tag' title='deux remplissages ne diffèrent q
                  "rime vient de la terminaison de l’accusatif : la langue peut imposer l’option'>la grammaire décide</span>")
 TAG_CONSTRUCTION = ("<br><span class='tag' title='la case porte le dernier mot du verset : la rime en découle'>"
                     "par construction</span>")
-TAG_HASARD = ("<br><span class='tag' title='la combinaison revient plus souvent que lorsque les mots sont échangés au "
-              "hasard entre les lignes du cadre (marque seulement, M-22, M-40)'>au-delà du hasard</span>")
-
 
 def _refs(refs: list[str], n: int = 8) -> str:
     return E(", ".join(refs[:n]) + (f" … (+{len(refs) - n})" if len(refs) > n else ""))
@@ -46,8 +43,7 @@ def _fiche(g: RG.Regle) -> str:
             f"<td class='n'>{coran(g)}</td>"
             f"<td class='n'>{g.sourates}</td>"
             f"<td class='small'>{_refs(g.suivent)}</td><td class='small'>{len(g.exceptions)} : {_refs(g.exceptions)}</td>"
-            f"<td class='small'>{TAG_HASARD if g.marque_hasard else ''}"
-            f"{TAG_CONSTRUCTION if g.construction else ''}{TAG_GRAMMAIRE if g.grammaire else ''}</td></tr>")
+            f"<td class='small'>{TAG_CONSTRUCTION if g.construction else ''}{TAG_GRAMMAIRE if g.grammaire else ''}</td></tr>")
 
 
 TETE = ("<tr><th>cadre</th><th>combinaison</th><th>quand x porte a : y porte b</th><th>b dans tout le cadre</th>"
@@ -60,8 +56,7 @@ def page_regles(r: Recensement, t: RG.Etage3, params: dict, titre: str = "Règle
     s = RG.resume(t, params)
     var = [g for g in t.regles if g.source == "variation"]
     st = collections.Counter(g.statut for g in var)
-    g1 = barres([PARTS[x] for x in LECTURES], [("liens", [st[x] for x in LECTURES], "var(--s1)"),
-                                 ("dont au-delà du hasard", [sum(g.marque_hasard for g in var if g.statut == x) for x in LECTURES], "var(--grey)")],
+    g1 = barres([PARTS[x] for x in LECTURES], [("liens", [st[x] for x in LECTURES], "var(--s1)")],
                 "Les liens par part des lignes où y porte b quand x porte a (tout le Coran)")
     pdc = [c for c in t.cases if c.point_de_choix]
     bins = [(0, .5), (.5, 1), (1, 1.5), (1.5, 2), (2, 99)]
@@ -105,13 +100,12 @@ dans combien de sourates, et (M-44) combien de fois b s'écrit dans tout le Cora
 occurrences est dans ce cadre après a. Exemple : dans le cadre <bdi class='ar'>ٱلْحَمْد لِلَّه</bdi>, quand le mot
 après est <bdi class='ar'>رَبّ</bdi>, le dernier mot est <bdi class='ar'>ٱلْعَٰلَمِين</bdi> dans 6 lignes sur 6 (100 %) ;
 dans tout le cadre, ce dernier mot n'est <bdi class='ar'>ٱلْعَٰلَمِين</bdi> que dans 32 % des lignes. Un lien de moins de
-{params['regles']['lignes_min']} lignes où x porte a n'est pas lu. Le hasard n'est plus qu'une <b>marque</b> (« au-delà du
-hasard ») : rien n'est filtré par lui. Une fiche décrit une combinaison de mots ; elle ne dit jamais ce qu'un choix
+{params['regles']['lignes_min']} lignes où x porte a n'est pas lu. Une fiche décrit une combinaison de mots ; elle ne dit jamais ce qu'un choix
 signifie.</p>
 <p>{s['cadres']} cadres, {s['lignes']:,} lignes ; {s['points_de_choix']:,} points de choix (liberté moyenne {s['liberte_moyenne']} bit) ;
 {s['remplissages_uniques']:,} remplissages n'apparaissent qu'une fois. {len(var):,} liens : {st['toujours']:,} à 100 %,
-{st['le plus souvent']:,} de 50 à 99 %, {st['parfois']:,} de moins de 50 %, {st['pas assez de cas']:,} de moins de 4 lignes ;
-{s['marque_hasard']:,} portent la marque du hasard. Parmi les liens d'au moins 50 %, {s['par_construction']}
+{st['le plus souvent']:,} de 50 à 99 %, {st['parfois']:,} de moins de 50 %, {st['pas assez de cas']:,} de moins de 4 lignes.
+Parmi les liens d'au moins 50 %, {s['par_construction']}
 sont « par construction » (la case porte le dernier mot du verset : la rime en découle) et {s['grammaire_decide']} portent
 « la grammaire décide » ; {s['nets_hors_marques']:,} n'ont aucune des deux marques.</p>
 {g1}{g4}{g5}{g3}{g2}
@@ -132,23 +126,21 @@ sont « par construction » (la case porte le dernier mot du verset : la rime en
 
 def page_cadres_courts(r: Recensement, t4: RG.Etage4, params: dict) -> str:
     s4 = RG.resume4(t4, params)
-    ratio = lambda c: len(c.textes) / max(c.hasard["moyenne"], 0.5)  # noqa: E731
-    bins = [(0, 2), (2, 5), (5, 10), (10, 50), (50, 1e9)]
-    g = barres(["< 2", "2–5", "5–10", "10–50", "≥ 50"],
-               [("cadres courts", [sum(a <= ratio(c) < b for c in t4.cadres) for a, b in bins], "var(--s1)")],
-               "Textes qui portent le cadre, divisé par la moyenne du hasard")
+    bins = [(2, 3), (3, 5), (5, 10), (10, 50), (50, 1e9)]
+    g = barres(["2", "3–4", "5–9", "10–49", "≥ 50"],
+               [("cadres courts", [sum(a <= len(c.textes) < b for c in t4.cadres) for a, b in bins], "var(--s1)")],
+               "Cadres courts, selon le nombre de textes qui les portent (tout le Coran)")
     rows = "".join(
         f"<tr><td class='ar' style='font-size:16px'>{E(str(c.cadre))}</td><td class='small'>{E(c.noyaux[0])}</td>"
-        f"<td class='n'>{len(c.textes)}</td><td class='n'>{c.hasard['moyenne']:.1f} (max {c.hasard['max']})</td>"
-        f"<td class='small'>{E(t4.statut_cadre[str(c.cadre)])}</td></tr>"
+        f"<td class='n'>{len(c.textes)}</td></tr>"
         for c in sorted(t4.cadres, key=lambda c: -len(c.textes)))
     avant = f"""
 <p>Lot 4 (M-26). Les textes de 3 mots ou moins ne passent par aucune porte ; leurs variations sont étudiées par des
 <b>cadres courts</b> : deux formes fixes dans l'ordre (venus des noyaux du lot 2 bis, et des paires de textes courts à une
-seule zone), cherchés dans tout le Coran. {s4['cadres_courts']} cadres courts ({E(str(s4['sources']))}) ; leur répétition
-comparée au hasard (une marque) : {E(str(s4['repetition']))}. Tous sont lus comme au lot 3.</p>{g}
-<details><summary class='small'>Les {s4['cadres_courts']} cadres courts, leur répétition et le hasard</summary>
-<div class='wrap'><table><tr><th>cadre</th><th>source</th><th>textes</th><th>hasard</th><th>répétition</th></tr>{rows}</table></div></details>"""
+seule zone), cherchés dans tout le Coran. {s4['cadres_courts']} cadres courts ({E(str(s4['sources']))}). Tous sont lus comme au
+lot 3.</p>{g}
+<details><summary class='small'>Les {s4['cadres_courts']} cadres courts et le nombre de textes qui les portent</summary>
+<div class='wrap'><table><tr><th>cadre</th><th>source</th><th class='n'>textes</th></tr>{rows}</table></div></details>"""
     return page_regles(r, t4.analyse, params, "Cadres courts : points de choix et liens", "regles_courts", avant)
 
 

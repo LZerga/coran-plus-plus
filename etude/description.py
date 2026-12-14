@@ -21,9 +21,14 @@ MARQUE_A3 = "à vérifier (A3)"
 COLONNES = ["id", "porte", "texte_a", "refs_a", "texte_b", "refs_b", "couleurs", "marque"]
 
 
+def ordre_inverse(params: dict) -> str:
+    """La règle de la marque « ordre inverse » (M-96 (2)) : `voisins` par défaut, `places_uniques` (M-95)."""
+    return (params.get("description") or {}).get("ordre_inverse", "voisins")
+
+
 def ligne(n: int, prefixe: str, r, f, params: dict) -> dict:
     ta, tb = r.textes[f.a], r.textes[f.b]
-    ca, cb = CL.codes(ta.seg.els, tb.seg.els)
+    ca, cb = CL.codes(ta.seg.els, tb.seg.els, ordre=ordre_inverse(params))
     return {"id": f"{prefixe}{n:05d}", "porte": f.porte, "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs),
             "texte_b": " ".join(tb.forms), "refs_b": " ".join(tb.refs), "couleurs": CL.ecrire(ca, cb),
             "marque": MARQUE_A3 if PO.nom_vue(f, params) == "a_verifier" else "", "a": f.a, "b": f.b}
@@ -71,6 +76,7 @@ def resume(rows: list[dict]) -> dict:
                         c["a_place_non_unique"] += "nu" in mq
                     if k == "r":
                         c["a_couples_r"] += 1
+                        c["a_couples_base" if code in (1, 2) else "a_couples_racine"] += 1
                     c["a_ordre_inverse"] += "x" in mq
                 marques_paire |= mq
         c["paires_ordre_inverse"] += "x" in marques_paire

@@ -17,36 +17,48 @@ OPS_COURTS = {"O1": "ajout", "O2-E4": "autre racine", "O2-E3": "même racine", "
               "O2-E2": "pronom", "O3": "inversion"}
 
 CSS = """
-:root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#e4e3de;--soft:#f0efec;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--grey:#b4b2aa;--hl:#fde7c2}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#383835;--soft:#262624;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--grey:#6b6a65;--hl:#5a4316}}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,'Segoe UI',Arial,sans-serif;margin:0 auto;padding:16px;max-width:1150px}
-h1{font-size:21px}h2{font-size:16px;margin-top:30px}p,li{color:var(--ink2);font-size:14px;line-height:1.55}
-a{color:var(--s1)}nav a{margin-right:14px;font-size:14px}
-.wrap{overflow-x:auto}table{border-collapse:collapse;font-size:14px}
-td,th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}th{font-size:12px;color:var(--ink2);font-weight:500;text-align:left}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-.ar{direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:18px;line-height:1.7}
+:root{--bg:#fbfaf7;--ink:#1c1b19;--ink2:#56544e;--line:#e5e2da;--soft:#f1efe9;--s1:#2a6fc9;--s2:#e0662e;--s3:#1a9e70;--s4:#7c5cc4;--grey:#a9a69d;--hl:#fde7c2;
+--ar:'Sakkal Majalla','Traditional Arabic','Arabic Typesetting','Amiri',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#383835;--soft:#262624;--s1:#4a8fe8;--s2:#e0662e;--s3:#22a978;--s4:#9b7fe0;--grey:#6b6a65;--hl:#5a4316}}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.55;margin:0 auto;padding:14px 28px 40px;max-width:1120px}
+h1{font-size:25px;font-weight:600;letter-spacing:-.005em;margin:18px 0 10px}
+h2{font-size:18px;font-weight:600;margin:34px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:15.5px;font-weight:600;margin:22px 0 8px}
+p,li{color:var(--ink2);font-size:15px;line-height:1.6}
+a{color:var(--s1);text-decoration:none}a:hover{text-decoration:underline}
+nav a{margin-right:14px;font-size:14px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;font-size:14px;margin:6px 0 16px}
+td,th{border:0;border-bottom:1px solid var(--line);padding:6px 12px;vertical-align:top;text-align:left}
+th{font-size:12px;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--grey);vertical-align:bottom}
+tr:last-child td{border-bottom:0}tbody tr:hover td,table tr:hover td{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ar{direction:rtl;text-align:right;font-family:var(--ar);font-size:21px;line-height:1.85}
+.ar-i{font-family:var(--ar);font-size:1.3em;unicode-bidi:isolate}
 .ch{background:var(--hl);border-radius:3px;padding:0 2px}
 .refs{font-size:12px;color:var(--ink2);direction:ltr;max-width:220px}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px;margin:1px;white-space:nowrap}
 .niv-A{color:var(--s1)}.niv-B{color:var(--s2)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.filters select,.filters input{font-size:14px;padding:3px}
 .chart text{font-size:11px;fill:var(--ink2)}.chart .t{font-size:12px;fill:var(--ink)}
-.small{font-size:12px;color:var(--ink2)}
-.cb{background:color-mix(in srgb,var(--s1) 20%,transparent);border-radius:3px;padding:0 2px}
-.cs{background:color-mix(in srgb,var(--s3) 24%,transparent);border-radius:3px;padding:0 2px}
-.cr{background:color-mix(in srgb,var(--s2) 20%,transparent);border-bottom:2px solid var(--s2);border-radius:3px;padding:0 2px;cursor:help}
+.small{font-size:12.5px;color:var(--ink2)}
+.cb{background:color-mix(in srgb,var(--s1) 18%,transparent);border-radius:3px;padding:0 2px}
+.cs{background:color-mix(in srgb,var(--s3) 22%,transparent);border-radius:3px;padding:0 2px}
+.cr{background:color-mix(in srgb,var(--s2) 18%,transparent);border-bottom:2px solid var(--s2);border-radius:3px;padding:0 2px;cursor:help}
+.cq{background:color-mix(in srgb,var(--s4) 16%,transparent);border-bottom:2px solid var(--s4);border-radius:3px;padding:0 2px;cursor:help}
 .cw{text-decoration:underline;text-decoration-color:var(--s3);text-decoration-thickness:2px;text-underline-offset:7px;padding:0 2px}
-.nu{outline:1px dashed var(--ink2);outline-offset:1px}
-.inv::after{content:'⇄';font-size:11px;vertical-align:super;color:var(--ink2);margin-inline-start:2px}
+.nu{text-decoration:underline dotted var(--ink2);text-decoration-thickness:1px;text-underline-offset:9px}
+.cw.nu{text-decoration:underline dotted var(--s3);text-decoration-thickness:2px;text-underline-offset:7px}
+.inv::after{content:'⇄';font-family:'Segoe UI',sans-serif;font-size:11px;vertical-align:super;color:var(--s2);margin-inline-start:2px}
 .hl{box-shadow:0 0 0 2px var(--ink);border-radius:3px}
-.trace{margin-top:36px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--ink2);line-height:1.5}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--ink2);margin:10px 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.legende>span{white-space:nowrap}.legende .sep{width:1px;height:16px;background:var(--grey)}.legende .aide{font-size:12px;color:var(--grey)}
+.trace{margin-top:40px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--grey);line-height:1.5}
 .ref{border-bottom:1px dotted var(--s1);cursor:pointer;white-space:nowrap}
 #verset{display:none;position:fixed;left:16px;right:16px;bottom:16px;max-width:900px;margin:0 auto;z-index:20;
 background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.18);padding:10px 14px}
 #verset .v-tete{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
 #verset button{font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:4px;color:var(--ink);cursor:pointer}
-#verset .v-texte{direction:rtl;text-align:right;font-family:'Amiri','Traditional Arabic','Arial',serif;font-size:24px;line-height:2;color:var(--ink);max-height:40vh;overflow:auto}
+#verset .v-texte{direction:rtl;text-align:right;font-family:var(--ar);font-size:26px;line-height:2;color:var(--ink);max-height:40vh;overflow:auto}
 """
 
 SCRIPTS = "<script src='versets.js' defer></script><script src='refs.js' defer></script>"
@@ -297,91 +309,3 @@ def page_repetitions(r: Recensement) -> str:
 fois par sourate (M-04) ; le nombre d'occurrences est donné ici.</p>
 <div class='wrap'><table><tr><th>fois</th><th>sourates</th><th>sorte</th><th>texte</th><th>références</th></tr>{rows}</table></div>"""
     return page("Répétitions", corps)
-
-
-def page_accueil(res: dict, hasard: dict, recouv: dict, journal: dict, lot2: str = "") -> str:
-    def chiffre(d, cle):
-        return res[d][cle]
-    lignes = [
-        ("Segments (basmala exclue)", "segments"), ("Textes distincts", "textes"),
-        ("Textes répétés (refrains / formules)", None), ("Paires niveau A", None), ("Paires niveau B", None), ("dont admises par inclusion (A / B)", None),
-        ("Paires niveau C (renvoyées au lot 4)", "paires_c"), ("Poids A + B (un texte par sourate)", None)]
-    trs = []
-    for lab, cle in lignes:
-        cells = []
-        for d in ("souple", "aya"):
-            r = res[d]
-            if cle:
-                v = f"{r[cle]:,}"
-            elif lab.startswith("Textes répétés"):
-                v = f"{r['repetes']:,} ({r['refrains']} / {r['formules']})"
-            elif lab.endswith(" A"):
-                v = f"{r['paires']['A']:,} <span class='small'>dont {r['une_operation']['A']} à 1 opération</span>"
-            elif lab.endswith(" B"):
-                v = f"{r['paires']['B']:,} <span class='small'>dont {r['une_operation']['B']} à 1 opération</span>"
-            elif lab.startswith("dont admises"):
-                v = f"{r['inclusions']['A']} / {r['inclusions']['B']}"
-            else:
-                v = f"{r['poids']['A'] + r['poids']['B']:,}"
-            cells.append(f"<td class='n'>{v.replace(',', ' ')}</td>")
-        trs.append(f"<tr><th>{lab}</th>{''.join(cells)}</tr>")
-    table = f"<table><tr><th></th><th>segment souple</th><th>verset</th></tr>{''.join(trs)}</table>"
-
-    graph_hasard = []
-    for d in ("souple", "aya"):
-        reel = [res[d]["paires"]["A"], res[d]["paires"]["B"], res[d]["paires_c"]]
-        moy = [hasard[d][n]["moyenne"] for n in "ABC"]
-        notes = [f"hasard {hasard[d][n]['min']}–{hasard[d][n]['max']}" for n in "ABC"]
-        graph_hasard.append(barres(["A (5+)", "B (4)", "C (≤ 3)"],
-                                   [("texte réel", reel, "var(--s1)"), ("mots mélangés (moyenne)", moy, "var(--grey)")],
-                                   f"Paires par niveau — {NOMS[d]}", notes=notes))
-
-    graph_incl = barres([f"{NOMS[d]} — {n}" for d in ("souple", "aya") for n in "AB"],
-                        [("texte réel", [res[d]["inclusions"][n] for d in ("souple", "aya") for n in "AB"], "var(--s1)"),
-                         ("mots mélangés (moyenne)", [hasard[d]["inclusion"][n]["moyenne"] for d in ("souple", "aya") for n in "AB"], "var(--grey)")],
-                        "Paires admises par inclusion", notes=[f"hasard {hasard[d]['inclusion'][n]['min']}–{hasard[d]['inclusion'][n]['max']}"
-                                                               for d in ("souple", "aya") for n in "AB"])
-
-    def parts(d, n):
-        tot = sum(v for k, v in res[d]["operations"].items() if k.startswith(n + "|")) or 1
-        return [100 * res[d]["operations"].get(f"{n}|{o}", 0) / tot for o in OPS]
-    graph_ops = barres(OPS, [("niveau A", parts("souple", "A"), "var(--s1)"), ("niveau B", parts("souple", "B"), "var(--s2)")],
-                       "Part de chaque opération (segments souples, % des opérations)", fmt=lambda v: f"{v:.0f}",
-                       notes=[OPS_COURTS[o] for o in OPS])
-    rv = recouv
-    graph_rec = barres(["paires de versets", "paires de segments"],
-                       [("retrouvées dans l'autre découpage", [rv["versets_avec_paire_de_segments"], rv["segments_dans_paire_de_versets"]], "var(--s3)"),
-                        ("total", [rv["paires_versets"], rv["paires_segments"]], "var(--grey)")],
-                       "Segment souple et verset : qui voit quoi ?")
-    corps = f"""
-<h1>Tous les chiffres — le premier recensement et les résumés de chaque calcul</h1>
-<p class='small'>Ancien accueil, gardé aux archives (M-51). Le chemin de lecture part de <a href='index.html'>l'accueil</a>.</p>
-<h2>Lot 1 : le recensement</h2>
-<p>Toutes les paires de textes presque identiques dans tout le Coran : 1 ou 2 opérations, sans forme de
-référence, toutes racines (M-01 à M-04). Calcul du {E(journal['date'])}, code {E(journal['code'])},
-réglages <code>{E(journal['parametres_empreinte'])}</code>.</p>
-<h2>Chiffres</h2><div class='wrap'>{table}</div>
-<h2>Le texte réel contre le hasard</h2>
-<p>Même recherche sur un texte où les mots sont mélangés entre segments (longueurs gardées,
-{journal['tirages']} tirages) : ce que le hasard produit seul. Niveau C : le hasard fait autant ou plus que
-le texte réel, d'où le renvoi aux cadres.</p>{''.join(graph_hasard)}
-<h3>Les inclusions (M-07)</h3>
-<p>Une opération n'a pas de taille : un ajout d'un mot ou de vingt compte pour une. Une paire est donc
-admise si les deux textes partagent au moins 60 % des cases du plus long, ou si le plus court est
-contenu en entier dans le long (ex. 2:208 / 24:21). Ces inclusions, comparées au hasard :</p>{graph_incl}
-<h2>Quelles opérations ?</h2><p>Une paire peut porter deux opérations ; chaque opération compte une fois.</p>{graph_ops}
-<h2>Segment et verset</h2>
-<p>Une paire de versets presque identiques porte presque toujours une paire de segments ; l'inverse est
-rare : la plupart des variations entre segments se trouvent dans des versets qui diffèrent davantage
-ailleurs. Le segment voit beaucoup plus de variations que le verset.</p>{graph_rec}
-{lot2}
-<h2>Pages</h2><ul>
-<li><a href='paires_souple.html'>Paires de segments</a> et <a href='paires_aya.html'>paires de versets</a> (filtres par niveau, opération, mot)</li>
-<li><a href='repetitions.html'>Répétitions : refrains et formules</a></li>
-<li><a href='familles_souple.html'>Familles et noyaux : matrices et gabarits</a> (<a href='familles_aya.html'>versets</a>)</li>
-<li><a href='cadres_souple.html'>Cadres retrouvés dans tout le Coran</a> (<a href='cadres_aya.html'>versets</a>)</li>
-<li><a href='2026-11-13_exemple_inna_fi_dhalika.html'>Exemple travaillé : <span class='ar'>إِنّ فِى ذَٰلِك لَـ…</span></a> (avant le lot 1)</li></ul>
-<p class='small'>Tables : <code>tables/</code> (CSV). Journal du calcul : <code>journal_calcul.json</code>.
-Statut des chiffres de cette page : ملاحظ (observé). Les règles et leurs tests viennent au lot 3.</p>
-<script type='application/json' id='journal'>{E(json.dumps(journal, ensure_ascii=False))}</script>"""
-    return page("Tous les chiffres", corps)

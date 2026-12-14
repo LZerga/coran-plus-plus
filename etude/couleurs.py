@@ -1,16 +1,21 @@
-"""Les mots communs d'une paire, en couleur : la description d'une paire (M-88 ; règle de M-95, décisions M-93 (2), (3)).
+"""Les mots communs d'une paire, en couleur : la description d'une paire (M-88 ; règle de M-95, décisions M-93 (2), (3) ;
+M-96 : même base et même racine distinguées, l'ordre inverse lu entre voisins).
 
 Lu sur le seul alignement du comparateur (`pairs.compare`), sans forme, sans trou, sans seuil :
 - `b` : mot identique aligné dans une suite d'au moins deux mots identiques alignés qui se suivent des deux côtés ;
 - `s` : mot identique aligné seul (« mot seul partagé ») ; `w` : la même chose pour la واو ;
-- `r` : couple aligné de même base ou de même racine (codes 1, 2, 3 du comparateur), où qu'il soit ;
+- `r` : couple aligné de même base (codes 1, 2 du comparateur : une lettre ou un pronom change) ou de même racine
+  (code 3 : une autre صيغة), où qu'il soit ; deux couleurs (M-96 (1)) ;
 - `.` : le reste (sans couleur).
 
 Chaque mot coloré porte la place de son vis-à-vis dans l'autre texte, et des marques :
 - `+nu` « place non unique » : mot seul partagé dont la forme revient dans l'un des deux textes ;
-- `+x` « ordre inverse » (M-87 : « deux mots seuls en ordre inverse ») : deux mots seuls partagés, chacun à une place
-  unique (sa forme n'apparaît qu'une fois dans chaque texte), dont l'ordre s'inverse d'un texte à l'autre ; les deux
-  sont marqués. La place étant unique, l'inversion est un fait du texte, pas un choix du comparateur (M-95).
+- `+x` « ordre inverse » (M-96 (2), règle `voisins`) : deux unités voisines (deux mots, un mot et une suite, deux suites,
+  un couple de même base ou racine ; rien entre elles, ou une seule واو) qui échangent leur place d'un texte à l'autre,
+  et jamais dans l'ordre de l'un dans l'autre ; la واو seule n'est pas une unité (elle relie), une suite est lue sans
+  ses واو de bord ; la plus courte des deux est marquée (les deux si elles ont la même longueur). L'ancienne règle de
+  M-95 (deux mots seuls, chacun à une place unique, en ordre inverse où qu'ils soient) reste possible :
+  `places_uniques`.
 
 Écriture d'un mot : `.` ou `<sorte><vis-à-vis>[=<code>][:<racine>][+nu][+x]`, par exemple `b3`, `s0+nu`, `r2=3:قول`.
 Les mots d'un texte sont séparés par des espaces ; ceux de A, puis `|`, puis ceux de B.
@@ -28,27 +33,35 @@ from .chemins import SORTIES
 SORTES = {"b": "mots identiques en suite", "s": "mot seul partagé", "w": "واو seule partagée",
           "r": "même base ou même racine (تشابه)"}
 CLASSES = {"b": "cb", "s": "cs", "w": "cw", "r": "cr"}
+CLASSE_RACINE = "cq"                                # M-96 (1) : un couple de même racine (code 3), autre couleur
 NOMS = SORTES                                       # ancien nom (M-88)
 MARQUES = {"nu": "place non unique : ce mot revient dans l'un des deux textes ; sa place est celle que choisit le "
                  "comparateur",
-           "x": "ordre inverse : ce mot seul partagé et un autre sont dans l'ordre inverse d'un texte à l'autre (chacun "
-                "n'apparaît qu'une fois dans chaque texte)"}
+           "x": "ordre inverse : ce mot (ou cette suite) et son voisin échangent leur place d'un texte à l'autre"}
+REGLES_ORDRE = ("voisins", "places_uniques")         # M-96 (2) ; M-95
 WAW = "و"
 _JETON = re.compile(r"^([bswr])(\d+)(?:=(\d))?(?::([^+]*))?((?:\+[a-z]+)*)$")
 
 
 def codes(A: list[P.El], B: list[P.El], Q: set[str] | None = None,
-          res: P.PairResult | None = None) -> tuple[list[str], list[str]]:
-    """Les jetons des mots de A et de B (`Q` n'est plus lu : la règle ne dépend d'aucune liste de mots)."""
+          res: P.PairResult | None = None, ordre: str = "voisins") -> tuple[list[str], list[str]]:
+    """Les jetons des mots de A et de B (`Q` n'est plus lu : la règle ne dépend d'aucune liste de mots) ; `ordre` : la
+    règle de la marque « ordre inverse » (`voisins`, M-96 (2) ; `places_uniques`, M-95)."""
     res = res or P.compare(A, B)
     sorte: dict[int, str] = {}
-    for i, _, n in FM._blocs(res):                  # mots identiques alignés, en suites des deux côtés
+    blocs = FM._blocs(res)
+    for i, _, n in blocs:                            # mots identiques alignés, en suites des deux côtés
         for t in range(n):
             sorte[i + t] = "b" if n >= 2 else ("w" if A[i + t].form == WAW else "s")
     couples = sorted((i, j, c) for i, (j, c) in res.matches.items())
     fa, fb = [e.form for e in A], [e.form for e in B]
-    uniques = [(i, j) for i, j, c in couples if c == 0 and sorte[i] in "sw" and fa.count(fa[i]) == 1 and fb.count(fb[j]) == 1]
-    croises = croisements(uniques)
+    if ordre == "places_uniques":
+        uniques = [(i, j) for i, j, c in couples
+                   if c == 0 and sorte[i] in "sw" and fa.count(fa[i]) == 1 and fb.count(fb[j]) == 1]
+        croises = croisements(uniques)
+        inv_a, inv_b = {i for i, _ in croises}, {j for _, j in croises}
+    else:
+        inv_a, inv_b = echanges(A, B, blocs, couples, sorte)
     ca, cb = ["."] * len(A), ["."] * len(B)
     for i, j, c in couples:
         if c == 0:
@@ -61,10 +74,85 @@ def codes(A: list[P.El], B: list[P.El], Q: set[str] | None = None,
             ta, tb = f"r{j}={c}:{r}", f"r{i}={c}:{r}"
         else:
             continue
-        if (i, j) in croises:
-            ta, tb = ta + "+x", tb + "+x"
+        if i in inv_a:
+            ta += "+x"
+        if j in inv_b:
+            tb += "+x"
         ca[i], cb[j] = ta, tb
     return ca, cb
+
+
+def _coeur(xs: list[int], f: list[str]) -> list[int]:
+    """Des places, sans leurs واو de bord."""
+    xs = list(xs)
+    while xs and f[xs[0]] == WAW:
+        xs.pop(0)
+    while xs and f[xs[-1]] == WAW:
+        xs.pop()
+    return xs
+
+
+def _voisins(x: list[int], y: list[int], f: list[str]) -> bool:
+    """y suit x : rien entre eux, ou une seule واو."""
+    return bool(x and y) and (y[0] == x[-1] + 1 or (y[0] == x[-1] + 2 and f[x[-1] + 1] == WAW))
+
+
+def _a_la_place(els: list[P.El], p: int, cle: tuple[str, str]) -> bool:
+    k, v = cle
+    e = els[p]
+    return (e.form if k == "f" else e.base if k == "b" else e.root) == v
+
+
+def _existe(els: list[P.El], m1: list, m2: list) -> bool:
+    """Le motif m1 suivi du motif m2 (rien entre eux, ou une seule واو) existe-t-il dans ce texte ?"""
+    n, n1, n2 = len(els), len(m1), len(m2)
+    for p in range(n - n1 - n2 + 1):
+        if not all(_a_la_place(els, p + t, m1[t]) for t in range(n1)):
+            continue
+        for q in (p + n1, p + n1 + 1):
+            if q > p + n1 and els[p + n1].form != WAW:
+                continue
+            if q + n2 <= n and all(_a_la_place(els, q + t, m2[t]) for t in range(n2)):
+                return True
+    return False
+
+
+def echanges(A: list[P.El], B: list[P.El], blocs, couples, sorte: dict[int, str]) -> tuple[set[int], set[int]]:
+    """La règle `voisins` (M-96 (2)) : les places de A et de B marquées « ordre inverse ».
+
+    Les unités : chaque suite de mots identiques (sans ses واو de bord), chaque mot seul partagé (sauf la واو), chaque
+    couple de même base ou de même racine. Deux unités voisines dans A (rien entre elles, ou une seule واو), voisines
+    dans l'ordre inverse dans B, et jamais dans l'ordre de l'un dans l'autre (le motif est lu par forme, par base pour un
+    couple de même base, par racine pour un couple de même racine) : la plus courte est marquée, les deux si elles ont
+    la même longueur."""
+    fa, fb = [e.form for e in A], [e.form for e in B]
+    us = []                                          # (places dans A, places dans B, motif)
+    for i, j, n in blocs:
+        if n < 2:
+            continue
+        xa = _coeur(range(i, i + n), fa)
+        if xa:
+            us.append((xa, [j + (x - i) for x in xa], [("f", fa[x]) for x in xa]))
+    for i, j, c in couples:
+        if c == 0 and sorte.get(i) == "s":
+            us.append(([i], [j], [("f", fa[i])]))
+        elif c in (1, 2):
+            us.append(([i], [j], [("b", A[i].base)]))
+        elif c == 3:
+            us.append(([i], [j], [("r", A[i].root)]))
+    us.sort(key=lambda u: u[0][0])
+    inv_a: set[int] = set()
+    inv_b: set[int] = set()
+    for p, u in enumerate(us):
+        for q, v in enumerate(us):
+            if p == q or not _voisins(u[0], v[0], fa) or not _voisins(v[1], u[1], fb):
+                continue
+            if _existe(A, v[2], u[2]) or _existe(B, u[2], v[2]):
+                continue
+            for w in ([u] if len(u[0]) < len(v[0]) else [v] if len(v[0]) < len(u[0]) else [u, v]):
+                inv_a.update(w[0])
+                inv_b.update(w[1])
+    return inv_a, inv_b
 
 
 def croisements(couples: list[tuple[int, int]]) -> set[tuple[int, int]]:
@@ -94,8 +182,9 @@ def sorte(tok: str) -> str:
 
 def titre_r(c: int | None, r: str | None) -> str:
     if c in (1, 2):
-        return f"même base, racine {r}" if r else "même base"
-    return f"même racine {r}" if r else "même racine"
+        quoi = "même base (une lettre ou un pronom change)" if c == 1 else "même base (le pronom change)"
+        return f"{quoi}, racine {r}" if r else quoi
+    return f"même racine {r} (une autre صيغة)" if r else "même racine (une autre صيغة)"
 
 
 def html(mots: list[str], toks: list[str]) -> str:
@@ -108,20 +197,27 @@ def html(mots: list[str], toks: list[str]) -> str:
         if k == ".":
             out.append(E(w))
             continue
-        cls = CLASSES[k] + (" nu" if "nu" in mq else "") + (" inv" if "x" in mq else "")
+        cls = (CLASSE_RACINE if k == "r" and c == 3 else CLASSES[k]) + (" nu" if "nu" in mq else "") + \
+            (" inv" if "x" in mq else "")
         ti = ([titre_r(c, r)] if k == "r" else []) + [MARQUES[m] for m in ("nu", "x") if m in mq]
         tt = f" title='{E(' · '.join(ti))}'" if ti else ""
         out.append(f"<span class='{cls}' data-i='{i}' data-p='{j}'{tt}>{E(w)}</span>")
     return "<span class='tx'>" + " ".join(out) + "</span>"
 
 
-LEGENDE = ("<p class='legende small'>Dans chaque paire (M-95) : <span class='cb'>mots identiques en suite</span> · "
-           "<span class='cs'>mot seul partagé</span> · <span class='cw'>و</span> la واو seule partagée (soulignée) · "
-           "<span class='cr'>même base ou même racine</span> (تشابه, où qu'il soit ; la racine au survol) · sans couleur : "
-           "ce qui diffère. Marques : <span class='cs nu'>place non unique</span> (le mot revient dans l'un des textes) · "
-           "<span class='cs inv'>ordre inverse</span> (deux mots seuls partagés, chacun à une place unique, dans l'ordre inverse "
-           "d'un texte à l'autre). Au survol d'un mot coloré, "
-           "son vis-à-vis s'éclaire dans l'autre texte.</p>")
+LEGENDE = ("<div class='legende'><span class='cb'>identiques, en suite</span><span class='cs'>mot seul partagé</span>"
+           "<span><span class='cw'>و</span> la واو seule</span><span class='cr'>même base</span>"
+           "<span class='cq'>même racine</span><span class='sep'></span>"
+           "<span><span class='cs inv'>ordre inverse</span></span><span><span class='cs nu'>place non unique</span></span>"
+           "<span class='aide'>au survol : le vis-à-vis et la racine</span></div>")
+LEGENDE_LONGUE = ("<p class='small'>Les couleurs (M-95, M-96) : <b>bleu</b>, des mots identiques qui se suivent dans les "
+                  "deux textes ; <b>vert</b>, un mot identique seul (la واو seule est seulement soulignée) ; <b>orange</b>, la "
+                  "même base (une lettre ou un pronom change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>violet</b>, la "
+                  "même racine (une autre صيغة : <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>) ; sans couleur, ce qui "
+                  "diffère. ⇄ <b>ordre inverse</b> : deux voisins (mots ou suites, rien entre eux ou une و) qui échangent "
+                  "leur place d'un texte à l'autre. Un trait pointillé : <b>place non unique</b> (le mot revient dans l'un "
+                  "des textes ; sa place est le choix du comparateur). Au survol d'un mot coloré, son vis-à-vis s'éclaire "
+                  "dans l'autre texte.</p>")
 
 
 _TABLES: dict[str, dict] = {}

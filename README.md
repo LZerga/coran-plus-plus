@@ -13,7 +13,7 @@ rien interpréter. L'étude se lit en deux niveaux (JOURNAL M-73, M-91) :
      « à vérifier (A3) »).
    - **Les racines** : chaque racine et l'ensemble de ses صيغ.
 2. **Analyser** : ranger et regrouper les paires (la typologie, les vues, les parties communes, les formules, les
-   أجزاء, les squelettes, les familles, les règles, les cases). Le hasard n'y est qu'une marque (M-85).
+   أجزاء, les squelettes, les familles, les règles, les cases). Rien n'y est comparé au hasard (M-96).
 
 Vos jugements à l'aveugle (les validations) contrôlent l'une et l'autre.
 

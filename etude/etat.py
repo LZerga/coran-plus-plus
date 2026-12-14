@@ -18,8 +18,8 @@ E = html.escape
 
 # registre court des décisions en vigueur : (journal, date, décision, état)
 DECISIONS = [
-    ("règle", "—", "Rester dans le Coran : les contrôles au hasard sont internes (mots mélangés, moitiés de sourates).", "appliquée"),
-    ("M-22, M-40", "2026-11-24", "Le hasard est une marque, jamais un filtre.", "appliquée"),
+    ("règle", "—", "Rester dans le Coran : rien ne vient d'ailleurs.", "appliquée"),
+    ("M-22, M-40", "2026-11-24", "Le hasard est une marque, jamais un filtre.", "remplacée par M-96"),
     ("—", "2026-11-20", "Pas de tradition (exégèse) comme donnée.", "appliquée"),
     ("M-30 (2)", "2026-11-30", "Pas d'étiquettes de sens.", "appliquée"),
     ("M-31", "2026-11-20", "La vue « variation » (au moins la moitié des mots identiques) est validée.", "appliquée"),
@@ -55,11 +55,14 @@ DECISIONS = [
     ("M-75 (1), M-89", "2026-12-14", "La répétition est la quatrième question de la typologie (variante (c), lue par paire) ; colonnes de la table, section de la page.", "appliquée"),
     ("M-91", "2026-12-14", "Toute la typologie va dans l'analyse ; « à vérifier » devient une marque ; la description est arrêtée d'abord, l'analyse et la synthèse viennent après.", "appliquée"),
     ("M-92", "2026-12-14", "20 paires A3 (et 5 témoins) jugées : 18 incertains sur 20, le jugement ne tranche pas ; toutes les paires A3 ont la même forme (une ouverture, puis un mot partagé décalé) ; décision M-94.", "jugée"),
-    ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "appliquée"),
+    ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "remplacée par M-96"),
     ("M-93 (1), M-95", "2026-12-14", "La description en trois entrées : le matériau, les paires (un registre complet par sourate, chaque paire sous ses deux textes), les racines ; tout le reste dans l'analyse.", "appliquée"),
     ("M-93 (2), (3), M-95", "2026-12-14", "Les couleurs prises au seul comparateur (tout couple de même base ou de même racine en orange) ; la واو seule soulignée ; la marque « place non unique » ; l'ordre inverse (M-87) ; le vis-à-vis au survol.", "appliquée"),
     ("M-94 (1)", "2026-12-14", "La marque « à vérifier (A3) » reste ; ces paires ne construisent pas les familles.", "appliquée"),
     ("M-94 (2)", "2026-12-14", "« L'ouverture et le mot décalé » : une forme de l'analyse, à mesurer avec le squelette (M-66) sur toutes les paires.", "à l'étape de l'analyse"),
+    ("M-96", "2026-12-14", "Le hasard sort de l'étude : le Coran est décrit tel qu'il est, par sa logique interne ; plus aucune colonne ni comparaison au hasard dans les pages, et la surgénération (qui n'était que cela) passe aux archives.", "appliquée"),
+    ("M-96 (1)", "2026-12-14", "Dans les couleurs, la même base (orange : une lettre ou un pronom change) et la même racine (violet : une autre صيغة) sont distinguées.", "défaut appliqué, votre avis attendu"),
+    ("M-96 (2)", "2026-12-14", "« Ordre inverse » : deux voisins (mots, suites, couples de même base ou racine ; rien entre eux, ou une واو) qui échangent leur place d'un texte à l'autre.", "défaut appliqué, votre avis attendu"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)
@@ -208,8 +211,8 @@ def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
 <p><b>La méthode en une ligne.</b> Une porte trouve les paires de textes qui partagent des mots. La
 <b>description</b> montre chaque paire mot à mot, sans rien classer : ce qui est identique, ce qui est de même base ou de
 même racine, ce qui diffère (M-86, M-88). L'<b>analyse</b> range et regroupe : la typologie, les vues, les parties
-communes, les familles, les règles, et le volet des صيغ (M-91). Le hasard est une marque à côté d'un résultat, jamais la
-raison d'une règle (M-85). Description, pas d'interprétation. La description est arrêtée (M-95) : le
+communes, les familles, les règles, et le volet des صيغ (M-91). Rien n'est comparé au hasard : le Coran est lu tel qu'il
+est, par sa logique interne (M-96). Description, pas d'interprétation. La description est arrêtée (M-95) : le
 <a href='materiau.html'>matériau</a>, le <a href='registre_souple.html'>registre des paires</a>, les
 <a href='ensembles.html'>racines</a> ; ses <a href='controle_description.html'>contrôles</a> (et la
 <a href='evaluation_description.html'>revue M-93</a> qui les a demandés).</p>

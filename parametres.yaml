@@ -2,6 +2,9 @@
 
 decoupages: [souple, aya]     # segment souple, puis le verset comme second découpage (M-01)
 
+description:                  # la description des paires (M-95, M-96)
+  ordre_inverse: voisins      # M-96 (2) : deux voisins qui échangent leur place ; « places_uniques » : la règle de M-95
+
 variation:
   max_operations: 2           # 1 ou 2 opérations (M-01) ; E3 compte pour une (M-02)
   part_commune_min: 0.6       # au moins 60 % des cases du plus long segment en commun (M-07)
@@ -14,7 +17,6 @@ porte:                        # lot 1 bis : quelles paires on examine (M-13 à M
   porte2_court_min: 4         # porte 2 : le plus court texte a au moins 4 mots
   porte2_identiques_min: 3    # … au moins 3 mots identiques, tout le reste dans une seule zone
   porte2_deux_zones: false    # deux zones d'un mot : critère non rempli (hasard 21,9 %, M-17) ; remplacé par la porte 3
-  porte2_deux_zones_hasard_max: 0.10   # critère fixé avant calcul (M-16)
   porte3: true                # porte 3 (M-20) : au plus 2 zones de toute taille, le reste identique, ≥ 50 % de mots
   porte3_zones_max: 2         #   identiques (vues.variation_degre_min) ; ses paires forment la vue « à vérifier »
   echelle: [bases, racines]   # M-46 : l'échelle des portes après les formes (décision de l'auteur, 2026-11-27)
@@ -60,6 +62,6 @@ regles:                       # lot 3, première partie (M-21 à M-23)
 
 comptage: texte_par_sourate   # un texte compte une fois par sourate (M-04)
 
-hasard:                       # contrôle : mots mélangés entre segments, longueurs gardées (M-03)
+hasard:                       # M-96 : plus montré ; sert encore au calcul interne des cadres des règles (groupes.py)
   graine: 20261113
   tirages: 10

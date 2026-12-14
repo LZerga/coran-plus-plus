@@ -22,7 +22,6 @@ def _fiche(f: CT.Fiche) -> str:
         a, b = g.combinaison
         marques = (" <span class='tag'>par construction</span>" if g.construction else "") + \
                   (" <span class='tag'>la grammaire décide</span>" if g.grammaire else "")
-        marques += " <span class='tag'>au-delà du hasard</span>" if g.marque_hasard else ""
         part = "—" if g.part is None else f"{100 * g.part:.0f} %"
         cadre = "—" if g.part_cadre is None else f"{100 * g.part_cadre:.0f} %"
         liens += (f"<li>quand <b>{E(g.x)}</b> porte <bdi class='ar'>{E(a)}</bdi>, <b>{E(g.y)}</b> porte "
@@ -58,11 +57,11 @@ def page_catalogue(r: Recensement, cat: CT.Catalogue, params: dict) -> str:
 courts) : une fiche par cadre qui porte au moins un <b>lien net</b> : quand x porte a, y porte b dans au moins 50 % des
 lignes, suivi par au moins {pr['catalogue_suivent_min']} lignes dans au moins {pr['catalogue_sourates_min']} sourates. Chaque fiche
 décrit les points de choix du cadre et les combinaisons de mots qui vont ensemble, avec leurs comptes, leurs références
-et leurs exceptions. Elle ne dit jamais ce qu'un choix signifie. Les marques « par construction », « la grammaire
-décide » et « au-delà du hasard » restent visibles ; aucune ne filtre.</p>
+et leurs exceptions. Elle ne dit jamais ce qu'un choix signifie. Les marques « par construction » et « la grammaire
+décide » restent visibles ; aucune ne filtre.</p>
 <p><b>{s['fiches']}</b> fiches ({s['fiches_avec_toujours']} avec au moins un lien à 100 %) ; {s['liens_forts']} liens nets,
-dont {s['liens_toujours']} à 100 %, {s['liens_marques']} marqués par construction ou par la grammaire, {s['liens_marque_hasard']}
-marqués au-delà du hasard. Couples de cases : {s['changements_lies']} liens nets, {s['changements_independants']} de moins de 50 % sur
+dont {s['liens_toujours']} à 100 %, {s['liens_marques']} marqués par construction ou par la grammaire.
+Couples de cases : {s['changements_lies']} liens nets, {s['changements_independants']} de moins de 50 % sur
 au moins {CT.LIGNES_PUISSANCE} lignes, {s['changements_inconnus']:,} autres (peu de lignes ou peu de sourates).
 {s['invariants']:,} invariants (une case qui porte toujours le même mot sur au moins 4 lignes).</p>
 {g1}{g2}
