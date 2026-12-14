@@ -3628,3 +3628,10 @@ sans racine (quels risques) ? » ; « pour tes seuils de hasard, je ne veux pas 
   surveillé : sans racine, ou dans au moins 2 % des textes, un seuil de fréquence) ; (b) la règle « sans racine » (M-68
   (4)) ; (c) **proposée** : aucun mot seul au milieu ne compte, quel qu'il soit ; seul au bord, il compte. (c) n'a besoin
   d'aucune notion ni d'aucun seuil : c'est une règle de structure. Non mesurée : protocole à écrire si vous la retenez.
+- **Suite (2026-12-14)**, question de l'auteur : « pourquoi au bord seulement ? un mot seul partagé dans une paire est
+  متشابه ; la forme change, mais est-ce un problème ? J'ai peur que la dimension des données devienne difficile à
+  étudier. » Compté dans `sortes_*.csv` (sans recalcul) : avec la règle « sans racine », les parties communes passent de
+  9 290 à 9 739 en segments (+5 %) et de 16 982 à 20 080 en versets (+18 %) ; les paires « croisées », qui n'ont pas de
+  trous lisibles, de 2 431 à 3 093 en segments et de 8 774 à 12 819 en versets (+46 %). Proposition (d) : la forme reste
+  lue sans les mots seuls au milieu, mais chaque mot seul partagé est gardé dans la description de la paire (« mot seul
+  partagé », colonne et fiche) : il reste visible comme متشابه sans déformer la forme.
