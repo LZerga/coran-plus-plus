@@ -37,6 +37,51 @@ def codes(A: list[P.El], B: list[P.El], Q: set[str], res: P.PairResult | None = 
     return ca, cb
 
 
+def html(mots: list[str], cs: list[str]) -> str:
+    """Un texte, ses mots communs en couleur (classes `cb`, `cs`, `cr` de pages.CSS)."""
+    from .pages import E
+
+    def mot(w: str, k: str) -> str:
+        if k == ".":
+            return E(w)
+        if k.startswith("r"):
+            r = k[2:]
+            return f"<span class='cr' title='{E(r) if r else 'même base'}'>{E(w)}</span>"
+        return f"<span class='c{k}'>{E(w)}</span>"
+    return " ".join(mot(w, k) for w, k in zip(mots, cs))
+
+
+LEGENDE = ("<p class='legende small'>Dans chaque paire (M-88) : <span class='cb'>mots identiques en suite</span> · "
+           "<span class='cs'>mot seul partagé</span> · <span class='cr'>même racine ou même base, à la même place "
+           "(تشابه ; la racine au survol)</span> · sans couleur : ce qui diffère.</p>")
+
+
+_TABLES: dict[str, dict] = {}
+
+
+def paire_html(texte_a: str, texte_b: str, d: str = "souple") -> tuple[str, str]:
+    """Les deux textes d'une paire de la typologie, en couleur (lus dans la colonne `couleurs`) ; une paire absente de la
+    table est rendue sans couleur."""
+    from .pages import E
+    if d not in _TABLES:
+        csv.field_size_limit(10 ** 9)
+        p = SORTIES / "tables" / f"typologie_{d}.csv"
+        t = {}
+        if p.exists():
+            with open(p, encoding="utf-8-sig", newline="") as f:
+                for x in csv.DictReader(f):
+                    t[(x["texte_a"], x["texte_b"])] = x.get("couleurs", "")
+        _TABLES[d] = t
+    t = _TABLES[d]
+    c = lire(t.get((texte_a, texte_b), ""))
+    if c:
+        return html(texte_a.split(), c[0]), html(texte_b.split(), c[1])
+    c = lire(t.get((texte_b, texte_a), ""))
+    if c:
+        return html(texte_a.split(), c[1]), html(texte_b.split(), c[0])
+    return E(texte_a), E(texte_b)
+
+
 def ecrire(ca: list[str], cb: list[str]) -> str:
     return " ".join(ca) + " | " + " ".join(cb)
 

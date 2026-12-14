@@ -53,20 +53,10 @@ def colorer(x: dict) -> tuple[str, str]:
     c = CL.lire(x.get("couleurs") or "")
     if not c or len(c[0]) != len(a) or len(c[1]) != len(b):
         return marquer(a, b)
-
-    def mot(w: str, k: str) -> str:
-        if k == ".":
-            return E(w)
-        if k.startswith("r"):
-            r = k[2:]
-            return f"<span class='cr' title='{E(r) if r else 'même base'}'>{E(w)}</span>"
-        return f"<span class='c{k}'>{E(w)}</span>"
-    return " ".join(mot(w, k) for w, k in zip(a, c[0])), " ".join(mot(w, k) for w, k in zip(b, c[1]))
+    return CL.html(a, c[0]), CL.html(b, c[1])
 
 
-LEGENDE = ("<p class='legende small'>Dans chaque paire (M-88) : <span class='cb'>mots identiques en suite</span> · "
-           "<span class='cs'>mot seul partagé</span> · <span class='cr'>même racine ou même base, à la même place "
-           "(تشابه ; la racine au survol)</span> · sans couleur : ce qui diffère.</p>")
+from .couleurs import LEGENDE  # noqa: E402
 
 
 def exemple(x: dict) -> str:

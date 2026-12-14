@@ -3766,3 +3766,42 @@ vérifié ligne par ligne) ; en segments, 0 écart avec l'essai M-79.
   écriture à variables) ; sections suivantes renumérotées. La page d'essai `variables_souple.html` passe aux archives
   (« Pages rangées »), avec un lien depuis la section.
 - Tests : `tests/test_m89.py` (3).
+
+### M-90 — Vos questions : la typologie, vos jugements, « à vérifier », la suite (2026-12-14)
+Questions de l'auteur : « pour l'instant la typologie reste dans "les paires" : description ou analyse ? pourquoi
+relire mes jugements ? que devient "à vérifier" avec les nouveaux changements ? n'oublie pas les couleurs dans
+"variation" et les autres entrées. qu'est-ce qui reste à faire ? comment vois-tu la suite ? »
+- **Fait : les couleurs (M-88) dans les vues.** `python -m etude.pages_vues` (149 s) refait les seules pages
+  `vue_*_{souple,aya}.html` (variation, à vérifier, formule partagée, partage faible), sans le calcul entier : mêmes
+  paires, ligne par ligne (9 399 en variation de segments, 121 à vérifier), les mots communs en couleur avec la légende.
+  La page des squelettes aussi (l'exemple de paire de chaque squelette, refaite depuis ses tables). Restent sans couleur
+  : les validations à l'aveugle (par choix) ; l'ancien recensement et la couverture (paires hors de la typologie).
+- **(1) La typologie : description ou analyse ?** Selon M-86 : la page mêle les deux. Ce qui se lit mot à mot sur une
+  paire est **description** : les mots en couleur (تطابق, mot seul partagé, تشابه), le contenu des trous et leurs natures,
+  l'écriture de la répétition. Ce qui range les paires dans des classes par une règle est **analyse** : la forme (règle
+  (c)), la composition (seuil de 3 mots de la formule), le tableau général, les parties communes. Proposition : couper
+  la page en deux au recalcul entier ; « Les paires » (description) garde la paire décrite ; « La typologie des formes »
+  passe dans l'analyse, avec les familles. À trancher.
+- **(2) Pourquoi relire vos jugements ?** R1 (M-63) : vos jugements ont changé avec le temps (66 % de même sens entre
+  deux passages ; vous acceptez aujourd'hui des paires que vous refusiez). Une décision prise sur d'anciens jugements
+  peut donc ne plus tenir. M-67 a refait la principale (le seuil de 3 mots : défait). Il en reste une seule qui repose
+  sur d'anciens « incertains » : M-50, A3 gardé « à vérifier » (5 oui sur 7 tranchés, 13 incertains, en 2026-11-28).
+  Les relectures M-57, M-59 et M-62 sont des constats ; aucune décision n'en dépend plus. Proposition : retirer l'étape
+  « relire par période » et la remplacer par un petit jugement à l'aveugle de 20 paires A3. À trancher.
+- **(3) « À vérifier »** : deux choses portent ce nom. (i) La page de la vue : 121 paires de segments (2 en versets),
+  celles de la seule porte 3 de sous-type A3 (M-50). (ii) La 4e vue du tableau (M-59 (1)) ; la zone incertaine qui s'y
+  trouvait dans la proposition reste dans la vue 1 (M-59 (3)) : la vue 4 ne garde donc que ces paires A3. Les nouveaux
+  changements (règle (c), couleurs, répétition) ne les touchent pas : elles sont définies par la porte, pas par la
+  forme. Avec M-86, « à vérifier » n'est pas une description mais un état du contrôle (vous n'avez pas tranché).
+  Proposition : chaque paire A3 est décrite comme les autres et rangée par la règle générale, avec la marque « à
+  vérifier (A3) » ; elle ne construit pas les familles tant qu'elle n'est pas jugée ; le jugement de (2) tranche.
+- **(4) Reste à faire** (A_TRANCHER, réordonné) : appliquer les décisions des vues ; le recalcul entier (règle (c),
+  ordre inverse, couleurs partout, rangement description / analyse) ; les cadres passés par les règles ; la typologie
+  comme analyse des familles ; le volet des صيغ (M-86 : à une place de racine, quelle صيغة en face de quelle صيغة),
+  **absent de la liste jusqu'ici, ajouté** ; le rapprochement des mots qui changent peu.
+- **(5) La suite, avis** : trois temps. (a) **Arrêter la description** : le recalcul entier avec toutes les décisions,
+  puis une version figée (étiquette git), dont tout le reste part. (b) **L'analyse** : la typologie des formes dans les
+  familles (M-76 (1)), le volet des صيغ (le pont avec votre étude des racines), les cadres et les règles. (c) **Une
+  synthèse** : un document qui présente la méthode et ses résultats, exemples à l'appui, chaque chiffre traçable ; et
+  moins de pages (les entrées d'essai aux archives). Le risque actuel est l'accumulation : beaucoup de pages, beaucoup
+  de colonnes ; la coupe description / analyse doit servir aussi à alléger.

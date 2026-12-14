@@ -5,6 +5,7 @@ from __future__ import annotations
 import collections
 
 from . import portes as PO
+from . import couleurs as CL
 from .pages import E, NOMS, barres, page, texte_marque
 from .recensement import Recensement
 
@@ -136,7 +137,7 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
                  f"Paires de la vue « partage » dont le plus long bloc commun fait moins de 3 mots.")
                 + f" Seuil confirmé à l'aveugle (M-48 bis). La page montre les {len(fs):,} premières sur {total:,} ; le "
                   f"tableau complet est dans <code>tables/fiches_{r.decoupage}.csv</code>.")
-        return _page_liste(r, fs, f"Vue « {SOUS_PARTAGE[nom].lower()} »", expl)
+        return _page_liste(r, fs, f"Vue « {SOUS_PARTAGE[nom].lower()} »", expl, portes.surveilles)
     fs = sorted(PO.vue(portes.fiches, nom, params), key=lambda f: (-f.degre, f.zones))
     total = len(fs)
     if nom == "formule":
@@ -158,13 +159,23 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
             f"Paires dont moins de {s:.0f} % des mots du plus long texte sont identiques : surtout des formules (page « Formules ») prises dans "
             f"des textes différents ; cette vue s'appelait « formule » avant M-48. La page montre les {len(fs):,} premières sur {total:,}, par part décroissante ; le "
             f"tableau complet est dans <code>tables/fiches_{r.decoupage}.csv</code>.")
-    return _page_liste(r, fs, titre, expl)
+    return _page_liste(r, fs, titre, expl, portes.surveilles)
 
 
-def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
+def _textes(r: Recensement, f, Q: set[str] | None) -> tuple[str, str]:
+    """M-88 : avec les mots surveillés `Q`, les mots communs en couleur ; sinon, l'ancienne marque."""
+    ta, tb = r.textes[f.a], r.textes[f.b]
+    if Q is None:
+        return texte_marque(ta.forms, set(f.pos_a)), texte_marque(tb.forms, set(f.pos_b))
+    ca, cb = CL.codes(ta.seg.els, tb.seg.els, Q)
+    return CL.html(ta.forms, ca), CL.html(tb.forms, cb)
+
+
+def _page_liste(r: Recensement, fs: list, titre: str, expl: str, Q: set[str] | None = None) -> str:
     rows = []
     for f in fs:
         ta, tb = r.textes[f.a], r.textes[f.b]
+        xa, xb = _textes(r, f, Q)
         tags = f"<span class='tag'>porte {f.porte}</span>"
         tags += "<span class='tag'>deux zones</span>" if f.deux_zones else ""
         tags += "<span class='tag' title='n’entre que par des suites de mots surveillés'>suites surv.</span>" if f.par_suites_surveillees else ""
@@ -174,18 +185,19 @@ def _page_liste(r: Recensement, fs: list, titre: str, expl: str) -> str:
         rows.append(
             f"<tr data-n='{f.niveau}' data-p='{f.porte}' data-z='{z}' data-d='{PO.DISPOSITIONS.index(f.disposition)}'>"
             f"<td class='niv-{f.niveau}'><b>{f.niveau}</b><br>{tags}</td>"
-            f"<td class='ar'>{texte_marque(ta.forms, set(f.pos_a))}</td><td class='refs'>{E(', '.join(ta.refs))}</td>"
-            f"<td class='ar'>{texte_marque(tb.forms, set(f.pos_b))}</td><td class='refs'>{E(', '.join(tb.refs))}</td>"
+            f"<td class='ar'>{xa}</td><td class='refs'>{E(', '.join(ta.refs))}</td>"
+            f"<td class='ar'>{xb}</td><td class='refs'>{E(', '.join(tb.refs))}</td>"
             f"<td class='small'>{f.zones} : {'<br>'.join(E(c) for c in f.contenu)}<br><i>{E(comp)}</i></td>"
             f"<td class='n'>{100 * f.degre:.0f} %</td><td class='small'>{E(f.disposition)}, ordre {100 * f.ordre:.0f} %"
             f"<br><i>blocs :</i> {E(f.disposition_blocs)}, ordre {100 * f.ordre_blocs:.0f} %</td></tr>")
     corps = f"""
 <h1>{titre} — {NOMS[r.decoupage]}</h1>
-<p>{expl} Les mots changés sont surlignés. Zones : nombre de zones « milieu », puis leur contenu (opérations, mots du
+<p>{expl} {"Les mots communs sont en couleur (M-88)." if Q is not None else "Les mots changés sont surlignés."} Zones : nombre de zones « milieu », puis leur contenu (opérations, mots du
 premier texte → mots du second). Disposition et ordre des mots comptés : d'abord avec toutes leurs occurrences, puis
 (« blocs ») un mot surveillé ne gardant que ses occurrences prises dans une suite commune (M-18). Niveau A : le plus
 court a 5 mots ou plus ; B : 4 ; C : 2 ou 3 (porte « courte »). Sous les zones, la composition de la paire (mots
 alignés identiques, par base, par racine).</p>
+{CL.LEGENDE if Q is not None else ""}
 <div class='filters'>
 <label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option><option>C</option></select></label>
 <label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>1 et 2</option><option value='3'>3 seulement</option><option value='bases'>bases</option><option value='racines'>racines</option><option value='courte'>courte</option></select></label>

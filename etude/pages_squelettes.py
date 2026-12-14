@@ -7,6 +7,7 @@ import html
 import math
 
 from . import pages
+from .couleurs import LEGENDE
 from .squelettes import PERIODES
 
 E = html.escape
@@ -94,14 +95,16 @@ def barres_coran(tab: list[dict]) -> str:
 
 
 def table(tab: list[dict]) -> str:
+    from . import couleurs as CL
     lignes = ""
     for x in tab[:LIGNES_TABLE]:
+        ha, hb = CL.paire_html(x["texte_a"], x["texte_b"])
         lignes += (f"<tr><td class='ar' style='font-size:16px'>{E(x['squelette'])}</td><td class='n'>{x['paires']}</td>"
                    f"<td class='n'>{x['textes']}</td><td class='n'>{x['mots_ajoutes']}</td>"
                    f"<td class='n'>{x['coran_textes']}</td><td class='n'>{x['hasard_moyen']}</td>"
                    f"<td class='small'>{E(x['marque'])}</td>"
-                   f"<td class='ar' style='font-size:16px'>{E(x['texte_a'])}<div class='refs'>{E(x['refs_a'][:80])}</div>"
-                   f"{E(x['texte_b'])}<div class='refs'>{E(x['refs_b'][:80])}</div></td></tr>")
+                   f"<td class='ar' style='font-size:16px'>{ha}<div class='refs'>{E(x['refs_a'][:80])}</div>"
+                   f"{hb}<div class='refs'>{E(x['refs_b'][:80])}</div></td></tr>")
     return (f"<div class='wrap'><table><tr><th>squelette</th><th>paires</th><th>textes (en paire)</th><th>mots ajoutés "
             f"(au plus)</th><th>textes du Coran</th><th>au hasard</th><th>marque</th><th>une paire</th></tr>{lignes}"
             f"</table></div>")
@@ -141,6 +144,7 @@ pas été tirés pour cette question (M-67 le fera).</p>
 {jugements(s, "toutes")}
 {jugements(s, "sans mot ancré")}
 <h2>Les squelettes (les {LIGNES_TABLE} plus portés en paire)</h2>
+{LEGENDE}
 {table(tab)}
 <p class='small'>Tables : <code>tables/squelettes_souple.csv</code> (un squelette par ligne),
 <code>tables/squelettes_paires_souple.csv</code> (une paire par ligne) ; mesures : <code>tables/squelettes.json</code>.
