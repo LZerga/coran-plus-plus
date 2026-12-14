@@ -69,6 +69,7 @@ ETAGES = [
      "pages": [
          ("validations.html", "Validations", "les pages à remplir et leurs résultats", False),
          ("evaluation_description.html", "Revue de la description", "la description revue maillon par maillon : ses entrées, ses données (contrôles), ses problèmes, ce qui est proposé (M-93)", False),
+         ("validation_m92_resultats.html", "M-92", "les paires A3 : 18 incertains sur 20 ; toutes ont la même forme (une ouverture, puis un mot partagé décalé)", False),
          ("validation_m83_resultats.html", "M-83", "deux écritures de ce qui est commun : la lecture par racine choisie 38 fois sur 40", False),
          ("validation_m67_resultats.html", "M-67", "les décisions revues : le seuil de 3 mots, le squelette", False),
          ("validation_m63_resultats.html", "M-63", "vos jugements évoluent-ils ? la zone incertaine", False),
@@ -180,7 +181,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
                       f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),
         "cases": (f"{_n((ca.get('cadre') or {}).get('cases'))} cases de cadres, "
                   f"{_n((ca.get('formule') or {}).get('cases'))} autour des formules" if ca else "—"),
-        "validations": "sept validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67, M-83 ; M-92 à juger",
+        "validations": "huit validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67, M-83, M-92",
         "archives": "rien n'est perdu : tout reste consultable",
     }
 

@@ -3891,3 +3891,37 @@ changements de M-92 et M-93 non encore enregistrés).
   seconde lecture, 2 première ; 32 sur 33 quand la forme ne change pas, 6 sur 7 quand elle change) ; l'entrée
   « Typologie » de la navigation dit « quatre questions » ; l'accueil compte sept validations ; la page « État de
   l'étude » dit la méthode selon M-85, M-86, M-91 et ne dit plus « à venir (M-68) ».
+
+### M-94 — Les 25 paires de M-92 : résultats, et votre question « une forme nouvelle ? » (2026-12-14)
+Réponse de l'auteur : « j'ai fini les 25 questions avec de la perplexité ; on discute après tes propositions ».
+`python -m etude.validation lire92` ; page `validation_m92_resultats.html` (les 25 paires en couleur, vos réponses).
+- **Résultats** : A3 : 2 oui, 0 non, **18 incertains** sur 20 (90 %) ; témoins : 5 oui sur 5. Pour mémoire, M-50 (autres
+  paires A3, 2026-11-28) : 5 oui, 2 non, 13 incertains (65 %). Vos jugements sur ces paires ne se sont pas élargis
+  (contrairement au constat général de M-63) : l'incertitude a grandi.
+- **La règle fixée avant le tirage** donne, à la lettre, « la marque est retirée » (2 oui sur 2 réponses tranchées ≥ 2
+  sur 3). Mais elle repose sur 2 réponses (marge de Wilson 34 à 100 %), et la même règle (M-50, M-92) dit qu'au-delà d'un
+  tiers d'incertains ces paires ne relèvent pas d'un oui ou d'un non. Le jugement ne tranche donc pas. Rien n'est
+  appliqué ; défaut prudent : la marque « à vérifier (A3) » reste (M-94 (1)).
+- **Vos commentaires** : n° 1 « بما est commune aux deux segments mais l'ordre change » ; n° 2 « problème d'ordre » ;
+  n° 4, 5, 10 « même problème », « pareil » ; n° 12 (oui) « partie commune + déplacement (problème d'ordre) » ; n° 25 « tous
+  les incertains ont le même problème ; est-ce qu'on peut les considérer comme une forme nouvelle ? ».
+- **Constat, lu dans les couleurs des 120 paires A3 (sans nouveau calcul)** : toutes ont la même forme. Une
+  **ouverture identique de deux mots** dans 114 paires (`و كَان` 53, `و مَا` 25, `و ٱللَّه` 23, `إِنّ ٱللَّه` 6 ; les 6
+  autres finissent pareil au lieu de commencer pareil) ; puis **un mot partagé, décalé** (pas à la même place d'un texte
+  à l'autre) dans 120 paires sur 120 : `ٱللَّه` 65, `بِمَا` 19, `مِن` 13, `لَا` 6, `رَبّكَ` 4… ; tout le reste diffère
+  (aucun couple de même racine après l'ouverture). Exemple : `و كَان ٱللَّه عَلِيما حَكِيما` / `و كَان عِند ٱللَّه وَجِيها`.
+  C'est exactement ce que vous appelez « le même problème » : ce que les deux textes partagent (l'ouverture et un mot)
+  n'est pas à la même place, parce qu'un des textes insère quelque chose avant le mot partagé.
+- **Propositions** :
+  1. (M-94 (1)) La marque « à vérifier (A3) » reste ; ces paires ne construisent pas les familles. Une famille réunit
+     un même texte qui varie ; ces paires partagent un cadre court (une ouverture et un mot), pas un texte : les y mettre
+     relierait de proche en proche des textes différents (`و كَان ٱللَّه …` avec `و كَان عِند ٱللَّه …`, `و كَان عَهْد
+     ٱللَّه …`…).
+  2. (M-94 (2)) Votre « forme nouvelle » : oui, mais dans l'analyse (M-91 : les formes y sont). Elle n'est pas tout à fait
+     nouvelle : c'est le cas le plus simple du squelette (M-66, votre « forme logique ») : `x … w ▢`, une ouverture x et un
+     mot partagé w poussé par un ajout. La forme actuelle ne la voit pas, parce qu'un mot seul au milieu n'y compte pas
+     (règle (c), M-87) ; le squelette la voit. À mesurer sur toutes les paires (pas seulement A3) quand l'analyse
+     commencera ; protocole à écrire à ce moment.
+  3. Dans la description, rien ne se perd : le mot décalé est déjà visible (en vert). Pour rendre l'ordre visible sans
+     le nommer, une aide de lecture : au survol d'un mot coloré, son vis-à-vis dans l'autre texte s'éclaire (l'alignement
+     du comparateur). À faire avec le registre des paires (M-93 (1)).

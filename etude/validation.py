@@ -955,6 +955,32 @@ def verdict92(res: dict) -> dict[str, str]:
     return {"A3 ajout ou retrait": v, "incertains": f"{100 * inc:.0f} %" + (" (au moins un tiers : noté)" if inc >= 1 / 3 else "")}
 
 
+def forme_a3(fiches: list[dict], typologie: list[dict]) -> dict:
+    """M-94 : ce que les paires A3 (seule porte 3) ont en commun, lu dans leurs couleurs (M-88), sans rien calculer de
+    nouveau : l'ouverture identique (les premiers mots, identiques et à la même place), puis les mots partagés plus loin,
+    et si leur place diffère d'un texte à l'autre (décalée)."""
+    typo = {(x["texte_a"], x["texte_b"]): x for x in typologie}
+    c, ouv, mots = collections.Counter(), collections.Counter(), collections.Counter()
+    for f in fiches:
+        if not (f["porte"] == "3" and f.get("type") == "A3"):
+            continue
+        x = typo[(f["texte_a"], f["texte_b"])]
+        a, b = x["texte_a"].split(), x["texte_b"].split()
+        ca, cb = (z.split() for z in x["couleurs"].split("|"))
+        n = 0
+        while n < min(len(a), len(b)) and ca[n] in ("b", "s") and a[n] == b[n]:
+            n += 1
+        c["paires"] += 1
+        c[f"ouverture de {n} mot(s)"] += 1
+        ouv[" ".join(a[:n]) or "(aucune)"] += 1
+        apres = [(i, w) for i, w in enumerate(a) if i >= n and ca[i] in ("b", "s")]
+        c["un mot partagé après l'ouverture"] += bool(apres)
+        c["mot partagé décalé"] += any(w in b and a.index(w) != b.index(w) for _, w in apres)
+        c["même racine après l'ouverture"] += any(k.startswith("r") for k in ca[n:])
+        mots.update(w for _, w in apres)
+    return {"comptes": dict(c), "ouvertures": ouv.most_common(10), "mots": mots.most_common(12)}
+
+
 def page_resultats92(res: dict, cle: list[dict], reponses: dict) -> str:
     from .pages import barres, page as page_etude
     gs = list(GROUPES_92)
@@ -973,17 +999,57 @@ def page_resultats92(res: dict, cle: list[dict], reponses: dict) -> str:
                 "Vos réponses (nombre de paires) ; M-50 pour mémoire, d'autres paires A3")
     com = "".join(f"<li>n° {n} : {E(c)}</li>" for n, (_, c) in sorted(reponses.items()) if c)
     corps = f"""
+<style>.alerte{{border-left:4px solid var(--s2);padding:4px 10px;background:var(--soft)}}
+.ex{{border-left:3px solid var(--line);padding:4px 10px;margin:10px 0}}.ex .t{{font-size:19px;line-height:1.9}}</style>
 <h1>Validation M-92 : résultats</h1>
 <p>20 paires A3 (seule porte 3, ajout ou retrait ; jamais jugées) et 5 témoins « variation » de même longueur, mêlés.
 Question : « ces deux textes forment-ils une vraie متشابهة ? ». Règle fixée avant le tirage (M-92).</p>
 <div class='wrap'><table><tr><th>groupe</th><th>paires</th><th>oui</th><th>non</th><th>incertain</th><th>oui parmi les
 tranchées</th><th>marge à 95 %</th></tr>{tab}</table></div>
 {g1}
-<p><b>Décision selon la règle</b> : {E(dec['A3 ajout ou retrait'])}. Incertains parmi les A3 : {E(dec['incertains'])}.</p>
-{f"<p>Vos commentaires :</p><ul>{com}</ul>" if com else ""}
+<p><b>Selon la lettre de la règle</b> : {E(dec['A3 ajout ou retrait'])}. Incertains parmi les A3 : {E(dec['incertains'])}.</p>
+<p class='alerte'><b>Lecture</b> : la lettre de la règle repose sur {R[gs[0]]['oui'] + R[gs[0]]['non']} réponse(s)
+tranchée(s) sur {R[gs[0]]['paires']} (marge de {100 * R[gs[0]]['wilson'][0]:.0f} à {100 * R[gs[0]]['wilson'][1]:.0f} %) ;
+{R[gs[0]]['incertain']} paires sont « incertaines ». La même règle (M-50, M-92) dit qu'au-delà d'un tiers d'incertains, ces
+paires ne relèvent pas d'un oui ou d'un non. Le jugement ne tranche donc pas ; la décision vous revient (M-94).</p>
+{_forme_a3_html(res.get('forme_a3'))}
+<h2>Les 25 paires, en couleur, avec vos réponses</h2>
+{_paires92(cle, reponses)}
 <p class='small'>Clé : <code>tables/validation_m92_cle.csv</code> ; réponses : <code>tables/validation_m92_reponses.csv</code>.
 Description de vos jugements, pas du Coran.</p>"""
     return page_etude("Validation M-92 : résultats", corps)
+
+
+def _forme_a3_html(fa: dict | None) -> str:
+    from .pages import barres
+    if not fa:
+        return ""
+    c = fa["comptes"]
+    g = barres([w for w, _ in fa["mots"]], [("paires", [v for _, v in fa["mots"]], "var(--s3)")],
+               "Le mot partagé après l'ouverture (toutes les paires A3)", hauteur=170)
+    ouv = "".join(f"<tr><td class='ar'>{E(o)}</td><td class='n'>{v}</td></tr>" for o, v in fa["ouvertures"])
+    return f"""<h2>Ce que les paires A3 ont en commun (toutes, pas seulement les 20 jugées)</h2>
+<p>Lu dans les couleurs des {c.get('paires', 0)} paires A3, sans nouveau calcul. Une <b>ouverture identique de deux mots</b>
+dans {c.get('ouverture de 2 mot(s)', 0)} paires (tableau ci-dessous ; « aucune » : la paire finit pareil au lieu de
+commencer pareil) ; puis <b>un mot partagé</b> plus loin dans
+{c.get("un mot partagé après l'ouverture", 0)} paires, <b>décalé</b> (pas à la même place d'un texte à l'autre) dans
+{c.get('mot partagé décalé', 0)} ; tout le reste diffère (aucun couple de même racine après l'ouverture :
+{c.get("même racine après l'ouverture", 0)}). Exemple : <bdi class='ar'>و كَان ٱللَّه عَلِيما حَكِيما</bdi> /
+<bdi class='ar'>و كَان عِند ٱللَّه وَجِيها</bdi>.</p>
+<div style='display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start'>
+<div><table><tr><th>l'ouverture</th><th>paires</th></tr>{ouv}</table></div><div>{g}</div></div>"""
+
+
+def _paires92(cle: list[dict], reponses: dict) -> str:
+    from . import couleurs as CL
+    out = []
+    for c in sorted(cle, key=lambda c: int(c["num"])):
+        r, t = reponses.get(int(c["num"]), ("", ""))
+        ha, hb = CL.paire_html(c["texte_a"], c["texte_b"])
+        out.append(f"<div class='ex'><div class='small'>n° {c['num']} · {E(c['groupe'])} · votre réponse : <b>{E(r or '—')}</b>"
+                   f"{(' · « ' + E(t) + ' »') if t else ''}</div><div class='ar t'>{ha}</div><div class='refs'>{E(c['refs_a'])}</div>"
+                   f"<div class='ar t'>{hb}</div><div class='refs'>{E(c['refs_b'])}</div></div>")
+    return CL.LEGENDE + "".join(out)
 
 
 VALIDATIONS = [   # (journal, page à remplir, clé de stockage, nombre de paires, page des résultats, objet)
@@ -1209,6 +1275,9 @@ def main(argv: list[str]) -> None:
         rep_ = {int(r["num"]): (r["reponse"].strip(), r.get("commentaire", "")) for r in _lire_csv(src)}
         res = mesurer_groupes(cle, rep_, GROUPES_92)
         res["verdicts"] = verdict92(res)
+        res["forme_a3"] = forme_a3(joindre_types(_lire_csv(tables / "fiches_souple.csv"),
+                                                 _lire_csv(tables / "typologie_souple.csv")),
+                                   _lire_csv(tables / "typologie_souple.csv"))
         (tables / "validation_m92_resultats.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(res, ensure_ascii=False, indent=1))
         (SORTIES / "validation_m92_resultats.html").write_text(page_resultats92(res, cle, rep_), encoding="utf-8")

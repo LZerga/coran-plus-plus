@@ -54,7 +54,7 @@ DECISIONS = [
     ("M-87, M-88", "2026-12-14", "La description nomme « deux mots seuls en ordre inverse » ; les mots communs en couleur ; les crochets cliquables (صيغ de la place).", "appliquée en partie"),
     ("M-75 (1), M-89", "2026-12-14", "La répétition est la quatrième question de la typologie (variante (c), lue par paire) ; colonnes de la table, section de la page.", "appliquée"),
     ("M-91", "2026-12-14", "Toute la typologie va dans l'analyse ; « à vérifier » devient une marque ; la description est arrêtée d'abord, l'analyse et la synthèse viennent après.", "au recalcul entier"),
-    ("M-92", "2026-12-14", "20 paires A3 (et 5 témoins) à juger à l'aveugle : la marque « à vérifier (A3) » reste-t-elle ?", "calculée, à juger"),
+    ("M-92", "2026-12-14", "20 paires A3 (et 5 témoins) jugées : 18 incertains sur 20, le jugement ne tranche pas ; toutes les paires A3 ont la même forme (une ouverture, puis un mot partagé décalé) ; décision M-94.", "jugée"),
     ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "appliquée"),
 ]
 
@@ -66,6 +66,7 @@ VALIDATIONS = [
     ("M-50", "la vue « à vérifier », par sous-type", "A4 17/19, A5 15/16, A3 5/7 (13 incertains)", "A3, A4, A5 passent dans « variation »"),
     ("M-63", "vos jugements évoluent-ils ? la zone incertaine", "38 % de réponses identiques ; presque tout va vers « oui »", "jugements lus par période ; la zone reste dans la vue 1"),
     ("M-67", "les décisions revues : seuil de 3 mots, squelette", "partage faible 16/17 ; formule 20/20 ; squelette 13/13 contre 14/15", "fusion du partage ; le squelette reste exploratoire"),
+    ("M-92", "les paires A3 (seule porte 3) : la marque « à vérifier » reste-t-elle ? avec 5 témoins", "A3 : 2 oui, 0 non, 18 incertains ; témoins 5/5", "le jugement ne tranche pas (M-94)"),
     ("M-83", "deux écritures de ce qui est commun : mots identiques seuls, ou avec les places de racine", "lecture par racine 38/40 (non aveugle : les crochets la désignent)", "la lecture par racine va dans l'analyse (M-86)"),
 ]
 

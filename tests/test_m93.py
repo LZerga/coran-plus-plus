@@ -45,3 +45,11 @@ def test_page_de_la_revue():
          "vues_tableau": {"1 · variation d'un même texte": 5}, "pages": {"tailles_mo": {}, "nombres_a_virgule": {}, "perimes": []}}
     h = PA.page_evaluation(a)
     assert "2 contrôles sur 2" in h and "3 (30" in h and "revue systématique" in h
+
+
+def test_forme_a3_ouverture_et_mot_decale():
+    fiches = [{"porte": "3", "type": "A3", "texte_a": "و كَان ٱللَّه عَلِيما", "texte_b": "و كَان عِند ٱللَّه وَجِيها"}]
+    typo = [{"texte_a": "و كَان ٱللَّه عَلِيما", "texte_b": "و كَان عِند ٱللَّه وَجِيها", "couleurs": "b b s . | b b . s ."}]
+    fa = VA.forme_a3(fiches, typo)
+    assert fa["comptes"]["ouverture de 2 mot(s)"] == 1 and fa["comptes"]["mot partagé décalé"] == 1
+    assert fa["mots"] == [("ٱللَّه", 1)] and fa["ouvertures"] == [("و كَان", 1)]
