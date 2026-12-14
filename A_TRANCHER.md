@@ -1,7 +1,7 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-13.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-14.
 
 ## À faire de votre côté
 
@@ -11,11 +11,12 @@ de même racine. Une question : laquelle dit le mieux ce que les deux textes ont
 réponses s'enregistrent seules ; dites-moi quand c'est fini. Les chiffres de cette seconde lecture sont dans la page
 « Seconde lecture (racine) » ; mieux vaut juger avant de la lire.
 
-## À trancher (1)
+## À trancher (2)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-84 (5) | **Dans la forme, garder la règle actuelle des petits mots isolés ?** La règle proposée (« un mot **sans racine** seul ne compte qu'au bord » ; un mot à racine seul compte partout) change la forme de 2,8 % des paires de segments, mais de **10,7 % des paires de versets** : au-delà de 5 %, le protocole demandait de vous montrer les exemples (page « Sorte des mots », section 4). Cause : surtout `ٱللَّه` seul au milieu (1 969 paires de segments, 12 697 de versets) et `ٱلْأَرْض` (460 ; 1 249), qui ajoutent un bloc d'un mot loin du reste et rendent la forme « croisée » (milieu → croisée : 524 paires de segments, 3 235 de versets) ; en sens inverse, des noms propres sans racine sortent (`مُوسَى` 24, `فِرْعَوْن` 14). Et le hasard : un tel mot fréquent tombe seul à la même place **moins souvent** dans vos paires (65,9 %) qu'entre deux textes tirés au hasard (80,3 %) ; c'est le constat de M-39 : son alignement seul n'est pas plus fréquent qu'au hasard. Avis : **garder la règle actuelle dans la forme**, en la justifiant désormais par ce contrôle (une règle technique contre le hasard, comme à la porte), et non par la notion de « mot surveillé » ; la sorte (sans racine, à racine, mêlée) reste la seule description des mots. D'accord ? | la règle actuelle (rien n'est changé) |
+| M-84 (5) | **Quel mot seul compte au milieu d'une partie commune ?** (a) règle actuelle : pas un mot « surveillé » (sans racine, ou présent dans au moins 2 % des textes : un seuil de fréquence) ; (b) règle « sans racine » (M-68 (4)) : `ٱللَّه` et `ٱلْأَرْض` compteraient seuls au milieu, `مُوسَى` et `فِرْعَوْن` non ; la forme change pour 10,7 % des paires de versets, surtout vers « croisée », et beaucoup de parties communes se coupent en deux (`فِى ٱلسَّمَٰوَٰت و ٱلْأَرْض` d'un côté, `فِى ٱلسَّمَٰوَٰت و ٱلْأَرْض … ٱللَّه` de l'autre) ; (c) **proposée** : aucun mot seul au milieu, quel qu'il soit ; au bord, il compte. Ni notion, ni seuil : une règle de structure. Avis : (c), mesurée d'abord à côté de (a) et (b). | (a), rien n'est changé |
+| M-85 | **La lecture par racine (M-83) : dans l'analyse plutôt que dans la description ?** Avis : oui, dans l'analyse, comme pont vers votre étude des صيغ ; la description garde déjà le couple de même racine comme nature du trou. Le jugement à l'aveugle reste utile. | seconde lecture à côté, hors des fiches |
 
 ## Reste à faire, dans l'ordre
 

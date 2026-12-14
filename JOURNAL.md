@@ -3608,3 +3608,23 @@ parenthèses), 29 443 paires (40 063) :
   même place au moins aussi souvent entre deux textes pris au hasard ; c'est le constat de M-39.
 - Page `sortes_souple.html` (étage « Les paires ») ; tables `sortes_*.csv`, `sortes.json` ; filtre « Mots » et pied des
   fiches dans `parties_*.html`.
+
+### M-85 — Vos remarques sur M-83 et M-84 (2026-12-14, rien calculé)
+Remarques de l'auteur : « je suis plus pour mettre cet aspect de la logique de la racine comme faisant partie de
+l'analyse, mais j'hésite » ; « pour la question M-84, qu'est-ce qui se passe si on adopte M-68 (4), et aussi les mots
+sans racine (quels risques) ? » ; « pour tes seuils de hasard, je ne veux pas les intégrer dans mon travail ».
+- **Décision : le hasard n'entre pas dans la méthode.** Les contrôles restent une marque à côté d'un résultat (règle 7) ;
+  aucune règle, aucun seuil, aucun choix de méthode n'est justifié par un résultat de hasard. L'avis donné en M-84 (5)
+  (« garder la règle actuelle, justifiée par le contrôle ») est retiré.
+- **M-83, la lecture par racine : description ou analyse ?** Lu pour cela : la discussion « Commence » (la logique des
+  صيغ dans la racine, la séparation description / analyse, la grammaire et les حروف admises dans l'analyse seulement).
+  Avis : **dans l'analyse**. (1) La description ne perd rien : le couple de même racine y est déjà, comme nature du trou
+  (« même racine : une autre صيغة », M-58). (2) La racine vient de l'annotation du corpus, comme la grammaire : une
+  source citée, à sa place dans l'analyse. (3) Une place `[نفق]` est le point exact où les deux études se rencontrent
+  (M-49) : à la même place de deux textes presque identiques, deux صيغ d'une même racine (`أَنفَقْتُم` / `تُنفِقُوا`). C'est
+  un pont vers la comparaison de صيغة à صيغة de votre étude des racines. Le jugement à l'aveugle (40 paires) garde son
+  intérêt : il dit si vous voyez ces places comme « communes ». Question ouverte (A_TRANCHER).
+- **M-84 (5), réécrite sans hasard** : trois règles possibles pour un mot seul au milieu, (a) la règle actuelle (mot
+  surveillé : sans racine, ou dans au moins 2 % des textes, un seuil de fréquence) ; (b) la règle « sans racine » (M-68
+  (4)) ; (c) **proposée** : aucun mot seul au milieu ne compte, quel qu'il soit ; seul au bord, il compte. (c) n'a besoin
+  d'aucune notion ni d'aucun seuil : c'est une règle de structure. Non mesurée : protocole à écrire si vous la retenez.
