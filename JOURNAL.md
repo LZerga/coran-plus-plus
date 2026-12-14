@@ -4034,3 +4034,46 @@ Réponse de l'auteur : « ok pour M-93 et M-94, tu continues ».
 - **Reste, pour l'analyse** (M-91 : après votre relecture de la description) : la règle (c), les vues de M-59 (1),
   « partage » d'un seul tenant, les familles sur la vue 1 sans les paires A3 ; puis la forme « ouverture et mot décalé »
   (M-94 (2)).
+
+### M-96 — Vos remarques sur la description arrêtée : base et racine, ordre inverse, le hasard, l'inutile, la présentation (2026-12-14, protocole fixé avant le calcul)
+Remarques de l'auteur : « est-ce qu'il serait intéressant de distinguer les couleurs de la base et de la racine ? pour
+l'ordre inverse on risque de perdre des متشابهات réelles, comment faire ? autre chose : je veux supprimer les colonnes
+qui parlent du hasard (moi j'étudie le Coran comme il est et ce qui m'importe c'est la logique interne et rien
+d'autre). Je veux aussi que tu revoies toute la description et, s'il y a des éléments inutiles, dis-le-moi et on voit
+ce qui peut être supprimé. Revois aussi la présentation (les tableaux, les caractères, l'organisation…). Je veux que
+la description soit claire et élégante. »
+
+- **Tranché par l'auteur : le hasard sort de l'étude.** Toute colonne, barre, note ou phrase qui compare au hasard
+  (« textes mélangés », « attendu », « au-delà du hasard », p, Benjamini-Hochberg) est retirée des pages vivantes
+  (description et analyse), et son calcul avec. Ce qui en dépendait :
+  - la porte : la variante « deux zones d'un seul mot » de la porte 2 reste écartée (paramètre `porte2_deux_zones:
+    false`, déjà fixé) ; son critère n'est plus calculé. Les seuils de la porte restent des nombres fixés ; aucune paire
+    ne change ;
+  - les marques « au-delà du hasard » ou « dans le hasard » (règles, classes, catalogue, squelettes, cadres) disparaissent
+    avec les comptes qui en dépendaient ; aucun objet n'était choisi par elles (M-85) ;
+  - la règle 7 de `CLAUDE.md` (le contrôle aléatoire) n'a plus d'objet : aucune page ne présente un résultat comme
+    significatif ; elles décrivent et comptent. Elle est réécrite dans ce sens ;
+  - les pages d'archives et les résultats datés des validations restent tels qu'ils étaient (des comptes rendus).
+- **Mesures pour les questions 1 et 2**, sur les tables de la description (`tables/description_<d>.csv`) et les mots
+  de la porte, sans seuil ; elles servent à voir, rien n'est décidé sur un compte :
+  1. **Base et racine** : les couples orange par code du comparateur : E1 (même base, une lettre ou un pronom en plus ou
+     en moins), E2 (même base, pronom changé), E3 (même racine, autre base, donc autre صيغة, M-52) ; en couples et en
+     paires ; des exemples.
+  2. **Ordre inverse** : pour chaque paire, trois règles côte à côte :
+     - (a) la règle actuelle (deux mots seuls partagés, chacun à une place unique) : 876 paires de segments ;
+     - (b) la définition du protocole M-95 (tout couple aligné qui en croise un autre) : 8 949 ;
+     - (c) « un fait du texte, quel que soit le choix des places » : les mots identiques partagés ne peuvent pas tous
+       être mis dans le même ordre dans les deux textes, quelle que soit l'occurrence choisie pour un mot qui revient
+       (la plus longue suite de mots identiques communs, dans l'ordre, est plus courte que le nombre de mots identiques
+       partagés) ; la différence est le nombre de mots déplacés.
+     - Les paires de (c) hors de (a), rangées par cause : un mot seul passé de l'autre côté d'une suite (le mot décalé
+       de M-94) ; deux suites échangées ; un mot qui revient ; la واو. À part : les couples de même base ou de même
+       racine qui se croisent.
+     - Les paires de (b) hors de (c) : le croisement vient du choix du comparateur (une autre occurrence le défait).
+     - Pour chaque cause, des exemples tirés au sort (graine fixe 96), en couleur, sur une page d'essai, avec un
+       graphique.
+- **La revue de la description** : chaque page de « Décrire » (le matériau, la porte, les répétitions, la couverture, le
+  registre, les racines), l'accueil et l'état de l'étude. Ce qui paraît inutile est proposé (rien n'est retiré sans
+  votre accord) ; ce qui gêne la lecture est corrigé (présentation seulement : aucun chiffre ne change).
+- **Contrôles** : le calcul entier depuis un code enregistré ; la revue de la description (mêmes paires, mêmes
+  couleurs, registre complet) ; aucune mention du hasard dans les pages vivantes ; les tests.
