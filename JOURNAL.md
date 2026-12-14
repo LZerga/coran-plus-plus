@@ -3677,3 +3677,32 @@ sans racine (quels risques) ? » ; « pour tes seuils de hasard, je ne veux pas 
    n'en dépend (M-85).
 8. Rien n'est appliqué : les tables restent inchangées ; la règle (c) entre dans le recalcul entier, après votre
    lecture des mesures.
+
+**Fait M-87 (2026-12-14)**, comme le protocole (`python -m etude.structure`, 84 s ; première lecture identique à la
+table pour toutes les paires). Page `structure_souple.html` (étage des paires, hors du chemin de lecture) ; tables
+`structure_{souple,aya}.csv` (colonne `mots_seuls_partages`, avec la place), `structure.json`. Rien n'est appliqué.
+
+| | (a) actuelle | (b) sans racine | (c) aucun mot seul au milieu |
+|---|---|---|---|
+| parties communes, segments | 9 290 | 9 739 | **8 314** (−10,5 %) |
+| dont 3 textes ou plus | 2 868 | 2 961 | 2 735 |
+| paires croisées, segments | 2 431 | 3 093 | **1 740** |
+| sans partie commune, segments | 131 | 100 | 175 |
+| forme différente de (a), segments | — | 822 (2,8 %) | 779 (2,6 %) |
+| parties communes, versets | 16 982 | 20 080 | **14 375** (−15,4 %) |
+| dont 3 textes ou plus | 4 233 | 4 510 | 4 237 |
+| paires croisées, versets | 8 774 | 12 819 | **6 767** |
+| sans partie commune, versets | 25 | 22 | 41 |
+| forme différente de (a), versets | — | 4 286 (10,7 %) | 2 070 (5,2 %) |
+
+- Transitions (a) → (c), segments : croisée → milieu 481, croisée → début commun 167, chaîne → cadre 55, milieu → sans
+  partie commune 33 ; en tout 691 paires croisées ne le sont plus (2 007 en versets).
+- Ce que (c) retire et que (a) gardait (des mots à racine peu fréquents, seuls au milieu), segments : 3 123 paires ;
+  `لِلَّه` 190, `جَنَّٰت` 148, `خَلَق` 140, `ٱلسَّمَٰوَٰت` 135, `ٱلْكِتَٰب` 105.
+- Description : 22 017 mots seuls partagés au milieu et 3 984 au bord (segments ; 13 098 paires ont au moins un mot seul
+  au milieu) ; au milieu surtout `و` 8 422, `ٱللَّه` 1 969, `مِن` 1 764 ; en versets 100 168 au milieu, dont `و` 42 298.
+- Constat : une paire croisée qui ne l'est plus a souvent deux mots seuls en ordre inverse (10:107 / 34:2 :
+  `و هُو ٱلْغَفُور ٱلرَّحِيم` / `و هُو ٱلرَّحِيم ٱلْغَفُور`) ; avec (c), la forme est « début commun » (`و هُو`) et l'inversion ne
+  se voit plus que dans la description. Votre remarque sur le n° 36 de M-83 (« l'ordre des mots très différent ») porte
+  sur ce même fait.
+- Tests : `tests/test_m87.py` (3).

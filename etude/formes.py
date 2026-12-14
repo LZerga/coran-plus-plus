@@ -303,7 +303,8 @@ def forme(A: list[P.El], B: list[P.El], Q: set[str], res: P.PairResult | None = 
     qui fait des discontinuités et des croisements factices (constat de M-39).
     `racines` (M-83, seconde lecture) : un couple aligné de même racine compte comme une place de la forme ; seul, il
     compte comme un mot à racine. Avec un ensemble de couples (i, j), seuls ceux-là (les couples d'un même trou). `regle` (M-84) : « surveilles » (un petit mot est un mot surveillé, Q) ou
-    « sans_racine » (un petit mot est un mot sans racine dans l'annotation)."""
+    « sans_racine » (un petit mot est un mot sans racine dans l'annotation) ; « structure » (M-87, règle (c)) : aucun mot
+    seul ne compte au milieu, quel qu'il soit."""
     res = res or P.compare(A, B)
     if isinstance(racines, (set, frozenset)):            # M-83 : seulement ces couples (ceux d'un même trou)
         garder = lambda i, j, c: (i, j) in racines and meme_racine(A, B, i, j, c)  # noqa: E731
@@ -312,8 +313,9 @@ def forme(A: list[P.El], B: list[P.El], Q: set[str], res: P.PairResult | None = 
     bl = _blocs(res, garder)
     la, lb = len(A), len(B)
     petit = (lambda k: A[k].root is None) if regle == "sans_racine" else (lambda k: A[k].form in Q)
+    seul_retire = (lambda k: True) if regle == "structure" else petit   # M-87 : (c), aucun mot seul au milieu
     if sans_isoles:
-        bl = [b for b in bl if not (b[2] == 1 and res.matches[b[0]][1] == 0 and petit(b[0]))
+        bl = [b for b in bl if not (b[2] == 1 and res.matches[b[0]][1] == 0 and seul_retire(b[0]))
               or (b[0] == 0 and b[1] == 0) or (b[0] + 1 == la and b[1] + 1 == lb)]
     par = all(b1[1] > b0[1] for b0, b1 in zip(bl, bl[1:]))
     debut = any(i == 0 and j == 0 for i, j, _ in bl)

@@ -3,32 +3,27 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-14.
 
-## À faire de votre côté
-
-**Juger 40 paires à l'aveugle (M-83)** : page `validation_m83.html` (entrée « Validations »). Pour chaque paire, deux
-écritures A et B de ce que les deux textes ont en commun ; une racine entre crochets, `[نفق]`, tient la place de deux mots
-de même racine. Une question : laquelle dit le mieux ce que les deux textes ont en commun (A, B ou « pareil ») ? Les
-réponses s'enregistrent seules ; dites-moi quand c'est fini. Les chiffres de cette seconde lecture sont dans la page
-« Seconde lecture (racine) » ; mieux vaut juger avant de la lire.
-
 ## À trancher (2)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-84 (5) | **Quel mot seul compte au milieu d'une partie commune ?** (a) règle actuelle : pas un mot « surveillé » (sans racine, ou présent dans au moins 2 % des textes : un seuil de fréquence) ; (b) règle « sans racine » (M-68 (4)) : `ٱللَّه` et `ٱلْأَرْض` compteraient seuls au milieu, `مُوسَى` et `فِرْعَوْن` non ; la forme change pour 10,7 % des paires de versets, surtout vers « croisée », et beaucoup de parties communes se coupent en deux (`فِى ٱلسَّمَٰوَٰت و ٱلْأَرْض` d'un côté, `فِى ٱلسَّمَٰوَٰت و ٱلْأَرْض … ٱللَّه` de l'autre) ; (c) **proposée** : aucun mot seul au milieu, quel qu'il soit ; au bord, il compte. Ni notion, ni seuil : une règle de structure. Avis : (c), mesurée d'abord à côté de (a) et (b). | (a), rien n'est changé |
-| M-85 | **La lecture par racine (M-83) : dans l'analyse plutôt que dans la description ?** Avis : oui, dans l'analyse, comme pont vers votre étude des صيغ ; la description garde déjà le couple de même racine comme nature du trou. Le jugement à l'aveugle reste utile. | seconde lecture à côté, hors des fiches |
+| M-86 | **Description et analyse, selon votre angle** (« tout apparaît dans la description, la forme est investie dans l'analyse ») : la **description** d'une paire liste tout ce qui est commun, sans rien choisir (mots identiques à leur place, même seuls ; places de racine `[نفق]` ; mots de même base) ; l'**analyse** choisit : la forme (sans mot seul au milieu), les parties communes et les familles qui en découlent, et, comme volet indépendant, les صيغ (quelle صيغة en face de quelle صيغة à une place de racine). Conséquences : la forme passe de la description à l'analyse (M-73 la rangeait dans la description) ; la forme reste faite des mots identiques seuls, la lecture par racine ne fait pas une seconde forme. D'accord ? | rien n'est déplacé |
+| M-87 | **L'inversion de deux mots seuls** (10:107 / 34:2 : `ٱلْغَفُور ٱلرَّحِيم` / `ٱلرَّحِيم ٱلْغَفُور`) : avec la règle (c), la paire n'est plus « croisée », l'inversion ne se voit que dans la description. En tout, 691 paires de segments (2 007 de versets) cessent d'être « croisées », souvent de cette façon (non compté à part). Faut-il que la description la nomme (« deux mots seuls en ordre inverse »), comme fait de متشابه ? Avis : oui, une marque de la description, sans toucher la forme. | rien n'est ajouté |
 
 ## Reste à faire, dans l'ordre
 
 1. **La répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
 2. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
 3. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)).
-4. **Refaire le calcul entier** et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
+4. **Refaire le calcul entier**, avec la règle (c) de la forme et la colonne des mots seuls partagés (M-87), et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
 5. **Les cadres passés par les règles** (remaniement 4).
 6. **La typologie comme analyse des familles** (M-76 (1), votre idée, acceptée pour plus tard) : les formes des paires d'une famille et leurs enchaînements, contre le hasard.
 7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **Vos 40 paires de M-83 lues (2026-12-14, M-86)** : la lecture par racine est choisie 38 fois sur 40 (le n° 2 et le n° 35 préfèrent les mots identiques) ; « pareil » jamais. Les crochets désignaient la lecture par racine : le jugement dit que vous voyez ces places comme communes. Votre orientation : la lecture par racine et les صيغ vont dans l'analyse, comme volet indépendant (voir M-86 ci-dessus).
+- **M-84 (5) tranchée (2026-12-14) : proposition (d)**, mesurée (M-87, page « Mot seul au milieu ») : la forme sans mot seul au milieu ; les parties communes passent de 9 290 à 8 314 en segments et de 16 982 à 14 375 en versets ; les paires croisées de 2 431 à 1 740 et de 8 774 à 6 767 ; la forme change pour 2,6 % des paires de segments et 5,2 % des versets. Chaque mot seul partagé reste dans la description, avec sa place. Appliquée au recalcul entier (étape 4).
+- **M-85 (2026-12-14)** : le hasard n'entre pas dans la méthode ; une marque à côté d'un résultat, jamais la raison d'une règle.
 - **M-83 et M-84 faits (2026-12-13)** : la seconde lecture de la forme (les couples de même racine d'un même trou écrits `[racine]` ; n° 71 : `و مَا [نفق] مِن … فَإِنّ ٱللَّه … [علم]`), à juger à l'aveugle ; la sorte de la partie commune (mêlée 90 %, sans racine seulement 7,8 %, à racine seulement 1,7 % des paires de segments), colonne de la typologie cachée par défaut ; vos jugements par sorte : « sans racine seulement » a moins de « oui » qu'au hasard (52,9 % contre 73,9 %).
 - **M-78 tranchée, M-81 fait (2026-12-13)** : toutes les fiches des parties communes sont des tableaux colorés (une ligne par texte, un même remplissage de la même couleur), avec ce qui change, les prolongements et les familles.
 - **M-82 fait (2026-12-13)** : dans chaque fiche, les lignes sont rangées de proche en proche (mot par mot depuis la partie ; un mot par case, un même mot de la même couleur) ; « Prolongements et morceaux » réécrit, dans chaque fiche (petit arbre, mots ajoutés en couleur) et sur la page (exemples, chiffres en tableau, arbres dessinés).

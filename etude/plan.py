@@ -29,6 +29,7 @@ ETAGES = [
          ("vue_a_verifier_souple.html", "À vérifier", "paires de la seule porte 3 hors des sous-types passés dans « variation » (M-50)", True),
          ("mots_souple.html", "Mots", "les mots qui changent dans les trous, par natures et par lettres (M-61)", True),
          ("seconde_lecture_souple.html", "Seconde lecture (racine)", "la forme lue avec les couples de même racine d'un même trou, écrits [racine] ; à juger à l'aveugle (M-83)", False),
+         ("structure_souple.html", "Mot seul au milieu", "la forme sans mot seul au milieu (règle (c)), mesurée à côté des règles (a) et (b) ; les mots seuls partagés gardés dans la description (M-87)", False),
          ("sortes_souple.html", "Sorte des mots", "la partie commune sans racine, à racine ou mêlée ; vos jugements par sorte ; la règle « sans racine » mesurée (M-84)", False),
          ("typologie_degrade.html", "Le dégradé des vues", "la carte continue des paires, les vues tracées dessus, vos jugements placés dessus (M-62)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées, et ce que le hasard en produit", True),

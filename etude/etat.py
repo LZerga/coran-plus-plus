@@ -37,8 +37,8 @@ DECISIONS = [
     ("M-66", "2026-12-04", "La notion de squelette (tous les mots identiques dans l'ordre) ; page d'exploration (M-67, R2).", "appliquée"),
     ("M-68 (1)", "2026-12-04", "« Partage faible » est fondu dans « formule partagée » : une seule vue « partage » (remplace M-48 bis).", "à appliquer avec les vues"),
     ("M-68 (2)", "2026-12-04", "La واو isolée ne compte pas dans le squelette.", "appliquée"),
-    ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine (M-83 : les couples d'un même trou) ; calculée, à juger à l'aveugle.", "calculée, à juger"),
-    ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte (M-84 ; la règle de la forme : M-84 (5), à trancher).", "appliquée"),
+    ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine (M-83 : les couples d'un même trou) ; jugée : la lecture par racine choisie 38 fois sur 40 ; elle ira dans l'analyse, volet des صيغ (M-86, à confirmer).", "jugée"),
+    ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte (M-84).", "appliquée"),
     ("M-72 (1)", "2026-12-12", "La répétition : variante (c) (suites, mot seul à racine, petit mot seul sauf la واو) ; elle deviendra la 4e question de la typologie (M-75 (1)).", "protocole à écrire"),
     ("M-73", "2026-12-12", "L'étude se range en deux niveaux : décrire, puis analyser ; le contrôle traverse les deux.", "appliquée"),
     ("M-74", "2026-12-12", "Une seule page pour la typologie.", "appliquée"),
@@ -49,6 +49,8 @@ DECISIONS = [
     ("M-78, M-81", "2026-12-13", "Les fiches des parties communes sont des tableaux colorés (un même remplissage, une même couleur).", "appliquée"),
     ("M-82", "2026-12-13", "Les lignes des fiches sont rangées de proche en proche (mot par mot depuis la partie) ; prolongements et morceaux réécrits.", "appliquée"),
     ("M-83, M-84", "2026-12-13", "La seconde lecture de la forme (à juger) ; la sorte de la partie commune, colonne cachée par défaut ; vos jugements lus par sorte.", "appliquée"),
+    ("M-84 (5), M-86", "2026-12-14", "Proposition (d) : la forme sans mot seul au milieu, quel qu'il soit (règle (c)) ; chaque mot seul partagé gardé dans la description (M-87 : mesurée).", "au recalcul entier"),
+    ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "appliquée"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)
@@ -59,6 +61,7 @@ VALIDATIONS = [
     ("M-50", "la vue « à vérifier », par sous-type", "A4 17/19, A5 15/16, A3 5/7 (13 incertains)", "A3, A4, A5 passent dans « variation »"),
     ("M-63", "vos jugements évoluent-ils ? la zone incertaine", "38 % de réponses identiques ; presque tout va vers « oui »", "jugements lus par période ; la zone reste dans la vue 1"),
     ("M-67", "les décisions revues : seuil de 3 mots, squelette", "partage faible 16/17 ; formule 20/20 ; squelette 13/13 contre 14/15", "fusion du partage ; le squelette reste exploratoire"),
+    ("M-83", "deux écritures de ce qui est commun : mots identiques seuls, ou avec les places de racine", "lecture par racine 38/40 (non aveugle : les crochets la désignent)", "la lecture par racine va dans l'analyse (M-86)"),
 ]
 
 # ponts avec l'étude des racines et des صيغ : (journal, ce qui relie, page)
@@ -69,7 +72,7 @@ PONTS = [
     ("M-58", "les natures تشابه (même base, même racine : une autre صيغة) dans les trous des paires", "typologie_souple.html"),
     ("M-61", "les mots qui changent dans les trous, par natures et par lettres", "mots_souple.html"),
     ("M-65", "les cases des fiches de parties communes, lues par les ensembles", "parties_souple.html"),
-    ("M-68 (3)", "à venir : la forme lue par racine (une place de la forme marquée par sa racine)", ""),
+    ("M-83, M-86", "les places de racine d'une paire (deux صيغ d'une même racine à la même place) : le volet des صيغ de l'analyse", "seconde_lecture_souple.html"),
 ]
 
 # tri des pages encore exploratoires (M-70) : (page, journal, ce qui décidera de sa place)
@@ -180,7 +183,8 @@ def page_etat(sorties: Path, a_trancher: Path | None = None) -> str:
     qs = questions_ouvertes(a_trancher)
     etats = collections.Counter(d[3] for d in DECISIONS)
     graphe = barres(["appliquées", "à appliquer", "à juger", "protocole écrit", "protocole à écrire", "questions ouvertes"],
-                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"], etats["calculée, à juger"],
+                    [("nombre", [etats["appliquée"], etats["à appliquer avec les vues"] + etats["au recalcul entier"] + etats["jugée"],
+                                 etats["calculée, à juger"],
                                  etats["protocole écrit"], etats["protocole à écrire"], len(qs)],
                       "var(--s1)")], "Décisions et questions", hauteur=170)
     chif = "".join(f"<tr><td>{E(a)}</td><td class='n'>{E(b)}</td></tr>" for a, b in _chiffres(sorties))
