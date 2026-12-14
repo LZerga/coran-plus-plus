@@ -41,7 +41,6 @@ ETAGES = [
          ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48)", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris, cherchés dans tout le Coran contre le hasard (M-66)", False),
-         ("variables_souple.html", "La répétition comme structure", "les unités qui se répètent dans un texte, écrites comme des variables (X, Y) (M-71)", False),
          ("repetitions.html", "Répétitions", "segments répétés tels quels : refrains et formules entières", False)]},
     {"id": "familles", "niveau": "description", "nom": "Les familles",
      "phrase": "Un même texte qui varie : les textes reliés de proche en proche par les paires « variation ». Une famille n'est pas une partie commune (M-76).",
@@ -92,6 +91,7 @@ RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et 
     ("typologie_tableau.html", "M-59", "le tableau général de la typologie, sa lecture, les vues proposées", "la page unique de la typologie (M-74)"),
     ("typologie_exemples.html", "M-55", "la typologie en exemples", "la page unique de la typologie (M-74)"),
     ("fiches_essai.html", "M-78, M-80", "l'essai des fiches en tableaux colorés (six exemples)", "toutes les fiches des parties communes (M-81)"),
+    ("variables_souple.html", "M-71, M-79", "l'essai de la répétition : contrôles au hasard des textes, lecture texte par texte et par paire, vos jugements par relation", "la quatrième question de la typologie (M-89)"),
 ]
 
 ARCHIVES = [   # pages datées des premiers essais

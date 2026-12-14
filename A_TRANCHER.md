@@ -9,15 +9,15 @@ Rien pour l'instant.
 
 ## Reste à faire, dans l'ordre
 
-1. **La répétition** dans la typologie (variante (c), lue par paire : M-72, M-79), comme quatrième question (M-75 (1)).
-2. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
-3. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)).
-4. **Refaire le calcul entier**, avec la règle (c) de la forme, les mots seuls partagés et l'ordre inverse dans la description (M-87), les couleurs dans toutes les pages qui montrent une paire (M-88), la forme rangée dans l'analyse (M-86), et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
-5. **Les cadres passés par les règles** (remaniement 4).
-6. **La typologie comme analyse des familles** (M-76 (1), votre idée, acceptée pour plus tard) : les formes des paires d'une famille et leurs enchaînements, contre le hasard.
-7. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
+1. **Relire vos jugements par période** (règle R1 de M-63) : les relectures M-57, M-59 et M-62 refaites validation par validation, la réponse de M-63 à côté de l'ancienne pour les 58 paires rejugées.
+2. **Appliquer ces décisions dans le calcul** : les quatre vues et la place de chaque paire sur la carte (M-59 (1)), les familles sur la vue 1 (M-59 (2)), la vue « partage » d'un seul tenant (M-68 (1)).
+3. **Refaire le calcul entier**, avec la règle (c) de la forme, les mots seuls partagés et l'ordre inverse dans la description (M-87), les couleurs dans toutes les pages qui montrent une paire (M-88), la forme rangée dans l'analyse (M-86), et tout ce qui dépend des vues et des familles (règles, catalogue, classes, surgénération, couverture) ; dire ce qui a changé.
+4. **Les cadres passés par les règles** (remaniement 4).
+5. **La typologie comme analyse des familles** (M-76 (1), votre idée, acceptée pour plus tard) : les formes des paires d'une famille et leurs enchaînements, contre le hasard.
+6. **Plus tard** : rapprocher les mots qui ne changent que peu (votre remarque sur `فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-89 fait (2026-12-14) : la répétition est la quatrième question de la typologie** (variante (c), lue par paire). Chaque paire porte sa répétition dans la table ; la page de la typologie la lit en quatre questions, avec une section « La répétition » (deux exemples par relation, écrits avec X, Y). Segments : sans répétition 15 377, une fois / répétée 9 000, absente de l'autre 4 083, même structure 776, pas autant 207. La page d'essai passe aux archives.
 - **M-86 et M-87 acceptées (2026-12-14, M-88)** : la description d'une paire montre tout ce qui est commun ; l'analyse choisit (la forme sans mot seul au milieu ; à part, le volet des صيغ) ; la description nommera « deux mots seuls en ordre inverse » (au recalcul entier). **Fait** : dans la page de la typologie, les mots communs de chaque paire sont en couleur (mots identiques en suite, mot seul partagé, même racine ou même base à la même place, la racine au survol) ; dans la page de la seconde lecture, un clic sur une racine entre crochets montre les صيغ de cette place, avec leur nombre de textes.
 - **Vos 40 paires de M-83 lues (2026-12-14, M-86)** : la lecture par racine est choisie 38 fois sur 40 (le n° 2 et le n° 35 préfèrent les mots identiques) ; « pareil » jamais. Les crochets désignaient la lecture par racine : le jugement dit que vous voyez ces places comme communes. Votre orientation : la lecture par racine et les صيغ vont dans l'analyse, comme volet indépendant (voir M-86 ci-dessus).
 - **M-84 (5) tranchée (2026-12-14) : proposition (d)**, mesurée (M-87, page « Mot seul au milieu ») : la forme sans mot seul au milieu ; les parties communes passent de 9 290 à 8 314 en segments et de 16 982 à 14 375 en versets ; les paires croisées de 2 431 à 1 740 et de 8 774 à 6 767 ; la forme change pour 2,6 % des paires de segments et 5,2 % des versets. Chaque mot seul partagé reste dans la description, avec sa place. Appliquée au recalcul entier (étape 4).

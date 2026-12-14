@@ -39,7 +39,7 @@ DECISIONS = [
     ("M-68 (2)", "2026-12-04", "La واو isolée ne compte pas dans le squelette.", "appliquée"),
     ("M-68 (3)", "2026-12-04", "Une seconde lecture de la forme : un couple de même racine (تشابه) compte comme une place marquée par sa racine (M-83 : les couples d'un même trou) ; jugée : la lecture par racine choisie 38 fois sur 40 ; elle va dans l'analyse, volet indépendant des صيغ (M-86).", "appliquée"),
     ("M-68 (4)", "2026-12-04", "La sorte de la partie commune (sans racine, à racine, mêlée) devient une colonne de la typologie ; les mots surveillés restent à la porte (M-84).", "appliquée"),
-    ("M-72 (1)", "2026-12-12", "La répétition : variante (c) (suites, mot seul à racine, petit mot seul sauf la واو) ; elle deviendra la 4e question de la typologie (M-75 (1)).", "protocole à écrire"),
+    ("M-72 (1)", "2026-12-12", "La répétition : variante (c) (suites, mot seul à racine, petit mot seul sauf la واو) ; 4e question de la typologie (M-89).", "appliquée"),
     ("M-73", "2026-12-12", "L'étude se range en deux niveaux : décrire, puis analyser ; le contrôle traverse les deux.", "appliquée"),
     ("M-74", "2026-12-12", "Une seule page pour la typologie.", "appliquée"),
     ("M-76", "2026-12-12", "Familles et parties communes séparées : deux chemins ; le mot « groupe » n'est plus employé.", "appliquée"),
@@ -52,6 +52,7 @@ DECISIONS = [
     ("M-84 (5), M-86", "2026-12-14", "Proposition (d) : la forme sans mot seul au milieu, quel qu'il soit (règle (c)) ; chaque mot seul partagé gardé dans la description (M-87 : mesurée).", "au recalcul entier"),
     ("M-86", "2026-12-14", "La description d'une paire montre tout ce qui est commun ; l'analyse choisit (la forme, les parties communes, les familles ; à part, le volet des صيغ).", "au recalcul entier"),
     ("M-87, M-88", "2026-12-14", "La description nomme « deux mots seuls en ordre inverse » ; les mots communs en couleur ; les crochets cliquables (صيغ de la place).", "appliquée en partie"),
+    ("M-75 (1), M-89", "2026-12-14", "La répétition est la quatrième question de la typologie (variante (c), lue par paire) ; colonnes de la table, section de la page.", "appliquée"),
     ("M-85", "2026-12-14", "Le hasard n'entre pas dans la méthode : une marque à côté d'un résultat, jamais la raison d'une règle ou d'un seuil.", "appliquée"),
 ]
 
@@ -83,7 +84,6 @@ EN_ATTENTE = [
     ("vue_formule_partagee_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
     ("vue_partage_faible_souple.html", "M-48 bis", "fondue dans « partage » (M-68 (1)) à l'étape 4, puis archives"),
     ("squelettes_souple.html", "M-66", "reste une page d'exploration (M-67, R2) ; sa sorte de mots entre dans la typologie (M-68 (4))"),
-    ("variables_souple.html", "M-71", "l'essai de la répétition : sa place dépend de la variante que vous choisirez (M-68 (5))"),
 ]
 
 FORMES = ["début commun x ▢", "fin commune ▢ y", "milieu ▢ x ▢", "cadre x ▢ y", "chaîne x ▢ y ▢ z", "croisée", "sans partie commune"]

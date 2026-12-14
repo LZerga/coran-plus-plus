@@ -3753,3 +3753,16 @@ seul sauf la واو), M-72 (2) et M-79 (lecture par paire).
 4. Pas de hasard nouveau : ce sont des comptes de description ; les contrôles des textes de M-71 restent sur la page
    d'essai, comme marque.
 5. Rien d'autre ne change : forme, composition, trous, natures, parties communes.
+
+**Fait M-89 (2026-12-14)**, comme le protocole. `python -m etude.repetition` (97 s) : colonnes `repetition`,
+`repetition_a`, `repetition_b`, `repetition_legende` dans les deux tables de typologie (autres colonnes identiques,
+vérifié ligne par ligne) ; en segments, 0 écart avec l'essai M-79.
+- Paires par répétition, segments / versets : sans répétition 15 377 / 4 728 ; une fois / répétée 9 000 / 27 058 ;
+  absente de l'autre 4 083 / 6 333 ; même structure 776 / 662 ; pas autant 207 / 1 282.
+- Croisement avec la forme (constat) : les paires croisées ont presque toutes une répétition (sans répétition : 16,3 %
+  en segments, 3,2 % en versets), les cadres rarement en segments (sans répétition : 78,8 % ; 40,4 % en versets).
+- Page de la typologie : « Lire une paire en quatre questions » (la 4e sur l'exemple tiré) ; section 7 « La
+  répétition » (définitions, graphique, répétition × forme, deux exemples par relation : la paire en couleur puis son
+  écriture à variables) ; sections suivantes renumérotées. La page d'essai `variables_souple.html` passe aux archives
+  (« Pages rangées »), avec un lien depuis la section.
+- Tests : `tests/test_m89.py` (3).

@@ -10,6 +10,7 @@ import random
 import statistics
 
 from . import formes as FM
+from . import repetition as RP
 from . import tableau as TB
 from . import typologie as TY
 from .chemins import SORTIES
@@ -181,9 +182,81 @@ def lecture(x: dict) -> str:
 <li><b>La composition : de quoi est-elle faite ?</b> {E(x['composition'])} : une seule partie commune (continue), de 3 mots
 ou plus (formule). C'est la <b>colonne</b>. Le <b>type</b> de la paire est la case : « {E(x['type'])} ».</li>
 <li><b>Les trous et leurs natures : que se passe-t-il là où les textes diffèrent ?</b> Trous : {E(x['trous'] or '—')} ;
-natures : {E(x['natures'] or '—')}.</li></ol>
-<p>Une paire s'écrit donc en une ligne : <b>forme · composition | trous et natures</b>. La part des mots identiques
-({100 * float(x['quantite']):.0f} % ici) n'est qu'une mesure, rangée à part (§ 9).</p>"""
+natures : {E(x['natures'] or '—')}.</li>
+<li><b>La répétition : qu'est-ce qui se répète dans chaque texte, et comment les deux textes se répondent ?</b>
+{_repetition_ligne(x)} (M-89, § 7).</li></ol>
+<p>Une paire s'écrit donc en une ligne : <b>forme · composition | trous et natures | répétition</b>. La part des mots identiques
+({100 * float(x['quantite']):.0f} % ici) n'est qu'une mesure, rangée à part (§ 10).</p>"""
+
+
+def _variables(e: str) -> str:
+    """Une écriture à variables : les lettres X, Y… mises en évidence."""
+    import re
+    return " ".join(f"<b class='var'>{E(w)}</b>" if re.fullmatch(r"X\d*|[XYZUVWPQRST]", w) else E(w) for w in e.split())
+
+
+def _repetition_ligne(x: dict) -> str:
+    r = x.get("repetition") or ""
+    if not r:
+        return "non calculée"
+    if r == RP.SANS:
+        return "rien ne se répète dans un texte : « sans répétition »"
+    return (f"« {E(r)} » : <bdi class='ar'>{_variables(x['repetition_a'])}</bdi> / "
+            f"<bdi class='ar'>{_variables(x['repetition_b'])}</bdi>, <bdi class='ar'>{E(x['repetition_legende'])}</bdi>")
+
+
+def _repetition_bloc(x: dict) -> str:
+    """L'écriture à variables d'une paire, un texte par ligne (de droite à gauche), sous la paire."""
+    return (f"<div class='ex' style='margin-top:-6px'><div class='small'>« {E(x['repetition'])} » ; "
+            f"<bdi class='ar'>{E(x['repetition_legende'])}</bdi></div>"
+            f"<div class='ar t'>{_variables(x['repetition_a'])}</div><div class='ar t'>{_variables(x['repetition_b'])}</div></div>")
+
+
+DEF_REPETITION = {
+    RP.SANS: "aucun mot ni aucune suite ne revient deux fois dans un même texte",
+    RP.RELATIONS[0]: "une unité revient une fois d'un côté, deux fois ou plus de l'autre",
+    RP.RELATIONS[1]: "une unité est répétée des deux côtés, pas le même nombre de fois",
+    RP.RELATIONS[2]: "une unité est répétée dans un texte et absente de l'autre",
+    RP.RELATIONS[3]: "toutes les unités sont répétées des deux côtés, autant de fois",
+}
+
+
+def section_repetition(rows: list[dict], d: str, rng: random.Random) -> str:
+    if not rows or "repetition" not in rows[0]:
+        return "<p class='small'>Pas encore calculée (<code>python -m etude.repetition</code>).</p>"
+    par = collections.Counter(x["repetition"] for x in rows)
+    courts = {RP.SANS: "sans", RP.RELATIONS[0]: "une fois / répétée", RP.RELATIONS[1]: "pas autant",
+              RP.RELATIONS[2]: "absente de l'autre", RP.RELATIONS[3]: "même structure"}
+    g = barres([courts[c] for c in RP.ORDRE], [("paires", [par[c] for c in RP.ORDRE], "var(--s1)")],
+               f"Les paires par répétition ({NOMS[d]})", fmt=lambda v: _n(round(v)))
+    fr = {c: collections.Counter() for c in RP.ORDRE}
+    for x in rows:
+        fr[x["repetition"]][x["forme"]] += 1
+    t = chaleur({c: dict(fr[c]) for c in RP.ORDRE}, list(FM.FORMES), "Répétition × forme (paires)",
+                noms_cols={f: SCHEMA[f] for f in FM.FORMES})
+    defs = "".join(f"<dt>{E(c)} <span class='small'>— {_n(par[c])} paires</span></dt><dd>{E(DEF_REPETITION[c])}.</dd>"
+                   for c in RP.ORDRE)
+    ex = ""
+    for c in RP.RELATIONS:
+        xs = [x for x in rows if x["repetition"] == c]
+        items = "".join(f"{exemple(x, avec_type=False)}{_repetition_bloc(x)}" for x in tirer(xs, 2, rng))
+        ex += (f"<details class='fiche'><summary><b>{E(c)}</b> <span class='small'>— {_n(len(xs))} paires ; deux "
+               f"exemples</span></summary><div class='corps'>{items}</div></details>")
+    return f"""<p>La quatrième question (M-75 (1), M-89) : <b>ce qui se répète</b> dans chaque texte, puis comment les deux
+textes se répondent. Une <b>unité</b> est une suite de deux mots ou plus, ou un mot seul (la واو seule exceptée), qui
+revient au moins deux fois dans un texte (variante (c), M-72 (1)). On cherche d'abord les unités répétées dans un texte
+et présentes dans l'autre, les plus longues d'abord, puis celles d'un seul texte (lecture par paire, M-79). Chaque
+unité reçoit une lettre, la même dans les deux textes : la paire s'écrit alors avec des variables (X, Y…). La paire
+prend la relation la plus marquée de ses unités. Votre exemple, 6:12 / 64:1 : <bdi class='ar'>{_variables('قُل لِمَن X ٱلسَّمَٰوَٰت و ٱلْأَرْض')}</bdi>
+/ <bdi class='ar'>{_variables('يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض')}</bdi>, X = <bdi class='ar'>مَا فِى</bdi> : « une fois / répétée ».</p>
+<dl class='defs'>{defs}</dl>
+{g}
+{t}
+<p class='small'>Deux exemples de chaque relation (cliquez) : la paire en couleur, puis son écriture à variables.</p>
+{ex}
+<p class='small'>L'essai (contrôles au hasard des textes, lecture texte par texte et par paire, vos jugements par relation) :
+<a href='variables_souple.html'>page d'essai de la répétition</a>, aux archives. Colonnes <code>repetition</code>,
+<code>repetition_a</code>, <code>repetition_b</code>, <code>repetition_legende</code> de <code>tables/typologie_{d}.csv</code>.</p>"""
 
 
 def section_vues(o: dict | None) -> str:
@@ -249,7 +322,7 @@ CSS = """<style>
 .forme{border-top:1px solid var(--line);margin-top:18px}.lect li{margin:6px 0}
 .avis{border:1px solid var(--line);border-radius:8px;padding:4px 16px 10px;background:var(--soft);margin:14px 0}
 .sommaire{border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin:12px 0}.sommaire ol{margin:4px 0;columns:2}
-td.n{white-space:nowrap}dl.defs dt{font-weight:700;margin-top:6px}dl.defs dd{margin:0 0 0 18px}
+td.n{white-space:nowrap}.var{color:var(--s2)}dl.defs dt{font-weight:700;margin-top:6px}dl.defs dd{margin:0 0 0 18px}
 </style>
 <script>
 // une case du tableau mène à sa fiche : la fiche s'ouvre
@@ -346,17 +419,19 @@ def page_typologie_unique(rows: list[dict], d: str, o: dict | None = None) -> st
 <h1>La typologie des متشابهات — {NOMS[d]}</h1>
 <p>Toute paire de متشابهات (deux textes presque identiques) est décrite par <b>trois questions</b>, du plus large au plus
 fin : <b>où</b> est ce que les deux textes ont en commun (la forme), <b>de quoi</b> c'est fait (la composition), et
-<b>ce qui change</b> ailleurs (les trous et leurs natures). Décision de l'auteur M-58 (2026-11-30). {_n(len(rows))}
+<b>ce qui change</b> ailleurs (les trous et leurs natures) ; puis une <b>quatrième question</b> (M-89) : <b>ce qui se
+répète</b> dans chaque texte, et comment les deux textes se répondent (la répétition). Décision de l'auteur M-58 (2026-11-30). {_n(len(rows))}
 paires. Cette page réunit les trois anciennes entrées « Typologie », « Tableau général » et « Typologie en exemples »
 (M-74).</p>
 <div class='sommaire'><b>Sommaire</b><ol>
-<li><a href='#lire'>Lire une paire en trois questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
+<li><a href='#lire'>Lire une paire en quatre questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
 <li><a href='#formes'>Les sept formes, avec des exemples</a></li><li><a href='#composition'>La composition</a></li>
 <li><a href='#trous'>Les trous</a></li><li><a href='#natures'>Les natures</a></li>
+<li><a href='#repetition'>La répétition</a></li>
 <li><a href='#parties'>Les parties communes</a></li><li><a href='#vues'>Les vues</a></li>
 <li><a href='#mesures'>Mesures annexes</a></li><li><a href='#limites'>Limites connues</a></li></ol></div>
 
-<h2 id='lire'>1. Lire une paire en trois questions</h2>
+<h2 id='lire'>1. Lire une paire en quatre questions</h2>
 <p>Les mots communs sont en couleur ; les références ouvrent le verset. Exemple tiré au hasard dans la plus grande
 case :</p>
 {LEGENDE}
@@ -402,18 +477,21 @@ racine). Cinq catégories, quatorze natures. Sous chaque nature, une paire qui n
 {blocs}
 {t_nat}
 
-<h2 id='parties'>7. Les parties communes</h2>
+<h2 id='repetition'>7. La répétition</h2>
+{section_repetition(rows, d, rng)}
+
+<h2 id='parties'>8. Les parties communes</h2>
 {section_parties(rows, d)}
 
-<h2 id='vues'>8. Les vues : ce qui est décidé, ce qui attend</h2>
+<h2 id='vues'>9. Les vues : ce qui est décidé, ce qui attend</h2>
 {section_vues(o)}
 
-<h2 id='mesures'>9. Mesures annexes</h2>
+<h2 id='mesures'>10. Mesures annexes</h2>
 <details><summary>La part des mots identiques (une mesure, plus une frontière entre types)</summary>{t_q}</details>
 <details><summary>D'où viennent les formes : l'ancien classement (A1 à A6, B, C, D ; colonne <code>type_ancien</code>)</summary>
 {t_anc}</details>
 
-<h2 id='limites'>10. Limites connues</h2>
+<h2 id='limites'>11. Limites connues</h2>
 <ul>
 <li>Pour une paire croisée, les trous ne se lisent pas : ses natures viennent des opérations du comparateur, qui compte un
 remplacement de plusieurs mots en ajouts et retraits.</li>
