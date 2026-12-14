@@ -1,13 +1,18 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-14.
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-14 (M-96).
 
-## À trancher (1)
+## À trancher (6)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-95 (1) | **La description est arrêtée : votre relecture.** Elle tient en trois entrées de « Décrire » : le matériau ; les paires (le registre complet, sourate par sourate : chaque texte à sa place, toutes ses paires en couleur, la واو soulignée, les marques « place non unique », « ordre inverse » ⇄ et « à vérifier (A3) », le vis-à-vis au survol) ; les racines. Ses contrôles : 41 justes sur 41 (page « Contrôles de la description »). Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
+| M-96 (1) | **Même base et même racine distinguées dans les couleurs ?** Orange : la même base (une lettre ou un pronom change : `رَبّكَ` / `رَبّكُم`) ; violet : la même racine (une autre صيغة : `ٱلسَّمَاء` / `ٱلسَّمَٰوَٰت`). En segments, 7 236 couples de même base et 6 995 de même racine. Page « Essai M-96 ». | appliqué : deux couleurs |
+| M-96 (2) | **L'ordre inverse : « deux voisins qui échangent leur place » ?** Deux mots, un mot et une suite, deux suites, ou un couple de même base ou racine ; rien entre eux, ou une seule واو ; jamais quand l'ordre de l'un se lit aussi dans l'autre. Elle trouve ce que l'ancienne règle oubliait (`ٱلْكِتَٰب و قُرْءَان` / `ٱلْقُرْءَان و كِتَاب`, 15:1 / 27:1 ; `يَغْفِر لِمَن يَشَاء و يُعَذِّب مَن يَشَاء` et son inverse, 3:129 / 5:40) et laisse les mots éloignés qui se croisent sans lien entre eux. Page « Essai M-96 », avec des exemples gagnés et perdus. | appliquée (paramètre `ordre_inverse: voisins`) ; l'ancienne règle reste possible |
+| M-96 (3) | **Ce qui me paraît inutile dans la description, à supprimer ?** (a) la page « Porte », qui répète le tableau des portes du matériau : ses deux graphiques iraient dans « Le matériau » ; (b) dans la couverture, les deux sondes « par bases » et « par racines », qui ne trouvent plus rien depuis les portes de l'échelle (M-46), et les lignes « par vue » (les vues sont de l'analyse) ; (c) la page « Revue de la description » (M-93), aux archives : ses problèmes sont repris dans « Contrôles de la description ». | rien n'est supprimé |
+| M-96 (4) | **La marque « place non unique » : visible ou au survol seulement ?** Elle touche la moitié des mots seuls partagés, surtout des و ; elle est maintenant un trait pointillé léger (au lieu d'un cadre). | visible, en trait pointillé |
+| M-96 (5) | **Le nom des sourates dans le registre ?** Il se lit dans un fichier déjà téléchargé (KFGQPC, `data/raw/kfgqpc/`), dont la licence n'est pas déclarée (règle 2 : je demande d'abord). | pas de nom, le numéro seul |
+| M-95 (1) | **Votre relecture de la description** (le matériau, les paires, les racines), maintenant sans hasard et redessinée. Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
 
 ## Reste à faire, dans l'ordre
 
@@ -16,10 +21,11 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-14.
 2. Les cadres passés par les règles (remaniement 4).
 3. La forme « ouverture et mot décalé » (M-94 (2)), mesurée sur toutes les paires avec le squelette (M-66).
 4. Le volet des صيغ (M-86) : à chaque place de racine, quelle صيغة en face de quelle صيغة ; le pont avec votre étude des racines.
-5. La typologie comme analyse des familles (M-76 (1)) : les formes des paires d'une famille et leurs enchaînements (le hasard en marque seulement, M-85).
+5. La typologie comme analyse des familles (M-76 (1)) : les formes des paires d'une famille et leurs enchaînements.
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-96 fait (2026-12-14) : le hasard retiré, la description redessinée.** Plus aucune comparaison au hasard dans les pages ; la surgénération (qui n'était que cela) est aux archives. Même base en orange, même racine en violet (défaut). L'ordre inverse lu entre voisins : 774 paires de segments au lieu de 876, mais les inversions célèbres y sont (défaut ; page « Essai M-96 »). Police arabe plus nette, registre en deux colonnes, vignettes des sourates, navigation et tableaux allégés, nombres à leur place à côté de l'arabe. Calcul entier depuis `e8dd780` (29 minutes au lieu de 38) ; 42 contrôles justes sur 42 ; 222 tests justes.
 - **M-95 fait (2026-12-14) : la description est arrêtée.** Le calcul entier en une commande (`python -m etude.tout`, `lancer.bat`), depuis le code enregistré `6a9ba55` (étiquette `description-arretee`), 38 minutes ; 41 contrôles justes sur 41. Trois entrées pour décrire : le matériau, les paires (le registre complet par sourate : 29 443 paires de segments et 40 063 de versets, chacune sous ses deux textes), les racines. Les couleurs au seul comparateur (14 231 couples de même base ou racine en orange en segments, au lieu de 10 365) ; la واو seule soulignée ; « place non unique » ; « ordre inverse » ramené aux mots de M-87 (876 paires de segments) ; « à vérifier (A3) » sur 121 et 2 paires ; le vis-à-vis au survol. Un pied de traçabilité sur chaque page ; les nombres écrits avec une espace. Correction : le texte Tanzil lu est la version 1.1 (et non 1.0.2).
 - **M-93 et M-94 tranchées (2026-12-14, M-95)** : la description en trois entrées (le matériau, les paires en registre complet, les racines) ; les couleurs prises au seul comparateur (tout couple de même base ou de même racine en orange) ; la واو seule soulignée et la marque « place non unique » ; la marque « à vérifier (A3) » reste et ces paires ne construisent pas les familles ; « l'ouverture et le mot décalé » ira dans l'analyse, et le vis-à-vis d'un mot s'éclairera au survol. Protocole de l'arrêt de la description : M-95.
 - **M-92 jugée (2026-12-14, M-94)** : A3 : 2 oui, 0 non, 18 incertains ; témoins 5 sur 5. Le jugement ne tranche pas ; les 120 paires A3 ont toutes la même forme (une ouverture de deux mots, puis un mot partagé décalé). Page des résultats faite, avec les paires en couleur.

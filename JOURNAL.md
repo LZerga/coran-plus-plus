@@ -4077,3 +4077,59 @@ la description soit claire et élégante. »
   votre accord) ; ce qui gêne la lecture est corrigé (présentation seulement : aucun chiffre ne change).
 - **Contrôles** : le calcul entier depuis un code enregistré ; la revue de la description (mêmes paires, mêmes
   couleurs, registre complet) ; aucune mention du hasard dans les pages vivantes ; les tests.
+
+**Fait M-96 (2026-12-14).** Calcul entier depuis le code enregistré `e8dd780` (29 minutes, dont 667 s pour le
+calcul principal, contre 1 242 s avant) ; revue : 42 contrôles justes sur 42 ; tests : 222 justes.
+- **Le hasard retiré** (votre décision). Plus aucune colonne, barre, note ni phrase qui compare au hasard dans les pages
+  vivantes : le matériau, la porte, la couverture, les racines, l'accueil, l'état ; dans l'analyse, la typologie, la sorte
+  des mots, la seconde lecture, le mot seul au milieu, le dégradé, les parties communes, les squelettes, les cadres, le
+  réseau, les règles, le catalogue, les classes, les cadres courts, les cases. Les exemples « tirés au hasard » sont
+  « tirés au sort ».
+  - Le calcul ne fait plus les tirages du recensement et de la porte. La surgénération (étape 7, M-29), qui ne mesurait
+    que la réussite des règles contre celle du hasard, n'est plus calculée ; sa page est rangée aux archives. « Tous les
+    chiffres » (l'ancien accueil) n'est plus refait : une archive datée.
+  - Reste dans le code, sans être montré ni rien choisir : les marques internes des règles, des classes, des squelettes,
+    des cases, et la part « attendue » des صيغ. À retirer quand ces pages seront refaites dans l'analyse.
+  - La règle 7 de `CLAUDE.md` est réécrite : aucun résultat n'est présenté comme significatif ; on décrit et on compte.
+    Un contrôle nouveau dans la revue : « le hasard retiré » (seuls le registre des décisions et les archives le nomment).
+- **Même base et même racine distinguées** (défaut, M-96 (1)) : orange pour la même base (codes 1 et 2 du comparateur :
+  une lettre ou un pronom change), violet pour la même racine (code 3 : une autre صيغة). Segments : 7 236 et 6 995
+  couples ; 5 853 et 5 759 paires (1 635 ont les deux). Versets : 25 049 et 21 437 couples.
+- **L'ordre inverse** (défaut, M-96 (2)). Paires marquées (segments ; versets) :
+  - (a) la règle de M-95 : 876 ; 3 458 ;
+  - (b) tout couple qui en croise un autre : 8 949 ; 28 989 ;
+  - (c) le texte ne peut pas garder ses mots identiques dans l'ordre : 6 863 ; 23 160 ;
+  - (d) toutes les inversions, pour toutes les places : 6 533 ; 21 896 ;
+  - (f) deux voisins qui échangent leur place : 774 ; 1 423 (1 230 et 2 292 mots marqués, côté A).
+  - (a) et (f) n'ont que 144 paires en commun en segments : 732 paires de (a) sont des mots éloignés, pris dans deux
+    propositions ; (f) en gagne 630, dont des inversions célèbres que (a) ne voyait pas : 15:1 / 27:1
+    (`ٱلْكِتَٰب و قُرْءَان` / `ٱلْقُرْءَان و كِتَاب`), 3:129 / 5:40 (`يَغْفِر لِمَن يَشَاء و يُعَذِّب مَن يَشَاء` et
+    l'inverse), 18:54 / 39:27 (`لِلنَّاس`), 2:3 / 14:31 (`يُنفِقُون`), 23:97 / 23:98 (`رَبّ أَعُوذ بِكَ` / `أَعُوذ بِكَ رَبّ`).
+  - Ce que sont les voisins de (f), en segments (versets) : deux mots 106 (169), un mot et une suite 130 (297), deux
+    suites 161 (165), avec un couple de même base ou de même racine 377 (792).
+  - **Écart au protocole** : la règle (f) n'était pas dans le protocole. Elle est née de la lecture des exemples des règles
+    (b) à (d), surtout faites de petits mots qui reviennent (و، مَا، مِن، فِى، لَا) à des places sans lien ; elle est
+    mesurée sur les mêmes paires, à côté des autres, et appliquée par défaut seulement.
+  - **Limite vue** : deux couples de même base ou de même racine voisins peuvent s'échanger par simple rencontre
+    (13:14 / 16:20 : `لَهم بِشَىْء` / `شَيْـٔا و هُم`). Page « Essai M-96 » : des exemples gagnés, perdus, et par sorte.
+  - Paramètre `description.ordre_inverse` : `voisins` (M-96) ou `places_uniques` (M-95).
+- **La présentation** (aucun chiffre ne change) :
+  - la police arabe : Sakkal Majalla (installée sous Windows), plus nette que Traditional Arabic pour le texte uthmani, et
+    plus grande ; Amiri, prévue jusqu'ici, n'est pas installée ;
+  - la navigation allégée (des liens simples, l'étage courant souligné) ; les tableaux à filets horizontaux, les nombres
+    alignés à droite ;
+  - les mots arabes pris dans une phrase en français sont isolés : les nombres voisins ne s'inversent plus (« même صيغة
+    34 % » s'affichait « même 34 صيغة % ») ;
+  - la légende des couleurs en un bandeau ; « place non unique » en pointillé léger au lieu d'un cadre ;
+  - le registre : chaque ligne en deux colonnes (la place et le nombre de paires ; le texte), les lignes sans paire en
+    gris, les renvois discrets ; les deux textes d'une paire séparés par un filet ; la page d'entrée en vignettes de
+    sourates (le tableau complet replié) ;
+  - la page de la porte refaite (un tableau des portes, deux graphiques des seules paires) ; la page des racines sans les
+    comparaisons à l'attendu.
+- **Ce qui paraît inutile**, proposé sans rien supprimer (M-96 (3)) : la page « Porte » (elle répète le tableau du
+  matériau) ; dans la couverture, les sondes « par bases » et « par racines » (elles ne trouvent plus rien depuis M-46) et
+  les lignes « par vue » ; la page « Revue de la description » (M-93), aux archives. Deux autres questions : la marque
+  « place non unique » visible ou au survol (M-96 (4)) ; le nom des sourates, lu dans le fichier KFGQPC dont la licence
+  n'est pas déclarée (M-96 (5)).
+- Corrections en route : la revue lisait le registre d'après l'ancien balisage (corrigé) ; la page d'essai rangeait mal
+  « deux mots » et « un mot et une suite » quand les deux mots touchaient une suite (corrigé avant le calcul entier).
