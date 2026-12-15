@@ -1,7 +1,8 @@
 """Les mots communs d'une paire, en couleur : la description d'une paire (M-88 ; règle de M-95, décisions M-93 (2), (3) ;
 M-96 : même base et même racine distinguées, l'ordre inverse lu entre voisins).
 
-Lu sur le seul alignement du comparateur (`pairs.compare`), sans forme, sans trou, sans seuil :
+Lu sur le seul alignement du comparateur (`pairs.compare`, mots seuls choisis « au plus proche », M-98), sans forme, sans
+trou, sans seuil :
 - `b` : mot identique aligné dans une suite d'au moins deux mots identiques alignés qui se suivent des deux côtés ;
 - `s` : mot identique aligné seul (« mot seul partagé ») ; `w` : la même chose pour la واو ;
 - `r` : couple aligné de même base (codes 1, 2 du comparateur : une lettre ou un pronom change) ou de même racine
@@ -44,10 +45,12 @@ _JETON = re.compile(r"^([bswr])(\d+)(?:=(\d))?(?::([^+]*))?((?:\+[a-z]+)*)$")
 
 
 def codes(A: list[P.El], B: list[P.El], Q: set[str] | None = None,
-          res: P.PairResult | None = None, ordre: str = "voisins") -> tuple[list[str], list[str]]:
+          res: P.PairResult | None = None, ordre: str = "voisins",
+          alignement: str = "proche") -> tuple[list[str], list[str]]:
     """Les jetons des mots de A et de B (`Q` n'est plus lu : la règle ne dépend d'aucune liste de mots) ; `ordre` : la
-    règle de la marque « ordre inverse » (`voisins`, M-96 (2) ; `places_uniques`, M-95)."""
-    res = res or P.compare(A, B)
+    règle de la marque « ordre inverse » (`voisins`, M-96 (2) ; `places_uniques`, M-95) ; `alignement` : le choix des mots
+    seuls (`proche`, M-98 ; `ordre_a`, l'ancienne lecture de gauche à droite)."""
+    res = res or P.compare(A, B, choix=alignement)
     sorte: dict[int, str] = {}
     blocs = FM._blocs(res)
     for i, _, n in blocs:                            # mots identiques alignés, en suites des deux côtés

@@ -63,6 +63,7 @@ DECISIONS = [
     ("M-96", "2026-12-14", "Le hasard sort de l'étude : le Coran est décrit tel qu'il est, par sa logique interne ; plus aucune colonne ni comparaison au hasard dans les pages, et la surgénération (qui n'était que cela) passe aux archives.", "appliquée"),
     ("M-96 (1)", "2026-12-14", "Dans les couleurs, la même base (orange : une lettre ou un pronom change) et la même racine (violet : une autre صيغة) sont distinguées.", "défaut appliqué, votre avis attendu"),
     ("M-96 (2)", "2026-12-14", "« Ordre inverse » : deux voisins (mots, suites, couples de même base ou racine ; rien entre eux, ou une واو) qui échangent leur place d'un texte à l'autre.", "défaut appliqué, votre avis attendu"),
+    ("M-98", "2026-12-15", "Alignement de la description : chaque mot seul prend le couple le mieux placé (il garde l'ordre, près de la partie commune), et non le premier lu dans A ; la porte garde l'ancien.", "défaut appliqué, votre avis attendu"),
 ]
 
 # validations à l'aveugle : (journal, objet, résultat, décision)

@@ -148,7 +148,89 @@ def _lis_keep(pairs: list[tuple[int, int]]) -> set[tuple[int, int]]:
     return keep
 
 
-def compare(A: list[El], B: list[El], pivot: tuple[int, int] | None = None) -> PairResult:
+CHOIX = ("ordre_a", "proche")      # M-98
+
+
+def _in_order(pairs: list[tuple[int, int]], cost) -> list[tuple[int, int]]:
+    """The most couples that keep the order (both positions increasing); among those, the smallest total cost."""
+    ia = sorted({i for i, _ in pairs})
+    jb = sorted({j for _, j in pairs})
+    ok = set(pairs)
+    n, m = len(ia), len(jb)
+    dp = [[(0, 0.0)] * (m + 1) for _ in range(n + 1)]
+    for x in range(1, n + 1):
+        for y in range(1, m + 1):
+            best = max(dp[x - 1][y], dp[x][y - 1])
+            if (ia[x - 1], jb[y - 1]) in ok:
+                c, k = dp[x - 1][y - 1]
+                best = max(best, (c + 1, k - cost(ia[x - 1], jb[y - 1])))
+            dp[x][y] = best
+    out, x, y = [], n, m
+    while x and y:
+        if dp[x][y] == dp[x - 1][y]:
+            x -= 1
+        elif dp[x][y] == dp[x][y - 1]:
+            y -= 1
+        else:
+            out.append((ia[x - 1], jb[y - 1]))
+            x, y = x - 1, y - 1
+    return out[::-1]
+
+
+def _singles_proche(A, B, matches, used_a, used_b) -> None:
+    """M-98: single elements level by level (E0, E1, E2, E3). Between two aligned couples that keep the order (the
+    longest increasing run of the couples already aligned), the most couples of the level that keep the order; among
+    those, the ones nearest to an aligned neighbour (the fewest words between them, in A and in B; the start and the
+    end of the texts are not neighbours; with no neighbour at all, the most similar relative place). What is left of the level (couples that cross) is then placed one by one, the best placed
+    first: it keeps the order between its neighbours, the fewest words to an aligned couple, the most similar place."""
+    import bisect
+    na, nb = len(A), len(B)
+    for target in (0, 1, 2, 3):
+        cand = [(i, j) for i in range(na) if i not in used_a for j in range(nb)
+                if j not in used_b and code(A[i], B[j]) == target]
+        if not cand:
+            continue
+        anc = [(-1, -1)] + sorted(_lis_keep([(i, j) for i, (j, _) in matches.items()])) + [(na, nb)]
+        for (a0, b0), (a1, b1) in zip(anc, anc[1:]):
+            dans = [(i, j) for i, j in cand if a0 < i < a1 and b0 < j < b1]
+            if not dans:
+                continue
+            def cost(i, j, a0=a0, b0=b0, a1=a1, b1=b1):
+                d = []
+                if a0 >= 0:
+                    d.append(i - a0 - 1 + j - b0 - 1)
+                if a1 < na:
+                    d.append(a1 - i - 1 + b1 - j - 1)
+                return min(d) if d else abs(i / max(na, 1) - j / max(nb, 1))
+            for i, j in _in_order(dans, cost):
+                matches[i] = (j, target)
+                used_a.add(i)
+                used_b.add(j)
+        cand = [(i, j) for i, j in cand if i not in used_a and j not in used_b]
+        while cand:
+            anc = sorted(_lis_keep([(i, j) for i, (j, _) in matches.items()]))
+            ka = [k for k, _ in anc]
+            best, best_key = None, None
+            for i, j in cand:
+                p = bisect.bisect_left(ka, i)
+                lft, rgt = (anc[p - 1] if p else None), (anc[p] if p < len(anc) else None)
+                inside = 0 if (lft is None or lft[1] < j) and (rgt is None or j < rgt[1]) else 1
+                gaps = [na + nb]
+                if lft and lft[1] < j:
+                    gaps.append(i - lft[0] - 1 + j - lft[1] - 1)
+                if rgt and j < rgt[1]:
+                    gaps.append(rgt[0] - i - 1 + rgt[1] - j - 1)
+                key = (inside, min(gaps), abs(i / max(na, 1) - j / max(nb, 1)), i, j)
+                if best_key is None or key < best_key:
+                    best, best_key = (i, j), key
+            i, j = best
+            matches[i] = (j, target)
+            used_a.add(i)
+            used_b.add(j)
+            cand = [(a, b) for a, b in cand if a != i and b != j]
+
+
+def compare(A: list[El], B: list[El], pivot: tuple[int, int] | None = None, choix: str = "ordre_a") -> PairResult:
     used_a, used_b = set(), set()
     matches: dict[int, tuple[int, int]] = {}
     if pivot:
@@ -164,8 +246,10 @@ def compare(A: list[El], B: list[El], pivot: tuple[int, int] | None = None) -> P
     if pivot:
         used_a.add(pivot[0])
         used_b.add(pivot[1])
-    # single elements by decreasing proximity
-    for target in (0, 1, 2, 3):
+    if choix == "proche":
+        _singles_proche(A, B, matches, used_a, used_b)
+    # single elements by decreasing proximity (A read left to right: "ordre_a")
+    for target in ((0, 1, 2, 3) if choix != "proche" else ()):
         for i in range(len(A)):
             if i in used_a:
                 continue

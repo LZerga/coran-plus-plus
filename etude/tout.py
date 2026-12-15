@@ -34,6 +34,7 @@ ETAPES = [   # (nom, arguments de python)
     ("dégradé des vues (M-62)", ["-m", "etude.degrade"]),
     ("couverture (M-42)", ["-m", "etude.calcul_couverture"]),
     ("essai M-96 : base et racine, ordre inverse", ["-m", "etude.essai_m96"]),
+    ("essai M-98 : le mot pris loin de la partie commune", ["-m", "etude.essai_m98"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
     ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
     ("revue de la description (M-93, M-95)", ["-m", "etude.audit"]),

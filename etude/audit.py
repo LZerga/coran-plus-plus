@@ -164,7 +164,7 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
     return out
 
 
-def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins") -> tuple[dict, dict]:
+def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: str = "proche") -> tuple[dict, dict]:
     """M-95, M-96 : les couleurs de chaque paire refaites depuis le comparateur, comparées à la table ; et ce que montre
     l'alignement (couples de même base en orange, de même racine en violet)."""
     from . import couleurs as CL
@@ -173,7 +173,7 @@ def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins") -> tuple[dict
     ecarts, c = [], collections.Counter()
     for x in desc:
         A, B = idx[x["texte_a"]].seg.els, idx[x["texte_b"]].seg.els
-        res = P.compare(A, B)
+        res = P.compare(A, B, choix=alignement)
         ca, cb = CL.codes(A, B, res=res, ordre=ordre)
         if CL.ecrire(ca, cb) != x["couleurs"]:
             ecarts.append(f"{x['id']} : {x['refs_a']} / {x['refs_b']}")
@@ -369,8 +369,8 @@ def main() -> None:
         r = R.recenser(units, d, params)
         desc = _lire(f"description_{d}.csv")
         ctl = verifier(d, r, nb, params)
-        from .description import ordre_inverse
-        c_coul, alignement = couleurs_refaites(r, desc, ordre_inverse(params))
+        from .description import alignement as choix_alignement, ordre_inverse
+        c_coul, alignement = couleurs_refaites(r, desc, ordre_inverse(params), choix_alignement(params))
         c_reg, reg = registre(d, desc, len(r.textes), r.n_segments)
         res[d] = {"controles": ctl + [c_coul] + c_reg, "paires": len(desc), "alignement": alignement, "registre": reg,
                   "mots_seuls": mots_seuls(desc)}

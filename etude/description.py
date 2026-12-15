@@ -26,9 +26,15 @@ def ordre_inverse(params: dict) -> str:
     return (params.get("description") or {}).get("ordre_inverse", "voisins")
 
 
+def alignement(params: dict) -> str:
+    """Le choix des mots seuls dans l'alignement de la description (M-98) : `proche` par défaut, `ordre_a` (avant)."""
+    return (params.get("description") or {}).get("alignement", "proche")
+
+
 def ligne(n: int, prefixe: str, r, f, params: dict) -> dict:
     ta, tb = r.textes[f.a], r.textes[f.b]
-    ca, cb = CL.codes(ta.seg.els, tb.seg.els, ordre=ordre_inverse(params))
+    ca, cb = CL.codes(ta.seg.els, tb.seg.els, ordre=ordre_inverse(params),
+                      alignement=alignement(params))
     return {"id": f"{prefixe}{n:05d}", "porte": f.porte, "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs),
             "texte_b": " ".join(tb.forms), "refs_b": " ".join(tb.refs), "couleurs": CL.ecrire(ca, cb),
             "marque": MARQUE_A3 if PO.nom_vue(f, params) == "a_verifier" else "", "a": f.a, "b": f.b}

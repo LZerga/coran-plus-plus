@@ -32,7 +32,8 @@ ETAGES = [
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
-         ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False)]},
+         ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
+         ("essai_m98.html", "Essai M-98", "votre remarque : le mot de même racine pris loin de la partie commune ; avant et après, sur toutes les paires", False)]},
     {"id": "racines", "niveau": "description", "nom": "Les racines",
      "phrase": "Chaque racine et l'ensemble de ses صيغ dans le Coran (M-52).",
      "pages": [
