@@ -4141,3 +4141,29 @@ Remarque de l'auteur : « شيء / يشاء rejoint السماء / السموا�
   description ; elle est retirée de la page d'essai (code `ccfb1f9`, page refaite seule, 55 s).
 - Ce qui les distingue (le nombre pour l'un, le passage d'un nom à un verbe pour l'autre) demanderait des catégories du
   الصرف que la description n'emploie pas (règle 4) ; l'écart d'une صيغة à l'autre se lira dans le volet des صيغ (M-86).
+
+### M-98 — Votre remarque : le mot de même racine pris loin de la partie commune (2026-12-15, protocole fixé avant le calcul)
+Remarque de l'auteur, sur 2:62 / 3:114 (segments) : « ءَامَنُوا est en couleur avec يُؤْمِنُون, alors que ءَامَن, de la même
+racine, est collé à la partie commune et n'a pas de couleur ; le problème revient souvent ».
+- **Constat (reproduit).** Le comparateur (`pairs.compare`) place les mots seuls niveau par niveau (identique, même base,
+  même racine), mais il lit les mots de A **de gauche à droite** : chaque mot prend son meilleur partenaire au passage, et
+  ce partenaire n'est plus libre pour un mot de A placé plus loin. `ءَامَنُوا` (3e mot de A) prend donc `يُؤْمِنُون` avant
+  que `ءَامَن` (11e, juste avant `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر و`) soit lu. Les واو seules ont le même défaut : dans cet
+  exemple, les trois واو du début de A vont chercher des واو de B placées après la partie commune, et les deux واو de la
+  fin de A restent seules.
+- **Règle proposée (« proche »).** Toujours niveau par niveau (identique, puis même base, puis même racine), mais à chaque
+  pas on prend, parmi **tous** les couples encore libres de ce niveau, celui qui est le mieux placé, puis on recommence :
+  1. d'abord un couple qui garde l'ordre entre ses voisins déjà alignés (comme avant) ;
+  2. puis le plus proche d'un couple déjà aligné du même côté (le moins de mots entre eux, dans A et dans B) ;
+  3. puis la place relative la plus semblable dans les deux textes (comme avant).
+  Les « voisins déjà alignés » sont lus sur les couples alignés qui gardent l'ordre (la plus longue suite en ordre) : un mot
+  seul aligné à rebours ne décide pas de la place des autres. Rien d'autre ne change : les suites de mots identiques
+  d'abord, aucun seuil, aucune notion nouvelle.
+- **Portée.** La règle sert à la description (les couleurs du registre, l'ordre inverse) : paramètre
+  `description.alignement` (`proche`, ou `ordre_a`, l'ancienne lecture). La porte garde son alignement : le matériau
+  (les paires) ne change pas. Qu'elle le prenne aussi est une question pour l'auteur (M-98 (1)).
+- **Mesures, avant tout défaut :** sur toutes les paires (segments, versets), le nombre de paires dont les couleurs
+  changent, et en quoi (un couple de même base ou de même racine déplacé, gagné ou perdu ; un mot seul déplacé ; une واو
+  déplacée ; la marque ⇄ gagnée ou perdue) ; pour la porte, le nombre de paires du matériau dont le nombre de zones
+  changerait (seulement une indication : les paires qui entreraient ne sont pas cherchées). Graphiques, et des exemples
+  tirés au sort (graine 98), en couleur avant et après. L'exemple de l'auteur est un test.
