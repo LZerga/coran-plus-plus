@@ -273,7 +273,7 @@ base, <span class='cq'>violet</span> pour la même racine.</p>
 <div class='wrap'><table><tr><th>ce que dit le comparateur</th><th class='n'>couples (segments)</th><th>les plus fréquents</th></tr>{exr}</table></div>
 <p class='small'>À noter : <span class='ar-i'>لِلَّه / ٱللَّه</span> est « même racine » et non « même base », parce que la
 lettre ل et l'article se fondent dans l'écriture (votre règle de M-52 : une صيغة écrite autrement est une autre صيغة) ;
-et des mots que seule la racine relie, comme <span class='ar-i'>يَشَاء / شَىْء</span>, ressortent en violet, à part.</p>
+et <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>, <span class='ar-i'>قُل / قَال</span>, <span class='ar-i'>يَشَاء / شَىْء</span> sont ensemble en violet : même racine, une autre صيغة (M-96, votre remarque). La couleur ne dit pas laquelle ; l'écart d'une صيغة à l'autre est lu dans le volet des صيغ (M-86, analyse).</p>
 
 <h2>2. L'ordre inverse : ne pas perdre de vraies متشابهات</h2>
 <p>Rien ne se perd dans le registre : toutes les paires y sont, en couleur, et le vis-à-vis de chaque mot s'éclaire au
