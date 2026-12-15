@@ -4167,3 +4167,33 @@ racine, est collé à la partie commune et n'a pas de couleur ; le problème rev
   déplacée ; la marque ⇄ gagnée ou perdue) ; pour la porte, le nombre de paires du matériau dont le nombre de zones
   changerait (seulement une indication : les paires qui entreraient ne sont pas cherchées). Graphiques, et des exemples
   tirés au sort (graine 98), en couleur avant et après. L'exemple de l'auteur est un test.
+
+#### Fait M-98 (2026-12-15)
+- **Règle appliquée** (paramètre `description.alignement: proche` ; `pairs.compare(..., choix="proche")`) : niveau par niveau
+  (identique, même base, même racine), entre deux couples déjà alignés qui gardent l'ordre (la plus longue suite en ordre),
+  le **plus grand nombre de couples dans l'ordre** ; à nombre égal, ceux qui sont **le plus près d'un couple aligné** (le
+  moins de mots entre eux, dans A et dans B ; le début et la fin des textes ne comptent pas comme voisins ; sans voisin du
+  tout, la place relative la plus semblable). Les couples qui restent (ils croisent) sont placés ensuite un à un, le mieux
+  placé d'abord. La porte garde l'ancienne lecture (`ordre_a`).
+- **Écart au protocole** : la règle du protocole (un couple à la fois, le plus proche d'abord) a été mesurée puis changée deux
+  fois avant le calcul entier, après lecture des exemples :
+  1. prendre un seul couple à la fois bloque parfois un meilleur ensemble (2:10 / 10:4 : la و du début de A allait à la و de
+     `و عَذَاب أَلِيم`, et `لَهم` devait alors croiser) → d'abord le plus grand nombre de couples dans l'ordre ;
+  2. la distance comptée comme « le même nombre de mots depuis le voisin dans A et dans B » faisait de la fin du texte un
+     voisin et y attirait des و → le moins de mots entre le couple et la partie commune, comme dans votre remarque.
+  Les deux essais intermédiaires ne sont pas gardés ; les tests ont l'exemple de l'auteur et 2:10 / 10:4.
+- **Mesures** (segments ; versets) :
+  - paires qui changent : 3 443 sur 29 443 (11,7 %) ; 19 651 sur 40 063 (49,1 %) ;
+  - ce qui change : une و seule 2 595 ; 14 966 — un mot seul partagé 705 ; 7 630 — un couple de même base ou de même racine
+    572 ; 5 039 (toujours déplacé : jamais gagné ni perdu) — une suite de mots identiques 0 ; 0 — la marque ⇄ 58 ; 349 ;
+  - le nombre de mots alignés et de couples de même base ou racine ne change dans aucune paire (152 842 et 14 231 en
+    segments ; 332 710 et 46 486 en versets) : seules les places changent ;
+  - l'ordre inverse (règle « voisins ») : 774 paires (1 221 mots) en segments ; 1 438 paires (2 305 mots) en versets ;
+  - la porte, si elle prenait le nouvel alignement (paires d'aujourd'hui) : moins de zones 251 ; 1 895 — autant 27 902 ;
+    30 759 — plus 1 290 ; 7 409. Les zones en plus viennent surtout d'un mot désormais placé contre la partie commune
+    (2:13 / 2:91 : `كَمَا` avec `بِمَا` juste à côté, et non plus avec un `بِمَا` éloigné), qui coupe autrement les écarts.
+  - Une و seule peut encore être alignée à rebours quand il n'en reste pas d'autre (dans 2:62 / 3:114, la و avant
+    `ٱلصَّٰبِـِٔين`) : c'est le reste des couples qui croisent, comme avant.
+- **Calcul entier** depuis `42e3af8` (32 minutes) ; 42 contrôles justes sur 42. Page « Essai M-98 » (étage des paires) :
+  votre exemple avant et après, les comptes, trois graphiques, des exemples tirés au sort (graine 98) avant et après.
+- **À trancher** : M-98 (1) la règle ; M-98 (2) la porte.
