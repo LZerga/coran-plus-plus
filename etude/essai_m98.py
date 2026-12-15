@@ -91,7 +91,7 @@ def mesurer(d: str, r, ordre: str) -> tuple[dict, dict]:
             za, zp = m["zones"]
             c["zones_moins" if zp < za else "zones_plus" if zp > za else "zones_egales"] += 1
             ra, rb = x["refs_a"].split(), x["refs_b"].split()
-            if ra and rb and ra[0].startswith(EXEMPLE_AUTEUR[0] + ":") and rb[0].startswith(EXEMPLE_AUTEUR[1] + ":"):
+            if ra and rb and all(x == e or x.startswith(e + ":") for x, e in zip((ra[0], rb[0]), EXEMPLE_AUTEUR)):
                 exemples["auteur"].append(ex)
     rnd = random.Random(GRAINE)
     tires = {k: (v if k == "auteur" else rnd.sample(v, min(N_EX, len(v)))) for k, v in sorted(exemples.items())}
