@@ -4133,3 +4133,11 @@ calcul principal, contre 1 242 s avant) ; revue : 42 contrôles justes sur 42 ; 
   n'est pas déclarée (M-96 (5)).
 - Corrections en route : la revue lisait le registre d'après l'ancien balisage (corrigé) ; la page d'essai rangeait mal
   « deux mots » et « un mot et une suite » quand les deux mots touchaient une suite (corrigé avant le calcul entier).
+
+### M-97 — Votre remarque : `شَىْء / يَشَاء` et `ٱلسَّمَاء / ٱلسَّمَٰوَٰت` (2026-12-15)
+Remarque de l'auteur : « شيء / يشاء rejoint السماء / السموات, ils ont la même logique ; normalement ils sont ensemble ».
+- **D'accord.** Avec les seules notions du document, les deux couples sont « même racine, autre صيغة » : ils sont tous deux
+  en violet. Ma phrase de M-96 qui présentait `يَشَاء / شَىْء` comme un lien plus faible était un jugement, pas une
+  description ; elle est retirée de la page d'essai (code `ccfb1f9`, page refaite seule, 55 s).
+- Ce qui les distingue (le nombre pour l'un, le passage d'un nom à un verbe pour l'autre) demanderait des catégories du
+  الصرف que la description n'emploie pas (règle 4) ; l'écart d'une صيغة à l'autre se lira dans le volet des صيغ (M-86).
