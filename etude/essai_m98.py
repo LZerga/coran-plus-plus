@@ -2,8 +2,8 @@
 des mots seuls dans l'alignement de la description.
 
 Avant (`ordre_a`) : le comparateur lit les mots de A de gauche à droite, chacun prend son partenaire au passage.
-Après (`proche`) : à chaque pas, parmi tous les couples libres d'un niveau (identique, même base, même racine), le
-mieux placé (il garde l'ordre ; le plus près d'un couple déjà aligné ; la place relative la plus semblable).
+Après (`proche`) : niveau par niveau (identique, même base, même racine), entre deux couples alignés, le plus grand
+nombre de couples dans l'ordre ; à nombre égal, les plus près de la partie commune ; puis les couples qui croisent.
 
 Pour chaque paire de la description (`tables/description_<d>.csv`, la liste des paires seulement), les couleurs sont
 refaites des deux façons et comparées ; et, pour la porte, le nombre de zones avec chacun des deux alignements
@@ -143,9 +143,11 @@ def page_essai(m: dict, ex: dict) -> str:
 <p>Votre remarque sur 2:62 / 3:114 : <span class='ar-i'>ءَامَنُوا</span> était en couleur avec
 <span class='ar-i'>يُؤْمِنُون</span>, alors que <span class='ar-i'>ءَامَن</span>, de la même racine, touche la partie commune
 <span class='ar-i'>بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر</span>. La cause : le comparateur lisait les mots de A de gauche à droite, et
-chaque mot prenait son partenaire au passage. Désormais, à chaque pas, il prend parmi tous les couples encore libres celui qui
-est le mieux placé : d'abord celui qui garde l'ordre, puis le plus proche d'un couple déjà aligné, puis la place la plus
-semblable. Les suites de mots identiques passent toujours en premier. La nouvelle règle est appliquée par défaut au
+chaque mot prenait son partenaire au passage. Désormais, niveau par niveau (identique, même base, même racine), entre deux
+parties déjà alignées, il garde <b>le plus grand nombre de couples dans l'ordre</b> ; à nombre égal, ceux qui sont <b>le plus
+près de la partie commune</b> (le moins de mots entre eux, dans A et dans B). Les couples qui restent (ils croisent) sont
+placés ensuite, le mieux placé d'abord. Les suites de mots identiques passent toujours en premier ; le nombre de mots alignés
+ne change dans aucune paire. La nouvelle règle est appliquée par défaut au
 registre ; votre avis décide (A_TRANCHER, M-98).</p>
 {CL.LEGENDE}
 <h2>1. Votre exemple</h2>
