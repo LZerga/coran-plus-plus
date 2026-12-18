@@ -178,9 +178,10 @@ def page_typo(un: dict, m: dict, lx: dict, ex: dict) -> str:
     t1b = "".join(f"<tr><td>{E(sc)}</td>" + "".join(f"<td class='n'>{nb(sch[sc].get(n, 0))}</td>"
                                                     for n in ("à racine", "nom propre", "sans racine")) + "</tr>" for sc in ordre)
     rep = dict(un["repetition"])
-    g0 = barres(["même صيغة", *BASES], [("segments souples", [s.get(k, 0) for k in ("même صيغة", *BASES)], "var(--s1)"),
-                                        ("versets", [v.get(k, 0) for k in ("même صيغة", *BASES)], "var(--grey)")],
-                "Deux mots face à face : la case base")
+    courts = ["même base", "écrite autrement", "même racine", "autre racine", "racine / sans", "deux sans racine"]
+    g0 = barres(courts, [("segments souples", [s.get(k, 0) for k in BASES], "var(--s1)"),
+                         ("versets", [v.get(k, 0) for k in BASES], "var(--grey)")],
+                "Deux صيغ différentes face à face : la case base")
     # avant × après pour chaque relation de base (segments)
     grilles = []
     for bse in BASES:
@@ -229,7 +230,8 @@ tels quels dans leur segment, {nb(rep.get('une seule fois', 0))} n'y sont qu'une
 
 <h2>2. Deux mots face à face</h2>
 <p>Chaque couple de mots alignés dans une paire de la description, et chaque mot remplacé par un mot dans un trou :
-{nb(s['couples'])} couples en segments, {nb(v['couples'])} en versets. Si les deux صيغ sont les mêmes, rien de plus à dire ;
+{nb(s['couples'])} couples en segments, {nb(v['couples'])} en versets. {nb(s.get('même صيغة', 0))} (segments) et
+{nb(v.get('même صيغة', 0))} (versets) sont deux fois la même صيغة : rien de plus à dire ;
 sinon, la base, puis ce qui est avant et après. Les cases sont comparées par leurs lettres. « Même base, écrite
 autrement » : la base est la même, mais ses lettres changent, sans lettre collée ni pronom de plus : l'alif du تنوين
 (<span class='ar-i'>عَذَاب / عَذَابا</span>), ou le ى écrit ي devant un pronom (<span class='ar-i'>فِى / فِيهَا</span>,
