@@ -4258,3 +4258,31 @@ qu'écrites ; la واو de conjonction est un mot à part (D-02) ; `../data/raw`
   « base seule » va de 0 à 100 % (le plus souvent 20 à 70 %).
 - **Suite proposée** (M-99 (2)) : la comparaison de deux mots, case par case (avant, base, après : même, autre, en plus),
   qui donne tous les cas par construction et remplace les quatre natures « تشابه » d'aujourd'hui.
+
+### M-100 — Votre demande : revoir toute la typologie des mots ; le mot tel qu'écrit ; le mot seul et le mot comparé (2026-12-18, proposition, rien calculé)
+Demande de l'auteur : revoir toute la typologie des mots, pas seulement la base. Deux questions : (a) travailler sur le
+mot tel qu'il figure dans le texte contredit-il les trois cases de M-99 ? (b) la typologie change-t-elle entre un segment
+seul et un segment comparé ?
+- **(a) Pas de contradiction, à une condition.** L'unité reste le mot écrit (règle 3) : il n'est jamais coupé pour être
+  aligné ni privé de ses lettres ; deux mots sont d'abord comparés entiers (même forme ou non). Les trois cases sont une
+  **lecture** du mot écrit, lue dans l'annotation (une source citée, pas le texte), qui sert seulement à dire **en quoi**
+  deux mots écrits se ressemblent. La condition : ne jamais comparer une case seule à la place du mot, ni compter une
+  ressemblance de cases comme une partie commune.
+- **(b) Oui : deux typologies, la seconde bâtie sur la première.** Seul, un mot a des propriétés (sa racine ou non, sa
+  composition, sa place, sa répétition dans le segment). Comparé, il entre dans une relation avec un autre mot (ou n'a pas
+  de vis-à-vis). La relation se lit case par case à partir des deux compositions : rien de nouveau n'est inventé.
+- **Revue de la typologie d'aujourd'hui (14 natures, M-58)** :
+  - les quatre natures تشابه ne gardent qu'un trait (cachés ou mal nommés : M-99) ;
+  - les trois natures اختلاف (« deux mots à racine », « à racine / sans racine », « deux sans racine ») ne regardent pas
+    les cases : `فَٱتَّقُوا / فَٱعْبُدُوا` partagent فَ et وا, `لَهم / بِهم` partagent le pronom ; cela ne se voit pas ;
+  - ajout ou retrait, remplacement inégal, déplacement décrivent des **places**, pas des mots : ils restent, à part ;
+  - le mot nom propre (« nom » dans l'annotation) est rangé « sans racine » sans être nommé.
+- **Proposition** (à valider avant tout calcul ; A_TRANCHER M-100) :
+  1. **Le mot seul** : forme écrite ; racine (à racine, sans racine, nom propre) ; composition (avant, base, après :
+     M-99) ; dans son segment, répété ou non (M-71).
+  2. **Deux mots face à face** (un couple aligné) : d'abord la forme (même forme ou non) ; sinon trois cases :
+     **base** (même base ; même racine, autre base ; autre racine ; sans racine des deux côtés…) ; **avant** et **après**
+     (même ; autre ; en plus d'un côté ; rien des deux côtés). Tous les cas viennent par construction ; les natures
+     تشابه et اختلاف d'aujourd'hui en sont des regroupements.
+  3. **Un mot sans vis-à-vis** (relations de place, inchangées) : ajout ou retrait (d'un mot, de plusieurs), remplacement
+     inégal, déplacement.

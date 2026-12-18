@@ -3,10 +3,11 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-18 (M-99).
 
-## À trancher (10)
+## À trancher (11)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
+| M-100 | **La typologie des mots refaite en trois niveaux ?** (1) le mot seul : forme, racine (à racine, sans racine, nom propre), composition en trois cases, répétition dans son segment ; (2) deux mots face à face : la forme, sinon trois cases (base : même base, même racine, autre racine… ; avant et après : même, autre, en plus d'un côté, rien) ; (3) un mot sans vis-à-vis : ajout ou retrait, remplacement inégal, déplacement (inchangés). Remplacerait M-99 (2). | rien de calculé ; la typologie d'aujourd'hui reste |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-99 (2) | **Comparer ensuite deux mots case par case ?** Avant, base, après : chaque case même, autre, ou en plus d'un côté. Tous les cas viennent par construction (« un pronom en plus et une lettre en plus » compris), au lieu des quatre natures « تشابه » d'aujourd'hui, qui en cachent 295 et en nomment mal 158 en segments. | rien de commencé : votre lecture de la page d'abord |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
