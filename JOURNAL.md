@@ -4435,3 +4435,21 @@ s'il se répète **avec** le mot dans les deux segments ; la même base ancre ; 
    حروف les plus laissés. La porte n'est pas refaite : son effet est une question pour après.
 4. **Page** « Essai M-104 » : graphiques ; exemples tirés au sort (graine 104), le registre en couleur où les حروف laissés
    sont barrés ; votre cas `تَجْرِى مِن تَحْتهَا / تَجْرِى تَحْتهَا`. Rien n'est changé par défaut.
+
+#### Fait M-104 : la mesure (2026-12-18)
+`etude/essai_m104.py` (étape du calcul entier ; page « Essai M-104 », étage des paires) ; tests `tests/test_m104.py`.
+- **Les حروف des paires** (les deux textes) : segments 213 378 sur 712 989 mots (29,9 %) ; versets 608 397 sur 2 085 510.
+  Règle A (ancre : identique ou même base), segments (versets) :
+  - comptés 68 824, 32 % (111 316, 18 %) ;
+  - alignés identiques mais sans ancre 47 512, 22 % (172 986) ;
+  - alignés à un mot d'une autre forme 4 430 (18 145) ;
+  - sans vis-à-vis, en plus ou remplacés 92 612, 43 % (305 950).
+  Règle B (la même racine ancre aussi) : 70 468 au lieu de 68 824 en segments (+1 644) ; 113 182 en versets (+1 866).
+- **Dans les paires** : 13 264 paires de segments sur 29 443 (45 %) perdent au moins un حرف partagé ; 562 n'ont plus aucun
+  mot commun hors des حروف (114 en versets) : leur place dans le matériau serait à revoir (la porte n'est pas refaite).
+  Mots alignés (côté A) : 152 842 avant, 125 293 après en segments ; 332 710 et 230 462 en versets.
+- **Les plus laissés** à la vue des حروف (segments) : و 59 359, مِن 14 310, لَا 13 130, فِى 9 089, مَا 6 682, إِلَّا 4 767,
+  أَن 3 992, عَلَى 3 462, إِنّ 3 281…
+- Votre cas `تَجْرِى مِن تَحْتهَا / تَجْرِى تَحْتهَا` : le مِن d'un seul côté va à la vue des حروف, comme prévu.
+- **À trancher** : M-104 (1) la règle A ou B ; (2) l'appliquer à la description (couleurs) et à la porte (le matériau
+  change ; 562 paires de segments à revoir).
