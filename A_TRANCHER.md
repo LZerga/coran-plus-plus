@@ -3,7 +3,7 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-18 (M-104).
 
-## À trancher (13)
+## À trancher (11)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
