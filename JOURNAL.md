@@ -4394,3 +4394,17 @@ se répète (du même côté) ; sinon il ne compte pas ; les حروف deviennent
   côté » : le حرف touche le mot répété (juste avant ou juste après) dans son texte, et une chaîne de حروف collés compte
   entière ? (4) la واو seule suit la même règle.
 - Proposition : mesurer d'abord (حروف qui sortent, paires de la porte, formes), sans rien changer par défaut.
+
+### M-105 — Vos choix sur M-103 (1) et M-104 (2026-12-18)
+- **M-103 (1) : oui**, les natures de la typologie des paires sont remplacées par les types de la typologie des mots.
+  **Protocole** : les sept natures « un mot pour un mot » (تشابه 4, اختلاف 3) deviennent les six relations de la case base
+  de M-103 : تشابه = même base ; même base, écrite autrement ; même racine, autre base — اختلاف = autre racine ; un mot à
+  racine et un sans racine ; deux mots sans racine. Les natures de place (ajout ou retrait, remplacement inégal,
+  déplacement) restent. Le détail avant / après de chaque couple est dans la page « Typologie des mots » ; la page de la
+  typologie y renvoie. L'alignement de la typologie (celui de la porte) ne change pas : seules les natures sont relues.
+  La page « Mots » (M-61, les lettres qui changent) suit les mêmes six natures. Calcul entier ; revue à 42 sur 42.
+- **M-104, vos choix (vous tâtonnez ; rien de calculé)** : (1) plutôt (b), les حروف au sens strict, avec la distinction
+  (avis demandé) ; (2) un جزء fait seulement de حروف ne compte pas ; étudier les حروف à part et faire des ponts avec
+  l'analyse « comme des projections dans le dessin industriel » (avis demandé) ; (3) un حرف compte s'il touche le mot
+  répété ; dans un جزء répété, il compte ; une chaîne de حروف collés compte ; des حروف partagés des deux côtés comptent
+  (s'ils touchent ou sont pris dans ce qui se répète).
