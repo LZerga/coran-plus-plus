@@ -25,6 +25,7 @@ ETAGES = [
      "phrase": "Ce que l'on décrit : le texte et son annotation, la forme des mots, les découpages, les textes et leurs répétitions, la porte qui trouve les paires, la couverture.",
      "pages": [
          ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
+         ("composition.html", "Composition des mots", "chaque mot en trois cases (lettres collées avant, base, pronoms après) ; tous les schémas rencontrés, un segment mot par mot (M-99)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées : les portes, leurs paires", True),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
