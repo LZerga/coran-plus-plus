@@ -151,9 +151,9 @@ def mesurer(rows: list[dict]) -> dict:
 
 
 def _mot(r: dict) -> str:
-    av = "".join(f"<span class='ca'>{E(x)}</span>" for x in r["avant"].split())
-    ap = "".join(f"<span class='{'cp' if x[:1] == 'p' else 'cx'}'>{E(x[2:])}</span>" for x in r["queue"].split())
-    return f"<span class='mot' title='{E(r['schema'])} · {E(r['ref'])}'>{av}<span class='cb'>{E(r['base'])}</span>{ap}</span>"
+    av = "".join(f"<span class='kav'>{E(x)}</span>" for x in r["avant"].split())
+    ap = "".join(f"<span class='{'kap' if x[:1] == 'p' else 'kau'}'>{E(x[2:])}</span>" for x in r["queue"].split())
+    return f"<span class='mot' title='{E(r['schema'])} · {E(r['ref'])}'>{av}<span class='kba'>{E(r['base'])}</span>{ap}</span>"
 
 
 def page_composition(m: dict, segs: list[list[dict]], ecarts: list[str]) -> str:
@@ -186,15 +186,15 @@ def page_composition(m: dict, segs: list[list[dict]], ecarts: list[str]) -> str:
           f"<details><summary>la liste</summary><p class='small ar-i'>{'<br>'.join(E(x) for x in ecarts[:300])}</p></details>")
     corps = f"""
 <style>.mot{{display:inline-block;margin:0 3px;padding:0 2px;border-bottom:1px solid var(--line)}}
-.ca{{color:#b4581d}}.cb{{color:var(--ink)}}.cp{{color:#2d6fb0}}.cx{{color:#7c5cc4}}
+.kav{{color:#b4581d}}.kba{{color:var(--ink)}}.kap{{color:#2d6fb0}}.kau{{color:#7c5cc4}}td.n{{white-space:nowrap}}
 .seg{{border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:8px 0}}.seg .ar{{font-size:22px;line-height:2}}
 .pm{{font-size:12px;color:var(--ink2)}}</style>
 <h1>La composition des mots (M-99)</h1>
 <p>Votre question : la typologie des mots couvre-t-elle tous les cas ? Avant de comparer deux segments, chaque mot est lu
 seul, en trois cases, d'après le découpage de l'annotation (celui qui donne déjà la base) :
-<span class='ca'>les lettres collées avant</span> (ف، ب، ل، ك، س، أ, l'article ٱل…), <b>la base</b>,
-<span class='cp'>les pronoms collés après</span> (avec les terminaisons du verbe, comme l'annotation : M-99, votre
-décision), et <span class='cx'>les autres lettres collées après</span> que l'annotation sépare (le نّ de
+<span class='kav'>les lettres collées avant</span> (ف، ب، ل، ك، س، أ, l'article ٱل…), <b>la base</b>,
+<span class='kap'>les pronoms collés après</span> (avec les terminaisons du verbe, comme l'annotation : M-99, votre
+décision), et <span class='kau'>les autres lettres collées après</span> que l'annotation sépare (le نّ de
 <span class='ar-i'>لَتَجِدَنَّهم</span>, le لِ ك de <span class='ar-i'>ذَٰلِك</span>). La واو de conjonction est un mot à part (D-02). Aucun mot n'est comparé à un autre.</p>
 
 <h2>1. Les schémas : tous les cas rencontrés</h2>
