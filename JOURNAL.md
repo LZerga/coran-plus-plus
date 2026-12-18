@@ -4217,3 +4217,26 @@ en plus) ? Je veux recenser tous les cas propres à un segment avant de le pense
   qui couvre tous les cas par construction.
 - **Questions avant le protocole** (A_TRANCHER, M-99) : l'article ٱل est-il une lettre collée ? les terminaisons du verbe
   que l'annotation marque comme pronoms (`قَالُوا`, `يَعْلَمُون`) sont-elles des pronoms ? quelles sorties pour le recensement.
+
+### M-99 (suite) — Vos réponses ; le recensement de la composition des mots : protocole (2026-12-18, fixé avant le calcul)
+Réponses de l'auteur : **l'article ٱل est une lettre collée** (comme ف ou ب) ; **les terminaisons du verbe que l'annotation
+marque comme pronoms sont des pronoms collés** (`قَالُوا` = `قَال` + pronom). Les deux sont déjà ce que fait la base :
+rien ne change dans l'existant.
+
+**Protocole.** Exploratoire et descriptif : un mot à la fois, puis un segment à la fois ; **aucune comparaison** entre deux
+segments (elle viendra ensuite, case par case). Seules notions : lettre, base, pronom, racine (règle 4). Formes telles
+qu'écrites ; la واو de conjonction est un mot à part (D-02) ; `../data/raw` lu seulement.
+1. **La composition d'un mot**, lue dans le découpage de l'annotation (déjà lu pour la base) : trois cases,
+   **avant** (les lettres collées devant la base, dans l'ordre : ف، ب، ل، ك، س، أ، ٱل…), **base**, **après** (le ou les
+   pronoms collés, avec leurs lettres ; et toute autre lettre collée après la base que l'annotation sépare, notée à part).
+   Le **schéma** d'un mot : base seule ; avant + base ; base + après ; avant + base + après ; avec le nombre de lettres
+   avant et de pronoms après (un verbe peut porter deux pronoms : `أَنذَرْتَهم`).
+2. **Le recensement sur tout le Coran** : tous les schémas rencontrés, avec leur nombre de mots et des exemples ; toutes
+   les suites de lettres avant (`فَ`، `بِ`، `فَبِ`، `ٱل`، `لِل`…) ; tous les pronoms après ; les mots à racine et sans racine
+   à part. Rien n'est regroupé à l'avance : la liste est celle que donne le texte.
+3. **Un segment** (segments souples ; versets à côté) : chaque segment écrit avec ses mots coupés en trois cases ; son
+   profil (combien de mots de chaque schéma) ; les segments rangés par profil.
+4. **Sorties** : `tables/composition_mots.csv` (un mot par ligne, sa référence, ses trois cases, son schéma),
+   `tables/composition.json`, et une page « La composition des mots » (étage du matériau) : le catalogue, des graphiques,
+   des segments tirés au sort (graine 99) écrits case par case. Chaque compte renvoie aux références.
+5. **Contrôle** : pour chaque mot, avant + base + après redonne la forme écrite (sinon il est listé, avec sa raison).
