@@ -13,7 +13,7 @@ Trois étages (décision de l'auteur, M-16) :
 - les **vues** sont des tris de la table des fiches ; leurs seuils sont des paramètres.
 - M-46 (décision de l'auteur) : **l'échelle** : après les portes par formes, une paire entre par la porte « bases »
   quand ses mots alignés identiques ou de même base (une lettre ou un pronom) font la moitié du plus long texte, sinon
-  par la porte « racines » en comptant aussi les mots de même racine (autre صيغة) ; **M-03 assouplie** : deux textes de
+  par la porte « racines » en comptant aussi les mots de même racine (autre base) ; **M-03 assouplie** : deux textes de
   2 ou 3 cases à une seule zone, avec au moins 2 mots identiques dont un mot non surveillé, entrent par la porte
   « courte » ; chaque fiche porte sa **composition** (mots identiques, de même base, de même racine).
 

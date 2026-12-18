@@ -6,7 +6,7 @@ trou, sans seuil :
 - `b` : mot identique aligné dans une suite d'au moins deux mots identiques alignés qui se suivent des deux côtés ;
 - `s` : mot identique aligné seul (« mot seul partagé ») ; `w` : la même chose pour la واو ;
 - `r` : couple aligné de même base (codes 1, 2 du comparateur : une lettre ou un pronom change) ou de même racine
-  (code 3 : une autre صيغة), où qu'il soit ; deux couleurs (M-96 (1)) ;
+  (code 3 : une autre base), où qu'il soit ; deux couleurs (M-96 (1)) ;
 - `.` : le reste (sans couleur).
 
 Chaque mot coloré porte la place de son vis-à-vis dans l'autre texte, et des marques :
@@ -187,7 +187,7 @@ def titre_r(c: int | None, r: str | None) -> str:
     if c in (1, 2):
         quoi = "même base (une lettre ou un pronom change)" if c == 1 else "même base (le pronom change)"
         return f"{quoi}, racine {r}" if r else quoi
-    return f"même racine {r} (une autre صيغة)" if r else "même racine (une autre صيغة)"
+    return f"même racine {r} (une autre base)" if r else "même racine (une autre base)"
 
 
 def html(mots: list[str], toks: list[str]) -> str:
@@ -216,7 +216,7 @@ LEGENDE = ("<div class='legende'><span class='cb'>identiques, en suite</span><sp
 LEGENDE_LONGUE = ("<p class='small'>Les couleurs (M-95, M-96) : <b>bleu</b>, des mots identiques qui se suivent dans les "
                   "deux textes ; <b>vert</b>, un mot identique seul (la واو seule est seulement soulignée) ; <b>orange</b>, la "
                   "même base (une lettre ou un pronom change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>violet</b>, la "
-                  "même racine (une autre صيغة : <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>) ; sans couleur, ce qui "
+                  "même racine (une autre base : <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>) ; sans couleur, ce qui "
                   "diffère. ⇄ <b>ordre inverse</b> : deux voisins (mots ou suites, rien entre eux ou une و) qui échangent "
                   "leur place d'un texte à l'autre. Un trait pointillé : <b>place non unique</b> (le mot revient dans l'un "
                   "des textes ; sa place est le choix du comparateur). Au survol d'un mot coloré, son vis-à-vis s'éclaire "

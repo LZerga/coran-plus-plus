@@ -1,4 +1,4 @@
-"""Calcul de M-52 (second moteur, M-49) : les ensembles des صيغ par racine (python -m etude.calcul_ensembles).
+"""Calcul de M-52 (second moteur, M-49 ; M-102) : chaque racine, ses bases et ses صيغ (python -m etude.calcul_ensembles).
 
 Écrit sorties/ensembles.html et sorties/tables/ensembles_*.csv / ensembles.json. Le calcul principal l'appelle aussi
 (après la table تشابه) ; lancé seul, il relit les tables تشابه déjà écrites et met à jour journal_calcul.json."""
@@ -31,7 +31,7 @@ def calculer(units, sorties=SORTIES) -> dict:
     s = EN.resume(ens)
     lim = {"ta": EN.coupures_ta(ens)}
     EN.table_racines(ens).to_csv(tables / "ensembles_racines.csv", index=False, encoding="utf-8-sig")
-    EN.table_sigha(ens).to_csv(tables / "ensembles_sigha.csv", index=False, encoding="utf-8-sig")
+    EN.table_sigha(ens).to_csv(tables / "ensembles_bases.csv", index=False, encoding="utf-8-sig")
     (sorties / "ensembles.html").write_text(PEN.page_ensembles(ens, s, c, aya, lim), encoding="utf-8")
     out = {**s, "substitutions_souple": c, "substitutions_aya": aya, "limites": lim}
     (tables / "ensembles.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

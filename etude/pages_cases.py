@@ -75,14 +75,14 @@ def fiche(c: CA.Case, rb: dict, n_sigha: dict) -> str:
                f"Remplissages de plusieurs mots : {e['plusieurs']}, dont {e['plusieurs_avec_principale']} contiennent la "
                f"racine principale (en gras).</p>")
     d = c.dominante
-    ms = f", dont même <bdi>صيغة</bdi> {_pc(c.meme_sigha / c.couples)}" if c.couples else ""
+    ms = f", dont même base {_pc(c.meme_sigha / c.couples)}" if c.couples else ""
     return f"""<details class='fiche' data-g='{E(c.genre)}' data-t='{E(c.fixe + ' ' + ' '.join(c.remplissages))}'><summary>{_tete(c)}
 <span class='tag' style='border-color:{COUL[c.genre]}'>{E(c.genre)}</span><span class='small'> — {c.textes} textes,
 {len(c.remplissages)} remplissages différents, {len(c.racines)} racines</span></summary><div class='corps'>
 <p>{'Le trou du cadre' if c.sorte == 'cadre' else 'Le mot ' + c.sorte + ' la formule'} : {sum(c.remplissages.values())}
 remplissages. Ensemble principal : {(_ar(d[0]) + ' (' + _pc(d[1]) + ' des mots à racine)') if d else '—'}. Couples de
 remplissages différents d'un mot à racine : même racine (تشابه) <b>{_pc(c.part_meme_racine)}</b>{ms}.</p>
-{ext}<div class='wrap'><table><tr><th>ensemble (racine)</th><th>remplissages</th><th>صيغ ici / dans tout le Coran</th>
+{ext}<div class='wrap'><table><tr><th>ensemble (racine)</th><th>remplissages</th><th>bases ici / dans tout le Coran</th>
 <th>formes</th></tr>{''.join(lignes)}</table></div>
 <p class='refs' style='max-width:none'>{E(ex)}</p></div></details>"""
 
@@ -120,8 +120,8 @@ def page_cases(cases: list[CA.Case], rb: dict, n_sigha: dict, s: dict, ctl: dict
 <h1>Les cases et leurs ensembles</h1>
 <p>M-49, M-53 : le second moteur, deuxième pas. Une متشابهة a une <b>partie fixe</b> (une formule, un cadre « x … y ») et
 des <b>cases</b> qui varient. Ici, chaque case est lue par les <b>ensembles</b> où elle puise : la racine de chaque mot qui
-la remplit, et sa صيغة (page « Ensembles des صيغ »). Deux remplissages différents d'une même case sont de même racine
-(تشابه : une autre صيغة, ou une lettre, un pronom) ou d'autre racine (اختلاف). Cases : le trou de chaque cadre « x … y »
+la remplit, et sa base (page « Les racines »). Deux remplissages différents d'une même case sont de même racine
+(تشابه : une autre base, ou une lettre, un pronom) ou d'autre racine (اختلاف). Cases : le trou de chaque cadre « x … y »
 ancré d'au moins {CA.TEXTES_MIN} textes, et le mot avant et après chaque formule d'au moins 3 mots présente dans au moins
 {CA.TEXTES_MIN} textes. Segments souples, Coran entier. Description seulement.</p>
 <p><b>{s['cadre']['cases']:,}</b> cases de cadres et <b>{s['formule']['cases']:,}</b> cases de formules. Un remplissage
@@ -144,7 +144,7 @@ principale de leur case.</p>
 <h2>Les fiches</h2>
 <p class='small'>Les {N_FICHES} cases de cadres et les {N_FICHES} cases de formules qui ont le plus de textes, parmi celles qui ont au
 moins deux mots à racine différents. La case est le carré pointillé. Chaque fiche range les remplissages par ensemble
-(racine) : combien, combien de صيغ de la racine sont employées ici sur celles du Coran entier, et les formes ; puis les
+(racine) : combien, combien de bases de la racine sont employées ici sur celles du Coran entier, et les formes ; puis les
 mots sans racine, les remplissages de plusieurs mots, le bord ; puis des versets cliquables. Toutes les cases sont
 dans <code>tables/cases_ensembles.csv</code>.</p>
 <p><input id='q' placeholder='chercher (avec ou sans voyelles)' dir='rtl'>

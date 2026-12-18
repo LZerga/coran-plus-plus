@@ -36,9 +36,9 @@ ETAGES = [
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
          ("essai_m98.html", "Essai M-98", "votre remarque : le mot de même racine pris loin de la partie commune ; avant et après, sur toutes les paires", False)]},
     {"id": "racines", "niveau": "description", "nom": "Les racines",
-     "phrase": "Chaque racine et l'ensemble de ses صيغ dans le Coran (M-52).",
+     "phrase": "Chaque racine, ses bases et ses صيغ dans le Coran (M-52, M-102).",
      "pages": [
-         ("ensembles.html", "Ensembles des صيغ", "une fiche par racine : ses صيغ, ses formes, ses substitutions dans les paires", False)]},
+         ("ensembles.html", "Racines, bases et صيغ", "une fiche par racine : ses bases, ses صيغ (les formes écrites), ses substitutions dans les paires", False)]},
     {"id": "typologie", "niveau": "analyse", "nom": "La typologie",
      "phrase": "Ranger les paires : la forme de ce qu'elles partagent, la composition, les trous et leurs natures, la répétition ; les vues de la porte (M-58, M-89, M-91).",
      "pages": [
@@ -189,7 +189,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
                     f"trouvées par la porte",
         "paires": (f"{_n(ds.get('paires'))} paires, toutes décrites, dont {_n(ds.get('paires_a3'))} « à vérifier (A3) »"
                    if ds else f"{_n(p.get('fiches'))} paires"),
-        "racines": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ ; {_n(en.get('racines_en_substitution'))} "
+        "racines": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ, {_n(en.get('bases'))} bases ; {_n(en.get('racines_en_substitution'))} "
                     f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),
         "typologie": f"vues de la porte : {_n(p.get('vue_variation'))} variations, {_n(p.get('vue_formule'))} en partage",
         "suites": f"{_n(fo.get('formules'))} formules (et {_n(fo.get('courtes'))} courtes), {_n(aj.get('ajza'))} أجزاء fermés, "

@@ -497,8 +497,8 @@ racine). Cinq catégories, quatorze natures. Sous chaque nature, une paire qui n
 remplacement de plusieurs mots en ajouts et retraits.</li>
 <li>Un mot sans racine (particule, pronom, nom propre) n'a pas de racine dans l'annotation : son remplacement est
 « autre racine » ou « deux mots sans racine ».</li>
-<li>La base coupe parfois une même صيغة en deux (ة / ت devant un pronom ; <bdi class='ar'>لِلَّه</bdi>, M-52) : ces cas
-comptent comme « autre صيغة ».</li>
+<li>La base coupe parfois en deux ce qui se lit comme un même mot (ة / ت devant un pronom ; <bdi class='ar'>لِلَّه</bdi>, M-52) : ces cas
+comptent comme « autre base ».</li>
 <li>La vue « variation » de la porte 3 garde son critère par anciens sous-types (A4, A5 ; M-50).</li>
 </ul>
 <p class='small'>Toutes les paires, leur type, leur partie commune et leur ancien type : <code>tables/typologie_{d}.csv</code>.

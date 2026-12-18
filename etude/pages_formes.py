@@ -250,7 +250,7 @@ change), fin commune « ▢ y » (l'ouverture change), milieu « ▢ x ▢ », c
 court (2 mots), une formule (3 mots ou plus). Pour un cadre : x et y, chacun mot ou جزء.</li>
 <li><b>Que contient chaque trou, et que change-t-il ?</b> Son remplissage des deux côtés (vide d'un côté, un mot pour un
 mot, inégal : section 2 bis), puis la nature, plus fine (section 6) : تشابه (même base : une lettre en plus, un pronom en
-plus, un autre pronom ; même racine : une autre صيغة), اختلاف (autre racine ; un mot à racine contre un mot sans racine ;
+plus, un autre pronom ; même racine : une autre base), اختلاف (autre racine ; un mot à racine contre un mot sans racine ;
 deux mots sans racine), ajout ou retrait (d'une particule, d'un mot à racine, d'un جزء), déplacement (d'un mot, d'un
 جزء).</li>
 </ol>

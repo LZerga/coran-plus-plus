@@ -1,8 +1,10 @@
-"""Second moteur (JOURNAL M-49, M-52) : l'ensemble des صيغ de chaque racine, sur le Coran entier.
+"""Second moteur (JOURNAL M-49, M-52, M-102) : chaque racine, ses bases et ses صيغ, sur le Coran entier.
 
-Une صيغة est une base (la forme sans ses lettres ni pronoms collés, M-46) ; elle s'affiche par sa forme la plus
-fréquente. Pour chaque racine : ses صيغ et leurs formes écrites ; puis les substitutions des متشابهات
-(`tachabuh_*.csv`, couples de formes alignées non identiques de même racine), chacune « même صيغة » ou « autre صيغة »,
+M-102 (l'auteur) : la صيغة est la forme écrite ; la racine est l'ensemble de ses صيغ ; la base (la forme sans ses lettres
+ni pronoms collés, M-46) est une catégorie d'analyse qui regroupe des صيغ. Une racine → ses bases (`Racine.sigha`, nom
+gardé dans le code : la liste des bases) → leurs صيغ (`Sigha.formes`). Une base s'affiche par sa صيغة la plus
+fréquente. Puis les substitutions des متشابهات (`tachabuh_*.csv`, couples de formes alignées non identiques de même
+racine), chacune « même base » ou « autre base »,
 comparées à la part attendue si l'on tirait deux occurrences de formes différentes de la racine selon leurs
 fréquences. Notions : forme, racine, base. Description seulement ; le hasard est une marque (M-22).
 """
@@ -40,6 +42,11 @@ class Racine:
     mobilisees: int = 0                         # صيغ de l'ensemble présentes dans au moins une substitution
     p: float | None = None                      # valeur p binomiale de l'écart observé / attendu (marque)
     q: float | None = None                      # après Benjamini-Hochberg
+
+    @property
+    def part_sigha_dominante(self) -> float:
+        """M-102 : la part de la صيغة (forme écrite) la plus fréquente."""
+        return self.formes.most_common(1)[0][1] / self.occurrences
 
     @property
     def part_dominante(self) -> float:
@@ -190,38 +197,42 @@ def resume(ens: dict[str, Racine]) -> dict:
     rs = list(ens.values())
     avec = [R for R in rs if R.paires]
     return {"racines": len(rs), "occurrences": sum(R.occurrences for R in rs),
-            "sigha": sum(len(R.sigha) for R in rs), "formes": sum(len(R.formes) for R in rs),
-            "par_sigha": {t: sum(tranche_sigha(len(R.sigha)) == t for R in rs) for t in TRANCHES_SIGHA},
-            "racines_une_sigha": sum(len(R.sigha) == 1 for R in rs),
+            "sigha": sum(len(R.formes) for R in rs), "bases": sum(len(R.sigha) for R in rs),
+            "formes": sum(len(R.formes) for R in rs),
+            "par_sigha": {t: sum(tranche_sigha(len(R.formes)) == t for R in rs) for t in TRANCHES_SIGHA},
+            "par_bases": {t: sum(tranche_sigha(len(R.sigha)) == t for R in rs) for t in TRANCHES_SIGHA},
+            "racines_une_sigha": sum(len(R.formes) == 1 for R in rs),
+            "racines_une_base": sum(len(R.sigha) == 1 for R in rs),
             "racines_en_substitution": len(avec),
             "occurrences_racines_en_substitution": sum(R.occurrences for R in avec),
-            "sigha_mobilisees": sum(R.mobilisees for R in avec),
-            "sigha_des_racines_en_substitution": sum(len(R.sigha) for R in avec)}
+            "bases_mobilisees": sum(R.mobilisees for R in avec),
+            "bases_des_racines_en_substitution": sum(len(R.sigha) for R in avec)}
 
 
 def table_racines(ens: dict[str, Racine]):
     import pandas as pd
-    rows = [{"racine": R.racine, "occurrences": R.occurrences, "sourates": len(R.sourates), "formes": len(R.formes),
-             "sigha": len(R.sigha), "sigha_dominante": R.sigha[0].affichage, "part_dominante": round(R.part_dominante, 3),
-             "liberte_bits": round(R.liberte, 3), "sigha_pour_80": R.pour_80, "paires": R.paires,
-             "paires_meme_sigha": R.paires_meme,
+    rows = [{"racine": R.racine, "occurrences": R.occurrences, "sourates": len(R.sourates), "sigha": len(R.formes),
+             "sigha_dominante": R.formes.most_common(1)[0][0], "part_sigha_dominante": round(R.part_sigha_dominante, 3),
+             "bases": len(R.sigha), "base_dominante": R.sigha[0].affichage, "part_base_dominante": round(R.part_dominante, 3),
+             "liberte_bits": round(R.liberte, 3), "bases_pour_80": R.pour_80, "paires": R.paires,
+             "paires_meme_base": R.paires_meme,
              "part_meme": None if R.part_meme is None else round(R.part_meme, 3),
              "attendu_meme": None if R.attendu_meme is None else round(R.attendu_meme, 3),
-             "q": None if R.q is None else round(R.q, 4), "marque": R.marque, "sigha_mobilisees": R.mobilisees}
+             "q": None if R.q is None else round(R.q, 4), "marque": R.marque, "bases_mobilisees": R.mobilisees}
             for R in sorted(ens.values(), key=lambda R: (-R.paires, -R.occurrences))]
     return pd.DataFrame(rows)
 
 
 def table_sigha(ens: dict[str, Racine]):
     import pandas as pd
-    rows = [{"racine": R.racine, "sigha": s.affichage, "occurrences": s.occurrences, "sourates": len(s.sourates),
-             "formes": " | ".join(f"{f} ({v})" for f, v in s.formes.most_common())}
+    rows = [{"racine": R.racine, "base": s.affichage, "occurrences": s.occurrences, "sourates": len(s.sourates),
+             "sigha": " | ".join(f"{f} ({v})" for f, v in s.formes.most_common())}
             for R in sorted(ens.values(), key=lambda R: -R.occurrences) for s in R.sigha]
     return pd.DataFrame(rows)
 
 
 def coupures_ta(ens: dict[str, Racine]) -> int:
-    """Limite connue de la base : صيغ dont une ت (devant un pronom) répond à une ة d'une autre صيغة de la racine."""
+    """Limite connue de la base : bases dont une ت (devant un pronom) répond à une ة d'une autre base de la racine."""
     ta_marbuta, ta = chr(0x629), chr(0x62A)
     n = 0
     for R in ens.values():

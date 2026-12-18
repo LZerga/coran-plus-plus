@@ -104,7 +104,7 @@ d'au moins 4 cases) qui entrent par les bases ou par les racines mais pas par le
 du plus long texte alignés :</p>
 <ul><li>en comptant les seules formes identiques (تطابق) : <b>{r['formes']:,}</b> ;</li>
 <li>en comptant aussi les mots de même base (une lettre ou un pronom) : <b>{r['bases']:,}</b> ;</li>
-<li>en comptant aussi les mots de même racine, autre صيغة : <b>{r['racines']:,}</b>, dont {r['seulement_par_la_racine']:,}
+<li>en comptant aussi les mots de même racine, autre base : <b>{r['racines']:,}</b>, dont {r['seulement_par_la_racine']:,}
 grâce à la racine seule. Les plus proches :</li></ul>
 {_exemples(r['exemples'], 'part des mots alignés (formes, bases, racines)')}
 <h3>(b) Les textes trop courts</h3>

@@ -54,7 +54,7 @@ pour une zone), le reste identique, au moins {100 * v['variation_degre_min']:.0f
 <tr><td><b>bases</b></td><td>l'échelle (M-46) : les mots alignés identiques ou de même base (une lettre ou un pronom :
 <span class='ar-i'>غَفُور / غَفُورا</span>) font la moitié du plus long texte</td>
 <td class='n'>{nb(n['bases'])}</td></tr>
-<tr><td><b>racines</b></td><td>la même chose en comptant aussi les mots de même racine, autre صيغة
+<tr><td><b>racines</b></td><td>la même chose en comptant aussi les mots de même racine, autre base
 (<span class='ar-i'>يُجْزَوْن / تُجْزَوْن</span>)</td><td class='n'>{nb(n['racines'])}</td></tr>
 <tr><td><b>courte</b></td><td>deux textes de 2 ou 3 mots, une seule zone, au moins 2 mots identiques dont un mot non
 surveillé (M-03 assouplie)</td><td class='n'>{nb(n['courte'])}</td></tr>

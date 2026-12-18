@@ -55,6 +55,7 @@ def test_vrai_coran_et_limites():
     ens, bd = EN.ensembles(C.load())
     s = EN.resume(ens)
     assert s["racines"] > 1500 and s["sigha"] >= s["racines"] and s["formes"] >= s["sigha"]
-    assert sum(s["par_sigha"].values()) == s["racines"]
+    assert sum(s["par_sigha"].values()) == s["racines"] == sum(s["par_bases"].values())
+    assert s["bases"] <= s["sigha"] == s["formes"]          # M-102 : les صيغ sont les formes écrites, la base les regroupe
     assert all(R.attendu_meme is None or 0 <= R.attendu_meme <= 1 for R in ens.values())
     assert EN.coupures_ta(ens) > 0              # limite connue, signalée sur la page

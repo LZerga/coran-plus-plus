@@ -64,7 +64,7 @@ function texte(mots,codes){
   if(!m){o.push(esc(w[i]));continue}
   var mq=(m[5]||'').split('+'),cls=K[m[1]],ti=[];
   if(m[1]==='r'){var cd=+m[3],r=m[4];
-   if(cd===3){cls='cq';ti.push(r?'même racine '+r+' (une autre صيغة)':'même racine (une autre صيغة)')}
+   if(cd===3){cls='cq';ti.push(r?'même racine '+r+' (une autre base)':'même racine (une autre base)')}
    else{var q=cd===1?'même base (une lettre ou un pronom change)':'même base (le pronom change)';ti.push(r?q+', racine '+r:q)}}
   if(mq.indexOf('nu')>=0){cls+=' nu';ti.push(M.nu)}
   if(mq.indexOf('x')>=0){cls+=' inv';ti.push(M.x)}

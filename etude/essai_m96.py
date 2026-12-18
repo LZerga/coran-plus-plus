@@ -231,7 +231,7 @@ def page_essai(m: dict, ex: dict) -> str:
                 [("même base (orange)", [base_s, base_v], "var(--s2)"), ("même racine (violet)", [rac_s, rac_v], "var(--s4)")],
                 "Les couples alignés de même base et de même racine")
     noms_code = {"1": "même base : une lettre ou un pronom en plus ou en moins",
-                 "2": "même base : le pronom change", "3": "même racine : une autre صيغة"}
+                 "2": "même base : le pronom change", "3": "même racine : une autre base"}
     exr = "".join(f"<tr><td class='small'>{E(noms_code[k])}</td><td class='n'>{nb(cr_s.get(k, 0))}</td><td>"
                   + " · ".join(f"<span class='ar-i'>{E(a)} / {E(b)}</span> <span class='small'>{n}</span>"
                                for a, b, _, n in s["exemples_r"][k][:5]) + "</td></tr>" for k in ("1", "2", "3"))
@@ -264,7 +264,7 @@ registre, par défaut ; votre avis décide (A_TRANCHER, M-96 (1) et (2)).</p>
 
 <h2>1. Distinguer la même base et la même racine</h2>
 <p>Le comparateur les sépare déjà : <b>même base</b>, le même mot dont seule une lettre collée ou un pronom change
-(<span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>même racine</b>, un autre mot de la même racine, une autre صيغة
+(<span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>même racine</b>, un autre mot de la même racine, d'une autre base
 (<span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>). Les deux pèsent autant : en segments, {nb(base_s)} couples de
 même base et {nb(rac_s)} de même racine ; {nb(s.get('paires_base', 0))} paires ont au moins un couple de même base,
 {nb(s.get('paires_racine', 0))} au moins un de même racine. Dans le registre : <span class='cr'>orange</span> pour la même
@@ -272,8 +272,8 @@ base, <span class='cq'>violet</span> pour la même racine.</p>
 {g1}
 <div class='wrap'><table><tr><th>ce que dit le comparateur</th><th class='n'>couples (segments)</th><th>les plus fréquents</th></tr>{exr}</table></div>
 <p class='small'>À noter : <span class='ar-i'>لِلَّه / ٱللَّه</span> est « même racine » et non « même base », parce que la
-lettre ل et l'article se fondent dans l'écriture (votre règle de M-52 : une صيغة écrite autrement est une autre صيغة) ;
-et <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>, <span class='ar-i'>قُل / قَال</span>, <span class='ar-i'>يَشَاء / شَىْء</span> sont ensemble en violet : même racine, une autre صيغة (M-96, votre remarque). La couleur ne dit pas laquelle ; l'écart d'une صيغة à l'autre est lu dans le volet des صيغ (M-86, analyse).</p>
+lettre ل et l'article se fondent dans l'écriture (votre règle de M-52 : une base écrite autrement est une autre base) ;
+et <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>, <span class='ar-i'>قُل / قَال</span>, <span class='ar-i'>يَشَاء / شَىْء</span> sont ensemble en violet : même racine, autre base (M-96, votre remarque). La couleur ne dit pas laquelle ; l'écart d'une base à l'autre est lu dans le volet des صيغ (M-86, analyse).</p>
 
 <h2>2. L'ordre inverse : ne pas perdre de vraies متشابهات</h2>
 <p>Rien ne se perd dans le registre : toutes les paires y sont, en couleur, et le vis-à-vis de chaque mot s'éclaire au

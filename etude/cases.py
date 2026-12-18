@@ -1,8 +1,8 @@
 """Second moteur (JOURNAL M-49, M-53) : les cases qui varient et les ensembles où elles puisent.
 
 Une case : le trou d'un cadre « x … y » ancré (M-34), ou le mot avant / après une formule (M-48). Chaque remplissage est
-rangé : un mot à racine (racine, صيغة = base), un mot sans racine, plusieurs mots, le bord. Parmi les couples de
-remplissages différents d'un mot à racine : même racine (تشابه), dont même صيغة, ou autre racine (اختلاف). Contrôle :
+rangé : un mot à racine (racine, base), un mot sans racine, plusieurs mots, le bord. Parmi les couples de
+remplissages différents d'un mot à racine : même racine (تشابه), dont même base, ou autre racine (اختلاف). Contrôle :
 les remplissages à racine rebattus entre les cases de même sorte. Description seulement ; le hasard est une marque.
 """
 

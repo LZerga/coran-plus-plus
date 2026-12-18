@@ -8,7 +8,7 @@ from . import tableau as TB
 from .pages import E, NOMS, barres, page
 from .recensement import Recensement
 
-COURTS = ("une lettre en plus", "un pronom en plus", "un autre pronom", "autre صيغة", "deux mots à racine",
+COURTS = ("une lettre en plus", "un pronom en plus", "un autre pronom", "autre base", "deux mots à racine",
           "à racine / sans", "deux sans racine")
 NOMS_FORMES = {"cadre x ▢ y": "le cadre x ▢ y", "chaîne x ▢ y ▢ z": "la chaîne", "début commun x ▢": "la clôture change x ▢",
                "fin commune ▢ y": "l'ouverture change ▢ y", "milieu ▢ x ▢": "milieu ▢ x ▢", "croisée": "l'ordre change",

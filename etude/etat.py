@@ -28,7 +28,7 @@ DECISIONS = [
     ("M-48", "2026-11-28", "La formule : une suite fixe d'au moins 3 mots, ou de 2 mots dont un non surveillé ; la واو seule en fin de formule est coupée.", "appliquée"),
     ("M-49", "2026-11-28", "Deux logiques, deux moteurs séparés sur une même base (formes, racines, références), une fiche commune.", "appliquée"),
     ("M-50", "2026-11-28", "A3, A4, A5 passent dans « variation » ; la porte 3 construit les familles (coupées en noyaux).", "appliquée"),
-    ("M-52", "2026-11-30", "Une صيغة écrite autrement est une autre صيغة.", "appliquée"),
+    ("M-52", "2026-11-30", "Une base écrite autrement est une autre base (M-102 : la forme est la صيغة ; ce qui était appelé صيغة ici est la base).", "appliquée"),
     ("M-58", "2026-11-30", "La typologie par la forme : forme, composition (continue ou non ; mot, جزء court, formule), trous, 14 natures ; la quantité n'est qu'une mesure ; un petit mot isolé ne compte qu'au bord.", "appliquée"),
     ("M-59 (4), M-61", "2026-12-01", "Les mots qui changent : tous les couples « un mot pour un mot » des trous, par natures.", "appliquée"),
     ("M-60, M-64, M-65", "2026-12-01", "Chaque paire porte sa partie commune ; une fiche par partie commune.", "appliquée"),
@@ -61,7 +61,7 @@ DECISIONS = [
     ("M-94 (1)", "2026-12-14", "La marque « à vérifier (A3) » reste ; ces paires ne construisent pas les familles.", "appliquée"),
     ("M-94 (2)", "2026-12-14", "« L'ouverture et le mot décalé » : une forme de l'analyse, à mesurer avec le squelette (M-66) sur toutes les paires.", "à l'étape de l'analyse"),
     ("M-96", "2026-12-14", "Le hasard sort de l'étude : le Coran est décrit tel qu'il est, par sa logique interne ; plus aucune colonne ni comparaison au hasard dans les pages, et la surgénération (qui n'était que cela) passe aux archives.", "appliquée"),
-    ("M-96 (1)", "2026-12-14", "Dans les couleurs, la même base (orange : une lettre ou un pronom change) et la même racine (violet : une autre صيغة) sont distinguées.", "défaut appliqué, votre avis attendu"),
+    ("M-96 (1)", "2026-12-14", "Dans les couleurs, la même base (orange : une lettre ou un pronom change) et la même racine (violet : une autre base) sont distinguées.", "défaut appliqué, votre avis attendu"),
     ("M-96 (2)", "2026-12-14", "« Ordre inverse » : deux voisins (mots, suites, couples de même base ou racine ; rien entre eux, ou une واو) qui échangent leur place d'un texte à l'autre.", "défaut appliqué, votre avis attendu"),
     ("M-98", "2026-12-15", "Alignement de la description : chaque mot seul prend le couple le mieux placé (il garde l'ordre, près de la partie commune), et non le premier lu dans A ; la porte garde l'ancien.", "défaut appliqué, votre avis attendu"),
 ]
@@ -83,10 +83,10 @@ PONTS = [
     ("M-49", "deux moteurs séparés sur une même base (formes, racines, références), une fiche commune", "ensembles.html"),
     ("M-52", "l'ensemble des صيغ de chaque racine ; les substitutions de même racine des paires dans ces ensembles", "ensembles.html"),
     ("M-53, M-54", "chaque case d'un cadre ou d'une formule, lue par les racines et les صيغ où elle puise", "cases.html"),
-    ("M-58", "les natures تشابه (même base, même racine : une autre صيغة) dans les trous des paires", "typologie_souple.html"),
+    ("M-58", "les natures تشابه (même base, même racine : une autre base) dans les trous des paires", "typologie_souple.html"),
     ("M-61", "les mots qui changent dans les trous, par natures et par lettres", "mots_souple.html"),
     ("M-65", "les cases des fiches de parties communes, lues par les ensembles", "parties_souple.html"),
-    ("M-83, M-86", "les places de racine d'une paire (deux صيغ d'une même racine à la même place) : le volet des صيغ de l'analyse", "seconde_lecture_souple.html"),
+    ("M-83, M-86", "les places de racine d'une paire (deux mots d'une même racine à la même place) : le volet des صيغ de l'analyse", "seconde_lecture_souple.html"),
 ]
 
 # tri des pages encore exploratoires (M-70) : (page, journal, ce qui décidera de sa place)
@@ -167,7 +167,7 @@ def _chiffres(sorties: Path) -> list[tuple[str, str]]:
         ("dans la vue « à vérifier »", n(p.get("vue_a_verifier"))),
         ("formules (et formules courtes)", f"{n(fo.get('formules'))} ({n(fo.get('courtes'))})"),
         ("paires au squelette plus riche que leur partie commune", n(sq.get("enrichies"))),
-        ("racines et صيغ (second moteur)", f"{n(en.get('racines'))} et {n(en.get('sigha'))}"),
+        ("racines, bases et صيغ (second moteur)", f"{n(en.get('racines'))}, {n(en.get('bases'))} et {n(en.get('sigha'))}"),
         ("calcul complet", f"{j.get('date', '—')}, code {j.get('code', '—')}"),
     ]
 

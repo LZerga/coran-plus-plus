@@ -23,7 +23,7 @@ FORMES = ("cadre x ▢ y", "chaîne x ▢ y ▢ z", "début commun x ▢", "fin 
           "sans partie commune")
 NATURES_FINES = (
     "même base : une lettre en plus", "même base : un pronom en plus", "même base : un autre pronom",
-    "même racine : une autre صيغة",
+    "même racine : une autre base",
     "autre racine : deux mots à racine", "autre racine : un mot à racine, un mot sans racine",
     "deux mots sans racine", "ajout ou retrait d'un mot sans racine", "ajout ou retrait d'un mot à racine",
     "ajout ou retrait de plusieurs mots", "déplacement d'un mot", "déplacement de plusieurs mots")
