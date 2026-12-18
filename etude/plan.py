@@ -42,6 +42,7 @@ ETAGES = [
     {"id": "typologie", "niveau": "analyse", "nom": "La typologie",
      "phrase": "Ranger les paires : la forme de ce qu'elles partagent, la composition, les trous et leurs natures, la répétition ; les vues de la porte (M-58, M-89, M-91).",
      "pages": [
+         ("typologie_mots.html", "Typologie des mots", "le mot seul ; deux mots face à face, case par case (base, avant, après) ; le mot sans vis-à-vis (M-103)", False),
          ("typologie_souple.html", "Typologie", "une seule page : lire une paire en quatre questions, le tableau général, les formes avec leurs exemples, trous, natures, répétition (M-58, M-74, M-89)", True),
          ("vue_variation_souple.html", "Variations", "vue de la porte : paires d'un même texte qui varie (au moins la moitié des mots identiques)", True),
          ("vue_formule_souple.html", "Partage", "vue de la porte : paires qui partagent moins (formule partagée ou partage faible)", True),

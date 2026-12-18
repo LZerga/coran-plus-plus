@@ -31,6 +31,7 @@ ETAPES = [   # (nom, arguments de python)
     ("squelettes (M-66)", ["-m", "etude.squelettes"]),
     ("tableau général de la typologie (M-59)", ["-m", "etude.tableau"]),
     ("pages de la typologie (M-74)", ["-m", "etude.pages_typologie"]),
+    ("typologie des mots (M-103)", ["-m", "etude.typologie_mots"]),
     ("dégradé des vues (M-62)", ["-m", "etude.degrade"]),
     ("couverture (M-42)", ["-m", "etude.calcul_couverture"]),
     ("composition des mots (M-99)", ["-m", "etude.composition"]),
