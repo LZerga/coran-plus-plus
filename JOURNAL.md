@@ -4240,3 +4240,21 @@ qu'écrites ; la واو de conjonction est un mot à part (D-02) ; `../data/raw`
    `tables/composition.json`, et une page « La composition des mots » (étage du matériau) : le catalogue, des graphiques,
    des segments tirés au sort (graine 99) écrits case par case. Chaque compte renvoie aux références.
 5. **Contrôle** : pour chaque mot, avant + base + après redonne la forme écrite (sinon il est listé, avec sa raison).
+
+#### Fait M-99 (2026-12-18) : la composition des mots
+- `etude/composition.py` (étape du calcul entier ; page « Composition des mots », étage du matériau) ; tables
+  `composition_mots.csv` (un mot par ligne) et `composition.json`. Contrôle : les 86 968 mots (sans la basmala écrite avant
+  les sourates, qui n'a pas d'annotation) se recomposent tous ; les lettres des cases, dans l'ordre écrit, redonnent la forme.
+- **Vingt schémas**, tous ceux que donne le texte : base seule 50 390 (57,9 %) ; base + 1 pronom 16 758 ; 1 lettre avant
+  + base 12 583 ; 1 lettre avant + base + 1 pronom 3 649 ; 2 lettres avant + base 1 099 ; base + 2 pronoms 988 ; base +
+  autre après 598 ; 1 lettre avant + base + autre après 432 ; 1 lettre avant + base + 2 pronoms 233 ; 2 lettres avant +
+  base + 1 pronom 103 ; puis dix schémas rares (de 67 mots à 1), jusqu'à 4 lettres avant et 3 pronoms.
+- **Avant la base** : ٱلْ / ٱل 7 475, فَ 2 655, لَ 2 275, بِ 2 024, لِ 1 101, بِ ٱلْ 365, يَٰ 360, هَٰ 305, أَ 286, كَ 258…
+  **Après** : وا 3 366, هم 2 729, ه 2 391, ون 2 248, كُم 1 738, نَا 1 622…
+- **Ce que l'annotation coupe et qui surprend** (rien n'est changé ; question M-99 (1)) : le يَٰ de `يَٰأَيُّهَا` et le هَٰ
+  de `هَٰذَا` sont des lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` sont « autre après » ;
+  `لِلَّه` est لِ + ل + base.
+- Un segment souple porte de 1 à 8 schémas différents (le plus souvent 2 à 4) ; la part de ses mots qui ne sont pas
+  « base seule » va de 0 à 100 % (le plus souvent 20 à 70 %).
+- **Suite proposée** (M-99 (2)) : la comparaison de deux mots, case par case (avant, base, après : même, autre, en plus),
+  qui donne tous les cas par construction et remplace les quatre natures « تشابه » d'aujourd'hui.
