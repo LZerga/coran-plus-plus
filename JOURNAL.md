@@ -4318,3 +4318,16 @@ mots à racine et sans racine ».
   2. les comptes : la page « Les racines » et le volet des صيغ (M-52, M-86) comptent comme صيغ les **bases** distinctes
      d'une racine ; avec votre définition, l'ensemble des صيغ d'une racine est l'ensemble de ses **formes écrites**, et la
      base devient un niveau entre les deux (une racine → ses bases → ses صيغ). Ces comptes sont à refaire.
+
+#### M-102 : mise en œuvre (accord de l'auteur, « oui les deux », 2026-12-18 ; protocole fixé avant le calcul)
+1. **Les mots** : partout où « صيغة » voulait dire la base, écrire « base » : « même racine, une autre صيغة » → « même
+   racine, autre base » (légende, survol, natures de la typologie, pages, tables : le libellé de nature
+   `même racine : une autre صيغة` devient `même racine : une autre base`) ; « même صيغة » → « même base ». La décision M-52
+   (« une صيغة écrite autrement est une autre صيغة ») se lit désormais « une base écrite autrement est une autre base ».
+   Les pages et entrées d'archives ne sont pas réécrites (elles gardent leur date).
+2. **Les comptes de « Les racines »** : la structure ne change pas (une racine → ses bases → ses formes écrites) ; ce qui
+   s'appelait « صيغ » d'une racine s'appelle « bases », et les **صيغ** d'une racine sont ses formes écrites distinctes
+   (déjà relevées). Par racine : occurrences, صيغ, bases ; la part de la صيغة la plus fréquente et la part de la base la
+   plus fréquente. Les substitutions des paires : « même base » ou « autre base ». Graphiques : la distribution des
+   racines par nombre de صيغ et par nombre de bases.
+3. Aucun chiffre de la description (paires, couleurs) ne change ; contrôle : la revue reste à 42 sur 42.
