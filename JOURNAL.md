@@ -4335,3 +4335,27 @@ mots à racine et sans racine ».
 #### M-102 (suite) : le nom arabe de la base (2026-12-18, décision de l'auteur)
 « On garde الجذع pour base. » La catégorie d'analyse « base » s'écrit **base (الجذع)** à sa première mention dans les
 pages (légende des couleurs, page « Les racines », composition des mots) ; « base » reste dans le texte courant.
+
+### M-103 — La typologie des mots en trois niveaux : protocole (2026-12-18, accord de l'auteur « fais la typologie », fixé avant le calcul)
+M-100 acceptée, lue avec les notions de M-102 : la **صيغة** est le mot écrit ; la **racine** l'ensemble de ses صيغ ; la
+**base (الجذع)** une catégorie d'analyse. Les trois cases d'un mot sont celles de M-99 (avant, base, après). Description
+seulement ; aucune comparaison au hasard ; formes telles qu'écrites (D-02).
+1. **Le mot seul** (Coran entier ; par segment) : sa racine (à racine, nom propre, sans racine : l'annotation les
+   distingue), son schéma (M-99), et s'il revient tel quel dans son segment (répété ou non).
+2. **Deux mots face à face** : chaque couple aligné des paires de la description (alignement de M-98), et chaque mot
+   remplacé par un mot dans un trou (opération « un mot pour un mot » du comparateur). Le type d'un couple :
+   - **même صيغة** (même forme) ; sinon trois cases :
+   - **la base** : même base ; même racine, autre base ; autre racine (deux mots à racine) ; un mot à racine et un sans
+     racine ; deux mots sans racine, autre base ; (les noms propres comptent avec les mots sans racine, nommés à part) ;
+   - **avant** et **après** : même ; autre ; d'un seul côté ; rien des deux côtés. Les cases sont comparées par leurs
+     lettres (sans les signes : `ٱلْ` et `ٱل` sont la même case).
+   Tous les types rencontrés sont comptés, sans regroupement fixé à l'avance ; la table d'avant (les natures تشابه et
+   اختلاف de M-58) est mise en face, pour voir ce qu'elle cachait.
+3. **Un mot sans vis-à-vis** : les relations de place de M-58 (ajout ou retrait, remplacement inégal, déplacement),
+   reprises telles quelles de la table de la typologie.
+- **Sorties** : `tables/typologie_mots_<découpage>.csv` (un couple par ligne : paire, places, les deux صيغ, les trois
+  cases), `tables/typologie_mots.json`, une page « Typologie des mots » (étage de l'analyse) : les trois niveaux, des
+  graphiques, des exemples tirés au sort (graine 103), en couleur. La page de la typologie (M-58) n'est pas changée avant
+  votre lecture.
+- **Contrôles** : chaque couple aligné a un type ; un couple « même صيغة » a ses trois cases égales ; un couple de même
+  base selon le comparateur a sa case « base » égale.
