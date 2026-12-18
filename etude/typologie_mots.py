@@ -30,6 +30,7 @@ from .pages import E, barres, nb, page
 GRAINE = 103
 N_EX = 4
 BASES = FM.NATURES_MOTS                      # M-105 : les mêmes six relations que la typologie des paires
+CASES = ("même", "autre", "d'un seul côté", "rien")
 GROUPES_PLACE = ("ajout ou retrait", "remplacement de plusieurs mots", "déplacement")
 
 
