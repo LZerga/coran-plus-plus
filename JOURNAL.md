@@ -4197,3 +4197,23 @@ racine, est collé à la partie commune et n'a pas de couleur ; le problème rev
 - **Calcul entier** depuis `42e3af8` (32 minutes) ; 42 contrôles justes sur 42. Page « Essai M-98 » (étage des paires) :
   votre exemple avant et après, les comptes, trois graphiques, des exemples tirés au sort (graine 98) avant et après.
 - **À trancher** : M-98 (1) la règle ; M-98 (2) la porte.
+
+### M-99 — Votre question : la typologie des mots couvre-t-elle tous les cas ? Recenser d'abord la composition des mots d'un segment (2026-12-18, constat ; rien de changé)
+Question de l'auteur : « la typologie des mots est-elle englobante (par exemple même base + un pronom en plus + une lettre
+en plus) ? Je veux recenser tous les cas propres à un segment avant de le penser dans la comparaison avec un autre ».
+- **Constat : non.** Le comparateur donne trois codes pour deux mots de même base, et la nature en prend un seul trait :
+  `pairs.code` (1 : une lettre ou un pronom en plus ; 2 : les deux mots ont un pronom) ; `formes.nature_o2` (un pronom d'un
+  seul côté → « un pronom en plus », sinon « une lettre en plus » ; code 2 → « un autre pronom »). Couples de même base
+  en segments (tels que montrés dans le registre) :
+  - une lettre seule 3 321 ; un pronom seul 2 490 ; un autre pronom seul 972 ;
+  - **cas mêlés, cachés** : un pronom en plus **et** une lettre 224 (`ٱلرَّسُول / رَسُوله`, `فَقَال / قَالُوا`) ; un autre
+    pronom **et** une lettre 71 (`يُخْرِجهم / لِيُخْرِجكُم`) ;
+  - **mal nommés** : 158 couples rangés « un autre pronom » alors que le pronom est le même et qu'une lettre s'ajoute
+    (`أَقِيمُوا / فَأَقِيمُوا`, `رَسُوله / بِرَسُوله`).
+  (Compte rapide, sur les drapeaux « a une lettre collée » et « a un pronom » de l'annotation ; à refaire proprement.)
+- **Ce que l'annotation permet** : chaque mot y est découpé en lettres collées avant (ف، ب، ل، ك، س، أ… et l'article),
+  base, pronom collé après (avec sa personne). La composition de chaque mot peut donc être recensée seule, segment par
+  segment, sans comparaison ; la comparaison de deux mots devient alors la différence case par case (avant, base, après),
+  qui couvre tous les cas par construction.
+- **Questions avant le protocole** (A_TRANCHER, M-99) : l'article ٱل est-il une lettre collée ? les terminaisons du verbe
+  que l'annotation marque comme pronoms (`قَالُوا`, `يَعْلَمُون`) sont-elles des pronoms ? quelles sorties pour le recensement.
