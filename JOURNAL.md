@@ -4301,3 +4301,20 @@ seul et un segment comparé ?
   صيغ parce que la ة s'écrit ت devant le pronom, et `لِلَّه` n'a pas la صيغة de `ٱللَّه` (votre règle de M-52 : une صيغة
   écrite autrement est une autre صيغة) ; (2) un mot sans racine (`لَهم / بِهم`) n'a pas de صيغة au sens du الصرف : ce
   qui reste une fois ôtés lettres et pronoms (ل, ب) serait appelé de même, faute d'autre notion.
+
+### M-102 — Votre correction : la forme est la صيغة ; la racine est une abstraction ; « base » gardé comme catégorie d'analyse (2026-12-18, décision de l'auteur)
+Réponse de l'auteur à M-101 : « la forme = الصيغة ; le Coran (pour les mots à racine) n'est fait que de صيغ, le mot tel qu'il
+est écrit ; la racine est une abstraction (l'ensemble des صيغ) ; garder le terme base comme catégorie d'analyse, pour les
+mots à racine et sans racine ».
+- **M-101 était faux** et l'égalité posée en M-52 (« une صيغة est ici une base ») aussi : la صيغة est le mot écrit, pas
+  ce qui reste une fois ôtés lettres et pronoms. M-101 est retirée.
+- **Les notions, désormais** : la **forme = la صيغة** (le mot tel qu'il est écrit, la seule chose qui est dans le texte) ;
+  la **racine** = l'ensemble des صيغ qui la portent (une abstraction) ; la **base** = une catégorie d'analyse, pour tous
+  les mots (à racine ou non) : la صيغة sans ses lettres collées ni ses pronoms collés, qui regroupe des صيغ.
+- **Conséquences** (rien changé avant votre accord, A_TRANCHER M-102) :
+  1. les mots : deux mots différents sont toujours deux صيغ ; le violet « même racine, une autre صيغة » doit dire
+     « même racine, autre base » ; l'orange « même base » reste ; la typologie de M-100 se lit : même صيغة ; même base ;
+     même racine, autre base ; autre racine ;
+  2. les comptes : la page « Les racines » et le volet des صيغ (M-52, M-86) comptent comme صيغ les **bases** distinctes
+     d'une racine ; avec votre définition, l'ensemble des صيغ d'une racine est l'ensemble de ses **formes écrites**, et la
+     base devient un niveau entre les deux (une racine → ses bases → ses صيغ). Ces comptes sont à refaire.
