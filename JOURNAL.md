@@ -4359,3 +4359,38 @@ seulement ; aucune comparaison au hasard ; formes telles qu'écrites (D-02).
   votre lecture.
 - **Contrôles** : chaque couple aligné a un type ; un couple « même صيغة » a ses trois cases égales ; un couple de même
   base selon le comparateur a sa case « base » égale.
+
+#### Fait M-103 (2026-12-18) : la typologie des mots en trois niveaux
+- `etude/typologie_mots.py` (étape du calcul entier ; page « Typologie des mots », étage de l'analyse, après la
+  typologie des paires) ; tables `typologie_mots_souple.csv`, `typologie_mots_aya.csv`, `typologie_mots.json`.
+- **Le mot seul** : 86 968 mots ; à racine 50 268 (57,8 %), sans racine 35 878 (41,3 %), nom propre 822 ; 10 163
+  reviennent tels quels dans leur segment. Le tableau des schémas (M-99) par sorte de mot.
+- **Deux mots face à face** : 159 240 couples en segments (342 097 en versets), dont 138 611 (286 224) deux fois la même
+  صيغة. Les autres, case base (segments ; versets) : même base 6 118 ; 20 429 — même base, écrite autrement 1 118 ; 4 620
+  — même racine, autre base 6 995 ; 21 437 — autre racine 4 122 ; 6 307 — à racine / sans racine 1 151 ; 2 007 — deux
+  sans racine 1 125 ; 1 073. Avec les cases avant et après : **77 types** en segments, 78 en versets, tous comptés.
+- **Écart au protocole** : une case de base est ajoutée, « même base, écrite autrement » (la base est la même mais ses
+  lettres changent, sans lettre collée ni pronom de plus) : l'alif du تنوين (`عَذَاب / عَذَابا`) et le ى écrit ي devant
+  un pronom (`فِى / فِيهَا`, `عَلَى / عَلَيكُم`). Sans elle, ces couples se lisaient « même base, rien avant, rien après »,
+  ce qui cachait la différence.
+- **Ce que cachaient les natures d'avant** (segments) : « une lettre en plus » regroupe 12 types (dont 417 où la lettre
+  est autre, pas en plus, et 234 alifs du تنوين) ; « un pronom en plus » 11 types (dont 768 ى / ي, 215 avec aussi une
+  lettre) ; « un autre pronom » 10 ; « même racine, autre base » 16.
+- **Un mot sans vis-à-vis** : repris de la typologie (paires de segments) : ajout ou retrait d'un mot sans racine 2 370,
+  d'un mot à racine 3 588, de plusieurs mots 9 163 ; un mot contre plusieurs 7 027 ; plusieurs contre plusieurs 19 029 ;
+  déplacement d'un mot 5 348, de plusieurs 2 661.
+- Contrôles : chaque couple a un type ; tout couple de même base selon le comparateur a la case base « même base » (0
+  écart). Tests : `tests/test_m103.py`.
+- **À trancher** : M-103 (1) les natures de la typologie des paires (M-58) remplacées par ces types ?
+
+### M-104 — Votre proposition : les حروف comptés seulement quand ils sont ancrés (2026-12-18, discussion, rien calculé)
+Proposition de l'auteur : un حرف (un ou plusieurs) ne compte que s'il est dans un جزء qui se répète, ou collé à un mot qui
+se répète (du même côté) ; sinon il ne compte pas ; les حروف deviennent alors un objet d'étude à part.
+- Mon avis : favorable ; la règle réunit M-14 (mots fréquents dans une structure commune), M-24 (mots surveillés), M-87
+  (mot seul au milieu), M-96 (la واو seule, un lien) en un principe : un حرف compte s'il est ancré. Le risque (perdre une
+  vraie متشابهة qui tient à un حرف : `تَجْرِى مِن تَحْتهَا` / `تَجْرِى تَحْتهَا`) est évité par « collé à un mot qui se répète ».
+- **Questions avant le protocole** (A_TRANCHER M-104) : (1) un حرف = tout mot sans racine, ou seulement les حروف au sens
+  strict (sans les pronoms, démonstratifs, relatifs) ? (2) un جزء fait seulement de حروف est-il une ancre ? (3) « du même
+  côté » : le حرف touche le mot répété (juste avant ou juste après) dans son texte, et une chaîne de حروف collés compte
+  entière ? (4) la واو seule suit la même règle.
+- Proposition : mesurer d'abord (حروف qui sortent, paires de la porte, formes), sans rien changer par défaut.
