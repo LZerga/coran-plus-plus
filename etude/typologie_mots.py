@@ -29,8 +29,7 @@ from .pages import E, barres, nb, page
 
 GRAINE = 103
 N_EX = 4
-BASES = ("même base", "même base, écrite autrement", "même racine, autre base", "autre racine", "à racine / sans racine", "deux sans racine")
-CASES = ("même", "autre", "d'un seul côté", "rien")
+BASES = FM.NATURES_MOTS                      # M-105 : les mêmes six relations que la typologie des paires
 GROUPES_PLACE = ("ajout ou retrait", "remplacement de plusieurs mots", "déplacement")
 
 
@@ -50,11 +49,18 @@ def case(x: str, y: str) -> str:
 
 def relation_base(a: P.El, b: P.El) -> str:
     if a.base == b.base:
-        return "même base"
+        return FM.NATURES_MOTS[0]
     if a.root and a.root == b.root:
-        return "même racine, autre base"
-    ra, rb = nature_mot(a) == "à racine", nature_mot(b) == "à racine"
-    return "autre racine" if ra and rb else "à racine / sans racine" if ra or rb else "deux sans racine"
+        return FM.NATURES_MOTS[2]
+    ra, rb = a.kind == "root", b.kind == "root"
+    return FM.NATURES_MOTS[3] if ra and rb else FM.NATURES_MOTS[4] if ra or rb else FM.NATURES_MOTS[5]
+
+
+def nature_m58(A, B, o) -> str:
+    """Les natures d'avant (M-58), pour les mettre en face des types : ce qu'elles cachaient."""
+    if o.code == 1:
+        return "même base : un pronom en plus" if A[o.a[0]].has_pron != B[o.b[0]].has_pron else "même base : une lettre en plus"
+    return "même base : un autre pronom" if o.code == 2 else "même racine : une autre base"
 
 
 def _cases(c: dict | None) -> tuple[str, str]:
@@ -68,8 +74,8 @@ def type_couple(a: P.El, b: P.El, ca: dict | None, cb: dict | None) -> dict:
         return {"base": "même صيغة", "avant": "", "apres": ""}
     (av_a, ap_a), (av_b, ap_b) = _cases(ca), _cases(cb)
     rb = relation_base(a, b)
-    if rb == "même base" and ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]):
-        rb = "même base, écrite autrement"     # l'alif du تنوين (عَذَاب / عَذَابا) ; ى écrit ي devant un pronom (فِى / فِيهَا)
+    if rb == FM.NATURES_MOTS[0] and ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]):
+        rb = FM.NATURES_MOTS[1]     # l'alif du تنوين (عَذَاب / عَذَابا) ; ى écrit ي devant un pronom (فِى / فِيهَا)
     return {"base": rb, "avant": case(av_a, av_b), "apres": case(ap_a, ap_b)}
 
 
@@ -102,7 +108,7 @@ def mesurer(d: str, r, coupe: dict, alignement: str) -> tuple[dict, list[dict], 
                 k = (t["base"], t["avant"], t["apres"])
                 combi[k] += 1
                 if code in (1, 2, 3):
-                    o = FM.nature_o2(A, B, P.Op("O2", code, (i,), (j,), -1))
+                    o = nature_m58(A, B, P.Op("O2", code, (i,), (j,), -1))
                     ancien[(o, k)] += 1
                 if code in (1, 2) and not t["base"].startswith("même base"):
                     ecarts.append(f"{x['id']} {a.form} / {b.form} : code {code}, case base « {t['base']} »")
@@ -178,7 +184,7 @@ def page_typo(un: dict, m: dict, lx: dict, ex: dict) -> str:
     t1b = "".join(f"<tr><td>{E(sc)}</td>" + "".join(f"<td class='n'>{nb(sch[sc].get(n, 0))}</td>"
                                                     for n in ("à racine", "nom propre", "sans racine")) + "</tr>" for sc in ordre)
     rep = dict(un["repetition"])
-    courts = ["même base", "écrite autrement", "même racine", "autre racine", "racine / sans", "deux sans racine"]
+    courts = ["même base", "écrite autrement", "même racine", "deux à racine", "racine / sans", "deux sans racine"]
     g0 = barres(courts, [("segments souples", [s.get(k, 0) for k in BASES], "var(--s1)"),
                          ("versets", [v.get(k, 0) for k in BASES], "var(--grey)")],
                 "Deux صيغ différentes face à face : la case base")

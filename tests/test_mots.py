@@ -30,7 +30,7 @@ def _couples(A, B):
 
 def test_couple_autre_racine_dans_un_cadre():
     c, f = _couples(els("a", "b", "c", "d"), els("a", "b", "x", "d"))
-    assert f.forme == "cadre x ▢ y" and c == [(2, 2, MO.NATURES[4])]
+    assert f.forme == "cadre x ▢ y" and c == [(2, 2, MO.NATURES[3])]
 
 
 def test_couple_meme_base_et_reste_dans_un_trou_de_plusieurs_mots():
@@ -53,6 +53,6 @@ def test_remplacements_et_resume():
     r = NS(textes=[NS(seg=NS(els=els("a", "b", "c", "d")), refs=["1:1"]),
                    NS(seg=NS(els=els("a", "b", "x", "d")), refs=["2:2"])])
     rs = MO.remplacements(r, [NS(a=0, b=1, type="C", marques=[])], set())
-    assert len(rs) == 1 and rs[0].nature == MO.NATURES[4] and rs[0].groupe == "اختلاف" and rs[0].place == "mot entier"
+    assert len(rs) == 1 and rs[0].nature == MO.NATURES[3] and rs[0].groupe == "اختلاف" and rs[0].place == "mot entier"
     s = MO.resume(rs)
     assert s["remplacements"] == 1 and s["deja_lus"] == 1 and s["groupes"]["اختلاف"] == 1

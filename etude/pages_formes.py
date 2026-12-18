@@ -130,8 +130,8 @@ def page_revue(o: dict, ex: dict) -> str:
     a3_inegal, a3_vide = a3.get(FM.TROUS[2], 0), a3.get(FM.TROUS[0], 0)
     ex_a3 = "".join(_paire(x) for x in rng.sample(ex["par_type_forme"].get(("trous", "A3", FM.TROUS[2]), []), 2))
     nat = o["natures"]
-    groupes_nat = [("تشابه", FM.NATURES_FINES[:4]), ("اختلاف", FM.NATURES_FINES[4:7]), ("ajout ou retrait", FM.NATURES_FINES[7:10]),
-                   ("déplacement", FM.NATURES_FINES[10:])]
+    groupes_nat = [("تشابه", FM.TACHABUH), ("اختلاف", FM.IKHTILAF), ("ajout ou retrait", FM.AJOUT),
+                   ("déplacement", FM.DEPLACEMENT)]
     nat_rows = "".join(f"<tr><td>{E(g)}</td><td>{E(n)}</td><td class='n'>{nat[n]:,}</td></tr>" for g, ns in groupes_nat for n in ns)
 
     def un(t, f):

@@ -59,7 +59,7 @@ def lire_paire(A: list[P.El], B: list[P.El], Q: set[str]) -> dict:
     res = P.compare(A, B)
     f1 = FM.forme(A, B, Q, res, sans_isoles=True)
     # un couple تشابه est dans un même trou (M-58) ; un mot de même racine aligné hors de son trou est un déplacement
-    dans_trou = {(i, j) for t in f1.trous_lus for i, j, nat in t.couples if nat in FM.NATURES[:4]}
+    dans_trou = {(i, j) for t in f1.trous_lus for i, j, nat in t.couples if nat in FM.TACHABUH}
     f2 = FM.forme(A, B, Q, res, sans_isoles=True, racines=dans_trou)
     dans = {k for i, _, n in f2.blocs for k in range(i, i + n)}
     places = [A[i].root for i in sorted(dans) if res.matches[i][1] != 0]

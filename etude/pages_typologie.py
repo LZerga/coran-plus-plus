@@ -473,7 +473,10 @@ commune, d'un seul tenant) ou <b>discontinue</b> (plusieurs morceaux) ; et la ta
 
 <h2 id='natures'>6. Les natures</h2>
 <p>La nature dit <b>ce qui change</b> dans un trou, mot par mot, avec les seules notions du document (forme, base,
-racine). Cinq catégories, quatorze natures. Sous chaque nature, une paire qui n'a que ce changement (cliquez).</p>
+racine). Cinq catégories, treize natures. Pour deux mots face à face (تشابه, اختلاف), la nature est la relation de leurs
+bases, comme dans la <a href='typologie_mots.html'>typologie des mots</a> (M-103, M-105) ; ce qui change avant et après la
+base (une lettre collée, un pronom) est détaillé là-bas, case par case. Sous chaque nature, une paire qui n'a que ce
+changement (cliquez).</p>
 {blocs}
 {t_nat}
 

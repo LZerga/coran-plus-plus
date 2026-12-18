@@ -1,7 +1,7 @@
 """La typologie des mots, par lettres (JOURNAL M-37, refaite en M-61).
 
 M-61 : dans **toutes** les paires, chaque couple « un mot pour un mot » que contient un trou (lecture des trous de M-58) :
-sa nature (les sept natures تشابه et اختلاف de M-58), les lettres qui changent et leur place (début, fin, milieu, mot
+sa nature (les six natures تشابه et اختلاف de M-105), les lettres qui changent et leur place (début, fin, milieu, mot
 entier). Seules les notions du document : forme, racine, lettre, pronom. Description seulement.
 """
 
@@ -14,8 +14,8 @@ from dataclasses import dataclass
 from . import formes as FM
 from . import pairs as P
 
-NATURES = FM.NATURES[:7]                       # تشابه (4), puis اختلاف (3)
-GROUPES = (("تشابه", NATURES[:4]), ("اختلاف", NATURES[4:]))
+NATURES = FM.NATURES_MOTS                      # M-105 : تشابه (3), puis اختلاف (3)
+GROUPES = (("تشابه", FM.TACHABUH), ("اختلاف", FM.IKHTILAF))
 PLACES = ("début", "fin", "milieu", "mot entier", "mêmes lettres")        # M-61 : signes seulement
 ANCIENS_LUS = ("A1", "A2", "A3", "A4", "A5", "A6", "C")      # les anciens types que M-37 lisait
 

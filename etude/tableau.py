@@ -18,7 +18,7 @@ VALIDATIONS = (("M-31", SORTIES / "tables" / "validation_cle.csv", SORTIES / "va
                ("M-47", SORTIES / "tables" / "validation_m47_cle.csv", SORTIES / "tables" / "validation_m47_reponses.csv"),
                ("M-48 bis", SORTIES / "tables" / "validation_m48_cle.csv", SORTIES / "tables" / "validation_m48_reponses.csv"),
                ("M-50", SORTIES / "tables" / "validation_m50_cle.csv", SORTIES / "tables" / "validation_m50_reponses.csv"))
-COUPLES = set(FM.NATURES[:7])          # un mot pour un mot : تشابه et اختلاف
+COUPLES = set(FM.NATURES_MOTS)         # un mot pour un mot : تشابه et اختلاف (M-105)
 
 
 VUES = ("1 · variation d'un même texte", "2 · une partie partagée", "3 · des morceaux partagés", "4 · à vérifier")

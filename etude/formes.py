@@ -7,6 +7,10 @@ parties fixes). On décrit : combien de blocs (continu / discontinu), leur taill
 
 M-58 (décision de l'auteur) : c'est la typologie. Chaque trou est lu des deux côtés (`lire_trous`) : vide d'un côté, un
 mot pour un mot, plusieurs mots ; ses natures en cinq groupes (`NATURES`, `GROUPES_NATURES`).
+
+M-105 (décision de l'auteur) : les natures « un mot pour un mot » sont les six relations de la case base de la typologie
+des mots (M-103) : même base ; même base, écrite autrement ; même racine, autre base (تشابه) ; autre racine ; un mot à
+racine et un sans racine ; deux mots sans racine (اختلاف). Le détail avant / après : `typologie_mots`.
 """
 
 from __future__ import annotations
@@ -21,20 +25,47 @@ BORDS = ("les deux bords", "début seulement", "fin seulement", "aucun bord")
 TROUS = ("vide d'un côté (ajout ou retrait)", "un mot pour un mot", "inégal ou plusieurs mots de chaque côté")
 FORMES = ("cadre x ▢ y", "chaîne x ▢ y ▢ z", "début commun x ▢", "fin commune ▢ y", "milieu ▢ x ▢", "croisée",
           "sans partie commune")
-NATURES_FINES = (
-    "même base : une lettre en plus", "même base : un pronom en plus", "même base : un autre pronom",
-    "même racine : une autre base",
-    "autre racine : deux mots à racine", "autre racine : un mot à racine, un mot sans racine",
-    "deux mots sans racine", "ajout ou retrait d'un mot sans racine", "ajout ou retrait d'un mot à racine",
-    "ajout ou retrait de plusieurs mots", "déplacement d'un mot", "déplacement de plusieurs mots")
+NATURES_MOTS = (                                     # M-105 : la case base de la typologie des mots (M-103)
+    "même base", "même base, écrite autrement", "même racine, autre base",
+    "autre racine : deux mots à racine", "autre racine : un mot à racine, un mot sans racine", "deux mots sans racine")
+AJOUT = ("ajout ou retrait d'un mot sans racine", "ajout ou retrait d'un mot à racine", "ajout ou retrait de plusieurs mots")
+REMPLACEMENT = ("un mot contre plusieurs", "plusieurs mots contre plusieurs")
+DEPLACEMENT = ("déplacement d'un mot", "déplacement de plusieurs mots")
+NATURES_FINES = NATURES_MOTS + AJOUT + DEPLACEMENT
 
 # M-58 : la typologie
 NOMS_TAILLES = {"mot": "mot", "جزء de 2": "جزء court", "جزء de 3 +": "formule"}
 COMPOSITIONS = tuple(f"{c} · {t}" for c in ("continue", "discontinue") for t in ("formule", "جزء court", "mot"))
 TROU_SORTES = ("vide d'un côté", "un mot pour un mot", "plusieurs mots", "déplacement seulement")
-NATURES = NATURES_FINES[:10] + ("un mot contre plusieurs", "plusieurs mots contre plusieurs") + NATURES_FINES[10:]
-GROUPES_NATURES = (("تشابه", NATURES[:4]), ("اختلاف", NATURES[4:7]), ("ajout ou retrait", NATURES[7:10]),
-                   ("remplacement de plusieurs mots", NATURES[10:12]), ("déplacement", NATURES[12:]))
+NATURES = NATURES_MOTS + AJOUT + REMPLACEMENT + DEPLACEMENT
+TACHABUH, IKHTILAF = NATURES_MOTS[:3], NATURES_MOTS[3:]
+GROUPES_NATURES = (("تشابه", TACHABUH), ("اختلاف", IKHTILAF), ("ajout ou retrait", AJOUT),
+                   ("remplacement de plusieurs mots", REMPLACEMENT), ("déplacement", DEPLACEMENT))
+
+_COUPE: dict | None = None
+
+
+def _coupe() -> dict:
+    """Les trois cases de chaque mot (M-99), lues une fois."""
+    global _COUPE
+    if _COUPE is None:
+        from . import composition as CO
+        _COUPE = CO.unites_coupees()
+    return _COUPE
+
+
+def nature_mots(a: P.El, b: P.El) -> str:
+    """M-105 : la relation de deux mots face à face, case base (M-103)."""
+    if a.base == b.base:
+        from . import text as T
+        ca, cb = (_coupe().get(a.ref), _coupe().get(b.ref)) if a.ref and b.ref else (None, None)
+        if ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]):
+            return NATURES_MOTS[1]
+        return NATURES_MOTS[0]
+    if a.root and a.root == b.root:
+        return NATURES_MOTS[2]
+    ra, rb = a.kind == "root", b.kind == "root"
+    return NATURES_MOTS[3] if ra and rb else NATURES_MOTS[4] if ra or rb else NATURES_MOTS[5]
 
 
 @dataclass
@@ -193,16 +224,8 @@ def _blocs(res: P.PairResult, garder=None) -> list[tuple[int, int, int]]:
 
 
 def nature_o2(A: list[P.El], B: list[P.El], o: P.Op) -> str:
-    """La nature d'un remplacement du comparateur (un mot pour un mot)."""
-    if o.code == 1:          # même base ; un pronom d'un seul côté, sinon une lettre (E1)
-        pa, pb = A[o.a[0]].has_pron, B[o.b[0]].has_pron
-        return NATURES_FINES[1] if pa != pb else NATURES_FINES[0]
-    if o.code == 2:
-        return NATURES_FINES[2]
-    if o.code == 3:
-        return NATURES_FINES[3]
-    ra, rb = A[o.a[0]].kind == "root", B[o.b[0]].kind == "root"
-    return NATURES_FINES[4] if ra and rb else NATURES_FINES[5] if ra or rb else NATURES_FINES[6]
+    """La nature d'un remplacement du comparateur (un mot pour un mot) : M-105."""
+    return nature_mots(A[o.a[0]], B[o.b[0]])
 
 
 def natures(A: list[P.El], B: list[P.El], res: P.PairResult) -> list[str]:
@@ -213,18 +236,16 @@ def natures(A: list[P.El], B: list[P.El], res: P.PairResult) -> list[str]:
         elif o.kind == "O1":
             pos, X = (o.a, A) if o.a else (o.b, B)
             if len(pos) > 1:
-                out.append(NATURES_FINES[9])
+                out.append(AJOUT[2])
             else:
-                out.append(NATURES_FINES[8] if X[pos[0]].kind == "root" else NATURES_FINES[7])
+                out.append(AJOUT[1] if X[pos[0]].kind == "root" else AJOUT[0])
         elif o.kind == "O3":
-            out.append(NATURES_FINES[10] if len(o.a) == 1 else NATURES_FINES[11])
+            out.append(DEPLACEMENT[0] if len(o.a) == 1 else DEPLACEMENT[1])
     return out
 
 
 def _nature_couple(a: P.El, b: P.El, c: int) -> str:
-    if c == 1:
-        return NATURES[1] if a.has_pron != b.has_pron else NATURES[0]
-    return NATURES[2] if c == 2 else NATURES[3]
+    return nature_mots(a, b)
 
 
 def _suites(xs: list[int]) -> list[list[int]]:
@@ -271,16 +292,15 @@ def lire_trous(A: list[P.El], B: list[P.El], res: P.PairResult, f: Forme) -> lis
         ra, rb = len(libres_a), len(libres_b)
         if ra and rb:
             if ra == 1 and rb == 1:
-                ka, kb = A[libres_a[0]].kind == "root", B[libres_b[0]].kind == "root"
-                nat.append(NATURES[4] if ka and kb else NATURES[5] if ka or kb else NATURES[6])
+                nat.append(nature_mots(A[libres_a[0]], B[libres_b[0]]))
                 cp.append((libres_a[0], libres_b[0], nat[-1]))
             else:
-                nat.append(NATURES[10] if min(ra, rb) == 1 else NATURES[11])
+                nat.append(REMPLACEMENT[0] if min(ra, rb) == 1 else REMPLACEMENT[1])
         elif ra or rb:
             libres, X = (libres_a, A) if ra else (libres_b, B)
-            nat.append(NATURES[9] if len(libres) > 1 else NATURES[8] if X[libres[0]].kind == "root" else NATURES[7])
+            nat.append(AJOUT[2] if len(libres) > 1 else AJOUT[1] if X[libres[0]].kind == "root" else AJOUT[0])
         for suite in _suites(deplaces):
-            nat.append(NATURES[12] if len(suite) == 1 else NATURES[13])
+            nat.append(DEPLACEMENT[0] if len(suite) == 1 else DEPLACEMENT[1])
         da, db = ra + couples, rb + couples
         if da == 0 and db == 0:
             if not (deplaces or deplaces_b):

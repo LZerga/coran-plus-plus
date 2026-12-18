@@ -23,7 +23,7 @@ def test_autre_racine_memes_cases():
     """فَٱتَّقُوا / فَٱعْبُدُوا : autre racine, mais le même فَ et le même pronom."""
     t = TM.type_couple(_e("فَٱتَّقُوا", "ٱتَّق", "وقي"), _e("فَٱعْبُدُوا", "ٱعْبُد", "عبد"),
                        _c(["فَ"], "ٱتَّقُ", ["وا"]), _c(["فَ"], "ٱعْبُدُ", ["وا"]))
-    assert t == {"base": "autre racine", "avant": "même", "apres": "même"}
+    assert t == {"base": "autre racine : deux mots à racine", "avant": "même", "apres": "même"}
 
 
 def test_alif_du_tanwin():

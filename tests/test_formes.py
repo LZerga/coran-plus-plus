@@ -50,7 +50,7 @@ def test_mot_surveille_isole_compte_seulement_au_bord():
 def test_natures_fines():
     # même base, un pronom d'un seul côté ; mot à racine contre mot sans racine ; deux mots sans racine
     p = FM.forme(els("a", "b", "c"), els("a", "b+", "c", pron=("b+",)), set())
-    assert p.natures == ["même base : un pronom en plus"]
+    assert p.natures == ["même base"]                           # M-105
     h = FM.forme(els("a", "b", "c"), els("a", "h", "c", harf=("h",)), set())
     assert h.natures == ["autre racine : un mot à racine, un mot sans racine"]
     hh = FM.forme(els("a", "g", "c", harf=("g",)), els("a", "h", "c", harf=("h",)), set())
@@ -75,7 +75,7 @@ def test_m58_remplacements_de_plusieurs_mots():
     # un couple de même base (un pronom en plus) et un mot en plus du même côté : trou de plusieurs mots
     q = FM.forme(els("a", "b", "q+", "k", pron=("q+",)), els("a", "b", "q"), set(), sans_isoles=True)
     assert q.sorte_trous == "plusieurs mots"
-    assert q.natures_lues == ["même base : un pronom en plus", "ajout ou retrait d'un mot à racine"]
+    assert q.natures_lues == ["même base", "ajout ou retrait d'un mot à racine"]
 
 
 def test_m58_petit_mot_isole_dans_le_trou():
