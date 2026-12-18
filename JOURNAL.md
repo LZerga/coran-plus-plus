@@ -4286,3 +4286,18 @@ seul et un segment comparé ?
      تشابه et اختلاف d'aujourd'hui en sont des regroupements.
   3. **Un mot sans vis-à-vis** (relations de place, inchangées) : ajout ou retrait (d'un mot, de plusieurs), remplacement
      inégal, déplacement.
+
+### M-101 — Votre question : pourquoi « base », et pas seulement la racine et les صيغ ? (2026-12-18, question, rien changé)
+- **Ce qu'est la base ici** : la forme écrite sans ses lettres collées avant et sans ses pronoms collés après (lue dans le
+  découpage de l'annotation). Le mot est entré dans le projet pour un besoin technique (le comparateur, D-16 : « même
+  base », `ربي / ربك`), puis validé aux portes (M-46, M-47) ; en M-52, il est posé que **une صيغة est ici une base**.
+  Ce sont donc deux noms pour une même chose : « base » est mon nom technique, صيغة est le vôtre.
+- **Proposition (M-101)** : ne plus dire « base » ; trois notions seulement, celles de votre travail : **le mot tel qu'il
+  est écrit** (la forme), **la صيغة** (le mot écrit sans ses lettres collées ni ses pronoms collés), **la racine**. La
+  typologie de M-100 se lit alors : même forme ; même صيغة (seules les lettres collées ou les pronoms changent) ; même
+  racine, autre صيغة ; autre racine. Le calcul ne change pas ; seuls les mots des pages, des tables et des légendes
+  (« même base » → « même صيغة »).
+- **Deux limites à dire** : (1) c'est la صيغة **écrite**, pas le وزن du صرف (règle 4) : `ءَالِهَة / ءَالِهَتنَا` font deux
+  صيغ parce que la ة s'écrit ت devant le pronom, et `لِلَّه` n'a pas la صيغة de `ٱللَّه` (votre règle de M-52 : une صيغة
+  écrite autrement est une autre صيغة) ; (2) un mot sans racine (`لَهم / بِهم`) n'a pas de صيغة au sens du الصرف : ce
+  qui reste une fois ôtés lettres et pronoms (ل, ب) serait appelé de même, faute d'autre notion.

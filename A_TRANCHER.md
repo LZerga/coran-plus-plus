@@ -3,10 +3,11 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-18 (M-99).
 
-## À trancher (11)
+## À trancher (12)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
+| M-101 | **Ne plus dire « base », mais صيغة ?** C'est la même chose (M-52 : « une صيغة est ici une base ») : le mot écrit sans ses lettres collées ni ses pronoms. Trois notions seulement : le mot tel qu'écrit, la صيغة, la racine. Le calcul ne change pas ; « même base » devient « même صيغة » dans les pages et la légende. Pour un mot sans racine (`لَهم / بِهم`), ce qui reste (ل, ب) serait aussi appelé صيغة. | « base » reste écrit en attendant |
 | M-100 | **La typologie des mots refaite en trois niveaux ?** (1) le mot seul : forme, racine (à racine, sans racine, nom propre), composition en trois cases, répétition dans son segment ; (2) deux mots face à face : la forme, sinon trois cases (base : même base, même racine, autre racine… ; avant et après : même, autre, en plus d'un côté, rien) ; (3) un mot sans vis-à-vis : ajout ou retrait, remplacement inégal, déplacement (inchangés). Remplacerait M-99 (2). | rien de calculé ; la typologie d'aujourd'hui reste |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-99 (2) | **Comparer ensuite deux mots case par case ?** Avant, base, après : chaque case même, autre, ou en plus d'un côté. Tous les cas viennent par construction (« un pronom en plus et une lettre en plus » compris), au lieu des quatre natures « تشابه » d'aujourd'hui, qui en cachent 295 et en nomment mal 158 en segments. | rien de commencé : votre lecture de la page d'abord |
