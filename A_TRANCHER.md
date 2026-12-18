@@ -3,12 +3,10 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-18 (M-104).
 
-## À trancher (11)
+## À trancher (9)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-104 | **Les حروف comptés seulement quand ils sont ancrés (votre proposition) : quatre précisions.** (1) un حرف = tout mot sans racine, ou seulement les حروف au sens strict (sans pronoms, démonstratifs, relatifs) ? (2) un جزء fait seulement de حروف (`و مَا لَهم مِن`) est-il une ancre ? (3) le حرف compte s'il touche le mot répété, juste avant ou juste après, dans son texte, et une chaîne de حروف collés compte entière ? (4) la واو seule suit la même règle ? Puis une mesure, sans rien changer par défaut. | rien de calculé |
-| M-103 (1) | **Remplacer les natures de la typologie des paires (M-58) par les types de la typologie des mots ?** Les quatre natures تشابه et les trois اختلاف deviennent la case base, avec avant et après (77 types en segments) ; « une lettre en plus », par exemple, regroupait 12 types. Page « Typologie des mots ». | les deux pages côte à côte ; la typologie des paires inchangée |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
 | M-98 (2) | **La porte prend-elle aussi ce nouvel alignement ?** Elle choisit les paires en comptant les zones ; avec le nouvel alignement, 1 290 paires de segments d'aujourd'hui auraient plus de zones et 251 moins. Les paires changeraient un peu. | non : la porte garde l'ancien, le matériau ne change pas |
@@ -30,6 +28,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-18 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-105 fait (2026-12-18).** Les natures de la typologie des paires sont celles de la typologie des mots (six relations de base ; les natures de place restent). Vos choix sur les حروف notés (M-104) ; la mesure suit. Le travail est poussé sur GitHub (branches `mutashabihat` et `v2-reconstruction`).
 - **M-102 et M-103 faits (2026-12-18).** Vos notions : la صيغة est le mot écrit, la racine l'ensemble de ses صيغ, la base (الجذع) une catégorie d'analyse ; « même racine, autre base » partout ; la page des racines en racines, bases et صيغ (13 797 صيغ, 7 685 bases). La typologie des mots en trois niveaux (le mot seul ; deux mots face à face, case par case ; le mot sans vis-à-vis), page « Typologie des mots ». Calcul entier : 42 contrôles justes sur 42 ; 229 tests justes.
 - **M-99 fait (2026-12-18) : la composition des mots.** Chaque mot en trois cases (lettres collées avant, base, pronoms après), sur tout le Coran : vingt schémas, de « base seule » (58 %) à « 4 lettres avant + base » ; tous les mots se recomposent. Vos décisions : l'article ٱل est une lettre collée ; les terminaisons du verbe sont des pronoms. Page « Composition des mots » (étage du matériau).
 - **M-98 fait (2026-12-15) : votre remarque sur le mot pris loin de la partie commune.** Le comparateur lisait les mots de A de gauche à droite ; chaque mot prenait son partenaire au passage. La description prend maintenant les couples au plus près de la partie commune (défaut, M-98 (1)). Calcul entier depuis `42e3af8` ; 42 contrôles justes sur 42. Page « Essai M-98 ».

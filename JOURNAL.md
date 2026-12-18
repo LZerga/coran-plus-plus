@@ -4408,3 +4408,30 @@ se répète (du même côté) ; sinon il ne compte pas ; les حروف deviennent
   l'analyse « comme des projections dans le dessin industriel » (avis demandé) ; (3) un حرف compte s'il touche le mot
   répété ; dans un جزء répété, il compte ; une chaîne de حروف collés compte ; des حروف partagés des deux côtés comptent
   (s'ils touchent ou sont pris dans ce qui se répète).
+
+#### Fait M-105 (2026-12-18)
+- Les natures « un mot pour un mot » de la typologie des paires sont les six relations de la case base (M-103) ; les
+  natures de place restent. `formes.nature_mots` ; la page de la typologie renvoie à la typologie des mots pour avant et
+  après. La page « Mots » (M-61) suit les six natures. Treize natures au lieu de quatorze.
+- Calcul entier depuis `831aad9` (35 minutes) ; 42 contrôles justes sur 42 ; 233 tests justes (sur `29e6fbc` ; la
+  correction `831aad9` rétablit une constante effacée par erreur dans `typologie_mots`, testée seule).
+- Les branches `mutashabihat` et `v2-reconstruction` sont sur GitHub (jusqu'ici, seule `main` l'était).
+
+### M-104 (suite) — Vos choix ; la mesure : protocole (2026-12-18, fixé avant le calcul)
+Choix de l'auteur : (1) (b), les حروف au sens strict ; un mot qui porte un pronom collé est un اسم (`لَكُم`, `بِه`,
+`إِنّهم`) ; `مَن`, `مَا` conditionnels ou interrogatifs sont des أسماء, comme dans le الصرف ; (2) un جزء fait seulement de
+حروف n'ancre rien ; les حروف seront étudiés à part, dans une discussion séparée, avec des ponts ensuite ; (3) un حرف compte
+s'il se répète **avec** le mot dans les deux segments ; la même base ancre ; la même racine est mesurée à part.
+1. **Un حرف** : un mot sans racine, sans pronom collé, que l'annotation range parmi les particules (ni pronom, ni
+   démonstratif, ni relatif, ni adverbe de temps ou de lieu, ni nom, ni اسم فعل), et qui n'est pas un اسم شرط ou استفهام
+   (مَن، مَا، مَاذَا، أَيْن، أَيْنَمَا، كَيْف، مَتَى، أَنَّى، أَيّ، أَيَّان، كَم، مَهْمَا، حَيْثُمَا, lus sans signes, avec leurs
+   lettres collées). La واو seule est un حرف.
+2. **Un حرف compte** (vue des mots) s'il est aligné à un حرف identique, et que, dans les deux textes, une chaîne de حروف
+   alignés identiques, consécutifs des deux côtés, le relie à une **ancre** du même côté : un mot qui n'est pas un حرف,
+   aligné, identique (variante A) ou de même base (A, défaut) ; variante B : aussi de même racine.
+3. **Mesures** (segments, versets ; alignement de la description, M-98) : mots des paires, حروف, حروف alignés, حروف
+   comptés (A, B) et laissés à la vue des حروف ; par paire : les mots communs avant et après ; les paires dont plus rien ne
+   reste en commun hors des حروف ; les حروف laissés, par sorte (aligné sans ancre ; non aligné : en plus, remplacé) ; les
+   حروف les plus laissés. La porte n'est pas refaite : son effet est une question pour après.
+4. **Page** « Essai M-104 » : graphiques ; exemples tirés au sort (graine 104), le registre en couleur où les حروف laissés
+   sont barrés ; votre cas `تَجْرِى مِن تَحْتهَا / تَجْرِى تَحْتهَا`. Rien n'est changé par défaut.
