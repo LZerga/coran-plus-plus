@@ -61,7 +61,7 @@ def page_ensembles(ens: dict[str, EN.Racine], s: dict, c: dict, aya: dict | None
 .fiche .corps{{padding:2px 0 8px 18px}}.fiche p{{margin:4px 0}}td.l{{text-align:right;line-height:1.9}}#q{{font-size:18px;padding:4px 8px;width:min(100%,420px)}}</style>
 <h1>Les racines : leurs bases et leurs صيغ</h1>
 <p>Le Coran est fait de <bdi>صيغ</bdi> : une <b>صيغة</b> est le mot tel qu'il est écrit. La <b>racine</b> est l'ensemble des
-<bdi>صيغ</bdi> qui la portent. La <b>base</b> est une catégorie d'analyse : la صيغة sans ses lettres collées ni ses pronoms
+<bdi>صيغ</bdi> qui la portent. La <b>base (الجذع)</b> est une catégorie d'analyse : la صيغة sans ses lettres collées ni ses pronoms
 collés ; elle regroupe des <bdi>صيغ</bdi> (<bdi class='ar'>رَبّكَ</bdi>, <bdi class='ar'>رَبّكُم</bdi> : deux صيغ, une base).
 Une racine se lit donc en trois niveaux : la racine, ses bases, ses <bdi>صيغ</bdi> (M-102, votre décision). Puis, dans
 les paires, les places où deux صيغ d'une même racine se font face (M-49, M-52).</p>

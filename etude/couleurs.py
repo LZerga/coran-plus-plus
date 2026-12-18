@@ -209,13 +209,13 @@ def html(mots: list[str], toks: list[str]) -> str:
 
 
 LEGENDE = ("<div class='legende'><span class='cb'>identiques, en suite</span><span class='cs'>mot seul partagé</span>"
-           "<span><span class='cw'>و</span> la واو seule</span><span class='cr'>même base</span>"
+           "<span><span class='cw'>و</span> la واو seule</span><span class='cr'>même base (الجذع)</span>"
            "<span class='cq'>même racine</span><span class='sep'></span>"
            "<span><span class='cs inv'>ordre inverse</span></span><span><span class='cs nu'>place non unique</span></span>"
            "<span class='aide'>au survol : le vis-à-vis et la racine</span></div>")
 LEGENDE_LONGUE = ("<p class='small'>Les couleurs (M-95, M-96) : <b>bleu</b>, des mots identiques qui se suivent dans les "
                   "deux textes ; <b>vert</b>, un mot identique seul (la واو seule est seulement soulignée) ; <b>orange</b>, la "
-                  "même base (une lettre ou un pronom change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>violet</b>, la "
+                  "même base, الجذع (une lettre ou un pronom change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>violet</b>, la "
                   "même racine (une autre base : <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>) ; sans couleur, ce qui "
                   "diffère. ⇄ <b>ordre inverse</b> : deux voisins (mots ou suites, rien entre eux ou une و) qui échangent "
                   "leur place d'un texte à l'autre. Un trait pointillé : <b>place non unique</b> (le mot revient dans l'un "
