@@ -4331,3 +4331,7 @@ mots à racine et sans racine ».
    plus fréquente. Les substitutions des paires : « même base » ou « autre base ». Graphiques : la distribution des
    racines par nombre de صيغ et par nombre de bases.
 3. Aucun chiffre de la description (paires, couleurs) ne change ; contrôle : la revue reste à 42 sur 42.
+
+#### M-102 (suite) : le nom arabe de la base (2026-12-18, décision de l'auteur)
+« On garde الجذع pour base. » La catégorie d'analyse « base » s'écrit **base (الجذع)** à sa première mention dans les
+pages (légende des couleurs, page « Les racines », composition des mots) ; « base » reste dans le texte courant.
