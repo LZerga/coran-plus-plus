@@ -40,6 +40,8 @@ ETAPES = [   # (nom, arguments de python)
     ("essai M-104 : les حروف ancrés", ["-m", "etude.essai_m104"]),
     ("listes M-106 : les paires et les حروف", ["-m", "etude.listes_m106"]),
     ("structures de حروف (M-107)", ["-m", "etude.structures_huruf"]),
+    ("familles avant / après les حروف (M-111)", ["-m", "etude.familles_huruf"]),
+    ("le segment seul (M-111)", ["-m", "etude.segment_seul"]),
     ("la vue des حروف (M-108)", ["-m", "etude.vue_huruf"]),
     ("essai M-108 : la porte relue", ["-m", "etude.essai_m108"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),

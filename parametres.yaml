@@ -28,7 +28,8 @@ porte:                        # lot 1 bis : quelles paires on examine (M-13 à M
   familles_echelle: false     # M-46 : les paires « bases » et « racines » ne construisent pas les familles (des ponts)
   huruf: B                    # M-109 : la porte prend aussi les paires de la porte relue sans les حروف non ancrés (règle B) ;
                               #   rien ne sort ; « aucun » : l'ancienne porte seule
-  familles_huruf: false       # M-109 : les paires « sans حروف » ne construisent pas (encore) les familles : défaut prudent
+  familles_huruf: relue       # M-111 (réponse C, décision de l'auteur) : construisent les familles les paires qui passent la
+                              #   porte relue sans les حروف ; false : l'ancienne porte seule (A) ; true : toutes (B)
   familles_porte3: true       # M-50 (décision du 2026-11-30) : les paires de la porte 3 passées dans « variation » construisent aussi les familles
 
 vues:                         # tris de la table des fiches (M-16) ; seuils d'affichage

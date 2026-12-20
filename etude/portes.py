@@ -67,6 +67,7 @@ class Fiche:
     pos_b: list[int] = field(default_factory=list)
     composition: dict = field(default_factory=dict)   # M-46 : mots alignés identiques, de même base, de même racine
     tachabuh: list[str] = field(default_factory=list)  # M-46 : « a → b (base | racine) », mots alignés non identiques
+    relue: bool = True              # M-111 : la paire passe aussi la porte relue sans les حروف non ancrés
     lecture: str = ""               # M-109 : « sans حروف » si seule la porte relue sans les حروف non ancrés la fait entrer
 
 
@@ -507,7 +508,11 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
     if params["porte"].get("huruf") in ("A", "B"):                # M-109 : les deux lectures ensemble
         from . import porte_huruf as PH
         deja = {(f.a, f.b) for f in out}
-        for k, (nom, _) in sorted(PH.entrees(E, Q, Qs or {}, params, deja).items()):
+        L = PH.Lecteur(E, Q, Qs or {}, params)
+        for f in out:                                              # M-111 : l'ancienne paire passe-t-elle la relue ?
+            ps, plein = L.relue(f.a, f.b)
+            f.relue = bool(ps) and plein
+        for k, (nom, _) in sorted(PH.entrees(E, Q, Qs or {}, params, deja, L).items()):
             f = fiche(E, F, k[0], k[1], nom, False, 0, Q, params)     # la fiche lit le texte entier, comme les autres
             f.lecture = PH.LECTURE
             out.append(f)
@@ -543,8 +548,11 @@ def vue_familles(fiches: list[Fiche], params: dict) -> list[Fiche]:
     v = vue(fiches, "variation", params)
     if not params["porte"].get("familles_porte3"):                 # M-50 : la porte 3 reste un pont, montré à part
         v = [f for f in v if f.porte != "3"]
-    if not params["porte"].get("familles_huruf"):                   # M-109 : défaut prudent, en attente de l'auteur
-        v = [f for f in v if not f.lecture]
+    mode = params["porte"].get("familles_huruf")
+    if mode == "relue":                    # M-111 (réponse C) : seules les paires qui passent la porte relue sans حروف
+        v = [f for f in v if getattr(f, "relue", True)]
+    elif not mode:                         # M-109 (réponse A) : les paires « sans حروف » restent des ponts
+        v = [f for f in v if not getattr(f, "lecture", "")]
     return v if params["porte"].get("familles_echelle") else [f for f in v if f.porte not in ("bases", "racines")]
 
 
@@ -656,5 +664,6 @@ def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
             "identiques": f.composition.get("identiques", 0), "par_base": f.composition.get("base", 0),
             "par_racine": f.composition.get("racine", 0), "composition": composition_txt(f.composition),
             "mots_tachabuh": " | ".join(f.tachabuh), "lecture": f.lecture,
+            "relue": f.relue,
         })
     return pd.DataFrame(rows)

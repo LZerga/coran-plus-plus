@@ -78,3 +78,17 @@ def test_nom_porte_ordre_de_l_ancienne_porte():
     assert PH.nom_porte({"1", "2", "3"}) == "1+2"
     assert PH.nom_porte({"3", "bases"}) == "3"
     assert PH.nom_porte({"racines", "courte"}) == "racines"
+
+
+def test_familles_trois_reponses():
+    """M-111 : A (false) écarte les paires « sans حروف » ; C (relue) écarte celles qui ne passent pas la relue ; B garde tout."""
+    from types import SimpleNamespace as N
+    from etude import portes as PO
+    base = {"porte": {"familles_porte3": True, "familles_echelle": False}, "vues": {"variation_degre_min": 0.5,
+                                                                                   "porte3_variation": ["A4", "A5"]}}
+    fs = [N(porte="1", degre=0.9, lecture="", relue=True), N(porte="1", degre=0.9, lecture="", relue=False),
+          N(porte="2", degre=0.9, lecture="sans حروف", relue=True)]
+    def vue(mode):
+        p = {**base, "porte": {**base["porte"], "familles_huruf": mode}}
+        return [fs.index(f) for f in PO.vue_familles(fs, p)]
+    assert vue(False) == [0, 1] and vue(True) == [0, 1, 2] and vue("relue") == [0, 2]

@@ -135,9 +135,10 @@ def vue_des_mots(L: Lecteur, i: int, j: int) -> P.PairResult:
     return dataclasses.replace(res, ops=[o for o in res.ops if not HU.de_huruf(o, ha, hb)])
 
 
-def entrees(E, Q: set[str], Qs: dict, params: dict, dans: set) -> dict[tuple[int, int], tuple[str, P.PairResult]]:
+def entrees(E, Q: set[str], Qs: dict, params: dict, dans: set,
+            L: Lecteur | None = None) -> dict[tuple[int, int], tuple[str, P.PairResult]]:
     """Les paires (hors de `dans`) que la relue fait entrer : (porte, comparateur dans la vue des mots)."""
-    L = Lecteur(E, Q, Qs, params)
+    L = L or Lecteur(E, Q, Qs, params)
     out = {}
     for k in sorted(L.candidats() - dans):
         ps, plein = L.relue(*k)
