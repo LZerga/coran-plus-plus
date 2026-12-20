@@ -162,7 +162,7 @@ def test_m50_porte3_et_familles(portes):
     for oui in (True, False):
         p = {**PARAMS, "porte": {**PARAMS["porte"], "familles_porte3": oui}}
         fam, part = PO.vue_familles(portes.fiches, p), PO.vue_a_part(portes.fiches, p)
-        p3_var = {id(f) for f in portes.fiches if f.porte == "3" and PO.nom_vue(f, p) == "variation" and not f.lecture}
+        p3_var = {id(f) for f in portes.fiches if f.porte == "3" and PO.nom_vue(f, p) == "variation" and not f.lecture and f.relue}   # M-111 (C)
         assert p3_var
         assert ({id(f) for f in fam} >= p3_var) == oui and ({id(f) for f in part} >= p3_var) != oui
         assert all(f.porte == "3" for f in part) and part
