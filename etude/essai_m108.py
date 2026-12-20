@@ -56,18 +56,32 @@ class Lecteur:
         e0 = sum(1 for k in garde if m[k][1] == 0)
         z = HU.zones_des_mots(res, ha, hb, A=A, B=B)
         out = set()
+        ka = [x for x in range(len(A)) if not ha[x] or x in ca]           # la vue des mots : sans les حروف non ancrés
+        kb = [x for x in range(len(B)) if not hb[x] or x in cb]
+        wa, wb = [FA[x] for x in ka], [FB[x] for x in kb]
         S = PO.compte(FA, FB, self.Q, pp["suite_min"])
         pa = {FA[k] for k in range(len(A)) if not ha[k]}
         pb = {FB[k] for k in range(len(B)) if not hb[k]}
         if len((S & pa & pb) | {FA[k] for k in ca}) >= pp["mots_comptes_min"]:
             out.add("1")
-        if court >= pp["porte2_court_min"] and e0 >= pp["porte2_identiques_min"] and len(z) <= 1 \
-                and not any(o.kind == "O3" and not HU.de_huruf(o, ha, hb) for o in rw.ops):
+        o3 = any(o.kind == "O3" and not HU.de_huruf(o, ha, hb) for o in rw.ops)
+        debut = next((n for n in range(min(len(wa), len(wb))) if wa[n] != wb[n]), min(len(wa), len(wb)))
+        fin = next((n for n in range(min(len(wa), len(wb)) - debut) if wa[-1 - n] != wb[-1 - n]),
+                   min(len(wa), len(wb)) - debut)
+        # porte 2 : même début et même fin (au moins 3 mots à eux deux), le reste en une zone
+        if court >= pp["porte2_court_min"] and debut + fin >= pp["porte2_identiques_min"] \
+                and e0 >= pp["porte2_identiques_min"] and len(z) <= 1 and not o3:
             out.add("2")
-        if e0 >= pp["porte2_identiques_min"] and e0 >= smin * lmax and len(z) <= pp["porte3_zones_max"]:
+        # porte 3 : deux mots consécutifs communs ; au plus deux zones ; la moitié des mots identiques
+        bigr = {(wa[n], wa[n + 1]) for n in range(len(wa) - 1)} & {(wb[n], wb[n + 1]) for n in range(len(wb) - 1)}
+        if court >= pp["porte2_court_min"] and bigr and e0 >= pp["porte2_identiques_min"] and e0 >= smin * lmax \
+                and len(z) <= pp["porte3_zones_max"]:
             out.add("3")
+        # l'échelle : candidate par la porte 1 écrite par bases ou par racines (4 mots comptés)
         k = collections.Counter(m[x][1] for x in garde)
-        if court >= pp["porte2_court_min"]:
+        cand_e = any(len(PO.compte([PO.ecriture(A[x], nom) for x in ka], [PO.ecriture(B[x], nom) for x in kb],
+                                   Qs, pp["suite_min"])) >= pp["mots_comptes_min"] for nom, Qs in self.Qs.items())
+        if court >= pp["porte2_court_min"] and cand_e:
             if k[0] + k[1] + k[2] >= smin * lmax:
                 out.add("bases")
             elif k[0] + k[1] + k[2] + k[3] >= smin * lmax:
