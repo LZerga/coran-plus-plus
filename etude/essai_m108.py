@@ -54,7 +54,7 @@ class Lecteur:
         lmax, court = max(na, nb_), min(na, nb_)
         garde = [k for k in m if not ha[k] or k in ca]
         e0 = sum(1 for k in garde if m[k][1] == 0)
-        z = PO.zones(rw)
+        z = HU.zones_des_mots(res, ha, hb)
         out = set()
         S = PO.compte(FA, FB, self.Q, pp["suite_min"])
         pa = {FA[k] for k in range(len(A)) if not ha[k]}

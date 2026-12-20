@@ -53,3 +53,11 @@ def test_vue_huruf_sortes(monkeypatch):
     assert sa[6] == VH.SORTES[1]                          # مَا : partagé, sans ancre
     assert ("ajout", "مِن", (3,), ()) in cat
     assert VH.pont(A, HU.drapeaux(A), 3, coa) == (4, VH.PONTS[0])   # مِن touche Wb, commun
+
+
+def test_un_harf_ne_coupe_pas_une_zone(monkeypatch):
+    """La formule commune, puis tout diffère : une seule zone dans la vue des mots, même avec un لَا dedans."""
+    monkeypatch.setattr(HU, "_CTX", ({}, {}))
+    A, B = _t("Wa", "Wb", "Wc", "لَا", "Wd", "We"), _t("Wa", "Wb", "Wc", "Wf", "Wg", "Wh", "Wi")
+    res = P.compare(A, B, None)
+    assert len(HU.zones_des_mots(res, HU.drapeaux(A), HU.drapeaux(B))) == 1

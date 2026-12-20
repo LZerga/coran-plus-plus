@@ -84,6 +84,17 @@ def vue_des_mots(res: P.PairResult, ha: list[bool], hb: list[bool]) -> P.PairRes
     return dataclasses.replace(res, ops=[o for o in res.ops if not de_huruf(o)])
 
 
+def zones_des_mots(res: P.PairResult, ha: list[bool], hb: list[bool]) -> list:
+    """Les zones (M-11) de la vue des mots : les zones du comparateur, sans celles faites seulement de حروف. Un حرف pris
+    dans une zone de mots n'est pas retiré avant de compter : il ne coupe pas la zone en deux (M-108, correction)."""
+    from .portes import zones
+
+    def de_huruf(o: P.Op) -> bool:
+        pos = [ha[k] for k in o.a] + [hb[k] for k in o.b]
+        return bool(pos) and all(pos) and o.kind in ("O1", "O2", "O3")
+    return [g for g in zones(res) if not all(de_huruf(o) for o in g)]
+
+
 def places_harf_differents(res: P.PairResult, ha: list[bool], hb: list[bool], ca: set, cb: set) -> tuple[set, set]:
     """Les حروف qui ne sont pas communs (ni ancrés) : en plus, remplacés, ou partagés sans ancre."""
     return ({i for i in range(len(ha)) if ha[i] and i not in ca}, {j for j in range(len(hb)) if hb[j] and j not in cb})
