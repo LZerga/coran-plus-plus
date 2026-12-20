@@ -4633,3 +4633,18 @@ Comptes : textes avec un X (a), avec une racine qui revient (a + c), avec un mou
 (nombre de textes qui ont le même moule) ; exemples de l'auteur (6:12, 64:1, 16:35) et exemples tirés au sort (graine
 111). Table `segment_seul_<d>.csv` (texte, références, formule (a), formule (a + c), moule, X, moule répété).
 Rien d'autre ne change.
+
+#### Fait M-111 (2026-12-20)
+Calcul entier 42 sur 42 (code `13487e2`).
+- **Familles, réponse C** (`porte.familles_huruf: relue`) : chaque fiche porte la marque `relue`. Segments : 23 769
+  anciennes paires passent la relue, 5 674 non (elles restent dans le matériau, comme ponts), 5 544 nouvelles.
+  Familles : **794 groupes** (735 avant), **1 056 noyaux** (1 026), **plus grand groupe 1 397 textes** (1 724), 3 771
+  textes rangés (3 782) ; 101 familles d'avant se séparent, 35 familles d'aujourd'hui en rejoignent plusieurs. Versets :
+  497 groupes (480), plus grand 124 (116). Page « Familles avant / après les حروف » (étage des familles).
+- **« Le segment seul »** (étage du matériau) ; table `segment_seul_<d>.csv`. Segments (9 567 textes, 82 459 mots dont
+  22 052 constantes) : un X (lecture a) dans 1 013 textes, dont 11 au contact ; une racine qui revient sous une autre
+  forme dans 1 666 textes, dont 1 332 sans X ; un moule répété dans 747 ; 1 271 textes sans aucune constante ; 3 190
+  moules différents, dont 639 partagés par deux textes ou plus. Versets (6 056) : X 1 608, racine 2 043, moule répété
+  1 040. X les plus fréquents : `ٱللَّه` 129 textes, `مَا` 113, `ٱلَّذِين` 44 ; moules répétés : `مِن` 296, `لَا` 131,
+  `فِى` 69, `و لَا` 62. Vos exemples : 64:1 `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض` (X = `مَا فِى`) ; 16:35 X =
+  `مِن دُونه مِن شَىْء`, moule répété `و لَا` ; 6:12 sans X.
