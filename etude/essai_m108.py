@@ -20,114 +20,16 @@ import random
 import sys
 import time
 
-from . import huruf as HU
-from . import pairs as P
 from . import portes as PO
+from .porte_huruf import NOMS, Lecteur
 from .chemins import ETUDE_DIR, SORTIES
 from .pages import E, barres, nb, page
 
 GRAINE = 108
-NOMS = ("1", "2", "3", "bases", "racines", "courte")
-
-
-class Lecteur:
-    def __init__(self, r, params: dict):
-        self.r, self.params = r, params
-        self.E = [t.seg.els for t in r.textes]
-        self.F = [[e.form for e in x] for x in self.E]
-        self.H = [HU.drapeaux(x) for x in self.E]
-        self.Fs = [[f for f, h in zip(x, hs) if not h] for x, hs in zip(self.F, self.H)]
-        self.Q = PO.surveilles(r.textes, params)
-        self.Qs = {nom: PO.surveilles_ecriture(r.textes, params, nom) for nom in params["porte"].get("echelle") or []}
-
-    def relue(self, i: int, j: int) -> tuple[set[str], bool]:
-        """Les portes relues que la paire passe ; et si elle a au moins un mot plein commun."""
-        pp, smin = self.params["porte"], self.params["vues"]["variation_degre_min"]
-        A, B, FA, FB, ha, hb = self.E[i], self.E[j], self.F[i], self.F[j], self.H[i], self.H[j]
-        res = P.compare(A, B, None)
-        ca, cb = HU.ancres(A, B, res, ha, hb)
-        m = res.matches
-        if not any(not ha[k] and not hb[l] for k, (l, _) in m.items()):
-            return set(), False
-        rw = HU.sans_huruf_libres(res, A, B, ha, hb)
-        na, nb_ = len(A) - sum(ha) + len(ca), len(B) - sum(hb) + len(cb)
-        lmax, court = max(na, nb_), min(na, nb_)
-        garde = [k for k in m if not ha[k] or k in ca]
-        e0 = sum(1 for k in garde if m[k][1] == 0)
-        z = HU.zones_des_mots(res, ha, hb, A=A, B=B)
-        out = set()
-        ka = [x for x in range(len(A)) if not ha[x] or x in ca]           # la vue des mots : sans les حروف non ancrés
-        kb = [x for x in range(len(B)) if not hb[x] or x in cb]
-        wa, wb = [FA[x] for x in ka], [FB[x] for x in kb]
-        S = PO.compte(FA, FB, self.Q, pp["suite_min"])
-        pa = {FA[k] for k in range(len(A)) if not ha[k]}
-        pb = {FB[k] for k in range(len(B)) if not hb[k]}
-        if len((S & pa & pb) | {FA[k] for k in ca}) >= pp["mots_comptes_min"]:
-            out.add("1")
-        o3 = any(o.kind == "O3" and not HU.de_huruf(o, ha, hb) for o in rw.ops)
-        debut = next((n for n in range(min(len(wa), len(wb))) if wa[n] != wb[n]), min(len(wa), len(wb)))
-        fin = next((n for n in range(min(len(wa), len(wb)) - debut) if wa[-1 - n] != wb[-1 - n]),
-                   min(len(wa), len(wb)) - debut)
-        # porte 2 : même début et même fin (au moins 3 mots à eux deux), le reste en une zone
-        if court >= pp["porte2_court_min"] and debut + fin >= pp["porte2_identiques_min"] \
-                and e0 >= pp["porte2_identiques_min"] and len(z) <= 1 and not o3:
-            out.add("2")
-        # porte 3 : deux mots consécutifs communs ; au plus deux zones ; la moitié des mots identiques
-        bigr = {(wa[n], wa[n + 1]) for n in range(len(wa) - 1)} & {(wb[n], wb[n + 1]) for n in range(len(wb) - 1)}
-        if court >= pp["porte2_court_min"] and bigr and e0 >= pp["porte2_identiques_min"] and e0 >= smin * lmax \
-                and len(z) <= pp["porte3_zones_max"]:
-            out.add("3")
-        # l'échelle : candidate par la porte 1 écrite par bases ou par racines (4 mots comptés)
-        k = collections.Counter(m[x][1] for x in garde)
-        cand_e = any(len(PO.compte([PO.ecriture(A[x], nom) for x in ka], [PO.ecriture(B[x], nom) for x in kb],
-                                   Qs, pp["suite_min"])) >= pp["mots_comptes_min"] for nom, Qs in self.Qs.items())
-        if court >= pp["porte2_court_min"] and cand_e:
-            if k[0] + k[1] + k[2] >= smin * lmax:
-                out.add("bases")
-            elif k[0] + k[1] + k[2] + k[3] >= smin * lmax:
-                out.add("racines")
-        if 2 <= na <= pp["porte2_court_min"] - 1 and 2 <= nb_ <= pp["porte2_court_min"] - 1 and e0 >= 2 \
-                and any(m[x][1] == 0 and FA[x] not in self.Q and not ha[x] for x in garde) and len(z) <= 1:
-            out.add("courte")
-        return out, True
-
-    def candidats(self) -> set[tuple[int, int]]:
-        p = {**self.params, "porte": {**self.params["porte"], "mots_comptes_min": self.params["porte"]["mots_comptes_min"] - 1}}
-        cand = set(PO.porte1(self.F, self.Q, p))
-        cand |= PO._candidats2(self.Fs, self.params)
-        nmin = self.params["porte"]["porte2_court_min"]
-        post = collections.defaultdict(set)
-        for k, x in enumerate(self.Fs):
-            for a in range(len(x) - 1):
-                post[(x[a], x[a + 1])].add(k)
-        cnts = [collections.Counter(x) for x in self.Fs]
-        smin = self.params["vues"]["variation_degre_min"]
-        for ks in post.values():
-            ks = sorted(ks)
-            for u, a in enumerate(ks):
-                for b in ks[u + 1:]:
-                    borne = sum((cnts[a] & cnts[b]).values()) + min(sum(self.H[a]), sum(self.H[b]))
-                    if borne >= 3 and borne >= smin * max(len(self.Fs[a]), len(self.Fs[b])) \
-                            and max(len(self.Fs[a]), len(self.Fs[b])) >= 2:
-                        cand.add((a, b))
-        for nom in self.Qs:
-            G = [[PO.ecriture(e, nom) for e in x] for x in self.E]
-            Gs = [[g for g, h in zip(x, hs) if not h] for x, hs in zip(G, self.H)]
-            cand |= set(PO.porte1(G, self.Qs[nom], self.params)) | set(PO.porte1(Gs, self.Qs[nom], self.params))
-        courts = [k for k, x in enumerate(self.Fs) if 1 <= len(x) <= nmin - 1]
-        post = collections.defaultdict(set)
-        for k in courts:
-            for w in set(self.Fs[k]):
-                if w not in self.Q:
-                    post[w].add(k)
-        for ks in post.values():
-            ks = sorted(ks)
-            cand |= {(a, b) for u, a in enumerate(ks) for b in ks[u + 1:]}
-        return cand
 
 
 def _ligne(L: Lecteur, i: int, j: int, portes_: set, note: str = "") -> dict:
-    ta, tb = L.r.textes[i], L.r.textes[j]
+    ta, tb = L.textes[i], L.textes[j]
     return {"texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs), "texte_b": " ".join(tb.forms),
             "refs_b": " ".join(tb.refs), "portes": "+".join(p for p in NOMS if p in portes_), "note": note}
 
@@ -135,11 +37,15 @@ def _ligne(L: Lecteur, i: int, j: int, portes_: set, note: str = "") -> dict:
 def mesurer(d: str, r, params: dict) -> dict:
     csv.field_size_limit(10 ** 9)
     t0 = time.time()
-    L = Lecteur(r, params)
+    L = Lecteur([t.seg.els for t in r.textes], PO.surveilles(r.textes, params),
+                {nom: PO.surveilles_ecriture(r.textes, params, nom) for nom in params["porte"].get("echelle") or []}, params)
+    L.textes = r.textes
     idx = {" ".join(t.forms): k for k, t in enumerate(r.textes)}
     mat, avant = set(), {}
-    with open(SORTIES / "tables" / f"description_{d}.csv", encoding="utf-8-sig", newline="") as f:
+    with open(SORTIES / "tables" / f"fiches_{d}.csv", encoding="utf-8-sig", newline="") as f:
         for x in csv.DictReader(f):
+            if x.get("lecture"):                       # M-109 : la relue est comparée à l'ancienne porte
+                continue
             i, j = sorted((idx[x["texte_a"]], idx[x["texte_b"]]))
             mat.add((i, j))
             avant[(i, j)] = x["porte"]
@@ -208,7 +114,7 @@ def page_essai(m: dict) -> str:
 .pr .ar+.ar{{border-top:1px dashed var(--line)}}.pm{{font-size:12px;color:var(--ink2)}}.fiche{{margin:10px 0}}
 .cote{{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}}@media (max-width:900px){{.cote{{grid-template-columns:1fr}}}}</style>
 <h1>Essai M-108 : la porte relue avec la règle des حروف</h1>
-<p>Votre règle (B, M-108) appliquée à la porte, en essai : rien n'est changé dans le matériau. Chaque porte est relue dans
+<p><b>Décision M-109 : la porte prend les deux lectures ensemble</b> ; les paires « qui entrent » ci-dessous sont dans le matériau (marquées « sans حروف »), aucune ne sort. Cette page compare l'ancienne porte à la porte relue seule (votre règle B, M-108). Chaque porte est relue dans
 la vue des mots : les حروف non ancrés ne sont ni communs ni une différence, et les longueurs se comptent sans eux. Une paire
 qui n'a aucun mot plein commun va aux structures de حروف (votre entrée à part).</p>
 <h2>1. Le matériau relu</h2>

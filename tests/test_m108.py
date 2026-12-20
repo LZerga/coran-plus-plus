@@ -71,3 +71,10 @@ def test_un_harf_partage_sans_ancre_ne_separe_pas(monkeypatch):
     ha, hb = HU.drapeaux(A), HU.drapeaux(B)
     assert len(HU.zones_des_mots(res, ha, hb)) == 2
     assert len(HU.zones_des_mots(res, ha, hb, A=A, B=B)) == 1
+
+
+def test_nom_porte_ordre_de_l_ancienne_porte():
+    from etude import porte_huruf as PH
+    assert PH.nom_porte({"1", "2", "3"}) == "1+2"
+    assert PH.nom_porte({"3", "bases"}) == "3"
+    assert PH.nom_porte({"racines", "courte"}) == "racines"

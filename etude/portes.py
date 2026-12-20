@@ -67,6 +67,7 @@ class Fiche:
     pos_b: list[int] = field(default_factory=list)
     composition: dict = field(default_factory=dict)   # M-46 : mots alignés identiques, de même base, de même racine
     tachabuh: list[str] = field(default_factory=list)  # M-46 : « a → b (base | racine) », mots alignés non identiques
+    lecture: str = ""               # M-109 : « sans حروف » si seule la porte relue sans les حروف non ancrés la fait entrer
 
 
 @dataclass
@@ -503,6 +504,13 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
     for k, res in sorted(pc.items()):                              # M-46 : M-03 assouplie
         if k not in dans and k not in pe:
             out.append(fiche(E, F, k[0], k[1], "courte", False, 0, Q, params, res))
+    if params["porte"].get("huruf") in ("A", "B"):                # M-109 : les deux lectures ensemble
+        from . import porte_huruf as PH
+        deja = {(f.a, f.b) for f in out}
+        for k, (nom, res) in sorted(PH.entrees(E, Q, Qs or {}, params, deja).items()):
+            f = fiche(E, F, k[0], k[1], nom, False, 0, Q, params, res)
+            f.lecture = PH.LECTURE
+            out.append(f)
     return out
 
 
@@ -645,6 +653,6 @@ def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
             "poids": f.poids, "meme_sourate": f.meme_sourate, "tranche": NOMS_TRANCHES[f.tranche],
             "identiques": f.composition.get("identiques", 0), "par_base": f.composition.get("base", 0),
             "par_racine": f.composition.get("racine", 0), "composition": composition_txt(f.composition),
-            "mots_tachabuh": " | ".join(f.tachabuh),
+            "mots_tachabuh": " | ".join(f.tachabuh), "lecture": f.lecture,
         })
     return pd.DataFrame(rows)
