@@ -4453,3 +4453,11 @@ s'il se répète **avec** le mot dans les deux segments ; la même base ancre ; 
 - Votre cas `تَجْرِى مِن تَحْتهَا / تَجْرِى تَحْتهَا` : le مِن d'un seul côté va à la vue des حروف, comme prévu.
 - **À trancher** : M-104 (1) la règle A ou B ; (2) l'appliquer à la description (couleurs) et à la porte (le matériau
   change ; 562 paires de segments à revoir).
+
+### M-106 — Deux listes pour juger la règle des حروف (2026-12-20, demande de l'auteur ; protocole fixé avant le calcul)
+Sur les paires de la description (alignement M-98), avec la définition du حرف de M-104 :
+1. **Les paires qui ne diffèrent que par des حروف** : tous les mots qui ne sont pas des حروف, des deux côtés, sont alignés
+   à un mot identique ; ce qui diffère n'est fait que de حروف (en plus, en moins, remplacés). Compte et liste.
+2. **Les paires qui n'ont en commun que des حروف** (562 en segments, 114 en versets, M-104) : la liste entière, en
+   couleur, avec le moule commun (la suite des حروف partagés).
+Page « Listes M-106 » (étage des paires) ; peut devenir une entrée à part. Rien n'est appliqué.
