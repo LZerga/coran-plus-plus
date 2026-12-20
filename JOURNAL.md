@@ -4471,3 +4471,13 @@ Page « Listes M-106 » (étage des paires) ; peut devenir une entrée à part. 
 - **Paires qui n'ont en commun que des حروف** : 562 en segments, 114 en versets, toutes listées. Les moules les plus
   fréquents (segments) : `و … مَا … إِلَّا` 188, `و … مَا … مِن` 92, `و` seul 36, `و … لَا … و … لَا` 31, `لَا … و … لَا` 29.
 - À noter : les lettres isolées d'ouverture (`الٓر`) sont des particules pour l'annotation, donc des حروف ici.
+
+### M-107 — Vos décisions sur les حروف (2026-12-20)
+- **(1) La trace : oui.** Dans la vue des mots, la place où un حرف diffère reste marquée par un repère (sans le حرف), qui
+  renvoie à la vue des حروف : la « ligne de rappel » des projections.
+- **(3) Les paires qui n'ont en commun que des حروف : une entrée à part** (les structures de حروف ; 562 en segments, 114 en
+  versets, M-106).
+- **(2) Règle A ou B : réexpliquée, pas encore tranchée.** Exemples réels où seule B compte le حرف (segments) :
+  `فِى ٱلسَّمَاء / فِى ٱلسَّمَٰوَٰت` (94 fois), `و يُقِيمُون / و أَقَامُوا`, `إِلَّا ٱلْفَٰسِقِين / إِلَّا ٱلْفَٰسِقُون`,
+  `إِنّ لِلَّه / إِنّ ٱللَّه`. Lien avec l'étude des racines : B prend la racine (l'ensemble des صيغ) comme ce qui se répète ;
+  c'est la lecture que vos jugements de M-83 ont choisie 38 fois sur 40 (une place de même racine est une place commune).
