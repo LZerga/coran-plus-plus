@@ -215,7 +215,7 @@ def html(mots: list[str], toks: list[str]) -> str:
     for i, (w, t) in enumerate(zip(mots, toks)):
         k, j, c, r, mq = analyser(t)
         if t == "h":
-            out.append(f"<span class='ch' title='{E(TITRE_H)}'>{E(w)}</span>")
+            out.append(f"<span class='chf' title='{E(TITRE_H)}'>{E(w)}</span>")
             continue
         if k == ".":
             out.append(E(w))
@@ -231,7 +231,7 @@ def html(mots: list[str], toks: list[str]) -> str:
 TITRE_H = "حرف de la vue des حروف : il ne se répète pas avec un mot commun (M-108)"
 LEGENDE = ("<div class='legende'><span class='cb'>identiques, en suite</span><span class='cs'>mot seul partagé</span>"
            "<span><span class='cw'>و</span> la واو seule</span><span class='cr'>même base (الجذع)</span>"
-           "<span class='cq'>même racine</span><span><span class='ch'>حرف</span> vue des حروف</span><span class='sep'></span>"
+           "<span class='cq'>même racine</span><span><span class='chf'>حرف</span> vue des حروف</span><span class='sep'></span>"
            "<span><span class='cs inv'>ordre inverse</span></span><span><span class='cs nu'>place non unique</span></span>"
            "<span class='aide'>au survol : le vis-à-vis et la racine</span></div>")
 LEGENDE_LONGUE = ("<p class='small'>Les couleurs (M-95, M-96) : <b>bleu</b>, des mots identiques qui se suivent dans les "

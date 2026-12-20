@@ -22,7 +22,7 @@ def test_tajri_min_tahtiha(monkeypatch):
     A, B = _t("Wa", "مِن", "Wb"), _t("Wa", "Wb")
     ca, cb = CL.codes(A, B, huruf="B")
     assert ca[1] == "h" and CL.sorte(ca[0]) != "." and CL.sorte(ca[2]) != "."
-    assert "class='ch'" in CL.html(["a", "b", "c"], ca)
+    assert "class='chf'" in CL.html(["a", "b", "c"], ca)
 
 
 def test_regle_b_ancre_racine(monkeypatch):
