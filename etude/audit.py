@@ -164,7 +164,8 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
     return out
 
 
-def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: str = "proche") -> tuple[dict, dict]:
+def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: str = "proche",
+                      huruf: str | None = None) -> tuple[dict, dict]:
     """M-95, M-96 : les couleurs de chaque paire refaites depuis le comparateur, comparées à la table ; et ce que montre
     l'alignement (couples de même base en orange, de même racine en violet)."""
     from . import couleurs as CL
@@ -174,11 +175,11 @@ def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: s
     for x in desc:
         A, B = idx[x["texte_a"]].seg.els, idx[x["texte_b"]].seg.els
         res = P.compare(A, B, choix=alignement)
-        ca, cb = CL.codes(A, B, res=res, ordre=ordre)
+        ca, cb = CL.codes(A, B, res=res, ordre=ordre, huruf=huruf)
         if CL.ecrire(ca, cb) != x["couleurs"]:
             ecarts.append(f"{x['id']} : {x['refs_a']} / {x['refs_b']}")
         for i, (j, k) in res.matches.items():
-            if k in (1, 2, 3):
+            if k in (1, 2, 3) and ca[i] != "h" and cb[j] != "h":      # M-108 : un حرف non ancré va à la vue des حروف
                 c["alignes"] += 1
                 c["orange"] += CL.sorte(ca[i]) == "r"
                 c["base" if k in (1, 2) else "racine"] += CL.sorte(ca[i]) == "r"
@@ -369,8 +370,9 @@ def main() -> None:
         r = R.recenser(units, d, params)
         desc = _lire(f"description_{d}.csv")
         ctl = verifier(d, r, nb, params)
-        from .description import alignement as choix_alignement, ordre_inverse
-        c_coul, alignement = couleurs_refaites(r, desc, ordre_inverse(params), choix_alignement(params))
+        from .description import alignement as choix_alignement, huruf as choix_huruf, ordre_inverse
+        c_coul, alignement = couleurs_refaites(r, desc, ordre_inverse(params), choix_alignement(params),
+                                                    choix_huruf(params))
         c_reg, reg = registre(d, desc, len(r.textes), r.n_segments)
         res[d] = {"controles": ctl + [c_coul] + c_reg, "paires": len(desc), "alignement": alignement, "registre": reg,
                   "mots_seuls": mots_seuls(desc)}

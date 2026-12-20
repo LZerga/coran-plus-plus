@@ -4,6 +4,8 @@ decoupages: [souple, aya]     # segment souple, puis le verset comme second déc
 
 description:                  # la description des paires (M-95, M-96)
   ordre_inverse: voisins      # M-96 (2) : deux voisins qui échangent leur place ; « places_uniques » : la règle de M-95
+  huruf: B                    # M-108 : un حرف ne compte (couleur) que s'il se répète avec un mot commun (identique, même base
+                              # ou même racine) ; les autres vont à la vue des حروف (gris) ; « aucun » : l'ancienne lecture
   alignement: proche          # M-98 : chaque mot seul prend le couple le mieux placé (près de la partie commune) ;
                               # « ordre_a » : l'ancienne lecture de A de gauche à droite (la porte la garde)
 

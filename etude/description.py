@@ -31,10 +31,16 @@ def alignement(params: dict) -> str:
     return (params.get("description") or {}).get("alignement", "proche")
 
 
+def huruf(params: dict) -> str | None:
+    """M-108 : la règle des حروف (`B`, décision de l'auteur ; `A` ; `aucun` : l'ancienne lecture, tous les حروف comptés)."""
+    v = (params.get("description") or {}).get("huruf", "aucun")
+    return v if v in ("A", "B") else None
+
+
 def ligne(n: int, prefixe: str, r, f, params: dict) -> dict:
     ta, tb = r.textes[f.a], r.textes[f.b]
     ca, cb = CL.codes(ta.seg.els, tb.seg.els, ordre=ordre_inverse(params),
-                      alignement=alignement(params))
+                      alignement=alignement(params), huruf=huruf(params))
     return {"id": f"{prefixe}{n:05d}", "porte": f.porte, "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs),
             "texte_b": " ".join(tb.forms), "refs_b": " ".join(tb.refs), "couleurs": CL.ecrire(ca, cb),
             "marque": MARQUE_A3 if PO.nom_vue(f, params) == "a_verifier" else "", "a": f.a, "b": f.b}
@@ -75,6 +81,7 @@ def resume(rows: list[dict]) -> dict:
             for t, w in zip(toks, mots):
                 k, _, code, _, mq = CL.analyser(t)
                 c[f"mots_{k}"] += 1
+                c["mots_h"] += t == "h"
                 if cote == "a":
                     c[f"a_mots_{k}"] += 1
                     if k in "sw":
@@ -87,7 +94,7 @@ def resume(rows: list[dict]) -> dict:
                 marques_paire |= mq
         c["paires_ordre_inverse"] += "x" in marques_paire
         c["paires_place_non_unique"] += "nu" in marques_paire
-        c["paires_sans_mot_commun"] += all(t == "." for t in ca)
+        c["paires_sans_mot_commun"] += all(CL.sorte(t) == "." for t in ca)
     return dict(c)
 
 

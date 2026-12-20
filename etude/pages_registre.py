@@ -60,6 +60,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function texte(mots,codes){
  var w=mots.split(' '),c=codes.split(' '),o=[];
  for(var i=0;i<w.length;i++){
+  if(c[i]==='h'){o.push("<span class='ch' title='"+esc(D.th||'')+"'>"+esc(w[i])+"</span>");continue}
   var m=RE.exec(c[i]||'.');
   if(!m){o.push(esc(w[i]));continue}
   var mq=(m[5]||'').split('+'),cls=K[m[1]],ti=[];
@@ -179,7 +180,7 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
     i = sourates.index(s)
     prec = f"<a href='{fichier(d, sourates[i - 1])}'>← sourate {sourates[i - 1]}</a>" if i else ""
     suiv = f"<a href='{fichier(d, sourates[i + 1])}'>sourate {sourates[i + 1]} →</a>" if i + 1 < len(sourates) else ""
-    donnees = {"pre": f"registre_{d}_", "t": {str(k): v for k, v in donnees_t.items()},
+    donnees = {"th": CL.TITRE_H, "pre": f"registre_{d}_", "t": {str(k): v for k, v in donnees_t.items()},
                "p": {str(k): v for k, v in donnees_p.items()}}
     js = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     corps = f"""{CSS_REG}

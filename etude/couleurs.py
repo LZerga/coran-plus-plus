@@ -7,7 +7,10 @@ trou, sans seuil :
 - `s` : mot identique aligné seul (« mot seul partagé ») ; `w` : la même chose pour la واو ;
 - `r` : couple aligné de même base (codes 1, 2 du comparateur : une lettre ou un pronom change) ou de même racine
   (code 3 : une autre base), où qu'il soit ; deux couleurs (M-96 (1)) ;
-- `.` : le reste (sans couleur).
+- `.` : le reste (sans couleur) ;
+- `h` (M-108, règle des حروف, paramètre `description.huruf`) : un حرف qui n'est pas commun (non ancré : en plus,
+  remplacé, ou partagé sans se répéter avec un mot commun) ; il appartient à la vue des حروف ; dans la vue des mots il
+  n'est ni commun ni une différence, et garde un repère (gris, pointillé).
 
 Chaque mot coloré porte la place de son vis-à-vis dans l'autre texte, et des marques :
 - `+nu` « place non unique » : mot seul partagé dont la forme revient dans l'un des deux textes ;
@@ -46,7 +49,7 @@ _JETON = re.compile(r"^([bswr])(\d+)(?:=(\d))?(?::([^+]*))?((?:\+[a-z]+)*)$")
 
 def codes(A: list[P.El], B: list[P.El], Q: set[str] | None = None,
           res: P.PairResult | None = None, ordre: str = "voisins",
-          alignement: str = "proche") -> tuple[list[str], list[str]]:
+          alignement: str = "proche", huruf: str | None = None) -> tuple[list[str], list[str]]:
     """Les jetons des mots de A et de B (`Q` n'est plus lu : la règle ne dépend d'aucune liste de mots) ; `ordre` : la
     règle de la marque « ordre inverse » (`voisins`, M-96 (2) ; `places_uniques`, M-95) ; `alignement` : le choix des mots
     seuls (`proche`, M-98 ; `ordre_a`, l'ancienne lecture de gauche à droite)."""
@@ -82,6 +85,20 @@ def codes(A: list[P.El], B: list[P.El], Q: set[str] | None = None,
         if j in inv_b:
             tb += "+x"
         ca[i], cb[j] = ta, tb
+    if huruf in ("A", "B"):                          # M-108 : les حروف non ancrés vont à la vue des حروف
+        from . import huruf as HU
+        ha, hb = HU.drapeaux(A), HU.drapeaux(B)
+        anc_a, anc_b = HU.ancres(A, B, res, ha, hb, huruf)
+        for i, (j, _) in res.matches.items():
+            if (ha[i] and i not in anc_a) or (hb[j] and j not in anc_b):
+                ca[i] = "h" if ha[i] else "."
+                cb[j] = "h" if hb[j] else "."
+        for i in range(len(A)):
+            if ha[i] and i not in anc_a:
+                ca[i] = "h"
+        for j in range(len(B)):
+            if hb[j] and j not in anc_b:
+                cb[j] = "h"
     return ca, cb
 
 
@@ -197,6 +214,9 @@ def html(mots: list[str], toks: list[str]) -> str:
     out = []
     for i, (w, t) in enumerate(zip(mots, toks)):
         k, j, c, r, mq = analyser(t)
+        if t == "h":
+            out.append(f"<span class='ch' title='{E(TITRE_H)}'>{E(w)}</span>")
+            continue
         if k == ".":
             out.append(E(w))
             continue
@@ -208,16 +228,18 @@ def html(mots: list[str], toks: list[str]) -> str:
     return "<span class='tx'>" + " ".join(out) + "</span>"
 
 
+TITRE_H = "حرف de la vue des حروف : il ne se répète pas avec un mot commun (M-108)"
 LEGENDE = ("<div class='legende'><span class='cb'>identiques, en suite</span><span class='cs'>mot seul partagé</span>"
            "<span><span class='cw'>و</span> la واو seule</span><span class='cr'>même base (الجذع)</span>"
-           "<span class='cq'>même racine</span><span class='sep'></span>"
+           "<span class='cq'>même racine</span><span><span class='ch'>حرف</span> vue des حروف</span><span class='sep'></span>"
            "<span><span class='cs inv'>ordre inverse</span></span><span><span class='cs nu'>place non unique</span></span>"
            "<span class='aide'>au survol : le vis-à-vis et la racine</span></div>")
 LEGENDE_LONGUE = ("<p class='small'>Les couleurs (M-95, M-96) : <b>bleu</b>, des mots identiques qui se suivent dans les "
                   "deux textes ; <b>vert</b>, un mot identique seul (la واو seule est seulement soulignée) ; <b>orange</b>, la "
                   "même base, الجذع (une lettre ou un pronom change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>violet</b>, la "
                   "même racine (une autre base : <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>) ; sans couleur, ce qui "
-                  "diffère. ⇄ <b>ordre inverse</b> : deux voisins (mots ou suites, rien entre eux ou une و) qui échangent "
+                  "diffère ; en <b>gris pointillé</b>, un حرف qui ne se répète pas avec un mot commun : il appartient à la vue des حروف "
+                  "(M-108). ⇄ <b>ordre inverse</b> : deux voisins (mots ou suites, rien entre eux ou une و) qui échangent "
                   "leur place d'un texte à l'autre. Un trait pointillé : <b>place non unique</b> (le mot revient dans l'un "
                   "des textes ; sa place est le choix du comparateur). Au survol d'un mot coloré, son vis-à-vis s'éclaire "
                   "dans l'autre texte.</p>")
