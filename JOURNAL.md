@@ -4527,3 +4527,20 @@ la vue des mots).
   séparaient (`قُل أَطِيعُوا ٱللَّه و ٱلرَّسُول / و أَطِيعُوا ٱللَّه و رَسُوله …`).
   Limite : une paire à 2 mots comptés qui gagnerait deux حروف ancrés à des mots de même racine n'est pas cherchée.
 - **À trancher** : M-108 (1) appliquer la porte relue (le matériau perd 4 726 paires de segments et en gagne 4 561) ?
+
+#### M-108 : correction de l'essai de la porte ; pourquoi des paires يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا sortent (2026-12-20, question de l'auteur)
+- **Défaut corrigé** : en retirant les opérations faites de حروف avant de compter les zones, un حرف pris dans une zone
+  de mots la coupait en deux (`لَا` dans `… لَا تَقُولُوا رَٰعِنَا …`) ; la porte 2 relue rejetait alors à tort. Les zones se
+  comptent maintenant sur le comparateur, sans les seules zones faites de حروف (`huruf.zones_des_mots`, test ajouté).
+  Chiffres refaits : segments 24 259 restent, **4 622 sortent**, 562 structures, **5 082 entrent** ; versets 30 776,
+  9 173, 114, 2 334.
+- **Les paires de la formule** : 2 147 paires du matériau commencent des deux côtés par `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` ;
+  60 sortiraient (105 avant la correction). La formule fait 3 mots ; la porte 1 demande 4 mots comptés ; le 4ᵉ était un
+  حرف partagé sans mot commun (`و لَا تَتَّبِعُوا / و لَا تَمُوتُنّ`). Avec la règle, ce `و لَا` va à la vue des حروف.
+- **La cause générale** : les seuils de la porte (M-13 à M-20 : 4 mots comptés, 3 identiques, la moitié du plus long)
+  ont été fixés en comptant les حروف ; relus sans eux, ils sont plus sévères d'un mot environ. Exemple en porte 2 :
+  `و إِنّ رَبّكَ لَهُو ٱلْعَزِيز ٱلرَّحِيم / و هُو ٱلْعَزِيز ٱلرَّحِيم` (la و initiale comptait comme 3ᵉ mot identique).
+- **À trancher, M-108 (1) reformulée** : (a) la porte garde l'ancienne lecture (elle trouve ; la règle ne touche que la
+  description) ; (b) la porte prend les deux lectures ensemble : rien ne sort, 5 082 paires de segments entrent
+  (proposition de Claude : M-16, la porte dit quelles paires on examine, elle ne conclut rien) ; (c) la porte relue
+  seule.
