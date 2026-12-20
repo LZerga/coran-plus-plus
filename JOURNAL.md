@@ -4580,3 +4580,14 @@ séparait la partie qui diffère en deux zones, ou faisait croiser deux couples 
   (paramètre `porte.familles_huruf: false`, comme les paires de l'échelle, M-46) ; les familles restent celles
   d'avant (735 groupes ; avec elles, 708 groupes et un plus grand groupe de 2 046 textes au lieu de 1 724). Question
   M-109 (1). (3) Le contrôle de la répétition contre l'essai M-79 ne lit que les paires de l'ancienne porte.
+
+#### Fait M-109 (2026-12-20)
+Code `fb8f8e2` ; calcul entier 42 sur 42. La porte prend les deux lectures ensemble (`porte.huruf: B`) :
+- **segments : 34 987 paires** (29 443 de l'ancienne porte, toutes gardées, + **5 544** « sans حروف » : porte 2 3 021,
+  porte 3 1 191, racines 546, courte 278, porte 1 273, bases 235) ;
+- **versets : 43 666 paires** (40 063 + **3 603** : porte 2 2 611, porte 1 648, racines 182, porte 3 73, bases 49,
+  courte 40).
+- **« À vérifier »** : 134 paires en segments (les 121 d'avant + 13 nouvelles de la seule porte 3, au sous-type A3) ;
+  3 en versets (2 + 1).
+- Les familles ne changent pas (défaut prudent, question M-109 (1)). L'essai M-108 compare la relue seule à l'ancienne
+  porte : 5 544 paires entrent, ce qui est le compte de la porte (contrôle).
