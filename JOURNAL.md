@@ -4554,3 +4554,22 @@ séparait la partie qui diffère en deux zones, ou faisait croiser deux couples 
 **6 954 entrent** (dont 3 108 par la porte 2) ; versets 30 823, 9 126, 114, 3 994. Paires de la formule
 `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` qui sortent : **17** en segments (60 avant) ; elles partagent la formule et un mot isolé
 (`ٱللَّه`), donc deux zones, et 3 mots comptés.
+
+### M-109 — La porte : les deux lectures ensemble (2026-12-20, décision de l'auteur « les deux ensemble » ; protocole fixé avant le calcul)
+- **Troisième correction de l'essai, avant d'appliquer** : la relue était plus large que la porte. La porte 2 demande
+  aussi le même début et la même fin (au moins 3 mots à eux deux : « tout le reste identique et à la même place ») ; la
+  porte 3, deux mots consécutifs communs ; l'échelle, 4 mots comptés écrits par bases ou par racines. La relue suit
+  maintenant ces définitions. **Contrôle** : relue sans la règle (aucun حرف), elle redonne les 29 443 paires du
+  matériau, chacune par sa porte, et aucune des 51 190 autres candidates ne passe. Chiffres de l'essai, segments :
+  23 769 restent, 5 112 sortiraient (relue seule), 562 structures, **5 178 entrent** ; versets : 30 723, 9 226, 114,
+  **3 582** entrent. Paires de la formule `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` : 18 sortiraient (relue seule), 1 154 entrent.
+- **La règle de la porte** (paramètre `porte.huruf: B`) : une paire entre si elle passe l'ancienne porte, **ou** la porte
+  relue sans les حروف non ancrés. Rien ne sort. Une paire nouvelle prend la porte relue qu'elle passe, dans l'ordre de
+  l'ancienne porte (1 et 2, puis 3, puis l'échelle, puis courte) ; sa fiche est faite sur la vue des mots ; elle est
+  marquée `lecture : sans حروف` (colonne de `fiches_<d>.csv`).
+- **« À vérifier »** : inchangé dans sa définition (M-20, M-50 : les paires de la seule porte 3 au sous-type A3, un ajout
+  ou un retrait seul). Les 121 paires de segments (2 en versets) restent ; s'y ajoutent les paires nouvelles de la seule
+  porte 3 au sous-type A3 (mesure : 4 en segments, 0 en versets). Les nouvelles A4, A5 de la porte 3 vont dans
+  « variation » (M-50 ; 828 en segments, 56 en versets). Mesure à part : dans la relue seule, sur les 121, 77 passent
+  encore la porte 3, 33 aucune porte, 11 sont des structures de حروف.
+- L'essai M-108 compare désormais la relue à l'ancienne porte (paires sans la marque `sans حروف`).
