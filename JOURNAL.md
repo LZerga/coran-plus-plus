@@ -4608,3 +4608,28 @@ segments, avant tout choix.
 | B : oui | 9 428 | 707 | 1 050 | 2 057 | 4 057 |
 | C : la lecture sans حروف seule (les nouvelles construisent ; les anciennes qui ne passent que grâce aux حروف, 1 619 dans la vue des familles, n'en construisent plus) | 7 809 | 794 | 1 056 | 1 397 | 3 771 |
 Textes dont le groupe change par rapport à A : B 2 555, C 2 727 (sur un peu plus de 4 000).
+
+### M-111 — Familles C ; la page « Le segment seul » : protocole (2026-12-20, décisions de l'auteur, fixé avant le calcul)
+Décisions : « pour la variable x : d'accord pour ta proposition ; d'accord aussi pour la réponse C ; tu prépares la page
+segment seul ».
+**1. Les familles : réponse C** (paramètre `porte.familles_huruf: relue`). Construisent les familles (vue « variation »,
+M-46, M-50 inchangés) les paires qui passent la porte relue sans les حروف non ancrés : les nouvelles (« sans حروف ») et
+les anciennes qui la passent aussi ; les anciennes qui n'entrent que grâce aux حروف restent dans le matériau, comme
+ponts. Chaque fiche porte la marque `relue` (oui / non, colonne de `fiches_<d>.csv`). Page « Familles : avant et
+après les حروف » (étage des familles) : comptes A et C (groupes, noyaux, plus grand groupe, textes rangés), les familles
+d'avant qui se séparent et celles qui se rejoignent (les plus grandes, avec leurs textes), graphiques.
+**2. La page « Le segment seul »** (description, sans comparaison ; segments souples, puis versets en comptes).
+Chaque texte distinct est écrit comme une formule :
+- **constantes** : les حروف (définition M-104, sans paire : un mot sans racine, sans pronom collé, rangé parmi les
+  particules, ni اسم شرط ou استفهام) ; **termes** : les autres mots ;
+- **le moule** : la suite des constantes, chaque suite de termes consécutifs écrite `[·]` ;
+- **X, lecture (a)** : les unités répétées dans le texte (méthode M-71, les plus longues d'abord, sans chevauchement :
+  suite de 2 mots ou plus, ou mot seul, jamais la واو seule) qui contiennent au moins un terme ; lettres X, Y, Z… ;
+- **le moule répété** : les unités répétées faites seulement de constantes (`و لَا … و لَا`), marquées à part, pas des X ;
+- **lecture (a + c)** : en plus, une racine qui revient sous une autre forme dans le texte (termes hors des X, racine de
+  l'annotation), écrite `⟨racine⟩` ;
+- pour chaque X : **au contact** (deux places voisines) ou **à distance**.
+Comptes : textes avec un X (a), avec une racine qui revient (a + c), avec un moule répété ; moules les plus partagés
+(nombre de textes qui ont le même moule) ; exemples de l'auteur (6:12, 64:1, 16:35) et exemples tirés au sort (graine
+111). Table `segment_seul_<d>.csv` (texte, références, formule (a), formule (a + c), moule, X, moule répété).
+Rien d'autre ne change.
