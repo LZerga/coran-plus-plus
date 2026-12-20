@@ -4481,3 +4481,27 @@ Page « Listes M-106 » (étage des paires) ; peut devenir une entrée à part. 
   `فِى ٱلسَّمَاء / فِى ٱلسَّمَٰوَٰت` (94 fois), `و يُقِيمُون / و أَقَامُوا`, `إِلَّا ٱلْفَٰسِقِين / إِلَّا ٱلْفَٰسِقُون`,
   `إِنّ لِلَّه / إِنّ ٱللَّه`. Lien avec l'étude des racines : B prend la racine (l'ensemble des صيغ) comme ce qui se répète ;
   c'est la lecture que vos jugements de M-83 ont choisie 38 fois sur 40 (une place de même racine est une place commune).
+
+### M-108 — Règle B ; la porte, la description et la vue des حروف : protocole (2026-12-20, accord de l'auteur « on opte pour B, tu continues sur 4-5-6 », fixé avant le calcul)
+**Règle B** (M-104, décision) : un حرف est commun s'il est aligné à un حرف identique et relié, dans les deux textes, du même
+côté, par une chaîne de حروف communs, à un mot commun qui n'est pas un حرف : identique, de même base ou de même racine.
+Les autres حروف (partagés sans ancre, en plus, remplacés) appartiennent à la vue des حروف ; dans la vue des mots, ils ne
+sont ni communs ni une différence, mais la place d'un حرف qui diffère garde un repère (M-107).
+**4. La porte avec la règle (essai d'abord)**. Chaque porte est relue dans la vue des mots :
+- porte 1 : les mots comptés comme avant, sauf qu'une forme حرف ne compte que si l'une de ses occurrences est ancrée ;
+- portes 2 et 3, courte : les zones sont comptées sans les opérations faites seulement de حروف ; les mots identiques
+  comptés sont les mots pleins identiques et les حروف ancrés ; « le plus long texte » est compté sans les حروف non
+  ancrés ; une paire qui n'a plus de zone (identique hors des حروف) passe la porte 2 ;
+- échelle (bases, racines) : même compte, sans les حروف non ancrés.
+Une paire du matériau reste si elle passe au moins une porte relue ; les paires qui n'ont aucun mot plein commun vont à
+l'entrée « structures de حروف ». Des paires peuvent **entrer** : candidats des portes 2 et 3 cherchés sur les textes sans
+leurs حروف, puis relus. Mesures : paires qui sortent, qui entrent, par porte ; exemples (graine 108).
+**5. L'application** (si l'essai ne montre rien d'inattendu ; paramètre `huruf: B`, l'ancienne lecture restant possible) :
+la porte relue ; la description : un حرف non ancré n'est plus coloré, un repère « ◦ » marque la place d'un حرف qui diffère
+(au survol : le حرف) ; l'entrée « Structures de حروف » (étage des paires) avec ses paires.
+**6. La vue des حروف** (matériau pour votre discussion séparée) : pour chaque paire, les حروف de chaque texte, chacun avec
+sa sorte (commun ancré, partagé sans ancre, en plus, remplacé) et son **pont** : la place et le mot plein qu'il touche ;
+les حروف collés devant la base (case avant de M-99) à part. Catalogue : les remplacements (حرف → حرف), les ajouts, par
+fréquence, avec exemples. Page « La vue des حروف ».
+Contrôles : la revue à 42 sur 42 ; chaque حرف d'une paire a une sorte ; les paires du matériau sont celles de la porte
+relue.
