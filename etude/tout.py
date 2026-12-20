@@ -38,6 +38,7 @@ ETAPES = [   # (nom, arguments de python)
     ("essai M-96 : base et racine, ordre inverse", ["-m", "etude.essai_m96"]),
     ("essai M-98 : le mot pris loin de la partie commune", ["-m", "etude.essai_m98"]),
     ("essai M-104 : les حروف ancrés", ["-m", "etude.essai_m104"]),
+    ("listes M-106 : les paires et les حروف", ["-m", "etude.listes_m106"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
     ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
     ("revue de la description (M-93, M-95)", ["-m", "etude.audit"]),

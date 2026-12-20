@@ -34,6 +34,7 @@ ETAGES = [
      "pages": [
          ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
+         ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),
          ("essai_m104.html", "Essai M-104", "votre proposition : les حروف comptés seulement quand ils se répètent avec le mot ; mesure, rien de changé", False),
          ("essai_m98.html", "Essai M-98", "votre remarque : le mot de même racine pris loin de la partie commune ; avant et après, sur toutes les paires", False)]},
     {"id": "racines", "niveau": "description", "nom": "Les racines",
