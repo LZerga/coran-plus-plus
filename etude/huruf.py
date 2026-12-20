@@ -84,22 +84,30 @@ def vue_des_mots(res: P.PairResult, ha: list[bool], hb: list[bool]) -> P.PairRes
     return dataclasses.replace(res, ops=[o for o in res.ops if not de_huruf(o)])
 
 
+def de_huruf(o: P.Op, ha: list[bool], hb: list[bool]) -> bool:
+    pos = [ha[k] for k in o.a] + [hb[k] for k in o.b]
+    return bool(pos) and all(pos) and o.kind in ("O1", "O2", "O3")
+
+
+def sans_huruf_libres(res: P.PairResult, A, B, ha: list[bool], hb: list[bool], regle: str = REGLE) -> P.PairResult:
+    """Le comparateur relu sans les couples de حروف non ancrés : un حرف non ancré n'est ni commun ni une différence ; il
+    ne sépare pas deux zones et ne fait pas croiser deux couples (M-108, correction). Les opérations sont refaites."""
+    anc_a, _ = ancres(A, B, res, ha, hb, regle)
+    garde = {i: v for i, v in res.matches.items() if not ((ha[i] or hb[v[0]]) and i not in anc_a)}
+    if len(garde) == len(res.matches):
+        return res
+    r2 = dataclasses.replace(res, matches=garde, ops=[], inversions=0)
+    P._operations(A, B, r2, None)
+    return r2
+
+
 def zones_des_mots(res: P.PairResult, ha: list[bool], hb: list[bool], regle: str = REGLE, A=None, B=None) -> list:
-    """Les zones (M-11) de la vue des mots. Un حرف non ancré n'y est ni commun ni une différence : il ne sépare pas
-    deux zones (un `و لَا` partagé entre deux parties qui diffèrent ne fait pas deux zones) et ne coupe pas une zone ; les
-    zones faites seulement de حروف ne comptent pas (M-108, correction)."""
+    """Les zones (M-11) de la vue des mots : sans les zones faites seulement de حروف ; avec `A`, `B`, sur le comparateur
+    relu sans les couples de حروف non ancrés (`sans_huruf_libres`)."""
     from .portes import zones
     if A is not None and B is not None:
-        anc_a, _ = ancres(A, B, res, ha, hb, regle)
-        garde = {i: v for i, v in res.matches.items() if not ((ha[i] or hb[v[0]]) and i not in anc_a)}
-        if len(garde) != len(res.matches):
-            res = dataclasses.replace(res, matches=garde, ops=[])
-            P._operations(A, B, res, None)
-
-    def de_huruf(o: P.Op) -> bool:
-        pos = [ha[k] for k in o.a] + [hb[k] for k in o.b]
-        return bool(pos) and all(pos) and o.kind in ("O1", "O2", "O3")
-    return [g for g in zones(res) if not all(de_huruf(o) for o in g)]
+        res = sans_huruf_libres(res, A, B, ha, hb, regle)
+    return [g for g in zones(res) if not all(de_huruf(o, ha, hb) for o in g)]
 
 
 def places_harf_differents(res: P.PairResult, ha: list[bool], hb: list[bool], ca: set, cb: set) -> tuple[set, set]:

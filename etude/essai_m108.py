@@ -49,7 +49,7 @@ class Lecteur:
         m = res.matches
         if not any(not ha[k] and not hb[l] for k, (l, _) in m.items()):
             return set(), False
-        rw = HU.vue_des_mots(res, ha, hb)
+        rw = HU.sans_huruf_libres(res, A, B, ha, hb)
         na, nb_ = len(A) - sum(ha) + len(ca), len(B) - sum(hb) + len(cb)
         lmax, court = max(na, nb_), min(na, nb_)
         garde = [k for k in m if not ha[k] or k in ca]
@@ -62,7 +62,7 @@ class Lecteur:
         if len((S & pa & pb) | {FA[k] for k in ca}) >= pp["mots_comptes_min"]:
             out.add("1")
         if court >= pp["porte2_court_min"] and e0 >= pp["porte2_identiques_min"] and len(z) <= 1 \
-                and not any(o.kind == "O3" for o in rw.ops):
+                and not any(o.kind == "O3" and not HU.de_huruf(o, ha, hb) for o in rw.ops):
             out.add("2")
         if e0 >= pp["porte2_identiques_min"] and e0 >= smin * lmax and len(z) <= pp["porte3_zones_max"]:
             out.add("3")
