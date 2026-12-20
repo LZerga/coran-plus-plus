@@ -4461,3 +4461,13 @@ Sur les paires de la description (alignement M-98), avec la définition du حر�
 2. **Les paires qui n'ont en commun que des حروف** (562 en segments, 114 en versets, M-104) : la liste entière, en
    couleur, avec le moule commun (la suite des حروف partagés).
 Page « Listes M-106 » (étage des paires) ; peut devenir une entrée à part. Rien n'est appliqué.
+
+#### Fait M-106 (2026-12-20)
+`etude/listes_m106.py` (étape du calcul entier ; page « Listes M-106 », étage des paires).
+- **Paires qui ne diffèrent que par des حروف séparés** : 95 en segments, 13 en versets. Surtout و (77) et إِنّ (45) :
+  `إِنّ ٱللَّه عَلَى كُلّ شَىْء قَدِير / و ٱللَّه عَلَى كُلّ شَىْء قَدِير`, `ٱلْحَمْد لِلَّه رَبّ ٱلْعَٰلَمِين / و ٱلْحَمْد لِلَّه…`.
+  En comptant aussi les حروف collés devant la base (même base, seule la case avant change : `فَأَقِيمُوا / أَقِيمُوا`) :
+  41 paires de plus en segments, 9 en versets.
+- **Paires qui n'ont en commun que des حروف** : 562 en segments, 114 en versets, toutes listées. Les moules les plus
+  fréquents (segments) : `و … مَا … إِلَّا` 188, `و … مَا … مِن` 92, `و` seul 36, `و … لَا … و … لَا` 31, `لَا … و … لَا` 29.
+- À noter : les lettres isolées d'ouverture (`الٓر`) sont des particules pour l'annotation, donc des حروف ici.
