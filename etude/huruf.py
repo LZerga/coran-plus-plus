@@ -84,10 +84,17 @@ def vue_des_mots(res: P.PairResult, ha: list[bool], hb: list[bool]) -> P.PairRes
     return dataclasses.replace(res, ops=[o for o in res.ops if not de_huruf(o)])
 
 
-def zones_des_mots(res: P.PairResult, ha: list[bool], hb: list[bool]) -> list:
-    """Les zones (M-11) de la vue des mots : les zones du comparateur, sans celles faites seulement de حروف. Un حرف pris
-    dans une zone de mots n'est pas retiré avant de compter : il ne coupe pas la zone en deux (M-108, correction)."""
+def zones_des_mots(res: P.PairResult, ha: list[bool], hb: list[bool], regle: str = REGLE, A=None, B=None) -> list:
+    """Les zones (M-11) de la vue des mots. Un حرف non ancré n'y est ni commun ni une différence : il ne sépare pas
+    deux zones (un `و لَا` partagé entre deux parties qui diffèrent ne fait pas deux zones) et ne coupe pas une zone ; les
+    zones faites seulement de حروف ne comptent pas (M-108, correction)."""
     from .portes import zones
+    if A is not None and B is not None:
+        anc_a, _ = ancres(A, B, res, ha, hb, regle)
+        garde = {i: v for i, v in res.matches.items() if not ((ha[i] or hb[v[0]]) and i not in anc_a)}
+        if len(garde) != len(res.matches):
+            res = dataclasses.replace(res, matches=garde, ops=[])
+            P._operations(A, B, res, None)
 
     def de_huruf(o: P.Op) -> bool:
         pos = [ha[k] for k in o.a] + [hb[k] for k in o.b]
