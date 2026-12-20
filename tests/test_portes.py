@@ -94,23 +94,23 @@ def test_fiches_completes_et_rien_rejete(souple, portes):
     souple_forms = lambda k: souple.textes[k].forms  # noqa: E731
     cles = [(f.a, f.b) for f in portes.fiches]
     assert len(cles) == len(set(cles))
-    for f in portes.fiches:
+    for f in portes.fiches:                    # M-109 : les critères d'une paire « sans حروف » se lisent sans les حروف
         assert f.porte in PO.PORTES
-        assert f.porte != "3" or (f.zones <= PARAMS["porte"]["porte3_zones_max"]
+        assert f.lecture or f.porte != "3" or (f.zones <= PARAMS["porte"]["porte3_zones_max"]
                                   and f.degre >= PARAMS["vues"]["variation_degre_min"])
         assert f.niveau in "AB" or (f.niveau == "C" and f.porte == "courte")
         c = f.composition                                                     # M-46
         assert c["identiques"] + c["base"] + c["racine"] <= min(len(souple_forms(f.a)), len(souple_forms(f.b)))
         lmax = max(len(souple_forms(f.a)), len(souple_forms(f.b)))
-        assert f.porte != "bases" or c["identiques"] + c["base"] >= 0.5 * lmax
-        assert f.porte != "racines" or (c["identiques"] + c["base"] < 0.5 * lmax <= c["identiques"] + c["base"] + c["racine"])
+        assert f.lecture or f.porte != "bases" or c["identiques"] + c["base"] >= 0.5 * lmax
+        assert f.lecture or f.porte != "racines" or (c["identiques"] + c["base"] < 0.5 * lmax <= c["identiques"] + c["base"] + c["racine"])
         assert len(f.tachabuh) == c["base"] + c["racine"]
         assert 0 <= f.degre <= f.degre_court <= 1
         assert f.zones >= 1 and len(f.contenu) >= 1
         assert 0 <= f.ordre <= 1 and 0 <= f.ordre_blocs <= 1
         assert f.disposition in PO.DISPOSITIONS and f.disposition_blocs in PO.DISPOSITIONS
         assert f.inclusion == (f.degre_court == 1)
-        assert f.porte != "2" or f.zones <= 2
+        assert f.lecture or f.porte != "2" or f.zones <= 2
         assert not f.deux_zones or (f.porte in ("2", "1+2") and f.zones == 2)
     vues = [f for v in PO.VUES for f in PO.vue(portes.fiches, v, PARAMS)]
     assert sorted(id(f) for f in vues) == sorted(id(f) for f in portes.fiches)
@@ -162,7 +162,7 @@ def test_m50_porte3_et_familles(portes):
     for oui in (True, False):
         p = {**PARAMS, "porte": {**PARAMS["porte"], "familles_porte3": oui}}
         fam, part = PO.vue_familles(portes.fiches, p), PO.vue_a_part(portes.fiches, p)
-        p3_var = {id(f) for f in portes.fiches if f.porte == "3" and PO.nom_vue(f, p) == "variation"}
+        p3_var = {id(f) for f in portes.fiches if f.porte == "3" and PO.nom_vue(f, p) == "variation" and not f.lecture}
         assert p3_var
         assert ({id(f) for f in fam} >= p3_var) == oui and ({id(f) for f in part} >= p3_var) != oui
         assert all(f.porte == "3" for f in part) and part

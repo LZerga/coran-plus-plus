@@ -42,8 +42,15 @@ def verifier(rows: list[dict], lignes: list[dict]) -> int:
         return 0
     with open(SORTIES / "tables" / "variables_paires_souple.csv", encoding="utf-8-sig", newline="") as f:
         ref = {(y["texte_a"], y["texte_b"]): y for y in csv.DictReader(f)}
+    nouvelles = set()                    # M-109 : les paires que seule la porte relue fait entrer : l'essai ne les a pas vues
+    fiches = SORTIES / "tables" / "fiches_souple.csv"
+    if fiches.exists():
+        with open(fiches, encoding="utf-8-sig", newline="") as f:
+            nouvelles = {(y["texte_a"], y["texte_b"]) for y in csv.DictReader(f) if y.get("lecture")}
     ecarts = 0
     for x, y in zip(rows, lignes):
+        if (x["texte_a"], x["texte_b"]) in nouvelles:
+            continue
         z = ref.get((x["texte_a"], x["texte_b"]))
         if z is None:                    # l'essai ne garde que les paires qui ont une unité dans une variante
             ecarts += y["repetition"] != SANS

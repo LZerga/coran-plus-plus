@@ -4573,3 +4573,10 @@ séparait la partie qui diffère en deux zones, ou faisait croiser deux couples 
   « variation » (M-50 ; 828 en segments, 56 en versets). Mesure à part : dans la relue seule, sur les 121, 77 passent
   encore la porte 3, 33 aucune porte, 11 sont des structures de حروف.
 - L'essai M-108 compare désormais la relue à l'ancienne porte (paires sans la marque `sans حروف`).
+- **Écarts au protocole M-109, dits ici** (constatés au premier calcul entier, arrêté à l'étape « répétition ») :
+  (1) la fiche d'une paire nouvelle lit le **texte entier**, comme toutes les autres (zones, contenu, type, forme) ;
+  seule son entrée se décide dans la vue des mots. Sans cela, le type (A2 : la clôture change) et la forme de la
+  typologie se contredisaient. (2) **Défaut prudent** : les paires « sans حروف » ne construisent pas les familles
+  (paramètre `porte.familles_huruf: false`, comme les paires de l'échelle, M-46) ; les familles restent celles
+  d'avant (735 groupes ; avec elles, 708 groupes et un plus grand groupe de 2 046 textes au lieu de 1 724). Question
+  M-109 (1). (3) Le contrôle de la répétition contre l'essai M-79 ne lit que les paires de l'ancienne porte.

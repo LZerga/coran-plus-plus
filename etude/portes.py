@@ -507,8 +507,8 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
     if params["porte"].get("huruf") in ("A", "B"):                # M-109 : les deux lectures ensemble
         from . import porte_huruf as PH
         deja = {(f.a, f.b) for f in out}
-        for k, (nom, res) in sorted(PH.entrees(E, Q, Qs or {}, params, deja).items()):
-            f = fiche(E, F, k[0], k[1], nom, False, 0, Q, params, res)
+        for k, (nom, _) in sorted(PH.entrees(E, Q, Qs or {}, params, deja).items()):
+            f = fiche(E, F, k[0], k[1], nom, False, 0, Q, params)     # la fiche lit le texte entier, comme les autres
             f.lecture = PH.LECTURE
             out.append(f)
     return out
@@ -543,6 +543,8 @@ def vue_familles(fiches: list[Fiche], params: dict) -> list[Fiche]:
     v = vue(fiches, "variation", params)
     if not params["porte"].get("familles_porte3"):                 # M-50 : la porte 3 reste un pont, montré à part
         v = [f for f in v if f.porte != "3"]
+    if not params["porte"].get("familles_huruf"):                   # M-109 : défaut prudent, en attente de l'auteur
+        v = [f for f in v if not f.lecture]
     return v if params["porte"].get("familles_echelle") else [f for f in v if f.porte not in ("bases", "racines")]
 
 
