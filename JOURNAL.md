@@ -4591,3 +4591,20 @@ Code `fb8f8e2` ; calcul entier 42 sur 42. La porte prend les deux lectures ensem
   3 en versets (2 + 1).
 - Les familles ne changent pas (défaut prudent, question M-109 (1)). L'essai M-108 compare la relue seule à l'ancienne
   porte : 5 544 paires entrent, ce qui est le compte de la porte (contrôle).
+
+### M-110 — Le segment seul ; les familles et les paires nouvelles (2026-12-20, discussion, rien appliqué)
+**Le segment seul** (M-109 bis, réflexion de l'auteur sur la structure du segment, l'« x dans une équation » de M-68 (5)).
+Décisions de l'auteur : (1) **les constantes sont les حروف** (définition de M-104) ; (3) **une page « Le segment seul »**,
+description sans comparaison. (2) **La variable X : l'auteur hésite** ; idées proposées pour l'aider (voir la
+conversation) : X parmi les termes seulement (la répétition des حروف est celle du moule) ; X d'un mot ou d'une suite ;
+X par la forme, puis une seconde lecture par la racine ; deux sortes de répétition (le moule qui revient, le terme qui
+revient) ; répétition au contact ou à distance. Proposition : la page montre les lectures côte à côte, sur les mêmes
+segments, avant tout choix.
+
+**Les familles et les 5 544 paires nouvelles (M-109 (1))** : mesure, segments (pas de hasard ; des comptes) :
+| réponse | paires qui construisent | groupes | noyaux | plus grand groupe | textes dans un groupe |
+|---|---|---|---|---|---|
+| A : non (défaut actuel) | 7 956 | 735 | 1 026 | 1 724 | 3 782 |
+| B : oui | 9 428 | 707 | 1 050 | 2 057 | 4 057 |
+| C : la lecture sans حروف seule (les nouvelles construisent ; les anciennes qui ne passent que grâce aux حروف, 1 619 dans la vue des familles, n'en construisent plus) | 7 809 | 794 | 1 056 | 1 397 | 3 771 |
+Textes dont le groupe change par rapport à A : B 2 555, C 2 727 (sur un peu plus de 4 000).
