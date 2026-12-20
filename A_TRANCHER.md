@@ -1,14 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-18 (M-104).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-20 (M-108).
 
-## À trancher (11)
+## À trancher (10)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-104 (1) | **Les حروف ancrés : la règle A (le mot commun est identique ou de même base) ou B (même racine aussi) ?** B compte 1 644 حروف de plus en segments (70 468 au lieu de 68 824, sur 213 378). Page « Essai M-104 ». | rien d'appliqué |
-| M-104 (2) | **Appliquer la règle à la description et à la porte ?** Dans la description, 45 % des paires de segments perdent au moins un حرف partagé (surtout و، مِن، لَا، فِى، مَا) ; 562 paires de segments n'ont plus aucun mot commun hors des حروف : la porte les garderait-elle ? Refaire la porte avec la règle dira lesquelles sortent et lesquelles entrent. | rien d'appliqué |
+| M-108 (1) | **Appliquer la porte relue avec la règle des حروف ?** En segments : 4 726 paires sortiraient (surtout de la porte 1 : elles atteignaient 4 mots comptés grâce à des suites de حروف comme و لَا, و مَا ; certaines sont des formules, يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا …) et 4 561 entreraient (surtout par l'échelle : mots pleins proches, que les حروف séparaient). Toutes sont listées dans la page « Essai M-108 ». | la porte n'est pas changée |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
 | M-98 (2) | **La porte prend-elle aussi ce nouvel alignement ?** Elle choisit les paires en comptant les zones ; avec le nouvel alignement, 1 290 paires de segments d'aujourd'hui auraient plus de zones et 251 moins. Les paires changeraient un peu. | non : la porte garde l'ancien, le matériau ne change pas |
@@ -30,6 +29,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-18 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-108 (2026-12-20) : la règle B des حروف.** Dans le registre, un حرف qui ne se répète pas avec un mot commun est en gris pointillé (vue des حروف). Nouvelles pages : « Structures de حروف », « La vue des حروف », « Essai M-108 » (la porte relue, non appliquée).
 - **M-104 mesuré (2026-12-18) : les حروف ancrés.** 30 % des mots des paires sont des حروف ; un tiers d'entre eux se répète avec un mot commun et compte ; le reste (و، مِن، لَا، فِى، مَا…) irait à la vue des حروف. Page « Essai M-104 ».
 - **M-105 fait (2026-12-18).** Les natures de la typologie des paires sont celles de la typologie des mots (six relations de base ; les natures de place restent). Vos choix sur les حروف notés (M-104) ; la mesure suit. Le travail est poussé sur GitHub (branches `mutashabihat` et `v2-reconstruction`).
 - **M-102 et M-103 faits (2026-12-18).** Vos notions : la صيغة est le mot écrit, la racine l'ensemble de ses صيغ, la base (الجذع) une catégorie d'analyse ; « même racine, autre base » partout ; la page des racines en racines, bases et صيغ (13 797 صيغ, 7 685 bases). La typologie des mots en trois niveaux (le mot seul ; deux mots face à face, case par case ; le mot sans vis-à-vis), page « Typologie des mots ». Calcul entier : 42 contrôles justes sur 42 ; 229 tests justes.

@@ -4505,3 +4505,25 @@ les حروف collés devant la base (case avant de M-99) à part. Catalogue : le
 fréquence, avec exemples. Page « La vue des حروف ».
 Contrôles : la revue à 42 sur 42 ; chaque حرف d'une paire a une sorte ; les paires du matériau sont celles de la porte
 relue.
+
+#### Fait M-108 (2026-12-20)
+Code `01010fe` ; calcul entier 42 sur 42 ; tests 241 verts. Module commun `etude/huruf.py` (qui est un حرف, l'ancre,
+la vue des mots).
+- **(5) La description** (paramètre `description.huruf: B`) : un حرف non ancré n'est plus en couleur ; il est en gris
+  pointillé (le repère de M-107 ; au survol : « vue des حروف »). Segments : 142 910 حروف en gris sur 213 378 ; versets
+  495 215. La porte et le matériau ne changent pas.
+- **(3) L'entrée « Structures de حروف »** (étage des paires) : les 562 paires de segments (114 en versets) qui n'ont en
+  commun que des حروف, rangées par moule, toutes.
+- **(6) « La vue des حروف »** (étage des paires) ; table `vue_huruf_<d>.csv`, un حرف par ligne avec sa sorte et son pont.
+  Segments : en plus 90 673 ; commun (ancré) 70 468 ; partagé sans ancre 45 868 ; aligné à une autre forme 4 430 ;
+  remplacé 1 939. Ponts : 83 002 touchent un mot commun, 130 376 un mot qui diffère. Remplacements les plus fréquents :
+  `لَا / فَلَا` (221 dans les deux sens), `و / إِنّ` (205), `إِنّ / يَٰأَيُّهَا` (60).
+- **(4) Essai de la porte relue** (rien d'appliqué ; page « Essai M-108 ») :
+  segments, sur 29 443 paires : 24 155 restent, **4 726 sortent**, 562 vont aux structures de حروف, **4 561 entrent** ;
+  versets, sur 40 063 : 30 659 restent, 9 290 sortent, 114 structures, 1 589 entrent.
+  Les sorties viennent surtout de la porte 1 (2 891) : des paires qui atteignaient 4 mots comptés grâce à des suites de
+  حروف (`و لَا`, `و مَا`) ; parmi elles, des formules comme `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا … و لَا …`. Les entrées sont
+  surtout par l'échelle (bases 2 422, racines 1 014) : des paires dont les mots pleins se ressemblent, que les حروف
+  séparaient (`قُل أَطِيعُوا ٱللَّه و ٱلرَّسُول / و أَطِيعُوا ٱللَّه و رَسُوله …`).
+  Limite : une paire à 2 mots comptés qui gagnerait deux حروف ancrés à des mots de même racine n'est pas cherchée.
+- **À trancher** : M-108 (1) appliquer la porte relue (le matériau perd 4 726 paires de segments et en gagne 4 561) ?
