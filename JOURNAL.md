@@ -4544,3 +4544,13 @@ la vue des mots).
   description) ; (b) la porte prend les deux lectures ensemble : rien ne sort, 5 082 paires de segments entrent
   (proposition de Claude : M-16, la porte dit quelles paires on examine, elle ne conclut rien) ; (c) la porte relue
   seule.
+
+#### M-108 : seconde correction de l'essai de la porte (2026-12-20, question de l'auteur « une paire qui ne passe pas la porte 1 peut-elle passer la porte 2 ? »)
+Oui : la porte est l'union de ses portes (1, 2, 3, bases, racines, courte) ; une paire sort seulement si elle n'en passe
+aucune. Mais l'essai lisait encore mal la porte 2 : un `و لَا` partagé sans ancre restait un couple du comparateur ; il
+séparait la partie qui diffère en deux zones, ou faisait croiser deux couples (opération O3, refusée par la porte 2). Un
+حرف non ancré n'étant ni commun ni une différence, le comparateur est maintenant relu sans ces couples
+(`huruf.sans_huruf_libres`, test ajouté). Chiffres refaits : segments 24 280 restent, **4 601 sortent**, 562 structures,
+**6 954 entrent** (dont 3 108 par la porte 2) ; versets 30 823, 9 126, 114, 3 994. Paires de la formule
+`يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` qui sortent : **17** en segments (60 avant) ; elles partagent la formule et un mot isolé
+(`ٱللَّه`), donc deux zones, et 3 mots comptés.
