@@ -4732,3 +4732,21 @@ après ».
   matériau ; le matériau a changé depuis, M-109, M-113) ; paires montrées + paires « formule seule » = toutes les paires
   de la description ; les paires jugées restent des paires ; 2:282 : le segment `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا إِذَا
   تَدَايَنتُم بِدَيْن …` garde seulement ses paires qui partagent autre chose que l'appel.
+
+#### Fait M-114 et M-115 (2026-12-21)
+- **M-114** (code `7e39204`) : « Le segment seul » est une entrée à part (n° 2 de l'accueil) ; la page ne montre que la
+  formule (a + c) ; chiffres inchangés (souple : X 1 013, racine 1 666 dont 1 332 sans X ; 2 345 segments avec quelque
+  chose qui revient). Le renvoi du registre vers le moule est isolé (`<bdi>`) : il se lisait mêlé au français.
+- **M-115** (code `878039c`) ; calcul entier ; revue 44 contrôles sur 44 (le contrôle « chaque paire sous ses deux
+  textes » compte à part les paires « formule seule » ; nouveau contrôle : leurs deux textes renvoient à la formule) ;
+  tests verts (`tests_m115`).
+  - Paires « formule seule » : **5 561** en segments (959 formules, 2 647 textes ; M-112 en comptait 5 572 sur l'ancien
+    matériau), **1 848** en versets (545 formules).
+  - Registre, segments : 256 textes n'ont plus que des paires « formule seule » et deviennent gris (avec le renvoi) ; en
+    moyenne 10,6 → 9,2 paires par texte en paire. Les textes les plus chargés changent peu (176 → 167) : leurs paires
+    partagent plus qu'une formule. Versets : 122 textes gris ; 19,3 → 19,0.
+  - 2:282, l'appel `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا إِذَا تَدَايَنتُم …` : 88 paires → 19 montrées ; 62 renvoyées à
+    `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا`, 7 à `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا إِذَا`. Les 19 partagent aussi un mot de même
+    racine (`فَٱكْتُبُوه` / `كُتِب`, `ٱلْكِتَٰب`) ou un mot de plus (`إِذَا`).
+  - Page « Les formules du registre » (souple, versets), dans l'entrée « Les paires ».
+- Reste : M-115 (1), l'avis de l'auteur sur l'essai.

@@ -1,13 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-20 (M-108).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-21 (M-115).
 
 ## À trancher (10)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-111 (1) | **Le segment seul : quelle lecture de X garder ?** La page « Le segment seul » montre les deux : (a) ce qui revient tel quel (1 013 segments) ; (a + c) aussi la racine qui revient sous une autre forme (1 666 segments, dont 1 332 que (a) ne voit pas). Et le moule répété (و لَا … و لَا) reste-t-il une propriété du moule ? | les deux lectures sont montrées |
+| M-115 (1) | **L'essai (b) des formules : vous convient-il ?** Les paires dont tout le commun est une formule (5 561 en segments, sur 959 formules) ne sont plus montrées une à une : chaque texte renvoie à sa formule (« formule seule : `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` (62) ») ; la page « Les formules du registre » donne chaque formule avec tous ses textes. Exemple 2:282 : l'appel `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا إِذَا تَدَايَنتُم …` passe de 88 paires à 19 (celles qui partagent aussi un mot de même racine, comme `فَٱكْتُبُوه` / `كُتِب`). Garder ; revenir en arrière ; ou passer à (c) (garder en paires les formules que vous choisissez). | appliqué, à l'essai (paramètre `formules_a_part`) |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
 | M-98 (2) | **La porte prend-elle aussi ce nouvel alignement ?** Elle choisit les paires en comptant les zones ; avec le nouvel alignement, 1 290 paires de segments d'aujourd'hui auraient plus de zones et 251 moins. Les paires changeraient un peu. | non : la porte garde l'ancien, le matériau ne change pas |
