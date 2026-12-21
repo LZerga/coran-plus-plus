@@ -4673,3 +4673,17 @@ n'est retiré du matériau ; (c) (b), avec une liste des formules pour garder en
   pleinement M-107 (3) : ces paires quittent les paires du registre et de la description et ne vivent plus que dans
   l'entrée « Structures de حروف » (rangées par moule, avec la possibilité de garder une exception) ; chaque texte garde
   un renvoi vers son moule.
+
+### M-113 — Les structures de حروف quittent les paires (2026-12-21, décision de l'auteur « oui, qu'elles en sortent » ; protocole fixé avant le calcul)
+- **La règle** : une paire de la porte qui n'a **aucun mot plein commun** (tout ce qui est aligné est fait de حروف) n'est
+  pas une paire de mots ; elle quitte les paires (registre, description, typologie, familles, couverture) et devient une
+  **structure de حروف** (M-107). Marque calculée à la porte, avec la relue (M-111) ; paramètre `porte.structures_a_part:
+  true`.
+- **Table** `structures_<d>.csv` (texte A et B, références, porte d'entrée, couleurs (règle B), moule : la suite des
+  حروف partagés) ; l'entrée « Structures de حروف » la lit (rangée par moule, ancre par moule) ; la vue des حروف, les
+  listes M-106 et l'essai M-108 lisent les paires et les structures ensemble.
+- **Le registre** : un texte qui a des structures porte un renvoi : « moule de حروف partagé avec N textes », lien vers son
+  moule dans l'entrée.
+- **Contrôles** : les paires jugées par l'auteur restent toutes retrouvables (dans les paires ou dans les structures) ;
+  paires + structures = la porte d'avant.
+- Attendu : 562 structures en segments, 114 en versets.
