@@ -37,6 +37,7 @@ ETAGES = [
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
+         ("formules_registre_souple.html", "Les formules du registre", "les paires dont tout le commun est une formule, montrées par leur formule avec tous ses textes (M-115, à l'essai)", True),
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
          ("structures_huruf.html", "Structures de حروف", "les textes qui n'ont en commun que des حروف : plus des paires (M-113), rangés par moule (و مَا … إِلَّا …) ; le registre y renvoie", True),
          ("vue_huruf.html", "La vue des حروف", "chaque حرف des paires, sa sorte et son pont vers la vue des mots ; remplacements, ajouts, lettres collées (M-108)", True),
@@ -211,6 +212,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
                     f"trouvées par la porte",
         "segment": _segment(),
         "paires": (f"{_n(ds.get('paires'))} paires, toutes décrites, dont {_n(ds.get('paires_a3'))} « à vérifier (A3) »"
+                   + (f" ; {_n(ds.get('paires_formule'))} montrées par leur formule" if ds.get("paires_formule") else "")
                    if ds else f"{_n(p.get('fiches'))} paires"),
         "racines": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ, {_n(en.get('bases'))} bases ; {_n(en.get('racines_en_substitution'))} "
                     f"racines substituées dans les paires" if en else "page du second moteur (M-52)"),

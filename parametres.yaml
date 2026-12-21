@@ -6,6 +6,7 @@ description:                  # la description des paires (M-95, M-96)
   ordre_inverse: voisins      # M-96 (2) : deux voisins qui échangent leur place ; « places_uniques » : la règle de M-95
   huruf: B                    # M-108 : un حرف ne compte (couleur) que s'il se répète avec un mot commun (identique, même base
                               # ou même racine) ; les autres vont à la vue des حروف (gris) ; « aucun » : l'ancienne lecture
+  formules_a_part: true       # M-115 : le registre montre une paire « formule seule » par sa formule, pas une à une
   alignement: proche          # M-98 : chaque mot seul prend le couple le mieux placé (près de la partie commune) ;
                               # « ordre_a » : l'ancienne lecture de A de gauche à droite (la porte la garde)
 

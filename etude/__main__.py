@@ -125,12 +125,13 @@ def main() -> None:
         PG.ecrire(d, r, e2[d], SORTIES)                                          # M-76 : familles_*.html
         PO.table_fiches(r, por[d]).to_csv(tables / f"fiches_{d}.csv", index=False, encoding="utf-8-sig")
         PO.table_tachabuh(r, por[d]).to_csv(tables / f"tachabuh_{d}.csv", index=False, encoding="utf-8-sig")   # M-46
-        lignes_d = DS.lignes(r, por[d].fiches, params)                          # M-95 : la description des paires
+        lignes_d = DS.lignes(r, por[d].fiches, params, {f.texte for f in fo[d]})   # M-95 ; M-115 : colonne `formule`
         DS.ecrire_table(lignes_d, tables / f"description_{d}.csv")
         desc[d] = DS.resume(lignes_d)
         struct_d = DS.structures(r, por[d].structures, params)                  # M-113 : les structures de حروف
         DS.ecrire_structures(struct_d, tables / f"structures_{d}.csv")
-        PRE.ecrire(units, r, lignes_d, SORTIES, struct_d)                        # M-95 : le registre, par sourate
+        PRE.ecrire(units, r, lignes_d, SORTIES, struct_d,                        # M-95 : le registre, par sourate
+                   bool(params["description"].get("formules_a_part")))         # M-115
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], params), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":

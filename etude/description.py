@@ -19,7 +19,7 @@ from . import portes as PO
 from .chemins import ETUDE_DIR, SORTIES
 
 MARQUE_A3 = "à vérifier (A3)"
-COLONNES = ["id", "porte", "texte_a", "refs_a", "texte_b", "refs_b", "couleurs", "marque"]
+COLONNES = ["id", "porte", "texte_a", "refs_a", "texte_b", "refs_b", "couleurs", "marque", "formule"]
 
 
 def ordre_inverse(params: dict) -> str:
@@ -45,6 +45,23 @@ def ligne(n: int, prefixe: str, r, f, params: dict) -> dict:
     return {"id": f"{prefixe}{n:05d}", "porte": f.porte, "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs),
             "texte_b": " ".join(tb.forms), "refs_b": " ".join(tb.refs), "couleurs": CL.ecrire(ca, cb),
             "marque": MARQUE_A3 if PO.nom_vue(f, params) == "a_verifier" else "", "a": f.a, "b": f.b}
+
+
+def formule_seule(A, B, formules: set[str], params: dict) -> str:
+    """M-115 : la formule, si tout ce que la paire partage est cette formule, sinon "". Tout l'aligné est identique, d'un
+    seul tenant dans les deux textes, c'est une formule de `formules_<d>.csv` (M-48), et il fait moins de la moitié du plus
+    long des deux textes (définition de la mesure M-112, sur l'alignement de la description)."""
+    m = P.compare(A, B, choix=alignement(params)).matches
+    if not m or any(c != 0 for _, c in m.values()):
+        return ""
+    ia = sorted(m)
+    jb = [m[i][0] for i in ia]
+    if ia != list(range(ia[0], ia[-1] + 1)) or jb != list(range(jb[0], jb[-1] + 1)):
+        return ""
+    if 2 * len(ia) >= max(len(A), len(B)):
+        return ""
+    bloc = " ".join(A[i].form for i in ia)
+    return bloc if bloc in formules else ""
 
 
 def moule(A, B, params: dict) -> str:
@@ -83,10 +100,16 @@ def lire_paires(d: str, avec_structures: bool = True) -> list[dict]:
     return out
 
 
-def lignes(r, fiches, params: dict) -> list[dict]:
-    """Une ligne par paire de la porte, dans l'ordre de la porte (les numéros de `fiches_<d>.csv`)."""
+def lignes(r, fiches, params: dict, formules: set[str] | None = None) -> list[dict]:
+    """Une ligne par paire de la porte, dans l'ordre de la porte (les numéros de `fiches_<d>.csv`). `formules` (M-115) :
+    les formules de M-48 ; la colonne `formule` dit si la paire ne partage qu'une formule."""
     prefixe = "S" if r.decoupage == "souple" else "V"
-    return [ligne(n, prefixe, r, f, params) for n, f in enumerate(fiches, 1)]
+    out = []
+    for n, f in enumerate(fiches, 1):
+        x = ligne(n, prefixe, r, f, params)
+        x["formule"] = formule_seule(r.textes[f.a].seg.els, r.textes[f.b].seg.els, formules, params) if formules else ""
+        out.append(x)
+    return out
 
 
 def fiches_de_la_table(r, rows: list[dict]) -> list[SimpleNamespace]:
@@ -114,6 +137,7 @@ def resume(rows: list[dict]) -> dict:
         ca, cb = CL.lire(x["couleurs"])
         c["paires"] += 1
         c["paires_a3"] += bool(x["marque"])
+        c["paires_formule"] += bool(x.get("formule"))
         marques_paire = set()
         for cote, toks, mots in (("a", ca, x["texte_a"].split()), ("b", cb, x["texte_b"].split())):
             for t, w in zip(toks, mots):

@@ -28,6 +28,7 @@ CSS_REG = """<style>
 .m{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--ink2);line-height:1.35;unicode-bidi:isolate}
 .m .rf{font-variant-numeric:tabular-nums;color:var(--ink2)}
 .m .np{color:var(--s1);white-space:nowrap}.m .np::before{content:'▸ '}.e[open]>summary .np::before{content:'▾ '}
+.m .fs{display:block;font-size:11px;color:var(--s4);line-height:1.6}.m .fs a{color:var(--s4);display:inline-block}.m .fs .ar-i{font-size:14px}
 .m .mo{display:block;font-size:11px;color:var(--s2);line-height:1.6}.m .mo a{color:var(--s2);display:inline-block}.m .mo .ar-i{font-size:14px}
 .m .ail{color:var(--grey)}.m .a3{color:var(--s2)}
 .e .ar,.e0 .ar,.er .ar{font-size:22px;line-height:1.8;unicode-bidi:isolate}
@@ -110,8 +111,10 @@ def fichier(d: str, s: int) -> str:
     return f"registre_{d}_{s:03d}.html"
 
 
-def construire(occ: list[tuple[int, str]], r, rows: list[dict], structures: list[dict] | None = None) -> dict:
-    """La première place de chaque texte, les paires de chaque texte (les deux sens), les occurrences par sourate."""
+def construire(occ: list[tuple[int, str]], r, rows: list[dict], structures: list[dict] | None = None,
+               formules_a_part: bool = False) -> dict:
+    """La première place de chaque texte, les paires de chaque texte (les deux sens), les occurrences par sourate.
+    `formules_a_part` (M-115) : une paire « formule seule » n'est pas montrée ; ses textes renvoient à la formule."""
     premiere: dict[int, tuple[int, int]] = {}
     par_sourate: dict[int, list[tuple[int, str]]] = collections.defaultdict(list)
     for n, (k, ref) in enumerate(occ):
@@ -119,7 +122,17 @@ def construire(occ: list[tuple[int, str]], r, rows: list[dict], structures: list
         premiere.setdefault(k, (s, n))
         par_sourate[s].append((k, ref))
     paires: dict[int, list] = collections.defaultdict(list)
+    formules: dict[int, collections.Counter] = collections.defaultdict(collections.Counter)   # M-115
+    textes_formule: dict[str, set] = collections.defaultdict(set)
+    paires_formule: collections.Counter = collections.Counter()
     for x in rows:
+        if formules_a_part and x.get("formule"):
+            F = x["formule"]
+            formules[x["a"]][F] += 1
+            formules[x["b"]][F] += 1
+            textes_formule[F].update((x["a"], x["b"]))
+            paires_formule[F] += 1
+            continue
         ca, cb = (z.strip() for z in x["couleurs"].split("|", 1))
         paires[x["a"]].append([x["b"], ca, cb, x["porte"], x["marque"], x["id"]])
         paires[x["b"]].append([x["a"], cb, ca, x["porte"], x["marque"], x["id"]])
@@ -129,7 +142,22 @@ def construire(occ: list[tuple[int, str]], r, rows: list[dict], structures: list
     for x in structures or []:
         moules[x["a"]][x["moule"]] += 1
         moules[x["b"]][x["moule"]] += 1
-    return {"premiere": premiere, "par_sourate": par_sourate, "paires": paires, "moules": moules}
+    return {"premiere": premiere, "par_sourate": par_sourate, "paires": paires, "moules": moules,
+            "formules": formules, "textes_formule": textes_formule, "paires_formule": paires_formule}
+
+
+def ancre_formule(F: str) -> str:
+    return "f-" + F.replace(" ", "_")
+
+
+def renvoi_formules(d: str, fo: collections.Counter) -> str:
+    """M-115 : les paires « formule seule » d'un texte : un renvoi vers chaque formule, dans « Les formules du registre »."""
+    if not fo:
+        return ""
+    liens = " · ".join(f"<a href='formules_registre_{d}.html#{E(ancre_formule(F))}' title='ce texte ne partage que cette "
+                       f"formule avec {n} texte{'s' if n > 1 else ''}'><bdi class='ar-i' dir='rtl'>{E(F)}</bdi> ({nb(n)})</a>"
+                       for F, n in fo.most_common())
+    return f"<span class='fs'>formule seule : {liens}</span>"
 
 
 def renvoi_moules(d: str, mo: collections.Counter) -> str:
@@ -154,6 +182,7 @@ def meta(ref: str, refs: list[str]) -> str:
 def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str, dict]:
     T, premiere, paires = r.textes, reg["premiere"], reg["paires"]
     moules = reg.get("moules", {})
+    fos = reg.get("formules", {})
     lignes, vus, versets, donnees_t, donnees_p = [], set(), set(), {}, {}
     c = collections.Counter()
 
@@ -182,11 +211,11 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
                 a3 = "<span class='a3'>à vérifier (A3)</span>" if any(p[4] for p in ps) else ""
                 lignes.append(f"{ancre}<details class='e' id='t{k}'><summary>{meta(ref, T[k].refs)}"
                               f"<span class='np'>{nb(len(ps))} paire{'s' if len(ps) > 1 else ''}</span>{a3}"
-                              f"{renvoi_moules(d, moules.get(k))}</span>"
+                              f"{renvoi_moules(d, moules.get(k))}{renvoi_formules(d, fos.get(k))}</span>"
                               f"<span class='ar'>{texte}</span></summary>"
                               f"<div class='prs' data-k='{k}'></div></details>")
             else:
-                lignes.append(f"{ancre}<div class='e0' id='t{k}'>{meta(ref, T[k].refs)}{renvoi_moules(d, moules.get(k))}</span>"
+                lignes.append(f"{ancre}<div class='e0' id='t{k}'>{meta(ref, T[k].refs)}{renvoi_moules(d, moules.get(k))}{renvoi_formules(d, fos.get(k))}</span>"
                               f"<span class='ar'>{texte}</span></div>")
         else:
             c["renvois"] += 1
@@ -231,7 +260,8 @@ def page_entree(d: str, r, rows: list[dict], comptes: dict[int, dict], reg: dict
         f"<td class='n'>{nb(x.get('textes', 0))}</td><td class='n'>{nb(x.get('textes_avec_paires', 0))}</td>"
         f"<td class='n'>{nb(x.get('paires', 0))}</td><td class='n'>{nb(x.get('a3', 0)) if x.get('a3') else ''}</td></tr>"
         for s, x in sorted(comptes.items()))
-    a3 = [x for x in rows if x["marque"]]
+    pf = reg.get("paires_formule") or {}
+    a3 = [x for x in rows if x["marque"] and not (pf and x.get("formule"))]
     liste = "".join(
         f"<div class='pr a3'><div class='ar'>{CL.html(x['texte_a'].split(), CL.lire(x['couleurs'])[0])}</div>"
         f"<div class='ar'>{CL.html(x['texte_b'].split(), CL.lire(x['couleurs'])[1])}</div>"
@@ -240,7 +270,7 @@ def page_entree(d: str, r, rows: list[dict], comptes: dict[int, dict], reg: dict
     mot = "segment" if d == "souple" else "verset"
     corps = f"""{CSS_REG}
 <h1>Les paires <span class='small'>({NOMS_D[d]})</span></h1>
-<p>Toutes les paires de la porte ({nb(len(rows))}), décrites une à une, sans classe ni seuil. Elles sont rangées par
+<p>Toutes les paires de la porte ({nb(len(rows))}), décrites une à une, sans classe ni seuil.{_phrase_formules(d, pf)} Elles sont rangées par
 sourate, dans l'ordre du texte : chaque {mot} du Coran est à sa place ; un texte est décrit à sa première place, avec
 toutes ses paires, et chaque paire se lit sous ses deux textes. Les couleurs disent ce que le comparateur aligne.</p>
 {CL.LEGENDE}
@@ -263,11 +293,76 @@ décalé (M-94). Elles sont décrites comme les autres, à leur place ; elles ne
     return page(f"Les paires · registre ({NOMS_D[d]})", corps)
 
 
-def ecrire(units, r, rows: list[dict], sorties, structures: list[dict] | None = None) -> dict:
+def _phrase_formules(d: str, pf) -> str:
+    if not pf:
+        return ""
+    return (f" Sauf {nb(sum(pf.values()))} paires qui ne partagent qu'une formule (M-115, à l'essai) : elles ne sont pas "
+            f"montrées une à une ; chacun de leurs textes renvoie à sa formule, et <a href='formules_registre_{d}.html'>Les "
+            f"formules du registre</a> donnent, pour chacune des {nb(len(pf))} formules, tous ses textes.")
+
+
+def page_formules(d: str, r, reg: dict) -> str:
+    """M-115 : chaque formule « seule », ses textes (références, texte, lien vers sa place dans le registre)."""
+    T, premiere = r.textes, reg["premiere"]
+    tf, pf = reg["textes_formule"], reg["paires_formule"]
+    ordre = sorted(tf, key=lambda F: (-len(tf[F]), F))
+
+    def texte(k: int, F: str) -> str:
+        w, f = T[k].forms, F.split()
+        n = len(f)
+        i = next((i for i in range(len(w) - n + 1) if w[i:i + n] == f), None)
+        if i is None:
+            return E(" ".join(w))
+        return (E(" ".join(w[:i])) + f" <b class='ff'>{E(' '.join(w[i:i + n]))}</b> " + E(" ".join(w[i + n:]))).strip()
+
+    def ligne(k: int, F: str) -> str:
+        s0 = premiere.get(k, (0, 0))[0]
+        refs = " ".join(T[k].refs[:6]) + (" …" if len(T[k].refs) > 6 else "")
+        return (f"<div class='ft'><a class='rf' href='{fichier(d, s0)}#t{k}' title='à sa place dans le registre'>{E(refs)}</a>"
+                f"<span class='ar'>{texte(k, F)}</span></div>")
+    mx = max((len(tf[F]) for F in ordre[:15]), default=1)
+    g = ("<div class='hb'><div class='small'>Les 15 formules qui réunissent le plus de textes (nombre de textes ; "
+         "en clair : nombre de paires)</div>"
+         + "".join(f"<a class='hr' href='#{E(ancre_formule(F))}'><bdi class='ar-i' dir='rtl'>{E(F)}</bdi>"
+                   f"<span class='hz'><span class='hv' style='width:{100 * len(tf[F]) / mx:.1f}%'></span></span>"
+                   f"<span class='n'>{nb(len(tf[F]))} <span class='small'>({nb(pf[F])})</span></span></a>"
+                   for F in ordre[:15]) + "</div>")
+    det = "".join(
+        f"<details class='fiche' id='{E(ancre_formule(F))}'><summary><span class='ar-i' dir='rtl'>{E(F)}</span> "
+        f"<span class='small'>— {nb(len(tf[F]))} textes, {nb(pf[F])} paires</span></summary>"
+        + "".join(ligne(k, F) for k in sorted(tf[F], key=lambda k: premiere.get(k, (999, 10 ** 9))[1])) + "</details>"
+        for F in ordre)
+    mot = "segments" if d == "souple" else "versets"
+    corps = f"""{CSS_REG}
+<style>.ft{{display:grid;grid-template-columns:9em 1fr;column-gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:4px 0}}
+.ft .ar{{font-size:21px;line-height:1.8;color:var(--ink2)}}.ft .ff{{color:var(--ink);font-weight:600}}.ft .rf{{font-size:12px}}
+.fiche{{margin:6px 0}}.hb{{margin:12px 0 18px;max-width:900px}}
+.hr{{display:grid;grid-template-columns:minmax(14em,auto) 1fr 7em;gap:10px;align-items:center;color:var(--ink);text-decoration:none;padding:1px 0}}
+.hr .ar-i{{font-size:17px;text-align:right}}.hz{{background:var(--soft);border-radius:3px;height:12px}}
+.hv{{display:block;height:12px;border-radius:3px;background:var(--s4)}}.hr .n{{font-variant-numeric:tabular-nums}}</style>
+<h1>Les formules du registre <span class='small'>({NOMS_D[d]})</span></h1>
+<p>À l'essai (M-115, votre choix (b) de M-112) : les paires dont <b>tout le commun est une formule</b> (tout ce qui est
+aligné est identique, d'un seul tenant, c'est une formule de M-48, et c'est moins de la moitié du plus long texte). Elles
+restent des paires du matériau ; le registre ne les montre plus une à une. Ici, chaque formule avec tous ses textes : la
+formule <b>en noir</b>, le reste du texte en gris ; la référence mène à la place du texte dans le registre.</p>
+<p>{nb(sum(pf.values()))} paires, {nb(len(tf))} formules, {nb(len(set().union(*tf.values())) if tf else 0)} textes ({mot}).</p>
+{g}
+<div class='outils'><button onclick="document.querySelectorAll('details').forEach(x=>x.open=true)">tout ouvrir</button>
+<button onclick="document.querySelectorAll('details').forEach(x=>x.open=false)">tout fermer</button></div>
+{det}
+<p class='small'>Table : <code>tables/description_{d}.csv</code>, colonne <code>formule</code>.</p>
+<script>(function(){{var h=decodeURIComponent(location.hash.slice(1)),e=h&&document.getElementById(h);if(e){{e.open=true;e.scrollIntoView()}}}})();</script>"""
+    return page(f"Les formules du registre ({NOMS_D[d]})", corps)
+
+
+def ecrire(units, r, rows: list[dict], sorties, structures: list[dict] | None = None, formules_a_part: bool = False) -> dict:
     """Les pages du registre d'un découpage ; retourne les comptes par sourate. `structures` (M-113) : les structures de
-    حروف, montrées par un renvoi vers leur moule."""
+    حروف, montrées par un renvoi vers leur moule. `formules_a_part` (M-115) : les paires « formule seule », montrées par un
+    renvoi vers leur formule (page `formules_registre_<d>.html`)."""
     d = r.decoupage
-    reg = construire(occurrences(units, r), r, rows, structures)
+    reg = construire(occurrences(units, r), r, rows, structures, formules_a_part)
+    if formules_a_part:
+        (sorties / f"formules_registre_{d}.html").write_text(page_formules(d, r, reg), encoding="utf-8")
     sourates = sorted(reg["par_sourate"])
     comptes = {}
     for s in sourates:
