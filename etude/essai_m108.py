@@ -42,8 +42,10 @@ def mesurer(d: str, r, params: dict) -> dict:
     L.textes = r.textes
     idx = {" ".join(t.forms): k for k, t in enumerate(r.textes)}
     mat, avant = set(), {}
-    with open(SORTIES / "tables" / f"fiches_{d}.csv", encoding="utf-8-sig", newline="") as f:
-        for x in csv.DictReader(f):
+    struct = SORTIES / "tables" / f"structures_{d}.csv"            # M-113 : les structures font partie de l'ancienne porte
+    with open(SORTIES / "tables" / f"fiches_{d}.csv", encoding="utf-8-sig", newline="") as f, \
+            open(struct if struct.exists() else SORTIES / "tables" / f"fiches_{d}.csv", encoding="utf-8-sig", newline="") as g:
+        for x in list(csv.DictReader(f)) + (list(csv.DictReader(g)) if struct.exists() else []):
             if x.get("lecture"):                       # M-109 : la relue est comparée à l'ancienne porte
                 continue
             i, j = sorted((idx[x["texte_a"]], idx[x["texte_b"]]))

@@ -155,11 +155,13 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
     # 9. les jugements : les paires jugées sont-elles encore des paires ?
     if d == "souple":
         perdues = []
+        sst = {_cle(x["texte_a"], x["texte_b"]) for x in _lire(f"structures_{d}.csv")} \
+            if (TABLES / f"structures_{d}.csv").exists() else set()             # M-113 : une paire jugée peut être une structure
         for nom in sorted(p.name for p in TABLES.glob("validation*_cle.csv")):
             for c in _lire(nom):
-                if _cle(c["texte_a"], c["texte_b"]) not in sd:
+                if _cle(c["texte_a"], c["texte_b"]) not in sd | sst:
                     perdues.append(f"{nom} n° {c['num']} : {c.get('refs_a', '')} / {c.get('refs_b', '')}")
-        out.append(controle("paires jugées toujours présentes", "chaque paire d'une validation est une paire d'aujourd'hui",
+        out.append(controle("paires jugées toujours présentes", "chaque paire d'une validation est une paire d'aujourd'hui (ou une structure de حروف, M-113)",
                             not perdues, f"{len(perdues)} paire(s) jugée(s) absente(s) des paires actuelles", perdues))
     return out
 

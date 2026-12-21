@@ -67,6 +67,7 @@ class Fiche:
     pos_b: list[int] = field(default_factory=list)
     composition: dict = field(default_factory=dict)   # M-46 : mots alignés identiques, de même base, de même racine
     tachabuh: list[str] = field(default_factory=list)  # M-46 : « a → b (base | racine) », mots alignés non identiques
+    structure: bool = False         # M-113 : aucun mot plein commun : une structure de حروف, pas une paire de mots
     relue: bool = True              # M-111 : la paire passe aussi la porte relue sans les حروف non ancrés
     lecture: str = ""               # M-109 : « sans حروف » si seule la porte relue sans les حروف non ancrés la fait entrer
 
@@ -76,6 +77,7 @@ class Portes:
     surveilles: set[str]
     fiches: list[Fiche] = field(default_factory=list)
     surveilles_ecritures: dict = field(default_factory=dict)   # M-46 : mots surveillés sur les bases, les racines
+    structures: list = field(default_factory=list)            # M-113 : les structures de حروف, hors des paires
 
 
 def ecriture(e, nom: str) -> str:
@@ -512,6 +514,7 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
         for f in out:                                              # M-111 : l'ancienne paire passe-t-elle la relue ?
             ps, plein = L.relue(f.a, f.b)
             f.relue = bool(ps) and plein
+            f.structure = not plein
         for k, (nom, _) in sorted(PH.entrees(E, Q, Qs or {}, params, deja, L).items()):
             f = fiche(E, F, k[0], k[1], nom, False, 0, Q, params)     # la fiche lit le texte entier, comme les autres
             f.lecture = PH.LECTURE
@@ -527,6 +530,8 @@ def ouvrir(r: Recensement, params: dict, sourates: set[int] | None = None) -> Po
         ta, tb = r.textes[f.a], r.textes[f.b]
         f.poids = len(ta.suras) * len(tb.suras)
         f.meme_sourate = bool(set(ta.suras) & set(tb.suras))
+    if params["porte"].get("structures_a_part"):                   # M-113 : les structures de حروف quittent les paires
+        return Portes(Q, [f for f in fiches if not f.structure], Qs, [f for f in fiches if f.structure])
     return Portes(Q, fiches, Qs)
 
 

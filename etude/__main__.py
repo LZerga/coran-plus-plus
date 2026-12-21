@@ -128,7 +128,9 @@ def main() -> None:
         lignes_d = DS.lignes(r, por[d].fiches, params)                          # M-95 : la description des paires
         DS.ecrire_table(lignes_d, tables / f"description_{d}.csv")
         desc[d] = DS.resume(lignes_d)
-        PRE.ecrire(units, r, lignes_d, SORTIES)                                  # M-95 : le registre, par sourate
+        struct_d = DS.structures(r, por[d].structures, params)                  # M-113 : les structures de حروف
+        DS.ecrire_structures(struct_d, tables / f"structures_{d}.csv")
+        PRE.ecrire(units, r, lignes_d, SORTIES, struct_d)                        # M-95 : le registre, par sourate
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], params), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":

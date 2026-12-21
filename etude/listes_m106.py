@@ -18,6 +18,7 @@ import time
 from . import composition as CO
 from . import couleurs as CL
 from . import essai_m104 as M
+from . import description as DS
 from . import pairs as P
 from .chemins import ETUDE_DIR, SORTIES
 from .pages import E, barres, nb, page
@@ -29,8 +30,8 @@ def lire(d: str, r, pos: dict, coupe: dict, alignement: str) -> dict:
     seulement_diff, seulement_communs, avec_colles = [], [], []
     diff_par_harf = collections.Counter()
     moules = collections.Counter()
-    with open(SORTIES / "tables" / f"description_{d}.csv", encoding="utf-8-sig", newline="") as f:
-        for x in csv.DictReader(f):
+    if True:                                         # M-113 : les paires et les structures de حروف
+        for x in DS.lire_paires(d):
             A, B = idx[x["texte_a"]].seg.els, idx[x["texte_b"]].seg.els
             res = P.compare(A, B, choix=alignement)
             ha = [M.est_harf(e, pos, coupe) for e in A]

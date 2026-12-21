@@ -19,6 +19,7 @@ import time
 
 from . import composition as CO
 from . import couleurs as CL
+from . import description as DS
 from . import pairs as P
 from . import text as T
 from .chemins import ETUDE_DIR, SORTIES
@@ -81,8 +82,8 @@ def mesurer(d: str, r, pos: dict, coupe: dict, alignement: str) -> tuple[dict, d
     c = collections.Counter()
     laisses = collections.Counter()
     ex = collections.defaultdict(list)
-    with open(SORTIES / "tables" / f"description_{d}.csv", encoding="utf-8-sig", newline="") as f:
-        for x in csv.DictReader(f):
+    if True:                                         # M-113 : les paires et les structures de حروف
+        for x in DS.lire_paires(d):
             A, B = idx[x["texte_a"]].seg.els, idx[x["texte_b"]].seg.els
             res = P.compare(A, B, choix=alignement)
             ha = [est_harf(e, pos, coupe) for e in A]

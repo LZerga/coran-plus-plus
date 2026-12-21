@@ -166,3 +166,11 @@ def test_m50_porte3_et_familles(portes):
         assert p3_var
         assert ({id(f) for f in fam} >= p3_var) == oui and ({id(f) for f in part} >= p3_var) != oui
         assert all(f.porte == "3" for f in part) and part
+
+
+def test_m113_structures_hors_des_paires(portes):
+    """M-113 : une paire sans aucun mot plein commun est une structure de حروف, hors des paires."""
+    assert portes.structures and all(f.structure and not f.relue for f in portes.structures)
+    assert not any(f.structure for f in portes.fiches)
+    cles = {(f.a, f.b) for f in portes.fiches}
+    assert not cles & {(f.a, f.b) for f in portes.structures}

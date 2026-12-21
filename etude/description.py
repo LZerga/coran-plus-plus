@@ -14,6 +14,7 @@ import time
 from types import SimpleNamespace
 
 from . import couleurs as CL
+from . import pairs as P
 from . import portes as PO
 from .chemins import ETUDE_DIR, SORTIES
 
@@ -44,6 +45,42 @@ def ligne(n: int, prefixe: str, r, f, params: dict) -> dict:
     return {"id": f"{prefixe}{n:05d}", "porte": f.porte, "texte_a": " ".join(ta.forms), "refs_a": " ".join(ta.refs),
             "texte_b": " ".join(tb.forms), "refs_b": " ".join(tb.refs), "couleurs": CL.ecrire(ca, cb),
             "marque": MARQUE_A3 if PO.nom_vue(f, params) == "a_verifier" else "", "a": f.a, "b": f.b}
+
+
+def moule(A, B, params: dict) -> str:
+    """M-113 : le moule d'une structure de حروف : les mots identiques alignés, dans l'ordre du premier texte."""
+    m = P.compare(A, B, choix=alignement(params)).matches
+    return " … ".join(A[i].form for i in sorted(m) if m[i][1] == 0)
+
+
+def structures(r, fiches, params: dict) -> list[dict]:
+    """M-113 : une ligne par structure de حروف (numéros SH…, VH…), avec son moule."""
+    prefixe = "SH" if r.decoupage == "souple" else "VH"
+    out = []
+    for n, f in enumerate(fiches, 1):
+        x = ligne(n, prefixe, r, f, params)
+        x["moule"] = moule(r.textes[f.a].seg.els, r.textes[f.b].seg.els, params)
+        out.append(x)
+    return out
+
+
+def ecrire_structures(rows: list[dict], chemin) -> None:
+    with open(chemin, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLONNES + ["moule"], extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def lire_paires(d: str, avec_structures: bool = True) -> list[dict]:
+    """Les lignes de `description_<d>.csv` ; avec `avec_structures`, aussi celles de `structures_<d>.csv` (M-113)."""
+    csv.field_size_limit(10 ** 9)
+    out = []
+    for nom in (f"description_{d}.csv",) + ((f"structures_{d}.csv",) if avec_structures else ()):
+        p = SORTIES / "tables" / nom
+        if p.exists():
+            with open(p, encoding="utf-8-sig", newline="") as f:
+                out.extend(csv.DictReader(f))
+    return out
 
 
 def lignes(r, fiches, params: dict) -> list[dict]:

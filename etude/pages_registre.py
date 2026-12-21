@@ -28,6 +28,7 @@ CSS_REG = """<style>
 .m{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--ink2);line-height:1.35;unicode-bidi:isolate}
 .m .rf{font-variant-numeric:tabular-nums;color:var(--ink2)}
 .m .np{color:var(--s1);white-space:nowrap}.m .np::before{content:'▸ '}.e[open]>summary .np::before{content:'▾ '}
+.m .mo{display:block;font-size:11px;color:var(--s2);line-height:1.5}.m .mo a{color:var(--s2)}
 .m .ail{color:var(--grey)}.m .a3{color:var(--s2)}
 .e .ar,.e0 .ar,.er .ar{font-size:22px;line-height:1.8;unicode-bidi:isolate}
 .e0 .ar{color:var(--ink2)}.e0 .m .rf{color:var(--grey)}
@@ -109,7 +110,7 @@ def fichier(d: str, s: int) -> str:
     return f"registre_{d}_{s:03d}.html"
 
 
-def construire(occ: list[tuple[int, str]], r, rows: list[dict]) -> dict:
+def construire(occ: list[tuple[int, str]], r, rows: list[dict], structures: list[dict] | None = None) -> dict:
     """La première place de chaque texte, les paires de chaque texte (les deux sens), les occurrences par sourate."""
     premiere: dict[int, tuple[int, int]] = {}
     par_sourate: dict[int, list[tuple[int, str]]] = collections.defaultdict(list)
@@ -124,7 +125,22 @@ def construire(occ: list[tuple[int, str]], r, rows: list[dict]) -> dict:
         paires[x["b"]].append([x["a"], cb, ca, x["porte"], x["marque"], x["id"]])
     for k in paires:
         paires[k].sort(key=lambda p: premiere.get(p[0], (999, 10 ** 9))[1])
-    return {"premiere": premiere, "par_sourate": par_sourate, "paires": paires}
+    moules: dict[int, collections.Counter] = collections.defaultdict(collections.Counter)   # M-113
+    for x in structures or []:
+        moules[x["a"]][x["moule"]] += 1
+        moules[x["b"]][x["moule"]] += 1
+    return {"premiere": premiere, "par_sourate": par_sourate, "paires": paires, "moules": moules}
+
+
+def renvoi_moules(d: str, mo: collections.Counter) -> str:
+    """M-113 : les structures de حروف d'un texte : un renvoi vers chaque moule, dans l'entrée « Structures de حروف »."""
+    from .structures_huruf import ancre
+    if not mo:
+        return ""
+    liens = " · ".join(f"<a href='structures_huruf.html#{E(ancre(m, d))}' title='structures de حروف : ce texte partage ce "
+                       f"moule avec {n} texte{'s' if n > 1 else ''}'><span class='ar-i'>{E(m)}</span> ({nb(n)})</a>"
+                       for m, n in mo.most_common())
+    return f"<span class='mo'>moule de حروف : {liens}</span>"
 
 
 def meta(ref: str, refs: list[str]) -> str:
@@ -137,6 +153,7 @@ def meta(ref: str, refs: list[str]) -> str:
 
 def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str, dict]:
     T, premiere, paires = r.textes, reg["premiere"], reg["paires"]
+    moules = reg.get("moules", {})
     lignes, vus, versets, donnees_t, donnees_p = [], set(), set(), {}, {}
     c = collections.Counter()
 
@@ -164,11 +181,12 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
                 donnees_p[k] = ps
                 a3 = "<span class='a3'>à vérifier (A3)</span>" if any(p[4] for p in ps) else ""
                 lignes.append(f"{ancre}<details class='e' id='t{k}'><summary>{meta(ref, T[k].refs)}"
-                              f"<span class='np'>{nb(len(ps))} paire{'s' if len(ps) > 1 else ''}</span>{a3}</span>"
+                              f"<span class='np'>{nb(len(ps))} paire{'s' if len(ps) > 1 else ''}</span>{a3}"
+                              f"{renvoi_moules(d, moules.get(k))}</span>"
                               f"<span class='ar'>{texte}</span></summary>"
                               f"<div class='prs' data-k='{k}'></div></details>")
             else:
-                lignes.append(f"{ancre}<div class='e0' id='t{k}'>{meta(ref, T[k].refs)}</span>"
+                lignes.append(f"{ancre}<div class='e0' id='t{k}'>{meta(ref, T[k].refs)}{renvoi_moules(d, moules.get(k))}</span>"
                               f"<span class='ar'>{texte}</span></div>")
         else:
             c["renvois"] += 1
@@ -245,10 +263,11 @@ décalé (M-94). Elles sont décrites comme les autres, à leur place ; elles ne
     return page(f"Les paires · registre ({NOMS_D[d]})", corps)
 
 
-def ecrire(units, r, rows: list[dict], sorties) -> dict:
-    """Les pages du registre d'un découpage ; retourne les comptes par sourate."""
+def ecrire(units, r, rows: list[dict], sorties, structures: list[dict] | None = None) -> dict:
+    """Les pages du registre d'un découpage ; retourne les comptes par sourate. `structures` (M-113) : les structures de
+    حروف, montrées par un renvoi vers leur moule."""
     d = r.decoupage
-    reg = construire(occurrences(units, r), r, rows)
+    reg = construire(occurrences(units, r), r, rows, structures)
     sourates = sorted(reg["par_sourate"])
     comptes = {}
     for s in sourates:

@@ -20,6 +20,7 @@ import sys
 import time
 
 from . import huruf as HU
+from . import description as DS
 from . import pairs as P
 from .chemins import ETUDE_DIR, SORTIES
 from .pages import E, barres, nb, page
@@ -87,11 +88,10 @@ def mesurer(d: str, r, alignement: str) -> dict:
     cat = {k: collections.Counter() for k in ("remplacement", "ajout", "collé")}
     ex = {k: collections.defaultdict(list) for k in cat}
     n_paires = 0
-    with open(SORTIES / "tables" / f"description_{d}.csv", encoding="utf-8-sig", newline="") as f, \
-            open(SORTIES / "tables" / f"vue_huruf_{d}.csv", "w", encoding="utf-8-sig", newline="") as g:
+    with open(SORTIES / "tables" / f"vue_huruf_{d}.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)
         w.writerow(["paire", "cote", "ref", "forme", "sorte", "pont_ref", "pont_forme", "pont"])
-        for x in csv.DictReader(f):
+        for x in DS.lire_paires(d):                  # M-113 : les paires et les structures de حروف
             n_paires += 1
             A, B = idx[x["texte_a"]].seg.els, idx[x["texte_b"]].seg.els
             res = P.compare(A, B, choix=alignement)
