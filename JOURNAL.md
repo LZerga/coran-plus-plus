@@ -4665,3 +4665,11 @@ retirerait contredirait ces « oui ».
 **Propositions** (à trancher, M-112 (1)) : (a) une liste à cocher, par formule plutôt que par paire ; (b) la formule comme
 objet : ces paires ne sont plus montrées une à une ; chaque texte renvoie à sa formule, qui liste tous ses textes ; rien
 n'est retiré du matériau ; (c) (b), avec une liste des formules pour garder en paires celles que vous choisissez.
+- **Correction (2026-12-21)** : l'auteur parlait du segment `و لَا يُضَارّ كَاتِب و لَا شَهِيد` (2:282). Ses 8 paires
+  (porte 3 : 4:89, 10:26, 20:119, 35:20, 35:21, 41:34, 49:11, 49:12) n'ont en commun que `و لَا … و لَا …` : aucun mot
+  plein. Ce sont des **structures de حروف** (M-107) : 562 paires en segments (461 dans la vue « variation », 90
+  « formule », 11 « à vérifier »), 114 en versets ; aucune ne passe la porte relue (marque `relue` : non), donc aucune ne
+  construit les familles (réponse C), mais elles restent des paires du registre. Proposition, M-112 (2) : appliquer
+  pleinement M-107 (3) : ces paires quittent les paires du registre et de la description et ne vivent plus que dans
+  l'entrée « Structures de حروف » (rangées par moule, avec la possibilité de garder une exception) ; chaque texte garde
+  un renvoi vers son moule.
