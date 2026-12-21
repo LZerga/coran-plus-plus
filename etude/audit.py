@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import html
 import json
 import re
 import sys
@@ -195,11 +196,14 @@ def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: s
     return ctl, dict(c)
 
 
-def registre(d: str, desc: list[dict], n_textes: int, n_segments: int) -> tuple[list[dict], dict]:
+def registre(d: str, desc: list[dict], n_textes: int, n_segments: int,
+             formules_a_part: bool = False, idx: dict | None = None) -> tuple[list[dict], dict]:
     """M-95 : le registre (pages `registre_<d>_*.html`) contient toutes les paires, chacune sous ses deux textes ; chaque
-    texte a une première place, et une seule ; chaque segment (ou verset) est à sa place."""
+    texte a une première place, et une seule ; chaque segment (ou verset) est à sa place. M-115 : avec `formules_a_part`,
+    une paire « formule seule » n'y est pas lue, et ses deux textes renvoient à sa formule."""
     out = []
     vus, places, renvois, tailles = collections.Counter(), collections.Counter(), 0, {}
+    renvoi_f: dict[int, set] = collections.defaultdict(set)
     pages = sorted(SORTIES.glob(f"registre_{d}_[0-9][0-9][0-9].html"))
     for p in pages:
         h = p.read_text(encoding="utf-8")
@@ -211,13 +215,28 @@ def registre(d: str, desc: list[dict], n_textes: int, n_segments: int) -> tuple[
                 vus[x[5]] += 1
         for k in re.findall(r"class='e0?' id='t(\d+)'", h):          # M-96 : « e » (avec paires) ou « e0 » (sans)
             places[int(k)] += 1
+        for bout in h.split(" id='t")[1:]:                                # M-115 : les renvois vers les formules
+            mk = re.match(r"(\d+)'", bout)
+            if not mk:
+                continue
+            k = int(mk.group(1))
+            ligne = bout.split("<span class='ar'>", 1)[0]
+            renvoi_f[k].update(html.unescape(f) for f in re.findall(r"formules_registre_[a-z]+\.html#f-([^']+)'", ligne))
         renvois += h.count("class='er'")
     ids = [x["id"] for x in desc]
-    mal = [i for i in ids if vus[i] != 2] + [i for i in vus if i not in set(ids)]
+    fo = {x["id"] for x in desc if formules_a_part and x.get("formule")}
+    mal = [i for i in ids if vus[i] != (0 if i in fo else 2)] + [i for i in vus if i not in set(ids)]
     out.append(controle("chaque paire sous ses deux textes", "dans le registre, chaque paire de la porte se lit sous ses deux "
-                        "textes (deux fois), et aucune autre", not mal,
-                        f"{_n(sum(1 for i in ids if vus[i] == 2))} paires sur {_n(len(ids))} lues deux fois ; {len(mal)} écart(s)",
-                        mal))
+                        "textes (deux fois), et aucune autre ; une paire « formule seule » (M-115) n'y est pas lue", not mal,
+                        f"{_n(sum(1 for i in ids if vus[i] == 2))} paires sur {_n(len(ids))} lues deux fois, {_n(len(fo))} "
+                        f"« formule seule » non lues ; {len(mal)} écart(s)", mal))
+    if fo:
+        idx = idx or {}
+        sans_renvoi = [x["id"] for x in desc if x["id"] in fo
+                       and not all(x["formule"].replace(" ", "_") in renvoi_f.get(idx.get(t), ())
+                                   for t in (x["texte_a"], x["texte_b"]))]
+        out.append(controle("renvoi vers la formule", "les deux textes d'une paire « formule seule » renvoient à sa formule "
+                            "(M-115)", not sans_renvoi, f"{len(sans_renvoi)} paire(s) sans renvoi", sans_renvoi))
     sans = [k for k in range(n_textes) if places[k] != 1]
     out.append(controle("chaque texte à sa première place", "chaque texte du découpage a une première place dans le registre, "
                         "et une seule", not sans, f"{_n(n_textes - len(sans))} textes sur {_n(n_textes)} ; {len(sans)} écart(s)",
@@ -375,7 +394,9 @@ def main() -> None:
         from .description import alignement as choix_alignement, huruf as choix_huruf, ordre_inverse
         c_coul, alignement = couleurs_refaites(r, desc, ordre_inverse(params), choix_alignement(params),
                                                     choix_huruf(params))
-        c_reg, reg = registre(d, desc, len(r.textes), r.n_segments)
+        c_reg, reg = registre(d, desc, len(r.textes), r.n_segments,                      # M-115
+                              bool(params["description"].get("formules_a_part")),
+                              {" ".join(t.forms): k for k, t in enumerate(r.textes)})
         res[d] = {"controles": ctl + [c_coul] + c_reg, "paires": len(desc), "alignement": alignement, "registre": reg,
                   "mots_seuls": mots_seuls(desc)}
         for c in res[d]["controles"]:
