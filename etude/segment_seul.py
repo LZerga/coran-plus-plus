@@ -9,6 +9,8 @@ M-68 (5) ; décisions M-110, M-111). Description, sans comparaison.
 - **lecture (a + c)** : en plus, une racine qui revient sous une autre forme (termes hors des X), écrite `⟨racine⟩` ;
 - chaque X est **au contact** (deux places qui se touchent) ou **à distance**.
 
+M-114 (décision de l'auteur) : la formule retenue est la lecture **(a + c)** ; (a) reste une colonne de la table.
+
 `python -m etude.segment_seul` : `tables/segment_seul_<d>.csv`, `tables/segment_seul.json`, page `segment_seul.html`."""
 
 from __future__ import annotations
@@ -147,13 +149,11 @@ def _fiche(t, h, f) -> str:
                      + (" (au contact)" if f["contact"][n] else "") for n, (u, _) in enumerate(f["x"]))
     rac = " ; ".join(f"racine <span class='ar-i'>{E(r)}</span> ({k} fois)" for r, k in f["racines"].items())
     mr = " ; ".join(f"<span class='ar-i'>{E(u)}</span> ({k} fois)" for u, k in f["moule_repete"])
-    det = "<br>".join(x for x in (f"X : {leg}" if leg else "", f"lecture (a + c) : {rac}" if rac else "",
+    det = "<br>".join(x for x in (f"X : {leg}" if leg else "", f"racine qui revient : {rac}" if rac else "",
                                   f"moule répété : {mr}" if mr else "") if x)
     return (f"<div class='sg'><div class='ar'>{html(t.seg.els, h, f)}</div>"
             f"<div class='fo'>moule : <span class='ar-i' dir='rtl'>{E(f['moule'])}</span></div>"
-            f"<div class='fo'>formule (a) : <span class='ar-i' dir='rtl'>{E(f['formule_a'])}</span></div>"
-            + (f"<div class='fo'>formule (a + c) : <span class='ar-i' dir='rtl'>{E(f['formule_ac'])}</span></div>"
-               if f["formule_ac"] != f["formule_a"] else "")
+            f"<div class='fo'>formule : <span class='ar-i' dir='rtl'>{E(f['formule_ac'])}</span></div>"
             + f"<div class='pm'>{E(' '.join(t.refs[:6]))}{' …' if len(t.refs) > 6 else ''}"
             + (f"<br>{det}" if det else "") + "</div></div>")
 
@@ -181,17 +181,21 @@ def page_segment(m: dict, ex: dict) -> str:
 
     def pc(a, b):
         return f"{100 * a / b:.1f} %" if b else "–"
-    rows = (("textes (distincts)", "textes"), ("avec un X (lecture a)", "avec_x"), ("dont un X au contact", "x_contact"),
-            ("avec une racine qui revient sous une autre forme (a + c)", "avec_racine"),
-            ("… et sans X : vus seulement par (a + c)", "avec_racine_sans_x"), ("avec un moule répété", "moule_repete"),
+    for x in (s, v):
+        x["avec_retour"] = x["avec_x"] + x["avec_racine_sans_x"]
+    rows = (("textes (distincts)", "textes"), ("avec quelque chose qui revient (un X ou une racine)", "avec_retour"),
+            ("… avec un X (ce qui revient tel quel)", "avec_x"), ("… … dont un X au contact", "x_contact"),
+            ("… avec une racine qui revient sous une autre forme", "avec_racine"),
+            ("… … et sans X", "avec_racine_sans_x"), ("avec un moule répété", "moule_repete"),
             ("sans aucune constante", "sans_constante"), ("moules différents", "moules_differents"),
             ("moules partagés par 2 textes ou plus", "moules_partages"))
     t = "".join(f"<tr><td>{E(n)}</td><td class='n'>{nb(s[k])}</td><td class='n'>{pc(s[k], s['textes']) if k not in ('textes', 'moules_differents', 'moules_partages') else ''}</td>"
                 f"<td class='n'>{nb(v[k])}</td><td class='n'>{pc(v[k], v['textes']) if k not in ('textes', 'moules_differents', 'moules_partages') else ''}</td></tr>"
                 for n, k in rows)
-    g1 = barres(["un X (a)", "X au contact", "racine (a + c)", "moule répété"],
-                [("segments souples", [pc_n(s, k) for k in ("avec_x", "x_contact", "avec_racine", "moule_repete")], "var(--s1)"),
-                 ("versets", [pc_n(v, k) for k in ("avec_x", "x_contact", "avec_racine", "moule_repete")], "var(--grey)")],
+    ks = ("avec_retour", "avec_x", "x_contact", "avec_racine", "moule_repete")
+    g1 = barres(["X ou racine", "un X", "X au contact", "une racine", "moule répété"],
+                [("segments souples", [pc_n(s, k) for k in ks], "var(--s1)"),
+                 ("versets", [pc_n(v, k) for k in ks], "var(--grey)")],
                 "Part des textes (pour mille) qui ont…")
     tm = s["top_moules"][:15]
     g2 = barres([mo if len(mo) < 28 else mo[:26] + "…" for mo, _, _ in tm], [("segments souples", [n for _, n, _ in tm], "var(--s2)")],
@@ -215,8 +219,9 @@ def page_segment(m: dict, ex: dict) -> str:
 écrit comme une formule. Les <b>constantes</b> sont les حروف (<span class='kc'>en couleur</span>) ; les <b>termes</b> sont les
 autres mots. Le <b>moule</b> est la suite des constantes, chaque suite de termes écrite {E(TROU)}. Un <b>X</b> est ce qui
 revient dans le segment et contient un terme (votre « x qui se répète ») ; le <b>moule répété</b> est ce qui revient fait
-seulement de constantes (<span class='km'>pointillé</span>). La lecture <b>(a + c)</b> ajoute la racine qui revient sous une
-autre forme (<span class='kr'>soulignée</span>). Description seulement : la formule dit la forme, jamais le sens.</p>
+seulement de constantes (<span class='km'>pointillé</span>). La formule compte aussi la <b>racine qui revient sous une autre
+forme</b> (<span class='kr'>soulignée</span>, écrite ⟨racine⟩) : c'est la lecture (a + c), votre choix (M-114). Description
+seulement : la formule dit la forme, jamais le sens.</p>
 <h2>1. Les segments en chiffres</h2>
 <div class='wrap'><table><tr><th></th><th class='n'>segments</th><th class='n'>part</th><th class='n'>versets</th><th class='n'>part</th></tr>{t}</table></div>
 {g1}
@@ -231,11 +236,11 @@ plus. Un même moule réunit des segments qui ont les mêmes constantes aux mêm
 <details class='fiche'><summary><b>Les 30 moules les plus partagés</b>, avec un exemple</summary>
 <div class='wrap'><table><tr><th>moule</th><th class='n'>textes</th><th>exemple</th></tr>{lm}</table></div></details>
 <h2>4. Exemples tirés au sort (graine {GRAINE})</h2>
-<h3>Avec un X (lecture a)</h3><div class='cote'>{''.join(e['x'])}</div>
-<h3>Vus seulement par (a + c) : une racine qui revient sous une autre forme</h3><div class='cote'>{''.join(e['racine'])}</div>
+<h3>Avec un X</h3><div class='cote'>{''.join(e['x'])}</div>
+<h3>Sans X, avec une racine qui revient sous une autre forme</h3><div class='cote'>{''.join(e['racine'])}</div>
 <h3>Avec un moule répété</h3><div class='cote'>{''.join(e['moule'])}</div>
 <p class='small'>Tables : <code>tables/segment_seul_souple.csv</code>, <code>segment_seul_aya.csv</code> (texte, références,
-moule, formules (a) et (a + c), X, contact, moule répété, racines), <code>tables/segment_seul.json</code>.</p>"""
+moule, formule (a + c), et la lecture (a) seule, X, contact, moule répété, racines), <code>tables/segment_seul.json</code>.</p>"""
     return page("Le segment seul", corps)
 
 

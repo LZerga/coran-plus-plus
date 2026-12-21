@@ -32,7 +32,7 @@ def page_structures(L: dict) -> str:
         g = barres([m for m, _ in moules[:12]], [(titre, [len(v) for _, v in moules[:12]], "var(--s2)")],
                    f"{titre} : les moules (suite des حروف partagés)")
         det = "".join(f"<details class='fiche' id='{ancre(m, d)}'><summary><span class='ar-i'>{E(m)}</span> <span class='small'>— {nb(len(v))} "
-                      f"paires</span></summary><div class='cote'>{''.join(_paire(x) for x in v)}</div></details>"
+                      f"structures</span></summary><div class='cote'>{''.join(_paire(x) for x in v)}</div></details>"
                       for m, v in moules)
         return (f"<p>{nb(len(L[d]))} structures, {nb(len(moules))} moules.</p>{g}{det}")
     corps = f"""

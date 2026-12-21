@@ -99,9 +99,10 @@ def test_registre_chaque_paire_sous_ses_deux_textes():
     assert "class='e0' id='t2'" in h2                                          # « x y » : aucune paire
 
 
-def test_navigation_trois_entrees_pour_decrire():
+def test_navigation_entrees_pour_decrire():
+    """M-95 : trois entrées ; M-114 : le segment seul devient une entrée à part, entre le matériau et les paires."""
     ids = [e["id"] for e in plan.ETAGES if e["niveau"] == "description"]
-    assert ids == ["materiau", "paires", "racines"]
+    assert ids == ["materiau", "segment", "paires", "racines"]
     assert "registre_" in plan.NAV_JS and any(f == "vue_a_verifier_souple.html" for f, *_ in plan.RANGEES)
 
 

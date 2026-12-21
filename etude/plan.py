@@ -25,17 +25,20 @@ ETAGES = [
      "phrase": "Ce que l'on décrit : le texte et son annotation, la forme des mots, les découpages, les textes et leurs répétitions, la porte qui trouve les paires, la couverture.",
      "pages": [
          ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
-         ("segment_seul.html", "Le segment seul", "chaque segment écrit comme une formule : constantes (حروف), moule, X qui revient, racine qui revient (M-111)", True),
          ("composition.html", "Composition des mots", "chaque mot en trois cases (lettres collées avant, base, pronoms après) ; tous les schémas rencontrés, un segment mot par mot (M-99)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées : les portes, leurs paires", True),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
+    {"id": "segment", "niveau": "description", "nom": "Le segment seul",
+     "phrase": "Le segment, unité de l'étude, regardé seul avant toute comparaison et écrit comme une formule : ses constantes (حروف), son moule, ce qui revient (M-111, M-114).",
+     "pages": [
+         ("segment_seul.html", "Le segment seul", "chaque segment écrit comme une formule : constantes (حروف), moule, X qui revient, racine qui revient sous une autre forme (lecture a + c)", False)]},
     {"id": "paires", "niveau": "description", "nom": "Les paires",
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
-         ("structures_huruf.html", "Structures de حروف", "les paires qui n'ont en commun que des حروف, rangées par moule (و مَا … إِلَّا …) : votre entrée à part (M-107)", True),
+         ("structures_huruf.html", "Structures de حروف", "les textes qui n'ont en commun que des حروف : plus des paires (M-113), rangés par moule (و مَا … إِلَّا …) ; le registre y renvoie", True),
          ("vue_huruf.html", "La vue des حروف", "chaque حرف des paires, sa sorte et son pont vers la vue des mots ; remplacements, ajouts, lettres collées (M-108)", True),
          ("essai_m108.html", "Essai M-108", "la porte relue avec la règle des حروف : les paires qui restent, sortent, entrent ; rien de changé", False),
          ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),
@@ -186,6 +189,17 @@ def _n(x) -> str:
     return f"{x:,}".replace(",", "\u202f") if isinstance(x, (int, float)) else "—"
 
 
+def _segment() -> str:
+    """M-114 : la ligne de chiffres de l'étage « Le segment seul », lue dans tables/segment_seul.json."""
+    from .chemins import SORTIES
+    p = SORTIES / "tables" / "segment_seul.json"
+    if not p.exists():
+        return "—"
+    s = json.loads(p.read_text(encoding="utf-8")).get("souple") or {}
+    return (f"{_n(s.get('textes'))} segments distincts ; {_n(s.get('avec_x', 0) + s.get('avec_racine_sans_x', 0))} avec quelque chose "
+            f"qui revient (un X ou une racine) ; {_n(s.get('moules_differents'))} moules")
+
+
 def chiffres_etages(j: dict) -> dict[str, str]:
     """Une ligne de chiffres par étage, lue dans journal_calcul.json (segments souples)."""
     g = lambda k: (j.get(k) or {}).get("souple") or {}  # noqa: E731
@@ -195,6 +209,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
     return {
         "materiau": f"{_n(r.get('textes'))} textes ({_n(r.get('segments'))} segments souples), {_n(p.get('fiches'))} paires "
                     f"trouvées par la porte",
+        "segment": _segment(),
         "paires": (f"{_n(ds.get('paires'))} paires, toutes décrites, dont {_n(ds.get('paires_a3'))} « à vérifier (A3) »"
                    if ds else f"{_n(p.get('fiches'))} paires"),
         "racines": (f"{_n(en.get('racines'))} racines, {_n(en.get('sigha'))} صيغ, {_n(en.get('bases'))} bases ; {_n(en.get('racines_en_substitution'))} "

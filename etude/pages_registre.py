@@ -28,7 +28,7 @@ CSS_REG = """<style>
 .m{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--ink2);line-height:1.35;unicode-bidi:isolate}
 .m .rf{font-variant-numeric:tabular-nums;color:var(--ink2)}
 .m .np{color:var(--s1);white-space:nowrap}.m .np::before{content:'▸ '}.e[open]>summary .np::before{content:'▾ '}
-.m .mo{display:block;font-size:11px;color:var(--s2);line-height:1.5}.m .mo a{color:var(--s2)}
+.m .mo{display:block;font-size:11px;color:var(--s2);line-height:1.6}.m .mo a{color:var(--s2);display:inline-block}.m .mo .ar-i{font-size:14px}
 .m .ail{color:var(--grey)}.m .a3{color:var(--s2)}
 .e .ar,.e0 .ar,.er .ar{font-size:22px;line-height:1.8;unicode-bidi:isolate}
 .e0 .ar{color:var(--ink2)}.e0 .m .rf{color:var(--grey)}
@@ -138,9 +138,9 @@ def renvoi_moules(d: str, mo: collections.Counter) -> str:
     if not mo:
         return ""
     liens = " · ".join(f"<a href='structures_huruf.html#{E(ancre(m, d))}' title='structures de حروف : ce texte partage ce "
-                       f"moule avec {n} texte{'s' if n > 1 else ''}'><span class='ar-i'>{E(m)}</span> ({nb(n)})</a>"
+                       f"moule avec {n} texte{'s' if n > 1 else ''}'><bdi class='ar-i' dir='rtl'>{E(m)}</bdi> ({nb(n)})</a>"
                        for m, n in mo.most_common())
-    return f"<span class='mo'>moule de حروف : {liens}</span>"
+    return f"<span class='mo'>moule de <bdi>حروف</bdi> : {liens}</span>"
 
 
 def meta(ref: str, refs: list[str]) -> str:
