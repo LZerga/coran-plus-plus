@@ -4687,3 +4687,9 @@ n'est retiré du matériau ; (c) (b), avec une liste des formules pour garder en
 - **Contrôles** : les paires jugées par l'auteur restent toutes retrouvables (dans les paires ou dans les structures) ;
   paires + structures = la porte d'avant.
 - Attendu : 562 structures en segments, 114 en versets.
+
+#### Fait M-113 (2026-12-21)
+Code `11b8bb8` ; calcul entier 42 sur 42 (dont « paires jugées toujours présentes », structures comprises). Segments :
+**34 425 paires** + **562 structures de حروف** (= 34 987, la porte d'avant) ; versets : 43 552 + 114. Tables
+`structures_<d>.csv` ; l'entrée « Structures de حروف » les lit, rangées par moule ; le registre renvoie de chaque texte à
+ses moules. Restent à faire : la suite de tests entière sur ce code, la vérification des pages dans le navigateur.
