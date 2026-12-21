@@ -4648,3 +4648,20 @@ Calcul entier 42 sur 42 (code `13487e2`).
   1 040. X les plus fréquents : `ٱللَّه` 129 textes, `مَا` 113, `ٱلَّذِين` 44 ; moules répétés : `مِن` 296, `لَا` 131,
   `فِى` 69, `و لَا` 62. Vos exemples : 64:1 `يُسَبِّح لِلَّه X ٱلسَّمَٰوَٰت و X ٱلْأَرْض` (X = `مَا فِى`) ; 16:35 X =
   `مِن دُونه مِن شَىْء`, moule répété `و لَا` ; 6:12 sans X.
+
+### M-112 — Les paires qui n'ont en commun qu'une formule (2026-12-21, question de l'auteur sur 2:282, rien changé)
+L'auteur : le segment de 2:282 « n'a rien à voir avec les autres segments qui font paires avec lui ». Constat : 129
+paires touchent 2:282 ; 88 viennent du segment `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا إِذَا تَدَايَنتُم بِدَيْن …`, qui partage avec
+les autres segments de l'appel la seule formule `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` (porte 2 : même début de 3 mots, le reste
+en une zone).
+**Mesure** (segments ; paires du matériau dont tout ce qui est aligné est un seul bloc de mots identiques, qui est une
+formule de M-48, et qui fait moins de la moitié du plus long texte) : **5 572 paires** (16 % du matériau), sur **964
+formules** et 2 661 textes ; 10 formules en font 42 %, 100 en font 73 % ; `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` seule : 1 038
+paires entre 89 textes ; 2:282 : 69 de ses 129 paires. Elles sont dans la vue « formule » : elles ne construisent pas les
+familles ; elles chargent le registre.
+**Vos jugements passés** sur ces paires : 33 « oui », 1 « non », 1 « incertain » (M-31, M-48 bis, M-63, M-67 ; par
+exemple M-67 n° 12, 14, 77 : deux appels `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا` suivis de tout autre chose). Une règle qui les
+retirerait contredirait ces « oui ».
+**Propositions** (à trancher, M-112 (1)) : (a) une liste à cocher, par formule plutôt que par paire ; (b) la formule comme
+objet : ces paires ne sont plus montrées une à une ; chaque texte renvoie à sa formule, qui liste tous ses textes ; rien
+n'est retiré du matériau ; (c) (b), avec une liste des formules pour garder en paires celles que vous choisissez.
