@@ -4693,3 +4693,19 @@ Code `11b8bb8` ; calcul entier 42 sur 42 (dont « paires jugées toujours prése
 **34 425 paires** + **562 structures de حروف** (= 34 987, la porte d'avant) ; versets : 43 552 + 114. Tables
 `structures_<d>.csv` ; l'entrée « Structures de حروف » les lit, rangées par moule ; le registre renvoie de chaque texte à
 ses moules. Restent à faire : la suite de tests entière sur ce code, la vérification des pages dans le navigateur.
+
+### M-114 — Le segment seul : la lecture (a + c), une entrée à part (2026-12-21, décisions de l'auteur ; protocole fixé avant le calcul)
+L'auteur : « pour le segment seul je préfère la lecture a+c. je veux qu'il y ait une entrée indépendante pour l'étude du
+segment seul ».
+- **M-111 (1) tranchée** : la formule d'un segment est la lecture **(a + c)** : ce qui revient tel quel (X, Y, Z…) et la
+  racine qui revient sous une autre forme (`⟨racine⟩`). La page ne montre plus qu'une formule ; la lecture (a) reste une
+  colonne de la table (traçabilité). Rien d'autre ne change : mêmes X, mêmes racines, mêmes chiffres. La seconde moitié
+  de la question (le moule répété `و لَا … و لَا`, propriété du moule et non un X) garde son défaut et reste posée.
+- **Entrée à part** : « Le segment seul » quitte l'étage « Le matériau » et devient un étage du niveau 1, entre « Le
+  matériau » et « Les paires ». Sa ligne de chiffres : textes avec quelque chose qui revient (X ou racine).
+- La description de l'entrée « Structures de حروف » est mise à jour (M-113 : ce ne sont plus des paires).
+- Contrôle : les chiffres de `segment_seul.json` sont les mêmes qu'avant (souple : X 1 013, racine 1 666, dont 1 332 sans
+  X, moule répété 747).
+- Question de l'auteur sur le registre (pourquoi le segment `و لَا يُضَارّ كَاتِب و لَا شَهِيد` y reste) : le registre
+  montre la sourate entière, segment par segment ; un segment sans paire y est une ligne grise (178 dans la sourate 2).
+  Proposition, M-114 (1) : le garder (lecture continue de la sourate), ou retirer les lignes sans paire.
