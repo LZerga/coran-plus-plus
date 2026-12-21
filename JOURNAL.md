@@ -4709,3 +4709,26 @@ segment seul ».
 - Question de l'auteur sur le registre (pourquoi le segment `و لَا يُضَارّ كَاتِب و لَا شَهِيد` y reste) : le registre
   montre la sourate entière, segment par segment ; un segment sans paire y est une ligne grise (178 dans la sourate 2).
   Proposition, M-114 (1) : le garder (lecture continue de la sourate), ou retirer les lignes sans paire.
+
+### M-115 — Les paires « formule seule » montrées par leur formule (2026-12-21, décisions de l'auteur ; protocole fixé avant le calcul)
+L'auteur : « pour M-114 (1) on garde ces lignes comme elles sont. […] le moule répété est une propriété du moule plutôt
+qu'un X. pour la question M-112 (1) on va essayer la solution que tu proposes (solution b) et on va voir ce qui se passe
+après ».
+- **M-114 (1) tranchée** : le registre garde les segments sans paire, en gris, tels quels. Rien ne change.
+- **M-111 (2) tranchée** : le moule répété (`و لَا … و لَا`) est une propriété du moule, jamais un X. C'est déjà le cas
+  (défaut appliqué depuis M-111). Rien ne change.
+- **M-112 (1) : solution (b), à l'essai.** Une paire est « formule seule » quand, dans la vue des couleurs (alignement
+  de la description) : tout ce qui est aligné est identique ; ces mots forment un seul bloc, d'un seul tenant dans les deux
+  textes ; ce bloc est une formule de la table `formules_<d>.csv` (M-48) ; et il fait moins de la moitié du plus long des
+  deux textes. (Définition de la mesure M-112, sur l'alignement que voit l'auteur.)
+  - Rien ne sort du matériau : ces paires restent des paires (porte, description, typologie, familles, couverture
+    inchangées). La description gagne une colonne `formule` (la formule, ou vide).
+  - Le registre ne les montre plus une à une : chaque texte qui en a renvoie à sa formule (« formule `…` : n textes ») ;
+    un texte dont toutes les paires sont « formule seule » devient une ligne grise avec ce renvoi.
+  - Une page par découpage, « Les formules du registre » (`formules_registre_<d>.html`) : chaque formule, ses textes
+    (avec leurs références et un lien vers leur place dans le registre), rangées par nombre de textes.
+  - Paramètre `description: formules_a_part: true` (faux : le registre d'avant).
+- Contrôles : le nombre de paires « formule seule » (attendu de l'ordre de 5 572 en segments, mesure M-112 sur l'ancien
+  matériau ; le matériau a changé depuis, M-109, M-113) ; paires montrées + paires « formule seule » = toutes les paires
+  de la description ; les paires jugées restent des paires ; 2:282 : le segment `يَٰأَيُّهَا ٱلَّذِين ءَامَنُوا إِذَا
+  تَدَايَنتُم بِدَيْن …` garde seulement ses paires qui partagent autre chose que l'appel.
