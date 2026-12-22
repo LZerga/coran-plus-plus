@@ -4813,3 +4813,23 @@ Code `a5eacad`, segments souples ; rien n'est changé. Page « Essai M-116 » (e
    « variation » sans paire de segments.
 Questions M-116 (1) à (5) dans A_TRANCHER. Proposition pour (2) : une seule porte « une zone » ; quand le plus court texte a
 2 ou 3 cases, la moitié du plus long est identique (toujours vrai pour deux textes courts : 2 mots sur 3) : +180, rien ne sort.
+
+### M-117 — Une seule porte « une zone », les 201 versets, la couverture corrigée, revue critique des portes (2026-12-22, décisions de l'auteur ; protocole fixé avant le calcul)
+L'auteur : « on garde la porte actuelle (avec les deux lectures ensemble) » ; fusionner les portes 2 et courte comme
+proposé si les 1 254 paires ne sont pas perdues ; sauver les 201 paires ; corriger la couverture ; revoir la logique
+d'ensemble des portes, dans une optique critique, avec des idées.
+- **M-116 (1) tranchée** : la porte garde les deux lectures ensemble.
+- **M-116 (2) : fusion.** La porte « courte » disparaît : la porte 2 est la porte **« une zone »**. Quand le plus court
+  texte a 2 ou 3 cases : au moins 2 mots identiques dont un mot non surveillé, et au moins la moitié du plus long texte
+  identique (toujours vrai pour deux textes courts) ; à partir de 4 cases, la règle de la porte 2 ne change pas. La fiche
+  garde une marque `court`. **Correction de M-116** : « +180 » ne comptait que l'ancienne lecture ; lue dans les deux
+  lectures (décision ci-dessus), la règle fait entrer 627 paires de segments (180 + 447 par la relue) et 93 de versets.
+- **Rien n'est perdu** : les paires à une zone d'un texte court et d'un long qui restent dehors sont écrites dans
+  `court_long_<d>.csv` et montrées dans la page Couverture. Elles n'étaient dans aucune porte avant.
+- **Les 201** : une paire de versets de la vue « variation » sans aucune paire de segments est signalée dans le registre
+  des segments, en tête de chacun de ses versets, avec un lien vers le registre des versets (`versets_sans_segments.csv`).
+- **La couverture** : sondes (a) et (e) retirées (M-96 (3) (b), en partie), (b) récrite, relue, structures et formules dites.
+- L'essai M-116 mesurait la porte d'avant : il sort du calcul entier et reste daté (code `a5eacad`).
+- Contrôles : aucune paire d'avant ne sort ; les paires jugées sont toujours là ; les 201 signalées sous leurs versets.
+- **Revue critique** (mesures) : chevauchement des portes ; vos jugements par porte et par part identique ; seuils de la
+  porte 1 (3 à 6 mots ; fréquence 1, 2, 4 %) ; poids de la longueur.
