@@ -4975,3 +4975,7 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   autres (23:78, 32:9, 67:23 ; 27:62, 69:42). Le registre lit le texte une fois, par sa première place ; les cinq autres endroits
   ne sont pas comptés, et la page les nomme.
 - Un étage « Les حروف » dans le menu : dans le Coran, dans les paires, structures.
+- **Effet de la correction du comparateur** (calcul entier à 095a529) : aucune paire n'entre ni ne sort (35 052 segments, 43 645
+  versets) ; les couleurs changent dans 6 paires de segments et 14 de versets ; une paire de segments change de porte. Les
+  racines dans les paires n'ont plus aucun couple écarté (13 077 avec racine + 1 670 sans = 14 747).
+- 44 fichiers de tests verts ; calcul entier fini (2 643 s) ; 42 contrôles justes sur 42.
