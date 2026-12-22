@@ -201,7 +201,7 @@ def portee(rs, dans: set[tuple[int, int]]) -> dict:
     csv.field_size_limit(10 ** 9)
     with open(SORTIES / "tables" / "ensembles_racines.csv", encoding="utf-8-sig", newline="") as f:
         ens = list(csv.DictReader(f))
-    return {**c, "racines": len(rac), "racines_dans_une_paire": len(rac_p), "plusieurs_formes": sum(int(x["sigha"]) > 1 for x in ens), "substituees": sum(int(x["paires"]) > 0 for x in ens)}
+    return {**c, "racines": len(rac), "racines_dans_une_paire": len(rac_p), "plusieurs_formes": sum(int(x["sigha"]) > 1 for x in ens), "substituees": len({x["racine"] for x in RV._lire("racines_paires.csv")})}
 
 
 class Textes:

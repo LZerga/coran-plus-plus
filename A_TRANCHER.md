@@ -1,16 +1,16 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-22 (M-120).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-22 (M-121).
 
 ## À trancher (14)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-120 (1) | **Deux moteurs pour les racines, deux pour les حروف (votre proposition) : je les fais ?** Un moteur sur tout le Coran, sans les paires (où chaque racine ou حرف se trouve, sous quelles صيغ, avec quels voisins) ; un autre pour les paires seulement (quelle صيغة en face de quelle autre). Un seul inventaire commun, pour que les comptes concordent. | rien de fait |
-| M-119 (1) | **Les mots communs épars : les garder en paires et les ranger dans l'analyse ?** 6 292 paires de segments. Dans 4 847 (77 %), au plus un mot commun n'est pas un petit mot ou un mot très fréquent (`و`, `مَا`, `ٱللَّه`, `ٱلَّذِين`). Mais vous en avez jugé 56 : 38 « oui », 9 « non », 9 « incertain », et ni la proximité des mots, ni leur ordre, ni leur sorte ne sépare vos « oui » de vos « non ». Je propose de ne rien couper à la porte, et de les ranger à part dans l'analyse. Page « Mots épars et pause ». (Remplace M-117 (2).) | rien de changé |
+| M-121 (1) | **Les mots épars : par quelle piste commencer leur analyse ?** (a) les groupes de mots qui se retrouvent ensemble (`ٱلسَّمَٰوَٰت` + `ٱلْأَرْض`…) : 166 groupes couvrent 75 % des 6 292 paires ; (b) le cadre : ces mots dans le même ordre, avec ce qui change entre eux ; (c) les racines : 2 115 de ces paires ont aussi deux صيغ d'une même racine face à face. Je propose (a), puis (b) dans chaque groupe. | rien de fait |
+| M-121 (2) | **Corriger six fausses « mêmes bases » ?** `عَنِتُّم` / `عَنكُم`, `كُنَّا` / `لَكَ`, `هَادُوا` / `لَهَاد` : la base s'écrit pareil, mais un seul des deux mots porte la racine. Le registre les met en orange à tort. Corriger le comparateur peut déplacer quelques paires. | écartées des racines ; le registre ne change pas |
+| M-121 (3) | **Les حروف en deux moteurs, comme les racines ?** Le moteur des paires existe (« La vue des حروف ») ; celui de tout le Coran est à faire, sur le même inventaire. À faire après votre avis sur les pages des racines. | rien de fait |
 | M-117 (3) | **Juger aussi des paires du dehors ?** Vos jugements ne portent que sur des paires prises par une porte : on ne sait pas ce qui manque. Idée : une validation à l'aveugle d'une quarantaine de paires restées dehors (un court et un long, porte 3 sous la moitié, mots surveillés seuls, versets sans segments). | rien de changé |
-| M-119 (2) | **La pause : ne rien ajouter ?** Correction : les 1 106 paires annoncées comptaient la `و` qui ouvre le segment suivant. Sans elle, il en reste 386, surtout de courts raccords (`ٱللَّه إِنّ ٱللَّه`, 65 fois). Toutes sont déjà dans la description, au registre des versets. Je propose de ne rien ajouter au registre des segments. | rien de changé |
 | M-117 (5) | **Les paires d'un texte court et d'un long construisent-elles les familles ?** Si oui, la plus grande famille passe de 1 397 à 1 686 textes : un texte court relie des textes qui n'ont que lui en commun. | non : ce sont des ponts, comme les bases et les racines (M-46) |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
@@ -25,6 +25,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-22 (M-1
 ## Reste à faire, dans l'ordre
 
 **L'analyse et la synthèse, après votre relecture (M-91)** :
+0. **À rappeler à l'auteur en ouvrant l'analyse** : la pause (M-119 (2)) ; 386 paires de versets où une suite commune passe par-dessus une pause ; faut-il les intégrer ?
 1. Appliquer les décisions déjà prises pour l'analyse, au calcul entier : la règle (c) de la forme (M-87), les vues de M-59 (1) et « partage » d'un seul tenant (M-68 (1)), les familles sur la vue 1 (M-59 (2)), sans les paires « à vérifier (A3) » (M-94 (1)).
 2. Les cadres passés par les règles (remaniement 4).
 3. La forme « ouverture et mot décalé » (M-94 (2)), mesurée sur toutes les paires avec le squelette (M-66).

@@ -4913,3 +4913,38 @@ Calcul entier au code `788da8f` : 42 contrôles sur 42 (44 avant : les deux cont
 d'objet), 2 732 s ; 44 fichiers de tests verts. Page « Mots épars et pause » refaite au code `a10b964`, seule touchée : 386
 paires où une suite passe par-dessus la pause, 7 265 par deux segments voisins réunis, 5 270 répandues dans le verset. Aucun
 graphique en colonnes dans les pages ; la page « Les formules du registre » n'existe plus.
+
+### M-121 — Décisions sur l'analyse ; les racines en deux moteurs (2026-12-22, protocole écrit avant le calcul)
+**Décisions de l'auteur** :
+- M-120, les trois sortes de paires : **trois analyses séparées** (les familles ; les parties communes ; les mots épars).
+- M-119 (1) : les mots épars restent des paires et ont leur propre analyse ; l'auteur demande des pistes (M-121 (1)).
+- M-119 (2), la pause : rien dans la description ; peut-être dans l'analyse. **À lui rappeler quand on abordera l'analyse.**
+- M-120 (1) : oui pour les racines, avec les deux précautions (un seul inventaire ; ne pas mélanger les résultats). Les حروف après.
+
+**Protocole, racines** :
+- **L'inventaire** (`etude/inventaire.py`, table `inventaire_mots.csv`) : une ligne par mot du Coran (la و mise à part, D-02),
+  avec sa référence, sa صيغة, sa base, sa racine, sa sorte (racine, حرف, autre), son segment souple, sa place, le mot avant et
+  le mot après **dans le segment**. Les deux moteurs, et plus tard ceux des حروف, ne lisent que lui pour compter le Coran.
+- **Moteur 1, « Les racines dans le Coran »** (`ensembles.html`) : aucune paire. Par racine : bases, صيغ, sourates, toutes les
+  places ; les mots avant et après ; la racine la plus proche avant et après, en sautant les mots sans racine ; la place dans
+  le segment.
+- **Moteur 2, « Les racines dans les paires »** (`racines_paires.html`) : quelle صيغة en face de quelle autre, lu sur les
+  couleurs de la description (orange, violet), donc sur ce que le registre montre, et non plus sur l'alignement de la porte
+  (`tachabuh`). Chaque compte est donné deux fois : en **paires**, et en **endroits** (mots différents du Coran), pour qu'un
+  passage très répété ne pèse pas seul. Une racine qui n'a pas de face-à-face est dite « pas vue varier dans les paires ».
+- Entre les deux pages, un lien seulement, aucun chiffre de l'une dans l'autre.
+- Contrôles, bloquants : l'inventaire a tous les mots du corpus ; les racines du moteur 1 en font la somme exacte ; les
+  face-à-face du moteur 2 sont ceux de la table de la description ; chaque endroit est une place de la même racine dans l'inventaire.
+- Au passage (M-96) : la part attendue au hasard et ses marques, encore calculées dans `ensembles_racines.csv`, sont retirées.
+
+#### Fait M-121, racines (2026-12-22)
+- Moteur 1 : 1 651 racines, 50 268 occurrences, 13 797 صيغ, 7 685 bases. Moteur 2 : 454 racines avec un face-à-face, 4 651
+  face-à-face différents, 11 337 endroits ; 917 racines présentes dans des paires sans face-à-face ; 280 hors de toute paire.
+- Les dix racines aux paires les plus nombreuses font 41 % des paires, mais 32 % des endroits.
+- Contrôles : 14 752 couples orange ou violets dans la description = 13 076 avec racine + 1 670 sans racine + 6 écartés. Les 6 :
+  le comparateur dit « même base » parce que la base **s'écrit** pareil, alors qu'un seul mot porte la racine (`عَنِتُّم` /
+  `عَنكُم`, `كُنَّا` / `لَكَ`, `هَادُوا` / `لَهَاد`). Défaut du comparateur (M-46), visible aussi dans le registre. Question M-121 (2).
+- **Mots épars, repères pour les pistes** (exploratoire, sans protocole ; pour proposer, pas pour conclure) : rangées par leurs
+  mots communs à racine, les 6 292 paires donnent 1 290 groupes de mots, dont 166 reviennent 5 fois ou plus et couvrent 4 688
+  paires (75 %) ; 2 115 paires ont aussi un couple de même base ou de même racine ; 4 168 ont leurs mots dans le même ordre ; 148
+  seulement ont aussi des segments voisins en paire (le contexte n'explique donc presque rien).

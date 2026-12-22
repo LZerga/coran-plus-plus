@@ -1,4 +1,4 @@
-"""Second moteur, premier pas (M-52) : l'ensemble des صيغ de chaque racine."""
+"""Les racines (M-52, M-121) : l'inventaire commun, le moteur 1 (tout le Coran), le moteur 2 (dans les paires)."""
 
 import collections
 
@@ -6,56 +6,73 @@ import pandas as pd
 import pytest
 
 from etude import ensembles as EN
+from etude import inventaire as IN
+from etude import racines_paires as RP
 
 
-def _units():
-    # racine r1 : base b1 (formes f1 ×6, f1p ×2), base b2 (forme f2 ×2) ; racine r2 : une base ; une case sans racine
-    rows = ([("f1", "b1", "r1", 1)] * 6 + [("f1p", "b1", "r1", 2)] * 2 + [("f2", "b2", "r1", 3)] * 2
-            + [("g", "c", "r2", 1)] * 3 + [("h", "h", None, 1)])
-    return pd.DataFrame([{"form": f, "base": b, "root": r, "sura": s, "kind": "root" if r else "harf"}
-                         for f, b, r, s in rows])
+def _inv():
+    # segment 1 : f1(r1) h f2(r1) ; segment 2 : f1p(r1) h g(r2) ; segment 3 : comme le segment 1
+    segs = [(1, [("f1", "b1", "r1"), ("h", "h", ""), ("f2", "b2", "r1")]), (2, [("f1p", "b1", "r1"), ("h", "h", ""), ("g", "c", "r2")]),
+            (3, [("f1", "b1", "r1"), ("h", "h", ""), ("f2", "b2", "r1")])]
+    rows = []
+    for s, ws in segs:
+        rac = [r for _, _, r in ws]
+        for i, (f, b, r) in enumerate(ws):
+            rows.append((f"{s}:1:{i + 1}", s, f, b, r, "racine" if r else "harf", s, i, 3, ws[i - 1][0] if i else "",
+                         ws[i + 1][0] if i < 2 else "", next((x for x in reversed(rac[:i]) if x), ""),
+                         next((x for x in rac[i + 1:] if x), "")))
+    return pd.DataFrame(rows, columns=IN.COLONNES)
 
 
-def test_ensemble_et_attendu():
-    ens, bd = EN.ensembles(_units())
-    assert set(ens) == {"r1", "r2"}
+def test_moteur_1():
+    ens, bd = EN.ensembles(_inv())
     R = ens["r1"]
-    assert R.occurrences == 10 and [s.affichage for s in R.sigha] == ["f1", "f2"]
-    assert R.sigha[0].formes == collections.Counter({"f1": 6, "f1p": 2}) and R.sigha[0].sourates == {1, 2}
-    # même صيغة : (8² − 6² − 2²) = 24 ; formes différentes : 10² − (36 + 4 + 4) = 56
-    assert R.attendu_meme == pytest.approx(24 / 56)
-    assert ens["r2"].attendu_meme is None and ens["r2"].pour_80 == 1
-    assert R.pour_80 == 1 and R.part_dominante == pytest.approx(0.8)
+    assert set(ens) == {"r1", "r2"} and R.occurrences == 5 and R.sourates == {1, 2, 3}
+    assert R.sigha[0].formes == collections.Counter({"f1": 2, "f1p": 1}) and bd[("f1p", "r1")] == "b1"
+    assert R.places["f2"] == ["1:1:3", "3:1:3"] and R.apres == {"h": 3} and R.racine_apres == {"r1": 2, "r2": 1}
+    assert R.place == {"début": 3, "fin": 2} and not hasattr(R, "paires")          # rien des paires dans le moteur 1
 
 
-def test_substitutions_rangees_dans_l_ensemble():
-    ens, bd = EN.ensembles(_units())
-    t = [{"forme_1": "f1p", "forme_2": "f1", "nature": "base", "racine": "r1", "paires": "7", "exemples": "1:1/2:2"},
-         {"forme_1": "f2", "forme_2": "f1", "nature": "racine", "racine": "r1", "paires": "5", "exemples": "1:2/3:3"},
-         {"forme_1": "x", "forme_2": "f1", "nature": "racine", "racine": "r1", "paires": "1", "exemples": ""},
-         {"forme_1": "a", "forme_2": "b", "nature": "base", "racine": "", "paires": "9", "exemples": ""}]
-    c = EN.substitutions(ens, bd, t)
-    R = ens["r1"]
-    assert (R.paires, R.paires_meme, R.mobilisees) == (12, 7, 2)
-    assert c["paires"] == 12 and c["inconnues"] == 1 and c["nature_differe"] == 0
-    assert [x["meme"] for x in R.couples] == [True, False] and R.couples[0]["sigha"] == ["f1"]
-    assert R.q is not None                      # au moins 10 paires : comparée à l'attendu
-    EN.substitutions(ens, bd, [])               # un second passage remet tout à zéro
-    assert ens["r1"].paires == 0 and ens["r1"].q is None and ens["r1"].couples == []
+def _paire(id_, couleurs):
+    return {"id": id_, "texte_a": "f1 h f2", "refs_a": "1:1 3:1", "texte_b": "f1p h g", "refs_b": "2:1", "couleurs": couleurs}
 
 
-def test_binom_et_bh():
-    assert EN.binom_p(5, 10, 0.5) == pytest.approx(1.0)
-    assert EN.binom_p(10, 10, 0.5) == pytest.approx(2 / 1024)
-    assert EN.bh([0.01, 0.04, 0.5]) == pytest.approx([0.03, 0.06, 0.5])
+def test_moteur_2_paires_et_endroits():
+    inv = _inv()
+    rs, n = RP.lire([_paire("S1", "r0=1:r1 . . | r0=1:r1 . .")], IN.textes(inv))
+    f = rs["r1"].faces[0]
+    assert (f.a, f.b, f.sorte) == ("f1", "f1p", "base") and f.paires == {"S1"}
+    assert f.endroits == {"1:1:1", "3:1:1", "2:1:1"}                # le texte A est à deux endroits du Coran
+    assert rs["r1"].presente == 5 and n["presente"]["r2"] == 1
+    RP.controler(rs, inv)
+    s = RP.resume(rs, n, inv)
+    assert s["pas_vues_varier"] == [("r2", 1)] and s["hors_des_paires"] == []
 
 
-def test_vrai_coran_et_limites():
+def test_meme_base_ecrite_sans_la_racine():
+    inv = _inv()
+    rs, n = RP.lire([_paire("S1", ". . r2=1:r1 | . . r2=1:r1")], IN.textes(inv))        # g est de r2, pas de r1
+    assert rs == {} and n["ecartes"] == 1 and n["liste_ecartes"] == [["f2", "g", "r1", "S1"]]
+
+
+def test_controle_bloquant():
+    inv = _inv()
+    rs, _ = RP.lire([_paire("S1", "r0=1:r1 . . | r0=1:r1 . .")], IN.textes(inv))
+    rs["r1"].faces[0].endroits.add("1:1:2")                          # un mot qui n'est pas de la racine
+    with pytest.raises(ValueError):
+        RP.controler(rs, inv)
+
+
+def test_vrai_coran_un_seul_inventaire():
     from etude import corpus as C
-    ens, bd = EN.ensembles(C.load())
+    u = C.load()
+    inv = IN.construire(u)
+    IN.controler(inv, u)
+    ens, _ = EN.ensembles(inv)
     s = EN.resume(ens)
-    assert s["racines"] > 1500 and s["sigha"] >= s["racines"] and s["formes"] >= s["sigha"]
+    assert s["occurrences"] == int((inv["sorte"] == "racine").sum()) and s["racines"] > 1500
     assert sum(s["par_sigha"].values()) == s["racines"] == sum(s["par_bases"].values())
     assert s["bases"] <= s["sigha"] == s["formes"]          # M-102 : les صيغ sont les formes écrites, la base les regroupe
-    assert all(R.attendu_meme is None or 0 <= R.attendu_meme <= 1 for R in ens.values())
     assert EN.coupures_ta(ens) > 0              # limite connue, signalée sur la page
+    with pytest.raises(ValueError):
+        IN.controler(inv.iloc[1:], u)

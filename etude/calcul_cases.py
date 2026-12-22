@@ -13,6 +13,7 @@ import yaml
 
 from . import cases as CA
 from . import ensembles as EN
+from . import inventaire as IN
 from . import pages_cases as PCA
 from .chemins import ETUDE_DIR, SORTIES
 
@@ -31,7 +32,7 @@ def calculer(units, r, cadres, fs, Q, sorties=SORTIES) -> dict:
     s["etendu"] = CA.resume_etendu(cs)
     ctl = CA.controle(cs, rb)
     ctl["etendu"] = CA.controle_etendu(cs, rb)
-    ens, _ = EN.ensembles(units)
+    ens, _ = EN.ensembles(IN.construire(units))
     n_sigha = {k: len(v.sigha) for k, v in ens.items()}
     CA.table(cs).to_csv(sorties / "tables" / "cases_ensembles.csv", index=False, encoding="utf-8-sig")
     (sorties / "cases.html").write_text(PCA.page_cases(cs, rb, n_sigha, s, ctl), encoding="utf-8")

@@ -48,9 +48,10 @@ ETAGES = [
          ("essai_m104.html", "Essai M-104", "votre proposition : les حروف comptés seulement quand ils se répètent avec le mot ; mesure, rien de changé", False),
          ("essai_m98.html", "Essai M-98", "votre remarque : le mot de même racine pris loin de la partie commune ; avant et après, sur toutes les paires", False)]},
     {"id": "racines", "niveau": "description", "nom": "Les racines",
-     "phrase": "Chaque racine, ses bases et ses صيغ dans le Coran (M-52, M-102).",
+     "phrase": "Deux moteurs, un seul inventaire (M-121) : la racine en elle-même, dans tout le Coran ; la racine dans les paires, quelle صيغة en face de quelle autre.",
      "pages": [
-         ("ensembles.html", "Racines, bases et صيغ", "une fiche par racine : ses bases, ses صيغ (les formes écrites), ses substitutions dans les paires", False)]},
+         ("ensembles.html", "Les racines dans le Coran", "tout le Coran, sans les paires : ses bases, ses صيغ, toutes ses places, ses voisins (M-121)", False),
+         ("racines_paires.html", "Les racines dans les paires", "les paires seulement : quelle صيغة en face de quelle autre, compté en paires et en endroits (M-121)", False)]},
     {"id": "typologie", "niveau": "analyse", "nom": "La typologie",
      "phrase": "Ranger les paires : la forme de ce qu'elles partagent, la composition, les trous et leurs natures, la répétition ; les vues de la porte (M-58, M-89, M-91).",
      "pages": [
