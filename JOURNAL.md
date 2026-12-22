@@ -4833,3 +4833,22 @@ d'ensemble des portes, dans une optique critique, avec des idées.
 - Contrôles : aucune paire d'avant ne sort ; les paires jugées sont toujours là ; les 201 signalées sous leurs versets.
 - **Revue critique** (mesures) : chevauchement des portes ; vos jugements par porte et par part identique ; seuils de la
   porte 1 (3 à 6 mots ; fréquence 1, 2, 4 %) ; poids de la longueur.
+
+#### Fait M-117 (2026-12-22)
+Code `3cd08a4` ; calcul entier 44 contrôles sur 44, 2 620 s (3 028 avant : 11 étapes vont trois à la fois).
+- **Porte « une zone »** : segments 34 425 → **35 052** (627 entrent, 180 par l'ancienne lecture et 447 par la relue ; aucune ne
+  sort) ; versets 43 552 → 43 645. `و ٱتَّقُوا ٱللَّه` / `و ٱتَّقُوا ٱللَّه لَعَلّكُم تُفْلِحُون` est entrée. **964** paires à une zone d'un
+  texte court et d'un long restent dehors, faute de la moitié identique (462 « formule seule ») : `court_long_souple.csv`.
+- **Familles** : ces paires sont des ponts (la plus grande famille passerait de 1 397 à 1 686 textes) ; par défaut elles ne
+  construisent pas les familles (`familles_court_long: false`), qui ne changent pas (794, 1 056, 1 397). Question M-117 (5).
+- **Versets sans segments** : les 201 sont maintenant 195 (6 ont gagné une paire de segments) ; signalées en tête de leurs versets.
+- **Couverture** : 79 % des cases en paire (segments), 88 % (versets) ; sondes (a) et (e) retirées, (b) récrite.
+- **Revue critique** (page « Revue critique de la porte ») :
+  - 5 737 paires sur 28 251 passent par plusieurs des portes 1, 2, 3 ; la fiche n'en nomme qu'une (sauf 1+2) ;
+  - « paire » réunit un même texte qui varie (10 870), une partie commune (17 890), des mots communs sans suite de 3 mots
+    (6 292 ; versets : 15 498). Vos 13 « non » : 2, 2 et 9 ;
+  - porte 1 seule : 10 174 paires sur 15 830 sont juste à 4 mots comptés ; à 3 mots, la porte 1 en prendrait 65 562, à 5, 6 474.
+    Ses 10 « non » ont tous moins de 40 % de mots identiques. La limite de 2 % des mots fréquents compte peu (17 690 à 18 697) ;
+  - vos jugements ne portent que sur des paires prises par une porte ; 24 paires jugées sont devenues des structures (14 « oui »).
+- Correction d'un chiffre donné dans A_TRANCHER avant le calcul : 6 358 et 15 505 paires de mots communs étaient ceux de la
+  porte d'avant.
