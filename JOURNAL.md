@@ -4750,3 +4750,31 @@ après ».
     racine (`فَٱكْتُبُوه` / `كُتِب`, `ٱلْكِتَٰب`) ou un mot de plus (`إِذَا`).
   - Page « Les formules du registre » (souple, versets), dans l'entrée « Les paires ».
 - Reste : M-115 (1), l'avis de l'auteur sur l'essai.
+
+### M-116 — Revue des portes et de la couverture (2026-12-22, questions de l'auteur ; protocole fixé avant le calcul ; rien ne change)
+L'auteur : « est-ce qu'on peut séparer la logique du tri des حروف des autres mots ? est-ce qu'on peut fusionner les
+portes 2 et "courte", j'ai l'impression qu'elles ont la même logique ? est-ce que le seuil dans la porte 3 est
+indispensable ? est-ce qu'on peut séparer la logique de tri des racines, bases, formes de la logique de تطابق ? […]
+l'entrée "couverture" : avec tous les changements, ses remarques restent-elles valides ? peut-on sauver des paires qui
+restent en dehors du tri ? »
+Essai sur les **segments souples**, matériau d'aujourd'hui (code de M-115). Rien n'est changé dans la porte. Page
+« Essai M-116 », table `tables/essai_m116.json`.
+1. **Les حروف.** Ce que sont les mots surveillés de la porte 1 (حروف au sens de M-104 ; autres mots sans racine ; mots
+   pleins fréquents, 2 % des textes). Trois portes comparées : la porte d'aujourd'hui (les deux lectures, M-109) ; la
+   relue seule (règle B : un حرف compte seulement ancré) ; une porte des **mots pleins seuls** (aucun حرف ne compte,
+   même ancré ; même relue, sans ancrage). Paires gardées, perdues, gagnées.
+2. **Porte 2 et porte courte.** Leurs règles côte à côte. Les paires qu'aucune porte ne peut prendre aujourd'hui : un
+   texte de 2 ou 3 cases et un texte de 4 cases ou plus, une seule zone, au moins 2 mots identiques dont un mot non
+   surveillé (le court inclus en entier dans le long, ou une zone remplacée) ; et les paires de deux textes courts à une
+   zone que la porte courte laisse (pas de mot non surveillé identique).
+3. **Le seuil de la porte 3** (au moins la moitié des mots du plus long texte identiques). La porte 3 refaite sans ce
+   seuil (au plus 2 zones, au moins 3 mots identiques, deux mots consécutifs communs, textes de 4 cases ou plus) :
+   paires nouvelles par tranche de part identique (0,4 ; 0,3 ; 0,2 ; 0,1 ; 0), rangées en « formule seule » (M-115),
+   « structure de حروف » (M-113, aucun mot plein identique) et « autre ».
+4. **Formes et تطابق, bases et racines.** Les portes 2, 3 et courte refaites avec un alignement des seules formes
+   identiques (les mots de même base ou de même racine ne sont plus alignés) : paires perdues, gagnées. Le nombre de
+   paires de l'échelle (bases, racines).
+5. **La couverture.** Ce qui a changé depuis l'écriture de ses remarques (portes de l'échelle, porte courte, relue,
+   structures, formules) ; les paires « hors du tri » qu'on pourrait sauver (2, 3 ci-dessus ; les paires de versets sans
+   paire de segments).
+Description et comptes seulement ; aucune comparaison au hasard.
