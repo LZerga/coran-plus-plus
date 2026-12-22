@@ -125,12 +125,14 @@ class Essai:
             HU.ANCRES["B"] = sauve
         L1 = PH.Lecteur(self.E, self.qh, self.Qs, self.params)  # séparée : les حروف ancrés ; tout autre mot compte
         cand1 = L1.candidats() | self.dans
-        separee, portes1 = set(), collections.Counter()
+        separee, portes1, portes_g = set(), collections.Counter(), collections.Counter()
         for k in cand1:
             ps, pl = L1.relue(*k)
             if pl and ps:
                 separee.add(k)
                 portes1[PH.nom_porte(ps)] += 1
+                if k not in relue_b:
+                    portes_g[PH.nom_porte(ps)] += 1
         deg = lambda k: -float(self.paires[k]["degre"]) if k in self.paires else 0   # noqa: E731
         sep_g = sorted(separee - now, key=lambda k: -self.poids(k))
 
@@ -149,6 +151,7 @@ class Essai:
                 "candidats": len(cand), "portes_pleins_seuls": dict(portes0),
                 "raccourcies_libres": rac_libres, "raccourcies_ancres": rac_ancres,
                 "separee": len(separee), "candidats_separee": len(cand1), "portes_separee": dict(portes1),
+                "portes_separee_gagnees": dict(portes_g.most_common()),
                 "separee_gagnees": len(sep_g), "separee_perdues": len(now - separee),
                 "separee_gagnees_sur_relue": len(separee - relue_b), "separee_perdues_sur_relue": len(relue_b - separee),
                 "ex_separee": [self.ex(k) for k in sep_g[:N_EX]],
@@ -213,6 +216,12 @@ class Essai:
             "trou_moitie_hors_formule": sum(1 for _, _, f, mo in trou if mo and not f),
             "porte2_sous_moitie": len(p2m), "porte2_sous_moitie_formule": sum(1 for k in p2m if fo_desc.get(k)),
             "porte2_pure": sum(1 for x in self.paires.values() if x["porte"] == "2"),
+            "porte2_sous_moitie_racines": sum(
+                1 for k in p2m if 2 * sum(int(self.paires[k][c]) for c in ("identiques", "par_base", "par_racine"))
+                >= max(len(F[k[0]]), len(F[k[1]]))),
+            "court_long_dans_la_porte": dict(collections.Counter(
+                (x["porte"] + (" (relue)" if x["lecture"] else "")) for k, x in self.paires.items()
+                if min(len(F[k[0]]), len(F[k[1]])) <= 3 < max(len(F[k[0]]), len(F[k[1]])))),
             "textes_courts_touches": len(par_court),
             "courts_les_plus_pris": [(" ".join(F[k]), n) for k, n in par_court.most_common(15)],
             "formules": formules.most_common(10),
@@ -238,6 +247,7 @@ class Essai:
         cnts = [collections.Counter(x) for x in F]
         c = collections.Counter()
         au_dessus, formules = 0, collections.Counter()
+        suites = collections.defaultdict(collections.Counter)      # « autre » : la plus longue suite identique
         ex = collections.defaultdict(list)
         for i, j in cand - self.dans:
             if sum((cnts[i] & cnts[j]).values()) < idmin:
@@ -261,10 +271,13 @@ class Essai:
                 if fo:
                     formules[fo] += 1
             c[(t, sorte)] += 1
+            if sorte == "autre":
+                suites[t][min(max((n for _, _, n in res.blocks), default=1), 6)] += 1
             if sorte == "autre" and t >= 0.3:
                 ex[t].append((part, len(ident), (i, j)))
         out = {"candidats": len(cand), "au_dessus_hors_porte": au_dessus,
                "tranches": {f"{t:.1f}": {s: c[(t, s)] for s in ("formule seule", "structure", "autre")} for t in TRANCHES},
+               "suites": {f"{t:.1f}": {str(n): suites[t][n] for n in range(1, 7)} for t in TRANCHES},
                "formules": formules.most_common(10)}
         for t in (0.4, 0.3):
             xs = sorted(ex[t], key=lambda x: (-x[0], -x[1], -self.poids(x[2])))
@@ -289,7 +302,11 @@ class Essai:
         u_ap = p1.union(*apres.values())
         perdues = sorted(u_av - u_ap, key=lambda k: -self.poids(k))
         gagnees = sorted(u_ap - u_av, key=lambda k: -self.poids(k))
-        out.update({"porte_des_formes_avant": len(u_av), "porte_des_formes_apres": len(u_ap),
+        def deplace(k) -> bool:                       # un mot de même base ou de même racine, déplacé
+            res = P.compare(E[k[0]], E[k[1]], None)
+            return any(o.kind == "O3" and any(res.matches[i][1] in (1, 2, 3) for i in o.a) for o in res.ops)
+        out.update({"perdues_deplace": sum(map(deplace, perdues)), "gagnees_deplace": sum(map(deplace, gagnees)),
+                    "porte_des_formes_avant": len(u_av), "porte_des_formes_apres": len(u_ap),
                     "perdues": len(perdues), "gagnees": len(gagnees),
                     "ex_perdues": [self.ex(k) for k in perdues[:N_EX]], "ex_gagnees": [self.ex(k) for k in gagnees[:N_EX]],
                     "echelle": dict(collections.Counter(x["porte"] for x in self.paires.values()
@@ -334,33 +351,35 @@ def _paires(xs: list[dict]) -> str:
 
 
 def _liste(xs) -> str:
-    return " · ".join(f"<span class='ar-i'>{E(a)}</span> <span class='small'>{E(str(b))}</span>" for a, b in xs)
+    return " · ".join(f"<span style='unicode-bidi:isolate;white-space:nowrap'><bdi class='ar-i' dir='rtl'>{E(a)}</bdi>"
+                      + (f" <span class='small'>({E(str(b))})</span>" if str(b) else "") + "</span>" for a, b in xs)
 
 
 def page_essai(m: dict) -> str:
     s, ph, co, p3, fs, cv = (m["surveilles"], m["portes_huruf"], m["courtes"], m["porte3"], m["formes"],
                              m["couverture"])
-    g1 = barres(list(s["mots"]), [("mots (formes) surveillés", list(s["mots"].values()), "var(--s1)")],
-                "Les mots surveillés de la porte 1, par sorte")
+    g1 = barres(list(s["occurrences"]), [("occurrences dans les textes", list(s["occurrences"].values()), "var(--s1)")],
+                "Les mots surveillés de la porte 1, par sorte (occurrences)", fmt=nb,
+                notes=[f"{nb(v)} formes" for v in s["mots"].values()])
     g2 = barres(["aujourd'hui", "relue seule (B)", "séparée", "mots pleins seuls"],
                 [("paires", [ph["aujourdhui"], ph["relue_B"], ph["separee"], ph["pleins_seuls"]], "var(--s1)")],
-                "Quatre portes : nombre de paires (segments)")
+                "Quatre portes : nombre de paires (segments)", fmt=nb)
     g3 = barres(["le court inclus", "une zone remplacée"],
                 [("formule seule (M-115)", [co["trou_inclus_formule"], co["trou_remplace_formule"]], "var(--s4)"),
                  ("autre", [co["trou_inclus"] - co["trou_inclus_formule"], co["trou_remplace"] - co["trou_remplace_formule"]],
-                  "var(--s1)")], "Un texte court et un long, une zone : paires hors de toute porte")
+                  "var(--s1)")], "Un texte court et un long, une zone : paires hors de toute porte", fmt=nb)
     tr = p3["tranches"]
     cats = [f"{t}–{float(t) + 0.1:.1f}".replace(".", ",") for t in tr]
     g4 = barres(cats, [(n, [tr[t][n] for t in tr], col) for n, col in
                        (("formule seule", "var(--s4)"), ("structure", "var(--grey)"), ("autre", "var(--s1)"))],
-                "Porte 3 sans seuil : paires nouvelles par part de mots identiques")
+                "Porte 3 sans seuil : paires nouvelles par part de mots identiques", fmt=nb)
     pts = fs["portes"]
     g5 = barres(list(pts), [("perdues", [pts[k]["perdues"] for k in pts], "var(--s2)"),
                             ("gagnées", [pts[k]["gagnees"] for k in pts], "var(--s1)")],
                 "Alignement des seules formes identiques : ce qui change")
     sv = cv["sauver"]
     g6 = barres(["un court, un long", "deux courts", "porte 3, 40–50 %", "versets"],
-                [("paires", list(sv.values()), "var(--s1)")], "Paires hors du tri qu'on pourrait sauver",
+                [("paires", list(sv.values()), "var(--s1)")], "Paires hors du tri qu'on pourrait sauver", fmt=nb,
                 notes=["hors formule seule", "sans mot non surveillé", "« autre »", "sans paire de segments"])
     tp = "".join(f"<tr><td>{E(k)}</td><td class='n'>{nb(v['avant'])}</td><td class='n'>{nb(v['apres'])}</td>"
                  f"<td class='n'>{nb(v['perdues'])}</td><td class='n'>{nb(v['gagnees'])}</td></tr>" for k, v in pts.items())
@@ -390,7 +409,7 @@ ancré à un mot plein commun) et la porte prend <b>les deux lectures ensemble</
 <p>Les mots surveillés mêlent trois sortes : {nb(s['mots']['حروف'])} حروف ({nb(s['occurrences']['حروف'])} occurrences),
 {nb(s['mots']['autres mots sans racine'])} autres mots sans racine (pronoms, démonstratifs, relatifs :
 {_liste([(w, '') for w in s['autres_exemples'][:8]])}), et {nb(s['mots']['mots pleins fréquents'])} mots pleins
-fréquents, présents dans 2 % des textes ou plus : {_liste(s['pleins_frequents'][:14])} (part des textes, en %).</p>
+fréquents, présents dans 2 % des textes ou plus (part des textes, en %) : {_liste(s['pleins_frequents'][:14])}.</p>
 {g2}
 <div class='wrap'><table><tr><th>porte</th><th class='n'>paires</th><th>ce qu'elle lit</th></tr>
 <tr><td>aujourd'hui</td><td class='n'>{nb(ph['aujourdhui'])}</td><td>l'ancienne lecture (les حروف comptent comme des mots) <b>ou</b> la relue</td></tr>
@@ -409,7 +428,8 @@ tenues par un حرف libre, {nb(ph['raccourcies_libres'])} passent sous 4 cases 
 حرف. Elles tombent alors dans le trou de la section 2 (un court et un long).</p>
 <p><b>La porte séparée</b> (une règle par sorte de mot : les حروف par l'ancrage, tous les autres mots comptés) :
 {nb(ph['separee'])} paires ; par rapport à la relue seule, {nb(ph['separee_gagnees_sur_relue'])} entrent et
-{nb(ph['separee_perdues_sur_relue'])} sortent ; par rapport à aujourd'hui, {nb(ph['separee_gagnees'])} entrent et
+{nb(ph['separee_perdues_sur_relue'])} sortent (portes d'entrée :
+{', '.join(f"{p} : {nb(n)}" for p, n in ph['portes_separee_gagnees'].items())}) ; par rapport à aujourd'hui, {nb(ph['separee_gagnees'])} entrent et
 {nb(ph['separee_perdues'])} sortent.</p>
 <details><summary>Ce que la porte séparée fait entrer (les plus répétées)</summary>{_paires(ph['ex_separee'])}</details>
 <h3>Tenues seulement par un حرف ancré (les plus proches)</h3>{_paires(ph['ex_ancres'])}
@@ -424,8 +444,10 @@ tenues par un حرف libre, {nb(ph['raccourcies_libres'])} passent sous 4 cases 
 <tr><td>un mot déplacé</td><td>refusé</td><td>compté comme une zone</td></tr>
 <tr><td>vue</td><td>« variation » si la moitié des mots est identique, sinon « partage »</td><td>toujours « variation » (2 sur 3 au moins)</td></tr></table></div>
 <p>Oui : c'est la même règle, appliquée à deux tranches de longueur, avec des minimums différents. Mais la limite laisse
-un trou : un texte de 2 ou 3 cases et un texte de 4 cases ou plus ne peuvent entrer par <b>aucune</b> porte (la porte 2
-veut 4 cases au plus court, la porte courte deux textes courts, les portes 1, 3 et l'échelle 4 cases).</p>
+un trou : la porte 2 veut 4 cases au plus court, la porte courte deux textes courts, les portes 1, 3 et l'échelle 4 cases.
+Un texte de 2 ou 3 cases et un texte de 4 cases ou plus n'entrent donc par aucune porte de l'ancienne lecture ; seule la
+relue en prend ({nb(sum(co['court_long_dans_la_porte'].values()))}), quand le long, sans ses حروف libres, n'a plus que 2 ou
+3 mots.</p>
 {g3}
 <p>Paires à une zone entre un texte court et un long : <b>{nb(co['trou'])}</b> ({nb(co['textes_courts_touches'])} textes
 courts) ; le court est inclus en entier dans le long dans {nb(co['trou_inclus'])} cas ; {nb(co['trou_formule'])} sont des
@@ -435,7 +457,8 @@ courts) ; le court est inclus en entier dans le long dans {nb(co['trou_inclus'])
 <p>Si la règle fusionnée gardait aussi le seuil de la porte 3 (au moins la moitié du plus long texte identique), elle
 prendrait {nb(co['trou_moitie'])} de ces paires ({nb(co['trou_moitie_hors_formule'])} hors formule seule), et
 {nb(co['porte2_sous_moitie'])} des {nb(co['porte2_pure'])} paires de la seule porte 2 sortiraient (dont
-{nb(co['porte2_sous_moitie_formule'])} « formule seule », M-115) : la porte 2 n'a pas de seuil, c'est d'elle que viennent la
+{nb(co['porte2_sous_moitie_formule'])} « formule seule », M-115 ; l'échelle pourrait en reprendre au plus
+{nb(co['porte2_sous_moitie_racines'])}) : la porte 2 n'a pas de seuil, c'est d'elle que viennent la
 plupart des paires « formule seule ».</p>
 <p>Deux textes courts à une zone : {nb(co['courts_une_zone'])} paires ; {nb(co['courts_dans_la_porte'])} sont dans la porte ;
 <b>{nb(co['courts_laissees'])}</b> restent dehors parce qu'aucun de leurs mots identiques n'est un mot non surveillé.</p>
@@ -448,6 +471,8 @@ plupart des paires « formule seule ».</p>
 <div class='wrap'><table><tr><th>part identique</th><th class='n'>formule seule</th><th class='n'>structure de حروف</th>
 <th class='n'>autre</th><th class='n'>total</th></tr>{t3}</table></div>
 <p class='small'>En cumul : {' ; '.join(cum)}. Formules les plus fréquentes : {_liste(p3['formules'][:6])}.</p>
+<p>Les paires « autre » entre 40 et 50 %, par la longueur de leur plus longue suite de mots identiques :
+{' ; '.join(f"{n}{' et plus' if n == '6' else ''} mot{'s' if n != '1' else ''} : <b>{nb(v)}</b>" for n, v in p3['suites']['0.4'].items())}.</p>
 <h3>« Autre », entre 40 et 50 % ({nb(p3.get('n_ex_0.4', 0))} paires)</h3>{_paires(p3.get('ex_0.4', []))}
 <details><summary>« Autre », entre 30 et 40 % ({nb(p3.get('n_ex_0.3', 0))} paires)</summary>{_paires(p3.get('ex_0.3', []))}</details>
 
@@ -460,7 +485,8 @@ construisent pas les familles. Mais le comparateur aligne aussi les mots de mêm
 <div class='wrap'><table><tr><th>porte</th><th class='n'>avant</th><th class='n'>formes seules</th><th class='n'>perdues</th>
 <th class='n'>gagnées</th></tr>{tp}</table></div>
 <p>Porte des formes (1, 2, 3, courte ensemble) : {nb(fs['porte_des_formes_avant'])} paires avant, {nb(fs['porte_des_formes_apres'])}
-avec les formes seules ; {nb(fs['perdues'])} perdues, {nb(fs['gagnees'])} gagnées.</p>
+avec les formes seules ; {nb(fs['perdues'])} perdues (dont {nb(fs['perdues_deplace'])} où un mot de même base ou de même
+racine est déplacé), {nb(fs['gagnees'])} gagnées (dont {nb(fs['gagnees_deplace'])}).</p>
 <details><summary>Perdues</summary>{_paires(fs['ex_perdues'])}</details>
 <details><summary>Gagnées</summary>{_paires(fs['ex_gagnees'])}</details>
 
@@ -489,6 +515,10 @@ def main() -> None:
     from . import corpus as C
     from . import recensement as R
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--page" in sys.argv:                                # la page seule, depuis la table
+        m = json.loads((SORTIES / "tables" / "essai_m116.json").read_text(encoding="utf-8"))
+        (SORTIES / "essai_m116.html").write_text(page_essai(m), encoding="utf-8")
+        return
     t0 = time.time()
     params = yaml.safe_load((ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8"))
     r = R.recenser(C.load(), D, params)
