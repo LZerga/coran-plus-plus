@@ -14,7 +14,7 @@ from . import huruf as HU
 from . import pairs as P
 from . import portes as PO
 
-NOMS = ("1", "2", "3", "bases", "racines", "courte")
+NOMS = ("1", "2", "3", "bases", "racines", "courte", "court_long")     # les deux derniers : la porte 2 (M-117)
 LECTURE = "sans حروف"
 
 
@@ -73,9 +73,11 @@ class Lecteur:
                 out.add("bases")
             elif k[0] + k[1] + k[2] + k[3] >= smin * lmax:
                 out.add("racines")
-        if 2 <= na <= pp["porte2_court_min"] - 1 and 2 <= nb_ <= pp["porte2_court_min"] - 1 and e0 >= 2 \
+        # la porte « une zone » quand le plus court a 2 ou 3 mots (M-46, M-117) : la moitié du plus long identique
+        if 2 <= court < pp["porte2_court_min"] and e0 >= 2 and e0 >= smin * lmax \
+                and (pp.get("une_zone_long", True) or lmax < pp["porte2_court_min"]) \
                 and any(m[x][1] == 0 and FA[x] not in self.Q and not ha[x] for x in garde) and len(z) <= 1:
-            out.add("courte")
+            out.add("courte" if lmax < pp["porte2_court_min"] else "court_long")
         return out, True
 
     def candidats(self) -> set[tuple[int, int]]:
@@ -103,15 +105,14 @@ class Lecteur:
             G = [[PO.ecriture(e, nom) for e in x] for x in self.E]
             Gs = [[g for g, h in zip(x, hs) if not h] for x, hs in zip(G, self.H)]
             cand |= set(PO.porte1(G, self.Qs[nom], self.params)) | set(PO.porte1(Gs, self.Qs[nom], self.params))
-        courts = [k for k, x in enumerate(self.Fs) if 1 <= len(x) <= nmin - 1]
-        post = collections.defaultdict(set)
-        for k in courts:
-            for w in set(self.Fs[k]):
-                if w not in self.Q:
-                    post[w].add(k)
+        post = collections.defaultdict(set)            # un texte court (sans ses حروف) et un texte au plus deux fois plus long
+        for k, x in enumerate(self.Fs):
+            if 1 <= len(x) <= int((nmin - 1) / smin):
+                for w in set(x):
+                    if w not in self.Q:
+                        post[w].add(k)
         for ks in post.values():
-            ks = sorted(ks)
-            cand |= {(a, b) for u, a in enumerate(ks) for b in ks[u + 1:]}
+            cand |= {(min(a, b), max(a, b)) for a in ks if len(self.Fs[a]) < nmin for b in ks if a != b}
         return cand
 
 
@@ -121,7 +122,7 @@ def nom_porte(ps: set[str]) -> str:
     """La porte d'une paire nouvelle, dans l'ordre de l'ancienne porte : 1 et 2, puis 3, puis l'échelle, puis courte."""
     if "1" in ps and "2" in ps:
         return "1+2"
-    for p in ("1", "2", "3", "bases", "racines", "courte"):
+    for p in ("1", "2", "3", "bases", "racines", "courte", "court_long"):
         if p in ps:
             return p
     return ""

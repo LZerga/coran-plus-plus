@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 import webbrowser
+from concurrent.futures import ThreadPoolExecutor
 
 from . import trace
 from .chemins import ETUDE_DIR, SORTIES
@@ -44,12 +45,39 @@ ETAPES = [   # (nom, arguments de python)
     ("le segment seul (M-111)", ["-m", "etude.segment_seul"]),
     ("la vue des حروف (M-108)", ["-m", "etude.vue_huruf"]),
     ("essai M-108 : la porte relue", ["-m", "etude.essai_m108"]),
-    ("essai M-116 : revue des portes et de la couverture", ["-m", "etude.essai_m116"]),
+    ("revue critique de la porte (M-117)", ["-m", "etude.revue_portes"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
     ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
     ("revue de la description (M-93, M-95)", ["-m", "etude.audit"]),
     ("pages de la revue", ["-m", "etude.pages_audit"]),
 ]
+
+
+# M-117 : ces étapes lisent les tables du calcul principal et n'écrivent que leurs propres fichiers ; elles vont trois à la fois
+ENSEMBLE = {"etude.calcul_couverture", "etude.composition", "etude.essai_m96", "etude.essai_m98", "etude.essai_m104",
+            "etude.listes_m106", "etude.structures_huruf", "etude.familles_huruf", "etude.segment_seul", "etude.vue_huruf",
+            "etude.essai_m108"}
+
+
+def _groupes(etapes) -> list[list]:
+    """Les étapes dans l'ordre ; les voisines de `ENSEMBLE` forment un seul groupe."""
+    out: list[list] = []
+    for e in etapes:
+        ens = e[1][-1] in ENSEMBLE
+        if ens and out and out[-1][0][1][-1] in ENSEMBLE:
+            out[-1].append(e)
+        else:
+            out.append([e])
+    return out
+
+
+def _etape(e) -> dict:
+    nom, args = e
+    t = time.time()
+    print(f"— {nom} …", flush=True)
+    p = subprocess.run([sys.executable, "-X", "utf8", *args], cwd=ETUDE_DIR)
+    return {"nom": nom, "commande": "python " + " ".join(args), "secondes": round(time.time() - t, 1),
+            "code_retour": p.returncode}
 
 
 def code_enregistre() -> bool:
@@ -68,15 +96,14 @@ def main() -> None:
     journal = {"code": trace.code(), "date": datetime.date.today().isoformat(), "essai": essai, "etapes": []}
     fichier = SORTIES / "tables" / "calcul_entier.json"
     fichier.parent.mkdir(parents=True, exist_ok=True)
-    for nom, args in ETAPES:
-        t = time.time()
-        print(f"— {nom} …", flush=True)
-        p = subprocess.run([sys.executable, "-X", "utf8", *args], cwd=ETUDE_DIR)
-        journal["etapes"].append({"nom": nom, "commande": "python " + " ".join(args), "secondes": round(time.time() - t, 1),
-                                  "code_retour": p.returncode})
+    for groupe in _groupes(ETAPES):
+        with ThreadPoolExecutor(3) as pool:
+            faites = list(pool.map(_etape, groupe))
+        journal["etapes"].extend(faites)
         fichier.write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
-        if p.returncode:
-            raise SystemExit(f"arrêt : l'étape « {nom} » a échoué (code {p.returncode})")
+        for x in faites:
+            if x["code_retour"]:
+                raise SystemExit(f"arrêt : l'étape « {x['nom']} » a échoué (code {x['code_retour']})")
     from . import pages, plan
     pages.refaire_nav(SORTIES)
     plan.ecrire(SORTIES)

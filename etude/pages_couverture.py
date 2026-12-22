@@ -74,7 +74,7 @@ def page(out: dict) -> str:
                     f"<td class='n'>{c['versets'].get(c_, 0):,}</td><td class='n'>{_pc(c['versets'].get(c_, 0), c['versets_total'])}</td></tr>")
     vues = "".join(f"<li>vue « {E({'formule': 'partage'}.get(v, v))} » : {s['cases'].get('vue ' + v, 0):,} cases ({_pc(s['cases'].get('vue ' + v, 0), s['cases_total'])})</li>"
                    for v in ("variation", "formule", "a_verifier"))
-    b, c, sv, r = so["bases"], so["coupure"], so["surveilles"], so["racines"]
+    c, sv, cl, po = so["coupure"], so["surveilles"], so["court_long"], so["porte"]
     corps = f"""
 <h1>Couverture du Coran et paires manquées (M-42)</h1>
 <p>Combien du Coran les paires touchent-elles, et quelles paires la porte peut-elle manquer ? Description, sans test.
@@ -90,29 +90,23 @@ références s'ouvrent sur le texte du verset (cliquer).</p>
 <p class='small'>Segments souples : {s['segments']:,} segments, {s['textes']:,} textes différents, {s['textes_en_paire']:,} textes
 dans au moins une des {s['fiches']:,} paires de la porte. Par vue (un segment peut être dans plusieurs) :</p><ul>{vues}</ul>
 {_sourates(s['par_sourate'])}
-<h2>2. Les paires qu'on peut manquer : quatre sondes</h2>
-<h3>(a) Par bases : des mots qui ne diffèrent que d'une lettre collée ou d'un pronom</h3>
-<p>La porte compte des formes identiques ; <bdi class='ar'>عَلِيم</bdi> et <bdi class='ar'>عَلِيما</bdi> n'y sont pas un mot
-commun. Refaite sur les bases, la porte 1 compte {b['paires_bases']:,} paires ; <b>{b['nouvelles']:,}</b> n'étaient pas dans
-la porte par formes, dont <b>{b['nouvelles_variation']:,}</b> où au moins la moitié des bases du plus long texte sont
-communes (des « variations » qu'on ne voit qu'aux bases). Les plus proches :</p>
-{_exemples(b['exemples'], 'part des bases communes')}
-<h3>(e) Par racines : le même ensemble des صيغ (M-44)</h3>
-<p>Chaque mot est écrit par sa racine quand il en a une. La porte 1 refaite ainsi compte {r['paires_racines']:,} paires ;
-{r['nouvelles']:,} n'étaient ni dans la porte par formes, ni dans la porte par bases. Sur les {r['paires']:,} paires (textes
-d'au moins 4 cases) qui entrent par les bases ou par les racines mais pas par les formes, combien ont la moitié des mots
-du plus long texte alignés :</p>
-<ul><li>en comptant les seules formes identiques (تطابق) : <b>{r['formes']:,}</b> ;</li>
-<li>en comptant aussi les mots de même base (une lettre ou un pronom) : <b>{r['bases']:,}</b> ;</li>
-<li>en comptant aussi les mots de même racine, autre base : <b>{r['racines']:,}</b>, dont {r['seulement_par_la_racine']:,}
-grâce à la racine seule. Les plus proches :</li></ul>
-{_exemples(r['exemples'], 'part des mots alignés (formes, bases, racines)')}
-<h3>(b) Les textes trop courts</h3>
-<p>{so['courts']['textes']:,} textes de 2 ou 3 cases ({so['courts']['occurrences']:,} occurrences) n'entrent jamais dans une paire
-(M-03) ; ils ne sont vus que par les cadres courts (lot 4) et les أجزاء. Parmi eux, <b>{so['courts']['paires_une_zone']:,}</b>
-paires ne diffèrent que par une seule zone avec au moins 2 mots identiques (elles servent déjà à construire les cadres
-courts, mais ne sont montrées nulle part comme paires), et {so['courts']['paires_par_base']:,} de plus le feraient en
-comptant les mots de même base. Les plus répétées :</p>
+<h2>2. Ce que la porte a changé</h2>
+<p>Trois décisions pèsent sur ces chiffres : la relue sans les حروف libres a fait entrer {po['relue']:,} paires (M-109) ; les
+{po['structures']:,} structures de حروف ne sont plus des paires (M-113), et les {po['textes_seulement_en_structure']:,} textes qui
+n'étaient en paire que par elles sont comptés dans une autre catégorie ; {po['formule_seule']:,} paires ne partagent qu'une
+formule (M-115) : elles comptent ici comme des paires, même si le registre les montre par leur formule.</p>
+<h2>3. Les paires qui restent hors de la porte</h2>
+<p>Quatre façons connues de rester dehors ; il peut y en avoir d'autres. Les mots de même base ou de même racine n'en font
+plus partie : l'échelle les prend depuis M-46.</p>
+<h3>(a) Un texte de 2 ou 3 cases et un texte bien plus long</h3>
+<p>La porte « une zone » prend un texte court quand la moitié du plus long est identique (M-117). <b>{cl['paires']:,}</b> paires à
+une zone, avec 2 mots identiques ou plus, restent en dessous. Elles sont toutes dans
+<code>tables/court_long_souple.csv</code>. Les plus proches :</p>
+{_exemples(cl['exemples'], 'mots identiques / plus long')}
+<h3>(b) Deux textes courts</h3>
+<p>{so['courts']['textes']:,} textes ont 2 ou 3 cases ({so['courts']['occurrences']:,} occurrences). La porte « une zone » prend
+{so['courts']['pris']:,} paires dont un texte au moins est court. <b>{so['courts']['paires']:,}</b> paires de deux textes courts à une
+zone restent dehors : leurs mots identiques sont tous des mots surveillés.</p>
 {_exemples(so['courts']['exemples'], '')}
 <h3>(c) Des paires faites seulement de mots surveillés</h3>
 <p>{sv['paires']:,} paires de textes d'au moins 4 cases ont au moins 4 formes communes, mais pas 4 mots comptés : leurs
@@ -121,8 +115,9 @@ hors de toute suite commune. Celles qui ont le plus de formes communes :</p>
 {_exemples(sv['exemples'], 'formes communes')}
 <h3>(d) La coupure des segments</h3>
 <p>Sur les {c['paires_versets']:,} paires de la porte des versets, <b>{c['sans_segments_en_paire']:,}</b> n'ont aucun couple de
-segments en paire (dont {c['dont_variation']:,} de la vue « variation ») : la ressemblance passe par-dessus une pause, ou
-se dilue quand le verset est coupé. Les {c['dont_variation']:,} de la vue « variation » :</p>
+segments en paire : la ressemblance passe par-dessus une pause, ou se dilue quand le verset est coupé. Les
+<b>{c['dont_variation']:,}</b> de la vue « variation » sont signalées dans le registre des segments, en tête de leurs versets
+(M-117) :</p>
 {_exemples(c['exemples_variation'], 'mots identiques / plus long')}
 <details><summary class='small'>Les autres (vue « partage » ou « à vérifier »), les plus proches</summary>
 {_exemples(c['exemples'], 'mots identiques / plus long')}</details>

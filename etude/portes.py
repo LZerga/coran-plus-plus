@@ -15,7 +15,8 @@ Trois étages (décision de l'auteur, M-16) :
   quand ses mots alignés identiques ou de même base (une lettre ou un pronom) font la moitié du plus long texte, sinon
   par la porte « racines » en comptant aussi les mots de même racine (autre base) ; **M-03 assouplie** : deux textes de
   2 ou 3 cases à une seule zone, avec au moins 2 mots identiques dont un mot non surveillé, entrent par la porte
-  « courte » ; chaque fiche porte sa **composition** (mots identiques, de même base, de même racine).
+  « courte » ; M-117 : cette porte est fondue dans la porte 2, « une zone » : quand le plus court texte a 2 ou 3 cases,
+  2 mots identiques dont un non surveillé et la moitié du plus long texte identique ; chaque fiche porte sa **composition** (mots identiques, de même base, de même racine).
 
 Un mot commun est une forme identique (تطابق, E0) ; une forme répétée compte une fois. Les zones sont comptées
 « milieu » (M-11) : un ajout ou un retrait collé à un autre changement fait une seule zone ; deux remplacements
@@ -36,8 +37,8 @@ from .recensement import Recensement, niveau, nom_op
 DISPOSITIONS = ("groupés dans les deux", "dispersés dans un seul", "dispersés dans les deux")
 TRANCHES = [(4, 4), (5, 5), (6, 6), (7, 10), (11, 10_000), (2, 3)]   # longueur du plus court texte (2–3 : M-46)
 NOMS_TRANCHES = ["4", "5", "6", "7–10", "11 +", "2–3"]
-PORTES = ("1", "2", "1+2", "3", "bases", "racines", "courte")
-ECHELLE = ("bases", "racines", "courte")          # M-46 : leurs paires vont dans la vue « variation »
+PORTES = ("1", "2", "1+2", "3", "bases", "racines")          # M-117 : la porte « courte » est fondue dans la porte 2
+ECHELLE = ("bases", "racines")          # M-46 : leurs paires vont dans la vue « variation »
 
 
 @dataclass
@@ -69,6 +70,8 @@ class Fiche:
     tachabuh: list[str] = field(default_factory=list)  # M-46 : « a → b (base | racine) », mots alignés non identiques
     structure: bool = False         # M-113 : aucun mot plein commun : une structure de حروف, pas une paire de mots
     relue: bool = True              # M-111 : la paire passe aussi la porte relue sans les حروف non ancrés
+    court: bool = False             # M-117 : porte « une zone », le plus court texte a 2 ou 3 cases (ancienne porte courte)
+    court_long: bool = False        # M-117 : … face à un texte plus long : un pont, qui ne construit pas les familles
     lecture: str = ""               # M-109 : « sans حروف » si seule la porte relue sans les حروف non ancrés la fait entrer
 
 
@@ -338,25 +341,27 @@ def porte_echelle(E, F, dans: set, Qs: dict, params: dict) -> dict[tuple[int, in
 
 
 def porte_courte(E, F, Q: set[str], params: dict) -> dict[tuple[int, int], P.PairResult]:
-    """M-46 (M-03 assouplie, critère b de M-45) : deux textes de 2 ou 3 cases, une seule zone, au moins 2 mots
-    identiques dont au moins un mot non surveillé."""
-    lmin, lmax = 2, params["porte"]["porte2_court_min"] - 1
-    court = [k for k, x in enumerate(F) if lmin <= len(x) <= lmax]
+    """La porte « une zone » quand le plus court texte a 2 ou 3 cases (M-46, élargie par M-117) : une seule zone, au moins
+    2 mots identiques dont un mot non surveillé, et la moitié du plus long texte identique (`degre_min` ; toujours vrai
+    pour deux textes courts : 2 mots sur 3)."""
+    nmin, smin = params["porte"]["porte2_court_min"], params["vues"]["variation_degre_min"]
+    long_max = int((nmin - 1) / smin) if params["porte"].get("une_zone_long", True) else nmin - 1
     post = collections.defaultdict(set)
-    for k in court:
-        for w in set(F[k]):
-            if w not in Q:
-                post[w].add(k)
+    for k, x in enumerate(F):
+        if 2 <= len(x) <= long_max:
+            for w in set(x):
+                if w not in Q:
+                    post[w].add(k)
     cand = set()
     for ks in post.values():
-        if len(ks) > 1:
-            ks = sorted(ks)
-            cand |= {(a, b) for u, a in enumerate(ks) for b in ks[u + 1:]}
+        courts = [k for k in ks if len(F[k]) < nmin]
+        cand |= {(min(a, b), max(a, b)) for a in courts for b in ks if a != b}
     out = {}
     for a, b in sorted(cand):
         res = P.compare(E[a], E[b], None)
         ident = [i for i, (_, c) in res.matches.items() if c == 0]
-        if len(ident) >= 2 and any(F[a][i] not in Q for i in ident) and len(zones(res)) == 1:
+        if len(ident) >= 2 and len(ident) >= smin * max(len(F[a]), len(F[b])) \
+                and any(F[a][i] not in Q for i in ident) and len(zones(res)) == 1:
             out[(a, b)] = res
     return out
 
@@ -506,17 +511,22 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
         out.append(fiche(E, F, k[0], k[1], nom, False, 0, Q, params, res))
     for k, res in sorted(pc.items()):                              # M-46 : M-03 assouplie
         if k not in dans and k not in pe:
-            out.append(fiche(E, F, k[0], k[1], "courte", False, 0, Q, params, res))
+            f = fiche(E, F, k[0], k[1], "2", False, 0, Q, params, res)     # M-117 : la porte « une zone »
+            f.court = True
+            f.court_long = max(len(F[k[0]]), len(F[k[1]])) >= params["porte"]["porte2_court_min"]
+            out.append(f)
     if params["porte"].get("huruf") in ("A", "B"):                # M-109 : les deux lectures ensemble
         from . import porte_huruf as PH
         deja = {(f.a, f.b) for f in out}
         L = PH.Lecteur(E, Q, Qs or {}, params)
         for f in out:                                              # M-111 : l'ancienne paire passe-t-elle la relue ?
             ps, plein = L.relue(f.a, f.b)
-            f.relue = bool(ps) and plein
+            f.relue = bool(ps - {"court_long"}) and plein
+            f.court_long = f.court_long and not f.relue            # prise aussi par une autre porte de la relue : pas un pont
             f.structure = not plein
         for k, (nom, _) in sorted(PH.entrees(E, Q, Qs or {}, params, deja, L).items()):
-            f = fiche(E, F, k[0], k[1], nom, False, 0, Q, params)     # la fiche lit le texte entier, comme les autres
+            f = fiche(E, F, k[0], k[1], "2" if nom in ("courte", "court_long") else nom, False, 0, Q, params)     # lue sur le texte entier
+            f.court, f.court_long = nom in ("courte", "court_long"), nom == "court_long"
             f.lecture = PH.LECTURE
             out.append(f)
     return out
@@ -553,6 +563,8 @@ def vue_familles(fiches: list[Fiche], params: dict) -> list[Fiche]:
     v = vue(fiches, "variation", params)
     if not params["porte"].get("familles_porte3"):                 # M-50 : la porte 3 reste un pont, montré à part
         v = [f for f in v if f.porte != "3"]
+    if not params["porte"].get("familles_court_long"):             # M-117 : un texte court et un long : un pont
+        v = [f for f in v if not getattr(f, "court_long", False)]
     mode = params["porte"].get("familles_huruf")
     if mode == "relue":                    # M-111 (réponse C) : seules les paires qui passent la porte relue sans حروف
         v = [f for f in v if getattr(f, "relue", True)]
@@ -586,7 +598,7 @@ def nom_vue(f: Fiche, params: dict) -> str:
     if f.porte == "3":     # M-50 : les sous-types validés à l'aveugle passent dans « variation » (la porte reste « 3 »)
         ok = params["vues"].get("porte3_variation") or ()
         return "variation" if sous_type_court(f) in ok else "a_verifier"
-    if f.porte in ECHELLE:
+    if f.porte in ECHELLE or getattr(f, "court", False):
         return "variation"
     return "variation" if f.degre >= params["vues"]["variation_degre_min"] else "formule"
 
@@ -669,6 +681,6 @@ def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
             "identiques": f.composition.get("identiques", 0), "par_base": f.composition.get("base", 0),
             "par_racine": f.composition.get("racine", 0), "composition": composition_txt(f.composition),
             "mots_tachabuh": " | ".join(f.tachabuh), "lecture": f.lecture,
-            "relue": f.relue,
+            "relue": f.relue, "court": f.court, "court_long": f.court_long,
         })
     return pd.DataFrame(rows)

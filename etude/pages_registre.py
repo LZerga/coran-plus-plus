@@ -28,6 +28,7 @@ CSS_REG = """<style>
 .m{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--ink2);line-height:1.35;unicode-bidi:isolate}
 .m .rf{font-variant-numeric:tabular-nums;color:var(--ink2)}
 .m .np{color:var(--s1);white-space:nowrap}.m .np::before{content:'▸ '}.e[open]>summary .np::before{content:'▾ '}
+.vs{font-size:12px;color:var(--s2);padding:8px 0 2px}.vs a{color:var(--s2)}
 .m .fs{display:block;font-size:11px;color:var(--s4);line-height:1.6}.m .fs a{color:var(--s4);display:inline-block}.m .fs .ar-i{font-size:14px}
 .m .mo{display:block;font-size:11px;color:var(--s2);line-height:1.6}.m .mo a{color:var(--s2);display:inline-block}.m .mo .ar-i{font-size:14px}
 .m .ail{color:var(--grey)}.m .a3{color:var(--s2)}
@@ -171,6 +172,14 @@ def renvoi_moules(d: str, mo: collections.Counter) -> str:
     return f"<span class='mo'>moule de <bdi>حروف</bdi> : {liens}</span>"
 
 
+def signal(xs: list | None) -> str:
+    """M-117 : le verset entier est proche d'un autre (vue « variation ») sans qu'aucun de leurs segments soit en paire."""
+    if not xs:
+        return ""
+    liens = " · ".join(f"<a href='{fichier('aya', s0)}#t{k}'>{E(autre)}</a>" for autre, k, s0 in xs)
+    return f"<div class='vs'>Le verset entier fait paire avec {liens}, sans aucune paire de segments.</div>"
+
+
 def meta(ref: str, refs: list[str]) -> str:
     """La colonne de gauche d'une ligne : la place (s:v), et combien d'autres places a ce texte (ouverte, non fermée)."""
     autres = len(refs) - 1
@@ -183,6 +192,7 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
     T, premiere, paires = r.textes, reg["premiere"], reg["paires"]
     moules = reg.get("moules", {})
     fos = reg.get("formules", {})
+    sig = reg.get("signaux") or {}
     lignes, vus, versets, donnees_t, donnees_p = [], set(), set(), {}, {}
     c = collections.Counter()
 
@@ -194,7 +204,7 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
         ancre = ""
         if ref not in versets:
             versets.add(ref)
-            ancre = f"<span id='v{ref.split(':')[1]}'></span>"
+            ancre = f"<span id='v{ref.split(':')[1]}'></span>{signal(sig.get(ref))}"
         texte = E(" ".join(T[k].forms))
         if premiere[k][0] == s and k not in vus:
             vus.add(k)
@@ -355,12 +365,14 @@ formule <b>en noir</b>, le reste du texte en gris ; la référence mène à la p
     return page(f"Les formules du registre ({NOMS_D[d]})", corps)
 
 
-def ecrire(units, r, rows: list[dict], sorties, structures: list[dict] | None = None, formules_a_part: bool = False) -> dict:
+def ecrire(units, r, rows: list[dict], sorties, structures: list[dict] | None = None, formules_a_part: bool = False,
+           signaux: dict | None = None) -> dict:
     """Les pages du registre d'un découpage ; retourne les comptes par sourate. `structures` (M-113) : les structures de
     حروف, montrées par un renvoi vers leur moule. `formules_a_part` (M-115) : les paires « formule seule », montrées par un
     renvoi vers leur formule (page `formules_registre_<d>.html`)."""
     d = r.decoupage
     reg = construire(occurrences(units, r), r, rows, structures, formules_a_part)
+    reg["signaux"] = signaux                                   # M-117 : {verset : [(autre verset, texte de verset)]}
     if formules_a_part:
         (sorties / f"formules_registre_{d}.html").write_text(page_formules(d, r, reg), encoding="utf-8")
     sourates = sorted(reg["par_sourate"])

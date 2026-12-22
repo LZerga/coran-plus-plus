@@ -98,7 +98,7 @@ def test_fiches_completes_et_rien_rejete(souple, portes):
         assert f.porte in PO.PORTES
         assert f.lecture or f.porte != "3" or (f.zones <= PARAMS["porte"]["porte3_zones_max"]
                                   and f.degre >= PARAMS["vues"]["variation_degre_min"])
-        assert f.niveau in "AB" or (f.niveau == "C" and f.porte == "courte")
+        assert f.niveau in "AB" or (f.niveau == "C" and f.court)
         c = f.composition                                                     # M-46
         assert c["identiques"] + c["base"] + c["racine"] <= min(len(souple_forms(f.a)), len(souple_forms(f.b)))
         lmax = max(len(souple_forms(f.a)), len(souple_forms(f.b)))
@@ -128,7 +128,7 @@ def test_composition_jouet():
     assert sorted(t) == ["x1 → x2 (base)", "y → yy (racine)"]
 
 
-@pytest.mark.parametrize("a,b,porte", [("2:173", "4:23", "bases"), ("7:180", "52:16", "racines"), ("7:3", "7:10", "courte")])
+@pytest.mark.parametrize("a,b,porte", [("2:173", "4:23", "bases"), ("7:180", "52:16", "racines"), ("7:3", "7:10", "2")])
 def test_echelle_et_courtes(souple, portes, a, b, porte):
     """غَفُور رَحِيم / كَان غَفُورا رَحِيما par les bases ; سَيُجْزَوْن / تُجْزَوْن par les racines ; قَلِيلا مَا تَذَكَّرُون /
     تَشْكُرُون par la porte courte (M-45)."""
@@ -138,7 +138,7 @@ def test_echelle_et_courtes(souple, portes, a, b, porte):
 
 def test_echelle_en_variation(portes):
     for f in portes.fiches:
-        if f.porte in ("bases", "racines", "courte"):
+        if f.porte in ("bases", "racines") or f.court:
             assert PO.nom_vue(f, PARAMS) == "variation"
 
 
@@ -174,3 +174,24 @@ def test_m113_structures_hors_des_paires(portes):
     assert not any(f.structure for f in portes.fiches)
     cles = {(f.a, f.b) for f in portes.fiches}
     assert not cles & {(f.a, f.b) for f in portes.structures}
+
+
+def test_m117_une_zone_court_et_long(souple, portes):
+    """M-117 : وَ ٱتَّقُوا ٱللَّه (3 cases) / … لَعَلّكُم تُفْلِحُون (5) : la porte « une zone », un pont hors des familles."""
+    fs = [f for f in portes.fiches if f.court_long]
+    assert fs and all(f.porte == "2" and f.court for f in fs)
+    assert not any(f.court_long for f in PO.vue_familles(portes.fiches, PARAMS))
+    for f in fs:
+        a, b = souple.textes[f.a].forms, souple.textes[f.b].forms
+        assert f.lecture or (2 <= min(len(a), len(b)) <= 3 and f.zones == 1 and 2 * f.composition["identiques"] >= max(len(a), len(b)))
+    assert any(f.court_long for f in _fiches_entre(souple, portes, "5:7", "2:189"))
+
+
+def test_m117_porte_courte_jouets():
+    from etude import pairs as P
+    t = lambda *ws: [P.El(w, w, None, "root", False, False, w) for w in ws]  # noqa: E731
+    E = [t("a", "b", "c"), t("a", "b", "c", "d", "e"), t("a", "b", "c", "d", "e", "f", "g")]
+    F = [[e.form for e in x] for x in E]
+    assert set(PO.porte_courte(E, F, set(), PARAMS)) == {(0, 1)}             # 3 sur 5 : oui ; 3 sur 7 : non
+    avant = {**PARAMS, "porte": {**PARAMS["porte"], "une_zone_long": False}}
+    assert not PO.porte_courte(E, F, set(), avant)

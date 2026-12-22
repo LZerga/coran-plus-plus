@@ -115,6 +115,8 @@ def main() -> None:
     tables = SORTIES / "tables"
     tables.mkdir(parents=True, exist_ok=True)
     desc = {}
+    from . import hors_porte as HP                                               # M-117
+    signaux = HP.ecrire(rec, por, {d: {f.texte for f in fo[d]} for d in rec}, params, tables)
     for d, r in rec.items():
         R.table_paires(r).to_csv(tables / f"paires_{d}.csv", index=False, encoding="utf-8-sig")
         R.table_paires(r, r.paires_c).to_csv(tables / f"paires_niveau_C_{d}.csv", index=False, encoding="utf-8-sig")
@@ -131,7 +133,8 @@ def main() -> None:
         struct_d = DS.structures(r, por[d].structures, params)                  # M-113 : les structures de حروف
         DS.ecrire_structures(struct_d, tables / f"structures_{d}.csv")
         PRE.ecrire(units, r, lignes_d, SORTIES, struct_d,                        # M-95 : le registre, par sourate
-                   bool(params["description"].get("formules_a_part")))         # M-115
+                   bool(params["description"].get("formules_a_part")),         # M-115
+                   signaux if d == "souple" else None)                          # M-117
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], params), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":

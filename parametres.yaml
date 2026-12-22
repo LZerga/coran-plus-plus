@@ -25,7 +25,10 @@ porte:                        # lot 1 bis : quelles paires on examine (M-13 à M
   porte3: true                # porte 3 (M-20) : au plus 2 zones de toute taille, le reste identique, ≥ 50 % de mots
   porte3_zones_max: 2         #   identiques (vues.variation_degre_min) ; ses paires forment la vue « à vérifier »
   echelle: [bases, racines]   # M-46 : l'échelle des portes après les formes (décision de l'auteur, 2026-11-27)
-  courtes: true               # M-46 : M-03 assouplie, textes de 2 ou 3 cases (une zone, un mot rare identique)
+  courtes: true               # M-46, M-117 : la porte 2 (« une zone ») prend aussi un texte de 2 ou 3 cases (2 mots identiques
+                              #   dont un mot non surveillé, la moitié du plus long identique)
+  une_zone_long: true         # M-117 : … face à un texte de 4 cases ou plus ; false : deux textes courts seulement (M-46)
+  familles_court_long: false  # M-117 : une paire d'un texte court et d'un long ne construit pas les familles (un pont)
   familles_echelle: false     # M-46 : les paires « bases » et « racines » ne construisent pas les familles (des ponts)
   huruf: B                    # M-109 : la porte prend aussi les paires de la porte relue sans les حروف non ancrés (règle B) ;
                               #   rien ne sort ; « aucun » : l'ancienne porte seule

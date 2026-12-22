@@ -117,7 +117,8 @@ def fiches_de_la_table(r, rows: list[dict]) -> list[SimpleNamespace]:
     idx = {" ".join(t.forms): k for k, t in enumerate(r.textes)}
     return [SimpleNamespace(a=idx[x["texte_a"]], b=idx[x["texte_b"]], porte=x["porte"], zones=int(x["zones"]),
                             degre=float(x["degre"]), contenu=[z for z in x["contenu"].split(" | ") if z],
-                            lecture=x.get("lecture", ""), relue=x.get("relue", "True") != "False")
+                            lecture=x.get("lecture", ""), relue=x.get("relue", "True") != "False",
+                            court=x.get("court") == "True", court_long=x.get("court_long") == "True")
             for x in rows]
 
 

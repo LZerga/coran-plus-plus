@@ -69,7 +69,7 @@ def _bloc(f: dict) -> int:
 GROUPES_47 = {      # groupe -> (critère sur une ligne de fiches_souple.csv, nombre de paires)
     "bases": (lambda f: f["porte"] == "bases", 20),
     "racines": (lambda f: f["porte"] == "racines", 20),
-    "courte": (lambda f: f["porte"] == "courte", 20),
+    "courte": (lambda f: f["porte"] == "courte" or f.get("court") == "True", 20),
     "témoin variation": (lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) >= 0.5, 10),
     "témoin partage faible": (lambda f: f["porte"] in ("1", "2", "1+2") and float(f["degre"]) < 0.5 and _bloc(f) < 3, 10),
 }

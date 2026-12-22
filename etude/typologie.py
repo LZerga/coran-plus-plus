@@ -146,9 +146,10 @@ def _classer_ancien(r, fiches, cadres: list[AJ.CadreXY], params: dict) -> list[C
     for f in fiches:
         A, B = F[f.a], F[f.b]
         marques = ["à vérifier"] if f.porte == "3" else []
-        if f.porte in ("bases", "racines", "courte"):           # M-46 : l'échelle et M-03 assouplie
-            marques = marques + [{"bases": "par bases", "racines": "par racines", "courte": "courte"}[f.porte]]
-        if f.degre >= seuil or f.porte in ("bases", "racines", "courte"):
+        court = getattr(f, "court", False)                      # M-117 : la porte « une zone », un texte de 2 ou 3 cases
+        if f.porte in ("bases", "racines") or court:            # M-46 : l'échelle et M-03 assouplie
+            marques = marques + ["courte" if court else {"bases": "par bases", "racines": "par racines"}[f.porte]]
+        if f.degre >= seuil or f.porte in ("bases", "racines") or court:
             out.append(Classe(f.a, f.b, sous_type_a(f, len(A), len(B)), natures_de(f.contenu), "", marques))
             continue
         if max(f.suites or [0]) >= 3:

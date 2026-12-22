@@ -30,7 +30,7 @@ def test_un_type_par_paire(classes):
     assert len(cl) == len(po.fiches) and all(c.type in TY.TYPES for c in cl)
     s = PARAMS["vues"]["variation_degre_min"]
     for f, c in zip(po.fiches, cl):
-        assert (f.degre >= s or f.porte in PO.ECHELLE) == c.type.startswith("A")      # M-46 : l'échelle en A
+        assert (f.degre >= s or f.porte in PO.ECHELLE or f.court) == c.type.startswith("A")      # M-46 : l'échelle en A
         assert c.type != "B" or max(f.suites or [0]) >= 3
         assert (c.type == "C") == bool(c.cadre)
         assert c.type != "C" or (c.cadre in c.cadres and len(c.cadres) >= 1)      # M-36 : tous les cadres ancrés notés
@@ -50,10 +50,10 @@ def test_m46_echelle_en_type_a():
     from etude import typologie as T2
     r = R.recenser(C.load(), "souple", PARAMS)
     po = PO.ouvrir(r, PARAMS)
-    fs = [f for f in po.fiches if f.porte in ("bases", "racines", "courte")]
+    fs = [f for f in po.fiches if f.porte in ("bases", "racines") or f.court]          # M-117 : `court`
     assert fs
     cl = T2.classer(r, fs, [], PARAMS)
-    noms = {"bases": "par bases", "racines": "par racines", "courte": "courte"}
+    noms = {"bases": "par bases", "racines": "par racines", "2": "courte"}
     assert all(c.type.startswith("A") and noms[f.porte] in c.marques for c, f in zip(cl, fs))
 
 

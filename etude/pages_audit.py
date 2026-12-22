@@ -39,7 +39,7 @@ CHAINE = [   # (maillon, ce qu'il fait, décisions, constat ; le constat peut re
      "juste ; les deux découpages ont les mêmes contrôles"),
     ("5. Les textes", "une suite de formes ; deux textes identiques n'en font qu'un, avec toutes leurs références",
      "M-04", "juste : aucun texte en double, toutes les références existent (contrôles)"),
-    ("6. Les paires", "la porte : portes 1, 2, 3, bases, racines, courte ; elle dit ce qu'est une paire, sans rien conclure",
+    ("6. Les paires", "la porte : portes 1, 2 (« une zone »), 3, bases, racines ; elle dit ce qu'est une paire, sans rien conclure",
      "M-16, M-20, M-46, M-50", "juste : les mêmes paires dans toutes les tables (contrôles) ; mais l'explication de « à "
      "vérifier » s'appuie encore sur le hasard (problème 8)"),
     ("7. L'alignement", "le comparateur met les mots en face : identique, même base (pronom, lettre), même racine, autre ; "

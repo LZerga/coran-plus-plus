@@ -141,78 +141,58 @@ def _ex(T, i, j, n=None) -> dict:
 
 
 def sondes(units, cs: dict, ca: dict, params) -> dict:
+    """Ce que la porte laisse dehors. M-117 : les sondes par bases (a) et par racines (e) sont retirées (l'échelle, M-46,
+    prend leurs paires : il en restait 2 et 0)."""
+    from . import hors_porte as HP
     T, F, po = cs["T"], cs["F"], cs["po"]
     dans = {(f.a, f.b) for f in po.fiches}
+    tout = dans | {(f.a, f.b) for f in po.structures}
     nmin = params["porte"]["mots_comptes_min"]
     out = {}
-    # (a) par bases
-    Fb = [[e.base for e in t.seg.els] for t in T]
-    Qb = _surveilles_bases(T, params)
-    p1b = PO.porte1(Fb, Qb, params)
-    nouv = {k: n for k, n in p1b.items() if k not in dans}
-    var = {}
-    for (i, j), n in nouv.items():
-        ci, cj = collections.Counter(Fb[i]), collections.Counter(Fb[j])
-        com = sum((ci & cj).values())
-        if min(len(F[i]), len(F[j])) >= params["niveaux"]["B"] and com >= 0.5 * max(len(F[i]), len(F[j])):
-            var[(i, j)] = com / max(len(F[i]), len(F[j]))
-    exv = sorted(var, key=lambda k: (-var[k], -len(F[k[0]]) - len(F[k[1]])))
-    out["bases"] = {"paires_bases": len(p1b), "nouvelles": len(nouv), "nouvelles_variation": len(var),
-                    "exemples": [_ex(T, i, j, round(var[(i, j)], 2)) for i, j in exv[:25]]}
-    # (e) par racines (M-44)
-    Fr = [[racine_ou_forme(e) for e in t.seg.els] for t in T]
-    p1r = PO.porte1(Fr, _surveilles_bases(T, params, racine_ou_forme), params)
-    E = [t.seg.els for t in T]
-    hors = (set(p1b) | set(p1r)) - dans
-    n = collections.Counter()
-    ex_r = []
-    for i, j in hors:
-        lmax = max(len(F[i]), len(F[j]))
-        if min(len(F[i]), len(F[j])) < params["niveaux"]["B"]:
-            continue
-        res = P.compare(E[i], E[j], None)
-        k = collections.Counter(c for _, c in res.matches.values())
-        e0, e12, e3 = k[0], k[1] + k[2], k[3]
-        n["paires"] += 1
-        n["formes"] += e0 >= 0.5 * lmax
-        n["bases"] += e0 + e12 >= 0.5 * lmax
-        n["racines"] += e0 + e12 + e3 >= 0.5 * lmax
-        if e0 + e12 < 0.5 * lmax <= e0 + e12 + e3:
-            ex_r.append(((e0 + e12 + e3) / lmax, e3, i, j))
-    ex_r.sort(key=lambda x: (-x[0], -x[1]))
-    out["racines"] = {"paires_racines": len(p1r), "nouvelles": len(set(p1r) - dans - set(p1b)), **dict(n),
-                      "seulement_par_la_racine": len(ex_r),
-                      "exemples": [_ex(T, i, j, round(v, 2)) for v, _, i, j in ex_r[:25]]}
-    # (b) trop courts
-    out["courts"] = {"textes": cs["textes_courts"], "occurrences": cs["occurrences_courts"], **paires_courtes(T, po.surveilles)}
+    # (a) un texte court et un long, une zone, moins de la moitié du long
+    cl = sorted(HP.court_long(T, po.surveilles, tout, params), key=lambda x: (-x[2], x[0], x[1]))
+    out["court_long"] = {"paires": len(cl), "exemples": [_ex(T, a, b, round(p, 2)) for a, b, p in cl[:25]]}
+    # (b) deux textes courts, une zone, sans mot non surveillé identique
+    court = [k for k, x in enumerate(F) if 2 <= len(x) <= 3]
+    post = collections.defaultdict(set)
+    for k in court:
+        for w in F[k]:
+            post[w].add(k)
+    deux = []
+    for a, b in sorted({(a, b) for ks in post.values() for a in ks for b in ks if a < b} - tout):
+        res = P.compare(T[a].seg.els, T[b].seg.els, None)
+        if sum(c == 0 for _, c in res.matches.values()) >= 2 and len(PO.zones(res)) == 1:
+            deux.append((a, b))
+    out["courts"] = {"textes": cs["textes_courts"], "occurrences": cs["occurrences_courts"], "paires": len(deux),
+                     "pris": sum(f.court for f in po.fiches), "exemples": [_ex(T, a, b) for a, b in deux[:12]]}
     # (c) mots surveillés seuls
     brut = communs_bruts(F, nmin)
-    seuls = {k: n for k, n in brut.items() if k not in dans and min(len(F[k[0]]), len(F[k[1]])) >= params["niveaux"]["B"]}
+    seuls = {k: n for k, n in brut.items() if k not in tout and min(len(F[k[0]]), len(F[k[1]])) >= params["niveaux"]["B"]}
     ex = sorted(seuls, key=lambda k: -seuls[k])
     out["surveilles"] = {"paires": len(seuls), "exemples": [_ex(T, i, j, seuls[(i, j)]) for i, j in ex[:12]]}
     # (d) coupure des segments : paires de versets sans aucun couple de segments en paire
-    v2t = collections.defaultdict(set)
-    for t in T:
-        for r in t.refs:
-            v2t[r].add(t.k)
-    voisins = collections.defaultdict(set)
-    for i, j in dans:
-        voisins[i].add(j)
-        voisins[j].add(i)
     Ta = ca["T"]
-    manquees = []
-    for f in ca["po"].fiches:
-        SA = set().union(*(v2t[r] for r in Ta[f.a].refs))
-        SB = set().union(*(v2t[r] for r in Ta[f.b].refs))
-        if not (SA & SB) and not any(voisins[x] & SB for x in SA):
-            manquees.append(f)
-    manquees.sort(key=lambda f: (-f.degre, -f.mots_communs))
+    manquees = sorted(HP.versets_sans_segments(T, dans, Ta, ca["po"].fiches), key=lambda f: (-f.degre, -f.mots_communs))
+    var = [f for f in manquees if PO.nom_vue(f, params) == "variation"]
     out["coupure"] = {"paires_versets": len(ca["po"].fiches), "sans_segments_en_paire": len(manquees),
-                      "dont_variation": sum(PO.nom_vue(f, params) == "variation" for f in manquees),
+                      "dont_variation": len(var),
                       "exemples": [_ex(Ta, f.a, f.b, round(f.degre, 2)) for f in manquees[:15]],
-                      "exemples_variation": [_ex(Ta, f.a, f.b, round(f.degre, 2)) for f in manquees
-                                             if PO.nom_vue(f, params) == "variation"]}
+                      "exemples_variation": [_ex(Ta, f.a, f.b, round(f.degre, 2)) for f in var]}
+    # ce que la porte a changé depuis M-42
+    en_paire = {k for x in dans for k in x}
+    seul_struct = {k for f in po.structures for k in (f.a, f.b)} - en_paire
+    formules = {x["formule"] for x in _table("formules_souple.csv")}
+    from . import description as DS
+    out["porte"] = {"relue": sum(bool(f.lecture) for f in po.fiches), "structures": len(po.structures),
+                    "textes_seulement_en_structure": len(seul_struct),
+                    "formule_seule": sum(bool(DS.formule_seule(T[a].seg.els, T[b].seg.els, formules, params)) for a, b in dans)}
     return out
+
+
+def _table(nom: str) -> list[dict]:
+    import csv
+    with open(SORTIES / "tables" / nom, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
 
 
 def main() -> None:

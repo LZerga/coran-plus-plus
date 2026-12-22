@@ -15,14 +15,13 @@ PORTES = [   # (porte, ce qu'elle demande) : portes.py, M-16, M-20, M-46
     ("1", "au moins 4 mots communs comptés, où qu'ils soient ; un mot surveillé (sans racine, ou présent dans au moins "
           "2 % des textes) ne compte que pris dans une suite commune d'au moins 2 mots identiques (M-16)"),
     ("2", "une seule zone de changement, tout le reste identique et à la même place (le plus court texte a au moins 4 "
-          "mots, dont au moins 3 identiques) (M-16)"),
+          "mots, dont au moins 3 identiques) (M-16) ; si le plus court n'a que 2 ou 3 mots : au moins 2 identiques, dont un "
+          "mot non surveillé, et la moitié du plus long texte (M-117)"),
     ("1+2", "les deux à la fois"),
     ("3", "seulement par la porte 3 : au plus deux zones de toute taille, le reste identique, au moins la moitié des mots "
           "identiques (M-20)"),
     ("bases", "l'échelle : les mots alignés identiques ou de même base font la moitié du plus long texte (M-46)"),
     ("racines", "l'échelle : en comptant aussi les mots de même racine (M-46)"),
-    ("courte", "deux textes de 2 ou 3 mots à une seule zone, avec au moins 2 mots identiques dont un mot non surveillé "
-               "(M-03 assouplie, M-46)"),
 ]
 NOMS_D = {"souple": "segments souples", "aya": "versets"}
 
@@ -104,7 +103,7 @@ entière.</p>
 
 <h2>4. La porte : comment les paires sont trouvées</h2>
 <p>La porte dit quelles paires de textes on décrit ; elle ne conclut rien (M-16). Une paire est notée par les portes 1
-et 2 qui l'acceptent ; sinon par la porte 3 ; sinon par l'échelle (bases, puis racines) ; sinon par la porte « courte ».</p>
+et 2 qui l'acceptent ; sinon par la porte 3 ; sinon par l'échelle (bases, puis racines).</p>
 <div class='wrap'><table><tr><th>porte</th><th>ce qu'elle demande</th><th class='n'>segments souples</th><th class='n'>versets</th></tr>
 {lignes_portes}{total}</table></div>
 <p class='small'>Le détail, avec deux graphiques : <a href='portes_souple.html'>la porte</a>

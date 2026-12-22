@@ -45,8 +45,9 @@ ci-dessous, et chacune est décrite, sans seuil, dans <a href='registre_{suf}.ht
 <tr><td><b>1</b></td><td>au moins {pp['mots_comptes_min']} mots communs, où qu'ils soient ; les {nb(len(portes.surveilles))} mots
 surveillés (sans racine dans l'annotation, ou présents dans au moins {100 * pp['frequent']:.0f} % des textes) ne comptent
 que pris dans une suite commune d'au moins {pp['suite_min']} mots identiques</td><td class='n'>{nb(n['1'])}</td></tr>
-<tr><td><b>2</b></td><td>une seule zone de changement, tout le reste identique et à la même place (le plus court texte a au
-moins {pp['porte2_court_min']} mots, dont au moins {pp['porte2_identiques_min']} identiques)</td><td class='n'>{nb(n['2'])}</td></tr>
+<tr><td><b>2</b> « une zone »</td><td>une seule zone de changement, tout le reste identique et à la même place (le plus court texte a au
+moins {pp['porte2_court_min']} mots, dont au moins {pp['porte2_identiques_min']} identiques) ; si le plus court n'a que 2 ou
+3 mots : au moins 2 identiques, dont un mot non surveillé, et la moitié du plus long ({nb(sum(f.court for f in fs))} paires, M-117)</td><td class='n'>{nb(n['2'])}</td></tr>
 <tr><td><b>1 et 2</b></td><td>les deux à la fois</td><td class='n'>{nb(n['1+2'])}</td></tr>
 <tr><td><b>3</b></td><td>seulement elle : au plus {pp.get('porte3_zones_max', 2)} zones de toute taille (un mot déplacé compte
 pour une zone), le reste identique, au moins {100 * v['variation_degre_min']:.0f} % de mots identiques</td>
@@ -56,8 +57,6 @@ pour une zone), le reste identique, au moins {100 * v['variation_degre_min']:.0f
 <td class='n'>{nb(n['bases'])}</td></tr>
 <tr><td><b>racines</b></td><td>la même chose en comptant aussi les mots de même racine, autre base
 (<span class='ar-i'>يُجْزَوْن / تُجْزَوْن</span>)</td><td class='n'>{nb(n['racines'])}</td></tr>
-<tr><td><b>courte</b></td><td>deux textes de 2 ou 3 mots, une seule zone, au moins 2 mots identiques dont un mot non
-surveillé (M-03 assouplie)</td><td class='n'>{nb(n['courte'])}</td></tr>
 <tr><td></td><td><b>toutes les paires</b></td><td class='n'><b>{nb(len(fs))}</b></td></tr>
 </table></div>
 <p>La porte 2 a aussi été essayée avec deux zones d'un seul mot chacune ; cette variante n'est pas retenue (M-17). Les
@@ -171,12 +170,12 @@ def _page_liste(r: Recensement, fs: list, titre: str, expl: str, Q: set[str] | N
 <p>{expl} {"Les mots communs sont en couleur (M-88)." if Q is not None else "Les mots changés sont surlignés."} Zones : nombre de zones « milieu », puis leur contenu (opérations, mots du
 premier texte → mots du second). Disposition et ordre des mots comptés : d'abord avec toutes leurs occurrences, puis
 (« blocs ») un mot surveillé ne gardant que ses occurrences prises dans une suite commune (M-18). Niveau A : le plus
-court a 5 mots ou plus ; B : 4 ; C : 2 ou 3 (porte « courte »). Sous les zones, la composition de la paire (mots
+court a 5 mots ou plus ; B : 4 ; C : 2 ou 3. Sous les zones, la composition de la paire (mots
 alignés identiques, par base, par racine).</p>
 {CL.LEGENDE if Q is not None else ""}
 <div class='filters'>
 <label>Niveau <select id='fn'><option value=''>tous</option><option>A</option><option>B</option><option>C</option></select></label>
-<label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>1 et 2</option><option value='3'>3 seulement</option><option value='bases'>bases</option><option value='racines'>racines</option><option value='courte'>courte</option></select></label>
+<label>Porte <select id='fp'><option value=''>toutes</option><option value='1'>1 seulement</option><option value='2'>2 seulement</option><option value='1+2'>1 et 2</option><option value='3'>3 seulement</option><option value='bases'>bases</option><option value='racines'>racines</option></select></label>
 <label>Zones <select id='fz'><option value=''>toutes</option><option>1</option><option>2</option><option>3</option><option value='4'>4 et plus</option></select></label>
 <label>Disposition <select id='fd'><option value=''>toutes</option>{''.join(f"<option value='{k}'>{E(x)}</option>" for k, x in enumerate(PO.DISPOSITIONS))}</select></label>
 <label>Chercher <input id='fq' placeholder='mot ou référence'></label>
