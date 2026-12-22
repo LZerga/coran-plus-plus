@@ -1,15 +1,16 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-22 (M-119).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-22 (M-120).
 
-## À trancher (13)
+## À trancher (14)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
+| M-120 (1) | **Deux moteurs pour les racines, deux pour les حروف (votre proposition) : je les fais ?** Un moteur sur tout le Coran, sans les paires (où chaque racine ou حرف se trouve, sous quelles صيغ, avec quels voisins) ; un autre pour les paires seulement (quelle صيغة en face de quelle autre). Un seul inventaire commun, pour que les comptes concordent. | rien de fait |
 | M-119 (1) | **Les mots communs épars : les garder en paires et les ranger dans l'analyse ?** 6 292 paires de segments. Dans 4 847 (77 %), au plus un mot commun n'est pas un petit mot ou un mot très fréquent (`و`, `مَا`, `ٱللَّه`, `ٱلَّذِين`). Mais vous en avez jugé 56 : 38 « oui », 9 « non », 9 « incertain », et ni la proximité des mots, ni leur ordre, ni leur sorte ne sépare vos « oui » de vos « non ». Je propose de ne rien couper à la porte, et de les ranger à part dans l'analyse. Page « Mots épars et pause ». (Remplace M-117 (2).) | rien de changé |
 | M-117 (3) | **Juger aussi des paires du dehors ?** Vos jugements ne portent que sur des paires prises par une porte : on ne sait pas ce qui manque. Idée : une validation à l'aveugle d'une quarantaine de paires restées dehors (un court et un long, porte 3 sous la moitié, mots surveillés seuls, versets sans segments). | rien de changé |
-| M-119 (2) | **Ce que la pause cache : relever les 1 106 paires où une suite commune passe par-dessus ?** Exemple : `و ٱلشَّمْس و ٱلْقَمَر و ٱلنُّجُوم` (16:12 / 22:18). Sur 12 921 paires de versets sans paire de segments, ce sont les cas nets. Réunir partout deux segments voisins en ferait entrer 6 716 de plus, dont 5 047 de mots épars : je ne le conseille pas. Je propose de donner ces 1 106 dans l'analyse (parties communes), sans toucher à la vue des paires. (Remplace M-117 (4).) | rien de changé |
+| M-119 (2) | **La pause : ne rien ajouter ?** Correction : les 1 106 paires annoncées comptaient la `و` qui ouvre le segment suivant. Sans elle, il en reste 386, surtout de courts raccords (`ٱللَّه إِنّ ٱللَّه`, 65 fois). Toutes sont déjà dans la description, au registre des versets. Je propose de ne rien ajouter au registre des segments. | rien de changé |
 | M-117 (5) | **Les paires d'un texte court et d'un long construisent-elles les familles ?** Si oui, la plus grande famille passe de 1 397 à 1 686 textes : un texte court relie des textes qui n'ont que lui en commun. | non : ce sont des ponts, comme les bases et les racines (M-46) |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |

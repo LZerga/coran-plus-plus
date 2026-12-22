@@ -52,14 +52,14 @@ def classe_densite(x: float) -> str:
 
 def suite_sur_pause(A: list[str], B: list[str], ca: set[int], cb: set[int], n: int = 3) -> list[str] | None:
     """La plus longue suite identique d'au moins n mots qui passe par-dessus une coupure de A ou de B (`ca`, `cb` : les
-    places où commence un nouveau segment)."""
+    places où commence un nouveau segment). Une واو finale ne compte pas (M-48 : elle ouvre ce qui suit)."""
     best, prev = None, [0] * (len(B) + 1)
     for i, x in enumerate(A):
         cur = [0] * (len(B) + 1)
         for j, y in enumerate(B):
             if x == y:
                 L = cur[j + 1] = prev[j] + 1
-                if L >= n and (best is None or L > len(best)) and (
+                if x != "و" and L >= n and (best is None or L > len(best)) and (
                         any(k in ca for k in range(i - L + 2, i + 1)) or any(k in cb for k in range(j - L + 2, j + 1))):
                     best = A[i - L + 1:i + 1]
         prev = cur
@@ -310,7 +310,8 @@ celui des segments. Pourquoi :</p>
 {_tableau("dont la vue « variation »", {c: p["vues"].get("variation", {}).get(c, 0) for c in CAUSES}, max(1, sum(p["vues"].get("variation", {}).values())))}
 <div class='wrap'><table><tr><th>de quoi est faite la ressemblance des deux versets</th>{"".join(f"<th class='n'>{E(c)}</th>" for c in CAUSES)}</tr>{"".join(
         f"<tr><td>{E(k)}</td>" + "".join(f"<td class='n'>{nb(p['sortes'].get(c, {}).get(k, 0))}</td>" for c in CAUSES) + "</tr>" for k in RV.SORTES)}</table></div>
-<p class='small'>Un verset est lu à sa première place. Toutes les paires : <code>tables/pause_versets.csv</code>.</p>
+<p class='small'>Une <bdi class='ar'>و</bdi> à la fin de la suite ne compte pas (M-48, M-120) : elle ouvre le segment suivant.
+Un verset est lu à sa première place. Toutes les paires : <code>tables/pause_versets.csv</code>.</p>
 {ex_p}
 <h2>3. Les racines et les حروف : tout le Coran, ou les paires ?</h2>
 <div class='wrap'><table><tr><th></th><th class='n'>tout le Coran</th><th class='n'>dans un segment en paire</th></tr>

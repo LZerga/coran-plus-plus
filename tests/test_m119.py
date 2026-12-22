@@ -18,3 +18,5 @@ def test_suite_sur_pause():
     assert X.suite_sur_pause(A, B, {2}, set()) == ["b", "c", "d"]
     assert X.suite_sur_pause(A, B, {1, 4}, set()) is None       # la suite est entière dans un segment
     assert X.suite_sur_pause(A, B, set(), {3}) == ["b", "c", "d"]
+    assert X.suite_sur_pause("a b و c".split(), "x a b و d".split(), {2}, set()) is None       # la واو finale ne compte pas
+    assert X.suite_sur_pause("a و b".split(), "x a و b".split(), {1}, set()) == ["a", "و", "b"]

@@ -4897,3 +4897,13 @@ faute de mieux.
   5 319 des 13 076 comptes « racine et paire ».
 - En passant : le dessin de la couverture par sourate donnait 0 % partout (une clé mal lue) ; il est en colonnes, il ne
   paraît plus ; les chiffres de la table étaient bons.
+
+### M-120 — Deux moteurs pour les racines et pour les حروف ; place des trois sortes ; correction sur la pause (2026-12-22, proposition)
+- L'auteur propose deux moteurs : l'un pour la relation entre les paires et les racines, l'autre indépendant des paires, propre
+  aux racines, sur tout le Coran ; de même pour les حروف. C'est la suite de M-49 (moteurs séparés). Rien de fait : M-120 (1).
+- **Les trois sortes et les familles** (mesuré) : les familles sont faites de 5 364 paires, toutes « un même texte qui varie » ;
+  aucune « partie commune » (17 890) ni « mots communs » (6 292).
+- **Correction de M-119** : les 1 106 paires dont une suite passe par-dessus la pause comptaient la واو qui ouvre le segment
+  suivant (`مَن يَشَاء و`, 90 fois). Avec la règle de M-48 (une واو finale ne compte pas), il en reste **386**, sur 92 suites
+  différentes, surtout de courts raccords (`ٱللَّه إِنّ ٱللَّه`, 65 fois). « Les cas nets » était donc trop dire : la pause cache
+  peu de suites. Ces paires sont déjà dans la description, au registre des versets. À corriger dans la page « Mots épars et pause ».
