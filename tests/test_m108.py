@@ -87,7 +87,8 @@ def test_huruf_deux_moteurs():
     h2, m = VH.mesurer([x], T, els, base_de, "proche")
     VH.controler(h2, m, inv)
     plus = h2["مِن"].sortes["en plus"]
-    assert plus.paires == {"S1"} and len(plus.endroits) == len(T[a])       # une paire, autant d'endroits que le texte a de places
+    ici = {o[a.split().index("مِن")][0] for o in T[a]}
+    assert plus.paires == {"S1"} and ici <= plus.endroits        # le مِن de تَجْرِى مِن تَحْتهَا, à toutes les places du texte A
     h2["مِن"].presente.add("1:1:1")
     with pytest.raises(ValueError):
         VH.controler(h2, m, inv)

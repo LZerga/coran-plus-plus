@@ -146,7 +146,9 @@ def mesurer(lignes: list[dict], textes: dict[str, list], els: dict[str, list], b
         for kind, cle, pa, pb in ops:
             la, lb = lieux(oa, ha, pa), lieux(ob, hb, pb)
             if kind == "collé":
-                u, v = cle.split(" / ")
+                u, v = _lettres(cle).split(" / ")              # ٱلْ et ٱل (devant un حرف شمسي) : le même article
+                if u == v:
+                    continue
                 colles[" / ".join(sorted((u, v)))].ajouter(x, la | lb, pa, pb)
             elif kind == "remplacement":
                 i, j = pa[0], pb[0]
@@ -252,7 +254,7 @@ mot commun est une différence de حرف seule (<bdi class='ar-i'>تَجْرِى
 {_table("la suite de حروف ajoutée", _tri(m["ajouts"], 25), lambda k: _ar(k, 18))}
 <h2>5. Les lettres collées devant la base</h2>
 <p>Deux mots de même base, face à face, dont seules les lettres collées avant changent (∅ : aucune).</p>
-{_table("lettres avant", _tri(m["colles"], 20), lambda k: _ar(_lettres(k), 18))}
+{_table("lettres avant", _tri(m["colles"], 20), lambda k: _ar(k, 18))}
 <h2>6. Les fiches, une par حرف</h2>
 <p><input id='q' placeholder='chercher un حرف' dir='rtl'> <span id='nq' class='small'></span></p>
 {''.join(fiche(H, noms.get(H.base, H.base)) for H in ordre)}
@@ -271,7 +273,7 @@ def _note(refs: list[str]) -> str:
 
 def _lettres(cle: str) -> str:
     """« ['بِ'] / ∅ » -> « بِ / ∅ »."""
-    return cle.replace("[", "").replace("]", "").replace("'", "").replace(",", " +")
+    return cle.replace("\u0652", "").replace("[", "").replace("]", "").replace("'", "").replace(",", " +")
 
 
 def ecrire_table(m: dict, chemin) -> None:
@@ -280,7 +282,7 @@ def ecrire_table(m: dict, chemin) -> None:
         w.writerow(["sorte", "un_cote", "autre_cote", "endroits", "paires", "exemple"])
         for nom, d in (("face à face", m["faces"]), ("en plus", m["ajouts"]), ("lettres collées", m["colles"])):
             for k, c in _tri(d):
-                a, b = k if isinstance(k, tuple) else (_lettres(k).split(" / ") if nom == "lettres collées" else (k, ""))
+                a, b = k if isinstance(k, tuple) else (k.split(" / ") if nom == "lettres collées" else (k, ""))
                 x = c.vue[0]
                 w.writerow([nom, a, b, len(c.endroits), len(c.paires), f"{x['refs_a'].split()[0]}/{x['refs_b'].split()[0]}"])
 
