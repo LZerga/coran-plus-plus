@@ -8,6 +8,14 @@ from .pages import E, nb, page
 from .pages_ensembles import CHERCHER, STYLE, _ar, _pc
 
 
+def _ecartes(s: dict) -> str:
+    """M-122 : le comparateur ne les dit plus « même base » ; la phrase ne revient que si un cas nouveau apparaît."""
+    if not s["ecartes"]:
+        return ""
+    return (f"\n{nb(len(s['ecartes']))} autres sont écartés : la base s'écrit pareil, mais un seul des deux mots porte la racine ("
+            + " ; ".join(f"{_ar(a)} / {_ar(b)}" for a, b in sorted({(x[0], x[1]) for x in s["ecartes"]})) + ").")
+
+
 def fiche(R: RP.RacineP) -> str:
     lig = "".join(
         f"<tr><td>{RP.SORTES[f.sorte]}</td><td class='ar'>{_ar(f.a, 18)} / {_ar(f.b, 18)}</td><td class='n'>{nb(len(f.endroits))}</td>"
@@ -47,9 +55,7 @@ nombreuses font {_pc(s['dix_part_paires'])} des paires, et {_pc(s['dix_part_endr
 les segments en paire.</p>
 <div class='wrap'><table><tr><th>sorte</th><th class='n'>face-à-face différents</th><th class='n'>endroits</th><th class='n'>paires</th></tr>{lig}</table></div>
 <p class='small'>« Paires » additionne les paires de chaque face-à-face. {nb(s['sans_racine'])} couples de même base sans racine
-(<bdi class='ar-i'>عَلَيكُم</bdi> / <bdi class='ar-i'>عَلَيهم</bdi>) ne sont pas ici : ils n'ont pas de racine.
-{nb(len(s['ecartes']))} autres sont écartés : la base s'écrit pareil, mais un seul des deux mots porte la racine
-({' ; '.join(f"{_ar(a)} / {_ar(b)}" for a, b in sorted({(x[0], x[1]) for x in s['ecartes']}))}).</p>
+(<bdi class='ar-i'>عَلَيكُم</bdi> / <bdi class='ar-i'>عَلَيهم</bdi>) ne sont pas ici : ils n'ont pas de racine.{_ecartes(s)}</p>
 <h2>Les fiches, une par racine</h2>
 {CL.LEGENDE}
 <p><input id='q' placeholder='chercher une racine ou une forme' dir='rtl'> <span id='nq' class='small'></span></p>

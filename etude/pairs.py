@@ -40,7 +40,7 @@ def els_from(df) -> list[El]:
 def code(a: El, b: El) -> int:
     if a.form == b.form:
         return 0
-    if a.base == b.base:
+    if a.base == b.base and (a.root or None) == (b.root or None):     # M-122 : كُنَّا / لَكَ s'écrivent sur la même base, sans la même racine
         if a.has_pron and b.has_pron:
             return 2
         return 1

@@ -41,8 +41,6 @@ ETAGES = [
      "pages": [
          ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
-         ("structures_huruf.html", "Structures de حروف", "les textes qui n'ont en commun que des حروف : plus des paires (M-113), rangés par moule (و مَا … إِلَّا …) ; le registre y renvoie", True),
-         ("vue_huruf.html", "La vue des حروف", "chaque حرف des paires, sa sorte et son pont vers la vue des mots ; remplacements, ajouts, lettres collées (M-108)", True),
          ("essai_m108.html", "Essai M-108", "la porte relue avec la règle des حروف : les paires qui restent, sortent, entrent ; rien de changé", False),
          ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),
          ("essai_m104.html", "Essai M-104", "votre proposition : les حروف comptés seulement quand ils se répètent avec le mot ; mesure, rien de changé", False),
@@ -52,6 +50,12 @@ ETAGES = [
      "pages": [
          ("ensembles.html", "Les racines dans le Coran", "tout le Coran, sans les paires : ses bases, ses صيغ, toutes ses places, ses voisins (M-121)", False),
          ("racines_paires.html", "Les racines dans les paires", "les paires seulement : quelle صيغة en face de quelle autre, compté en paires et en endroits (M-121)", False)]},
+    {"id": "huruf", "niveau": "description", "nom": "Les حروف",
+     "phrase": "Deux moteurs, le même inventaire que les racines (M-122) : le حرف en lui-même, dans tout le Coran ; le حرف dans les paires, ce qu'il y devient.",
+     "pages": [
+         ("huruf_coran.html", "Les حروف dans le Coran", "tout le Coran, sans les paires : ses formes, toutes ses places, ses voisins, les autres حروف plus loin (M-122)", False),
+         ("vue_huruf.html", "Les حروف dans les paires", "les paires seulement : commun, remplacé, en plus ; ce qui lui fait face, compté en paires et en endroits (M-108, M-122)", False),
+         ("structures_huruf.html", "Structures de حروف", "les textes qui n'ont en commun que des حروف : plus des paires (M-113), rangés par moule (و مَا … إِلَّا …) ; le registre y renvoie", True)]},
     {"id": "typologie", "niveau": "analyse", "nom": "La typologie",
      "phrase": "Ranger les paires : la forme de ce qu'elles partagent, la composition, les trous et leurs natures, la répétition ; les vues de la porte (M-58, M-89, M-91).",
      "pages": [

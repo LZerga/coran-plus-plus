@@ -82,6 +82,7 @@ VALIDATIONS = [
 PONTS = [
     ("M-49", "deux moteurs séparés sur une même base (formes, racines, références), une fiche commune", "ensembles.html"),
     ("M-52", "l'ensemble des صيغ de chaque racine ; les substitutions de même racine des paires dans ces ensembles", "ensembles.html"),
+    ("M-121", "les racines dans les paires : quelle صيغة en face de quelle autre, en paires et en endroits", "racines_paires.html"),
     ("M-53, M-54", "chaque case d'un cadre ou d'une formule, lue par les racines et les صيغ où elle puise", "cases.html"),
     ("M-58", "les natures تشابه (même base, même racine : une autre base) dans les trous des paires", "typologie_souple.html"),
     ("M-61", "les mots qui changent dans les trous, par natures et par lettres", "mots_souple.html"),

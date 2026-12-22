@@ -4948,3 +4948,30 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   mots communs à racine, les 6 292 paires donnent 1 290 groupes de mots, dont 166 reviennent 5 fois ou plus et couvrent 4 688
   paires (75 %) ; 2 115 paires ont aussi un couple de même base ou de même racine ; 4 168 ont leurs mots dans le même ordre ; 148
   seulement ont aussi des segments voisins en paire (le contexte n'explique donc presque rien).
+
+### M-122 — Six fausses « mêmes bases » corrigées ; les حروف en deux moteurs (2026-12-22, décisions de l'auteur, protocole avant le calcul)
+- **M-121 (2) tranchée** : le comparateur ne dit « même base » que si les deux mots ont aussi la même racine, ou n'en ont ni l'un
+  ni l'autre. La porte compte avec ce comparateur : quelques paires peuvent entrer, sortir ou changer de porte ; à compter.
+- **M-121 (1)** : l'auteur réfléchit aux pistes pour les mots épars. Rien n'est fait.
+- **M-121 (3) tranchée : les حروف, comme les racines**, sur le même inventaire (`inventaire_mots.csv`) :
+  - Un حرف : la définition de M-104 (sans racine, sans pronom collé, rangé parmi les particules, ni اسم شرط ni استفهام). Une
+    fiche par base (`لَا`), avec ses formes écrites (`لَا`, `فَلَا`, `أَفَلَا`…).
+  - **Moteur 1, « Les حروف dans le Coran »** (`huruf_coran.html`) : aucune paire. Places, sourates, place dans le segment ; le
+    mot avant et après ; la racine la plus proche avant et après ; ce qu'il touche (mot à racine, autre mot, حرف) ; les autres
+    حروف qui viennent après lui dans le segment (`مَا … إِلَّا`). La même forme écrite, quand elle n'est pas un حرف ailleurs
+    (`مَا`), est comptée à part.
+  - **Moteur 2, « Les حروف dans les paires »** (`vue_huruf.html`, refaite) : les paires du registre seulement (les structures de
+    حروف ont leur page). Par حرف : commun, partagé sans ancre, en face d'une autre forme, remplacé, en plus ; quel mot est en
+    face de lui ; compté en paires et en endroits.
+  - Contrôles bloquants : les حروف du moteur 1 font la somme de l'inventaire ; chaque endroit du moteur 2 est un حرف de
+    l'inventaire ; les حروف non communs du moteur 2 sont, un pour un, ceux que le registre met en gris pointillé.
+
+#### Fait M-122 (2026-12-22)
+- Moteur 1 : 23 227 places, 81 حروف (bases), 130 formes écrites ; la و fait 41 % des places, les cinq premiers 68 %.
+- Moteur 2 : 60 de ces حروف sont dans les paires, à 19 147 endroits ; 520 face-à-face différents. Contrôle : 168 523 حروف non
+  communs = 168 523 mots en gris pointillé dans le registre (avant la correction du comparateur).
+- **Nouvelle ligne** : `مَا` حرف en face de `مَا` اسم : même écriture, pas le même mot ; compté à part, et non « autre forme ».
+- **Limite de l'annotation** : dans `قَلِيلا مَا تَشْكُرُون` et `قَلِيلا مَا تَذَكَّرُون`, `مَا` est حرف à un verset (7:10, 7:3) et اسم aux
+  autres (23:78, 32:9, 67:23 ; 27:62, 69:42). Le registre lit le texte une fois, par sa première place ; les cinq autres endroits
+  ne sont pas comptés, et la page les nomme.
+- Un étage « Les حروف » dans le menu : dans le Coran, dans les paires, structures.

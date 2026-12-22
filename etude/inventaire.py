@@ -48,3 +48,9 @@ def textes(inv: pd.DataFrame) -> dict[str, list[list[tuple[str, str, str]]]]:
     for _, g in inv.groupby("segment", sort=True):
         out.setdefault(" ".join(g["forme"]), []).append(list(zip(g["ref"], g["forme"], g["racine"])))
     return out
+
+
+def lire(sorties=None) -> pd.DataFrame:
+    """L'inventaire écrit par le calcul principal (`tables/inventaire_mots.csv`)."""
+    from .chemins import SORTIES
+    return pd.read_csv((sorties or SORTIES) / "tables" / "inventaire_mots.csv", encoding="utf-8-sig", keep_default_na=False)

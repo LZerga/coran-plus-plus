@@ -55,6 +55,52 @@ def test_vue_huruf_sortes(monkeypatch):
     assert VH.pont(A, HU.drapeaux(A), 3, coa) == (4, VH.PONTS[0])   # مِن touche Wb, commun
 
 
+def test_huruf_deux_moteurs():
+    """M-122 : le moteur 1 relit l'inventaire sans paire ; le moteur 2 compte en paires et en endroits, et s'arrête sur un écart."""
+    import pytest
+
+    from etude import corpus as C
+    from etude import couleurs as CL
+    from etude import huruf_coran as HC
+    from etude import inventaire as IN
+    from etude import text as T_
+    from etude import variations as V
+    u = C.load()
+    inv = IN.construire(u)
+    hs = HC.relever(inv)
+    HC.controler(hs, inv)
+    L = hs["لَا"]
+    assert {"لَا", "فَلَا", "أَفَلَا"} <= set(L.formes) and L.occurrences == sum(len(v) for v in L.places.values())
+    assert hs["مَا"].ailleurs["مَا"] > 0 and not hasattr(L, "paires")               # مَا est aussi un اسم : compté à part
+    assert sum(n for f, n in hs["مَا"].plus_loin.items() if T_.skeleton(f) == "إلا") > 50          # مَا … إِلَّا
+    with pytest.raises(ValueError):
+        HC.controler(hs, inv.iloc[:-2000])
+    els = {}
+    for s in V.load_segments(u, "souple"):
+        els.setdefault(" ".join(e.form for e in s.els), s.els)
+    T = IN.textes(inv)
+    a = next(t for t in T if "تَجْرِى مِن تَحْتهَا" in t and len(t.split()) < 9)
+    b = next(t for t in T if "تَجْرِى تَحْتهَا" in t)
+    ca, cb = CL.codes(els[a], els[b], huruf="B")
+    x = {"id": "S1", "texte_a": a, "texte_b": b, "refs_a": T[a][0][0][0], "refs_b": T[b][0][0][0], "couleurs": CL.ecrire(ca, cb)}
+    base_de = {r: b_ for r, b_, s in zip(inv["ref"], inv["base"], inv["sorte"]) if s == "harf"}
+    h2, m = VH.mesurer([x], T, els, base_de, "proche")
+    VH.controler(h2, m, inv)
+    plus = h2["مِن"].sortes["en plus"]
+    assert plus.paires == {"S1"} and len(plus.endroits) == len(T[a])       # une paire, autant d'endroits que le texte a de places
+    h2["مِن"].presente.add("1:1:1")
+    with pytest.raises(ValueError):
+        VH.controler(h2, m, inv)
+
+
+def test_meme_base_seulement_avec_la_meme_racine():
+    """M-122 : كُنَّا / لَكَ s'écrivent sur la même base ; un seul des deux a la racine."""
+    from dataclasses import replace
+    x = _t("Wa")[0]
+    k, l = replace(x, form="كُنَّا", base="ك", root="كون"), replace(x, form="لَكَ", base="ك", root="")
+    assert P.code(k, l) not in (1, 2) and P.code(k, replace(l, root="كون")) in (1, 2)
+
+
 def test_un_harf_ne_coupe_pas_une_zone(monkeypatch):
     """La formule commune, puis tout diffère : une seule zone dans la vue des mots, même avec un لَا dedans."""
     monkeypatch.setattr(HU, "_CTX", ({}, {}))
