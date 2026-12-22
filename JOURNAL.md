@@ -4907,3 +4907,9 @@ faute de mieux.
   suivant (`مَن يَشَاء و`, 90 fois). Avec la règle de M-48 (une واو finale ne compte pas), il en reste **386**, sur 92 suites
   différentes, surtout de courts raccords (`ٱللَّه إِنّ ٱللَّه`, 65 fois). « Les cas nets » était donc trop dire : la pause cache
   peu de suites. Ces paires sont déjà dans la description, au registre des versets. À corriger dans la page « Mots épars et pause ».
+
+#### Fait M-119 et M-120 (2026-12-22)
+Calcul entier au code `788da8f` : 42 contrôles sur 42 (44 avant : les deux contrôles des renvois vers les formules n'ont plus
+d'objet), 2 732 s ; 44 fichiers de tests verts. Page « Mots épars et pause » refaite au code `a10b964`, seule touchée : 386
+paires où une suite passe par-dessus la pause, 7 265 par deux segments voisins réunis, 5 270 répandues dans le verset. Aucun
+graphique en colonnes dans les pages ; la page « Les formules du registre » n'existe plus.
