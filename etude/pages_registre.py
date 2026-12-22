@@ -330,13 +330,6 @@ def page_formules(d: str, r, reg: dict) -> str:
         refs = " ".join(T[k].refs[:6]) + (" …" if len(T[k].refs) > 6 else "")
         return (f"<div class='ft'><a class='rf' href='{fichier(d, s0)}#t{k}' title='à sa place dans le registre'>{E(refs)}</a>"
                 f"<span class='ar'>{texte(k, F)}</span></div>")
-    mx = max((len(tf[F]) for F in ordre[:15]), default=1)
-    g = ("<div class='hb'><div class='small'>Les 15 formules qui réunissent le plus de textes (nombre de textes ; "
-         "en clair : nombre de paires)</div>"
-         + "".join(f"<a class='hr' href='#{E(ancre_formule(F))}'><bdi class='ar-i' dir='rtl'>{E(F)}</bdi>"
-                   f"<span class='hz'><span class='hv' style='width:{100 * len(tf[F]) / mx:.1f}%'></span></span>"
-                   f"<span class='n'>{nb(len(tf[F]))} <span class='small'>({nb(pf[F])})</span></span></a>"
-                   for F in ordre[:15]) + "</div>")
     det = "".join(
         f"<details class='fiche' id='{E(ancre_formule(F))}'><summary><span class='ar-i' dir='rtl'>{E(F)}</span> "
         f"<span class='small'>— {nb(len(tf[F]))} textes, {nb(pf[F])} paires</span></summary>"
@@ -346,17 +339,13 @@ def page_formules(d: str, r, reg: dict) -> str:
     corps = f"""{CSS_REG}
 <style>.ft{{display:grid;grid-template-columns:9em 1fr;column-gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:4px 0}}
 .ft .ar{{font-size:21px;line-height:1.8;color:var(--ink2)}}.ft .ff{{color:var(--ink);font-weight:600}}.ft .rf{{font-size:12px}}
-.fiche{{margin:6px 0}}.hb{{margin:12px 0 18px;max-width:900px}}
-.hr{{display:grid;grid-template-columns:minmax(14em,auto) 1fr 7em;gap:10px;align-items:center;color:var(--ink);text-decoration:none;padding:1px 0}}
-.hr .ar-i{{font-size:17px;text-align:right}}.hz{{background:var(--soft);border-radius:3px;height:12px}}
-.hv{{display:block;height:12px;border-radius:3px;background:var(--s4)}}.hr .n{{font-variant-numeric:tabular-nums}}</style>
+.fiche{{margin:6px 0}}</style>
 <h1>Les formules du registre <span class='small'>({NOMS_D[d]})</span></h1>
 <p>À l'essai (M-115, votre choix (b) de M-112) : les paires dont <b>tout le commun est une formule</b> (tout ce qui est
 aligné est identique, d'un seul tenant, c'est une formule de M-48, et c'est moins de la moitié du plus long texte). Elles
 restent des paires du matériau ; le registre ne les montre plus une à une. Ici, chaque formule avec tous ses textes : la
 formule <b>en noir</b>, le reste du texte en gris ; la référence mène à la place du texte dans le registre.</p>
 <p>{nb(sum(pf.values()))} paires, {nb(len(tf))} formules, {nb(len(set().union(*tf.values())) if tf else 0)} textes ({mot}).</p>
-{g}
 <div class='outils'><button onclick="document.querySelectorAll('details').forEach(x=>x.open=true)">tout ouvrir</button>
 <button onclick="document.querySelectorAll('details').forEach(x=>x.open=false)">tout fermer</button></div>
 {det}

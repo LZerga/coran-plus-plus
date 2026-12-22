@@ -68,7 +68,7 @@ def test_occurrences_par_segment():
 def test_page():
     fs = list(_fs().values())
     h = page_formules(fs, "souple")
-    assert h.count("class='fiche'") == len(fs) and "formule courte" in h and h.count("<svg") == 3
+    assert h.count("class='fiche'") == len(fs) and "formule courte" in h and "<svg" not in h      # M-118
     s = FO.resume(fs)
     assert s["formules"] == sum(not f.courte for f in fs) and s["seulement_entieres"] >= 1
 

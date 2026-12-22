@@ -4852,3 +4852,12 @@ Code `3cd08a4` ; calcul entier 44 contrôles sur 44, 2 620 s (3 028 avant : 11 �
   - vos jugements ne portent que sur des paires prises par une porte ; 24 paires jugées sont devenues des structures (14 « oui »).
 - Correction d'un chiffre donné dans A_TRANCHER avant le calcul : 6 358 et 15 505 paires de mots communs étaient ceux de la
   porte d'avant.
+
+### M-118 — Les pages sans graphiques (2026-12-22, décision de l'auteur, faite)
+L'auteur : « je veux enlever les charts de toutes les pages ». Un seul réglage, `pages.GRAPHIQUES = False` : le filtre
+`sans_graphiques` ôte les dessins, leurs légendes, les barres dans les tableaux, les titres et les plis restés vides, à
+l'écriture de chaque page et dans les pages déjà écrites, archives comprises. Restent : les tableaux (même teintés), les
+couleurs des mots, les huit arbres de suites (du texte rangé). Les valeurs que seul un graphique montrait restent dans
+`tables/`. Copie des pages d'avant : `sorties/pages_avec_graphiques_2026-12-22.zip`. La règle « graphiques à chaque essai »
+est retirée de `CLAUDE.md`. « Le dégradé des vues » (M-62) n'était guère qu'une carte : la page le dit.
+Tests de M-117 : 42 fichiers verts.

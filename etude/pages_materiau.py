@@ -106,7 +106,7 @@ entière.</p>
 et 2 qui l'acceptent ; sinon par la porte 3 ; sinon par l'échelle (bases, puis racines).</p>
 <div class='wrap'><table><tr><th>porte</th><th>ce qu'elle demande</th><th class='n'>segments souples</th><th class='n'>versets</th></tr>
 {lignes_portes}{total}</table></div>
-<p class='small'>Le détail, avec deux graphiques : <a href='portes_souple.html'>la porte</a>
+<p class='small'>Le détail : <a href='portes_souple.html'>la porte</a>
 (<a href='portes_aya.html'>en versets</a>).</p>
 
 <h2>5. La couverture</h2>

@@ -28,8 +28,8 @@ Celles de `../CLAUDE.md`, en particulier :
    graphie arabe.
 
 ## Façon de travailler
-- Avancer lot par lot (`README.md`) ; un lot se termine par des tests verts, des graphiques,
+- Avancer lot par lot (`README.md`) ; un lot se termine par des tests verts,
   un résumé et la liste de ce qui reste incertain, puis l'avis de l'auteur.
-- Chaque essai est accompagné d'une analyse visuelle (graphiques) ; l'arabe est affiché dans
-  des pages HTML, où le navigateur le met en forme.
+- Pas de graphiques dans les pages (M-118, décision de l'auteur) : des tableaux, des chiffres et des exemples ; l'arabe est
+  affiché dans des pages HTML, où le navigateur le met en forme.
 - Environnement : `../.venv` (projet). Tests : `../.venv/Scripts/python.exe -m pytest -q tests`.
