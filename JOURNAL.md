@@ -4883,3 +4883,17 @@ faute de mieux.
      passent la porte ; (c) sinon, la ressemblance est répandue dans le verset.
   3. *Portée* : combien de racines ont au moins une substitution dans les paires, combien n'en ont aucune ; combien
      d'occurrences de mots à racine et de حروف sont hors de toute paire.
+
+#### Mesures M-119 (2026-12-22)
+- **Mots épars** (6 292 paires de segments) : densité du passage : moins de 1/4, 543 ; 1/4 à 1/2, 1 868 ; 1/2 à 3/4, 1 740 ; 3/4 et
+  plus, 2 141. Même ordre : 4 168. Troisième mesure, **ajoutée après** les deux premières en lisant les exemples : les mots
+  communs non surveillés ; aucun, 2 121 ; un seul, 2 726 (à eux deux 77 %) ; deux, 1 106 ; trois et plus, 339.
+- **Vos 56 jugements** sur ces paires (38 oui, 9 non, 9 incertain) ne suivent aucune des trois mesures : densité 3/4 et plus,
+  9 oui et 2 non ; 1/4 à 1/2, 16 et 5 ; aucun mot non surveillé, 10 et 2 ; deux, 9 et 3. Une coupure sortirait surtout des « oui ».
+- **Pause** (12 921 paires de versets sans paire de segments) : une suite de 3 mots ou plus passe par-dessus la pause, 1 106 ;
+  deux segments voisins réunis passent la porte, 6 716, dont 5 047 de mots épars ; répandue dans le verset, 5 099.
+- **Portée** : 50 268 occurrences de mots à racine, dont 38 916 (77 %) dans un segment en paire ; حروف : 23 231, dont 19 152
+  (82 %). 1 651 racines ; 1 151 ont plusieurs صيغ ; 454 ont au moins une substitution, 697 n'en ont aucune. Dix racines font
+  5 319 des 13 076 comptes « racine et paire ».
+- En passant : le dessin de la couverture par sourate donnait 0 % partout (une clé mal lue) ; il est en colonnes, il ne
+  paraît plus ; les chiffres de la table étaient bons.
