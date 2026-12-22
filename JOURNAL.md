@@ -4811,4 +4811,5 @@ Code `a5eacad`, segments souples ; rien n'est changé. Page « Essai M-116 » (e
    toujours des paires), ni sur le trou. (c) et (d) restent justes. Paires à sauver : 703 un court et un long (hors
    formule seule) ; 77 deux courts ; 2 692 porte 3 entre 40 et 50 % (« autre ») ; 201 paires de versets en
    « variation » sans paire de segments.
-Questions M-116 (1) à (5) dans A_TRANCHER.
+Questions M-116 (1) à (5) dans A_TRANCHER. Proposition pour (2) : une seule porte « une zone » ; quand le plus court texte a
+2 ou 3 cases, la moitié du plus long est identique (toujours vrai pour deux textes courts : 2 mots sur 3) : +180, rien ne sort.
