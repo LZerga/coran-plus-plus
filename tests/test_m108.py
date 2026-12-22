@@ -88,7 +88,8 @@ def test_huruf_deux_moteurs():
     VH.controler(h2, m, inv)
     plus = h2["مِن"].sortes["en plus"]
     ici = {o[a.split().index("مِن")][0] for o in T[a]}
-    assert plus.paires == {"S1"} and ici <= plus.endroits        # le مِن de تَجْرِى مِن تَحْتهَا, à toutes les places du texte A
+    libre = plus.endroits | h2["مِن"].sortes["partagé sans ancre"].endroits      # 9:100 a un autre مِن, plus haut
+    assert ici <= libre and not ici & h2["مِن"].sortes[VH.SORTES[0]].endroits   # à toutes les places du texte A
     h2["مِن"].presente.add("1:1:1")
     with pytest.raises(ValueError):
         VH.controler(h2, m, inv)

@@ -1,15 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-22 (M-121).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-22 (M-122).
 
-## À trancher (14)
+## À trancher (12)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-121 (1) | **Les mots épars : par quelle piste commencer leur analyse ?** (a) les groupes de mots qui se retrouvent ensemble (`ٱلسَّمَٰوَٰت` + `ٱلْأَرْض`…) : 166 groupes couvrent 75 % des 6 292 paires ; (b) le cadre : ces mots dans le même ordre, avec ce qui change entre eux ; (c) les racines : 2 115 de ces paires ont aussi deux صيغ d'une même racine face à face. Je propose (a), puis (b) dans chaque groupe. | rien de fait |
-| M-121 (2) | **Corriger six fausses « mêmes bases » ?** `عَنِتُّم` / `عَنكُم`, `كُنَّا` / `لَكَ`, `هَادُوا` / `لَهَاد` : la base s'écrit pareil, mais un seul des deux mots porte la racine. Le registre les met en orange à tort. Corriger le comparateur peut déplacer quelques paires. | écartées des racines ; le registre ne change pas |
-| M-121 (3) | **Les حروف en deux moteurs, comme les racines ?** Le moteur des paires existe (« La vue des حروف ») ; celui de tout le Coran est à faire, sur le même inventaire. À faire après votre avis sur les pages des racines. | rien de fait |
+| M-121 (1) | **Les mots épars : par quelle piste commencer leur analyse ?** (a) les groupes de mots qui se retrouvent ensemble (`ٱلسَّمَٰوَٰت` + `ٱلْأَرْض`…) : 166 groupes couvrent 75 % des 6 292 paires ; (b) le cadre : ces mots dans le même ordre, avec ce qui change entre eux ; (c) les racines : 2 115 de ces paires ont aussi deux صيغ d'une même racine face à face. Je propose (a), puis (b) dans chaque groupe. | vous y réfléchissez ; rien de fait |
 | M-117 (3) | **Juger aussi des paires du dehors ?** Vos jugements ne portent que sur des paires prises par une porte : on ne sait pas ce qui manque. Idée : une validation à l'aveugle d'une quarantaine de paires restées dehors (un court et un long, porte 3 sous la moitié, mots surveillés seuls, versets sans segments). | rien de changé |
 | M-117 (5) | **Les paires d'un texte court et d'un long construisent-elles les familles ?** Si oui, la plus grande famille passe de 1 397 à 1 686 textes : un texte court relie des textes qui n'ont que lui en commun. | non : ce sont des ponts, comme les bases et les racines (M-46) |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
