@@ -44,6 +44,7 @@ ETAPES = [   # (nom, arguments de python)
     ("le segment seul (M-111)", ["-m", "etude.segment_seul"]),
     ("la vue des حروف (M-108)", ["-m", "etude.vue_huruf"]),
     ("essai M-108 : la porte relue", ["-m", "etude.essai_m108"]),
+    ("essai M-116 : revue des portes et de la couverture", ["-m", "etude.essai_m116"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
     ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
     ("revue de la description (M-93, M-95)", ["-m", "etude.audit"]),
