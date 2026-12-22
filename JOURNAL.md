@@ -4778,3 +4778,37 @@ Essai sur les **segments souples**, matériau d'aujourd'hui (code de M-115). Rie
    structures, formules) ; les paires « hors du tri » qu'on pourrait sauver (2, 3 ci-dessus ; les paires de versets sans
    paire de segments).
 Description et comptes seulement ; aucune comparaison au hasard.
+
+#### Fait M-116 (2026-12-22)
+Code `a5eacad`, segments souples ; rien n'est changé. Page « Essai M-116 » (entrée « Le matériau »).
+1. **Les حروف.** Les mots surveillés de la porte 1 mêlent trois sortes : 123 حروف (21 396 occurrences), 338 autres mots
+   sans racine (12 648 : `مَا`, `ٱلَّذِين`, `مَن`, `لَهم`, `هُو`…), 11 mots pleins fréquents (5 141 : `ٱللَّه`, 20 % des
+   textes, `قَال`, `ٱلْأَرْض`, `كَان`, `قُل`…). Quatre portes : aujourd'hui **34 425** paires ; la relue seule (règle B)
+   **29 313** (5 112 ne tiennent que par un حرف libre, ex. `و هُو ٱلسَّمِيع ٱلْعَلِيم` / `و ٱللَّه هُو ٱلسَّمِيع ٱلْعَلِيم`) ;
+   la porte **séparée** (les حروف par l'ancrage, tout autre mot compte toujours) **38 515** (la relue + 9 202, dont
+   9 021 par la porte 1 et 153 par la porte courte) ; les **mots pleins seuls**
+   **12 400** (16 934 ne tiennent que par un حرف ancré, ex. `و لَا تَقْتُلُوا أَوْلَٰدكُم مِن إِمْلَٰق` / `… خَشْيَة إِمْلَٰق`).
+   Effet des longueurs : 704 des 5 112 et 2 276 des 16 934 passent sous 4 cases sans leurs حروف.
+2. **Porte 2 et porte courte** : la même règle (une zone, le reste identique à sa place), sur deux tranches de longueur.
+   Le trou : **1 254** paires d'un texte de 2–3 cases et d'un texte de 4 cases ou plus, à une zone, n'entrent par aucune
+   porte (la relue en prend 135 autres, quand le long, sans ses حروف libres, n'a plus que 2 ou 3 mots ; 297 textes courts ; 259 où le court est inclus ; 551 « formule seule » ; 180 font la moitié du plus long),
+   ex. `و ٱتَّقُوا ٱللَّه` / `و ٱتَّقُوا ٱللَّه لَعَلّكُم تُفْلِحُون`. La porte 2 n'a pas de seuil : 8 298 des 9 878 paires de
+   la seule porte 2 ont moins de la moitié de mots identiques (3 407 « formule seule » ; l'échelle pourrait en
+   reprendre au plus 214). 77 paires de deux textes courts
+   restent dehors faute de mot non surveillé identique (`و ٱتَّقُوا ٱللَّه` / `و ٱسْتَغْفِرُوا ٱللَّه`).
+3. **Le seuil de la porte 3** : sans lui, **180 238** paires de plus (3 964 entre 40 et 50 % : 43 « formule seule », 1 229
+   structures, 2 692 autres ; 24 851 entre 30 et 40 % ; 74 970 entre 20 et 30 %…). Des 2 692 autres, 2 232 ont
+   pour plus longue suite identique 2 mots, 420 en ont 3, 40 en ont 4, aucune plus. « Deux zones au plus » ne suffit pas à
+   rapprocher deux textes : une zone peut être longue, et un bloc déplacé compte pour une zone.
+4. **Formes et تطابق** : les portes 1, 2, 3 et courte comptent les seules formes identiques ; l'échelle prend à part
+   822 paires par bases et 1 402 par racines. Alignement des seules formes : porte des formes 28 000 → 28 203 (47
+   perdues, 250 gagnées ; porte 2 −37 +363, porte 3 −57 +95, courte 0). Un mot de même base ou de même racine
+   est déplacé dans 15 des 47 perdues (`و ٱللَّه خَبِير بِمَا تَعْمَلُون` / `إِنّ ٱللَّه كَان بِمَا تَعْمَلُون خَبِيرا`) et dans 66 des
+   250 gagnées.
+5. **La couverture** : chiffres refaits à chaque calcul entier (à jour) ; phrases dépassées : sondes (a) et (e) (2 et
+   0 paires depuis l'échelle, M-46) ; (b) « n'entrent jamais dans une paire » (la porte courte en prend 391) ; rien sur la
+   relue (5 544 paires), les structures (562 ; 25 textes, 166 cases, ne sont plus en paire), les « formule seule » (5 561,
+   toujours des paires), ni sur le trou. (c) et (d) restent justes. Paires à sauver : 703 un court et un long (hors
+   formule seule) ; 77 deux courts ; 2 692 porte 3 entre 40 et 50 % (« autre ») ; 201 paires de versets en
+   « variation » sans paire de segments.
+Questions M-116 (1) à (5) dans A_TRANCHER.
