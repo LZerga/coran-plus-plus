@@ -190,7 +190,7 @@ def refaire_nav(dossier) -> int:
         s = f.read_text(encoding="utf-8")
         t = re.sub(r"<nav(?: class='nav')?>(?:<style>|<a href='index.html'>Accueil</a>).*?</nav>", lambda m: NAV, s,
                    count=1, flags=re.S)
-        t = t if GRAPHIQUES else sans_graphiques(t)             # M-118 : aussi les archives, qu'on ne recalcule pas
+        t = t if BATIMENTS else sans_batiments(t)               # M-118 : aussi les archives, qu'on ne recalcule pas
         if t != s:
             f.write_text(t, encoding="utf-8")
             n += 1
@@ -236,35 +236,31 @@ def nb(x) -> str:
     return f"{x:,}".replace(",", FINE) if isinstance(x, (int, float)) else "—"
 
 
-GRAPHIQUES = False      # M-118 (décision de l'auteur) : aucune page ne montre de graphique ; True : comme avant
+BATIMENTS = False       # M-118, M-119 (décision de l'auteur) : pas de graphique en colonnes ; tous les autres restent
 
 _LEGENDE = re.compile(r"\s*<div class='small leg'>|\s*<div class='small'>\s*<span (?:style='display:inline-block;width:10px|class='c' style='background)")
 _OUVRE, _FERME = re.compile(r"<div class='wrap'>\s*$"), re.compile(r"\s*</div>")
-_BARRES = re.compile(r"<span class='(?:bt|bar)' style='[^']*'></span>\s*|<td style='width:4[05]%'>(?:<div style='[^']*'></div>)+</td>"
-                     r"|<th>textes du Coran (?:\(bleu\)|qui le portent \(échelle logarithmique\))[^<]*</th>")
-_PHRASES = [(re.compile(a), b) for a, b in (      # les phrases qui disaient comment lire un graphique
-    (r"Barres :\s*textes du\s+noyau,\s*textes trouvés en plus par le\s+cadre\.",
-     "Une colonne compte les textes du noyau, plus ceux que le cadre trouve ailleurs."),
-    (r"\(\s*dans le noyau,\s*trouvés en plus\) :", "(dans le noyau + trouvés en plus) :"),
-    (r" ; la barre donne le nombre de textes\.", "."),
-    (r"<p class='small'>Sous chaque barre : [^<]*</p>", ""),
-    (r", chacune un point\.", "."))]
+_SOUS_BARRE = re.compile(r"<p class='small'>Sous chaque barre : [^<]*</p>")
 _VIDES = (re.compile(r"<details[^>]*>\s*<summary[^>]*>(?:(?!</summary>)[\s\S]){0,300}</summary>\s*</details>"),
           re.compile(r"\0<h2[^>]*>[^\n]{0,200}?</h2>(?=\s*\0?(?:<h2|<footer|</body|$))"), re.compile(r"\0<h3[^>]*>[^\n]{0,200}?</h3>(?=\s*\0?(?:<h[23]|<footer|</body|$))"))
 
 
-def sans_graphiques(h: str) -> str:
-    """M-118 : une page sans ses graphiques (dessins `svg` et leur légende, barres dans les tableaux). Les arbres de suites
-    (`svg` de classe `arb`) sont du texte rangé : ils restent. Un titre ou un pli resté vide part aussi."""
-    if "<svg" not in h and not _BARRES.search(h):
-        return h
-    out, i = [], 0
+def est_batiment(svg: str) -> bool:
+    """Un graphique en colonnes : celui de `barres` (coins arrondis, rx='3'), les pas de 5 % (M-62), les 114 sourates (M-42)."""
+    return "rx='3'" in svg or "aria-label='paires par pas de 5 %'" in svg or "par sourate (segments souples)" in svg
+
+
+def sans_batiments(h: str) -> str:
+    """M-119 : une page sans ses graphiques en colonnes (dessin et légende) ; tout autre dessin reste. Un titre ou un pli
+    resté vide part aussi."""
+    out, i, ote = [], 0, False
     while (a := h.find("<svg", i)) >= 0:
         b = h.index("</svg>", a) + 6
-        if h.startswith("<svg class='arb'", a):
+        if not est_batiment(h[a:b]):
             out.append(h[i:b])
             i = b
             continue
+        ote = True
         avant, m = h[i:a], _OUVRE.search(h, max(i, a - 60), a)
         f = _FERME.match(h, b)
         if m and f:
@@ -278,9 +274,9 @@ def sans_graphiques(h: str) -> str:
             avant = avant[:k] + "\0" + avant[k:]
         out.append(avant)
         i = b
-    s = _BARRES.sub("", "".join(out) + h[i:])
-    for a, b in _PHRASES:
-        s = a.sub(b, s)
+    if not ote:
+        return h
+    s = _SOUS_BARRE.sub("", "".join(out) + h[i:])
     for v in _VIDES:
         s = v.sub("", s)
     return s.replace("\0", "")
@@ -288,7 +284,7 @@ def sans_graphiques(h: str) -> str:
 
 def page(titre: str, corps: str) -> str:
     from .trace import pied
-    corps = corps if GRAPHIQUES else sans_graphiques(corps)
+    corps = corps if BATIMENTS else sans_batiments(corps)
     return (f"<!doctype html><html lang=fr><head><meta charset=utf-8>"
             f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{E(titre)}</title>"
             f"<style>{CSS}</style></head><body>{NAV}{milliers(isoler(corps))}{pied()}{SCRIPTS}</body></html>")

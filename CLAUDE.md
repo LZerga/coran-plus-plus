@@ -30,6 +30,6 @@ Celles de `../CLAUDE.md`, en particulier :
 ## Façon de travailler
 - Avancer lot par lot (`README.md`) ; un lot se termine par des tests verts,
   un résumé et la liste de ce qui reste incertain, puis l'avis de l'auteur.
-- Pas de graphiques dans les pages (M-118, décision de l'auteur) : des tableaux, des chiffres et des exemples ; l'arabe est
-  affiché dans des pages HTML, où le navigateur le met en forme.
+- Pas de graphiques en colonnes (« bâtiments ») dans les pages (M-118, M-119, décision de l'auteur) ; les autres dessins
+  (cartes, courbes, points, barres couchées) sont permis ; l'arabe est affiché dans des pages HTML, où le navigateur le met en forme.
 - Environnement : `../.venv` (projet). Tests : `../.venv/Scripts/python.exe -m pytest -q tests`.

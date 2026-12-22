@@ -94,7 +94,7 @@ dans au moins une des {s['fiches']:,} paires de la porte. Par vue (un segment pe
 <p>Trois décisions pèsent sur ces chiffres : la relue sans les حروف libres a fait entrer {po['relue']:,} paires (M-109) ; les
 {po['structures']:,} structures de حروف ne sont plus des paires (M-113), et les {po['textes_seulement_en_structure']:,} textes qui
 n'étaient en paire que par elles sont comptés dans une autre catégorie ; {po['formule_seule']:,} paires ne partagent qu'une
-formule (M-115) : elles comptent ici comme des paires, même si le registre les montre par leur formule.</p>
+formule (M-115).</p>
 <h2>3. Les paires qui restent hors de la porte</h2>
 <p>Quatre façons connues de rester dehors ; il peut y en avoir d'autres. Les mots de même base ou de même racine n'en font
 plus partie : l'échelle les prend depuis M-46.</p>

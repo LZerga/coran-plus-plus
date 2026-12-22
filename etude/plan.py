@@ -28,6 +28,7 @@ ETAGES = [
          ("composition.html", "Composition des mots", "chaque mot en trois cases (lettres collées avant, base, pronoms après) ; tous les schémas rencontrés, un segment mot par mot (M-99)", False),
          ("portes_souple.html", "Porte", "comment les paires sont trouvées : les portes, leurs paires", True),
          ("revue_portes.html", "Revue critique de la porte", "où les portes se chevauchent, ce que « paire » réunit, les seuils fragiles, vos jugements par porte (M-117)", False),
+         ("essai_m119.html", "Mots épars et pause", "les paires de mots communs épars : leurs mots sont-ils proches ? ce que la pause cache entre deux versets ; racines et حروف, tout le Coran ou les paires (M-119)", False),
          ("essai_m116.html", "Essai M-116", "vos questions sur les portes : les حروف à part, porte 2 et porte courte, le seuil de la porte 3, formes et racines, la couverture et les paires hors du tri ; mesuré avant la fusion des portes 2 et courte (M-117)", False),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
@@ -39,7 +40,6 @@ ETAGES = [
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
-         ("formules_registre_souple.html", "Les formules du registre", "les paires dont tout le commun est une formule, montrées par leur formule avec tous ses textes (M-115, à l'essai)", True),
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
          ("structures_huruf.html", "Structures de حروف", "les textes qui n'ont en commun que des حروف : plus des paires (M-113), rangés par moule (و مَا … إِلَّا …) ; le registre y renvoie", True),
          ("vue_huruf.html", "La vue des حروف", "chaque حرف des paires, sa sorte et son pont vers la vue des mots ; remplacements, ajouts, lettres collées (M-108)", True),

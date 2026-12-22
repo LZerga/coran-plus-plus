@@ -74,7 +74,7 @@ def test_resultats_47():
             "composition": "1 identique(s)"} for i, g in enumerate(VA.GROUPES_47, 1)]
     rep = {1: ("oui", ""), 2: ("non", ""), 3: ("oui", ""), 4: ("oui", ""), 5: ("incertain", "")}
     h = VA.page_resultats47(VA.mesurer_groupes(cle, rep), cle, rep)
-    assert "2 porte(s) sur 3" in h and "passe dans « à vérifier »" in h and "<svg" not in h      # M-118
+    assert "2 porte(s) sur 3" in h and "passe dans « à vérifier »" in h and h.count("<svg") == 1      # M-119
     rep[4] = ("non", "")       # le témoin « variation » tombe : la règle n'est pas appliquée
     assert "la règle n&#x27;est pas appliquée" in VA.page_resultats47(VA.mesurer_groupes(cle, rep), cle, rep)
 
@@ -145,7 +145,7 @@ def test_verdict_50():
     v = VA.verdict50(res)
     assert v[gs[0]] == "passe dans « variation »" and v[gs[1]] == "sort des vues de paires"
     assert v[gs[2]] == "reste « à vérifier »"                       # 2 oui sur 4 tranchés : la moitié
-    assert "<svg" not in VA.page_resultats50(res, cle, rep)       # M-118
+    assert "<svg" in VA.page_resultats50(res, cle, rep)       # M-119 : les points et leur marge
     rep[n] = ("non", ""); rep[n - 1] = ("non", "")                  # le témoin tombe
     assert all(x.startswith("rien") for x in VA.verdict50(VA.mesurer_groupes(cle, rep, VA.GROUPES_50)).values())
 

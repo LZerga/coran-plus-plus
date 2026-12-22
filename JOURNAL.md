@@ -4861,3 +4861,25 @@ couleurs des mots, les huit arbres de suites (du texte rangé). Les valeurs que 
 `tables/`. Copie des pages d'avant : `sorties/pages_avec_graphiques_2026-12-22.zip`. La règle « graphiques à chaque essai »
 est retirée de `CLAUDE.md`. « Le dégradé des vues » (M-62) n'était guère qu'une carte : la page le dit.
 Tests de M-117 : 42 fichiers verts.
+
+### M-119 — Seuls les graphiques en colonnes sortent ; la vue des paires redevient simple ; mots épars et pause (2026-12-22)
+L'auteur : il ne parlait que des graphiques « qui ressemblent à des bâtiments » ; les autres reviennent. Sur M-115 (1), deux
+objections : la vue des paires est de la description et doit rester simple ; « Les formules du registre » ressemble à ce qui
+se fait dans l'analyse. Sur M-117 (1) : les trois sortes de paires se distingueront peut-être dans l'analyse ; ne pas
+alourdir la vue. Les mots communs épars sont ceux qui posent problème ; la pause mérite d'être creusée ; le seuil est fragile,
+faute de mieux.
+- **M-118 corrigée** : sortent seulement les graphiques en colonnes. Reviennent : les cartes, les courbes, les points avec leur
+  marge, le réseau, les barres couchées, les petites barres dans les tableaux.
+- **M-115 (1) tranchée** : retour en arrière (`formules_a_part: false`). Le registre montre de nouveau toutes les paires ;
+  la page « Les formules du registre » est retirée (l'analyse a déjà « Formules », M-48). La colonne `formule` reste dans la table.
+- **M-117 (1) tranchée** : rien n'est écrit sur les paires du registre.
+- **Mesure (protocole, écrit avant le calcul ; rien ne change dans la porte)**, segments souples :
+  1. *Mots épars* : les paires de la sorte « des mots communs » (moins de la moitié identique, aucune suite de 3 mots). Pour
+     chacune, l'**étendue** : le plus petit passage de chaque texte qui contient tous ses mots communs comptés (porte 1), et
+     sa **densité** (mots comptés / longueur du passage), la plus faible des deux textes. Et : ces mots sont-ils dans le même
+     ordre ? Vos jugements selon la densité et l'ordre. On décrit la répartition, on ne choisit pas de seuil.
+  2. *Pause* : les paires de versets sans aucune paire de segments. Pour chacune : (a) une suite identique de 3 mots ou plus
+     passe par-dessus une pause dans l'un des deux textes ; (b) sinon, deux segments voisins réunis (d'un côté ou des deux)
+     passent la porte ; (c) sinon, la ressemblance est répandue dans le verset.
+  3. *Portée* : combien de racines ont au moins une substitution dans les paires, combien n'en ont aucune ; combien
+     d'occurrences de mots à racine et de حروف sont hors de toute paire.

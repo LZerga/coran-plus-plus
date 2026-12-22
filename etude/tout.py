@@ -45,6 +45,7 @@ ETAPES = [   # (nom, arguments de python)
     ("le segment seul (M-111)", ["-m", "etude.segment_seul"]),
     ("la vue des حروف (M-108)", ["-m", "etude.vue_huruf"]),
     ("essai M-108 : la porte relue", ["-m", "etude.essai_m108"]),
+    ("mots épars, pause, portée (M-119)", ["-m", "etude.essai_m119"]),
     ("revue critique de la porte (M-117)", ["-m", "etude.revue_portes"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
     ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
@@ -56,7 +57,7 @@ ETAPES = [   # (nom, arguments de python)
 # M-117 : ces étapes lisent les tables du calcul principal et n'écrivent que leurs propres fichiers ; elles vont trois à la fois
 ENSEMBLE = {"etude.calcul_couverture", "etude.composition", "etude.essai_m96", "etude.essai_m98", "etude.essai_m104",
             "etude.listes_m106", "etude.structures_huruf", "etude.familles_huruf", "etude.segment_seul", "etude.vue_huruf",
-            "etude.essai_m108"}
+            "etude.essai_m108", "etude.essai_m119"}
 
 
 def _groupes(etapes) -> list[list]:

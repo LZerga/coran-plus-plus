@@ -312,9 +312,7 @@ partagent des mots ou des blocs (en dégradé) ? ». Chaque paire (segments soup
 <li>la <b>longueur du plus long bloc commun</b>, en mots (1 : un mot ; 2 : un جزء court ; 3 et plus : une formule) : axe
 vertical ;</li>
 <li>le <b>nombre de blocs communs</b> : un panneau pour 1 bloc (continue), 2 blocs, 3 blocs ou plus.</li></ol>
-<p><b>La carte et les courbes de cette page sont retirées</b> (M-118) ; il reste ce qu'elles mesuraient, en mots et en
-tableaux.</p>
-<p>Les quatre vues proposées en M-59 étaient tracées sur la carte. Rien ne change dans le calcul. Les paires de l'échelle
+<p>Les quatre vues proposées en M-59 sont tracées sur la carte. Rien ne change dans le calcul. Les paires de l'échelle
 (portes « bases », « racines », « courte » : {o['echelle']:,}) sont dans la vue 1 où qu'elles tombent ; la couleur des cases
 les laisse de côté.</p>
 
