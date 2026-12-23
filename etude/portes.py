@@ -72,6 +72,7 @@ class Fiche:
     relue: bool = True              # M-111 : la paire passe aussi la porte relue sans les حروف non ancrés
     court: bool = False             # M-117 : porte « une zone », le plus court texte a 2 ou 3 cases (ancienne porte courte)
     court_long: bool = False        # M-117 : … face à un texte plus long : un pont, qui ne construit pas les familles
+    commune: bool = False           # M-126 : porte « bases » ou « racines », atteinte seulement avec la base commune
     lecture: str = ""               # M-109 : « sans حروف » si seule la porte relue sans les حروف non ancrés la fait entrer
 
 
@@ -84,7 +85,10 @@ class Portes:
 
 
 def ecriture(e, nom: str) -> str:
-    """M-46 : un mot écrit par sa base, ou par sa racine quand il en a une (sinon sa forme)."""
+    """M-46 : un mot écrit par sa base, ou par sa racine quand il en a une (sinon sa forme). M-126 : « bases_ecrites » est
+    la base telle qu'annotée ; elle ne sert qu'à trouver des candidats (réunies, des bases deviennent des mots surveillés)."""
+    if nom == "bases_ecrites":
+        return e.ecrite or e.base
     return e.base if nom == "bases" else (e.root or e.form)
 
 
@@ -316,16 +320,20 @@ def porte2(F, E, params: dict) -> dict[tuple[int, int], tuple[P.PairResult, bool
     return out
 
 
-def porte_echelle(E, F, dans: set, Qs: dict, params: dict) -> dict[tuple[int, int], tuple[str, P.PairResult]]:
+def porte_echelle(E, F, dans: set, Qs: dict, params: dict, communes: set | None = None) -> dict[tuple[int, int], tuple[str, P.PairResult]]:
     """M-46 : candidats de la porte 1 refaite sur les bases et sur les racines ; une paire hors des portes par formes
     entre par « bases » si ses mots identiques et de même base font la moitié du plus long texte, sinon par
-    « racines » en comptant aussi les mots de même racine (les deux textes ont au moins 4 cases)."""
+    « racines » en comptant aussi les mots de même racine (les deux textes ont au moins 4 cases). `communes` (M-126)
+    reçoit les candidats que seule la base commune donne."""
     pp, smin = params["porte"], params["vues"]["variation_degre_min"]
     echelle = pp.get("echelle") or []
-    cand = set()
+    par = {}
     for nom in echelle:
         G = [[ecriture(e, nom) for e in x] for x in E]
-        cand |= set(porte1(G, Qs[nom], params))
+        par[nom] = set(porte1(G, Qs[nom], params))
+    cand = set().union(*par.values())
+    if communes is not None and "bases_ecrites" in par:
+        communes |= cand - set().union(*(c for nom, c in par.items() if nom != "bases"))
     out = {}
     for i, j in sorted(cand - dans):
         if min(len(F[i]), len(F[j])) < pp["porte2_court_min"]:
@@ -491,13 +499,23 @@ def fiche(E, F, i: int, j: int, porte: str, deux: bool, n1: int, Q: set[str], pa
                  composition=comp, tachabuh=tach)
 
 
+def _par_base_commune(A, B, params: dict) -> bool:
+    """M-126 : sans la base commune, la paire n'aurait pas la moitié de ses mots en commun (l'échelle, M-46)."""
+    a, b = P.annotes(A), P.annotes(B)
+    if a is None and b is None:
+        return False
+    res = P.compare(a or A, b or B, None)
+    return sum(1 for _, c in res.matches.values() if c <= 3) < params["vues"]["variation_degre_min"] * max(len(A), len(B))
+
+
 def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]:
     F = [[e.form for e in x] for x in E]
     p1 = porte1(F, Q, params)
     p2 = porte2(F, E, params)
     p3 = porte3(F, E, params) if params["porte"].get("porte3") else {}
     dans = set(p1) | set(p2) | set(p3)
-    pe = porte_echelle(E, F, dans, Qs or {}, params) if params["porte"].get("echelle") else {}
+    communes: set[tuple[int, int]] = set()
+    pe = porte_echelle(E, F, dans, Qs or {}, params, communes) if params["porte"].get("echelle") else {}
     pc = porte_courte(E, F, Q, params) if params["porte"].get("courtes") else {}
     out = []
     for k in sorted(set(p1) | set(p2) | set(p3)):
@@ -508,7 +526,9 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
             porte, res, deux = "3", p3[k], False
         out.append(fiche(E, F, k[0], k[1], porte, deux, p1.get(k, 0), Q, params, res))
     for k, (nom, res) in sorted(pe.items()):                       # M-46 : l'échelle
-        out.append(fiche(E, F, k[0], k[1], nom, False, 0, Q, params, res))
+        f = fiche(E, F, k[0], k[1], nom, False, 0, Q, params, res)
+        f.commune = k in communes or _par_base_commune(E[k[0]], E[k[1]], params)
+        out.append(f)
     for k, res in sorted(pc.items()):                              # M-46 : M-03 assouplie
         if k not in dans and k not in pe:
             f = fiche(E, F, k[0], k[1], "2", False, 0, Q, params, res)     # M-117 : la porte « une zone »
@@ -680,7 +700,7 @@ def table_fiches(r: Recensement, portes: Portes) -> "pd.DataFrame":
             "poids": f.poids, "meme_sourate": f.meme_sourate, "tranche": NOMS_TRANCHES[f.tranche],
             "identiques": f.composition.get("identiques", 0), "par_base": f.composition.get("base", 0),
             "par_racine": f.composition.get("racine", 0), "composition": composition_txt(f.composition),
-            "mots_tachabuh": " | ".join(f.tachabuh), "lecture": f.lecture,
+            "mots_tachabuh": " | ".join(f.tachabuh), "lecture": f.lecture, "commune": f.commune,
             "relue": f.relue, "court": f.court, "court_long": f.court_long,
         })
     return pd.DataFrame(rows)

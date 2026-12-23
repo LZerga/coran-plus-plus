@@ -28,9 +28,20 @@ class Lecteur:
         self.Fs = [[f for f, h in zip(x, hs) if not h] for x, hs in zip(self.F, self.H)]
 
     def relue(self, i: int, j: int) -> tuple[set[str], bool]:
-        """Les portes relues que la paire passe ; et si elle a au moins un mot plein commun."""
+        """Les portes relues que la paire passe ; et si elle a au moins un mot plein commun. M-126 : si la base commune
+        déplace un couple et ferme la porte, la paire est relue avec les bases telles qu'annotées : rien ne sort."""
+        ps, plein = self._relue(self.E[i], self.E[j], i, j)
+        if not ps:
+            a, b = P.annotes(self.E[i]), P.annotes(self.E[j])
+            if a is not None or b is not None:
+                ps2, plein2 = self._relue(a or self.E[i], b or self.E[j], i, j)
+                if ps2:
+                    return ps2, plein2
+        return ps, plein
+
+    def _relue(self, A, B, i: int, j: int) -> tuple[set[str], bool]:
         pp, smin = self.params["porte"], self.params["vues"]["variation_degre_min"]
-        A, B, FA, FB, ha, hb = self.E[i], self.E[j], self.F[i], self.F[j], self.H[i], self.H[j]
+        FA, FB, ha, hb = self.F[i], self.F[j], self.H[i], self.H[j]
         res = P.compare(A, B, None)
         ca, cb = HU.ancres(A, B, res, ha, hb)
         m = res.matches

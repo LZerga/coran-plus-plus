@@ -12,6 +12,7 @@ each side between the same two anchors (Q29).
 
 from __future__ import annotations
 
+import dataclasses
 import functools
 import re
 from dataclasses import dataclass, field
@@ -28,6 +29,7 @@ class El:
     has_pron: bool
     has_prefix: bool
     ref: str = ""
+    ecrite: str = dataclasses.field(default="", compare=False)    # M-126 : la base telle qu'annotée, si la commune en diffère
 
     @property
     def content(self) -> bool:
@@ -58,8 +60,16 @@ def els_from(df) -> list[El]:
     out = []
     for r in df.itertuples(index=False):
         root = r.root if isinstance(r.root, str) else None
-        out.append(El(r.form, base_commune(r.form, r.base, root), root, r.kind, bool(r.has_pron), bool(r.has_prefix), r.ref))
+        b = base_commune(r.form, r.base, root)
+        out.append(El(r.form, b, root, r.kind, bool(r.has_pron), bool(r.has_prefix), r.ref, "" if b == r.base else r.base))
     return out
+
+
+def annotes(els: list[El]) -> list[El] | None:
+    """M-126 : le même texte avec les bases telles qu'annotées ; None si la base commune n'y change rien."""
+    if not any(e.ecrite for e in els):
+        return None
+    return [dataclasses.replace(e, base=e.ecrite, ecrite="") if e.ecrite else e for e in els]
 
 
 def meme_base(a: El, b: El) -> bool:

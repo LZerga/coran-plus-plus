@@ -195,3 +195,14 @@ def test_m117_porte_courte_jouets():
     assert set(PO.porte_courte(E, F, set(), PARAMS)) == {(0, 1)}             # 3 sur 5 : oui ; 3 sur 7 : non
     avant = {**PARAMS, "porte": {**PARAMS["porte"], "une_zone_long": False}}
     assert not PO.porte_courte(E, F, set(), avant)
+
+
+@pytest.mark.parametrize("a, b", [("1:2", "45:36"), ("7:37", "32:22"), ("3:77", "3:199"), ("29:42", "40:20")])
+def test_m126_la_base_commune_ne_fait_rien_sortir(souple, portes, a, b):
+    """Réunies, des bases deviennent des mots surveillés ou déplacent un couple : la base annotée garde ces paires."""
+    assert list(_fiches_entre(souple, portes, a, b))
+
+
+def test_m126_entree_par_la_base_commune(souple, portes):
+    assert any(f.commune for f in _fiches_entre(souple, portes, "23:35", "27:67"))      # إِذَا / أَءِذَا
+    assert all(f.porte in PO.ECHELLE for f in portes.fiches if f.commune)

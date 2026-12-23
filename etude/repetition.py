@@ -47,7 +47,8 @@ def verifier(rows: list[dict], lignes: list[dict]) -> int:
     if fiches.exists():
         with open(fiches, encoding="utf-8-sig", newline="") as f:
             nouvelles = {(y["texte_a"], y["texte_b"]) for y in csv.DictReader(f) 
-                         if y.get("lecture") or y.get("court") == "True"}      # M-117 : la porte « une zone » élargie
+                         if y.get("lecture") or y.get("court") == "True"        # M-117 : la porte « une zone » élargie
+                         or y.get("commune") == "True"}                         # M-126 : la base commune
     ecarts = 0
     for x, y in zip(rows, lignes):
         if (x["texte_a"], x["texte_b"]) in nouvelles:

@@ -5081,3 +5081,9 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   troisième question (où est le vide), pas une quatrième. Rien n'est appliqué.
 - **Question de l'auteur : quel lien avec « La typologie » ?** Les mêmes questions, sur les mêmes paires : le moule est une lecture plus fine
   pour les mots épars, pas une autre typologie. Proposition M-126 (2) : une seule typologie à l'analyse. Section ajoutée à la page « Les moules ».
+- **Défaut trouvé au premier calcul entier, corrigé** : 12 paires de segments sortaient (`ٱلْحَمْد لِلَّه رَبّ ٱلْعَٰلَمِين` / `فَلِلَّه ٱلْحَمْد`…). Réunies, des
+  bases passent le seuil des mots surveillés et ne comptent plus ; ou un couple se déplace (3:77/3:199). La porte lit maintenant les deux
+  écritures, la base commune et la base annotée (`porte.echelle` : `bases_ecrites`) : **rien ne sort**. Entrent 12 paires de segments (35 052 →
+  35 064) et 18 paires de versets (43 645 → 43 663), par exemple 17:49/27:67 (`أَءِذَا كُنَّا`), 5:17/49:16.
+- Le contrôle de la répétition (essai M-79) s'était arrêté sur 7 paires : 2 entrées par la base commune et 5 que l'essai n'avait jamais vues
+  (entrées depuis par la relue, M-109). Aucune n'était une erreur. Une paire que seule la base commune fait entrer est marquée (`commune`).
