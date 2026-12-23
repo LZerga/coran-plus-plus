@@ -177,6 +177,27 @@ règlent {nb(tete)} paires sur {nb(len(m))}. Les réponses s'enregistrent seules
 
 
 
+def _lien(ty: dict | None, n: int) -> str:
+    if not ty:
+        return ""
+    (tete, k), = list(ty["composition"].items())[:1]
+    lig = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td class='n'>{nb(v)}</td></tr>" for a, b, v in ty["desaccord"][:6])
+    return f"""<h2>5. Le lien avec « La typologie »</h2>
+<p><a href='typologie_souple.html'>La typologie</a> décrit <b>toutes</b> les paires avec les mêmes questions. Le moule n'est donc pas une autre
+typologie : c'est la même, lue plus finement là où elle voit mal, dans les mots épars.</p>
+<div class='wrap'><table><tr><th>le moule</th><th>La typologie</th><th>la différence</th></tr>
+<tr><td>de quoi est-il fait ?</td><td>la composition ; la sorte de la partie commune</td><td>elle compte les mots ; le moule dit quels mots</td></tr>
+<tr><td>comment se tient-il ?</td><td>la composition : continue, discontinue</td><td>« discontinue » devient quatre cas</td></tr>
+<tr><td>où est le vide ?</td><td>la forme (<bdi>x ▢ y</bdi>, <bdi>x ▢</bdi>, <bdi>▢ y</bdi>…)</td><td>la même question ; le moule ne compte pas la {AR("و")} seule</td></tr>
+<tr><td>—</td><td>les natures : un pronom, une lettre, une autre base…</td><td>c'est là que va {AR("قَبْلهم")} / {AR("قَبْلكَ")}</td></tr>
+<tr><td>—</td><td>la répétition</td><td>pas regardée ici</td></tr></table></div>
+<p>Dans La typologie, {_pc(k / n)} de ces {nb(n)} paires tombent dans la même colonne, « {E(tete)} » : elle ne les distingue presque pas. Pour la place
+du vide, les deux disent la même chose dans {nb(ty["accord"])} paires ({_pc(ty["accord"] / n)}). Les écarts les plus fréquents :</p>
+<div class='wrap'><table><tr><th>La typologie</th><th>le moule</th><th class='n'>paires</th></tr>{lig}</table></div>
+<p>« <a href='segment_seul.html'>Le segment seul</a> » emploie aussi le mot moule, pour autre chose : ce qui se répète <b>à l'intérieur d'un seul
+texte</b>. Ici, le moule est ce que <b>deux textes</b> ont en commun.</p>"""
+
+
 def page_moules(ps, noms, T, cx, s) -> str:
     n = len(ps)
 
@@ -213,7 +234,8 @@ Les {nb(n)} paires y sont toutes, même celles qui iront à part.</p>
 <div class='wrap'><table><tr><th></th>{''.join(f"<th class='n'>{b}</th>" for b in EP.BORDS)}</tr>{vide}</table></div>
 <h2>4. Les deux premières questions ensemble</h2>
 <div class='wrap'><table><tr><th></th>{''.join(f"<th class='n'>{t}</th>" for t in EP.TENUE)}</tr>{ligne}</table></div>
-<h2>5. Les équations de chaque type</h2>
+{_lien(s.get("typologie"), n)}
+<h2>6. Les équations de chaque type</h2>
 <p><input id='q' placeholder='chercher une équation' dir='rtl'> <span id='nq' class='small'></span></p>
 {listes}
 <p class='small'>Entre crochets : une racine commune, sans le même mot ; ce n'est pas une partie fixe du moule. Table :

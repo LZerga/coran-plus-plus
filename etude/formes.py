@@ -56,7 +56,7 @@ def _coupe() -> dict:
 
 def nature_mots(a: P.El, b: P.El) -> str:
     """M-105 : la relation de deux mots face à face, case base (M-103)."""
-    if a.base == b.base:
+    if P.meme_base(a, b):
         from . import text as T
         ca, cb = (_coupe().get(a.ref), _coupe().get(b.ref)) if a.ref and b.ref else (None, None)
         if ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]):

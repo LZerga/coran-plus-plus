@@ -1,7 +1,7 @@
 """M-124, M-125 : ranger les paires de mots épars, et montrer celles qui posent problème. Description : rien n'est exclu du registre.
 
 - **Mot plein** : un mot à racine, ou un nom propre. Tout le reste (les حروف, ٱلَّذِين, مَن, هُم…) est une **constante**.
-- **Le même mot** (M-125) : même base et même racine, à l'écriture près (la chaise de la hamza, ى / ي ; لِلَّه = ٱللَّه). Une constante :
+- **Le même mot** (M-125) : même base et même racine, à l'écriture près (`pairs.base_commune`, M-126). Une constante :
   même base, même nature (مَا حرف n'est pas مَا اسم), et la même lettre de sens collée avant (بِه n'est pas لَه).
 - **L'équation commune** : la plus longue suite d'éléments dans le même ordre dans les deux textes, **d'abord ce qui est collé** ; puis un
   حرف جر resté seul, loin de son mot, est retiré (M-125 : فِى … سَبِيل ٱللَّه). La واو seule ne compte pas.
@@ -51,14 +51,6 @@ class Contexte:
 VIDE = Contexte({}, {})
 
 
-def ecriture(m: ME.Mot) -> str:
-    """La base, sans ce qui ne tient qu'à l'écriture : la chaise de la hamza, ى / ي, la وصلة ; et لِلَّه, dont le ٱ n'est pas écrit."""
-    if m.racine == "أله" and m.forme.endswith("لَّه"):
-        return "اللَّه"
-    b = m.base.replace("ـ", "").replace("ى", "ي")
-    return re.sub("[ٱأإ]", "ا", re.sub("[ٔؤئ]", "ء", b))
-
-
 def lettres_de_sens(m: ME.Mot, cx: Contexte) -> tuple:
     """بِ, لِ, كَ collées avant une constante ; فَ, أَ, وَ et la لَ d'insistance n'en changent pas le sens."""
     out = [x for x in cx.avant.get(m.ref, ()) if x[:1] in "بك" or x == "لِ"]
@@ -72,7 +64,7 @@ def mot_plein(m: ME.Mot, cx: Contexte) -> bool:
 
 
 def identite(m: ME.Mot) -> tuple:
-    return ecriture(m), m.racine
+    return m.base, m.racine
 
 
 def poids(x: ME.Mot, y: ME.Mot, cx: Contexte) -> int:
@@ -155,7 +147,7 @@ class Paire:
 
 
 def nom_plein(m: ME.Mot) -> str:
-    return m.racine or ecriture(m)
+    return m.racine or m.base
 
 
 def communs(A: list[ME.Mot], B: list[ME.Mot], cx: Contexte) -> set:
@@ -238,7 +230,7 @@ def ecrire_cle(A, B, eq, cx: Contexte) -> tuple:
             out.append(("…", ""))
         for i, _, w in b:
             m = A[i]
-            out.append((m.racine, "racine") if w == P_RACINE else (ecriture(m), "mot", m.racine) if w >= P_BASE
+            out.append((m.racine, "racine") if w == P_RACINE else (m.base, "mot", m.racine) if w >= P_BASE
                        else ("".join(lettres_de_sens(m, cx)) + m.base, m.sorte))
     return tuple(out)
 
@@ -317,6 +309,30 @@ def resume(ps: list[Paire], juges: dict) -> dict:
             "equations": {k: len(v) for k, v in e.items()}, "jugements": {k: dict(v) for k, v in J.items()}}
 
 
+def forme_du_moule(p: Paire) -> str:
+    """Le vide du moule, dit avec les formes de la typologie des paires (M-58)."""
+    milieu, bords = p.type[2]
+    if p.sorte == INVERSE:
+        return "croisée"
+    if bords == BORDS[0]:
+        return "chaîne x ▢ y ▢ z" if milieu == MILIEU[2] else "cadre x ▢ y"
+    return {BORDS[1]: "fin commune ▢ y", BORDS[2]: "début commun x ▢", BORDS[3]: "milieu ▢ x ▢"}[bords]
+
+
+def lien_typologie(ps: list[Paire], lignes: list[dict]) -> dict:
+    """M-126 : ce que la typologie des paires dit des mêmes paires."""
+    ty = {frozenset((x["texte_a"], x["texte_b"])): x for x in lignes}
+    c, comp, desaccord = 0, collections.Counter(), collections.Counter()
+    for p in ps:
+        x = ty[frozenset((p.a, p.b))]
+        comp[x["composition"]] += 1
+        f = forme_du_moule(p)
+        c += f == x["forme"]
+        if f != x["forme"]:
+            desaccord[x["forme"], f] += 1
+    return {"accord": c, "composition": dict(comp.most_common()), "desaccord": [[*k, v] for k, v in desaccord.most_common()]}
+
+
 def main() -> None:
     import yaml
 
@@ -328,6 +344,8 @@ def main() -> None:
     ps, noms = ranger(gr, T, cx, par)
     controler(ps, gr, T, cx)
     s, rep = resume(ps, RV.jugements()), reponses()
+    with open(SORTIES / "tables" / "typologie_souple.csv", encoding="utf-8-sig", newline="") as g:
+        s["typologie"] = lien_typologie(ps, list(csv.DictReader(g)))
     with open(SORTIES / "tables" / "epars_equations.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)
         w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "eloignee", "jugement",

@@ -49,7 +49,7 @@ def case(x: str, y: str) -> str:
 
 
 def relation_base(a: P.El, b: P.El) -> str:
-    if a.base == b.base:
+    if P.meme_base(a, b):
         return FM.NATURES_MOTS[0]
     if a.root and a.root == b.root:
         return FM.NATURES_MOTS[2]
@@ -139,7 +139,8 @@ def mot_seul(coupe: dict, units) -> dict:
     for f, s in zip(u["form"], u["seg_souple"]):
         par_seg[s][f] += 1
     for r in u.itertuples(index=False):
-        e = P.El(r.form, r.base, r.root if isinstance(r.root, str) else None, r.kind, False, False)
+        ra = r.root if isinstance(r.root, str) else None
+        e = P.El(r.form, P.base_commune(r.form, r.base, ra), ra, r.kind, False, False)
         n = nature_mot(e)
         nat[n] += 1
         c = coupe.get(r.ref)

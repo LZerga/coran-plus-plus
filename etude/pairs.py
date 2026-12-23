@@ -12,6 +12,8 @@ each side between the same two anchors (Q29).
 
 from __future__ import annotations
 
+import functools
+import re
 from dataclasses import dataclass, field
 
 CODE_W = {0: 1.0, 1: 0.75, 2: 0.75, 3: 0.5}
@@ -32,15 +34,43 @@ class El:
         return self.kind != "harf"
 
 
+LLAH = "\u0644\u0651\u064e\u0647"                                       # لَّه, dans l'ordre du corpus : la شدّة avant la فتحة
+
+
+@functools.lru_cache(maxsize=None)
+def base_commune(form: str, base: str, root: str | None) -> str:
+    """M-126 : la base sans ce qui ne tient qu'à l'écriture. Dans un même mot, la hamza change de chaise selon ce qui suit
+    (أَوْلِيَاء, أَوْلِيَاؤهم, أَوْلِيَائهم) ou ce qui précède (ءَايَٰت, بِـَٔايَٰت ; إِذَا, أَءِذَا) ; ى s'écrit ي devant une terminaison (وَلِىّ, وَلِيّا) ; ۧ est un ي ;
+    لِلَّه est لِ + ٱللَّه, dont le ٱ n'est pas écrit."""
+    if root == "أله" and form.endswith(LLAH):
+        return "\u0671\u0644" + LLAH
+    b = re.sub("\u0640?\u06e7", "ي", base)
+    b = re.sub("ى(?=.)", "ي", b)                                      # ىّ, ىْء ; le ى final (هُدَى) ne bouge pas
+    b = re.sub("\u0640(\u0652\u0654|\u0654\u0652)", "\u0623\u0652", b)                # يَسْتَـْٔخِر / يَسْتَأْخِر
+    b = re.sub("^(\u0640\u0654|ئ|ؤ)", "ء", b)
+    b = re.sub("^ء(?=\u0650)", "إ", b)                                # أَءِلَٰه, أَئِنّ : après la lettre أَ
+    b = re.sub("^ء(?=\u064f|\u064e(?!ا))", "أ", b)                     # أَءُنزِل
+    b = re.sub("(ؤ|ئ|إ|\u0640\u0654)$", "ء", b)
+    return re.sub("(?<=\u064e)ء(?=$|\u064e[يى])", "أ", b)              # نَبَأ / نَبَإ ; رَءَا / رَأَى
+
+
 def els_from(df) -> list[El]:
-    return [El(r.form, r.base, r.root if isinstance(r.root, str) else None, r.kind,
-               bool(r.has_pron), bool(r.has_prefix), r.ref) for r in df.itertuples(index=False)]
+    out = []
+    for r in df.itertuples(index=False):
+        root = r.root if isinstance(r.root, str) else None
+        out.append(El(r.form, base_commune(r.form, r.base, root), root, r.kind, bool(r.has_pron), bool(r.has_prefix), r.ref))
+    return out
+
+
+def meme_base(a: El, b: El) -> bool:
+    """La même base et la même racine (M-122 : كُنَّا / لَكَ s'écrivent sur la même base, sans la même racine)."""
+    return a.base == b.base and (a.root or None) == (b.root or None)
 
 
 def code(a: El, b: El) -> int:
     if a.form == b.form:
         return 0
-    if a.base == b.base and (a.root or None) == (b.root or None):     # M-122 : كُنَّا / لَكَ s'écrivent sur la même base, sans la même racine
+    if meme_base(a, b):
         if a.has_pron and b.has_pron:
             return 2
         return 1

@@ -5064,3 +5064,20 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **Rien ne sort encore du registre** : la sortie se fera une fois, après les jugements.
 - **Limites** : (1) sept paires de la liste à part avaient été jugées par l'auteur : 5 oui, 1 non, 1 incertain ; (2) la nature de `مَا` vient de
   l'annotation, dont on connaît cinq places incohérentes (M-122) ; (3) l'erreur 4 existe aussi dans les couleurs du registre : question M-125 (2).
+
+### M-126 — Le même mot écrit autrement : une seule base, partout (2026-12-23, décision de l'auteur, règle avant le calcul)
+- **M-125 (2) tranchée : oui, corriger aussi le registre.** Une seule fonction, `pairs.base_commune`, lue par tous les moteurs : la hamza qui
+  change de chaise (`أَوْلِيَاء` / `أَوْلِيَاؤهم`, `ءَايَٰت` / `بِـَٔايَٰت`, `إِذَا` / `أَءِذَا`), ى / ي devant une terminaison (`وَلِىّ` / `وَلِيّا`), `إِبْرَٰهِـۧم` / `إِبْرَٰهِيم`,
+  `لِلَّه` = لِ + `ٱللَّه`. Le texte affiché ne change pas ; la page « Composition des mots » garde l'annotation telle quelle.
+- **Erreur de M-125 reconnue** : `لِلَّه` / `ٱللَّه` y était annoncé corrigé, et ne l'était pas. Le corpus écrit la شدّة avant la فتحة, mon code l'inverse ;
+  le test, écrit à la main, avait le même défaut. Les tests lisent maintenant les vrais mots du corpus.
+- **Effet sur les bases** : 7 929 bases distinctes deviennent 7 826 ; 90 bases en réunissent plusieurs. La liste a été relue en entier.
+- « Même base » demande aussi la même racine dans les natures et dans la typologie des mots (comme dans le comparateur, M-122).
+- **Effet sur les mots épars** : deux mots pleins ou plus 2 431 (2 393) ; petit bloc 1 358 ; moule 1 032 (1 028) ; même racine 192 (227) ; ordre inverse 423
+  (426) ; collés 518 ; un seul élément 121 ; sans mot plein 217 (221).
+- **Question de l'auteur : `قَبْلهم` / `قَبْلكَ`, où le mettre sans la quatrième question ?** Mesure : dans 1 021 paires éparses sur 6 292, un mot du moule
+  change par son bord : une lettre collée avant (560 fois), un pronom ou une terminaison après (462), les deux (59), l'écriture
+  seule (47). Proposition M-126 (1) : le mot reste fixe par sa base, et son bord est un petit vide : `مِن قَبْلـ▢`. C'est une réponse de plus à la
+  troisième question (où est le vide), pas une quatrième. Rien n'est appliqué.
+- **Question de l'auteur : quel lien avec « La typologie » ?** Les mêmes questions, sur les mêmes paires : le moule est une lecture plus fine
+  pour les mots épars, pas une autre typologie. Proposition M-126 (2) : une seule typologie à l'analyse. Section ajoutée à la page « Les moules ».

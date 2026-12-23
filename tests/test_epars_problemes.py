@@ -59,9 +59,6 @@ def test_harf_jarr_reste_seul():
 def test_le_meme_mot():
     def m(forme, base, racine="", sorte="racine", ref="1:1:1"):
         return ME.Mot(ref, forme, base, racine, sorte)
-    assert EP.poids(m("لِلَّه", "لَه", "أله"), m("ٱللَّه", "ٱللَّه", "أله"), CX) == EP.P_BASE
-    aya = "\u0640\u0654\u064e\u0627\u064a"                                          # la hamza du corpus : ـ, hamza, fatha
-    assert EP.poids(m(aya, aya, "أيي"), m("ءَاي", "ءَاي", "أيي"), CX) == EP.P_BASE
     assert EP.poids(m("إِلَٰه", "إِلَٰه", "أله"), m("ٱللَّه", "ٱللَّه", "أله"), CX) == EP.P_RACINE
     assert EP.poids(m("مَا", "مَا", sorte="harf"), m("مَا", "مَا", sorte="autre"), CX) == 0
     cx = EP.Contexte({"1:1:1": "PRON", "1:1:2": "PRON"}, {"1:1:1": ("بِ",), "1:1:2": ()})
