@@ -50,7 +50,7 @@ ETAGES = [
      "pages": [
          ("epars_problemes.html", "Le rangement", "les 6 292 paires rangées par ce qu'elles ont en commun dans le même ordre ; la liste à part ; l'ordre inverse (M-124, M-125)", False),
          ("epars_juger.html", "Équations à juger", "vos réponses, équation par équation : ses paires sont-elles de vrais متشابهات ? (M-125)", False),
-         ("moules.html", "Les moules", "la typologie en trois questions : de quoi il est fait, comment il se tient, où est le vide (M-125)", False),
+         ("moules.html", "Les moules", "leur typologie : de quoi le moule est fait, comment il se tient, où est le vide (M-125)", False),
          ("moules_mixtes.html", "Moules mixtes", "les moules sans mot plein : حروف et mots sans racine (M-125)", False),
          ("mots_epars.html", "Les groupes de mots", "une fiche par groupe de mots : ses textes en colonnes, les mots fixes et ce qui change entre eux (M-123)", False)]},
     {"id": "racines", "niveau": "description", "nom": "Les racines",

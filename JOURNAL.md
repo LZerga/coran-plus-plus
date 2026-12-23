@@ -5087,3 +5087,8 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   35 064) et 18 paires de versets (43 645 → 43 663), par exemple 17:49/27:67 (`أَءِذَا كُنَّا`), 5:17/49:16.
 - Le contrôle de la répétition (essai M-79) s'était arrêté sur 7 paires : 2 entrées par la base commune et 5 que l'essai n'avait jamais vues
   (entrées depuis par la relue, M-109). Aucune n'était une erreur. Une paire que seule la base commune fait entrer est marquée (`commune`).
+- **Calcul entier** (8c5a2f3, 3 217 s) : dans le registre des segments, 902 paires changent de couleur, 58 changent de porte ; mots de même base 6 119 →
+  7 028, de même racine 8 628 → 7 775. Équations à juger : 339 moules à un mot plein et 156 avec un mot de même racine (495). La typologie met
+  5 913 des 6 292 paires éparses dans « discontinue · جزء court » ; elle dit la même place du vide que le moule dans 3 833.
+- Un contrôle sur 42 n'était pas juste : « textes à jour » cherche « trois questions » (dit autrefois de La typologie) et l'a trouvé dans la description des
+  moules. La phrase est reformulée, le contrôle ne change pas. Après cette phrase, seules la navigation et la revue sont refaites, pas le calcul.
