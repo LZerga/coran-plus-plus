@@ -5017,3 +5017,25 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **Affichage du registre** (question de l'auteur) : une paire est montrée sous ses deux textes, chacun à sa première place ; aux autres
   places d'un texte répété, une ligne renvoie à la première.
 - La pause est rappelée à l'auteur, comme demandé (M-119 (2)) : question M-123 (1).
+
+#### Fin M-123 : 45 fichiers de tests verts, calcul entier à 5e384ea (2 809 s), 42 contrôles justes sur 42.
+
+### M-124 — Les mots épars : d'abord régler ce qui pose problème (2026-12-23, décisions de l'auteur)
+- **Décisions** : la pause est laissée pour après. On ne fait pas encore l'analyse des mots épars : on les décrit et on les range.
+  Les paires **serrées** (1 104) ne posent pas de problème : elles iront vers les formules ou les parties communes (M-123 (2) tranchée).
+  Les paires qui entrent dans un groupe ou une équation non plus. Il faut régler les autres : « un seul mot plein », et le texte
+  qui sort de la logique de son groupe (43:84 dans `ٱللَّه + ٱلسَّمَٰوَٰت + ٱلْأَرْض`) ; en chercher d'autres.
+- **Honnêteté de la méthode** : règle trouvée en regardant les paires (exploration), pas fixée d'avance. Rien n'est exclu : c'est un
+  rangement, à juger par l'auteur.
+- **Mot plein** (plus étroit que l'unité de M-123) : mot à racine ou nom propre. `ٱلَّذِين`, `مَن`, `هُم` rejoignent les حروف : des
+  **constantes**. Sinon `ٱلَّذِين + ٱللَّه` passerait pour deux mots pleins.
+- **L'équation commune** : la plus longue suite d'éléments dans le même ordre dans les deux textes (module `epars_problemes`).
+- **Le rangement des 6 292 paires** : petit bloc 1 104 ; deux mots pleins ou plus 1 957 ; soit 3 061 (49 %) sans problème. À régler,
+  3 231 : un mot plein presque seul 572 ; un mot plein dans un moule 1 234 ; un mot plein et un de même racine 296 ; deux mots pleins
+  en ordre inverse 397 ; un moule sans mot plein 275 ; deux mots pleins éloignés 457.
+- **La cause du deuxième problème** : le groupe de M-123 réunit des racines sans regarder l'ordre. Sur 1 639 paires d'ordre
+  différent (hors petits blocs), 890 gardent deux mots pleins dans le même ordre, 383 sont en ordre inverse, 366 tombent dans les
+  autres cas. Première version corrigée : elle perdait l'inversion `ٱلْأَرْض` / `ٱلسَّمَاء` de 3:5 / 43:84.
+- **Limites** : (1) 335 petits blocs n'ont aussi qu'un mot plein (`ٱلَّذِين كَفَرُوا`) : ils sont gardés, alors que `فِى ٱلْأَرْض` est « à
+  régler » ; (2) vos jugements (mot presque seul : 4 oui, 1 non, 2 incertain) ne soutiennent pas une exclusion sans relecture ;
+  (3) 20 textes touchent 610 des 3 231 paires, presque tous par `فِى ٱلْأَرْض`.

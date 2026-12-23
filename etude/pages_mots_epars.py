@@ -110,10 +110,11 @@ def page_epars(gr: dict, ail: dict, T, s: dict) -> str:
     qs = ("même équation", "même ordre, autres intervalles", "autre ordre")
     tj = [(q, *(nb(s["jugements"].get(q, {}).get(j, 0)) for j in JUGE)) for q in (*qs, "serrée", "non serrée", "une seule unité, ou aucune")]
     corps = f"""{STYLE}{CSS}
-<h1>Les mots épars</h1>
+<h1>Mots épars : les groupes de mots</h1>
 <p>Les {nb(s['paires'])} paires de segments qui ont des mots communs, mais pas de suite identique de trois mots, et moins de la
-moitié du texte (M-123). Elles ne sont ni dans les familles ni dans les parties communes : elles ont ici leur analyse. Rien
-n'est interprété : un groupe est un ensemble de mots, pas un thème.</p>
+moitié du texte (M-123). Elles ne sont ni dans les familles ni dans les parties communes. Rien n'est interprété : un groupe est un
+ensemble de mots, pas un thème. Un groupe ne regarde pas l'ordre des mots : les textes qui en sortent, et les autres cas à régler,
+sont dans <a href='epars_problemes.html'>Ce qui pose problème</a> (M-124).</p>
 <ul><li><b>L'unité</b> est un mot plein commun aux deux textes : le même mot, la même base ou la même racine. Les
 <bdi>حروف</bdi> ne sont pas des unités, mais ils sont écrits dans l'équation.</li>
 <li><b>Le groupe</b> : toutes les unités d'une paire. Chaque paire est dans un seul groupe.</li>
@@ -156,4 +157,4 @@ passage qui contient tout le groupe.</p>
 <p class='small'>Tables : <code>tables/epars_groupes.csv</code> (tous les groupes, même ceux d'une seule paire),
 <code>tables/epars_textes.csv</code> (chaque texte et son équation), <code>tables/epars.json</code>.</p>
 {CHERCHER}"""
-    return page("Les mots épars", corps)
+    return page("Mots épars : les groupes de mots", corps)

@@ -45,6 +45,11 @@ ETAGES = [
          ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),
          ("essai_m104.html", "Essai M-104", "votre proposition : les حروف comptés seulement quand ils se répètent avec le mot ; mesure, rien de changé", False),
          ("essai_m98.html", "Essai M-98", "votre remarque : le mot de même racine pris loin de la partie commune ; avant et après, sur toutes les paires", False)]},
+    {"id": "epars", "niveau": "description", "nom": "Les mots épars",
+     "phrase": "Les paires qui n'ont que des mots communs, sans suite de trois mots : décrites et rangées avant toute analyse ; lesquelles sont de vrais متشابهات (M-123, M-124).",
+     "pages": [
+         ("epars_problemes.html", "Ce qui pose problème", "les 6 292 paires rangées par ce qu'elles ont en commun dans le même ordre ; les cas à régler, équation par équation (M-124)", False),
+         ("mots_epars.html", "Les groupes de mots", "une fiche par groupe de mots : ses textes en colonnes, les mots fixes et ce qui change entre eux (M-123)", False)]},
     {"id": "racines", "niveau": "description", "nom": "Les racines",
      "phrase": "Deux moteurs, un seul inventaire (M-121) : la racine en elle-même, dans tout le Coran ; la racine dans les paires, quelle صيغة en face de quelle autre.",
      "pages": [
@@ -80,10 +85,6 @@ ETAGES = [
      "pages": [
          ("familles_souple.html", "Familles", "familles de textes, noyaux, matrices et gabarits", True),
          ("familles_huruf.html", "Familles avant / après les حروف", "les familles faites des paires qui se ressemblent par leurs mots (M-111) : ce qui se sépare, ce qui se rejoint", False)]},
-    {"id": "epars", "niveau": "analyse", "nom": "Les mots épars",
-     "phrase": "Les paires qui n'ont que des mots communs, sans suite de trois mots : leurs groupes de mots, l'équation de chaque texte, les racines comme variantes (M-123).",
-     "pages": [
-         ("mots_epars.html", "Les mots épars", "une fiche par groupe de mots : ses textes en colonnes, les mots fixes et ce qui change entre eux (M-123)", False)]},
     {"id": "regles", "niveau": "analyse", "nom": "Chemin des familles",
      "phrase": "La famille → son cadre → les règles : dans chaque cadre, ce qui varie, ce qui ne varie jamais, ce qui va ensemble.",
      "pages": [
