@@ -5040,3 +5040,27 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   régler » ; (2) vos jugements (mot presque seul : 4 oui, 1 non, 2 incertain) ne soutiennent pas une exclusion sans relecture ;
   (3) 20 textes touchent 610 des 3 231 paires, presque tous par `فِى ٱلْأَرْض`.
 - Vérifié : 46 fichiers de tests verts ; calcul entier à b7958f3 (2 873 s) ; 42 contrôles justes sur 42.
+
+### M-125 — Le rangement des mots épars corrigé ; la typologie des moules ; les équations à juger (2026-12-23, décisions de l'auteur)
+- **Décisions** : `فِى ٱلْأَرْض` collé va dans une liste à part ; un mot plein et une constante séparée (`ٱلَّذِين … أَعْمَٰلهم`) rejoignent les moules ;
+  l'auteur juge les équations (moule à un mot plein, mot de même racine) ; les moules sans mot plein ont leur page ; les paires éloignées
+  restent ; la typologie des moules a **trois** questions (de quoi, comment, où est le vide). La quatrième (« ce qui varie ») est
+  retirée sur sa remarque : le moule est fixe ; ce qui varie est dans le vide.
+- **Honnêteté de la méthode** : règles corrigées en regardant les paires, pas fixées d'avance.
+- **Erreurs trouvées dans le rangement M-124**, à partir de 2:265 / 2:279 (S04365 : `فَإِن لَم` et `ٱللَّه` communs, mais en ordre inverse) :
+  1. un seul mot commun compté comme « presque seul » : sorte à part, « un seul élément commun » ;
+  2. `مَا` حرف mis en face de `مَا` اسم (503 fois) : pas le même mot, comme en M-122 ;
+  3. un mot répété compté deux fois (`ٱللَّه … ٱللَّه`) : compte une fois, et ne cache plus deux mots différents ;
+  4. le même mot écrit autrement (`ءَايَٰت` / `ـَٔايَٰت`, `أَوْلِيَاء` / `أَوْلِيَاؤ`, `وَلِىّ` / `وَلِيّ` : 73 cas dans le Coran ; `لِلَّه` / `ٱللَّه`)
+     compté comme « même racine » : même mot ici ;
+  5. `بِه` mis en face de `لَه` : la lettre de sens collée avant compte pour une constante ;
+  6. un حرف جر resté seul, loin de son mot (`فِى … سَبِيل ٱللَّه`), élargissait l'équation : retiré ; ce qui est collé passe d'abord.
+- **Le petit bloc** : la même équation n'est plus rangée à deux endroits. Un mot plein qui touche un mot sans racine (`ٱلَّذِين كَفَرُوا`) est un bloc,
+  partout : 280 paires y entrent ; 26 en sortent, qui n'avaient pas deux mots pleins communs (`و ٱلْأَرْض و مَا طَحَىٰهَا`).
+- **Le nouveau rangement** : petit bloc 1 358 ; deux mots pleins ou plus 2 393 (dont 463 « éloignées ») ; soit 3 751 (60 %) sans question. À juger
+  1 255 (moule 1 028 en 339 équations ; même racine 227 en 164). Liste à part 639 (collés 518, un seul élément 121). Ordre inverse 426. Sans mot plein 221.
+- **Contrôle bloquant ajouté**, écrit sans l'équation : deux mots pleins différents dans le même ordre des deux côtés ⇔ la paire est
+  « deux mots pleins » (ou un petit bloc). Il a trouvé 8 erreurs que je n'avais pas vues, corrigées.
+- **Rien ne sort encore du registre** : la sortie se fera une fois, après les jugements.
+- **Limites** : (1) sept paires de la liste à part avaient été jugées par l'auteur : 5 oui, 1 non, 1 incertain ; (2) la nature de `مَا` vient de
+  l'annotation, dont on connaît cinq places incohérentes (M-122) ; (3) l'erreur 4 existe aussi dans les couleurs du registre : question M-125 (2).

@@ -44,7 +44,7 @@ ETAPES = [   # (nom, arguments de python)
     ("familles avant / après les حروف (M-111)", ["-m", "etude.familles_huruf"]),
     ("le segment seul (M-111)", ["-m", "etude.segment_seul"]),
     ("les mots épars (M-123)", ["-m", "etude.mots_epars"]),
-    ("les mots épars : ce qui pose problème (M-124)", ["-m", "etude.epars_problemes"]),
+    ("les mots épars : le rangement, les moules (M-124, M-125)", ["-m", "etude.epars_problemes"]),
     ("les حروف dans le Coran (M-122)", ["-m", "etude.huruf_coran"]),
     ("les حروف dans les paires (M-108, M-122)", ["-m", "etude.vue_huruf"]),
     ("essai M-108 : la porte relue", ["-m", "etude.essai_m108"]),

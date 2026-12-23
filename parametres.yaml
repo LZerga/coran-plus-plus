@@ -80,5 +80,4 @@ hasard:                       # M-96 : plus montré ; sert encore au calcul inte
   tirages: 10
 
 epars:                        # M-124 : ranger les paires de mots épars (description ; rien n'est exclu)
-  constantes_min: 2           # un mot plein est « dans un moule » à partir de 2 constantes dans le même ordre
-  densite_min: 0.25           # en dessous : « éloignés » (l'équation tient moins du quart du passage qu'elle occupe)
+  densite_min: 0.25           # en dessous : marque « éloignée » (entre le premier et le dernier mot plein, l'équation tient moins du quart du passage)

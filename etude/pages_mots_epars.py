@@ -114,7 +114,7 @@ def page_epars(gr: dict, ail: dict, T, s: dict) -> str:
 <p>Les {nb(s['paires'])} paires de segments qui ont des mots communs, mais pas de suite identique de trois mots, et moins de la
 moitié du texte (M-123). Elles ne sont ni dans les familles ni dans les parties communes. Rien n'est interprété : un groupe est un
 ensemble de mots, pas un thème. Un groupe ne regarde pas l'ordre des mots : les textes qui en sortent, et les autres cas à régler,
-sont dans <a href='epars_problemes.html'>Ce qui pose problème</a> (M-124).</p>
+sont dans <a href='epars_problemes.html'>Le rangement</a> (M-124, M-125).</p>
 <ul><li><b>L'unité</b> est un mot plein commun aux deux textes : le même mot, la même base ou la même racine. Les
 <bdi>حروف</bdi> ne sont pas des unités, mais ils sont écrits dans l'équation.</li>
 <li><b>Le groupe</b> : toutes les unités d'une paire. Chaque paire est dans un seul groupe.</li>

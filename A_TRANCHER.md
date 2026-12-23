@@ -1,16 +1,16 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-23 (M-124).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-23 (M-125).
 
 ## À trancher (15)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-124 (1) | **Les 572 paires à un seul mot plein, presque seul (`فِى ٱلْأَرْض`) : sortent-elles des paires ?** Je propose une liste à part, « un mot et son حرف », comme les structures de حروف. Attention : sur les 7 que vous avez jugées, 4 oui, 1 non, 2 incertain. | elles restent des paires |
-| M-124 (2) | **Les moules avec un seul mot plein (1 234 paires), les mots de même racine (296) et l'ordre inverse (397) : juger l'équation, pas la paire ?** Vous cochez une équation (`مَن … فَإِنّ ٱللَّه`), toutes ses paires suivent. | rien n'est changé |
-| M-124 (3) | **Les moules sans mot plein (275 paires, `مَن … فَأُولَٰئِك هُم`) : avec les structures de حروف ?** | elles restent des paires |
-| M-124 (4) | **Les paires aux mots éloignés (457) : gardées avec une marque ?** | elles restent des paires, sans marque |
+| M-125 (1) | **Les équations à juger** (page « Équations à juger ») : ses paires sont-elles de vrais متشابهات ? 339 moules à un mot plein, 164 avec un mot de même racine. Les 50 premières règlent 623 paires. | les paires restent |
+| M-125 (2) | **Le même mot écrit autrement (`ءَايَٰت` / `ـَٔايَٰت`, `وَلِىّ` / `وَلِيّ`, `لِلَّه` / `ٱللَّه`) : « même base » aussi dans le registre ?** Aujourd'hui le registre le montre en violet (même racine). | corrigé pour les mots épars seulement |
+| M-125 (3) | **Sept paires de la liste à part que vous aviez jugées : 5 oui, 1 non, 1 incertain. Sortent-elles quand même ?** 28:77 / 29:22 (`فِى ٱلْأَرْض`, oui) ; 3:62 / 18:16 (`إِلَّا ٱللَّه`, oui) ; 4:60 / 5:37 (`يُرِيد أَن`, oui) ; 6:148 / 22:52 (`ٱللَّه`, oui) ; 30:21 / 46:12 (`رَحْمَة`, oui) ; 2:4 / 21:25 (`مِن قَبْل`, non) ; 5:38 / 9:111 (`مِن ٱللَّه`, incertain). | rien ne sort encore |
+| M-125 (4) | **Les 426 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |
 | M-117 (3) | **Juger aussi des paires du dehors ?** Vos jugements ne portent que sur des paires prises par une porte : on ne sait pas ce qui manque. Idée : une validation à l'aveugle d'une quarantaine de paires restées dehors (un court et un long, porte 3 sous la moitié, mots surveillés seuls, versets sans segments). | rien de changé |
 | M-117 (5) | **Les paires d'un texte court et d'un long construisent-elles les familles ?** Si oui, la plus grande famille passe de 1 397 à 1 686 textes : un texte court relie des textes qui n'ont que lui en commun. | non : ce sont des ponts, comme les bases et les racines (M-46) |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
@@ -35,6 +35,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-23 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-125 (2026-12-23) : le rangement corrigé.** Six erreurs corrigées à partir de 2:265 / 2:279 ; 3 751 paires sans question ; quatre pages : rangement, équations à juger, moules, moules mixtes.
 - **M-124 (2026-12-23) : les mots épars rangés.** Page « Ce qui pose problème » : 3 061 paires sans problème, 3 231 à régler, équation par équation. Rien n'est exclu.
 - **M-123 (2026-12-23) : les groupes de mots épars.** Page « Les mots épars » : les groupes de mots, l'équation de chaque texte, les racines comme variantes (votre remarque). Rien ne change dans la porte ni le registre.
 - **M-111 (2026-12-20) : familles C ; « Le segment seul ».** Les familles sont faites des paires qui se ressemblent par leurs mots : 794 familles, la plus grande de 1 397 textes (735 et 1 724 avant). Nouvelle page « Le segment seul » : chaque segment écrit comme une formule (constantes, moule, X, racine qui revient).

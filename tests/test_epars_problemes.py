@@ -1,9 +1,12 @@
-"""M-124 : l'équation commune d'une paire éparse, sa sorte, les contrôles."""
+"""M-124, M-125 : l'équation commune d'une paire éparse, sa sorte, son moule, les contrôles, les pages."""
 
 import pytest
 
 from etude import epars_problemes as EP
 from etude import mots_epars as ME
+from etude import pages_moules as PM
+
+CX = EP.VIDE
 
 
 def _t(s, txt):
@@ -16,47 +19,94 @@ def _t(s, txt):
     return out
 
 
-def _sorte(a, b, n=2):
+def _sorte(a, b, serree=False, cx=CX):
     A, B = _t(1, a), _t(2, b)
-    eq = EP.equation(A, B, {})
-    return EP.sorte_de(eq, False, n, len(EP.communs(A, B, {}))), eq, A, B
+    eq = EP.equation(A, B, cx)
+    return EP.sorte_de(A, B, eq, serree, cx), eq, A, B
 
 
 def test_les_sortes():
-    assert _sorte("r:a x s:b", "r:a1 y z s:b")[0] == EP.SORTES[1]                    # a / a1 : même base
+    assert _sorte("r:a x s:b", "r:a1 y z s:b")[0] == EP.DEUX                         # a / a1 : même base
     assert _sorte("r:a x s:b", "s:b y r:a")[0] == EP.INVERSE
-    assert _sorte("r:a x s:b", "r:a y s:c")[0] == EP.SORTES[2]                       # b / c : la racine seule
-    assert _sorte("h:min h:la r:a", "h:min t:z h:la r:a")[0] == EP.SORTES[3]
-    assert _sorte("h:fi r:a s:b", "t:c h:fi r:a")[0] == EP.SORTES[4]                 # فِى ٱلْأَرْض
-    assert _sorte("man r:a hum s:b", "man t:c hum u:d")[0] == EP.SORTES[5]           # مَن … فَأُولَٰئِك هُم
-    assert EP.sorte_de([(0, 0, EP.P_BASE)], True, 2) == EP.SORTES[0]
+    assert _sorte("r:a x s:b", "r:a y s:c")[0] == EP.RACINE                          # b / c : la racine seule
+    assert _sorte("h:la t:z r:a", "h:la r:a")[0] == EP.MOULE
+    assert _sorte("h:fi r:a s:b", "t:c h:fi r:a")[0] == EP.COLLE                     # فِى ٱلْأَرْض
+    assert _sorte("man r:a hum s:b", "man t:c hum u:d")[0] == EP.SANS                # مَن … فَأُولَٰئِك هُم
+    assert _sorte("t:z alladhin r:a", "alladhin r:a u:d")[0] == EP.BLOC              # ٱلَّذِين كَفَرُوا
+    assert _sorte("r:a s:b", "s:b r:a", serree=True)[0] == EP.BLOC
 
 
-def test_equation_au_contact_et_cle():
-    _, eq, A, B = _sorte("h:fi t:c و h:fi r:a", "s:b h:fi r:a")
-    assert [(i, j) for i, j, _ in eq] == [(3, 1), (4, 2)]                            # le حرف qui touche le mot, pas le premier
-    assert EP.ecrire_cle(A, B, eq, {}) == (("fi", "constante"), ("a", "base", "r"))
-    _, eq, A, B = _sorte("r:a x s:b", "r:a s:b")
-    assert [c[0] for c in EP.ecrire_cle(A, B, eq, {})] == ["a", "…", "b"] and EP.densite(eq) == pytest.approx(2 / 3)
+def test_un_seul_mot():
+    assert _sorte("s:b r:a h:in h:lam", "h:in h:lam t:c r:a")[1][-1][2] >= EP.P_BASE  # 2:265 / 2:279 : le mot plein passe avant فَإِن لَم
+    assert _sorte("s:b r:a h:in h:lam", "h:in h:lam t:c r:a")[0] == EP.SEUL
+    assert _sorte("ma r:a ma s:b", "ma t:c ma")[0] == EP.SEUL                        # مَا … مَا : une constante répétée
+    assert _sorte("r:a x r:a", "r:a y r:a")[0] == EP.SEUL                            # un mot répété compte une fois
 
 
-def test_mot_plein_jamais_en_face_d_une_constante():
-    assert EP.poids(*_t(1, "r:a h:a"), {}) == 0
-    assert EP.poids(*_t(1, "و و"), {}) == 0                                          # la واو seule ne compte pas
-    x, y = _t(1, "musa musa")
-    assert EP.poids(x, y, {}) == EP.P_CONST and EP.poids(x, y, {"1:1:1": "PN", "1:1:2": "PN"}) > EP.P_BASE
+def test_mot_repete_ne_cache_pas_deux_mots():
+    q, eq, A, B = _sorte("r:a s:b h:anna r:a", "s:b t:c r:a u:d h:anna r:a")
+    assert q == EP.DEUX and {A[i].forme for i, *_ in eq} == {"a", "b", "anna"}
 
 
-def test_controle_bloquant():
+def test_harf_jarr_reste_seul():
+    cx = EP.Contexte({"1:1:1": "P", "2:1:1": "P"}, {})
+    _, eq, A, _ = _sorte("h:fi r:a s:b", "h:fi t:c r:a s:b", cx=cx)                  # فِى … سَبِيل ٱللَّه -> سَبِيل ٱللَّه
+    assert [A[i].forme for i, *_ in eq] == ["a", "b"]
+    _, eq, A, _ = _sorte("h:fi r:a", "h:fi r:a", cx=cx)
+    assert [A[i].forme for i, *_ in eq] == ["fi", "a"]
+
+
+def test_le_meme_mot():
+    def m(forme, base, racine="", sorte="racine", ref="1:1:1"):
+        return ME.Mot(ref, forme, base, racine, sorte)
+    assert EP.poids(m("لِلَّه", "لَه", "أله"), m("ٱللَّه", "ٱللَّه", "أله"), CX) == EP.P_BASE
+    aya = "\u0640\u0654\u064e\u0627\u064a"                                          # la hamza du corpus : ـ, hamza, fatha
+    assert EP.poids(m(aya, aya, "أيي"), m("ءَاي", "ءَاي", "أيي"), CX) == EP.P_BASE
+    assert EP.poids(m("إِلَٰه", "إِلَٰه", "أله"), m("ٱللَّه", "ٱللَّه", "أله"), CX) == EP.P_RACINE
+    assert EP.poids(m("مَا", "مَا", sorte="harf"), m("مَا", "مَا", sorte="autre"), CX) == 0
+    cx = EP.Contexte({"1:1:1": "PRON", "1:1:2": "PRON"}, {"1:1:1": ("بِ",), "1:1:2": ()})
+    assert EP.poids(m("بِه", "ه", sorte="autre"), m("لَه", "ه", sorte="autre", ref="1:1:2"), cx) == 0
+    assert EP.poids(m("فَلَه", "ه", sorte="autre", ref="1:1:2"), m("لَه", "ه", sorte="autre", ref="1:1:2"), cx) == EP.P_CONST_BASE
+    assert EP.poids(*_t(1, "و و"), CX) == 0
+
+
+def test_le_moule():
+    def ty(a, b):
+        A, B = _t(1, a), _t(2, b)
+        return EP.typer(A, B, EP.equation(A, B, CX), CX)
+    assert ty("man r:a", "man r:a") == (EP.FAIT[3], EP.TENUE[1], (EP.MILIEU[0], EP.BORDS[0]))
+    assert ty("man x r:a t:c", "man r:a") == (EP.FAIT[3], EP.TENUE[2], (EP.MILIEU[1], EP.BORDS[2]))
+    assert ty("و man r:a x s:b t:c", "man r:a s:b t:c")[1] == EP.TENUE[4]
+    assert ty("man h:la r:a", "man h:la s:b") == (EP.FAIT[2], EP.TENUE[1], (EP.MILIEU[0], EP.BORDS[2]))
+
+
+def _ranges():
     A, B = _t(1, "r:a x s:b"), _t(2, "r:a y z s:b")
     a, b = (" ".join(m.forme for m in t) for t in (A, B))
     T = {a: [A], b: [B]}
     gr = ME.grouper([{"id": "S1", "texte_a": a, "texte_b": b, "couleurs": "s0 . s3 | s0 . . s2"}], T)
-    ps, noms = EP.ranger(gr, T, {}, {"constantes_min": 2, "densite_min": 0.25})
-    EP.controler(ps, gr, T)
+    return gr, T, *EP.ranger(gr, T, CX, {"densite_min": 0.25})
+
+
+def test_controles_bloquants():
+    gr, T, ps, noms = _ranges()
+    EP.controler(ps, gr, T, CX)
     assert EP.nom(ps[0].cle, noms) == "a … b"
     with pytest.raises(ValueError):
-        EP.controler([], gr, T)
-    ps[0].eq = ps[0].eq[::-1]
+        EP.controler([], gr, T, CX)
+    ps[0].sorte = EP.COLLE
+    with pytest.raises(ValueError):                                                  # relu sans l'équation : deux mots dans l'ordre
+        EP.controler(ps, gr, T, CX)
+    ps[0].sorte, ps[0].eq = EP.DEUX, ps[0].eq[::-1]
     with pytest.raises(ValueError):
-        EP.controler(ps, gr, T)
+        EP.controler(ps, gr, T, CX)
+
+
+def test_les_pages():
+    gr, T, ps, noms = _ranges()
+    s = EP.resume(ps, {})
+    for f in PM.PAGES.values():
+        assert "<h1>" in f(ps, noms, T, CX, s)
+    ps[0].sorte = EP.MOULE
+    h = PM.page_juger(ps, noms, T, CX, s)
+    assert f"data-k='{EP.signature(ps[0].cle)}'" in h and h.count("type='radio'") == 3
