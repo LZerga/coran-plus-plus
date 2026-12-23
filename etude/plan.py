@@ -80,6 +80,10 @@ ETAGES = [
      "pages": [
          ("familles_souple.html", "Familles", "familles de textes, noyaux, matrices et gabarits", True),
          ("familles_huruf.html", "Familles avant / après les حروف", "les familles faites des paires qui se ressemblent par leurs mots (M-111) : ce qui se sépare, ce qui se rejoint", False)]},
+    {"id": "epars", "niveau": "analyse", "nom": "Les mots épars",
+     "phrase": "Les paires qui n'ont que des mots communs, sans suite de trois mots : leurs groupes de mots, l'équation de chaque texte, les racines comme variantes (M-123).",
+     "pages": [
+         ("mots_epars.html", "Les mots épars", "une fiche par groupe de mots : ses textes en colonnes, les mots fixes et ce qui change entre eux (M-123)", False)]},
     {"id": "regles", "niveau": "analyse", "nom": "Chemin des familles",
      "phrase": "La famille → son cadre → les règles : dans chaque cadre, ce qui varie, ce qui ne varie jamais, ce qui va ensemble.",
      "pages": [

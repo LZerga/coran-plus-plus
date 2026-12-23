@@ -4979,3 +4979,41 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   versets) ; les couleurs changent dans 6 paires de segments et 14 de versets ; une paire de segments change de porte. Les
   racines dans les paires n'ont plus aucun couple écarté (13 077 avec racine + 1 670 sans = 14 747).
 - 44 fichiers de tests verts ; calcul entier fini (2 643 s) ; 42 contrôles justes sur 42.
+
+### M-123 — Les mots communs épars : les groupes, leurs équations, les racines comme variantes (2026-12-23, décision de l'auteur, protocole avant le calcul)
+- **Décision** : explorer les trois pistes de M-121 (1). **Remarque de l'auteur** : la piste (c), les racines, n'est pas une piste à
+  part ; c'est la variante d'un même groupe ou d'une même équation. Retenu : il n'y a donc qu'une analyse, en deux temps.
+- **Matière** : les 6 292 paires de segments de la sorte « des mots communs » (`revue_portes.sorte`), lues dans la description
+  (l'alignement du registre). Rien ne change dans la porte ni dans le registre.
+- **L'unité** : un mot plein (pas un حرف) aligné dans les deux textes : identique, de même base ou de même racine. Elle porte le nom
+  de sa **racine** ; un mot sans racine (`ٱلَّذِين`, `مُوسَى`) porte celui de sa base. Les صيغ écrites sont ses variantes (c).
+- **(a) Le groupe** : l'ensemble exact des unités d'une paire. Chaque paire est dans un seul groupe. Un groupe **revient** s'il
+  réunit 3 textes ou plus. À part : les paires qui n'ont qu'une seule unité (un seul mot plein en commun), ou aucune.
+- **(b) L'équation d'un texte dans son groupe** : le plus petit passage qui contient toutes les unités ; les unités y sont fixes ;
+  entre deux unités : rien (contact), des حروف seuls (écrits), ou `[·]` (d'autres mots). Deux niveaux : **l'ordre** des unités
+  seul ; **l'équation** entière (ordre et intervalles).
+- **À compter** : groupes et paires par nombre d'unités ; groupes qui reviennent ; ce que l'unité-racine réunit de plus que les mots
+  identiques ; textes par ordre et par équation ; paires de même ordre, de même équation ; variantes par unité ; le même groupe
+  dans les paires des deux autres sortes ; vos 56 jugements, par sorte d'équation (petit nombre : pour voir, pas pour conclure).
+- **Contrôles bloquants** : la somme des paires des groupes = 6 292 ; chaque texte d'un groupe contient toutes ses unités ; chaque
+  unité vient de l'inventaire des mots.
+- Aucune comparaison au hasard, aucune interprétation : un groupe est un ensemble de mots, pas un thème.
+- **Ajouté après un premier calcul** (dit ici, car hors du protocole) : (1) **serré** : aucun `[·]` entre les unités ; une paire est
+  serrée si ses deux textes le sont. Beaucoup de paires « éparses » partagent un petit bloc de deux mots (`عَذَاب أَلِيم`) : trop
+  court pour une partie commune (3 mots). (2) Les groupes qui ne reviennent pas mais **contiennent** un groupe qui revient. (3) Les
+  paires que les racines font entrer dans un groupe de 2 unités ou plus (une seule unité identique, ou aucune).
+
+#### Fait M-123 (2026-12-23)
+- **(a)** 6 292 paires, 2 152 groupes. 1 154 paires n'ont qu'une unité (84 groupes). Les 5 138 autres : 2 068 groupes de 2 unités ou
+  plus ; 564 reviennent (3 textes ou plus) et tiennent 3 634 paires ; les 1 504 autres groupes n'ont qu'une paire, et 928 d'entre eux
+  contiennent un groupe qui revient. 551 des 564 sont aussi communs dans des paires des deux autres sortes.
+- **(b)** sur ces 5 138 paires : même équation 1 943 ; même ordre, autres intervalles 1 310 ; autre ordre 1 885. **Serrées** : 1 104
+  (698 de même équation).
+- **(c)** 2 009 paires ont une unité dont la صيغة change ; 432 d'entre elles gardent la même équation ; 557 paires n'auraient sans les
+  racines qu'une unité, ou aucune.
+- **Vos 56 jugements** : serrées 12 oui, 0 non, 2 incertain ; non serrées 18, 8, 4 ; une seule unité 8, 1, 3. Même équation 13, 3, 4 ;
+  autre ordre 9, 4, 1. Trop peu pour une règle, et « serré » a été ajouté après le premier calcul : un indice à vérifier.
+- **Limite** : l'unité-racine réunit parfois des mots éloignés (`يَشَاء`, `شَىْء`). Dans `ٱللَّه + مَن + يَشَاء`, l'ordre les sépare.
+- **Affichage du registre** (question de l'auteur) : une paire est montrée sous ses deux textes, chacun à sa première place ; aux autres
+  places d'un texte répété, une ligne renvoie à la première.
+- La pause est rappelée à l'auteur, comme demandé (M-119 (2)) : question M-123 (1).
