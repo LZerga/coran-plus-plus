@@ -5039,3 +5039,4 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **Limites** : (1) 335 petits blocs n'ont aussi qu'un mot plein (`ٱلَّذِين كَفَرُوا`) : ils sont gardés, alors que `فِى ٱلْأَرْض` est « à
   régler » ; (2) vos jugements (mot presque seul : 4 oui, 1 non, 2 incertain) ne soutiennent pas une exclusion sans relecture ;
   (3) 20 textes touchent 610 des 3 231 paires, presque tous par `فِى ٱلْأَرْض`.
+- Vérifié : 46 fichiers de tests verts ; calcul entier à b7958f3 (2 873 s) ; 42 contrôles justes sur 42.
