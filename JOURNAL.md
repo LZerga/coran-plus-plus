@@ -5139,3 +5139,20 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - Un « oui » vaut pour les textes montrés sous la question. Rien n'entre dans le registre avant l'accord de l'auteur, une fois les réponses données.
 - Réponses : `tables/validation_m129_reponses.json`, par la clé du moule ou du segment (elle ne dépend pas du calcul). Les classes « même suite » (419) et « par les racines »
   (244) attendent ces réponses.
+
+### M-130 — Les équations à un mot plein : deux genres acceptés, un à juger, et deux chemins (2026-12-25)
+- **Remarque de l'auteur** : dans une équation, une ou deux paires se ressemblent plus que ce qui est montré. Constat : la paire la plus proche manquait à la page,
+  car une porte plus forte l'avait prise (`لَو … مَا فَعَلُوه` : 6:112 / 6:137 ; `مَا … ٱلْكِتَٰب` : 6:59 / 10:61). 335 équations sur 495 n'ont que deux textes ; parmi
+  les 160 autres, 140 contiennent des textes déjà liés plus fortement.
+- **Le noyau** : dans une équation, les textes liés **chacun à tous les autres** par une paire plus forte (petit bloc, deux mots pleins, ou une paire qui n'est pas éparse).
+  Pas de chaîne. Les autres sont les textes éloignés.
+- **Le genre** : la place du seul mot plein sûr. Collé à des constantes (307 équations, 793 paires) ; un moule de constantes tient seul, le mot plein à part
+  (80, 182) ; tout est séparé (108, 249). Genres trouvés en regardant les équations, puis comparés aux jugements déjà donnés : 10 « oui » sur 12 dans le premier, 0 sur 2 dans le troisième.
+- **Décision de l'auteur** : les deux premiers genres sont acceptés comme متشابهات (387 équations, 975 paires). Le troisième se juge, équation par équation.
+- **Sa question : ranger par le mot plein ou par le moule ?** Les deux, sans rien doubler : chaque équation a un seul mot plein et un seul moule. Page « Paires acceptées »
+  (`epars_rangees.html`) : 86 mots pleins, où sont les paires ; 242 moules, qui y renvoient. 34 moules sont remplis par plusieurs mots ; les 208 autres par un seul :
+  le mot plein rassemble donc mieux. Un texte se signale par « ne va pas » (`validation_m130`).
+- Page « Équations à juger » refaite : 108 équations, chacune en noyaux et textes éloignés. Les 5 réponses déjà données (tous « oui », genres acceptés) sont gardées.
+- **À noter** : 155 des 975 paires acceptées ont, en plus du mot plein, un mot parent par la racine seule. Dans 43 d'entre elles (31 équations), le reste n'est que le mot plein
+  et le حرف qui le touche (`[كون] … فِى ٱلْأَرْض`), comme dans la liste à part. Bonnes et mauvaises y sont mêlées (52:22 / 77:42 ; 10:78 / 35:44). Question M-130 (2).
+- Rien ne change dans le registre.

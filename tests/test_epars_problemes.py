@@ -104,7 +104,7 @@ def test_les_pages():
     s = EP.resume(ps, {})
     for f in PM.PAGES.values():
         assert "<h1>" in f(ps, noms, T, CX, s)
-    ps[0].sorte = EP.MOULE
+    ps[0].sorte, ps[0].genre = EP.MOULE, EP.G_SEPARE
     h = PM.page_juger(ps, noms, T, CX, s)
     assert f"data-k='{EP.signature(ps[0].cle)}'" in h and h.count("type='radio'") == 3
 
@@ -138,3 +138,26 @@ def test_petit_vide_vrais_mots():
     assert EP.petit_vide(li, allah, cx) == EP.petit_vide(allah, li, cx) == ("▢" + allah.forme, 1)
     o, fo = mots("\u0623\u064f\u0648", "\u0643", ""), mots("\u0641\u064e\u0623\u064f\u0648", "\u0643", "")
     assert EP.petit_vide(o, fo, cx) == ("▢" + o.forme, 1)
+
+
+def test_le_genre():
+    """M-130 : où est le mot plein : collé à une constante, à part d'un moule qui tient seul, ou tout séparé."""
+    def g(a, b):
+        q, eq, A, B = _sorte(a, b)
+        assert q == EP.MOULE
+        return EP.genre_de(A, B, eq)
+    assert g("law t:c h:ma r:a", "law u:d h:ma r:a") == EP.G_COLLE                       # لَو … مَا فَعَلُوه
+    assert g("huwa alladhi t:c r:a", "huwa alladhi u:d r:a") == EP.G_MOULE           # هُو ٱلَّذِى … جَعَل
+    assert g("ma t:c r:a", "ma u:d r:a") == EP.G_SEPARE                              # مَا … ٱلْكِتَٰب
+
+
+def test_les_noyaux():
+    """Pas de chaîne : A lié à B, B lié à C, mais pas A à C : deux noyaux."""
+    f = {frozenset(x) for x in ("AB", "BC", "DE", "EF", "DF")}
+    assert EP.noyaux(list("ABCDEFG"), f) == [["D", "E", "F"], ["A", "B"], ["C"], ["G"]]
+
+
+def test_mot_et_moule():
+    cle = (("مَا", "harf"), ("…", ""), ("قول", "racine"), ("…", ""), ("مِن", "harf"), ("أَرْض", "mot", "أرض"), ("…", ""), ("كون", "racine"))
+    assert EP.mot_du_moule(cle) == ("أَرْض", "mot", "أرض")
+    assert EP.moule_seul(cle) == (("مَا", "harf"), ("…", ""), ("مِن", "harf"), ("▢", ""))

@@ -7,11 +7,14 @@
   حرف جر resté seul, loin de son mot, est retiré (M-125 : فِى … سَبِيل ٱللَّه). La واو seule ne compte pas.
 - **Les sortes** : voir `sorte_de`. Un mot répété dans l'équation compte une fois.
 - **Le moule** (M-125) : trois questions, `typer` : de quoi il est fait, comment il se tient, où est le vide.
+- **Le genre** (M-130) des équations à un seul mot plein : le mot plein est collé à des constantes ; ou un moule de constantes tient seul, et le
+  mot plein remplit son vide ; ou tout est séparé. L'auteur accepte les deux premiers ; il juge le troisième.
+- **Le noyau** (M-130) : dans une équation, les textes déjà liés deux à deux par une paire plus forte.
 - **Le petit vide** (M-127) : un mot du moule reste fixe par sa base ; ce qui change à son bord (une lettre collée avant, un pronom ou
   une terminaison après) est un petit vide, écrit du côté où il est : ▢ٱللَّه, قَبْلـ▢. Il répond aussi à « où est le vide ».
 
 `python -m etude.epars_problemes` : `tables/epars_equations.csv` (une paire par ligne), `tables/epars_problemes.json`, pages
-`epars_problemes.html`, `epars_juger.html`, `moules.html`, `moules_mixtes.html` (`pages_moules`)."""
+`epars_problemes.html`, `epars_juger.html`, `epars_rangees.html`, `moules.html`, `moules_mixtes.html` (`pages_moules`)."""
 
 from __future__ import annotations
 
@@ -37,6 +40,8 @@ PLACE = {BLOC: "paires", DEUX: "paires", MOULE: "à juger", RACINE: "à juger", 
          COLLE: "liste à part", SEUL: "liste à part"}
 P_BASE, P_RACINE, P_CONST, P_CONST_BASE, P_JARR, P_CONTACT = 100000, 500, 300, 290, 100, 350   # un mot plein passe avant tout ; la racine seule, après une constante collée
 REPONSES = "validation_m125"
+SIGNALES = "validation_m130"                            # les textes « ne va pas » de la page des paires acceptées (un fichier par page)
+G_COLLE, G_MOULE, G_SEPARE = "le mot plein est collé à des constantes", "un moule de constantes, le mot plein à part", "tout est séparé"
 
 
 @dataclass
@@ -149,6 +154,7 @@ class Paire:
     type: tuple = ()                                    # (de quoi il est fait, comment il se tient, où est le vide)
     eloignee: bool = False
     petits: tuple = ()                                  # M-127 : pour chaque élément de `eq`, (écrit avec son petit vide, son côté)
+    genre: str = ""                                     # M-130 : MOULE et RACINE seulement
     croises: tuple = ()                                 # INVERSE : les mots communs que l'ordre écarte
 
 
@@ -193,6 +199,55 @@ def sorte_de(A, B, eq: list, serree: bool, cx: Contexte) -> str:
     if not f:
         return SANS
     return COLLE if len(blocs(A, B, eq)) == 1 else MOULE
+
+
+def genre_de(A, B, eq) -> str:
+    """M-130 : la place du seul mot plein sûr de l'équation (MOULE, RACINE)."""
+    bl = blocs(A, B, eq)
+    if any(any(w >= P_BASE for *_, w in b) and any(w < P_RACINE for *_, w in b) for b in bl):
+        return G_COLLE
+    return G_MOULE if any(sum(w < P_RACINE for *_, w in b) >= 2 for b in bl) else G_SEPARE
+
+
+def place(p: Paire) -> str:
+    """Où va la paire : les deux premiers genres sont acceptés par l'auteur (M-130)."""
+    return "acceptée" if p.genre in (G_COLLE, G_MOULE) else PLACE[p.sorte]
+
+
+def liens_forts(ps: list[Paire], paires) -> set:
+    """Les paires du registre qui ne tiennent pas à une seule équation à un mot plein, à un moule ou à un ordre inverse."""
+    return {frozenset(q) for q in paires} - {frozenset((p.a, p.b)) for p in ps if p.sorte not in (BLOC, DEUX)}
+
+
+def noyaux(textes: list[str], forts: set) -> list[list[str]]:
+    """Les textes rangés en noyaux : dans un noyau, **chaque** texte est lié à tous les autres (pas de chaîne). Un texte seul est son propre
+    noyau. Les plus liés d'abord, puis dans l'ordre donné."""
+    n = {t: sum(frozenset((t, u)) in forts for u in textes if u != t) for t in textes}
+    out: list[list[str]] = []
+    for t in sorted(textes, key=lambda t: -n[t]):
+        for g in out:
+            if all(frozenset((t, u)) in forts for u in g):
+                g.append(t)
+                break
+        else:
+            out.append([t])
+    rang = {t: k for k, t in enumerate(textes)}
+    return sorted((sorted(g, key=rang.get) for g in out), key=lambda g: (-len(g), rang[g[0]]))
+
+
+def mot_du_moule(cle: tuple) -> tuple:
+    """Le mot plein sûr de l'équation (il est seul de son espèce dans MOULE et RACINE)."""
+    return next(c for c in cle if c[1] == "mot")
+
+
+def moule_seul(cle: tuple) -> tuple:
+    """L'équation sans ses racines, le mot plein remplacé par ▢ : ce que des mots pleins différents partagent."""
+    out: list[tuple] = []
+    for c in cle:
+        c = ("▢", "") if c[1] == "mot" else ("…", "") if c[1] == "racine" else c
+        if c != ("…", "") or (out and out[-1] != c):
+            out.append(c)
+    return tuple(out[:-1] if out and out[-1] == ("…", "") else out)
 
 
 FAIT = ("des حروف seuls", "des mots sans racine seuls", "mixte : حروف et mots sans racine", "un mot plein et des constantes",
@@ -299,6 +354,7 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
                       ecrire_cle(A, B, eq, cx), typer(A, B, eq, cx))
             p.petits = tuple(petit_vide(A[i], B[j], cx) if w != P_RACINE else ("", 0) for i, j, w in eq)
             p.eloignee = p.sorte == DEUX and densite(A, eq) < par["densite_min"]
+            p.genre = genre_de(A, B, eq) if p.sorte in (MOULE, RACINE) else ""
             if p.sorte == INVERSE:
                 com = communs(A, B, cx)
                 p.croises = tuple(sorted(com))
@@ -313,7 +369,7 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
 
 
 def nom(cle: tuple, noms: dict) -> str:
-    return " ".join("…" if c[0] == "…" else f"[{c[0]}]" if c[1] == "racine" else noms[c].most_common(1)[0][0] for c in cle) or "rien"
+    return " ".join(c[0] if c[0] in "…▢" else f"[{c[0]}]" if c[1] == "racine" else noms[c].most_common(1)[0][0] for c in cle) or "rien"
 
 
 def nom_inverse(p: Paire, noms: dict) -> str:
@@ -399,18 +455,24 @@ def main() -> None:
     controler(ps, gr, T, cx)
     s, rep = resume(ps, RV.jugements()), reponses()
     with open(SORTIES / "tables" / "typologie_souple.csv", encoding="utf-8-sig", newline="") as g:
-        s["typologie"] = lien_typologie(ps, list(csv.DictReader(g)))
+        lignes = list(csv.DictReader(g))
+    s["typologie"] = lien_typologie(ps, lignes)
+    s["genres"] = dict(collections.Counter(p.genre for p in ps if p.genre))
+    forts = liens_forts(ps, ((x["texte_a"], x["texte_b"]) for x in lignes))
     with open(SORTIES / "tables" / "epars_equations.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)
-        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "vide_mot", "moule", "eloignee", "jugement",
+        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "vide_mot", "moule", "genre", "mot_plein", "moule_sans_mot", "eloignee", "jugement",
                     "refs_a", "refs_b", "texte_a", "texte_b"])
         for p in sorted(ps, key=lambda p: p.id):
             r = [" ".join(o[0].ref.rsplit(":", 1)[0] for o in T[t]) for t in (p.a, p.b)]
-            w.writerow([p.id, p.sorte, PLACE[p.sorte], nom(p.cle, noms), nom_inverse(p, noms), *p.type[:2], *p.type[2], cote(p), ecrire_moule(p, noms), p.eloignee,
-                        rep.get(signature(p.cle), "") if PLACE[p.sorte] == "à juger" else "", *r, p.a, p.b])
+            w.writerow([p.id, p.sorte, place(p), nom(p.cle, noms), nom_inverse(p, noms), *p.type[:2], *p.type[2], cote(p), ecrire_moule(p, noms), p.genre,
+                        *((nom((mot_du_moule(p.cle),), noms), nom(moule_seul(p.cle), noms)) if p.genre else ("", "")), p.eloignee,
+                        rep.get(signature(p.cle), "") if p.genre else "", *r, p.a, p.b])
     (SORTIES / "tables" / "epars_problemes.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+    s["forts"] = forts
     for nom_page, fonction in PM.PAGES.items():
         (SORTIES / nom_page).write_text(fonction(ps, noms, T, cx, s), encoding="utf-8")
+    del s["forts"]
     print(json.dumps(s, ensure_ascii=False))
 
 

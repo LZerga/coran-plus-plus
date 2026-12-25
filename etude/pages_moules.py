@@ -1,13 +1,15 @@
 """M-125 : les pages des mots épars rangés. Données : `epars_problemes`.
 
 - `epars_problemes.html` : le rangement, ce qui sort des paires (liste à part), l'ordre inverse, les paires éloignées ;
-- `epars_juger.html` : les équations que l'auteur juge une à une (oui, non, incertain), enregistrées par `serveur.py` ;
+- `epars_juger.html` : les équations où tout est séparé, que l'auteur juge une à une (oui, non, incertain), enregistrées par `serveur.py` ;
+- `epars_rangees.html` : les paires qu'il a acceptées, par le mot plein et par le moule (M-130) ;
 - `moules.html` : la typologie des moules en trois questions ;
 - `moules_mixtes.html` : les moules sans mot plein (حروف, mots sans racine)."""
 
 from __future__ import annotations
 
 import collections
+import re
 
 from . import epars_problemes as EP
 from .pages import E, nb, page
@@ -75,11 +77,12 @@ def de(ps, *sortes) -> list:
     return [p for p in ps if p.sorte in sortes]
 
 
+ACCEPTEES = "<a href='epars_rangees.html'>acceptées</a>, sauf si tout est séparé : <a href='epars_juger.html'>à juger</a>"
 QUOI = {
     EP.BLOC: ("les mots pleins se suivent, avec des <bdi>حروف</bdi> au plus entre eux ; ou un mot plein touche un mot sans racine (<bdi class='ar-i'>ٱلَّذِين كَفَرُوا</bdi>)", "restent : formules ou parties communes"),
     EP.DEUX: ("au moins deux mots pleins différents, dans le même ordre", "restent"),
-    EP.MOULE: ("un mot plein, et une constante au moins qui ne le touche pas", "<a href='epars_juger.html'>vous jugez l'équation</a>"),
-    EP.RACINE: ("un mot plein sûr ; l'autre n'est parent que par la racine", "<a href='epars_juger.html'>vous jugez l'équation</a>"),
+    EP.MOULE: ("un mot plein, et une constante au moins qui ne le touche pas", ACCEPTEES),
+    EP.RACINE: ("un mot plein sûr ; l'autre n'est parent que par la racine", ACCEPTEES),
     EP.INVERSE: ("deux mots communs, l'un avant l'autre ici, après là", "à voir (section 3)"),
     EP.SANS: ("des constantes, sans mot plein sûr", "<a href='moules_mixtes.html'>page à part</a>"),
     EP.COLLE: ("un mot plein et les <bdi>حروف</bdi> qui le touchent, rien d'autre", "liste à part (section 2)"),
@@ -91,7 +94,8 @@ def page_problemes(ps, noms, T, cx, s) -> str:
     n, c = s["paires"], s["sortes"]
     lig = "".join(f"<tr><td><b>{E(q)}</b><br><span class='small'>{QUOI[q][0]}</span></td><td class='n'>{nb(c.get(q, 0))}</td><td class='n'>{_pc(c.get(q, 0) / n)}</td>"
                   f"<td>{QUOI[q][1]}</td></tr>" for q in EP.SORTES)
-    ok = c.get(EP.BLOC, 0) + c.get(EP.DEUX, 0)
+    ok = sum(EP.place(p) in ("paires", "acceptée") for p in ps)
+    reste = sum(p.genre == EP.G_SEPARE for p in ps)
     inv = de(ps, EP.INVERSE)
     corps = f"""{STYLE}{CSS}
 <h1>Mots épars : le rangement</h1>
@@ -102,7 +106,7 @@ en M-125). Le registre n'a pas encore changé : ce qui doit en sortir en sortira
 <li><b>« … »</b> : il y a autre chose entre les deux, dans l'un des textes au moins.</li></ul>
 <h2>1. Le tableau</h2>
 <div class='wrap'><table><tr><th>ce que la paire a en commun</th><th class='n'>paires</th><th class='n'>part</th><th>où elles vont</th></tr>{lig}</table></div>
-<p>{nb(ok)} paires ({_pc(ok / n)}) restent sans question. Parmi elles, {nb(s['eloignees'])} portent la marque « éloignée » : l'équation
+<p>{nb(ok)} paires ({_pc(ok / n)}) restent sans question ; {nb(reste)} sont à juger. Parmi les paires à deux mots pleins, {nb(s['eloignees'])} portent la marque « éloignée » : l'équation
 tient moins du quart du passage. Voir aussi <a href='moules.html'>la typologie des moules</a>.</p>
 <h2>2. La liste à part</h2>
 <p>Ces paires n'ont en commun qu'un mot. Elles ne sont pas de vrais <bdi>متشابهات</bdi>.</p>
@@ -122,17 +126,17 @@ tient moins du quart du passage. Voir aussi <a href='moules.html'>la typologie d
     return page("Mots épars : le rangement", corps)
 
 
-N_VUES = 4
 SCRIPT_JUGER = """<script>
 (function(){const CLE='%s',SRV=location.protocol.startsWith('http'),L=[...document.querySelectorAll('.juge')],info=document.getElementById('srv'),
 cnt=document.getElementById('cnt'),reste=document.getElementById('reste');let etat={},pret=false;
-function maj(){let n=0;for(const x of L){const r=etat[x.dataset.k]||{};const f=!!r.v;n+=f;x.classList.toggle('fait',f);
+function maj(){let n=0;for(const x of L){const r=etat[x.dataset.k]||{};const f=x.dataset.s?!!((r.x||[]).length||r.c):!!r.v;n+=f;x.classList.toggle('fait',f);
  x.style.display=reste.checked&&f&&!x.contains(document.activeElement)?'none':''}cnt.textContent=n+' / '+L.length+' %s'}
 function garder(){try{localStorage.setItem(CLE,JSON.stringify(etat))}catch(e){}
  if(SRV&&pret)fetch('/reponses/'+CLE,{method:'POST',body:JSON.stringify({n:0,etat})}).then(r=>{info.textContent=r.ok?'enregistré dans le projet':'ÉCHEC de l’enregistrement'})
  .catch(()=>{info.textContent='ÉCHEC de l’enregistrement'})}
 function remplir(){for(const x of L){const k=x.dataset.k,r=etat[k]||{};
  for(const b of x.querySelectorAll('input[type=radio]')){b.checked=r.v===b.value;b.onchange=()=>{etat[k]={...(etat[k]||{}),v:b.value,e:x.dataset.t};garder();maj()}}
+ const N=[...x.querySelectorAll('.nva')];for(const b of N){b.checked=(r.x||[]).includes(b.value);b.onchange=()=>{etat[k]={...(etat[k]||{}),x:N.filter(z=>z.checked).map(z=>z.value),e:x.dataset.t};garder();maj()}}
  const c=x.querySelector('.com');c.value=r.c||'';c.onchange=()=>{etat[k]={...(etat[k]||{}),c:c.value,e:x.dataset.t};garder()}}maj()}
 reste.onchange=maj;try{etat=JSON.parse(localStorage.getItem(CLE)||'{}')}catch(e){}remplir();
 if(SRV)fetch('/reponses/'+CLE).then(r=>r.ok?r.json():Promise.reject()).then(s=>{etat={...etat,...s};pret=true;info.textContent='enregistrement dans le projet actif';remplir()})
@@ -142,40 +146,149 @@ else info.textContent='réponses gardées dans ce navigateur seulement'})();
 SCRIPT = SCRIPT_JUGER % (EP.REPONSES, "équations jugées")
 
 
-def _juger(ps, noms, T, cx) -> str:
+def _places(v: list, T: dict) -> tuple[dict, dict]:
+    """{texte : ses places dans l'équation} (la première paire où il est) ; {n° d'élément : formes, une par texte}."""
+    pl: dict = {}
+    for p in v:
+        for t, k in ((p.a, 0), (p.b, 1)):
+            pl.setdefault(t, [(e[k], e[2]) for e in p.eq])
+    fo = collections.defaultdict(collections.Counter)
+    for t, x in pl.items():
+        for z, (i, _) in enumerate(x):
+            fo[z][T[t][0][i].forme] += 1
+    return pl, fo
+
+
+def _ligne(t: str, pl: dict, fo: dict, T: dict, noyau: set) -> str:
+    """Un texte de l'équation ; `noyau` : les mots pleins que d'autres textes du même noyau ont aussi."""
+    W, places, out = T[t][0], {i: (z, w) for z, (i, w) in enumerate(pl[t])}, []
+    for i, m in enumerate(W):
+        z, w = places.get(i, (None, None))
+        cl = ("nx" if EP.identite(m) in noyau else "") if w is None else "k" if w < EP.P_RACINE else "cq" if w == EP.P_RACINE else "f" if fo[z][m.forme] > 1 else "cr"
+        out.append(f"<span class='{cl}'>{E(m.forme)}</span>" if cl else E(m.forme))
+    refs = " · ".join(_ref(o) for o in T[t][:4]) + (" …" if len(T[t]) > 4 else "")
+    r = ":".join(W[0].ref.split(":")[:2])
+    return (f"<div class='lg'><div class='ar'>{' '.join(out)}</div><div class='small'>{refs} · <label><input type='checkbox' class='nva' value='{r}'> ne va pas</label></div></div>")
+
+
+def groupe(v: list, T: dict, cx, forts: set) -> str:
+    """M-130 : une équation comme un groupe de textes : ses noyaux d'abord, puis les textes éloignés."""
+    pl, fo = _places(v, T)
+    textes = sorted(pl, key=lambda t: [int(x) for x in re.findall(r"\d+", T[t][0][0].ref)])
+    N = EP.noyaux(textes, forts)
     out = []
-    for k, (cle, v, m) in enumerate(par_equation(ps)):
-        t, sig = EP.nom(cle, noms), EP.signature(cle)
-        plus = f"<details><summary class='small'>les {len(v) - N_VUES} autres paires</summary><div class='deux'>{''.join(montrer(p, T, cx) for p in v[N_VUES:])}</div></details>" \
-            if len(v) > N_VUES else ""
-        choix = "".join(f"<label><input type='radio' name='{v[0].sorte[-6:]}{k}' value='{x}'> {x}</label>" for x in ("oui", "non", "incertain"))
-        out.append(f"<div class='juge' data-k='{E(sig)}' data-t='{E(t)}'><div>{_ar(t, 22)} <span class='small'>— {_s(m, 'texte')}, {_s(len(v), 'paire')}</span></div>"
-                   f"<div class='deux'>{''.join(montrer(p, T, cx) for p in v[:N_VUES])}</div>{plus}<div class='rep'>{choix}"
-                   f"<input class='com' placeholder='commentaire (facultatif)'></div></div>")
-    return "".join(out)
+    for g in (g for g in N if len(g) > 1):
+        c = collections.Counter(x for t in g for x in {EP.identite(m) for m in T[t][0] if EP.mot_plein(m, cx)})
+        com = {x for x, n in c.items() if n > 1}
+        out.append(f"<div class='noyau'><div class='small'>noyau : {nb(len(g))} textes déjà liés entre eux par une paire plus forte</div>"
+                   f"{''.join(_ligne(t, pl, fo, T, com) for t in g)}</div>")
+    seuls = [g[0] for g in N if len(g) == 1]
+    if seuls and out:
+        out.append(f"<div class='small'>{'texte éloigné' if len(seuls) == 1 else f'{nb(len(seuls))} textes éloignés'} :</div>")
+    return "".join(out) + "".join(_ligne(t, pl, fo, T, set()) for t in seuls)
+
+
+CSS_GROUPE = """<style>.lg{padding:2px 0}.lg .ar{font-size:20px;line-height:1.8}.noyau{border-right:4px solid var(--s1);padding:2px 12px 2px 0;margin:6px 0}
+.nx{border-bottom:2px dotted var(--s1)}.juge{padding:12px 0}</style>"""
+LEGENDE_GROUPE = ("<p class='small'>Dans l'équation : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> "
+                  "· <span class='k'>constante</span>. En plus, dans un noyau : <span class='nx'>mot plein commun hors de l'équation</span>.</p>")
+
+
+def precision(cle: tuple, cles, noms: dict) -> str:
+    """Deux équations qui s'écrivent pareil : ce qui les distingue (مَا est un حرف ici, un nom là)."""
+    t = EP.nom(cle, noms)
+    d = [c for c in cle if any(EP.nom(k, noms) == t and k != cle and c not in k for k in cles)]
+    return " ; ".join(f"{AR(E(noms[c].most_common(1)[0][0]))} {'est ici un <bdi>حرف</bdi>' if c[1] == 'harf' else 'n’est pas ici un <bdi>حرف</bdi>'}"
+                      for c in d if c[1] in ("harf", "autre") and any(x[0] == c[0] and x != c for k in cles for x in k if EP.nom(k, noms) == t))
 
 
 def page_juger(ps, noms, T, cx, s) -> str:
-    m, r = de(ps, EP.MOULE), de(ps, EP.RACINE)
-    em, er = par_equation(m), par_equation(r)
-    tete = sum(len(v) for _, v, n in em if n >= 5)
-    corps = f"""{STYLE}{CSS}
+    v = [p for p in ps if p.genre == EP.G_SEPARE]
+    eq = par_equation(v)
+    cles = [k for k, *_ in eq]
+    out = []
+    for n, (cle, q, m) in enumerate(eq):
+        t, pr = EP.nom(cle, noms), precision(cle, cles, noms)
+        choix = "".join(f"<label><input type='radio' name='q{n}' value='{x}'> {x}</label>" for x in ("oui", "non", "incertain"))
+        out.append(f"<div class='juge' data-k='{E(EP.signature(cle))}' data-t='{E(t)}'><div>{_ar(t, 22)} <span class='small'>— {_s(m, 'texte')}{' ; ' + pr if pr else ''}</span></div>"
+                   f"{groupe(q, T, cx, s.get('forts', set()))}<div class='rep'>{choix}<input class='com' placeholder='commentaire (facultatif)'></div></div>")
+    corps = f"""{STYLE}{CSS}{CSS_GROUPE}
 <h1>Mots épars : les équations à juger</h1>
-<p>Pour chaque équation, une question : <b>ses paires sont-elles de vrais <bdi>متشابهات</bdi> ?</b> Votre réponse vaut pour toutes ses
-paires. « non » les fera sortir ; « incertain » les laisse. Si une seule paire fait exception, dites-le dans le commentaire.</p>
-<p>Les équations qui touchent le plus de textes viennent d'abord : les {nb(sum(n >= 5 for *_, n in em))} premières des moules (5 textes ou plus)
-règlent {nb(tete)} paires sur {nb(len(m))}. Les réponses s'enregistrent seules ; vous pouvez vous arrêter quand vous voulez.</p>
-{LEGENDE}
+<p>Ici, <b>tout est séparé</b> : le mot plein et les constantes ne se touchent pas. C'est la seule sorte qui reste à juger ; les deux autres sont acceptées
+et <a href='epars_rangees.html'>rangées par mot plein et par moule</a> (votre décision, M-130).</p>
+<p>Pour chaque équation, une question : <b>ces textes vont-ils ensemble ?</b> Quand il y a un <b>noyau</b>, ses textes sont déjà de vraies paires, et votre
+réponse n'y touche pas : dites seulement si les textes éloignés vont avec lui.</p>
+<ul><li><b>oui</b> : ces paires restent ; <b>non</b> : elles sortiront ; <b>incertain</b> : elles restent en attendant.</li>
+<li><b>ne va pas</b> : pour écarter un seul texte et garder les autres.</li></ul>
+<p>Les réponses s'enregistrent seules ; vous pouvez vous arrêter quand vous voulez.</p>
+{LEGENDE_GROUPE}
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les équations jugées</label> · <span id='srv' class='small'></span></div>
-<h2>1. Un mot plein dans un moule : {nb(len(em))} équations, {nb(len(m))} paires</h2>
-{_juger(m, noms, T, cx)}
-<h2>2. Un mot plein et un mot de même racine : {nb(len(er))} équations, {nb(len(r))} paires</h2>
-<p>Entre crochets, la racine : les deux textes n'ont pas le même mot à cette place.</p>
-{_juger(r, noms, T, cx)}
+<h2>{nb(len(eq))} équations, {nb(len(v))} paires</h2>
+{''.join(out)}
 {SCRIPT}"""
     return page("Mots épars : les équations à juger", corps)
 
 
+def page_rangees(ps, noms, T, cx, s) -> str:
+    """M-130 : les paires acceptées, une seule fois, rangées par mot plein ; et le chemin par le moule, qui y renvoie."""
+    v = [p for p in ps if EP.place(p) == "acceptée"]
+    eq = par_equation(v)
+    cles = [k for k, *_ in eq]
+    anc = {k: f"e{n}" for n, k in enumerate(cles)}
+    mots, moules = collections.defaultdict(list), collections.defaultdict(list)
+    for x in eq:
+        mots[EP.mot_du_moule(x[0])].append(x)
+        moules[EP.moule_seul(x[0])].append(x)
+    textes = lambda z: len({t for _, q, _ in z for p in q for t in (p.a, p.b)})                      # noqa: E731
+    ordre = lambda z: (-textes(z[1]), -len(z[1]), str(z[0]))                                         # noqa: E731
+    un, deux = [], []
+    for n, (mot, z) in enumerate(sorted(mots.items(), key=ordre)):
+        lig, par_m = [], collections.defaultdict(list)
+        for x in z:
+            par_m[EP.moule_seul(x[0])].append(x)
+        for cle, q, m in (x for _, y in sorted(par_m.items(), key=ordre) for x in y):
+            t, pr = EP.nom(cle, noms), precision(cle, cles, noms)
+            lig.append(f"<details class='eq' id='{anc[cle]}'><summary>{_ar(t, 19)} <span class='small'>— {_s(m, 'texte')}{' ; ' + pr if pr else ''}</span></summary>"
+                       f"<div class='juge' data-s='1' data-k='{E(EP.signature(cle))}' data-t='{E(t)}'>{groupe(q, T, cx, s.get('forts', set()))}"
+                       f"<div class='rep'><input class='com' placeholder='commentaire (facultatif)'></div></div></details>")
+        nm = EP.nom((mot,), noms)
+        un.append(f"<details class='fiche' id='m{n}' data-t='{E(nm)}'><summary>{_ar(nm, 21)} <span class='small'>— {_s(textes(z), 'texte')}, "
+                  f"{_s(len(z), 'équation')}, {_s(len({EP.moule_seul(k) for k, *_ in z}), 'moule')}</span></summary><div class='corps'>{''.join(lig)}</div></details>")
+    plusieurs = [x for x in sorted(moules.items(), key=ordre) if len({EP.mot_du_moule(k) for k, *_ in x[1]}) > 1]
+    seuls = [x for x in sorted(moules.items(), key=ordre) if x not in plusieurs]
+    cm = list(moules)
+
+    def ligne(k, z) -> str:
+        pr = precision(k, cm, noms)
+        g = collections.defaultdict(list)
+        for x in z:
+            g[EP.mot_du_moule(x[0])].append(x)
+        liens = " · ".join(f"<a href='#{anc[q[0][0]]}'>{_ar(EP.nom((w,), noms), 18)}</a>&nbsp;<span class='small'>{nb(textes(q))}</span>" for w, q in sorted(g.items(), key=ordre))
+        return (f"<tr><td class='ar' style='font-size:19px'>{E(EP.nom(k, noms))}{f'<div class=small dir=ltr>{pr}</div>' if pr else ''}</td><td class='n'>{nb(len(g))}</td>"
+                f"<td class='n'>{nb(textes(z))}</td><td dir='rtl'>{liens}</td></tr>")
+    tete = "<tr><th>le moule</th><th class='n'>mots</th><th class='n'>textes</th><th>les mots pleins qui le remplissent (nombre de textes)</th></tr>"
+    ge = collections.Counter(p.genre for p in v)
+    corps = f"""{STYLE}{CSS}{CSS_GROUPE}<style>.eq{{margin:4px 0;border-top:1px solid var(--line)}}.eq>summary{{padding:6px 0;cursor:pointer}}</style>
+<h1>Mots épars : les paires acceptées, rangées</h1>
+<p>Vous avez accepté ces {nb(len(v))} paires ({nb(len(eq))} équations) comme <bdi>متشابهات</bdi> (M-130) : {nb(ge[EP.G_COLLE])} où {EP.G_COLLE}
+({AR("لَو … مَا فَعَلُوه")}), {nb(ge[EP.G_MOULE])} avec {EP.G_MOULE} ({AR("ذَٰلِك بِأَنّهم … ٱللَّه")}).</p>
+<p>Chaque équation a un seul mot plein et un seul moule. Il y a donc <b>deux chemins vers les mêmes paires</b> :</p>
+<ul><li><a href='#mots'><b>par le mot plein</b></a> : tous les moules où entre {AR("ٱلْأَرْض")} ;</li>
+<li><a href='#moules'><b>par le moule</b></a> : tous les mots pleins qui remplissent {AR("مَا … مِن ▢")}.</li></ul>
+<p>Si un texte ne va pas avec les autres, cochez « ne va pas ». Rien d'autre à répondre ici.</p>
+{LEGENDE_GROUPE}
+<div class='barre'><b id='cnt'></b><input type='checkbox' id='reste' hidden> · <span id='srv' class='small'></span></div>
+<h2 id='mots'>1. Par le mot plein : {nb(len(mots))} mots</h2>
+<p><input id='q' placeholder='chercher un mot' dir='rtl'> <span id='nq' class='small'></span></p>
+{''.join(un)}
+<h2 id='moules'>2. Par le moule : {nb(len(moules))} moules</h2>
+<p>{AR("▢")} est la place du mot plein. Une racine commune qui s'ajoute n'est pas comptée dans le moule. Un clic sur un mot ouvre son équation.</p>
+<h3>{nb(len(plusieurs))} moules remplis par plusieurs mots</h3>
+<div class='wrap'><table>{tete}{''.join(ligne(*x) for x in plusieurs)}</table></div>
+<details><summary>{nb(len(seuls))} moules avec un seul mot plein</summary><div class='corps wrap'><table>{tete}{''.join(ligne(*x) for x in seuls)}</table></div></details>
+<p class='small'>Table : <code>tables/epars_equations.csv</code>, colonnes <code>genre</code>, <code>mot_plein</code>, <code>moule_sans_mot</code>.</p>
+{SCRIPT_JUGER % (EP.SIGNALES, "équations signalées")}{CHERCHER.replace("x.open=true;", "for(let y=x;y;y=y.parentElement)if(y.tagName==='DETAILS')y.open=true;")}"""
+    return page("Mots épars : les paires acceptées", corps)
 
 
 def _lien(ty: dict | None, n: int) -> str:
@@ -300,4 +413,4 @@ Les paires qui n'ont que des <bdi>حروف</bdi> identiques, sans rien d'autre, 
     return page("Moules mixtes", corps)
 
 
-PAGES = {"epars_problemes.html": page_problemes, "epars_juger.html": page_juger, "moules.html": page_moules, "moules_mixtes.html": page_mixtes}
+PAGES = {"epars_problemes.html": page_problemes, "epars_juger.html": page_juger, "epars_rangees.html": page_rangees, "moules.html": page_moules, "moules_mixtes.html": page_mixtes}
