@@ -5092,3 +5092,14 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   5 913 des 6 292 paires éparses dans « discontinue · جزء court » ; elle dit la même place du vide que le moule dans 3 833.
 - Un contrôle sur 42 n'était pas juste : « textes à jour » cherche « trois questions » (dit autrefois de La typologie) et l'a trouvé dans la description des
   moules. La phrase est reformulée, le contrôle ne change pas. Après cette phrase, seules la navigation et la revue sont refaites, pas le calcul.
+
+### M-127 — Le petit vide au bord du mot ; une seule typologie (2026-12-25, décisions de l'auteur)
+- **M-126 (1) tranchée : oui**, avec une correction de l'auteur : le vide est du côté où le mot change, collé à lui. `قَبْلهم` / `قَبْلكَ` : `قَبْلـ▢`‏, le vide à gauche,
+  après la dernière lettre ; `بِٱللَّه` / `ٱللَّه` : `▢ٱللَّه`‏, le vide à droite. (Dans mes textes en français, le signe passait du mauvais côté.)
+- Règle : le mot reste écrit par sa base commune ; ce que les deux bords ont en commun reste écrit (`بِٱلْيَوْم` / `ٱلْيَوْم` : `▢ٱلْيَوْم`‏). L'écriture
+  seule (`شَىْء` / `شَيْـٔا`) n'est pas un vide. Un mot commun par la racine seule n'en a pas : il n'est pas fixe.
+- Résultat sur les 6 292 paires éparses : 991 ont un petit vide (avant un mot 497, après 406, les deux 88) ; 229 mots environ. Les plus répandus : `▢ٱللَّه`‏,
+  `أَكْثَر▢`‏, `تَحْتـ▢`‏, `رَبّـ▢`‏. Les 1 021 de M-126 comptaient aussi l'écriture seule. Page « Les moules », section 3 ; table
+  `epars_equations.csv`, colonnes `vide_mot` et `moule`. Les équations à juger et leurs clés ne changent pas.
+- **M-126 (2) tranchée : une seule typologie.** À l'analyse, le moule entre dans « La typologie » comme lecture des mots épars. À corriger alors :
+  la و seule en tête, que La typologie compte comme un début commun (532 paires dites « cadre » là, « fin commune » ici).

@@ -1,14 +1,12 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-23 (M-126).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-25 (M-127).
 
-## À trancher (16)
+## À trancher (14)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-126 (1) | **`قَبْلهم` / `قَبْلكَ` : un petit vide au bord du mot ?** Le mot reste fixe par sa base ; ce qui change (pronom, lettre collée) est un petit vide : `مِن قَبْلـ▢`. C'est une réponse de plus à « où est le vide », pas une quatrième question. 1 021 paires éparses sont concernées. | rien n'est appliqué ; la couleur orange le montre déjà |
-| M-126 (2) | **Une seule typologie ?** Le moule pose les mêmes questions que « La typologie », plus finement, pour les mots épars. Je propose qu'à l'analyse il y entre comme lecture des mots épars, au lieu de rester à côté. | les deux pages restent, avec leur lien expliqué |
 | M-125 (1) | **Les équations à juger** (page « Équations à juger ») : ses paires sont-elles de vrais متشابهات ? moules à un mot plein, et avec un mot de même racine ; les plus répandues d'abord. | les paires restent |
 | M-125 (3) | **Sept paires de la liste à part que vous aviez jugées : 5 oui, 1 non, 1 incertain. Sortent-elles quand même ?** 28:77 / 29:22 (`فِى ٱلْأَرْض`, oui) ; 3:62 / 18:16 (`إِلَّا ٱللَّه`, oui) ; 4:60 / 5:37 (`يُرِيد أَن`, oui) ; 6:148 / 22:52 (`ٱللَّه`, oui) ; 30:21 / 46:12 (`رَحْمَة`, oui) ; 2:4 / 21:25 (`مِن قَبْل`, non) ; 5:38 / 9:111 (`مِن ٱللَّه`, incertain). | rien ne sort encore |
 | M-125 (4) | **Les 423 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |
@@ -36,6 +34,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-23 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-127 (2026-12-25) : le petit vide au bord du mot** (`قَبْلـ▢`‏, `▢ٱللَّه`‏), dans la page « Les moules » : 991 paires. **Une seule typologie** : le moule y entrera à l'analyse.
 - **M-126 (2026-12-23) : le même mot écrit autrement est la même base, partout** (registre, racines, typologie, mots épars). `لِلَّه` / `ٱللَّه` n'était en fait pas corrigé en M-125 ; il l'est maintenant.
 - **M-125 (2026-12-23) : le rangement corrigé.** Six erreurs corrigées à partir de 2:265 / 2:279 ; 3 751 paires sans question ; quatre pages : rangement, équations à juger, moules, moules mixtes.
 - **M-124 (2026-12-23) : les mots épars rangés.** Page « Ce qui pose problème » : 3 061 paires sans problème, 3 231 à régler, équation par équation. Rien n'est exclu.

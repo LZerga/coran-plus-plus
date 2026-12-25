@@ -107,3 +107,34 @@ def test_les_pages():
     ps[0].sorte = EP.MOULE
     h = PM.page_juger(ps, noms, T, CX, s)
     assert f"data-k='{EP.signature(ps[0].cle)}'" in h and h.count("type='radio'") == 3
+
+
+def test_petit_vide():
+    """M-127 : ▢ du côté qui change ; ce que les deux bords ont en commun reste écrit."""
+    cx = EP.Contexte({}, {}, {"1:1:1": ((), "قبل", ("هم",)), "1:1:2": ((), "قبل", ("ك",)), "1:1:3": (("ب", "ال"), "يوم", ()),
+                              "1:1:4": (("ال",), "يوم", ()), "1:1:5": ((), "بعد", ()), "1:1:6": (("ف",), "بعد", ("ه",))})
+    m = lambda k, f, b: ME.Mot(f"1:1:{k}", f, b, "r", "racine")  # noqa: E731
+    a, b = m(1, "قبلهم", "قبل"), m(2, "قبلك", "قبل")
+    assert EP.petit_vide(a, b, cx) == ("قبل\u0640▢", 2)
+    assert EP.petit_vide(a, a, cx) == ("قبلهم", 0)
+    assert EP.petit_vide(m(3, "باليوم", "يوم"), m(4, "اليوم", "يوم"), cx) == ("▢اليوم", 1)
+    assert EP.petit_vide(m(5, "بعد", "بعد"), m(6, "فبعده", "بعد"), cx) == ("▢بعد▢", 3)      # د ne s'attache pas
+
+
+def test_petit_vide_vrais_mots():
+    """Les vrais mots du corpus : لِلَّه / ٱللَّه s'écrit ▢ٱللَّه ; أُولَٰئِك garde sa chaise."""
+    from etude import inventaire as IN
+    from etude import pairs as P
+    from etude.chemins import SORTIES
+    if not (SORTIES / "tables" / "inventaire_mots.csv").exists():
+        pytest.skip("pas d'inventaire")
+    inv, cx = IN.lire(), EP.Contexte.lire()
+
+    def mots(prem, dern, racine):
+        v = inv[(inv["racine"] == racine) & inv["forme"].str.startswith(prem) & inv["forme"].str.endswith(dern)]
+        r = v.iloc[0]
+        return ME.Mot(r["ref"], r["forme"], P.base_commune(r["forme"], r["base"], racine or None), racine, "racine" if racine else "autre")
+    li, allah = mots("\u0644\u0650", P.LLAH, "أله"), mots("\u0671", P.LLAH, "أله")
+    assert EP.petit_vide(li, allah, cx) == EP.petit_vide(allah, li, cx) == ("▢" + allah.forme, 1)
+    o, fo = mots("\u0623\u064f\u0648", "\u0643", ""), mots("\u0641\u064e\u0623\u064f\u0648", "\u0643", "")
+    assert EP.petit_vide(o, fo, cx) == ("▢" + o.forme, 1)

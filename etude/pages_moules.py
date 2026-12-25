@@ -189,11 +189,12 @@ typologie : c'est la même, lue plus finement là où elle voit mal, dans les mo
 <tr><td>de quoi est-il fait ?</td><td>la composition ; la sorte de la partie commune</td><td>elle compte les mots ; le moule dit quels mots</td></tr>
 <tr><td>comment se tient-il ?</td><td>la composition : continue, discontinue</td><td>« discontinue » devient quatre cas</td></tr>
 <tr><td>où est le vide ?</td><td>la forme (<bdi>x ▢ y</bdi>, <bdi>x ▢</bdi>, <bdi>▢ y</bdi>…)</td><td>la même question ; le moule ne compte pas la {AR("و")} seule</td></tr>
-<tr><td>—</td><td>les natures : un pronom, une lettre, une autre base…</td><td>c'est là que va {AR("قَبْلهم")} / {AR("قَبْلكَ")}</td></tr>
+<tr><td>où est le petit vide ?</td><td>les natures : un pronom, une lettre…</td><td>le moule dit de quel côté du mot : {AR("قَبْلـ▢")}</td></tr>
 <tr><td>—</td><td>la répétition</td><td>pas regardée ici</td></tr></table></div>
 <p>Dans La typologie, {_pc(k / n)} de ces {nb(n)} paires tombent dans la même colonne, « {E(tete)} » : elle ne les distingue presque pas. Pour la place
 du vide, les deux disent la même chose dans {nb(ty["accord"])} paires ({_pc(ty["accord"] / n)}). Les écarts les plus fréquents :</p>
 <div class='wrap'><table><tr><th>La typologie</th><th>le moule</th><th class='n'>paires</th></tr>{lig}</table></div>
+<p><b>Votre décision (M-127) : une seule typologie.</b> À l'analyse, le moule entrera dans La typologie, comme lecture des mots épars.</p>
 <p>« <a href='segment_seul.html'>Le segment seul</a> » emploie aussi le mot moule, pour autre chose : ce qui se répète <b>à l'intérieur d'un seul
 texte</b>. Ici, le moule est ce que <b>deux textes</b> ont en commun.</p>"""
 
@@ -214,6 +215,8 @@ def page_moules(ps, noms, T, cx, s) -> str:
     tete = "<tr><th>réponse</th><th class='n'>paires</th><th class='n'>part</th><th class='n'>équations</th><th>l'équation la plus répandue</th></tr>"
     cr = collections.Counter(p.type[2] for p in ps)
     vide = "".join(f"<tr><td>{m}</td>{''.join(f'<td class=n>{nb(cr[m, b])}</td>' for b in EP.BORDS)}</tr>" for m in EP.MILIEU)
+    pv = collections.Counter(EP.cote(p) for p in ps)
+    petit = "".join(f"<tr><td>{E(c)}</td><td class='n'>{nb(pv[c])}</td><td class='n'>{_pc(pv[c] / n)}</td></tr>" for c in EP.PETIT)
     croix = collections.Counter(p.type[:2] for p in ps)
     ligne = "".join(f"<tr><td>{E(f)}</td>{''.join(f'<td class=n>{nb(croix[f, t]) if croix[f, t] else "·"}</td>' for t in EP.TENUE)}</tr>" for f in EP.FAIT if any(croix[f, t] for t in EP.TENUE))
     g = collections.defaultdict(list)
@@ -232,6 +235,11 @@ Les {nb(n)} paires y sont toutes, même celles qui iront à part.</p>
 <h2>3. Où est le vide ?</h2>
 <p>« Avant » : le moule ne commence pas l'un des deux textes. « Après » : il ne le finit pas.</p>
 <div class='wrap'><table><tr><th></th>{''.join(f"<th class='n'>{b}</th>" for b in EP.BORDS)}</tr>{vide}</table></div>
+<h3>Le petit vide, au bord d'un mot</h3>
+<p>Un mot peut rester fixe et changer seulement à son bord : {AR("قَبْلهم")} / {AR("قَبْلكَ")} s'écrit {AR("قَبْلـ▢")} ; {AR("بِٱللَّه")} / {AR("ٱللَّه")}
+s'écrit {AR("▢ٱللَّه")}. Ce n'est pas une autre question : c'est encore « où est le vide » (M-127).</p>
+<div class='wrap'><table><tr><th>le petit vide</th><th class='n'>paires</th><th class='n'>part</th></tr>{petit}</table></div>
+{mots_a_bord(ps, T)}
 <h2>4. Les deux premières questions ensemble</h2>
 <div class='wrap'><table><tr><th></th>{''.join(f"<th class='n'>{t}</th>" for t in EP.TENUE)}</tr>{ligne}</table></div>
 {_lien(s.get("typologie"), n)}
@@ -239,9 +247,27 @@ Les {nb(n)} paires y sont toutes, même celles qui iront à part.</p>
 <p><input id='q' placeholder='chercher une équation' dir='rtl'> <span id='nq' class='small'></span></p>
 {listes}
 <p class='small'>Entre crochets : une racine commune, sans le même mot ; ce n'est pas une partie fixe du moule. Table :
-<code>tables/epars_equations.csv</code>, colonnes <code>fait_de</code>, <code>tenue</code>, <code>vide_milieu</code>, <code>vide_bords</code>.</p>
+<code>tables/epars_equations.csv</code>, colonnes <code>fait_de</code>, <code>tenue</code>, <code>vide_milieu</code>, <code>vide_bords</code>, <code>vide_mot</code>, <code>moule</code>.</p>
 {CHERCHER}"""
     return page("Les moules : une typologie", corps)
+
+
+def mots_a_bord(ps, T) -> str:
+    """M-127 : chaque mot écrit avec son petit vide, et ses paires ; les plus répandus d'abord."""
+    g = collections.defaultdict(list)
+    for p in ps:
+        for (t, k), (i, j, _) in zip(p.petits, p.eq):
+            if k:
+                g[t, k].append((p, T[p.a][0][i].forme, T[p.b][0][j].forme))
+    out = []
+    for k, titre in ((2, "Après le mot"), (1, "Avant le mot"), (3, "Avant et après")):
+        v = sorted(((t, x) for (t, c), x in g.items() if c == k), key=lambda z: (-len({p.id for p, *_ in z[1]}), z[0]))
+        lig = "".join(f"<tr><td class='ar'>{E(t)}</td><td class='n'>{nb(len({p.id for p, *_ in x}))}</td><td class='ar'>"
+                      f"{E(' ، '.join(f for f, _ in collections.Counter(f for _, a, b in x for f in (a, b)).most_common(6)))}</td>"
+                      f"<td class='small'>{' · '.join(f'{_ref(T[p.a][0])} / {_ref(T[p.b][0])}' for p, *_ in x[:3])}</td></tr>" for t, x in v)
+        out.append(f"<details><summary>{titre} : {_s(len(v), 'mot')}</summary><div class='corps wrap'><table><tr><th>le mot</th>"
+                   f"<th class='n'>paires</th><th>ses formes</th><th>exemples</th></tr>{lig}</table></div></details>")
+    return "".join(out)
 
 
 def fiches_courtes(ps, noms, T) -> str:

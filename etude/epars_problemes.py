@@ -7,6 +7,8 @@
   حرف جر resté seul, loin de son mot, est retiré (M-125 : فِى … سَبِيل ٱللَّه). La واو seule ne compte pas.
 - **Les sortes** : voir `sorte_de`. Un mot répété dans l'équation compte une fois.
 - **Le moule** (M-125) : trois questions, `typer` : de quoi il est fait, comment il se tient, où est le vide.
+- **Le petit vide** (M-127) : un mot du moule reste fixe par sa base ; ce qui change à son bord (une lettre collée avant, un pronom ou
+  une terminaison après) est un petit vide, écrit du côté où il est : ▢ٱللَّه, قَبْلـ▢. Il répond aussi à « où est le vide ».
 
 `python -m etude.epars_problemes` : `tables/epars_equations.csv` (une paire par ligne), `tables/epars_problemes.json`, pages
 `epars_problemes.html`, `epars_juger.html`, `moules.html`, `moules_mixtes.html` (`pages_moules`)."""
@@ -18,7 +20,7 @@ import csv
 import json
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from . import composition as CO
 from . import huruf as HU
@@ -42,10 +44,13 @@ class Contexte:
     """Ce que l'annotation dit de chaque place : sa nature (`pos`), ses lettres collées avant (`avant`)."""
     pos: dict
     avant: dict
+    coupe: dict = field(default_factory=dict)           # M-127 : (lettres avant, base, ce qui suit la base)
 
     @classmethod
     def lire(cls) -> "Contexte":
-        return cls(HU.contexte()[0], {r: tuple(c["avant"]) for r, c in CO.unites_coupees().items()})
+        u = CO.unites_coupees()
+        return cls(HU.contexte()[0], {r: tuple(c["avant"]) for r, c in u.items()},
+                   {r: (tuple(c["avant"]), c["base"], tuple(q[2:] for q in c["queue"].split())) for r, c in u.items()})
 
 
 VIDE = Contexte({}, {})
@@ -143,6 +148,7 @@ class Paire:
     cle: tuple = ()
     type: tuple = ()                                    # (de quoi il est fait, comment il se tient, où est le vide)
     eloignee: bool = False
+    petits: tuple = ()                                  # M-127 : pour chaque élément de `eq`, (écrit avec son petit vide, son côté)
     croises: tuple = ()                                 # INVERSE : les mots communs que l'ordre écarte
 
 
@@ -213,6 +219,53 @@ def typer(A, B, eq, cx: Contexte) -> tuple[str, str, tuple[str, str]]:
     return fait, tenue, (MILIEU[min(len(bl) - 1, 2)], BORDS[av + 2 * ap])
 
 
+PETIT = ("aucun mot ne change de bord", "avant un mot", "après un mot", "avant et après")
+NE_LIE_PAS = set("\u0627\u0671\u0623\u0625\u0622\u062f\u0630\u0631\u0632\u0648\u0624\u0621\u0649\u0629")     # lettres qui ne s'attachent pas à la suivante
+
+
+def petit_vide(x: ME.Mot, y: ME.Mot, cx: Contexte) -> tuple[str, int]:
+    """M-127 : le mot fixe par sa base, et ▢ au bord qui change : (écriture, 0 rien, 1 avant, 2 après, 3 les deux). Ce que les deux bords
+    ont en commun reste écrit (بِٱلْيَوْم / ٱلْيَوْم : ▢ٱلْيَوْم)."""
+    a, b = cx.coupe.get(x.ref), cx.coupe.get(y.ref)
+    if x.forme == y.forme or not a or not b or x.base != y.base:
+        return x.forme, 0
+    av, ap = a[0] != b[0], a[2] != b[2]
+    if not (av or ap):
+        return x.forme, 0                               # l'écriture seule (شَىْء / شَيْـٔا)
+    k = 0
+    while k < min(len(a[0]), len(b[0])) and a[0][-1 - k] == b[0][-1 - k]:
+        k += 1
+    if x.racine == "أله" and x.base[:1] == "\u0671":     # لِلَّه / ٱللَّه : le ٱ n'est pas écrit après لِ
+        noyau, k = x.base, 0
+    elif not ap or k:                                   # la fin (أُولَٰئِك) ou le début (بِـَٔايَٰت) est écrit : la hamza y garde sa chaise
+        noyau = a[1] if k else next((c for c in (a[1], b[1]) if c[:1] not in "\u0640ئؤ"), x.base)
+    else:
+        noyau = x.base
+    mot = "".join(a[0][len(a[0]) - k:]) + noyau
+    lettres = re.sub("[^\u0621-\u063a\u0641-\u064a\u0671]", "", mot)
+    fin = ("" if not lettres or lettres[-1] in NE_LIE_PAS else "\u0640") + "▢" if ap else "".join(a[2])
+    return ("▢" if av else "") + mot + fin, av + 2 * ap
+
+
+def cote(p: Paire) -> str:
+    """Le côté des petits vides de la paire, tous ses mots ensemble."""
+    c = {k for _, k in p.petits}
+    return PETIT[(1 if c & {1, 3} else 0) + (2 if c & {2, 3} else 0)]
+
+
+def ecrire_moule(p: Paire, noms: dict) -> str:
+    """L'équation de la paire avec ses petits vides."""
+    q = iter(p.petits)
+    out = []
+    for c in p.cle:
+        if c[0] == "…":
+            out.append("…")
+        else:
+            t, k = next(q)
+            out.append(t if k else nom((c,), noms))
+    return " ".join(out) or "rien"
+
+
 def densite(A, eq: list) -> float:
     """Entre le premier et le dernier mot plein : la part du passage que l'équation tient (le texte le moins dense)."""
     k = [n for n, x in enumerate(eq) if x[2] >= P_BASE]
@@ -244,6 +297,7 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
             eq = equation(A, B, cx)
             p = Paire(id_, a, b, eq, sorte_de(A, B, eq, len(k) >= 2 and x.serre and y.serre, cx), x.ordre == y.ordre,
                       ecrire_cle(A, B, eq, cx), typer(A, B, eq, cx))
+            p.petits = tuple(petit_vide(A[i], B[j], cx) if w != P_RACINE else ("", 0) for i, j, w in eq)
             p.eloignee = p.sorte == DEUX and densite(A, eq) < par["densite_min"]
             if p.sorte == INVERSE:
                 com = communs(A, B, cx)
@@ -306,7 +360,7 @@ def resume(ps: list[Paire], juges: dict) -> dict:
         if j:
             J[p.sorte][j] += 1
     return {"paires": len(ps), "sortes": dict(c), "eloignees": sum(p.eloignee for p in ps), "textes": {k: len(v) for k, v in t.items()},
-            "equations": {k: len(v) for k, v in e.items()}, "jugements": {k: dict(v) for k, v in J.items()}}
+            "equations": {k: len(v) for k, v in e.items()}, "petit_vide": dict(collections.Counter(cote(p) for p in ps)), "jugements": {k: dict(v) for k, v in J.items()}}
 
 
 def forme_du_moule(p: Paire) -> str:
@@ -348,11 +402,11 @@ def main() -> None:
         s["typologie"] = lien_typologie(ps, list(csv.DictReader(g)))
     with open(SORTIES / "tables" / "epars_equations.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)
-        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "eloignee", "jugement",
+        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "vide_mot", "moule", "eloignee", "jugement",
                     "refs_a", "refs_b", "texte_a", "texte_b"])
         for p in sorted(ps, key=lambda p: p.id):
             r = [" ".join(o[0].ref.rsplit(":", 1)[0] for o in T[t]) for t in (p.a, p.b)]
-            w.writerow([p.id, p.sorte, PLACE[p.sorte], nom(p.cle, noms), nom_inverse(p, noms), *p.type[:2], *p.type[2], p.eloignee,
+            w.writerow([p.id, p.sorte, PLACE[p.sorte], nom(p.cle, noms), nom_inverse(p, noms), *p.type[:2], *p.type[2], cote(p), ecrire_moule(p, noms), p.eloignee,
                         rep.get(signature(p.cle), "") if PLACE[p.sorte] == "à juger" else "", *r, p.a, p.b])
     (SORTIES / "tables" / "epars_problemes.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     for nom_page, fonction in PM.PAGES.items():
