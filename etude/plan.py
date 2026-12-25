@@ -31,7 +31,8 @@ ETAGES = [
          ("essai_m119.html", "Mots épars et pause", "les paires de mots communs épars : leurs mots sont-ils proches ? ce que la pause cache entre deux versets ; racines et حروف, tout le Coran ou les paires (M-119)", False),
          ("essai_m116.html", "Essai M-116", "vos questions sur les portes : les حروف à part, porte 2 et porte courte, le seuil de la porte 3, formes et racines, la couverture et les paires hors du tri ; mesuré avant la fusion des portes 2 et courte (M-117)", False),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
-         ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False)]},
+         ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
+         ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False)]},
     {"id": "segment", "niveau": "description", "nom": "Le segment seul",
      "phrase": "Le segment, unité de l'étude, regardé seul avant toute comparaison et écrit comme une formule : ses constantes (حروف), son moule, ce qui revient (M-111, M-114).",
      "pages": [

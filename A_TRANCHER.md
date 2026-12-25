@@ -1,7 +1,7 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-25 (M-127).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-25 (M-128).
 
 ## À trancher (14)
 
@@ -10,7 +10,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-25 (M-1
 | M-125 (1) | **Les équations à juger** (page « Équations à juger ») : ses paires sont-elles de vrais متشابهات ? moules à un mot plein, et avec un mot de même racine ; les plus répandues d'abord. | les paires restent |
 | M-125 (3) | **Sept paires de la liste à part que vous aviez jugées : 5 oui, 1 non, 1 incertain. Sortent-elles quand même ?** 28:77 / 29:22 (`فِى ٱلْأَرْض`, oui) ; 3:62 / 18:16 (`إِلَّا ٱللَّه`, oui) ; 4:60 / 5:37 (`يُرِيد أَن`, oui) ; 6:148 / 22:52 (`ٱللَّه`, oui) ; 30:21 / 46:12 (`رَحْمَة`, oui) ; 2:4 / 21:25 (`مِن قَبْل`, non) ; 5:38 / 9:111 (`مِن ٱللَّه`, incertain). | rien ne sort encore |
 | M-125 (4) | **Les 423 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |
-| M-117 (3) | **Juger aussi des paires du dehors ?** Vos jugements ne portent que sur des paires prises par une porte : on ne sait pas ce qui manque. Idée : une validation à l'aveugle d'une quarantaine de paires restées dehors (un court et un long, porte 3 sous la moitié, mots surveillés seuls, versets sans segments). | rien de changé |
+| M-128 (1) | **Le dehors : que fait-on des تشابه possibles ?** (remplace M-117 (3)) 2 883 segments ne sont dans aucune paire ; 808 ont un تشابه possible. Je propose de commencer par les 61 « même moule » (93:9 / 93:10, 82:14 / 82:13), que les portes ne voient pas, puis les segments tout entiers dans un autre texte (84). Vous jugez, et seuls vos « oui » entrent. | rien n'entre ; page « Ce qui reste dehors » |
 | M-117 (5) | **Les paires d'un texte court et d'un long construisent-elles les familles ?** Si oui, la plus grande famille passe de 1 397 à 1 686 textes : un texte court relie des textes qui n'ont que lui en commun. | non : ce sont des ponts, comme les bases et les racines (M-46) |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
@@ -34,6 +34,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-25 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-128 (2026-12-25) : ce qui reste hors des portes**, compté et rangé : 2 883 segments, 1 340 versets entièrement dehors.
 - **M-127 (2026-12-25) : le petit vide au bord du mot** (`قَبْلـ▢`‏, `▢ٱللَّه`‏), dans la page « Les moules » : 991 paires. **Une seule typologie** : le moule y entrera à l'analyse.
 - **M-126 (2026-12-23) : le même mot écrit autrement est la même base, partout** (registre, racines, typologie, mots épars). `لِلَّه` / `ٱللَّه` n'était en fait pas corrigé en M-125 ; il l'est maintenant.
 - **M-125 (2026-12-23) : le rangement corrigé.** Six erreurs corrigées à partir de 2:265 / 2:279 ; 3 751 paires sans question ; quatre pages : rangement, équations à juger, moules, moules mixtes.

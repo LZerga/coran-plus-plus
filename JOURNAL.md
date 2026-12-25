@@ -5103,3 +5103,32 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   `epars_equations.csv`, colonnes `vide_mot` et `moule`. Les équations à juger et leurs clés ne changent pas.
 - **M-126 (2) tranchée : une seule typologie.** À l'analyse, le moule entre dans « La typologie » comme lecture des mots épars. À corriger alors :
   la و seule en tête, que La typologie compte comme un début commun (532 paires dites « cadre » là, « fin commune » ici).
+
+### M-128 — Ce qui reste hors des portes : combien, et y a-t-il un تشابه ? (2026-12-25, question de l'auteur, règle avant le calcul)
+- **Dehors** : un texte (segment, puis verset entier) qui n'est dans aucune paire des portes. Un texte qui n'a qu'une structure de حروف (M-113) est dehors.
+  Un verset est **entièrement dehors** si ni lui ni aucun de ses segments n'est dans une paire.
+- **Méthode** : chaque texte du dehors est comparé à **tous** les autres textes du Coran (dedans et dehors, même découpage), et rangé à son
+  lien le plus fort. La واو seule ne compte pas. Mot plein, constante, même mot : comme en M-124 à M-126. L'échelle, du plus fort au plus faible :
+  1. répété tel quel ; 2. tout entier (deux mots au moins, dont un plein) dans un autre texte ; 3. une suite commune avec deux mots pleins différents ou plus, mêmes mots ;
+  4. la même suite par les racines ; 5. deux mots pleins ou plus séparés, même ordre, mêmes mots ; 6. pareil par les racines ; 7. deux mots pleins,
+  jamais dans le même ordre ; 8. un seul mot plein avec ses constantes collées ; 9. un seul mot plein ; 10. rien.
+- **La part tenue** : les mots pleins du texte pris dans le lien, sur tous ses mots pleins. Et une marque quand tous les mots pleins du lien sont très fréquents
+  (dans 2 % des textes ou plus, seuil de la porte).
+- **À regarder comme un تشابه possible** : niveaux 2 à 6, la moitié du texte tenue ou plus, et un mot plein au moins qui n'est pas très fréquent. Ce n'est
+  pas un jugement : l'auteur juge.
+- À part : les textes du dehors qui ont le même moule de constantes qu'un autre texte (même nombre de mots, mêmes constantes aux mêmes places).
+- Hors de cette mesure : la rime et le وزن (les notions du document sont la forme et la racine, règle 4).
+- **Règle resserrée après lecture d'une centaine d'exemples** (dite comme telle) : les mots pleins **séparés** (niveaux 5 et 6) sont souvent une simple rencontre
+  (3:167 / 26:111 : `قَالُوا` … `ٱتَّبَع`) : ils ne comptent plus comme un تشابه possible. Et un cas net n'était vu que par le moule :
+  `إِنّ ٱلْفُجَّار لَفِى جَحِيم` / `إِنّ ٱلْأَبْرَار لَفِى نَعِيم` (82:14 / 82:13). Neuf classes, chaque texte dans la première qui lui va : répété tel quel ; **tout entier ailleurs** ;
+  **la même suite de mots pleins** (la moitié du texte tenue) ; **le même moule de constantes** (la moitié des mots au moins sont des constantes, aux mêmes places) ;
+  **la même suite par les racines** (la moitié tenue) ; une petite partie commune ; des mots communs séparés ; un seul mot commun ; rien.
+  Les quatre en gras sont à regarder comme un تشابه possible ; la dernière des quatre est la plus fragile.
+- **Combien** : 2 883 segments différents sur 9 567 (30 %, 21 % des mots du Coran) ; 1 484 versets pris entiers sur 6 056 (25 %) ; **1 340 versets
+  entièrement dehors** sur 6 236 (21 %). 654 segments du dehors ont moins de 4 mots.
+- **Un تشابه possible** : 808 segments (28 % du dehors) et 341 versets entièrement dehors (25 %). Segments : tout entier ailleurs 84, la même suite 419, le même moule 61, la même
+  suite par les racines 244. Le lien tient la moitié des **deux** textes dans 41 + 212 + 61 + 113 = 427. Répétés tels quels : 94 segments.
+- **Le reste** : petite partie commune 713, mots séparés 715, un seul mot 531, rien 22 (surtout des lettres isolées et des mots uniques).
+- **Constat** : l'imperfection la plus nette des portes est **le moule court** : 93:9 / 93:10, 92:5 / 92:8, 82:14 / 82:13 ne sont dans aucune paire. 5 des 61
+  étaient des structures de حروف, sorties par M-113 (35:20 / 35:21, 56:33 / 56:44).
+- Page « Ce qui reste dehors » (`dehors.html`, `python -m etude.dehors`), tables `dehors_*.csv`. Rien n'entre dans le registre. Question M-128 (1).

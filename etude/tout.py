@@ -35,6 +35,7 @@ ETAPES = [   # (nom, arguments de python)
     ("typologie des mots (M-103)", ["-m", "etude.typologie_mots"]),
     ("dégradé des vues (M-62)", ["-m", "etude.degrade"]),
     ("couverture (M-42)", ["-m", "etude.calcul_couverture"]),
+    ("ce qui reste hors des portes (M-128)", ["-m", "etude.dehors"]),
     ("composition des mots (M-99)", ["-m", "etude.composition"]),
     ("essai M-96 : base et racine, ordre inverse", ["-m", "etude.essai_m96"]),
     ("essai M-98 : le mot pris loin de la partie commune", ["-m", "etude.essai_m98"]),
@@ -58,7 +59,7 @@ ETAPES = [   # (nom, arguments de python)
 
 
 # M-117 : ces étapes lisent les tables du calcul principal et n'écrivent que leurs propres fichiers ; elles vont trois à la fois
-ENSEMBLE = {"etude.calcul_couverture", "etude.composition", "etude.essai_m96", "etude.essai_m98", "etude.essai_m104",
+ENSEMBLE = {"etude.calcul_couverture", "etude.dehors", "etude.composition", "etude.essai_m96", "etude.essai_m98", "etude.essai_m104",
             "etude.listes_m106", "etude.structures_huruf", "etude.familles_huruf", "etude.segment_seul", "etude.huruf_coran", "etude.vue_huruf",
             "etude.essai_m108", "etude.essai_m119", "etude.mots_epars"}      # epars_problemes à part : il relit et réécrit les tables de mots_epars
 
