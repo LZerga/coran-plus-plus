@@ -5132,3 +5132,10 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **Constat** : l'imperfection la plus nette des portes est **le moule court** : 93:9 / 93:10, 92:5 / 92:8, 82:14 / 82:13 ne sont dans aucune paire. 5 des 61
   étaient des structures de حروف, sorties par M-113 (35:20 / 35:21, 56:33 / 56:44).
 - Page « Ce qui reste dehors » (`dehors.html`, `python -m etude.dehors`), tables `dehors_*.csv`. Rien n'entre dans le registre. Question M-128 (1).
+
+### M-129 — Juger le dehors : le même moule, et les segments tout entiers ailleurs (2026-12-25, accord de l'auteur)
+- Page « Le dehors : à juger » (`dehors_juger.html`) : une question par **moule** (41, pour 61 segments) avec tous ses textes, dedans et dehors ; une question par **segment**
+  tout entier ailleurs (81, pour 84 segments) avec tous les textes qui le contiennent. 122 questions ; oui, non, incertain, commentaire.
+- Un « oui » vaut pour les textes montrés sous la question. Rien n'entre dans le registre avant l'accord de l'auteur, une fois les réponses données.
+- Réponses : `tables/validation_m129_reponses.json`, par la clé du moule ou du segment (elle ne dépend pas du calcul). Les classes « même suite » (419) et « par les racines »
+  (244) attendent ces réponses.

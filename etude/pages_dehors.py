@@ -10,13 +10,15 @@ from . import dehors as D
 from .chemins import SORTIES
 from .pages import E, nb, page
 from .pages_ensembles import STYLE, _ar, _pc
-from .pages_moules import CSS
+from .pages_moules import CSS, SCRIPT_JUGER
 
 SENS = ("il est déjà dans la page <a href='repetitions.html'>Répétitions</a>", "tous ses mots, à la suite, dans un texte plus long",
         "deux mots pleins ou plus à la suite, les mêmes, et la moitié du texte au moins", "les mêmes constantes aux mêmes places ; les mots pleins changent",
         "comme la ligne 3, mais des mots sont seulement de même racine", "la suite commune tient moins de la moitié du texte, ou n'a que des mots très fréquents",
         "au moins deux mots pleins communs, loin l'un de l'autre ou en ordre inverse", "un mot plein commun, avec ou sans ses <bdi>حروف</bdi>",
         "aucun mot plein en commun avec un autre texte")
+REPONSES = "validation_m129"                            # les réponses de l'auteur (`serveur.py`)
+N_VUES = 6
 LARGE = 5                                               # mots montrés autour du lien, quand le texte d'en face est long
 
 
@@ -125,6 +127,7 @@ sans racine, que les portes ne comptent presque pas. Quelques-uns (35:20 / 35:21
 <h2>4. Les <bdi>تشابه</bdi> possibles, un par un</h2>
 <p class='small'>Dans les paires : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> · <span class='k'>constante</span>.
 Chaque texte est montré avec un seul autre, son plus proche ; un texte long est coupé autour du lien.</p>
+<p><a href='dehors_juger.html'><b>Juger les moules et les segments tout entiers ailleurs</b></a> (classes 4 et 2).</p>
 {listes}
 <h2>5. Les autres segments du dehors</h2>
 {reste}
@@ -133,6 +136,77 @@ Chaque texte est montré avec un seul autre, son plus proche ; un texte long est
 <p class='small'>Ce que cette page ne regarde pas : la rime et le <bdi>وزن</bdi> (l'étude ne travaille que sur la forme et la racine). Tables :
 <code>tables/dehors_souple.csv</code>, <code>tables/dehors_aya.csv</code>, <code>tables/dehors_versets.csv</code>.</p>"""
     return page("Ce qui reste dehors", corps)
+
+
+def _question(sig: str, titre: str, combien: str, lignes: list[str], nom: str) -> str:
+    plus = f"<details><summary class='small'>les {len(lignes) - N_VUES} autres textes</summary>{''.join(lignes[N_VUES:])}</details>" if len(lignes) > N_VUES else ""
+    choix = "".join(f"<label><input type='radio' name='{nom}' value='{v}'> {v}</label>" for v in ("oui", "non", "incertain"))
+    return (f"<div class='juge' data-k='{E(sig)}' data-t='{E(titre)}'><div>{_ar(titre, 22)} <span class='small'>— {combien}</span></div>"
+            f"{''.join(lignes[:N_VUES])}{plus}<div class='rep'>{choix}<input class='com' placeholder='commentaire (facultatif)'></div></div>")
+
+
+def _ligne(t: D.Texte, places, vis: dict, dehors: bool) -> str:
+    return (f"<div class='lg'><div class='ar'>{_colorer(t, tuple(places), vis, True)}</div>"
+            f"<div class='small'>{' · '.join(ref(r) for r in t.refs[:4])}{' …' if len(t.refs) > 4 else ''}{' · dehors' if dehors else ''}</div></div>")
+
+
+def vis_a_vis(t: D.Texte, places: dict, autres: list[tuple]) -> dict:
+    """Ce que chaque place du texte a en face : la même forme si un des autres l'a, sinon une autre forme de même base."""
+    out = {}
+    for i, z in places.items():
+        face = [a.mots[p[z]].forme for a, p in autres if a.base[p[z]] == t.base[i]]
+        if face:
+            out[i] = (t.mots[i].forme if t.mots[i].forme in face else face[0], t.base[i])
+        elif not t.plein[i]:
+            out[i] = ("", t.base[i])
+    return out
+
+
+def signature(c: tuple) -> str:
+    """Le moule ou le segment comme clé stable, pour garder les réponses d'un calcul à l'autre."""
+    return " ".join("▢" if m == "▢" else ":".join("".join(z) if isinstance(z, tuple) else str(z) for z in m) for m in c)
+
+
+def page_juger(o: dict) -> str:
+    x = o["d"]["souple"]
+    L, li = x["L"], x["liens"]
+    moules, entiers = D.a_juger(x)
+    q1, q2 = [], []
+    for n, (m, ks) in enumerate(moules):
+        t0 = L[ks[0]]
+        titre = " ".join("▢" if p else w.forme for w, p in zip(t0.mots, t0.plein))
+        lg = []
+        for k in ks:
+            t, r = L[k], {i: i for i in range(len(L[k].mots))}
+            vis = vis_a_vis(t, r, [(L[j], r) for j in ks if j != k])      # un mot plein : en couleur si un autre texte du moule l'a à cette place
+            lg.append(_ligne(t, vis, vis, k in li))
+        q1.append(_question("moule " + signature(m), titre, f"{nb(len(ks))} textes, dont {nb(sum(k in li for k in ks))} dehors", lg, f"m{n}"))
+    for n, (b, ks, ou) in enumerate(entiers):
+        t0 = L[ks[0]]
+        r = {z: z for z in range(len(b))}
+        tous = [(k, 0) for k in ks] + ou                                  # (texte, place où le segment y commence)
+        lg = []
+        for n_, (k, d) in enumerate(tous):
+            face = [(L[j], {z: e + z for z in r}) for j, e in (tous[1:] if n_ == 0 else tous[:1])]
+            vis = vis_a_vis(L[k], {d + z: z for z in r}, face)
+            lg.append(_ligne(L[k], vis, vis, k in li))
+        q2.append(_question("entier " + signature(b), t0.cle, f"dans {nb(len(ou))} autre{'s' if len(ou) > 1 else ''} texte{'s' if len(ou) > 1 else ''}"
+                            if ou else f"{nb(len(ks))} textes de mêmes mots", lg, f"e{n}"))
+    corps = f"""{STYLE}{CSS}<style>.lg{{padding:2px 0}}.lg .ar{{font-size:20px;line-height:1.8}}.juge{{padding:12px 0}}</style>
+<h1>Ce qui reste dehors : à juger</h1>
+<p>Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b> « oui » fera entrer dans le registre les textes marqués « dehors », avec
+ceux qui sont montrés sous la même question ; « non » et « incertain » les laissent dehors. Si un seul texte ne va pas, dites-le dans le commentaire.</p>
+<p>Les réponses s'enregistrent seules ; vous pouvez vous arrêter quand vous voulez. Rien n'entre avant que vous me le disiez.</p>
+<p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='k'>constante</span>. « dehors » : ce texte n'est dans aucune paire.</p>
+<div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>
+<h2>1. Le même moule : {nb(len(q1))} questions</h2>
+<p>Les constantes sont les mêmes, aux mêmes places ; {_ar("▢")} est la place d'un mot plein. Les moules les plus répandus d'abord.</p>
+{''.join(q1)}
+<h2>2. Un segment tout entier dans un autre texte : {nb(len(q2))} questions</h2>
+<p>Tous les mots du segment, à la suite, sont dans un texte plus long, à un pronom ou une lettre près. Les plus longs d'abord.</p>
+{''.join(q2)}
+{SCRIPT_JUGER % (REPONSES, "questions jugées")}"""
+    return page("Ce qui reste dehors : à juger", corps)
 
 
 def main() -> None:
@@ -153,4 +227,5 @@ def main() -> None:
            "classes_versets": dict(collections.Counter(D.CLASSES[c] for c, _, _ in o["versets"].values()))}
     (SORTIES / "tables" / "dehors.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (SORTIES / "dehors.html").write_text(page_dehors(o), encoding="utf-8")
+    (SORTIES / "dehors_juger.html").write_text(page_juger(o), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False))

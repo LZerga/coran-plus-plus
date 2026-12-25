@@ -231,6 +231,28 @@ def memes_moules(L: list[Texte], dehors: list[int]) -> dict[int, list[int]]:
     return {k: [j for j in g[moule(L[k])] if j != k] for k in dehors if len(g.get(moule(L[k]), ())) >= 2}
 
 
+def a_juger(x: dict) -> tuple[list, list]:
+    """M-129 : ce que l'auteur juge. Les moules : (moule, [places de ses textes]) ; les segments tout entiers ailleurs : (clés du segment,
+    [ses places], [(texte qui le contient, place du début)]). Un moule, ou un segment, est une seule question."""
+    L, dehors = x["L"], [k for k in x["dehors"]]
+    g = collections.defaultdict(list)
+    for k, t in enumerate(L):
+        g[moule(t)].append(k)
+    ms = {moule(L[k]) for k in dehors if x["liens"][k].classe == 3}
+    # les textes du dehors d'abord, puis les autres, dans l'ordre du texte
+    moules = sorted(((m, sorted(g[m], key=lambda k: (k not in x["liens"], k))) for m in ms), key=lambda z: (-len(z[1]), z[1][0]))
+    ent = collections.defaultdict(list)
+    for k in dehors:
+        if x["liens"][k].classe == 1:
+            ent[tuple(L[k].base)].append(k)
+    entiers = []
+    for b, ks in ent.items():
+        ou = [(j, i) for j, t in enumerate(L) if j not in ks for i in range(len(t.base) - len(b) + 1) if tuple(t.base[i:i + len(b)]) == b]
+        entiers.append((b, ks, list({j: (j, i) for j, i in reversed(ou)}.values())[::-1]))
+    entiers.sort(key=lambda z: (-len(z[0]), len(z[2]), z[1][0]))
+    return moules, entiers
+
+
 def versets_dehors(T: dict[str, dict[str, Texte]], paires: dict[str, set]) -> tuple[list[str], int]:
     """Les versets entièrement dehors : ni le verset ni un de ses segments n'est dans une paire."""
     dedans, tous = set(), set()

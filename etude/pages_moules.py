@@ -123,11 +123,11 @@ tient moins du quart du passage. Voir aussi <a href='moules.html'>la typologie d
 
 
 N_VUES = 4
-SCRIPT = """<script>
+SCRIPT_JUGER = """<script>
 (function(){const CLE='%s',SRV=location.protocol.startsWith('http'),L=[...document.querySelectorAll('.juge')],info=document.getElementById('srv'),
 cnt=document.getElementById('cnt'),reste=document.getElementById('reste');let etat={},pret=false;
 function maj(){let n=0;for(const x of L){const r=etat[x.dataset.k]||{};const f=!!r.v;n+=f;x.classList.toggle('fait',f);
- x.style.display=reste.checked&&f&&!x.contains(document.activeElement)?'none':''}cnt.textContent=n+' / '+L.length+' équations jugées'}
+ x.style.display=reste.checked&&f&&!x.contains(document.activeElement)?'none':''}cnt.textContent=n+' / '+L.length+' %s'}
 function garder(){try{localStorage.setItem(CLE,JSON.stringify(etat))}catch(e){}
  if(SRV&&pret)fetch('/reponses/'+CLE,{method:'POST',body:JSON.stringify({n:0,etat})}).then(r=>{info.textContent=r.ok?'enregistré dans le projet':'ÉCHEC de l’enregistrement'})
  .catch(()=>{info.textContent='ÉCHEC de l’enregistrement'})}
@@ -138,7 +138,8 @@ reste.onchange=maj;try{etat=JSON.parse(localStorage.getItem(CLE)||'{}')}catch(e)
 if(SRV)fetch('/reponses/'+CLE).then(r=>r.ok?r.json():Promise.reject()).then(s=>{etat={...etat,...s};pret=true;info.textContent='enregistrement dans le projet actif';remplir()})
  .catch(()=>{info.textContent='serveur absent : réponses gardées dans ce navigateur seulement'});
 else info.textContent='réponses gardées dans ce navigateur seulement'})();
-</script>""" % EP.REPONSES
+</script>"""                                            # (nom des réponses, ce qui est jugé)
+SCRIPT = SCRIPT_JUGER % (EP.REPONSES, "équations jugées")
 
 
 def _juger(ps, noms, T, cx) -> str:

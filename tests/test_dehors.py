@@ -65,3 +65,26 @@ def test_un_mot_repete_ne_cache_pas_deux_mots():
 def test_la_page(o):
     h = PD.page_dehors(o)
     assert "Ce qui reste dehors" in h and "hasard" not in h.lower()
+
+
+def test_a_juger(o):
+    """M-129 : chaque segment des classes 2 et 4 est dans une question et une seule ; les clés des réponses sont toutes différentes."""
+    x = o["d"]["souple"]
+    moules, entiers = D.a_juger(x)
+    q = [k for _, ks in moules for k in ks if k in x["liens"] and x["liens"][k].classe == 3]
+    e = [k for _, ks, _ in entiers for k in ks]
+    assert sorted(q) == sorted(k for k in x["dehors"] if x["liens"][k].classe == 3)
+    assert sorted(e) == sorted(k for k in x["dehors"] if x["liens"][k].classe == 1)
+    for b, ks, ou in entiers:
+        assert len(ks) + len(ou) >= 2 and all(tuple(x["L"][j].base[i:i + len(b)]) == b for j, i in ou)
+    cles = [PD.signature(m) for m, _ in moules] + ["e " + PD.signature(b) for b, *_ in entiers]
+    assert len(set(cles)) == len(cles)
+    h = PD.page_juger(o)
+    assert h.count("class='juge'") == len(cles) and "/reponses/" in h and "validation_m129" in h
+
+
+def test_couleurs_de_la_page_a_juger(o):
+    """9:30 / 33:4 : قَوْلهم / قَوْلكُم est de même base (orange), pas le même mot (bleu)."""
+    h = PD.page_juger(o)
+    bloc = next(b for b in h.split("<div class='juge'") if "#v30'>9:30" in b and "#v4'>33:4" in b)
+    assert bloc.count("class='cr'") == 4 and "class='f'" not in bloc
