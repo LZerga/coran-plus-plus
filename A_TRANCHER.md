@@ -1,14 +1,15 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-27 (M-131).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-27 (M-132).
 
-## À trancher (15)
+## À trancher (16)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-130 (1) | **Les équations à juger** (page « Équations à juger ») : 139. Une seule réponse par équation : ces groupes vont-ils ensemble ? 123 n'ont que deux groupes ; elles viennent d'abord. | les paires restent |
-| M-131 (1) | **663 paires de la porte 3, qui ne sont pas « éparses », ont un lien aussi mince** : 4:87 / 13:33 (`مَن … ٱللَّه`) ; 9:72 / 72:23 (`مِن ٱللَّه`). Leur appliquer la même règle qu'aux mots épars, après vos réponses ? | elles restent |
+| M-132 (1) | **Une règle de forme à la place de votre jugement paire par paire ?** Vos 70 réponses suivent souvent une chose simple : le mot partagé est-il peu répandu dans le Coran ? Avec un mot peu répandu (`نُفُورا`, `مَـَٔاب`, `بَغْتَة` : sa racine est dans 110 textes au plus), 13 oui et 1 non ; avec un mot très répandu (`ٱللَّه`, `كَان`, `قَال`), 8 oui et 31 non. Je propose : 32 équations restent (38 paires), 107 vont dans la liste à part (254 paires), où vos « oui » gardent leur marque. | rien ne sort |
+| M-132 (2) | **Corriger `لِلَّذِين` ?** Votre commentaire a trouvé une erreur du calcul : `لِلَّذِين كَفَرُوا` et `ٱلَّذِين كَفَرُوا` (16:84 / 48:22) ne sont pas reconnus comme les deux mêmes mots. 86 mots du Coran ; le registre bougera un peu, je vous montrerai de combien. | pas encore corrigé |
+| M-131 (1) | **663 paires de la porte 3, qui ne sont pas « éparses », ont un lien aussi mince** : 4:87 / 13:33 (`مَن … ٱللَّه`) ; 9:72 / 72:23 (`مِن ٱللَّه`). Leur appliquer la même règle qu'aux mots épars (M-132 (1)) ? | elles restent |
 | M-125 (3) | **Sept paires de la liste à part que vous aviez jugées : 5 oui, 1 non, 1 incertain. Sortent-elles quand même ?** 28:77 / 29:22 (`فِى ٱلْأَرْض`, oui) ; 3:62 / 18:16 (`إِلَّا ٱللَّه`, oui) ; 4:60 / 5:37 (`يُرِيد أَن`, oui) ; 6:148 / 22:52 (`ٱللَّه`, oui) ; 30:21 / 46:12 (`رَحْمَة`, oui) ; 2:4 / 21:25 (`مِن قَبْل`, non) ; 5:38 / 9:111 (`مِن ٱللَّه`, incertain). | rien ne sort encore |
 | M-125 (4) | **Les 423 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |
 | M-129 (1) | **Le dehors à juger** (page « Le dehors : à juger ») : 122 questions. 41 moules (`إِنّ ▢ لَفِى ▢`‏) et 81 segments tout entiers dans un autre texte. Un « oui » fera entrer les textes montrés, quand vous me le direz. | rien n'entre dans le registre |

@@ -5170,3 +5170,28 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - Réponses gardées : les 5 « oui », `[سمو] … فِى ٱلْأَرْض` « incertain », et 5:95 coché « ne va pas » dans `مَن … ٱللَّه` (champ `x`, lu comme une remarque ; les groupes cochés sont dans `g`).
 - **Constat** : le défaut de 4:87 / 13:33 n'est pas seul. 2 942 paires viennent de la porte 3 seule sans être « éparses ». Lues avec la même mesure (dans le même ordre) : 266 ont
   tout séparé, 219 un mot plein et ses constantes collées, 178 un seul élément : **663** (23 %) aussi minces que celles qu'on juge ou met à part. Rien n'est changé. Question M-131 (1).
+
+### M-132 — Les réponses de l'auteur aux équations, et ce qu'elles suivent (2026-12-27)
+- **L'auteur** : il a fini ; « la chose est compliquée et j'ai donné plus des impressions et des intuitions parfois orientées par le sens ».
+- **Reçu** : 70 réponses sur 139 (21 oui, 32 non, 17 « je ne sais pas »), toutes les équations de la page jusqu'à la 69e, puis `[سمو] … فِى ٱلْأَرْض`, plus ancienne. La dernière
+  a été enregistrée à 18 h 33 ; le serveur a tourné jusqu'à 18 h 43. Rien n'est appliqué : aucune paire n'est entrée ni sortie.
+- **Honnêteté** : ce qui suit a été cherché **après** avoir lu les réponses, et la limite de 110 a été lue dans ces réponses. Ce n'est pas un protocole écrit d'avance.
+- **Mesure** : dans combien de textes différents du Coran (sur 9 567) se trouve la racine de chaque mot plein de l'équation, racines entre crochets comprises (sans racine : le mot
+  lui-même, `جَهَنَّم`) ; on garde le mot le **moins répandu**.
+
+| Le mot le moins répandu | équations | paires | oui | non | je ne sais pas | sans réponse |
+|---|---|---|---|---|---|---|
+| dans 110 textes au plus | 32 | 38 | 13 | 1 | 5 | 13 |
+| dans plus de 110 textes | 107 | 254 | 8 | 31 | 12 | 56 |
+
+- Oui et non seuls : la règle dit comme l'auteur 44 fois sur 53. La longueur des textes ne sépare rien ; le nombre d'éléments et la part tenue séparent peu.
+- **Les neuf écarts.** Un non : `لَا … [حلل] … [أتي] … ٱللَّه` (2:229 / 13:31). Huit oui : `كَفَرُوا … لَا` (défaut du calcul, voir plus bas), `لَا … ٱلْأَرْض` (6:59 / 34:22),
+  `مَا … أَن … بِـَٔايَٰتنَا` (7:126 / 17:59), `إِنّا … رَبّ رَبّ` (11:56 / 44:20), `مَا … أَن [أمن] … رَبّ` (7:126 / 18:55),
+  `[قول] إِنَّمَا … [علم] … ٱللَّه … لَا [علم]` (7:187 / 12:86), `مَا … [أله] … إِلَٰه` (5:73 / 23:91), `مَن … [أمن] ٱللَّه … ٱللَّه` (9:99 / 29:10).
+- **Réponses voisines qui diffèrent** : `مَن … جَهَنَّم` oui, `مَن … [أله] … جَهَنَّم` je ne sais pas ; `لَوْلَا … قَلِيلا` oui, `لَا … قَلِيلا` je ne sais pas ;
+  `مَا … أَن [أمن] … رَبّ` oui, `مَا … أَن … رَبّ` non, avec le même verset 18:55.
+- **Défaut trouvé par son commentaire** (« deux mots qui se suivent avec une variante ل », 16:84 / 48:22) : après le لِ, la base de `لِلَّذِين` est écrite `لَذِين`, et non `ٱلَّذِين` ;
+  `ٱلَّذِين كَفَرُوا` n'est donc pas vu. 86 mots (`لِلَّذِين`, `لِلَّذِى`, `لِلَّتِى`) ; l'équation change dans 36 paires éparses, dont une seule parmi celles à juger. L'effet sur la porte et
+  sur le registre n'est pas mesuré. Rien n'est corrigé : le registre bougerait. Question M-132 (2).
+- **Proposition** (M-132 (1)) : une règle de forme à la place du jugement paire par paire. Les 32 équations au mot peu répandu restent ; les 107 autres vont dans la liste à part, lisible, avec les 639
+  déjà prévues. Les huit « oui » y gardent la marque « retenue par l'auteur » ; `كَفَرُوا … لَا` reste une fois le défaut corrigé.
