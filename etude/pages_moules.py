@@ -1,7 +1,7 @@
 """M-125 : les pages des mots épars rangés. Données : `epars_problemes`.
 
 - `epars_problemes.html` : le rangement, ce qui sort des paires (liste à part), l'ordre inverse, les paires éloignées ;
-- `epars_juger.html` : les équations où tout est séparé, que l'auteur juge une à une (oui, non, incertain), enregistrées par `serveur.py` ;
+- `epars_juger.html` : les équations où tout est séparé, ou qui ne tiennent qu'à une racine de plus, que l'auteur juge une à une (oui, non, incertain), enregistrées par `serveur.py` ;
 - `epars_rangees.html` : les paires qu'il a acceptées, par le mot plein et par le moule (M-130) ;
 - `moules.html` : la typologie des moules en trois questions ;
 - `moules_mixtes.html` : les moules sans mot plein (حروف, mots sans racine)."""
@@ -77,7 +77,7 @@ def de(ps, *sortes) -> list:
     return [p for p in ps if p.sorte in sortes]
 
 
-ACCEPTEES = "<a href='epars_rangees.html'>acceptées</a>, sauf si tout est séparé : <a href='epars_juger.html'>à juger</a>"
+ACCEPTEES = "<a href='epars_rangees.html'>acceptées</a>, sauf si le lien est trop mince : <a href='epars_juger.html'>à juger</a>"
 QUOI = {
     EP.BLOC: ("les mots pleins se suivent, avec des <bdi>حروف</bdi> au plus entre eux ; ou un mot plein touche un mot sans racine (<bdi class='ar-i'>ٱلَّذِين كَفَرُوا</bdi>)", "restent : formules ou parties communes"),
     EP.DEUX: ("au moins deux mots pleins différents, dans le même ordre", "restent"),
@@ -95,7 +95,7 @@ def page_problemes(ps, noms, T, cx, s) -> str:
     lig = "".join(f"<tr><td><b>{E(q)}</b><br><span class='small'>{QUOI[q][0]}</span></td><td class='n'>{nb(c.get(q, 0))}</td><td class='n'>{_pc(c.get(q, 0) / n)}</td>"
                   f"<td>{QUOI[q][1]}</td></tr>" for q in EP.SORTES)
     ok = sum(EP.place(p) in ("paires", "acceptée") for p in ps)
-    reste = sum(p.genre == EP.G_SEPARE for p in ps)
+    reste = sum(p.genre in (EP.G_SEPARE, EP.G_RACINE) for p in ps)
     inv = de(ps, EP.INVERSE)
     corps = f"""{STYLE}{CSS}
 <h1>Mots épars : le rangement</h1>
@@ -203,19 +203,19 @@ def precision(cle: tuple, cles, noms: dict) -> str:
 
 
 def page_juger(ps, noms, T, cx, s) -> str:
-    v = [p for p in ps if p.genre == EP.G_SEPARE]
-    eq = par_equation(v)
-    cles = [k for k, *_ in eq]
+    un, deux = ([p for p in ps if p.genre == g] for g in (EP.G_SEPARE, EP.G_RACINE))
+    e1, e2 = par_equation(un), par_equation(deux)
+    cles = [k for k, *_ in e1 + e2]
     out = []
-    for n, (cle, q, m) in enumerate(eq):
+    for n, (cle, q, m) in enumerate(e1 + e2):
         t, pr = EP.nom(cle, noms), precision(cle, cles, noms)
         choix = "".join(f"<label><input type='radio' name='q{n}' value='{x}'> {x}</label>" for x in ("oui", "non", "incertain"))
         out.append(f"<div class='juge' data-k='{E(EP.signature(cle))}' data-t='{E(t)}'><div>{_ar(t, 22)} <span class='small'>— {_s(m, 'texte')}{' ; ' + pr if pr else ''}</span></div>"
                    f"{groupe(q, T, cx, s.get('forts', set()))}<div class='rep'>{choix}<input class='com' placeholder='commentaire (facultatif)'></div></div>")
     corps = f"""{STYLE}{CSS}{CSS_GROUPE}
 <h1>Mots épars : les équations à juger</h1>
-<p>Ici, <b>tout est séparé</b> : le mot plein et les constantes ne se touchent pas. C'est la seule sorte qui reste à juger ; les deux autres sont acceptées
-et <a href='epars_rangees.html'>rangées par mot plein et par moule</a> (votre décision, M-130).</p>
+<p>Deux sortes restent à juger : celles où <b>tout est séparé</b> (le mot plein et les constantes ne se touchent pas), et celles qui n'ont que
+<b>le mot plein, le mot qui le touche et une racine</b>. Les autres sont acceptées et <a href='epars_rangees.html'>rangées par mot plein et par moule</a> (votre décision, M-130).</p>
 <p>Pour chaque équation, une question : <b>ces textes vont-ils ensemble ?</b> Quand il y a un <b>noyau</b>, ses textes sont déjà de vraies paires, et votre
 réponse n'y touche pas : dites seulement si les textes éloignés vont avec lui.</p>
 <ul><li><b>oui</b> : ces paires restent ; <b>non</b> : elles sortiront ; <b>incertain</b> : elles restent en attendant.</li>
@@ -223,8 +223,12 @@ réponse n'y touche pas : dites seulement si les textes éloignés vont avec lui
 <p>Les réponses s'enregistrent seules ; vous pouvez vous arrêter quand vous voulez.</p>
 {LEGENDE_GROUPE}
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les équations jugées</label> · <span id='srv' class='small'></span></div>
-<h2>{nb(len(eq))} équations, {nb(len(v))} paires</h2>
-{''.join(out)}
+<h2>1. Tout est séparé : {nb(len(e1))} équations, {nb(len(un))} paires</h2>
+{''.join(out[:len(e1)])}
+<h2>2. Le mot plein, le mot qui le touche et une racine : {nb(len(e2))} équations, {nb(len(deux))} paires</h2>
+<p>Entre crochets, la racine : les deux textes n'ont pas le même mot à cette place. {AR("[فكه] … مِمَّا يَشْتَهُون")} semble bonne ; {AR("[كون] … فِى ٱلْأَرْض")},
+beaucoup moins.</p>
+{''.join(out[len(e1):])}
 {SCRIPT}"""
     return page("Mots épars : les équations à juger", corps)
 

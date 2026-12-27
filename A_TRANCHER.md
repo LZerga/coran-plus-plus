@@ -1,14 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-25 (M-130).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-27 (M-130).
 
-## À trancher (15)
+## À trancher (14)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-130 (1) | **Les équations à juger** (page « Équations à juger ») : 108, où tout est séparé. Le noyau est déjà fait de vraies paires ; dites si les textes éloignés vont avec lui. | les paires restent |
-| M-130 (2) | **31 équations acceptées (43 paires) n'ont que le mot plein, son حرف et une racine** : `[كون] … فِى ٱلْأَرْض`. 52:22 / 77:42 est bonne, 10:78 / 35:44 non. Les remettre dans la page à juger ? | acceptées |
+| M-130 (1) | **Les équations à juger** (page « Équations à juger ») : 139 ; 108 où tout est séparé, 31 qui n'ont que le mot plein, son حرف et une racine. Le noyau est déjà fait de vraies paires ; dites si les textes éloignés vont avec lui. | les paires restent |
 | M-125 (3) | **Sept paires de la liste à part que vous aviez jugées : 5 oui, 1 non, 1 incertain. Sortent-elles quand même ?** 28:77 / 29:22 (`فِى ٱلْأَرْض`, oui) ; 3:62 / 18:16 (`إِلَّا ٱللَّه`, oui) ; 4:60 / 5:37 (`يُرِيد أَن`, oui) ; 6:148 / 22:52 (`ٱللَّه`, oui) ; 30:21 / 46:12 (`رَحْمَة`, oui) ; 2:4 / 21:25 (`مِن قَبْل`, non) ; 5:38 / 9:111 (`مِن ٱللَّه`, incertain). | rien ne sort encore |
 | M-125 (4) | **Les 423 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |
 | M-129 (1) | **Le dehors à juger** (page « Le dehors : à juger ») : 122 questions. 41 moules (`إِنّ ▢ لَفِى ▢`‏) et 81 segments tout entiers dans un autre texte. Un « oui » fera entrer les textes montrés, quand vous me le direz. | rien n'entre dans le registre |
@@ -35,7 +34,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-25 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
-- **M-130 (2026-12-25) : 975 paires de mots épars acceptées**, rangées par mot plein et par moule (page « Paires acceptées ») ; il reste 108 équations à juger.
+- **M-130 (2026-12-25) : 932 paires de mots épars acceptées**, rangées par mot plein et par moule (page « Paires acceptées ») ; il reste 139 équations à juger.
 - **M-128 (2026-12-25) : ce qui reste hors des portes**, compté et rangé : 2 883 segments, 1 340 versets entièrement dehors.
 - **M-127 (2026-12-25) : le petit vide au bord du mot** (`قَبْلـ▢`‏, `▢ٱللَّه`‏), dans la page « Les moules » : 991 paires. **Une seule typologie** : le moule y entrera à l'analyse.
 - **M-126 (2026-12-23) : le même mot écrit autrement est la même base, partout** (registre, racines, typologie, mots épars). `لِلَّه` / `ٱللَّه` n'était en fait pas corrigé en M-125 ; il l'est maintenant.

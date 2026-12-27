@@ -5155,4 +5155,6 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - Page « Équations à juger » refaite : 108 équations, chacune en noyaux et textes éloignés. Les 5 réponses déjà données (tous « oui », genres acceptés) sont gardées.
 - **À noter** : 155 des 975 paires acceptées ont, en plus du mot plein, un mot parent par la racine seule. Dans 43 d'entre elles (31 équations), le reste n'est que le mot plein
   et le حرف qui le touche (`[كون] … فِى ٱلْأَرْض`), comme dans la liste à part. Bonnes et mauvaises y sont mêlées (52:22 / 77:42 ; 10:78 / 35:44). Question M-130 (2).
+- **M-130 (2), réponse de l'auteur (2026-12-27) : oui, elles reviennent dans la page à juger.** Acceptées : 356 équations, 932 paires ; à juger : 139 équations, 292 paires.
+  La règle : sans la racine, il ne reste que le mot plein et une seule constante qui le touche. C'est la mesure qui range les paires « collées » dans la liste à part.
 - Rien ne change dans le registre.

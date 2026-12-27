@@ -8,7 +8,8 @@
 - **Les sortes** : voir `sorte_de`. Un mot répété dans l'équation compte une fois.
 - **Le moule** (M-125) : trois questions, `typer` : de quoi il est fait, comment il se tient, où est le vide.
 - **Le genre** (M-130) des équations à un seul mot plein : le mot plein est collé à des constantes ; ou un moule de constantes tient seul, et le
-  mot plein remplit son vide ; ou tout est séparé. L'auteur accepte les deux premiers ; il juge le troisième.
+  mot plein remplit son vide ; ou tout est séparé. L'auteur accepte les deux premiers ; il juge le troisième, et les équations du premier où
+  il ne reste, sans la racine, que le mot plein et une constante.
 - **Le noyau** (M-130) : dans une équation, les textes déjà liés deux à deux par une paire plus forte.
 - **Le petit vide** (M-127) : un mot du moule reste fixe par sa base ; ce qui change à son bord (une lettre collée avant, un pronom ou
   une terminaison après) est un petit vide, écrit du côté où il est : ▢ٱللَّه, قَبْلـ▢. Il répond aussi à « où est le vide ».
@@ -42,6 +43,7 @@ P_BASE, P_RACINE, P_CONST, P_CONST_BASE, P_JARR, P_CONTACT = 100000, 500, 300, 2
 REPONSES = "validation_m125"
 SIGNALES = "validation_m130"                            # les textes « ne va pas » de la page des paires acceptées (un fichier par page)
 G_COLLE, G_MOULE, G_SEPARE = "le mot plein est collé à des constantes", "un moule de constantes, le mot plein à part", "tout est séparé"
+G_RACINE = "le mot plein et le mot qui le touche, plus une racine"   # [كون] … فِى ٱلْأَرْض : repris au premier genre, à juger (M-130 (2))
 
 
 @dataclass
@@ -355,6 +357,8 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
             p.petits = tuple(petit_vide(A[i], B[j], cx) if w != P_RACINE else ("", 0) for i, j, w in eq)
             p.eloignee = p.sorte == DEUX and densite(A, eq) < par["densite_min"]
             p.genre = genre_de(A, B, eq) if p.sorte in (MOULE, RACINE) else ""
+            if p.genre == G_COLLE and len(moule_seul(p.cle)) <= 2:
+                p.genre = G_RACINE
             if p.sorte == INVERSE:
                 com = communs(A, B, cx)
                 p.croises = tuple(sorted(com))

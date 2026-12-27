@@ -161,3 +161,14 @@ def test_mot_et_moule():
     cle = (("مَا", "harf"), ("…", ""), ("قول", "racine"), ("…", ""), ("مِن", "harf"), ("أَرْض", "mot", "أرض"), ("…", ""), ("كون", "racine"))
     assert EP.mot_du_moule(cle) == ("أَرْض", "mot", "أرض")
     assert EP.moule_seul(cle) == (("مَا", "harf"), ("…", ""), ("مِن", "harf"), ("▢", ""))
+
+
+def test_une_racine_ne_suffit_pas():
+    """M-130 (2) : [كون] … فِى ٱلْأَرْض se juge ; avec une constante de plus, l'équation est acceptée."""
+    gr, T, ps, _ = _ranges()
+    c = (("كون", "racine"), ("…", ""), ("فِي", "harf"), ("أَرْض", "mot", "أرض"))
+    assert len(EP.moule_seul(c)) == 2 and len(EP.moule_seul((("لَو", "harf"), ("…", "")) + c)) > 2
+    ps[0].sorte, ps[0].genre = EP.RACINE, EP.G_RACINE
+    assert EP.place(ps[0]) == "à juger"
+    ps[0].genre = EP.G_COLLE
+    assert EP.place(ps[0]) == "acceptée"
