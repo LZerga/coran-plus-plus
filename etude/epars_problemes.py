@@ -63,8 +63,14 @@ class Contexte:
 VIDE = Contexte({}, {})
 
 
+T_ALLADHI = re.compile("ٱل[\u064b-\u0651]*[ذت]")           # ٱلَّذِى, ٱلَّذِين, ٱلَّتِى, ٱلَّذَان
+
+
 def lettres_de_sens(m: ME.Mot, cx: Contexte) -> tuple:
-    """بِ, لِ, كَ collées avant une constante ; فَ, أَ, وَ et la لَ d'insistance n'en changent pas le sens."""
+    """بِ, لِ, كَ collées avant une constante ; فَ, أَ, وَ et la لَ d'insistance n'en changent pas le sens.
+    M-134 : ٱلَّذِين reste le même mot après ces lettres (لِلَّذِين كَفَرُوا / ٱلَّذِين كَفَرُوا), comme un mot plein : la lettre est son petit vide."""
+    if T_ALLADHI.match(m.base):
+        return ()
     out = [x for x in cx.avant.get(m.ref, ()) if x[:1] in "بك" or x == "لِ"]
     if cx.pos.get(m.ref) == "PRON" and re.match("(أَ|فَ|أَوَ)?لَ(ه|كُ|كَ|نَا|هُم)", m.forme) and not re.search("لَه(ُو|ِى|ُم)", m.forme):
         out.append("لِ")                                                # لَه, لَهم, لَكُم : la لِ devant un pronom s'écrit لَ

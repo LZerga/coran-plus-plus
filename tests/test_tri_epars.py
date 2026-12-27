@@ -58,3 +58,23 @@ def test_chaque_paire_une_seule_fois():
         pytest.skip("tri pas encore calculé")
     assert len({x["id"] for x in L}) == len(L) and {x["tri"] for x in L} <= set(TR.SORTS)
     assert all((x["sorte"] == EP.COLLE) == (x["tri"] == TR.FORMULE) for x in L)
+
+
+def test_la_paire_signalee_par_l_auteur():
+    """16:84 / 48:22 : لِلَّذِين كَفَرُوا et ٱلَّذِين كَفَرُوا sont les deux mêmes mots, de la base jusqu'à l'équation."""
+    from etude import inventaire as IN
+    from etude import mots_epars as ME
+    from etude import pairs as P
+    from etude.chemins import SORTIES
+    if not (SORTIES / "tables" / "inventaire_mots.csv").exists():
+        pytest.skip("pas d'inventaire")
+    inv = IN.lire()
+    cx = EP.Contexte.lire()
+
+    def mot(v, sq):
+        r = next(r for r in inv[inv["ref"].str.startswith(v + ":")].itertuples() if T.skeleton(r.forme) == T.skeleton(sq))
+        return ME.Mot(r.ref, r.forme, P.base_commune(r.forme, r.base, r.racine or None), r.racine, r.sorte)
+    a, b = mot("16:84", "للذين"), mot("48:22", "ٱلذين")
+    assert a.base == b.base and EP.poids(a, b, cx) == EP.P_CONST_BASE
+    c, d = mot("2:25", "لهم"), mot("2:25", "به")                         # لَه n'est toujours pas بِه
+    assert EP.poids(c, d, cx) == 0
