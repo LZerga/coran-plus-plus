@@ -10,7 +10,7 @@
 - **Le genre** (M-130) des équations à un seul mot plein : le mot plein est collé à des constantes ; ou un moule de constantes tient seul, et le
   mot plein remplit son vide ; ou tout est séparé. L'auteur accepte les deux premiers ; il juge le troisième, et les équations du premier où
   il ne reste, sans la racine, que le mot plein et une constante.
-- **Le noyau** (M-130) : dans une équation, les textes déjà liés deux à deux par une paire plus forte.
+- **Le noyau**, ou groupe (M-130, M-131) : dans une équation, les textes liés deux à deux par une paire plus forte qui dit plus que l'équation.
 - **Le petit vide** (M-127) : un mot du moule reste fixe par sa base ; ce qui change à son bord (une lettre collée avant, un pronom ou
   une terminaison après) est un petit vide, écrit du côté où il est : ▢ٱللَّه, قَبْلـ▢. Il répond aussi à « où est le vide ».
 
@@ -219,6 +219,19 @@ def place(p: Paire) -> str:
 def liens_forts(ps: list[Paire], paires) -> set:
     """Les paires du registre qui ne tiennent pas à une seule équation à un mot plein, à un moule ou à un ordre inverse."""
     return {frozenset(q) for q in paires} - {frozenset((p.a, p.b)) for p in ps if p.sorte not in (BLOC, DEUX)}
+
+
+def liens_proches(textes: list[str], cle: tuple, T: dict, forts: set, cx: Contexte) -> set:
+    """M-131 : les liens forts entre ces textes qui disent **plus que l'équation** `cle` : la leur est plus longue, ou tient deux mots pleins.
+    وَمَن أَصْدَق مِن ٱللَّه / وَمَن يُضْلِل ٱللَّه فَمَا لَه مِن : rien de plus que مَن … ٱللَّه."""
+    n, out = sum(c[0] != "…" for c in cle), set()
+    for k, a in enumerate(textes):
+        for b in textes[k + 1:]:
+            if frozenset((a, b)) in forts:
+                eq = equation(T[a][0], T[b][0], cx)
+                if len(eq) > n or len(pleins(T[a][0], eq)) > 1:
+                    out.add(frozenset((a, b)))
+    return out
 
 
 def noyaux(textes: list[str], forts: set) -> list[list[str]]:

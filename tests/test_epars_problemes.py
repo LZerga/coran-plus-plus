@@ -172,3 +172,13 @@ def test_une_racine_ne_suffit_pas():
     assert EP.place(ps[0]) == "à juger"
     ps[0].genre = EP.G_COLLE
     assert EP.place(ps[0]) == "acceptée"
+
+
+def test_un_lien_qui_ne_dit_rien_de_plus():
+    """M-131 : 4:87, 4:122 / 13:33, 22:18 : liés dans le registre, mais il n'y a entre eux que مَن … ٱللَّه."""
+    T = {k: [_t(n, x)] for n, (k, x) in enumerate((("a", "man s:b h:min r:a u:c"), ("b", "man s:b h:min r:a u:d"),
+                                                   ("c", "man v:e r:a h:fama lahu h:min w:f"), ("d", "man x:g r:a h:fama lahu h:min y:h")), 1)}
+    forts = {frozenset(x) for x in ("ab", "ac", "ad", "bc", "bd", "cd")}
+    cle = (("man", "autre"), ("…", ""), ("a", "mot", "r"))
+    assert EP.noyaux(list("abcd"), forts) == [["a", "b", "c", "d"]]
+    assert EP.noyaux(list("abcd"), EP.liens_proches(list("abcd"), cle, T, forts, CX)) == [["a", "b"], ["c", "d"]]

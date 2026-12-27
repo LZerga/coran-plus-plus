@@ -129,14 +129,15 @@ tient moins du quart du passage. Voir aussi <a href='moules.html'>la typologie d
 SCRIPT_JUGER = """<script>
 (function(){const CLE='%s',SRV=location.protocol.startsWith('http'),L=[...document.querySelectorAll('.juge')],info=document.getElementById('srv'),
 cnt=document.getElementById('cnt'),reste=document.getElementById('reste');let etat={},pret=false;
-function maj(){let n=0;for(const x of L){const r=etat[x.dataset.k]||{};const f=x.dataset.s?!!((r.x||[]).length||r.c):!!r.v;n+=f;x.classList.toggle('fait',f);
+function maj(){let n=0;for(const x of L){const r=etat[x.dataset.k]||{};const f=x.dataset.s?!!((r.x||[]).length||r.c):!!r.v;n+=f;x.classList.toggle('fait',f);const z=x.querySelector('.partie');if(z)z.style.display=r.v==='partie'?'':'none';
  x.style.display=reste.checked&&f&&!x.contains(document.activeElement)?'none':''}cnt.textContent=n+' / '+L.length+' %s'}
 function garder(){try{localStorage.setItem(CLE,JSON.stringify(etat))}catch(e){}
  if(SRV&&pret)fetch('/reponses/'+CLE,{method:'POST',body:JSON.stringify({n:0,etat})}).then(r=>{info.textContent=r.ok?'enregistré dans le projet':'ÉCHEC de l’enregistrement'})
  .catch(()=>{info.textContent='ÉCHEC de l’enregistrement'})}
 function remplir(){for(const x of L){const k=x.dataset.k,r=etat[k]||{};
  for(const b of x.querySelectorAll('input[type=radio]')){b.checked=r.v===b.value;b.onchange=()=>{etat[k]={...(etat[k]||{}),v:b.value,e:x.dataset.t};garder();maj()}}
- const N=[...x.querySelectorAll('.nva')];for(const b of N){b.checked=(r.x||[]).includes(b.value);b.onchange=()=>{etat[k]={...(etat[k]||{}),x:N.filter(z=>z.checked).map(z=>z.value),e:x.dataset.t};garder();maj()}}
+ for(const [cl,ch] of [['.nva','x'],['.grp','g']]){const N=[...x.querySelectorAll(cl)];for(const b of N){b.checked=(r[ch]||[]).includes(b.value);
+  b.onchange=()=>{etat[k]={...(etat[k]||{}),[ch]:N.filter(z=>z.checked).map(z=>z.value),e:x.dataset.t};garder();maj()}}}
  const c=x.querySelector('.com');c.value=r.c||'';c.onchange=()=>{etat[k]={...(etat[k]||{}),c:c.value,e:x.dataset.t};garder()}}maj()}
 reste.onchange=maj;try{etat=JSON.parse(localStorage.getItem(CLE)||'{}')}catch(e){}remplir();
 if(SRV)fetch('/reponses/'+CLE).then(r=>r.ok?r.json():Promise.reject()).then(s=>{etat={...etat,...s};pret=true;info.textContent='enregistrement dans le projet actif';remplir()})
@@ -159,7 +160,7 @@ def _places(v: list, T: dict) -> tuple[dict, dict]:
     return pl, fo
 
 
-def _ligne(t: str, pl: dict, fo: dict, T: dict, noyau: set) -> str:
+def _ligne(t: str, pl: dict, fo: dict, T: dict, noyau: set, signaler: bool) -> str:
     """Un texte de l'équation ; `noyau` : les mots pleins que d'autres textes du même noyau ont aussi."""
     W, places, out = T[t][0], {i: (z, w) for z, (i, w) in enumerate(pl[t])}, []
     for i, m in enumerate(W):
@@ -168,30 +169,38 @@ def _ligne(t: str, pl: dict, fo: dict, T: dict, noyau: set) -> str:
         out.append(f"<span class='{cl}'>{E(m.forme)}</span>" if cl else E(m.forme))
     refs = " · ".join(_ref(o) for o in T[t][:4]) + (" …" if len(T[t]) > 4 else "")
     r = ":".join(W[0].ref.split(":")[:2])
-    return (f"<div class='lg'><div class='ar'>{' '.join(out)}</div><div class='small'>{refs} · <label><input type='checkbox' class='nva' value='{r}'> ne va pas</label></div></div>")
+    return (f"<div class='lg'><div class='ar'>{' '.join(out)}</div><div class='small'>{refs}"
+            + (f" · <label><input type='checkbox' class='nva' value='{r}'> ne va pas</label>" if signaler else "") + "</div></div>")
 
 
-def groupe(v: list, T: dict, cx, forts: set) -> str:
-    """M-130 : une équation comme un groupe de textes : ses noyaux d'abord, puis les textes éloignés."""
+def _cle_ref(t: str, T: dict) -> str:
+    return ":".join(T[t][0][0].ref.split(":")[:2])
+
+
+def groupes(cle: tuple, v: list, T: dict, cx, forts: set) -> list[list[str]]:
+    """Les textes de l'équation, rangés en groupes : ceux qui se ressemblent plus que ce qu'elle dit ; puis les textes seuls."""
+    textes = sorted({t for p in v for t in (p.a, p.b)}, key=lambda t: [int(x) for x in re.findall(r"\d+", T[t][0][0].ref)])
+    return EP.noyaux(textes, EP.liens_proches(textes, cle, T, forts, cx))
+
+
+def montrer_groupes(N: list, v: list, T: dict, cx, signaler: bool = False) -> str:
+    """Un cadre par groupe. `signaler` : une case « ne va pas » par texte (paires acceptées seulement)."""
     pl, fo = _places(v, T)
-    textes = sorted(pl, key=lambda t: [int(x) for x in re.findall(r"\d+", T[t][0][0].ref)])
-    N = EP.noyaux(textes, forts)
     out = []
-    for g in (g for g in N if len(g) > 1):
+    for n, g in enumerate(N, 1):
         c = collections.Counter(x for t in g for x in {EP.identite(m) for m in T[t][0] if EP.mot_plein(m, cx)})
-        com = {x for x, n in c.items() if n > 1}
-        out.append(f"<div class='noyau'><div class='small'>noyau : {nb(len(g))} textes déjà liés entre eux par une paire plus forte</div>"
-                   f"{''.join(_ligne(t, pl, fo, T, com) for t in g)}</div>")
-    seuls = [g[0] for g in N if len(g) == 1]
-    if seuls and out:
-        out.append(f"<div class='small'>{'texte éloigné' if len(seuls) == 1 else f'{nb(len(seuls))} textes éloignés'} :</div>")
-    return "".join(out) + "".join(_ligne(t, pl, fo, T, set()) for t in seuls)
+        com = {x for x, k in c.items() if k > 1}
+        out.append(f"<div class='noyau{'' if len(g) > 1 else ' seul'}'><div class='small'><b>Groupe {n}</b> — "
+                   f"{f'{nb(len(g))} textes qui se ressemblent déjà' if len(g) > 1 else 'un texte seul'}</div>"
+                   f"{''.join(_ligne(t, pl, fo, T, com, signaler) for t in g)}</div>")
+    return "".join(out)
 
 
-CSS_GROUPE = """<style>.lg{padding:2px 0}.lg .ar{font-size:20px;line-height:1.8}.noyau{border-right:4px solid var(--s1);padding:2px 12px 2px 0;margin:6px 0}
+CSS_GROUPE = """<style>.lg{padding:2px 0}.lg .ar{font-size:20px;line-height:1.8}.noyau{border-right:4px solid var(--s1);padding:2px 12px 2px 0;margin:10px 0}.noyau.seul{border-right-color:var(--line)}
+.reponse{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:10px 12px;margin:10px 0 4px}.reponse .partie{margin:8px 0 0}
 .nx{border-bottom:2px dotted var(--s1)}.juge{padding:12px 0}</style>"""
 LEGENDE_GROUPE = ("<p class='small'>Dans l'équation : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> "
-                  "· <span class='k'>constante</span>. En plus, dans un noyau : <span class='nx'>mot plein commun hors de l'équation</span>.</p>")
+                  "· <span class='k'>constante</span>. En plus, dans un groupe : <span class='nx'>autre mot plein commun</span>.</p>")
 
 
 def precision(cle: tuple, cles, noms: dict) -> str:
@@ -204,23 +213,34 @@ def precision(cle: tuple, cles, noms: dict) -> str:
 
 def page_juger(ps, noms, T, cx, s) -> str:
     un, deux = ([p for p in ps if p.genre == g] for g in (EP.G_SEPARE, EP.G_RACINE))
-    e1, e2 = par_equation(un), par_equation(deux)
+    gs = {k: groupes(k, q, T, cx, s.get("forts", set())) for k, q, _ in par_equation(un + deux)}
+    e1, e2 = (sorted(par_equation(x), key=lambda z: len(gs[z[0]])) for x in (un, deux))      # deux groupes d'abord : une question simple
     cles = [k for k, *_ in e1 + e2]
     out = []
     for n, (cle, q, m) in enumerate(e1 + e2):
         t, pr = EP.nom(cle, noms), precision(cle, cles, noms)
-        choix = "".join(f"<label><input type='radio' name='q{n}' value='{x}'> {x}</label>" for x in ("oui", "non", "incertain"))
+        N = gs[cle]
+        rep = [("oui", "oui, tous ensemble" if len(N) > 2 else "oui, ensemble"), ("non", "non, chacun à part"), ("incertain", "je ne sais pas")]
+        partie = ""
+        if len(N) > 2:
+            rep.insert(1, ("partie", "une partie seulement"))
+            cases = " ".join(f"<label><input type='checkbox' class='grp' value='{' '.join(_cle_ref(t, T) for t in g)}'> groupe {k}</label>" for k, g in enumerate(N, 1))
+            partie = f"<div class='partie rep'>Ceux qui vont ensemble : {cases}</div>"
+        choix = "".join(f"<label><input type='radio' name='q{n}' value='{x}'> {y}</label>" for x, y in rep)
         out.append(f"<div class='juge' data-k='{E(EP.signature(cle))}' data-t='{E(t)}'><div>{_ar(t, 22)} <span class='small'>— {_s(m, 'texte')}{' ; ' + pr if pr else ''}</span></div>"
-                   f"{groupe(q, T, cx, s.get('forts', set()))}<div class='rep'>{choix}<input class='com' placeholder='commentaire (facultatif)'></div></div>")
+                   f"{montrer_groupes(N, q, T, cx)}<div class='reponse'><b>Les {nb(len(N))} groupes vont-ils ensemble ?</b><div class='rep'>{choix}</div>{partie}"
+                   f"<div class='rep'><input class='com' placeholder='commentaire (facultatif)'></div></div></div>")
     corps = f"""{STYLE}{CSS}{CSS_GROUPE}
 <h1>Mots épars : les équations à juger</h1>
 <p>Deux sortes restent à juger : celles où <b>tout est séparé</b> (le mot plein et les constantes ne se touchent pas), et celles qui n'ont que
 <b>le mot plein, le mot qui le touche et une racine</b>. Les autres sont acceptées et <a href='epars_rangees.html'>rangées par mot plein et par moule</a> (votre décision, M-130).</p>
-<p>Pour chaque équation, une question : <b>ces textes vont-ils ensemble ?</b> Quand il y a un <b>noyau</b>, ses textes sont déjà de vraies paires, et votre
-réponse n'y touche pas : dites seulement si les textes éloignés vont avec lui.</p>
-<ul><li><b>oui</b> : ces paires restent ; <b>non</b> : elles sortiront ; <b>incertain</b> : elles restent en attendant.</li>
-<li><b>ne va pas</b> : pour écarter un seul texte et garder les autres.</li></ul>
-<p>Les réponses s'enregistrent seules ; vous pouvez vous arrêter quand vous voulez.</p>
+<h2>Comment répondre</h2>
+<ol><li>Chaque équation est partagée en <b>groupes</b>. Dans un groupe, les textes se ressemblent déjà entre eux : <b>vous n'avez rien à dire dessus</b>.</li>
+<li>Il y a <b>une seule réponse par équation</b>, dans le cadre gris en dessous : ces groupes vont-ils ensemble ?</li></ol>
+<ul><li><b>oui</b> : les groupes sont liés par cette équation, leurs paires restent ;</li>
+<li><b>non</b> : ils n'ont rien à voir, les paires <b>entre</b> les groupes sortiront ; chaque groupe garde les siennes ;</li>
+<li><b>une partie seulement</b> (quand il y a plus de deux groupes) : cochez alors les groupes qui vont ensemble.</li></ul>
+<p>Les équations à deux groupes viennent d'abord, ce sont les plus simples. Les réponses s'enregistrent seules ; vous pouvez vous arrêter quand vous voulez.</p>
 {LEGENDE_GROUPE}
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les équations jugées</label> · <span id='srv' class='small'></span></div>
 <h2>1. Tout est séparé : {nb(len(e1))} équations, {nb(len(un))} paires</h2>
@@ -253,7 +273,7 @@ def page_rangees(ps, noms, T, cx, s) -> str:
         for cle, q, m in (x for _, y in sorted(par_m.items(), key=ordre) for x in y):
             t, pr = EP.nom(cle, noms), precision(cle, cles, noms)
             lig.append(f"<details class='eq' id='{anc[cle]}'><summary>{_ar(t, 19)} <span class='small'>— {_s(m, 'texte')}{' ; ' + pr if pr else ''}</span></summary>"
-                       f"<div class='juge' data-s='1' data-k='{E(EP.signature(cle))}' data-t='{E(t)}'>{groupe(q, T, cx, s.get('forts', set()))}"
+                       f"<div class='juge' data-s='1' data-k='{E(EP.signature(cle))}' data-t='{E(t)}'>{montrer_groupes(groupes(cle, q, T, cx, s.get('forts', set())), q, T, cx, True)}"
                        f"<div class='rep'><input class='com' placeholder='commentaire (facultatif)'></div></div></details>")
         nm = EP.nom((mot,), noms)
         un.append(f"<details class='fiche' id='m{n}' data-t='{E(nm)}'><summary>{_ar(nm, 21)} <span class='small'>— {_s(textes(z), 'texte')}, "

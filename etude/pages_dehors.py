@@ -142,7 +142,7 @@ def _question(sig: str, titre: str, combien: str, lignes: list[str], nom: str) -
     plus = f"<details><summary class='small'>les {len(lignes) - N_VUES} autres textes</summary>{''.join(lignes[N_VUES:])}</details>" if len(lignes) > N_VUES else ""
     choix = "".join(f"<label><input type='radio' name='{nom}' value='{v}'> {v}</label>" for v in ("oui", "non", "incertain"))
     return (f"<div class='juge' data-k='{E(sig)}' data-t='{E(titre)}'><div>{_ar(titre, 22)} <span class='small'>— {combien}</span></div>"
-            f"{''.join(lignes[:N_VUES])}{plus}<div class='rep'>{choix}<input class='com' placeholder='commentaire (facultatif)'></div></div>")
+            f"{''.join(lignes[:N_VUES])}{plus}<div class='rep'><b>Votre réponse, pour tous ces textes :</b> {choix}<input class='com' placeholder='commentaire (facultatif)'></div></div>")
 
 
 def _ligne(t: D.Texte, places, vis: dict, dehors: bool) -> str:

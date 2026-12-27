@@ -5158,3 +5158,15 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **M-130 (2), réponse de l'auteur (2026-12-27) : oui, elles reviennent dans la page à juger.** Acceptées : 356 équations, 932 paires ; à juger : 139 équations, 292 paires.
   La règle : sans la racine, il ne reste que le mot plein et une seule constante qui le touche. C'est la mesure qui range les paires « collées » dans la liste à part.
 - Rien ne change dans le registre.
+
+### M-131 — La page à juger : des groupes justes, une seule réponse (2026-12-27)
+- **Remarques de l'auteur** : il ne sait pas à quoi répondent les deux sortes de cases ; et dans `مَن … ٱللَّه`, les 4 premiers textes du noyau et les 4 derniers se ressemblent
+  entre eux, mais pas les uns aux autres. **Il a raison** : 4:87 / 13:33 est une paire du registre (porte 3 : مَن, مِن, ٱللَّه et و en commun), mais مِن change de côté ;
+  dans le même ordre, il ne reste que `مَن … ٱللَّه`, l'équation elle-même.
+- **Correction** : deux textes sont du même groupe si leur paire est plus forte **et** dit plus que l'équation (une équation plus longue, ou deux mots pleins). Les groupes changent dans 31
+  équations sur 495. `مَن … ٱللَّه` : 8 groupes, dont 2:138, 4:87, 4:122, 9:111 et 13:33, 22:18, 39:37, 42:46.
+- **Une seule réponse par équation** : « les groupes vont-ils ensemble ? » oui, non, je ne sais pas ; et « une partie seulement » quand il y en a plus de deux. Plus de case par texte.
+  123 équations sur 139 n'ont que deux groupes ; elles viennent d'abord. « non » fera sortir les paires **entre** les groupes, celles de la porte 3 comprises.
+- Réponses gardées : les 5 « oui », `[سمو] … فِى ٱلْأَرْض` « incertain », et 5:95 coché « ne va pas » dans `مَن … ٱللَّه` (champ `x`, lu comme une remarque ; les groupes cochés sont dans `g`).
+- **Constat** : le défaut de 4:87 / 13:33 n'est pas seul. 2 942 paires viennent de la porte 3 seule sans être « éparses ». Lues avec la même mesure (dans le même ordre) : 266 ont
+  tout séparé, 219 un mot plein et ses constantes collées, 178 un seul élément : **663** (23 %) aussi minces que celles qu'on juge ou met à part. Rien n'est changé. Question M-131 (1).

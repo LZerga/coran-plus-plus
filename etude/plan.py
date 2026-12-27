@@ -51,7 +51,7 @@ ETAGES = [
      "phrase": "Les paires qui n'ont que des mots communs, sans suite de trois mots : décrites et rangées avant toute analyse ; lesquelles sont de vrais متشابهات (M-123 à M-125).",
      "pages": [
          ("epars_problemes.html", "Le rangement", "les 6 292 paires rangées par ce qu'elles ont en commun dans le même ordre ; la liste à part ; l'ordre inverse (M-124, M-125)", False),
-         ("epars_juger.html", "Équations à juger", "vos réponses, là où le lien est mince : ces textes vont-ils ensemble ? (M-125, M-130)", False),
+         ("epars_juger.html", "Équations à juger", "vos réponses, là où le lien est mince : ces groupes vont-ils ensemble ? (M-125, M-131)", False),
          ("epars_rangees.html", "Paires acceptées", "les paires à un mot plein que vous avez acceptées : par le mot plein, et par le moule (M-130)", False),
          ("moules.html", "Les moules", "leur typologie : de quoi le moule est fait, comment il se tient, où est le vide (M-125)", False),
          ("moules_mixtes.html", "Moules mixtes", "les moules sans mot plein : حروف et mots sans racine (M-125)", False),

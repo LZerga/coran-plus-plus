@@ -1,13 +1,14 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-27 (M-130).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-27 (M-131).
 
-## À trancher (14)
+## À trancher (15)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-130 (1) | **Les équations à juger** (page « Équations à juger ») : 139 ; 108 où tout est séparé, 31 qui n'ont que le mot plein, son حرف et une racine. Le noyau est déjà fait de vraies paires ; dites si les textes éloignés vont avec lui. | les paires restent |
+| M-130 (1) | **Les équations à juger** (page « Équations à juger ») : 139. Une seule réponse par équation : ces groupes vont-ils ensemble ? 123 n'ont que deux groupes ; elles viennent d'abord. | les paires restent |
+| M-131 (1) | **663 paires de la porte 3, qui ne sont pas « éparses », ont un lien aussi mince** : 4:87 / 13:33 (`مَن … ٱللَّه`) ; 9:72 / 72:23 (`مِن ٱللَّه`). Leur appliquer la même règle qu'aux mots épars, après vos réponses ? | elles restent |
 | M-125 (3) | **Sept paires de la liste à part que vous aviez jugées : 5 oui, 1 non, 1 incertain. Sortent-elles quand même ?** 28:77 / 29:22 (`فِى ٱلْأَرْض`, oui) ; 3:62 / 18:16 (`إِلَّا ٱللَّه`, oui) ; 4:60 / 5:37 (`يُرِيد أَن`, oui) ; 6:148 / 22:52 (`ٱللَّه`, oui) ; 30:21 / 46:12 (`رَحْمَة`, oui) ; 2:4 / 21:25 (`مِن قَبْل`, non) ; 5:38 / 9:111 (`مِن ٱللَّه`, incertain). | rien ne sort encore |
 | M-125 (4) | **Les 423 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |
 | M-129 (1) | **Le dehors à juger** (page « Le dehors : à juger ») : 122 questions. 41 moules (`إِنّ ▢ لَفِى ▢`‏) et 81 segments tout entiers dans un autre texte. Un « oui » fera entrer les textes montrés, quand vous me le direz. | rien n'entre dans le registre |
