@@ -15,7 +15,7 @@
   une terminaison après) est un petit vide, écrit du côté où il est : ▢ٱللَّه, قَبْلـ▢. Il répond aussi à « où est le vide ».
 
 `python -m etude.epars_problemes` : `tables/epars_equations.csv` (une paire par ligne), `tables/epars_problemes.json`, pages
-`epars_problemes.html`, `epars_juger.html`, `epars_rangees.html`, `moules.html`, `moules_mixtes.html` (`pages_moules`)."""
+`epars_problemes.html`, `epars_tri.html`, `epars_juger.html`, `epars_rangees.html`, `moules.html`, `moules_mixtes.html` (`pages_moules`)."""
 
 from __future__ import annotations
 
@@ -221,33 +221,39 @@ def liens_forts(ps: list[Paire], paires) -> set:
     return {frozenset(q) for q in paires} - {frozenset((p.a, p.b)) for p in ps if p.sorte not in (BLOC, DEUX)}
 
 
-def liens_proches(textes: list[str], cle: tuple, T: dict, forts: set, cx: Contexte) -> set:
+def force_du_lien(A, B, eq) -> tuple:
+    """M-134 : ce que les deux textes ont d'un seul tenant (le plus long bloc de leur équation), puis ses mots pleins, puis sa longueur."""
+    bl = blocs(A, B, eq)
+    return max(sum(1 for *_, w in b) for b in bl), len(pleins(A, eq)), len(eq)
+
+
+def liens_proches(textes: list[str], cle: tuple, T: dict, forts: set, cx: Contexte) -> dict:
     """M-131 : les liens forts entre ces textes qui disent **plus que l'équation** `cle` : la leur est plus longue, ou tient deux mots pleins.
     وَمَن أَصْدَق مِن ٱللَّه / وَمَن يُضْلِل ٱللَّه فَمَا لَه مِن : rien de plus que مَن … ٱللَّه."""
-    n, out = sum(c[0] != "…" for c in cle), set()
+    n, out = sum(c[0] != "…" for c in cle), {}
     for k, a in enumerate(textes):
         for b in textes[k + 1:]:
             if frozenset((a, b)) in forts:
                 eq = equation(T[a][0], T[b][0], cx)
                 if len(eq) > n or len(pleins(T[a][0], eq)) > 1:
-                    out.add(frozenset((a, b)))
+                    out[frozenset((a, b))] = force_du_lien(T[a][0], T[b][0], eq)
     return out
 
 
-def noyaux(textes: list[str], forts: set) -> list[list[str]]:
+def noyaux(textes: list[str], forts) -> list[list[str]]:
     """Les textes rangés en noyaux : dans un noyau, **chaque** texte est lié à tous les autres (pas de chaîne). Un texte seul est son propre
-    noyau. Les plus liés d'abord, puis dans l'ordre donné."""
-    n = {t: sum(frozenset((t, u)) in forts for u in textes if u != t) for t in textes}
-    out: list[list[str]] = []
-    for t in sorted(textes, key=lambda t: -n[t]):
-        for g in out:
-            if all(frozenset((t, u)) in forts for u in g):
-                g.append(t)
-                break
-        else:
-            out.append([t])
+    noyau. `forts` : les liens (M-134 : avec leur force ; les plus forts réunissent les textes d'abord, à force égale dans l'ordre donné)."""
     rang = {t: k for k, t in enumerate(textes)}
-    return sorted((sorted(g, key=rang.get) for g in out), key=lambda g: (-len(g), rang[g[0]]))
+    force = forts if isinstance(forts, dict) else dict.fromkeys(forts, ())
+    de = {t: [t] for t in textes}
+    liens = [tuple(sorted(l, key=rang.get)) for l in force if len(l) == 2 and l <= rang.keys()]
+    for a, b in sorted(liens, key=lambda l: (tuple(-x for x in force[frozenset(l)]), rang[l[0]], rang[l[1]])):
+        g, h = de[a], de[b]
+        if g is not h and all(frozenset((x, y)) in force for x in g for y in h):
+            g.extend(h)
+            for x in h:
+                de[x] = g
+    return sorted((sorted(g, key=rang.get) for g in {id(g): g for g in de.values()}.values()), key=lambda g: (-len(g), rang[g[0]]))
 
 
 def mot_du_moule(cle: tuple) -> tuple:
@@ -464,6 +470,7 @@ def main() -> None:
     import yaml
 
     from . import pages_moules as PM
+    from . import tri_epars as TR
     sys.stdout.reconfigure(encoding="utf-8")
     par = yaml.safe_load((ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8"))["epars"]
     gr, _, T, _ = ME.calculer()
@@ -475,21 +482,23 @@ def main() -> None:
         lignes = list(csv.DictReader(g))
     s["typologie"] = lien_typologie(ps, lignes)
     s["genres"] = dict(collections.Counter(p.genre for p in ps if p.genre))
+    tri = TR.trier(ps, T, par)
+    s["tri"] = dict(collections.Counter(tri.values()))
     forts = liens_forts(ps, ((x["texte_a"], x["texte_b"]) for x in lignes))
     with open(SORTIES / "tables" / "epars_equations.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)
-        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "vide_mot", "moule", "genre", "mot_plein", "moule_sans_mot", "eloignee", "jugement",
+        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "vide_mot", "moule", "genre", "mot_plein", "moule_sans_mot", "eloignee", "jugement", "tri",
                     "refs_a", "refs_b", "texte_a", "texte_b"])
         for p in sorted(ps, key=lambda p: p.id):
             r = [" ".join(o[0].ref.rsplit(":", 1)[0] for o in T[t]) for t in (p.a, p.b)]
             w.writerow([p.id, p.sorte, place(p), nom(p.cle, noms), nom_inverse(p, noms), *p.type[:2], *p.type[2], cote(p), ecrire_moule(p, noms), p.genre,
                         *((nom((mot_du_moule(p.cle),), noms), nom(moule_seul(p.cle), noms)) if p.genre else ("", "")), p.eloignee,
-                        rep.get(signature(p.cle), "") if p.genre else "", *r, p.a, p.b])
+                        rep.get(signature(p.cle), "") if p.genre else "", tri[p.id], *r, p.a, p.b])
     (SORTIES / "tables" / "epars_problemes.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
-    s["forts"] = forts
+    s["forts"], s["tri"] = forts, tri
     for nom_page, fonction in PM.PAGES.items():
         (SORTIES / nom_page).write_text(fonction(ps, noms, T, cx, s), encoding="utf-8")
-    del s["forts"]
+    del s["forts"], s["tri"]
     print(json.dumps(s, ensure_ascii=False))
 
 

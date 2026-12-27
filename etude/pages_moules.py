@@ -3,6 +3,7 @@
 - `epars_problemes.html` : le rangement, ce qui sort des paires (liste à part), l'ordre inverse, les paires éloignées ;
 - `epars_juger.html` : les équations où tout est séparé, ou qui ne tiennent qu'à une racine de plus, que l'auteur juge une à une (oui, non, incertain), enregistrées par `serveur.py` ;
 - `epars_rangees.html` : les paires qu'il a acceptées, par le mot plein et par le moule (M-130) ;
+- `epars_tri.html` : ce qui restera dans le registre et ce qui en sortira (M-134) ;
 - `moules.html` : la typologie des moules en trois questions ;
 - `moules_mixtes.html` : les moules sans mot plein (حروف, mots sans racine)."""
 
@@ -12,6 +13,7 @@ import collections
 import re
 
 from . import epars_problemes as EP
+from . import tri_epars as TR
 from .pages import E, nb, page
 from .pages_ensembles import CHERCHER, STYLE, _ar, _pc
 
@@ -437,4 +439,39 @@ Les paires qui n'ont que des <bdi>حروف</bdi> identiques, sans rien d'autre, 
     return page("Moules mixtes", corps)
 
 
-PAGES = {"epars_problemes.html": page_problemes, "epars_juger.html": page_juger, "epars_rangees.html": page_rangees, "moules.html": page_moules, "moules_mixtes.html": page_mixtes}
+TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, un ordre inverse, ou une équation que vous avez acceptée (M-130)",
+       TR.RARE: "tout est séparé, mais un des mots pleins se trouve dans peu de textes du Coran",
+       TR.JUGEE: "tout est séparé, avec des mots très répandus : vous avez dit oui, ou coché ces groupes",
+       TR.FORMULE: "un mot plein et ce qui le touche, rien d'autre : " + AR("فِى ٱلْأَرْض"),
+       TR.FORMULE_R: "la même chose, et une racine commune en plus : " + AR("[كون] … فِى ٱلْأَرْض"),
+       TR.UN_SEUL: "une erreur du calcul des mots communs (M-124)",
+       TR.SAIT_PAS: "tout est séparé, des mots très répandus, et vous avez répondu « je ne sais pas »",
+       TR.NON: "tout est séparé, des mots très répandus, et vous avez dit non, ou pas coché ces groupes",
+       TR.MIXTE: "aucun mot plein commun ; elles ont déjà <a href='moules_mixtes.html'>leur page</a> (M-125)",
+       TR.ATTEND: "la même sorte, sans réponse de vous"}
+
+
+def page_tri(ps, noms, T, cx, s) -> str:
+    """M-134 : ce qui restera dans le registre et ce qui en sortira, avant de le faire."""
+    d = collections.defaultdict(list)
+    for p in ps:
+        d[s["tri"][p.id]].append(p)
+    lig = "".join(f"<tr><td><b>{E(k)}</b><br><span class='small'>{TRI[k]}</span></td><td class='n'>{nb(len(d[k]))}</td></tr>" for k in TR.SORTS if d[k])
+    restent = sum(len(d[k]) for k in (TR.RESTE, TR.RARE, TR.JUGEE))
+    blocs = "".join(f"<h2 id='t{n}'>{E(k[0].upper() + k[1:])} ({_s(len(d[k]), 'paire')})</h2><p>{TRI[k][0].upper() + TRI[k][1:] if TRI[k][0] != '<' else TRI[k]}.</p>{fiches(d[k], noms, T, cx)}"
+                    for n, k in enumerate(k for k in TR.SORTS if k not in (TR.RESTE, TR.MIXTE) and d[k]))
+    corps = f"""{STYLE}{CSS}
+<h1>Mots épars : ce qui reste, ce qui sort</h1>
+<p>Vos réponses, appliquées aux {nb(len(ps))} paires de mots épars. <b>Le registre n'a pas encore changé</b> : cette page montre d'abord ce qui bougera.
+Aucune paire n'est perdue : celles qui quittent le registre restent lisibles ici.</p>
+<div class='wrap'><table><tr><th>où va la paire</th><th class='n'>paires</th></tr>{lig}</table></div>
+<p>{nb(restent)} paires restent dans le registre, {nb(len(ps) - restent)} en sortent ou attendent.</p>
+{LEGENDE}
+<p><input id='q' placeholder='chercher une équation' dir='rtl'> <span id='nq' class='small'></span></p>
+{blocs}
+<p class='small'>Table : <code>tables/epars_equations.csv</code>, colonne <code>tri</code>. Vos réponses : <code>jugements_equations.json</code>.</p>
+{CHERCHER}"""
+    return page("Mots épars : ce qui reste, ce qui sort", corps)
+
+
+PAGES = {"epars_problemes.html": page_problemes, "epars_tri.html": page_tri, "epars_juger.html": page_juger, "epars_rangees.html": page_rangees, "moules.html": page_moules, "moules_mixtes.html": page_mixtes}

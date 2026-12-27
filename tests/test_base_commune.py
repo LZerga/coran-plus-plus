@@ -37,3 +37,47 @@ def test_meme_base_seulement_a_meme_racine():
     a = P.El("x", "b", "r", "root", False, False)
     assert P.code(a, P.El("y", "b", "r", "root", False, False)) == 1
     assert P.code(a, P.El("y", "b", "s", "root", False, False)) == 4
+
+
+def test_m134_le_meme_mot_ecrit_autrement(mots):
+    """M-134 : relevé mot par mot contre le lemme de l'annotation ; les paires de formes sont prises dans le corpus."""
+    _, inv, _ = mots
+    b = {}
+    for f, x, r in zip(inv["forme"], inv["base"], inv["racine"]):
+        b.setdefault(f, set()).add(P.base_commune(f, x, r or None))
+    sq = {}
+    from etude import text as T
+    for f, v in b.items():
+        sq.setdefault(T.skeleton(f), set()).update(v)
+
+    def commun(x, y):
+        return sq[x] & sq[y]
+    for x, y in (("للذين", "ٱلذين"), ("ٱليل", "ليلا"), ("ءامنا", "ءامنوا"), ("كنا", "كنتم"), ("بسم", "ٱسم"), ("رحمة", "رحمته"), ("كتاب", "كتب"), ("صلوة", "صلاتهم"),
+                 ("منى", "من"), ("إلى", "إلىه"), ("يدعوا", "يدعوه"), ("ٱلملؤا", "ٱلملأ"), ("هداى", "هدى"), ("ثمودا", "ثمود"), ("لشاىء", "شىء")):
+        if x in sq and y in sq:
+            assert commun(x, y), (x, y)
+    assert {"للذين", "ٱلذين", "ٱليل", "ءامنا", "كنا", "كنتم", "رحمة"} <= set(sq)
+    for x, y in (("ٱلكفرون", "ٱلكفرىن"), ("ٱلجنة", "ٱلجنات"), ("يك", "يكن"), ("هذا", "ذلك")):
+        assert x not in sq or y not in sq or not commun(x, y), (x, y)
+
+
+def test_m134_aucun_autre_mot_reuni(mots):
+    """Une base commune ne réunit deux bases annotées que si l'annotation leur connaît un même lemme (sauf trois lemmes écrits de deux façons)."""
+    from etude import corpus as C
+    u = C.load()
+    u = u[~u["basmala"]]
+    lemmes = {}
+    for f, x, r, le in zip(u["form"], u["base"], u["root"], u["ann_lem"]):
+        r = r if isinstance(r, str) else None
+        lemmes.setdefault((P.base_commune(f, x, r), r), {}).setdefault(x, set()).add(le)
+    mauvais = {k for k, v in lemmes.items() if len(v) > 1 and any(not (v[a] & set().union(*(v[c] for c in v if c != a))) for a in v)}
+    assert {k[1] for k in mauvais} <= {"فأي", "وقي", "حسر"}, mauvais
+
+
+def test_m134_la_lettre_fondue_dans_le_pronom():
+    """La base garde les trois lettres de la racine : ءَامَنَّا, كُنَّا, مِتُّم."""
+    from etude import corpus as C
+    u = C.load()
+    for f, x, r in {(f, x, r) for f, x, r in zip(u["form"], u["base"], u["root"]) if isinstance(r, str) and r[-1] in "نت" and "\u0651" in f}:
+        b = P.base_commune(f, x, r)
+        assert r[-1] in b or r[-1] == "ت" and "ة" in b, (f, b, r)

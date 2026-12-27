@@ -1,0 +1,60 @@
+"""M-134 : les trois sortes, et les réponses de l'auteur attachées aux paires."""
+
+import collections
+import json
+
+import pytest
+
+from etude import epars_problemes as EP
+from etude import tri_epars as TR
+from etude import text as T
+
+
+def test_les_reponses_gardees():
+    J = json.loads(TR.JUGEMENTS.read_text(encoding="utf-8"))
+    assert collections.Counter(x["reponse"] for x in J) == {"oui": 49, "non": 51, "incertain": 35, "partie": 3, "": 1}
+    av = TR.avis()
+    assert len(av) == sum(len(x["paires"]) for x in J) == 292
+    assert [T.skeleton(x["equation"]) for x in J if not x["reponse"]] == [T.skeleton("مَن … ٱللَّه")]
+
+
+def test_une_partie_seulement():
+    """إِن … ٱللَّه : oui entre deux groupes cochés (4:131, 2:143, 8:61, 8:62, 9:3), non ailleurs."""
+    x = next(x for x in json.loads(TR.JUGEMENTS.read_text(encoding="utf-8")) if T.skeleton(x["equation"]) == T.skeleton("إِن … ٱللَّه"))
+    coches = set(" ".join(x["groupes_coches"]).split())
+    for p in x["paires"]:
+        r = {":".join(z.split(":")[:2]) for z in p["refs"]}
+        assert (p["v"] == "oui") == (r <= coches), p["refs"]
+
+
+def _p(id_, sorte, genre="", cle=(), a="a", b="b"):
+    return EP.Paire(id_, a, b, [], sorte, True, cle, genre=genre)
+
+
+def test_chaque_sorte_a_son_sort(monkeypatch):
+    monkeypatch.setattr(TR, "avis", lambda: {frozenset("ab"): {"v": "non"}, frozenset("cd"): {"v": "oui"}, frozenset("ef"): {"v": "incertain"}})
+    monkeypatch.setattr(TR, "repandus", lambda T: lambda c: {"rare": 5, "frequent": 900}[c[0]])
+    fr, ra = (("مَا", "harf"), ("…", ""), ("frequent", "mot", "r")), (("مَا", "harf"), ("…", ""), ("frequent", "mot", "r"), ("…", ""), ("rare", "racine"))
+    S = EP.G_SEPARE
+    ps = [_p("1", EP.DEUX), _p("2", EP.COLLE), _p("3", EP.SEUL), _p("4", EP.SANS), _p("5", EP.RACINE, EP.G_RACINE), _p("6", EP.MOULE, S, fr), _p("7", EP.MOULE, S, fr, "c", "d"),
+          _p("8", EP.MOULE, S, fr, "e", "f"), _p("9", EP.MOULE, S, fr, "g", "h"), _p("10", EP.RACINE, S, ra), _p("11", EP.INVERSE), _p("12", EP.MOULE, EP.G_MOULE)]
+    assert list(TR.trier(ps, {}, {"repandu_max": 110}).values()) == [TR.RESTE, TR.FORMULE, TR.UN_SEUL, TR.MIXTE, TR.FORMULE_R, TR.NON, TR.JUGEE, TR.SAIT_PAS, TR.ATTEND, TR.RARE,
+                                                                   TR.RESTE, TR.RESTE]
+
+
+def test_les_groupes_les_plus_lies_d_abord():
+    """M-134 : 2:74 va avec 11:123 (بِغَٰفِل عَمَّا تَعْمَلُون) et non avec 41:22, plus faible mais cité plus tôt."""
+    forts = {frozenset(("2:74", "41:22")): (1, 1, 3), frozenset(("2:74", "11:123")): (3, 2, 4)}
+    assert EP.noyaux(["2:74", "11:123", "41:22"], forts) == [["2:74", "11:123"], ["41:22"]]
+    assert EP.noyaux(["2:74", "41:22", "11:123"], forts) == [["2:74", "11:123"], ["41:22"]]
+
+
+def test_chaque_paire_une_seule_fois():
+    from etude.chemins import SORTIES
+    import csv
+    f = SORTIES / "tables" / "epars_equations.csv"
+    L = list(csv.DictReader(open(f, encoding="utf-8-sig"))) if f.exists() else []
+    if not L or "tri" not in L[0]:
+        pytest.skip("tri pas encore calculé")
+    assert len({x["id"] for x in L}) == len(L) and {x["tri"] for x in L} <= set(TR.SORTS)
+    assert all((x["sorte"] == EP.COLLE) == (x["tri"] == TR.FORMULE) for x in L)

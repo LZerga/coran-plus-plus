@@ -28,7 +28,7 @@ def test_niveaux():
 
 def test_chiffres_souple(souple):
     res = R.resume(souple)
-    assert res["paires"] == {"A": 1504, "B": 609}
+    assert res["paires"] == {"A": 1505, "B": 609}          # M-134 : 10:63 / 12:57 (ٱلَّذِين / لِلَّذِين ءَامَنُوا و كَانُوا يَتَّقُون)
     assert res["inclusions"] == {"A": 69, "B": 111}
     assert res["paires_c"] == 146
     assert (res["refrains"], res["formules"]) == (77, 422)
@@ -75,7 +75,7 @@ def test_exemple_aya_ayat(souple):
 
 def test_verset(units):
     v = R.recenser(units, "aya", PARAMS)
-    assert R.resume(v)["paires"] == {"A": 277, "B": 76}
+    assert R.resume(v)["paires"] == {"A": 278, "B": 76}             # M-134 : 10:63 / 12:57
 
 
 def test_inclusions(souple):

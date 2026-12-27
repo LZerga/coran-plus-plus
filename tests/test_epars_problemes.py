@@ -5,6 +5,7 @@ import pytest
 from etude import epars_problemes as EP
 from etude import mots_epars as ME
 from etude import pages_moules as PM
+from etude import tri_epars as TR
 
 CX = EP.VIDE
 
@@ -101,7 +102,7 @@ def test_controles_bloquants():
 
 def test_les_pages():
     gr, T, ps, noms = _ranges()
-    s = EP.resume(ps, {})
+    s = EP.resume(ps, {}) | {"tri": {p.id: TR.ATTEND for p in ps}}
     for f in PM.PAGES.values():
         assert "<h1>" in f(ps, noms, T, CX, s)
     ps[0].sorte, ps[0].genre = EP.MOULE, EP.G_SEPARE

@@ -17,6 +17,8 @@ import functools
 import re
 from dataclasses import dataclass, field
 
+from . import text as T
+
 CODE_W = {0: 1.0, 1: 0.75, 2: 0.75, 3: 0.5}
 
 
@@ -38,22 +40,77 @@ class El:
 
 LLAH = "\u0644\u0651\u064e\u0647"                                       # لَّه, dans l'ordre du corpus : la شدّة avant la فتحة
 
+# M-134 : les mots dont l'écriture ne suit aucune règle générale, un par un. (base annotée, racine) : base commune
+def _ordre(x):
+    """Les mots écrits ici, dans l'ordre du corpus : la شدّة avant la voyelle (l'erreur de M-125)."""
+    if isinstance(x, str):
+        return re.sub("([\u064b-\u0650\u0670]+)\u0651", "\u0651\\1", x)
+    return {_ordre(k): _ordre(v) for k, v in x.items()} if isinstance(x, dict) else type(x)(_ordre(y) for y in x)
+
+
+UN_PAR_UN = _ordre({
+    ("هُدَا", "هدي"): "هُدَي", ("مَثْوَا", "ثوي"): "مَثْوَي", ("عَصَا", "عصي"): "عَصَي", ("سِيمَا", "سوم"): "سِيمَي", ("تَوَلَّا", "ولي"): "تَوَلَّي",
+    ("ٱجْتَبَا", "جبي"): "ٱجْتَبَي", ("عُقْبَا", "عقب"): "عُقْبَي", ("طَغَا", "طغي"): "طَغَي", ("لَدَا", ""): "لَدَي", ("أَحْيَا", "حيي"): "أَحْيَي",
+    ("رَأَي", "رأي"): "رَءَا", ("أَرَاك", "رأي"): "أَرَي", ("أَان", ""): "ءَان", ("أَالِهَت", "أله"): "ءَالِهَت", ("أَاذْبَح", "ذبح"): "أَذْبَح",
+    ("شَايْء", "شيأ"): "شَيْء", ("إِين", ""): "إِن", ("إِۦلَاف", "ألف"): "إِيلَاف", ("أَييّ", "أيي"): "أَيّ", ("اعْجَمِيّ", "عجم"): "أَعْجَمِيّ",
+    ("نُـۨجِي", "نجو"): "نُنجِي", ("ثَمُودَا", ""): "ثَمُود", ("رَسُولَا", "رسل"): "رَسُول", ("سَبِيلَا", "سبل"): "سَبِيل", ("ظُنُونَا", "ظنن"): "ظُنُون",
+    ("سَلَاسِلَا", "سلسل"): "سَلَاسِل", ("قَوَارِيرَا", "قرر"): "قَوَارِير",
+})
+# le pronom ى de « moi » double la dernière lettre : مِنّى = مِن + ى, إِلَىّ = إِلَى + ى
+DOUBLES = _ordre({"مِنّ", "عَنّ", "لَدُنّ", "إِلَيّ", "عَلَيّ", "لَدَيّ", "يَدَيّ", "وَالِدَيّ", "بَنِيّ", "ٱبْنَتَيّ"})
+# écrits avec ou sans petit alif, ce sont deux mots : تَعَٰلَى (Il est au-dessus) et تَعَالَوْا (venez)
+PETIT_ALIF_A_PART = _ordre({"تَعَٰلَي", "تَرَٰض", "تُمَٰر"})
+# avec un ت, ces noms seraient confondus avec un verbe : صَدَقَة et صَدَقَت
+NOMS_COMME_UN_VERBE = _ordre({("صَدَقَة", "صدق"), ("مَرَّة", "مرر"), ("وَجِلَة", "وجل"), ("كَفَرَة", "كفر")})
+
 
 @functools.lru_cache(maxsize=None)
 def base_commune(form: str, base: str, root: str | None) -> str:
-    """M-126 : la base sans ce qui ne tient qu'à l'écriture. Dans un même mot, la hamza change de chaise selon ce qui suit
-    (أَوْلِيَاء, أَوْلِيَاؤهم, أَوْلِيَائهم) ou ce qui précède (ءَايَٰت, بِـَٔايَٰت ; إِذَا, أَءِذَا) ; ى s'écrit ي devant une terminaison (وَلِىّ, وَلِيّا) ; ۧ est un ي ;
-    لِلَّه est لِ + ٱللَّه, dont le ٱ n'est pas écrit."""
-    if root == "أله" and form.endswith(LLAH):
+    """M-126, complétée par M-134 : la base sans ce qui ne tient qu'à l'écriture ou à la découpe.
+    - La hamza change de chaise selon ce qui suit (أَوْلِيَاء, أَوْلِيَاؤهم, شُرَكَٰؤُا) ou ce qui précède (ءَايَٰت, بِـَٔايَٰت ; إِذَا, أَءِذَا).
+    - ى s'écrit ي devant une terminaison (وَلِىّ, وَلِيّا) ; ۧ est un ي ; le petit alif est un alif (كِتَٰب, كِتَاب ; صَلَوٰة, صَلَاتهم).
+    - Le ٱ qui n'est pas écrit après une lettre collée est rendu (لِلَّه, لِلَّذِين, بِسْم, فَأْتُوا, أَصْطَفَى) ; le ل de ٱلَّيْل aussi.
+    - ة s'écrit ت devant un pronom, et parfois sans lui (رَحْمَة, رَحْمَته, رَحْمَت) : la même base, écrite avec ت.
+    - Le ا muet après و tombe (يَدْعُوا, يَدْعُوه).
+    - La dernière lettre de la racine, fondue dans le pronom, est rendue : ءَامَنَّا = ءَامَن + نا ; كُنَّا = كُن + نا ; مِتُّم = مِت + تم.
+    Restent différents : les terminaisons (كَٰفِرُون, كَٰفِرِين ; أَبُو, أَبَا), les mots raccourcis (يَكُن, يَك) et ذَٰلِك, هَٰذَا."""
+    r = root or ""
+    if r == "أله" and form.endswith(LLAH):
         return "\u0671\u0644" + LLAH
     b = re.sub("\u0640?\u06e7", "ي", base)
     b = re.sub("ى(?=.)", "ي", b)                                      # ىّ, ىْء ; le ى final (هُدَى) ne bouge pas
     b = re.sub("\u0640(\u0652\u0654|\u0654\u0652)", "\u0623\u0652", b)                # يَسْتَـْٔخِر / يَسْتَأْخِر
+    if len(r) == 3 and r[-1] in "نت":                                   # M-134 : la lettre fondue dans le pronom
+        m = re.search(re.escape(base) + "([\u064e\u064f\u0650]?)" + r[-1] + "\u0651", form)
+        if m and (T.skeleton(b)[-1:] != r[-1] or (r[1] == r[2] and "\u0651" not in b)):
+            b += m.group(1) + r[-1]
+    if not r and re.match("ل\u064e[ذت]", b) and re.search("\u0644\u0651", form):
+        b = "\u0671\u0644\u0651" + b[1:]                                 # لِلَّذِين = لِ + ٱلَّذِين
+    if r == "ليل" and b.startswith("يْل"):
+        b = "لَ" + b
+    elif b[1:2] == "\u0652":
+        b = "\u0671" + ("ئ" + b[1:] if b[0] == "أ" else b)
+    if form.startswith(_ordre(("أَتَّخَذ", "أَطَّلَع"))) and b in ("تَخَذ", "طَلَع"):
+        b = "\u0671" + b[0] + "\u0651" + b[1:]
+    if not b.startswith(("ذَٰ", "أُولَٰ")) and b not in PETIT_ALIF_A_PART:
+        b = re.sub("\u064e?[وي]\u0670", "\u064eا", b)                    # صَلَوٰة, تَوْرَىٰة
+        b = b.replace("\u064e\u0670", "\u064eا").replace("\u064eاا", "\u064eا")
+    b = re.sub("(ؤ\u064f|ؤ\u064c)ا$|(?<=.)إ\u0650ي$", "ء", b)
     b = re.sub("^(\u0640\u0654|ئ|ؤ)", "ء", b)
     b = re.sub("^ء(?=\u0650)", "إ", b)                                # أَءِلَٰه, أَئِنّ : après la lettre أَ
     b = re.sub("^ء(?=\u064f|\u064e(?!ا))", "أ", b)                     # أَءُنزِل
     b = re.sub("(ؤ|ئ|إ|\u0640\u0654)$", "ء", b)
-    return re.sub("(?<=\u064e)ء(?=$|\u064e[يى])", "أ", b)              # نَبَأ / نَبَإ ; رَءَا / رَأَى
+    b = re.sub("(?<=\u064e)ء(?=$|\u064e[يى])", "أ", b)                 # نَبَأ / نَبَإ ; رَءَا / رَأَى
+    b = re.sub("(?<=\u064fو)\u064e?ا$", "", b)
+    if b in DOUBLES:
+        b = b[:-1]
+    if r == "حيي" and re.fullmatch("[ينأت]\u064fح\u0652ي", b):
+        b = b[:-1] + "ي\u0650ي"
+    if (b, r) not in NOMS_COMME_UN_VERBE:
+        b = re.sub("ة$", "ت", b)
+    if b == "إِذ" and form.endswith("إِذا"):
+        b = "إِذا"                                                      # إِذًا n'est pas إِذ
+    return UN_PAR_UN.get((b, r), b)
 
 
 def els_from(df) -> list[El]:

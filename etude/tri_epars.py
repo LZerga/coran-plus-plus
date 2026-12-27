@@ -1,0 +1,71 @@
+"""M-134 : les trois sortes (M-133 (1), acceptée par l'auteur), appliquées aux paires éparses. Le tri est montré **avant** que le registre ne change.
+
+- **La petite formule** : le mot plein et ce qui le touche (فِى ٱلْأَرْض), seuls (M-124) ou avec une racine en plus. Elle a son entrée à part.
+- **Tout est séparé, un mot peu répandu** : la paire reste. Un mot peu répandu : sa racine (ou lui-même, s'il n'en a pas) se trouve dans
+  `repandu_max` textes différents au plus.
+- **Tout est séparé, des mots répandus seulement** : la forme ne décide pas, on suit la réponse de l'auteur, paire par paire.
+
+Ses réponses sont dans `jugements_equations.json`, attachées **aux deux textes** de chaque paire et non à l'écriture de l'équation : corriger une
+base ne les perd pas. Entre deux groupes cochés d'une réponse « une partie seulement », c'est oui ; ailleurs, non."""
+
+from __future__ import annotations
+
+import collections
+import json
+
+from . import epars_problemes as EP
+from .chemins import ETUDE_DIR
+
+JUGEMENTS = ETUDE_DIR / "jugements_equations.json"
+RESTE, RARE, JUGEE = "reste : sans question", "reste : un mot peu répandu", "reste : jugée par vous"
+FORMULE, FORMULE_R = "petites formules : la formule seule", "petites formules : avec une racine en plus"
+UN_SEUL, SAIT_PAS, NON = "liste à part : un seul mot commun", "liste à part : « je ne sais pas »", "sort : « non »"
+MIXTE, ATTEND = "moules mixtes : la page déjà prévue", "attend votre réponse"
+SORTS = (RESTE, RARE, JUGEE, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, MIXTE, ATTEND)
+SELON = {"oui": JUGEE, "non": NON, "incertain": SAIT_PAS}
+
+
+def avis() -> dict[frozenset, dict]:
+    """{les deux textes : la réponse, l'équation, le commentaire}."""
+    out = {}
+    for x in json.loads(JUGEMENTS.read_text(encoding="utf-8")):
+        for p in x["paires"]:
+            k = frozenset((p["a"], p["b"]))
+            if k in out:
+                raise ValueError(f"tri_epars : deux réponses pour une paire, {p['refs']}")
+            out[k] = {"v": p["v"], "equation": x["equation"], "commentaire": x["commentaire"]}
+    return out
+
+
+def repandus(T: dict):
+    """Dans combien de textes différents se trouve un élément plein de l'équation."""
+    base, racine = collections.Counter(), collections.Counter()
+    for occ in T.values():
+        base.update({m.base for m in occ[0]})
+        racine.update({m.racine for m in occ[0] if m.racine})
+    return lambda c: racine[c[0]] if c[1] == "racine" else racine[c[2]] if c[2] else base[c[0]]
+
+
+def moins_repandu(cle: tuple, f) -> int:
+    return min(f(c) for c in cle if c[1] in ("mot", "racine"))
+
+
+def trier(ps: list, T: dict, par: dict) -> dict[str, str]:
+    """{numéro de la paire : son sort}. Chaque paire éparse en a un, et un seul."""
+    av, f, out = avis(), repandus(T), {}
+    for p in ps:
+        if p.sorte == EP.COLLE:
+            s = FORMULE
+        elif p.sorte == EP.SEUL:
+            s = UN_SEUL
+        elif p.sorte == EP.SANS:
+            s = MIXTE
+        elif p.genre == EP.G_RACINE:
+            s = FORMULE_R
+        elif p.genre == EP.G_SEPARE:
+            v = av.get(frozenset((p.a, p.b)), {}).get("v", "")
+            s = RARE if moins_repandu(p.cle, f) <= par["repandu_max"] else SELON.get(v, ATTEND)
+        else:
+            s = RESTE
+        out[p.id] = s
+    return out
