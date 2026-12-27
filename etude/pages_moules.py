@@ -140,7 +140,7 @@ function remplir(){for(const x of L){const k=x.dataset.k,r=etat[k]||{};
   b.onchange=()=>{etat[k]={...(etat[k]||{}),[ch]:N.filter(z=>z.checked).map(z=>z.value),e:x.dataset.t};garder();maj()}}}
  const c=x.querySelector('.com');c.value=r.c||'';c.onchange=()=>{etat[k]={...(etat[k]||{}),c:c.value,e:x.dataset.t};garder()}}maj()}
 reste.onchange=maj;try{etat=JSON.parse(localStorage.getItem(CLE)||'{}')}catch(e){}remplir();
-if(SRV)fetch('/reponses/'+CLE).then(r=>r.ok?r.json():Promise.reject()).then(s=>{etat={...etat,...s};pret=true;info.textContent='enregistrement dans le projet actif';remplir()})
+if(SRV)fetch('/reponses/'+CLE).then(r=>r.ok?r.json():Promise.reject()).then(s=>{const plus=Object.keys(etat).some(k=>!(k in s));etat={...etat,...s};pret=true;info.textContent='enregistrement dans le projet actif';remplir();if(plus)garder()})
  .catch(()=>{info.textContent='serveur absent : réponses gardées dans ce navigateur seulement'});
 else info.textContent='réponses gardées dans ce navigateur seulement'})();
 </script>"""                                            # (nom des réponses, ce qui est jugé)

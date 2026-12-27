@@ -5195,3 +5195,5 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   sur le registre n'est pas mesuré. Rien n'est corrigé : le registre bougerait. Question M-132 (2).
 - **Proposition** (M-132 (1)) : une règle de forme à la place du jugement paire par paire. Les 32 équations au mot peu répandu restent ; les 107 autres vont dans la liste à part, lisible, avec les 639
   déjà prévues. Les huit « oui » y gardent la marque « retenue par l'auteur » ; `كَفَرُوا … لَا` reste une fois le défaut corrigé.
+- **Pages à répondre** (2026-12-27) : quand le serveur s'arrête, les réponses restent dans le navigateur ; la page les envoie maintenant d'elle-même au projet dès qu'on la rouvre avec le
+  serveur en marche. Essayé sur la page des paires acceptées, puis remis en place. Rouverte ici, la page montre 70 réponses sur 139.
