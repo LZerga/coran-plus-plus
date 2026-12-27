@@ -5197,3 +5197,32 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   déjà prévues. Les huit « oui » y gardent la marque « retenue par l'auteur » ; `كَفَرُوا … لَا` reste une fois le défaut corrigé.
 - **Pages à répondre** (2026-12-27) : quand le serveur s'arrête, les réponses restent dans le navigateur ; la page les envoie maintenant d'elle-même au projet dès qu'on la rouvre avec le
   serveur en marche. Essayé sur la page des paires acceptées, puis remis en place. Rouverte ici, la page montre 70 réponses sur 139.
+
+### M-133 — Toutes les réponses retrouvées : la règle proposée n'est juste qu'à moitié (2026-12-27)
+- **Reçu à 20 h 18**, au rechargement de la page par l'auteur : 138 réponses sur 139 (les 70 d'avant, inchangées, et 68 nouvelles). 49 oui, 51 non, 35 « je ne sais pas », 3 « une partie
+  seulement ». Seule `مَن … ٱللَّه` (8 groupes, 52 paires) est sans réponse.
+- **L'épreuve** : la règle et la limite de 110 textes étaient écrites et envoyées (7eea644) avant ces 68 réponses. C'est donc une vraie épreuve.
+
+| Le mot le moins répandu | déjà lues : oui / non / ? | nouvelles : oui / non / ? / partie |
+|---|---|---|
+| dans 110 textes au plus | 13 / 1 / 5 | 9 / 0 / 4 / 0 |
+| dans plus de 110 textes | 8 / 31 / 12 | 19 / 19 / 14 / 3 |
+
+- **Résultat** : « mot peu répandu : la paire reste » tient (22 oui, 1 non en tout). « Mot très répandu : la paire sort » **ne tient pas** : 19 oui pour 19 non. La proposition de M-132 (1) est retirée.
+- **Ce que disent ses commentaires** :
+  1. `فِى ٱلْأَرْض`, `فِى ٱلدُّنْيَا`, `مِن شَىْء` : une **petite formule**, plus qu'un moule (« oui par la formule plus que par le moule »). C'est ce que porte toute la seconde partie de la page.
+  2. « Deux logiques de ressemblance se chevauchent » : celle des racines et de leurs variantes, et celle du تشابه. L'équation les mélange en effet : un élément `[racine]` y compte comme un élément.
+  3. Le ف qui ouvre la réponse (`مَن … فَإِنَّمَا`, `إِن … فَإِنّ`) n'est pas montré. Il est écrit collé, et le calcul ne le compte pas. Dans `إِن … ٱللَّه`, 4 des 5 groupes cochés l'ont, aucun
+     des 4 autres (2:143 est coché sans ف).
+  4. Il choisit parfois par le sens (`ٱللَّه … أَنتُم`) ; un segment semble parfois en détailler un autre (`هُم … خَٰلِدُون`, `هُم … مُعْرِضُون`) : à garder pour l'analyse.
+  5. `مَا … تَعْمَلُون` : 11:123 va avec 2:74 (`بِغَٰفِل عَمَّا تَعْمَلُون`). La page les met dans deux groupes, et met 2:74 avec 41:22 : défaut du groupement, à corriger.
+- **Trois sortes au lieu d'une** :
+
+| Sorte | équations | paires | oui | non | ? | partie | sans réponse |
+|---|---|---|---|---|---|---|---|
+| (a) une petite formule et une racine | 31 | 43 | 16 | 4 | 11 | 0 | 0 |
+| (b) tout séparé, un mot peu répandu | 25 | 27 | 17 | 1 | 7 | 0 | 0 |
+| (c) tout séparé, des mots répandus seulement | 83 | 222 | 16 | 46 | 17 | 3 | 1 |
+
+- **Proposition** (M-133 (1)) : (a) rejoint les petites formules, dans leur entrée à part avec les 518 paires qui n'ont qu'une petite formule, la racine étant notée seulement ; (b) reste dans le registre ;
+  (c) la forme ne décide pas : on suit l'auteur (oui et groupes cochés restent, avec la marque « jugé par l'auteur » ; non sort ; « je ne sais pas » va dans la liste à part). Rien n'est appliqué.
