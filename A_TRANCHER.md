@@ -1,16 +1,16 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-27 (M-133).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-27 (M-134).
 
 ## À trancher (18)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-133 (1) | **Vos réponses aux équations : trois sortes ?** Ma règle « mot répandu : la paire sort » s'est trompée, je la retire. À la place : (a) `فِى ٱلْأَرْض` et une racine : 31 équations, 43 paires, vont avec les **petites formules**, dans une entrée à part (votre remarque) ; (b) un mot peu répandu : 25 équations, 27 paires, restent ; (c) seulement des mots répandus et séparés : 83 équations, 222 paires, on suit vos réponses (oui reste, non sort, « je ne sais pas » dans la liste à part). | rien ne bouge |
-| M-133 (2) | **`مَن … ٱللَّه`, la seule équation sans réponse** (8 groupes, 52 paires). Vous aviez dit que ses groupes ne se ressemblent pas entre eux : je la compte « non, chacun à part » ? | rien ne bouge |
-| M-133 (3) | **Compter le ف qui ouvre la réponse** (`مَن … فَإِنَّمَا`, `إِن … فَإِنّ`) comme un élément du moule ? Vous l'avez remarqué deux fois ; le calcul l'ignore. Je mesurerais d'abord l'effet. | ignoré |
-| M-132 (2) | **Corriger `لِلَّذِين` ?** Votre commentaire a trouvé une erreur du calcul : `لِلَّذِين كَفَرُوا` et `ٱلَّذِين كَفَرُوا` (16:84 / 48:22) ne sont pas reconnus comme les deux mêmes mots. 86 mots du Coran ; le registre bougera un peu, je vous montrerai de combien. | pas encore corrigé |
+| M-134 (1) | **Appliquer les trois sortes au registre ?** La page « [Ce qui reste, ce qui sort](http://localhost:8765/epars_tri.html) » montre chaque paire. Petites formules : 558 paires dans leur entrée à part. Liste à part : 143. « Non » : 121 sortent. Vos « oui » restent. | montré, rien n'a bougé |
+| M-134 (2) | **Montrer le ف de la réponse** (`مَن … فَـ`, `إِن … فَـ`) ? Mesuré : 81 paires éparses. Il ne suffit pas à dire si deux textes vont ensemble (5 oui, 8 non). Je propose de le **montrer** dans l'équation, sans qu'il décide de rien. | pas montré |
+| M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Sans urgence. | deux bases |
+| M-133 (2) | **`مَن … ٱللَّه`, la seule équation sans réponse** (8 groupes, 52 paires). Ses groupes ne se ressemblent pas entre eux, vous l'aviez dit des deux premiers : `مَن أَحْسَن مِن ٱللَّه` (2:138) et `مَن يُضْلِل ٱللَّه فَمَا لَه مِن هَاد` (13:33). Je compte « non, chacun à part » pour les huit ? | sans réponse |
 | M-131 (1) | **663 paires de la porte 3, qui ne sont pas « éparses », ont un lien aussi mince** : 4:87 / 13:33 (`مَن … ٱللَّه`) ; 9:72 / 72:23 (`مِن ٱللَّه`). Leur appliquer la même règle qu'aux mots épars (M-133 (1)) ? | elles restent |
 | M-125 (3) | **Sept paires de la liste à part que vous aviez jugées : 5 oui, 1 non, 1 incertain. Sortent-elles quand même ?** 28:77 / 29:22 (`فِى ٱلْأَرْض`, oui) ; 3:62 / 18:16 (`إِلَّا ٱللَّه`, oui) ; 4:60 / 5:37 (`يُرِيد أَن`, oui) ; 6:148 / 22:52 (`ٱللَّه`, oui) ; 30:21 / 46:12 (`رَحْمَة`, oui) ; 2:4 / 21:25 (`مِن قَبْل`, non) ; 5:38 / 9:111 (`مِن ٱللَّه`, incertain). | rien ne sort encore |
 | M-125 (4) | **Les 423 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |

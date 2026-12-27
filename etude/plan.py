@@ -50,7 +50,7 @@ ETAGES = [
     {"id": "epars", "niveau": "description", "nom": "Les mots épars",
      "phrase": "Les paires qui n'ont que des mots communs, sans suite de trois mots : décrites et rangées avant toute analyse ; lesquelles sont de vrais متشابهات (M-123 à M-125).",
      "pages": [
-         ("epars_problemes.html", "Le rangement", "les 6 292 paires rangées par ce qu'elles ont en commun dans le même ordre ; la liste à part ; l'ordre inverse (M-124, M-125)", False),
+         ("epars_problemes.html", "Le rangement", "les paires de mots épars rangées par ce qu'elles ont en commun dans le même ordre ; la liste à part ; l'ordre inverse (M-124, M-125)", False),
          ("epars_tri.html", "Ce qui reste, ce qui sort", "vos réponses appliquées, paire par paire : ce qui restera dans le registre, les petites formules, la liste à part (M-134)", False),
          ("epars_juger.html", "Équations à juger", "vos réponses, là où le lien est mince : ces groupes vont-ils ensemble ? (M-125, M-131)", False),
          ("epars_rangees.html", "Paires acceptées", "les paires à un mot plein que vous avez acceptées : par le mot plein, et par le moule (M-130)", False),

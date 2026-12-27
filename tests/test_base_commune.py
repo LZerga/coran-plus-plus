@@ -23,7 +23,7 @@ def test_les_mots_du_corpus(mots):
     llah = {f for f in par_racine["forme"] if f.endswith(P.LLAH)}
     assert len(llah) >= 7 and len({m[f] for f in llah}) == 1                         # ٱللَّه, لِلَّه, بِٱللَّه, تَٱللَّه…
     assert m[next(iter(llah))] != m[next(f for f in par_racine["forme"] if f not in llah)]
-    aya = {f for f, r, b in zip(inv["forme"], inv["racine"], inv["base"]) if r == "أيي" and b[:1] in "\u0621\u0640" and b.endswith("\u0670ت")}
+    aya = {f for f, r, b in zip(inv["forme"], inv["racine"], inv["base"]) if r == "أيي" and b[:1] in "\u0621\u0640" and b.endswith(("\u0670ت", "\u064eات"))}      # la base annotée, ou déjà la commune (M-134)
     assert any("\u0640" in f for f in aya) and len({m[f] for f in aya}) == 1         # ءَايَٰت / بِـَٔايَٰت
 
 

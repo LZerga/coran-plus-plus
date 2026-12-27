@@ -5226,3 +5226,31 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 
 - **Proposition** (M-133 (1)) : (a) rejoint les petites formules, dans leur entrée à part avec les 518 paires qui n'ont qu'une petite formule, la racine étant notée seulement ; (b) reste dans le registre ;
   (c) la forme ne décide pas : on suit l'auteur (oui et groupes cochés restent, avec la marque « jugé par l'auteur » ; non sort ; « je ne sais pas » va dans la liste à part). Rien n'est appliqué.
+
+### M-134 — `لِلَّذِين` corrigé, avec toutes les erreurs du même genre ; le ف mesuré ; les trois sortes préparées (2026-12-27)
+- **L'auteur** : corriger `لِلَّذِين` et dire où vont ces paires ; mesurer le ف, dire s'il est pris en charge ; d'accord pour les trois sortes (M-133 (1)) ; « il y a beaucoup d'erreurs et je commence à
+  m'inquiéter, je veux que le travail soit parfait ».
+- **La recherche** : au lieu de corriger un mot, tous les mots du Coran sont comparés dans les deux sens au lemme de l'annotation, qui ne sert **qu'à ce contrôle**, jamais au calcul : (1) deux bases que
+  tout réunit et qui diffèrent ; (2) deux bases réunies à tort. La base vient de l'annotation, qui découpe parfois le mot d'une façon qui en change l'écriture.
+- **Erreurs trouvées, toutes de cette origine** : ٱ non écrit (`لِلَّذِين`, `بِسْم`, `فَأْتُوا`) ; `ٱلَّيْل` lu `يْل` (73 mots) ; dernière lettre de la racine fondue dans le pronom (`ءَامَنَّا`, `كُنَّا`, `مِتُّم`) ; petit alif
+  et alif (`كِتَٰب` / `كِتَاب`, `صَلَوٰة` / `صَلَات`) ; ة et ت (`رَحْمَة` / `رَحْمَته`) ; ا muet et chaise de la hamza ; ى doublé (`إِلَىّ`) ; `إِذًا` confondu avec `إِذ`.
+- **Correction** (`pairs.base_commune`) : 7 923 mots changent d'étiquette, 905 sont réellement rapprochés d'un mot qu'ils ne rejoignaient pas ; 251 bases réunies. Le contrôle dans l'autre sens ne trouve que trois
+  réunions de lemmes différents, qui sont un même mot étiqueté de deux façons (`فِئَت`, `تُقَات`, `حَسْرَت`). Trois tests refont ces contrôles à chaque fois.
+- **Une seconde erreur, trouvée en vérifiant la première** : après le calcul entier, la paire signalée (16:84 / 48:22) n'était **toujours pas** lue dans les équations. Une autre règle y tenait la لِ collée pour une
+  différence (`لَه` n'est pas `بِه`). Pour ٱلَّذِى, ٱلَّذِين, ٱلَّتِى, la lettre collée est maintenant un petit vide, comme pour un mot plein. La paire elle-même est devenue un test.
+- **Portes** : segments 35 064 → 35 089 (26 entrent, 1 sort) ; versets 43 663 → 43 682 (19 entrent, 0 sort). Exemples entrés : 16:22 / 16:60, 3:12 / 39:71, 69:28 / 111:2, 25:38 / 50:12.
+  La paire qui sort, 10:60 / 39:47, n'était entrée qu'à cause de l'erreur : faute de reconnaître `لِلَّذِين`, le calcul ne voyait qu'une zone de différence ; il y en a deux.
+- **Où vont les paires éparses** : 108 changent d'équation, dont 47 avec `لِلَّذِين` / `لِلَّذِى` / `لِلَّتِى`. 96 gardent leur sorte. 12 en changent : 16:84 / 48:22, 21:39 / 74:31 et 5:73 / 8:38 deviennent un petit bloc ; 2:101 / 52:47 et
+  7:182 / 52:47 un moule accepté ; 2:212 / 39:47, 4:137 / 49:11, 30:33 / 39:49 et 36:23 / 43:86 ont deux mots pleins ou plus ; 13:32 / 30:47, 10:61 / 41:22 et 10:61 / 29:48 vont dans l'ordre inverse.
+  Les douze restent dans le registre. Deux autres quittent les mots épars : 10:60 / 39:47 (sortie) et une que le registre lit maintenant autrement. Il y a donc 6 290 paires éparses.
+- **Les groupes** : 2:74 va avec 11:123 (`بِغَٰفِل عَمَّا تَعْمَلُون`) ; les liens les plus forts (le plus long passage d'un seul tenant) réunissent maintenant les textes les premiers.
+- **Les réponses de l'auteur** sont dans `jugements_equations.json`, suivi par git, attachées aux deux textes de chaque paire : corriger une base ne les perd plus. 20 équations se sont réécrites, toutes ont gardé leur réponse.
+- **Le ف, mesuré** (règle écrite avant : dans le même vide de l'équation, un mot de chaque texte porte un ف collé que l'équation ne compte pas ; après مَن, إِن, مَا, إِذَا, لَمَّا, أَمَّا). 3 001 mots portent un ف collé. Dans les paires éparses :
+  81 sur 6 290 ont ce ف en réponse sans que l'équation le montre ; dans les autres paires, 278. Dans les paires jugées de la sorte « tout est séparé » : avec ce ف, 5 oui, 8 non, 1 « je ne sais pas » ; sans lui, 38, 114 et 28.
+  Le ف aide un peu mais ne décide pas.
+- **Où il est pris en charge** : « Composition des mots » (lettres avant la base), « Les حروف dans les paires » (section 5 : فَ / ∅, face à face). **Où il ne l'est pas** : dans les équations et les moules. Question M-134 (2).
+- **Les trois sortes** (`tri_epars`, page « Ce qui reste, ce qui sort », colonne `tri`) : restent sans question 5 148, par un mot peu répandu 26, jugées par l'auteur 25 ; petites formules 516, et 42 avec une racine ; liste à part 121 + 22 ;
+  non 121 ; moules mixtes 217 ; sans réponse 52 (`مَن … ٱللَّه`). **Le registre n'a pas changé** : la page montre d'abord ce qui bougera. Question M-134 (1).
+- **Limites qui restent** : `ذَا` (accusatif de ذُو, 16 mots) a la même base que celui de `هَٰذَا` ; `مَا`, `لَا`, `مَن` ont une base par écriture, la nature les distingue dans les équations seulement ; `بَصْطَة` / `بَسْطَة` restent deux bases.
+  Laissées différentes exprès : les terminaisons (`كَٰفِرُون` / `كَٰفِرِين`, `أَبُو` / `أَبَا`, les duels), `يَكُن` / `يَك`, `يَتَذَكَّر` / `يَذَّكَّر`. Ce sont des formes différentes dans le texte. Question M-134 (3).
+- **Vérification** : 49 fichiers de tests sur 49, 42 contrôles justes sur 42. Calcul entier sur a938abd (3 479 s) ; après la seconde correction (cd72764), les pages des mots épars et le dehors sont refaits, seuls touchés.

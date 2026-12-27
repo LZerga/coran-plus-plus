@@ -29,7 +29,7 @@ def test_niveaux():
 def test_chiffres_souple(souple):
     res = R.resume(souple)
     assert res["paires"] == {"A": 1505, "B": 609}          # M-134 : 10:63 / 12:57 (ٱلَّذِين / لِلَّذِين ءَامَنُوا و كَانُوا يَتَّقُون)
-    assert res["inclusions"] == {"A": 69, "B": 111}
+    assert res["inclusions"] == {"A": 70, "B": 111}     # M-134 : la même paire, 10:63 tout entier dans 12:57
     assert res["paires_c"] == 146
     assert (res["refrains"], res["formules"]) == (77, 422)
 
