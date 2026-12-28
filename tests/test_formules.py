@@ -86,3 +86,13 @@ def test_m48_waw_finale_coupee():
     avec = {f.texte: f for f in FO.formules(r, aj, set(), mots_min=3, couper_fin={W})}
     assert "a b c w" in sans and "a b c w" not in avec and "w a b c" in avec
     assert avec["a b c"].apres[W] == 2 and avec["a b c"].occurrences == 2
+
+
+def test_deux_mots_dont_un_mot_plein():
+    """M-135 : فِى ٱلْأَرْض est une formule courte même si ses deux mots sont très fréquents ; la واو ne fait pas le second mot."""
+    r = _r([("fi ard x", ["1:1"], True), ("y fi ard", ["2:1"], True), ("w ard z", ["3:1"], True), ("t w ard", ["4:1"], True)])
+    aj, Q = AJ.ajza([t.forms for t in r.textes]), {"fi", "ard", "w"}
+    assert not FO.formules(r, aj, Q, couper_fin={"w"})
+    fs = {f.texte: f for f in FO.formules(r, aj, Q, couper_fin={"w"}, pleins={"ard"})}
+    assert set(fs) == {"fi ard"} and fs["fi ard"].courte
+    assert not FO.formules(r, aj, Q, couper_fin={"w"}, pleins={"autre"})          # deux constantes : pas une formule

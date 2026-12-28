@@ -1,5 +1,7 @@
 """M-124, M-125 : l'équation commune d'une paire éparse, sa sorte, son moule, les contrôles, les pages."""
 
+import collections
+
 import pytest
 
 from etude import epars_problemes as EP
@@ -183,3 +185,24 @@ def test_un_lien_qui_ne_dit_rien_de_plus():
     cle = (("man", "autre"), ("…", ""), ("a", "mot", "r"))
     assert EP.noyaux(list("abcd"), forts) == [["a", "b", "c", "d"]]
     assert EP.noyaux(list("abcd"), EP.liens_proches(list("abcd"), cle, T, forts, CX)) == [["a", "b"], ["c", "d"]]
+
+
+def test_le_fa_du_moule():
+    """M-135 : مَن … فَـ▢ : un ف collé dans les deux textes, dans le même vide, après un ouvrant."""
+    def paire(a, b, fa):
+        A, B = _t(1, a), _t(2, b)
+        cx = EP.Contexte({}, {r: ("فَ",) for r in fa})
+        eq = EP.equation(A, B, cx)
+        p = EP.Paire("S1", "a", "b", eq, EP.MOULE, True, EP.ecrire_cle(A, B, eq, cx))
+        p.petits, p.fa = tuple((A[i].forme, 0) for i, *_ in eq), EP.fa_du_moule(A, B, eq, cx)
+        return EP.ecrire_moule(p, {c: collections.Counter({c[0]: 1}) for c in p.cle if c[0] != "…"})
+    assert paire("مَن x:a y:b r:z", "مَن v:c t:d r:z", {"1:1:3", "2:1:3"}) == f"مَن … {EP.FA} … z"
+    assert paire("مَن r:z y:b", "مَن r:z t:d", {"1:1:3", "2:1:3"}) == f"مَن z … {EP.FA}"
+    assert paire("مَن x:a y:b r:z", "مَن v:c t:d r:z", {"1:1:3"}) == "مَن … z"                  # un seul des deux textes
+    assert paire("hum x:a y:b r:z", "hum v:c t:d r:z", {"1:1:3", "2:1:3"}) == "hum … z"           # pas d'ouvrant
+
+
+def test_la_formule_de_la_paire():
+    T = {"a": [_t(1, "x h:fi r:ard")], "b": [_t(2, "h:fi r:ard s:y")]}
+    p = EP.Paire("S1", "a", "b", EP.equation(T["a"][0], T["b"][0], CX), EP.COLLE, True)
+    assert EP.formule_de(p, T, {("fi", "ard")}) == "fi ard" and EP.formule_de(p, T, set()) == ""

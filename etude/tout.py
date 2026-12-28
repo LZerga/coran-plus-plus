@@ -46,6 +46,7 @@ ETAPES = [   # (nom, arguments de python)
     ("le segment seul (M-111)", ["-m", "etude.segment_seul"]),
     ("les mots épars (M-123)", ["-m", "etude.mots_epars"]),
     ("les mots épars : le rangement, les moules (M-124, M-125)", ["-m", "etude.epars_problemes"]),
+    ("le registre des segments, une fois les mots épars triés (M-135)", ["-m", "etude.registre"]),
     ("les حروف dans le Coran (M-122)", ["-m", "etude.huruf_coran"]),
     ("les حروف dans les paires (M-108, M-122)", ["-m", "etude.vue_huruf"]),
     ("essai M-108 : la porte relue", ["-m", "etude.essai_m108"]),
@@ -61,7 +62,7 @@ ETAPES = [   # (nom, arguments de python)
 # M-117 : ces étapes lisent les tables du calcul principal et n'écrivent que leurs propres fichiers ; elles vont trois à la fois
 ENSEMBLE = {"etude.calcul_couverture", "etude.dehors", "etude.composition", "etude.essai_m96", "etude.essai_m98", "etude.essai_m104",
             "etude.listes_m106", "etude.structures_huruf", "etude.familles_huruf", "etude.segment_seul", "etude.huruf_coran", "etude.vue_huruf",
-            "etude.essai_m108", "etude.essai_m119", "etude.mots_epars"}      # epars_problemes à part : il relit et réécrit les tables de mots_epars
+            "etude.essai_m108", "etude.essai_m119", "etude.mots_epars"}      # epars_problemes à part : il relit et réécrit les tables de mots_epars ; registre lit son tri
 
 
 def _groupes(etapes) -> list[list]:

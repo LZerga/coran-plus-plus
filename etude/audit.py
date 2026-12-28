@@ -197,10 +197,11 @@ def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: s
 
 
 def registre(d: str, desc: list[dict], n_textes: int, n_segments: int,
-             formules_a_part: bool = False, idx: dict | None = None) -> tuple[list[dict], dict]:
+             formules_a_part: bool = False, idx: dict | None = None, sortent: dict | None = None) -> tuple[list[dict], dict]:
     """M-95 : le registre (pages `registre_<d>_*.html`) contient toutes les paires, chacune sous ses deux textes ; chaque
     texte a une première place, et une seule ; chaque segment (ou verset) est à sa place. M-115 : avec `formules_a_part`,
-    une paire « formule seule » n'y est pas lue, et ses deux textes renvoient à sa formule."""
+    une paire « formule seule » n'y est pas lue, et ses deux textes renvoient à sa formule. M-135 : une paire de `sortent` ({numéro : sort})
+    n'y est pas lue ; elle l'est dans la page de son sort."""
     out = []
     vus, places, renvois, tailles = collections.Counter(), collections.Counter(), 0, {}
     renvoi_f: dict[int, set] = collections.defaultdict(set)
@@ -225,11 +226,18 @@ def registre(d: str, desc: list[dict], n_textes: int, n_segments: int,
         renvois += h.count("class='er'")
     ids = [x["id"] for x in desc]
     fo = {x["id"] for x in desc if formules_a_part and x.get("formule")}
-    mal = [i for i in ids if vus[i] != (0 if i in fo else 2)] + [i for i in vus if i not in set(ids)]
+    sortent = sortent or {}
+    mal = [i for i in ids if vus[i] != (0 if i in fo or i in sortent else 2)] + [i for i in vus if i not in set(ids)]
     out.append(controle("chaque paire sous ses deux textes", "dans le registre, chaque paire de la porte se lit sous ses deux "
-                        "textes (deux fois), et aucune autre ; une paire « formule seule » (M-115) n'y est pas lue", not mal,
+                        "textes (deux fois), et aucune autre ; une paire « formule seule » (M-115) ou sortie (M-135) n'y est pas lue", not mal,
                         f"{_n(sum(1 for i in ids if vus[i] == 2))} paires sur {_n(len(ids))} lues deux fois, {_n(len(fo))} "
-                        f"« formule seule » non lues ; {len(mal)} écart(s)", mal))
+                        f"« formule seule » non lues, {_n(len(sortent))} sorties ; {len(mal)} écart(s)", mal))
+    if sortent:
+        from .registre import PAGE
+        lues = {f: set(re.findall(r"\bS\d{5}\b", (SORTIES / f).read_text(encoding="utf-8"))) for f in set(PAGE.values())}
+        perdues = [i for i, v in sortent.items() if i not in lues[PAGE[v]]]
+        out.append(controle("aucune paire perdue", "chaque paire sortie du registre se lit dans la page où elle va (M-135)", not perdues,
+                            f"{_n(len(sortent) - len(perdues))} paires sur {_n(len(sortent))} ; {len(perdues)} perdue(s)", perdues))
     if fo:
         idx = idx or {}
         sans_renvoi = [x["id"] for x in desc if x["id"] in fo
@@ -247,7 +255,7 @@ def registre(d: str, desc: list[dict], n_textes: int, n_segments: int,
                         f"{_n(total)} lignes ({_n(renvois)} renvois) pour {_n(n_segments)} {'segments' if d == 'souple' else 'versets'}"))
     entree = SORTIES / f"registre_{d}.html"
     n_a3 = entree.read_text(encoding="utf-8").count("class='pr a3'") if entree.exists() else 0
-    m_a3 = sum(1 for x in desc if x["marque"])
+    m_a3 = sum(1 for x in desc if x["marque"] and x["id"] not in sortent)
     out.append(controle("liste des paires « à vérifier (A3) »", "la page d'entrée du registre réunit les paires marquées",
                         n_a3 == m_a3, f"{n_a3} paires listées, {m_a3} marquées"))
     return out, {"pages": len(pages), "paires_lues_deux_fois": sum(1 for i in ids if vus[i] == 2), "renvois": renvois,
@@ -391,12 +399,14 @@ def main() -> None:
         r = R.recenser(units, d, params)
         desc = _lire(f"description_{d}.csv")
         ctl = verifier(d, r, nb, params)
+        from . import tri_epars as TR
         from .description import alignement as choix_alignement, huruf as choix_huruf, ordre_inverse
         c_coul, alignement = couleurs_refaites(r, desc, ordre_inverse(params), choix_alignement(params),
                                                     choix_huruf(params))
         c_reg, reg = registre(d, desc, len(r.textes), r.n_segments,                      # M-115
                               bool(params["description"].get("formules_a_part")),
-                              {" ".join(t.forms): k for k, t in enumerate(r.textes)})
+                              {" ".join(t.forms): k for k, t in enumerate(r.textes)},
+                              {k: v for k, v in TR.lire().items() if v not in TR.RESTENT} if d == "souple" else None)   # M-135
         res[d] = {"controles": ctl + [c_coul] + c_reg, "paires": len(desc), "alignement": alignement, "registre": reg,
                   "mots_seuls": mots_seuls(desc)}
         for c in res[d]["controles"]:

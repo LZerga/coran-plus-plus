@@ -96,7 +96,8 @@ def main() -> None:
         occ_d = RG.occurrences(units, rec[d])
         fo[d] = FO.formules(rec[d], aj[d], por[d].surveilles, occ_d,                           # M-48
                             params.get("formules", {}).get("mots_min", 3),
-                            FO.waw_detachee(units) if params.get("formules", {}).get("couper_waw_finale") else None)
+                            FO.waw_detachee(units) if params.get("formules", {}).get("couper_waw_finale") else None,
+                            FO.mots_pleins(rec[d]) if params.get("formules", {}).get("courte_mot_plein") else None)   # M-135
         res_fo[d] = FO.resume(fo[d])
         typ[d] = TY.classer(rec[d], por[d].fiches, cxy[d], params, por[d].surveilles)   # typologie (M-35 ; M-58 : par la forme)
         res_ty[d] = TY.resume(typ[d])
@@ -116,7 +117,7 @@ def main() -> None:
     tables.mkdir(parents=True, exist_ok=True)
     desc = {}
     from . import hors_porte as HP                                               # M-117
-    signaux = HP.ecrire(rec, por, {d: {f.texte for f in fo[d]} for d in rec}, params, tables)
+    HP.ecrire(rec, por, {d: {f.texte for f in fo[d]} for d in rec}, params, tables)
     for d, r in rec.items():
         R.table_paires(r).to_csv(tables / f"paires_{d}.csv", index=False, encoding="utf-8-sig")
         R.table_paires(r, r.paires_c).to_csv(tables / f"paires_niveau_C_{d}.csv", index=False, encoding="utf-8-sig")
@@ -132,9 +133,9 @@ def main() -> None:
         desc[d] = DS.resume(lignes_d)
         struct_d = DS.structures(r, por[d].structures, params)                  # M-113 : les structures de حروف
         DS.ecrire_structures(struct_d, tables / f"structures_{d}.csv")
-        PRE.ecrire(units, r, lignes_d, SORTIES, struct_d,                        # M-95 : le registre, par sourate
-                   bool(params["description"].get("formules_a_part")),         # M-115
-                   signaux if d == "souple" else None)                          # M-117
+        if d == "aya":                                                           # M-95 : le registre des versets, par sourate
+            PRE.ecrire(units, r, lignes_d, SORTIES, struct_d, bool(params["description"].get("formules_a_part")))   # M-115
+        # M-135 : le registre des segments attend le tri des mots épars (étape `registre`)
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], params), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":

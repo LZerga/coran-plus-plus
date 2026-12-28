@@ -1,6 +1,7 @@
-"""M-134 : les trois sortes (M-133 (1), acceptée par l'auteur), appliquées aux paires éparses. Le tri est montré **avant** que le registre ne change.
+"""M-134, M-135 : les trois sortes (M-133 (1), acceptée par l'auteur), appliquées aux paires éparses, puis au registre des segments (`registre`).
 
-- **La petite formule** : le mot plein et ce qui le touche (فِى ٱلْأَرْض), seuls (M-124) ou avec une racine en plus. Elle a son entrée à part.
+- **La petite formule** : le mot plein et ce qui le touche (فِى ٱلْأَرْض), seuls (M-124) ou avec une racine en plus. Elle va à « Formules »
+  (M-135, l'auteur : deux mots qui se répètent dans le même ordre sont une formule).
 - **Tout est séparé, un mot peu répandu** : la paire reste. Un mot peu répandu : sa racine (ou lui-même, s'il n'en a pas) se trouve dans
   `repandu_max` textes différents au plus.
 - **Tout est séparé, des mots répandus seulement** : la forme ne décide pas, on suit la réponse de l'auteur, paire par paire.
@@ -11,16 +12,18 @@ base ne les perd pas. Entre deux groupes cochés d'une réponse « une partie se
 from __future__ import annotations
 
 import collections
+import csv
 import json
 
 from . import epars_problemes as EP
-from .chemins import ETUDE_DIR
+from .chemins import ETUDE_DIR, SORTIES
 
 JUGEMENTS = ETUDE_DIR / "jugements_equations.json"
 RESTE, RARE, JUGEE = "reste : sans question", "reste : un mot peu répandu", "reste : jugée par vous"
-FORMULE, FORMULE_R = "petites formules : la formule seule", "petites formules : avec une racine en plus"
+FORMULE, FORMULE_R = "va à « Formules » : la formule seule", "va à « Formules » : avec une racine en plus"
 UN_SEUL, SAIT_PAS, NON = "liste à part : un seul mot commun", "liste à part : « je ne sais pas »", "sort : « non »"
 MIXTE, ATTEND = "moules mixtes : la page déjà prévue", "attend votre réponse"
+FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, ATTEND)      # sans réponse, une paire reste
 SORTS = (RESTE, RARE, JUGEE, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, MIXTE, ATTEND)
 SELON = {"oui": JUGEE, "non": NON, "incertain": SAIT_PAS}
 
@@ -35,6 +38,12 @@ def avis() -> dict[frozenset, dict]:
                 raise ValueError(f"tri_epars : deux réponses pour une paire, {p['refs']}")
             out[k] = {"v": p["v"], "equation": x["equation"], "commentaire": x["commentaire"]}
     return out
+
+
+def lire(sorties=SORTIES) -> dict[str, str]:
+    """{numéro de la paire : son sort}, relu dans `epars_equations.csv`. Les paires qui ne sont pas éparses n'y sont pas : elles restent."""
+    with open(sorties / "tables" / "epars_equations.csv", encoding="utf-8-sig", newline="") as g:
+        return {x["id"]: x["tri"] for x in csv.DictReader(g)}
 
 
 def repandus(T: dict):

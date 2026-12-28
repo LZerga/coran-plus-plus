@@ -3,7 +3,7 @@ sur le seul alignement du comparateur, `couleurs.codes`), ses marques ; sans cla
 
 Table `tables/description_<découpage>.csv` : une ligne par paire de la porte (mêmes paires, même ordre, mêmes
 numéros que `fiches_<découpage>.csv`) : `id`, `porte`, les deux textes et leurs références, `couleurs`, `marque`.
-`python -m etude.description` : la table et le registre, depuis les tables de la porte (sans refaire la porte)."""
+`python -m etude.description` : la table et le registre des versets, depuis les tables de la porte (sans refaire la porte)."""
 
 from __future__ import annotations
 
@@ -182,7 +182,8 @@ def main() -> None:
         rows = lignes(r, fiches, params)
         ecrire_table(rows, SORTIES / "tables" / f"description_{d}.csv")
         res[d] = resume(rows)
-        PRE.ecrire(units, r, rows, SORTIES)
+        if d == "aya":                                       # M-135 : celui des segments vient de `python -m etude.registre`
+            PRE.ecrire(units, r, rows, SORTIES)
         print(d, len(rows), round(time.time() - t0), flush=True)
     (SORTIES / "tables" / "description.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=1))

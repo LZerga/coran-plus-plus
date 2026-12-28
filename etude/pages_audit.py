@@ -267,7 +267,7 @@ def page_controle(a: dict, m: dict) -> str:
         ("1", "Une grande part des paires n'était dans aucune page",
          f"segments : {nb(vu(ms))} paires montrées sur {nb(ms.get('paires', 0))} ; versets : {nb(vu(mv))} sur "
          f"{nb(mv.get('paires', 0))}",
-         f"le registre : toutes les paires, chacune sous ses deux textes ({nb(rs['paires_lues_deux_fois'])} sur "
+         f"le registre : chaque paire sous ses deux textes, sauf celles que vos décisions ont fait sortir (M-135) ({nb(rs['paires_lues_deux_fois'])} sur "
          f"{nb(s['paires'])} en segments, {nb(rv['paires_lues_deux_fois'])} sur {nb(v['paires'])} en versets), "
          f"114 pages par découpage (la plus lourde : {str(rv['taille_max_mo']).replace('.', ',')} Mo)", "réglé"),
         ("2", "Les couleurs dépendaient d'une règle de l'analyse",

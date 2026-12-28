@@ -5,7 +5,8 @@ Un seul sens : une **formule** est une suite fixe de mots identiques qui revient
   même façon ;
 - un texte répété (même segment à plusieurs endroits) d'au moins `mots_min` mots, même s'il n'est jamais pris dans un
   texte plus long ;
-- **formule courte** (marquée) : les mêmes, de 2 mots, dont au moins un mot non surveillé (M-16).
+- **formule courte** (marquée) : les mêmes, de 2 mots, dont au moins un mot non surveillé (M-16) ou un **mot plein** (M-135 : un mot à
+  racine ou un nom propre, même très fréquent : فِى ٱلْأَرْض, ٱلَّذِين ءَامَنُوا ; la واو seule ne fait pas le second mot).
 Pour chaque occurrence : la place dans le segment (tout le segment, début, fin, milieu) et la fin de verset. La formule
 est **entière** dans un texte qu'elle remplit tout entier, **partagée** dans les autres. Description seulement.
 
@@ -71,12 +72,19 @@ def waw_detachee(units) -> set[str]:
     return set(units.loc[units["part"] == 1, "form"])
 
 
+def mots_pleins(r) -> set[str]:
+    """M-135 : les formes à racine, ou nom propre dans l'annotation (la même définition que les mots épars, M-125)."""
+    from . import huruf as HU
+    pos = HU.contexte()[0]
+    return {e.form for t in r.textes for e in t.seg.els if e.root or pos.get(e.ref) == "PN"}
+
+
 def formules(r, aj: dict, Q: set[str], occ_textes: dict[int, list[tuple[str, bool]]] | None = None,
-             mots_min: int = 3, couper_fin: set[str] | None = None) -> list[Formule]:
+             mots_min: int = 3, couper_fin: set[str] | None = None, pleins: set[str] | None = None) -> list[Formule]:
     """`aj` : les أجزاء fermés (ajza.ajza) ; `Q` : mots surveillés ; `occ_textes` : pour chaque texte, (verset, fin de
     verset ?) de chaque occurrence (regles.occurrences) ; à défaut, la première occurrence vaut pour toutes.
     `couper_fin` (M-48, décision du 2026-11-30) : un mot de cet ensemble (la واو mise à part) en dernière position sort
-    de la formule ; il reste visible dans « après »."""
+    de la formule ; il reste visible dans « après ». `pleins` (M-135) : voir `mots_pleins`."""
     F = [t.forms for t in r.textes]
 
     def occs(k: int) -> list[tuple[str, bool]]:
@@ -88,7 +96,8 @@ def formules(r, aj: dict, Q: set[str], occ_textes: dict[int, list[tuple[str, boo
     def garder(g) -> bool | None:                       # None : pas une formule ; sinon « courte » ?
         if len(g) >= mots_min:
             return False
-        if len(g) == mots_min - 1 and any(w not in Q for w in g):
+        if len(g) == mots_min - 1 and (any(w not in Q for w in g) or (
+                any(w in (pleins or ()) for w in g) and not any(w in (couper_fin or ()) for w in g))):
             return True
         return None
 
@@ -205,7 +214,7 @@ def main() -> None:
     Q = PO.surveilles(r.textes, params)
     pf = params.get("formules", {})
     fs = formules(r, AJ.ajza([t.forms for t in r.textes]), Q, RG.occurrences(units, r), pf.get("mots_min", 3),
-                  waw_detachee(units) if pf.get("couper_waw_finale") else None)
+                  waw_detachee(units) if pf.get("couper_waw_finale") else None, mots_pleins(r) if pf.get("courte_mot_plein") else None)
     table(fs).to_csv(SORTIES / "tables" / "formules_souple.csv", index=False, encoding="utf-8-sig")
     (SORTIES / "formules_souple.html").write_text(page_formules(fs, "souple"), encoding="utf-8")
     import json

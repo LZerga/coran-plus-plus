@@ -41,7 +41,7 @@ ETAGES = [
     {"id": "paires", "niveau": "description", "nom": "Les paires",
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
-         ("registre_souple.html", "Registre", "toutes les paires de la porte, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) »", True),
+         ("registre_souple.html", "Registre", "les paires, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) » ; où lire celles qui en sont sorties (M-135)", True),
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
          ("essai_m108.html", "Essai M-108", "la porte relue avec la règle des حروف : les paires qui restent, sortent, entrent ; rien de changé", False),
          ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),
@@ -51,7 +51,7 @@ ETAGES = [
      "phrase": "Les paires qui n'ont que des mots communs, sans suite de trois mots : décrites et rangées avant toute analyse ; lesquelles sont de vrais متشابهات (M-123 à M-125).",
      "pages": [
          ("epars_problemes.html", "Le rangement", "les paires de mots épars rangées par ce qu'elles ont en commun dans le même ordre ; la liste à part ; l'ordre inverse (M-124, M-125)", False),
-         ("epars_tri.html", "Ce qui reste, ce qui sort", "vos réponses appliquées, paire par paire : ce qui restera dans le registre, les petites formules, la liste à part (M-134)", False),
+         ("epars_tri.html", "Ce qui reste, ce qui sort", "vos réponses appliquées, paire par paire : ce qui reste dans le registre, ce qui en est sorti et où le lire (M-134, M-135)", False),
          ("epars_juger.html", "Équations à juger", "vos réponses, là où le lien est mince : ces groupes vont-ils ensemble ? (M-125, M-131)", False),
          ("epars_rangees.html", "Paires acceptées", "les paires à un mot plein que vous avez acceptées : par le mot plein, et par le moule (M-130)", False),
          ("moules.html", "Les moules", "leur typologie : de quoi le moule est fait, comment il se tient, où est le vide (M-125)", False),
@@ -84,7 +84,7 @@ ETAGES = [
      "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les formules, les أجزاء, les squelettes.",
      "pages": [
          ("parties_souple.html", "Parties communes", "une fiche par partie commune, en tableau coloré : ses textes, ce qui change autour, ses prolongements, ses familles (M-65, M-81)", True),
-         ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48)", True),
+         ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48) ; les paires qui ne tiennent qu'à une formule (M-135)", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris (M-66)", False)]},
     {"id": "familles", "niveau": "analyse", "nom": "Les familles",

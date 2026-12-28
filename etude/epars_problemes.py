@@ -1,4 +1,5 @@
-"""M-124, M-125 : ranger les paires de mots épars, et montrer celles qui posent problème. Description : rien n'est exclu du registre.
+"""M-124, M-125 : ranger les paires de mots épars, et montrer celles qui posent problème. Description. Le tri (`tri_epars`) dit ce qui
+reste dans le registre ; `registre` l'applique (M-135).
 
 - **Mot plein** : un mot à racine, ou un nom propre. Tout le reste (les حروف, ٱلَّذِين, مَن, هُم…) est une **constante**.
 - **Le même mot** (M-125) : même base et même racine, à l'écriture près (`pairs.base_commune`, M-126). Une constante :
@@ -13,6 +14,8 @@
 - **Le noyau**, ou groupe (M-130, M-131) : dans une équation, les textes liés deux à deux par une paire plus forte qui dit plus que l'équation.
 - **Le petit vide** (M-127) : un mot du moule reste fixe par sa base ; ce qui change à son bord (une lettre collée avant, un pronom ou
   une terminaison après) est un petit vide, écrit du côté où il est : ▢ٱللَّه, قَبْلـ▢. Il répond aussi à « où est le vide ».
+- **Le ف du moule** (M-135) : après مَن, إِن, مَا…, un mot qui commence par un ف collé dans les deux textes, dans le même vide : le moule s'écrit
+  مَن … فَـ▢. Le ف est une constante de plus ; il se voit, et ne décide pas si deux textes vont ensemble.
 
 `python -m etude.epars_problemes` : `tables/epars_equations.csv` (une paire par ligne), `tables/epars_problemes.json`, pages
 `epars_problemes.html`, `epars_tri.html`, `epars_juger.html`, `epars_rangees.html`, `moules.html`, `moules_mixtes.html` (`pages_moules`)."""
@@ -164,6 +167,7 @@ class Paire:
     petits: tuple = ()                                  # M-127 : pour chaque élément de `eq`, (écrit avec son petit vide, son côté)
     genre: str = ""                                     # M-130 : MOULE et RACINE seulement
     croises: tuple = ()                                 # INVERSE : les mots communs que l'ordre écarte
+    fa: tuple = ()                                      # M-135 : les ف du moule, voir `fa_du_moule`
 
 
 def nom_plein(m: ME.Mot) -> str:
@@ -317,7 +321,7 @@ def petit_vide(x: ME.Mot, y: ME.Mot, cx: Contexte) -> tuple[str, int]:
     k = 0
     while k < min(len(a[0]), len(b[0])) and a[0][-1 - k] == b[0][-1 - k]:
         k += 1
-    if x.racine == "أله" and x.base[:1] == "\u0671":     # لِلَّه / ٱللَّه : le ٱ n'est pas écrit après لِ
+    if T_ALLADHI.match(x.base) or (x.racine == "أله" and x.base[:1] == "\u0671"):     # لِلَّه / ٱللَّه, لِلَّذِين / ٱلَّذِين : le ٱ n'est pas écrit après لِ
         noyau, k = x.base, 0
     elif not ap or k:                                   # la fin (أُولَٰئِك) ou le début (بِـَٔايَٰت) est écrit : la hamza y garde sa chaise
         noyau = a[1] if k else next((c for c in (a[1], b[1]) if c[:1] not in "\u0640ئؤ"), x.base)
@@ -329,6 +333,26 @@ def petit_vide(x: ME.Mot, y: ME.Mot, cx: Contexte) -> tuple[str, int]:
     return ("▢" if av else "") + mot + fin, av + 2 * ap
 
 
+OUVRANTS = {"مَن", "إِن", "مَا", "إِذَا", "لَمَّا", "أَمَّا"}      # les bases après lesquelles un ف est regardé (règle écrite avant le calcul, M-134)
+FA = "فَ\u0640▢"
+
+
+def fa_du_moule(A, B, eq: list, cx: Contexte) -> tuple:
+    """M-135 : ((éléments de l'équation avant le ف, place dans A, place dans B, l'ouvrant), …) : dans un même vide de l'équation, le premier
+    mot de chaque texte qui porte un ف collé, quand un ouvrant est déjà passé."""
+    def premier(W, a, b):
+        return next((k for k in range(a, b) if any(x[:1] == "ف" for x in cx.avant.get(W[k].ref, ()))), None)
+    out, ouvrant = [], ""
+    for n, (i, j) in enumerate(zip([-1] + [e[0] for e in eq], [-1] + [e[1] for e in eq])):
+        if n and A[i].base in OUVRANTS and A[i].sorte != "racine":
+            ouvrant = A[i].base
+        fin = eq[n][:2] if n < len(eq) else (len(A), len(B))
+        k, l = premier(A, i + 1, fin[0]), premier(B, j + 1, fin[1])
+        if ouvrant and k is not None and l is not None:
+            out.append((n, k, l, ouvrant))
+    return tuple(out)
+
+
 def cote(p: Paire) -> str:
     """Le côté des petits vides de la paire, tous ses mots ensemble."""
     c = {k for _, k in p.petits}
@@ -337,15 +361,34 @@ def cote(p: Paire) -> str:
 
 def ecrire_moule(p: Paire, noms: dict) -> str:
     """L'équation de la paire avec ses petits vides."""
-    q = iter(p.petits)
-    out = []
+    q, fa = iter(p.petits), {x[0] for x in p.fa}
+    out, n = [], 0
     for c in p.cle:
         if c[0] == "…":
-            out.append("…")
+            out += ["…", FA, "…"] if n in fa else ["…"]
         else:
             t, k = next(q)
+            n += 1
             out.append(t if k else nom((c,), noms))
+    if n in fa:
+        out += ["…", FA]
     return " ".join(out) or "rien"
+
+
+def formule_de(p: Paire, T: dict, formules: set) -> str:
+    """M-135 : la formule que tient la paire : la plus longue suite de mots identiques et voisins de l'équation qui est une formule de M-48."""
+    A, B = T[p.a][0], T[p.b][0]
+    memes, best = {(i, j) for i, j, _ in p.eq if A[i].forme == B[j].forme}, ()
+    for i, j in memes:
+        k = 1
+        while (i + k, j + k) in memes:
+            k += 1
+        for m in range(k, 1, -1):
+            g = tuple(x.forme for x in A[i:i + m])
+            if g in formules:
+                best = max(best, g, key=len)
+                break
+    return " ".join(best)
 
 
 def densite(A, eq: list) -> float:
@@ -380,6 +423,7 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
             p = Paire(id_, a, b, eq, sorte_de(A, B, eq, len(k) >= 2 and x.serre and y.serre, cx), x.ordre == y.ordre,
                       ecrire_cle(A, B, eq, cx), typer(A, B, eq, cx))
             p.petits = tuple(petit_vide(A[i], B[j], cx) if w != P_RACINE else ("", 0) for i, j, w in eq)
+            p.fa = fa_du_moule(A, B, eq, cx)
             p.eloignee = p.sorte == DEUX and densite(A, eq) < par["densite_min"]
             p.genre = genre_de(A, B, eq) if p.sorte in (MOULE, RACINE) else ""
             if p.genre == G_COLLE and len(moule_seul(p.cle)) <= 2:
@@ -486,24 +530,31 @@ def main() -> None:
     s, rep = resume(ps, RV.jugements()), reponses()
     with open(SORTIES / "tables" / "typologie_souple.csv", encoding="utf-8-sig", newline="") as g:
         lignes = list(csv.DictReader(g))
+    with open(SORTIES / "tables" / "formules_souple.csv", encoding="utf-8-sig", newline="") as g:
+        formules = {tuple(x["formule"].split()) for x in csv.DictReader(g)}
     s["typologie"] = lien_typologie(ps, lignes)
     s["genres"] = dict(collections.Counter(p.genre for p in ps if p.genre))
     tri = TR.trier(ps, T, par)
     s["tri"] = dict(collections.Counter(tri.values()))
+    fo = {p.id: formule_de(p, T, formules) for p in ps if tri[p.id] in TR.FORMULES}
+    if not all(fo.values()):
+        raise ValueError(f"epars_problemes : petites formules absentes de « Formules » : {[k for k, v in fo.items() if not v]}")
+    s["fa"] = {"paires": sum(bool(p.fa) for p in ps), **collections.Counter(tri[p.id] for p in ps if p.fa)}
     forts = liens_forts(ps, ((x["texte_a"], x["texte_b"]) for x in lignes))
     with open(SORTIES / "tables" / "epars_equations.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)
-        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "vide_mot", "moule", "genre", "mot_plein", "moule_sans_mot", "eloignee", "jugement", "tri",
+        w.writerow(["id", "sorte", "place", "equation", "ordre_inverse", "fait_de", "tenue", "vide_milieu", "vide_bords", "vide_mot", "moule", "genre", "mot_plein", "moule_sans_mot", "eloignee", "jugement", "tri", "formule",
                     "refs_a", "refs_b", "texte_a", "texte_b"])
         for p in sorted(ps, key=lambda p: p.id):
             r = [" ".join(o[0].ref.rsplit(":", 1)[0] for o in T[t]) for t in (p.a, p.b)]
             w.writerow([p.id, p.sorte, place(p), nom(p.cle, noms), nom_inverse(p, noms), *p.type[:2], *p.type[2], cote(p), ecrire_moule(p, noms), p.genre,
                         *((nom((mot_du_moule(p.cle),), noms), nom(moule_seul(p.cle), noms)) if p.genre else ("", "")), p.eloignee,
-                        rep.get(signature(p.cle), "") if p.genre else "", tri[p.id], *r, p.a, p.b])
+                        rep.get(signature(p.cle), "") if p.genre else "", tri[p.id], fo.get(p.id, ""), *r, p.a, p.b])
     (SORTIES / "tables" / "epars_problemes.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     s["forts"], s["tri"] = forts, tri
     for nom_page, fonction in PM.PAGES.items():
         (SORTIES / nom_page).write_text(fonction(ps, noms, T, cx, s), encoding="utf-8")
+    PM.ecrire_section_formules(ps, T, cx, fo, SORTIES / "formules_souple.html")
     del s["forts"], s["tri"]
     print(json.dumps(s, ensure_ascii=False))
 

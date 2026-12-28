@@ -12,10 +12,11 @@ from etude import text as T
 
 def test_les_reponses_gardees():
     J = json.loads(TR.JUGEMENTS.read_text(encoding="utf-8"))
-    assert collections.Counter(x["reponse"] for x in J) == {"oui": 49, "non": 51, "incertain": 35, "partie": 3, "": 1}
+    assert collections.Counter(x["reponse"] for x in J) == {"oui": 49, "non": 52, "incertain": 35, "partie": 3}
     av = TR.avis()
     assert len(av) == sum(len(x["paires"]) for x in J) == 292
-    assert [T.skeleton(x["equation"]) for x in J if not x["reponse"]] == [T.skeleton("مَن … ٱللَّه")]
+    man = next(x for x in J if T.skeleton(x["equation"]) == T.skeleton("مَن … ٱللَّه"))          # M-135 : chacun des huit groupes à part
+    assert man["reponse"] == "non" and len(man["paires"]) == 52 and all(p["v"] == "non" for p in man["paires"])
 
 
 def test_une_partie_seulement():

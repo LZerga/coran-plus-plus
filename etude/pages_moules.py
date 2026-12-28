@@ -3,7 +3,8 @@
 - `epars_problemes.html` : le rangement, ce qui sort des paires (liste à part), l'ordre inverse, les paires éloignées ;
 - `epars_juger.html` : les équations où tout est séparé, ou qui ne tiennent qu'à une racine de plus, que l'auteur juge une à une (oui, non, incertain), enregistrées par `serveur.py` ;
 - `epars_rangees.html` : les paires qu'il a acceptées, par le mot plein et par le moule (M-130) ;
-- `epars_tri.html` : ce qui restera dans le registre et ce qui en sortira (M-134) ;
+- `epars_tri.html` : ce qui reste dans le registre et ce qui en est sorti (M-134, M-135) ;
+- dans `formules_souple.html`, la section des paires qui ne tiennent qu'à une formule (M-135) ;
 - `moules.html` : la typologie des moules en trois questions ;
 - `moules_mixtes.html` : les moules sans mot plein (حروف, mots sans racine)."""
 
@@ -17,22 +18,24 @@ from . import tri_epars as TR
 from .pages import E, nb, page
 from .pages_ensembles import CHERCHER, STYLE, _ar, _pc
 
-CSS = """<style>.pr .ar{font-size:20px;line-height:1.9}.k{border-bottom:2px solid var(--ink2)}.iv{background:var(--soft);border-bottom:2px dotted var(--ink2);border-radius:3px;padding:0 2px}
+CSS = """<style>.pr .ar{font-size:20px;line-height:1.9}.k{border-bottom:2px solid var(--ink2)}.vf{border-bottom:2px dotted var(--s1)}.iv{background:var(--soft);border-bottom:2px dotted var(--ink2);border-radius:3px;padding:0 2px}
 .f{background:color-mix(in srgb,var(--s1) 16%,transparent);border-bottom:2px solid var(--s1);border-radius:3px;padding:0 2px}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}@media (max-width:900px){.deux{grid-template-columns:1fr}}
 .rep{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:4px 0 0}.rep .com{flex:1;min-width:180px;font-size:14px;padding:3px}
 .juge{border-bottom:1px solid var(--line);padding:8px 0}.juge.fait{border-left:4px solid var(--s1);padding-left:10px}
 .barre{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);z-index:2}</style>"""
 LEGENDE = ("<p class='small'>Dans les paires : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> "
-           "· <span class='k'>constante</span> · <span class='iv'>mot commun, mais dans l'autre ordre</span>.</p>")
+           "· <span class='k'>constante</span> · <span class='iv'>mot commun, mais dans l'autre ordre</span> · <span class='vf'>mot qui commence par un ف du moule</span>.</p>")
 AR = "<bdi class='ar-i'>{}</bdi>".format
 
 
-def _texte(W, places: dict, autre: dict, cx, com) -> str:
+def _texte(W, places: dict, autre: dict, cx, com, fa=()) -> str:
     out = []
     for i, m in enumerate(W):
         w = places.get(i)
-        if w is None:
+        if i in fa:
+            out.append(f"<span class='vf'>{E(m.forme)}</span>")
+        elif w is None:
             out.append(f"<span class='iv'>{E(m.forme)}</span>" if EP.mot_plein(m, cx) and EP.nom_plein(m) in com else E(m.forme))
         else:
             cl = "k" if w < EP.P_RACINE else "cq" if w == EP.P_RACINE else "f" if m.forme == autre[i] else "cr"
@@ -47,8 +50,8 @@ def _ref(W) -> str:
 
 def montrer(p: EP.Paire, T: dict, cx) -> str:
     A, B, com = T[p.a][0], T[p.b][0], set(p.croises)
-    ta = _texte(A, {i: w for i, _, w in p.eq}, {i: B[j].forme for i, j, _ in p.eq}, cx, com)
-    tb = _texte(B, {j: w for _, j, w in p.eq}, {j: A[i].forme for i, j, _ in p.eq}, cx, com)
+    ta = _texte(A, {i: w for i, _, w in p.eq}, {i: B[j].forme for i, j, _ in p.eq}, cx, com, {x[1] for x in p.fa})
+    tb = _texte(B, {j: w for _, j, w in p.eq}, {j: A[i].forme for i, j, _ in p.eq}, cx, com, {x[2] for x in p.fa})
     return (f"<div class='pr'><div class='ar'>{ta}</div><div class='ar'>{tb}</div><div class='small'>{_ref(A)} / {_ref(B)} · {E(p.id)}"
             f"{' · éloignée' if p.eloignee else ''}</div></div>")
 
@@ -87,7 +90,7 @@ QUOI = {
     EP.RACINE: ("un mot plein sûr ; l'autre n'est parent que par la racine", ACCEPTEES),
     EP.INVERSE: ("deux mots communs, l'un avant l'autre ici, après là", "à voir (section 3)"),
     EP.SANS: ("des constantes, sans mot plein sûr", "<a href='moules_mixtes.html'>page à part</a>"),
-    EP.COLLE: ("un mot plein et les <bdi>حروف</bdi> qui le touchent, rien d'autre", "liste à part (section 2)"),
+    EP.COLLE: ("un mot plein et les <bdi>حروف</bdi> qui le touchent, rien d'autre", "<a href='formules_souple.html#paires'>Formules</a> (M-135)"),
     EP.SEUL: ("un seul mot, ou une seule constante, même répétée", "erreurs : liste à part (section 2)"),
 }
 
@@ -102,16 +105,16 @@ def page_problemes(ps, noms, T, cx, s) -> str:
     corps = f"""{STYLE}{CSS}
 <h1>Mots épars : le rangement</h1>
 <p>Les {nb(n)} paires de mots épars, rangées selon ce que les deux textes ont en commun <b>dans le même ordre</b> (M-124, corrigé
-en M-125). Le registre n'a pas encore changé : ce qui doit en sortir en sortira en une fois, après vos jugements.</p>
+en M-125). Vos jugements sont appliqués au registre (M-135) : <a href='epars_tri.html'>ce qui reste, ce qui sort</a>.</p>
 <ul><li><b>Un mot plein</b> : un mot à racine, ou un nom propre. <b>Une constante</b> : tout le reste, les <bdi>حروف</bdi>, mais aussi
 {AR("ٱلَّذِين")}, {AR("مَن")}, {AR("هُم")}. La {AR("و")} seule ne compte pas.</li>
 <li><b>« … »</b> : il y a autre chose entre les deux, dans l'un des textes au moins.</li></ul>
 <h2>1. Le tableau</h2>
 <div class='wrap'><table><tr><th>ce que la paire a en commun</th><th class='n'>paires</th><th class='n'>part</th><th>où elles vont</th></tr>{lig}</table></div>
-<p>{nb(ok)} paires ({_pc(ok / n)}) restent sans question ; {nb(reste)} sont à juger. Parmi les paires à deux mots pleins, {nb(s['eloignees'])} portent la marque « éloignée » : l'équation
+<p>{nb(ok)} paires ({_pc(ok / n)}) restent sans question ; {nb(reste)} ont été jugées par vous. Parmi les paires à deux mots pleins, {nb(s['eloignees'])} portent la marque « éloignée » : l'équation
 tient moins du quart du passage. Voir aussi <a href='moules.html'>la typologie des moules</a>.</p>
-<h2>2. La liste à part</h2>
-<p>Ces paires n'ont en commun qu'un mot. Elles ne sont pas de vrais <bdi>متشابهات</bdi>.</p>
+<h2>2. Les paires qui n'ont en commun qu'un mot</h2>
+<p>Avec les <bdi>حروف</bdi> qui le touchent, c'est une formule courte ; seul, c'est une erreur du calcul.</p>
 {LEGENDE}
 <p><input id='q' placeholder='chercher une équation' dir='rtl'> <span id='nq' class='small'></span></p>
 <h3>Un seul élément commun ({nb(c.get(EP.SEUL, 0))} paires)</h3>
@@ -383,13 +386,35 @@ s'écrit {AR("▢ٱللَّه")}. Ce n'est pas une autre question : c'est encore
 <h2>4. Les deux premières questions ensemble</h2>
 <div class='wrap'><table><tr><th></th>{''.join(f"<th class='n'>{t}</th>" for t in EP.TENUE)}</tr>{ligne}</table></div>
 {_lien(s.get("typologie"), n)}
-<h2>6. Les équations de chaque type</h2>
+{section_fa(ps, noms, T, cx)}
+<h2>7. Les équations de chaque type</h2>
 <p><input id='q' placeholder='chercher une équation' dir='rtl'> <span id='nq' class='small'></span></p>
 {listes}
 <p class='small'>Entre crochets : une racine commune, sans le même mot ; ce n'est pas une partie fixe du moule. Table :
 <code>tables/epars_equations.csv</code>, colonnes <code>fait_de</code>, <code>tenue</code>, <code>vide_milieu</code>, <code>vide_bords</code>, <code>vide_mot</code>, <code>moule</code>.</p>
 {CHERCHER}"""
     return page("Les moules : une typologie", corps)
+
+
+def section_fa(ps, noms, T, cx) -> str:
+    """M-135 : le ف du moule, مَن … فَـ▢."""
+    v = [p for p in ps if p.fa]
+    g = collections.defaultdict(list)
+    for p in v:
+        g[p.fa[0][3]].append(p)
+    if not v:
+        return ""
+    blocs = "".join(f"<details class='fiche' data-t='{E(o)}'><summary>{_ar(f'{o} … {EP.FA}', 19)} <span class='small'>— {_s(len(x), 'paire')}</span></summary>"
+                    f"<div class='corps deux'>{''.join(_moule_dit(p, noms) + montrer(p, T, cx) + '</div>' for p in x)}</div></details>" for o, x in sorted(g.items(), key=lambda z: -len(z[1])))
+    return f"""<h2 id='fa'>6. Le <bdi>ف</bdi> du moule : <bdi class='ar-i'>مَن … {EP.FA}</bdi></h2>
+<p>Votre remarque (M-133, M-135) : après {AR("مَن")}, {AR("إِن")}, {AR("مَا")}, {AR("إِذَا")}, {AR("لَمَّا")}, {AR("أَمَّا")}, les deux textes ont parfois, au même endroit, un mot
+qui commence par un {AR("ف")} collé. Ce {AR("ف")} est une constante de plus ; le mot qu'il ouvre est le vide. {nb(len(v))} paires l'ont.
+Il fait partie du moule écrit, mais ne décide pas à lui seul si deux textes vont ensemble.</p>
+{LEGENDE}{blocs}"""
+
+
+def _moule_dit(p, noms) -> str:
+    return f"<div><div>{_ar(EP.ecrire_moule(p, noms), 17)}</div>"
 
 
 def mots_a_bord(ps, T) -> str:
@@ -443,7 +468,7 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, un ordre inverse, ou 
        TR.RARE: "tout est séparé, mais un des mots pleins se trouve dans peu de textes du Coran",
        TR.JUGEE: "tout est séparé, avec des mots très répandus : vous avez dit oui, ou coché ces groupes",
        TR.FORMULE: "un mot plein et ce qui le touche, rien d'autre : " + AR("فِى ٱلْأَرْض"),
-       TR.FORMULE_R: "la même chose, et une racine commune en plus : " + AR("[كون] … فِى ٱلْأَرْض"),
+       TR.FORMULE_R: "la même chose, et une racine commune en plus, notée seulement : " + AR("[كون] … فِى ٱلْأَرْض"),
        TR.UN_SEUL: "une erreur du calcul des mots communs (M-124)",
        TR.SAIT_PAS: "tout est séparé, des mots très répandus, et vous avez répondu « je ne sais pas »",
        TR.NON: "tout est séparé, des mots très répandus, et vous avez dit non, ou pas coché ces groupes",
@@ -451,21 +476,52 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, un ordre inverse, ou 
        TR.ATTEND: "la même sorte, sans réponse de vous"}
 
 
+def revoir(ps, noms, T, cx, s) -> str:
+    """M-135 : les paires jugées sans que l'équation montre leur ف."""
+    v = [p for p in ps if p.fa and s["tri"][p.id] in (TR.NON, TR.SAIT_PAS)]
+    if not v:
+        return ""
+    return (f"<h2 id='fa'>Avec un {AR('ف')} : à revoir si vous le voulez ({_s(len(v), 'paire')})</h2><p>Vous avez répondu « non » ou « je ne sais pas » à ces paires quand "
+            f"l'équation ne montrait pas leur {AR('ف')}. Elles sont sorties ; dites-moi celles qui doivent revenir.</p><div class='deux'>"
+            + "".join(_moule_dit(p, noms) + montrer(p, T, cx) + "</div>" for p in v) + "</div>")
+
+
+def ecrire_section_formules(ps, T, cx, fo: dict, fichier) -> None:
+    """M-135 : dans « Formules », les paires qui ne tiennent qu'à une formule, sous leur formule."""
+    from .pages_formules import PAIRES
+    g = collections.defaultdict(list)
+    for p in ps:
+        if p.id in fo:
+            g[fo[p.id]].append(p)
+    fiches_ = "".join(f"<details class='fiche' data-t='{E(f)}'><summary>{_ar(f, 19)} <span class='small'>— {_s(len({t for p in v for t in (p.a, p.b)}), 'texte')}, "
+                      f"{_s(len(v), 'paire')}</span></summary><div class='corps deux'>{''.join(montrer(p, T, cx) for p in v)}</div></details>"
+                      for f, v in sorted(g.items(), key=lambda z: (-len(z[1]), z[0])))
+    h = fichier.read_text(encoding="utf-8")
+    if h.count(PAIRES[0]) != 1 or h.count(PAIRES[1]) != 1:
+        raise ValueError("pages_moules : la place des paires manque dans « Formules »")
+    avant, reste = h.split(PAIRES[0])
+    corps = f"""{CSS}<h2 id='paires'>Les paires qui ne tiennent qu'à une formule ({nb(len(fo))})</h2>
+<p>Ces paires de segments n'ont en commun qu'une formule de deux ou trois mots, parfois avec une racine de plus. Elles sont sorties du registre (M-135) et se lisent ici, sous leur formule.</p>
+{LEGENDE}{fiches_}"""
+    fichier.write_text(avant + PAIRES[0] + corps + PAIRES[1] + reste.split(PAIRES[1])[1], encoding="utf-8")
+
+
 def page_tri(ps, noms, T, cx, s) -> str:
-    """M-134 : ce qui restera dans le registre et ce qui en sortira, avant de le faire."""
+    """M-134, M-135 : ce qui reste dans le registre et ce qui en est sorti."""
     d = collections.defaultdict(list)
     for p in ps:
         d[s["tri"][p.id]].append(p)
     lig = "".join(f"<tr><td><b>{E(k)}</b><br><span class='small'>{TRI[k]}</span></td><td class='n'>{nb(len(d[k]))}</td></tr>" for k in TR.SORTS if d[k])
-    restent = sum(len(d[k]) for k in (TR.RESTE, TR.RARE, TR.JUGEE))
+    restent = sum(len(d[k]) for k in TR.RESTENT)
     blocs = "".join(f"<h2 id='t{n}'>{E(k[0].upper() + k[1:])} ({_s(len(d[k]), 'paire')})</h2><p>{TRI[k][0].upper() + TRI[k][1:] if TRI[k][0] != '<' else TRI[k]}.</p>{fiches(d[k], noms, T, cx)}"
-                    for n, k in enumerate(k for k in TR.SORTS if k not in (TR.RESTE, TR.MIXTE) and d[k]))
+                    for n, k in enumerate(k for k in TR.SORTS if k not in (TR.RESTE, TR.MIXTE, *TR.FORMULES) and d[k]))
     corps = f"""{STYLE}{CSS}
 <h1>Mots épars : ce qui reste, ce qui sort</h1>
-<p>Vos réponses, appliquées aux {nb(len(ps))} paires de mots épars. <b>Le registre n'a pas encore changé</b> : cette page montre d'abord ce qui bougera.
-Aucune paire n'est perdue : celles qui quittent le registre restent lisibles ici.</p>
+<p>Vos réponses, appliquées aux {nb(len(ps))} paires de mots épars. Le <a href='registre_souple.html'>registre</a> les suit (M-135).
+Aucune paire n'est perdue : les formules se lisent dans « <a href='formules_souple.html#paires'>Formules</a> », les moules mixtes dans <a href='moules_mixtes.html'>leur page</a>, les autres ici.</p>
 <div class='wrap'><table><tr><th>où va la paire</th><th class='n'>paires</th></tr>{lig}</table></div>
-<p>{nb(restent)} paires restent dans le registre, {nb(len(ps) - restent)} en sortent ou attendent.</p>
+<p>{nb(restent)} paires restent dans le registre, {nb(len(ps) - restent)} en sont sorties.</p>
+{revoir(ps, noms, T, cx, s)}
 {LEGENDE}
 <p><input id='q' placeholder='chercher une équation' dir='rtl'> <span id='nq' class='small'></span></p>
 {blocs}

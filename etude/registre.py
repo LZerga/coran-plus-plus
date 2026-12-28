@@ -1,0 +1,69 @@
+"""M-135 : le registre des segments, une fois les paires éparses triées (`tri_epars`). Une paire qui sort garde son numéro et reste dans les
+tables de la porte ; elle se lit dans la page que donne `PAGE`. Le registre des versets ne change pas : le tri porte sur les segments.
+
+`python -m etude.registre` : pages `registre_souple*.html`, depuis les tables (sans refaire la porte)."""
+
+from __future__ import annotations
+
+import collections
+import csv
+import sys
+
+from . import description as DS
+from . import pages_registre as PRE
+from . import tri_epars as TR
+from .chemins import ETUDE_DIR, SORTIES
+
+PAGE = {TR.FORMULE: "formules_souple.html", TR.FORMULE_R: "formules_souple.html", TR.UN_SEUL: "epars_tri.html", TR.SAIT_PAS: "epars_tri.html",
+        TR.NON: "epars_tri.html", TR.MIXTE: "moules_mixtes.html"}
+
+
+def lire(nom: str) -> list[dict]:
+    csv.field_size_limit(10 ** 9)
+    with open(SORTIES / "tables" / nom, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def partager(rows: list[dict], tri: dict[str, str]) -> tuple[list[dict], dict[str, str]]:
+    """(les paires qui restent, celles qui sortent : {numéro : sort}). Celles que l'auteur a jugées portent `jugee`."""
+    inconnus = set(tri) - {x["id"] for x in rows}
+    if inconnus:
+        raise ValueError(f"registre : le tri parle de paires qui n'existent pas : {sorted(inconnus)[:5]}")
+    sortent = {k: v for k, v in tri.items() if v not in TR.RESTENT}
+    return [x | {"jugee": tri.get(x["id"]) == TR.JUGEE} for x in rows if x["id"] not in sortent], sortent
+
+
+def signaux(idx: dict[str, int]) -> dict[str, list]:
+    """M-117 : les versets proches sans aucune paire de segments, relus dans leur table (comme `hors_porte.ecrire`)."""
+    out = collections.defaultdict(list)
+    for x in lire("versets_sans_segments.csv"):
+        for (t, r), s in (((x["texte_a"], x["refs_a"]), x["refs_b"]), ((x["texte_b"], x["refs_b"]), x["refs_a"])):
+            for ref in r.split():
+                out[ref].append((s.split()[0], idx[t], int(r.split()[0].split(":")[0])))
+    return out
+
+
+def ecrire(units, r, params: dict, sig: dict) -> dict:
+    idx = {" ".join(t.forms): k for k, t in enumerate(r.textes)}
+
+    def avec_index(xs):
+        return [x | {"a": idx[x["texte_a"]], "b": idx[x["texte_b"]]} for x in xs]
+    restent, sortent = partager(avec_index(lire("description_souple.csv")), TR.lire())
+    PRE.ecrire(units, r, restent, SORTIES, avec_index(lire("structures_souple.csv")), bool(params["description"].get("formules_a_part")), sig, sortent)
+    return {"restent": len(restent), "sortent": dict(collections.Counter(sortent.values()))}
+
+
+def main() -> None:
+    import yaml
+
+    from . import corpus as C
+    from . import recensement as R
+    sys.stdout.reconfigure(encoding="utf-8")
+    params = yaml.safe_load((ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8"))
+    units = C.load()
+    versets = {" ".join(t.forms): k for k, t in enumerate(R.recenser(units, "aya", params).textes)}
+    print(ecrire(units, R.recenser(units, "souple", params), params, signaux(versets)))
+
+
+if __name__ == "__main__":
+    main()

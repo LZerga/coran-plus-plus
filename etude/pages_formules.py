@@ -6,6 +6,7 @@ from . import formules as FO
 from .pages import E, NOMS, barres, page
 
 N_FICHES, N_COURTES = 400, 120
+PAIRES = ("<!-- paires -->", "<!-- /paires -->")          # M-135 : les paires d'une seule formule, écrites par `epars_problemes`
 
 
 def _mots(c, n: int = 8) -> str:
@@ -56,8 +57,8 @@ def page_formules(fs: list[FO.Formule], decoupage: str) -> str:
 <h1>Les formules — {NOMS[decoupage]}</h1>
 <p>M-43, M-48. Le mot « formule » n'a plus qu'un sens : <b>une suite fixe de mots identiques qui revient</b>. C'est un
 جزء fermé d'au moins 3 mots (présent dans au moins deux textes, pas toujours prolongé de la même façon), ou un segment
-d'au moins 3 mots répété tel quel. Une suite de 2 mots dont au moins un n'est pas un mot surveillé est une <b>formule
-courte</b>, gardée et marquée. Une formule est <b>entière</b> là où elle fait tout le segment, <b>partagée</b> là où elle
+d'au moins 3 mots répété tel quel. Une suite de 2 mots dont l'un au moins est un mot plein (à racine, ou un nom propre) ou un mot peu fréquent
+est une <b>formule courte</b>, gardée et marquée (M-48, M-135). Une formule est <b>entière</b> là où elle fait tout le segment, <b>partagée</b> là où elle
 est prise dans un texte plus long. La vue de paires qui s'appelait « formule » s'appelle désormais « partage ».
 Description seulement : aucun test, aucune interprétation.</p>
 <p><b>{s['formules']:,}</b> formules de 3 mots ou plus, dont {s['dans_2_sourates_ou_plus']:,} dans au moins deux sourates ;
@@ -76,6 +77,7 @@ et plus courtes, avec leurs occurrences), les versets (cliquables). Toutes les f
 {''.join(fiche(f) for f in longues[:N_FICHES])}
 <h2>Formules courtes (2 mots)</h2>
 {''.join(fiche(f) for f in courtes[:N_COURTES])}
+{PAIRES[0] + PAIRES[1] if decoupage == 'souple' else ''}
 <script>
 (function(){{const q=document.getElementById('q'),nq=document.getElementById('nq'),fs=[...document.querySelectorAll('.fiche')];
 const nu=s=>s.replace(/[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,'').replace(/\\u0671/g,'\\u0627');

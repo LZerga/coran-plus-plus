@@ -59,6 +59,7 @@ ajza:                         # cadres « x … y » (M-34)
 formules:                     # M-43, M-48 : une suite fixe de mots identiques qui revient
   mots_min: 3                 # au moins 3 mots ; 2 mots dont un non surveillé = formule courte (marquée)
   couper_waw_finale: true     # M-48 (décision du 2026-11-30) : la واو seule en fin de formule sort de la formule
+  courte_mot_plein: true      # M-135 : 2 mots dont un mot plein, même très fréquent, sont aussi une formule courte (فِى ٱلْأَرْض)
 
 regles:                       # lot 3, première partie (M-21 à M-23)
   moitie_graine: 20261113     # 114 sourates tirées en deux moitiés de 57 : A cherche, B confirme

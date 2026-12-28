@@ -53,7 +53,8 @@ def main() -> None:
     cadres = AJ.cadres_xy(F, Q, trou_min=params["ajza"]["trou_min"], trou_max=params["ajza"]["trou_max"])
     pf = params.get("formules", {})
     fs = FO.formules(r, AJ.ajza(F), Q, RG.occurrences(units, r), pf.get("mots_min", 3),
-                     FO.waw_detachee(units) if pf.get("couper_waw_finale") else None)
+                     FO.waw_detachee(units) if pf.get("couper_waw_finale") else None,
+                     FO.mots_pleins(r) if pf.get("courte_mot_plein") else None)
     res = calculer(units, r, cadres, fs, Q)
     j = SORTIES / "journal_calcul.json"
     if j.exists():

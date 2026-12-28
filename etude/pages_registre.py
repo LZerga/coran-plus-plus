@@ -82,7 +82,7 @@ function paire(k,x){
  var me=D.t[k],ot=D.t[x[0]];
  return "<div class='pr"+(x[4]?" a3":"")+"'><div class='ar'>"+texte(me[0],x[1])+"</div><div class='ar'>"+texte(ot[0],x[2])+
   "</div><div class='pm'>"+refs(ot[1])+" · <a href='"+lien(x[0])+"'>à sa place</a>"+
-  (x[4]?" · <span class='tag a3'>"+esc(x[4])+"</span>":"")+" · <span class='pid' title='porte "+esc(x[3])+"'>"+esc(x[5])+"</span></div></div>";
+  (x[4]?" · <span class='tag a3'>"+esc(x[4])+"</span>":"")+(x[6]?" · <span class='tag'>jugée par vous</span>":"")+" · <span class='pid' title='porte "+esc(x[3])+"'>"+esc(x[5])+"</span></div></div>";
 }
 function remplir(d){var b=d.querySelector('.prs');if(!b||b.getAttribute('data-ok'))return;b.setAttribute('data-ok','1');
  var k=b.getAttribute('data-k'),me=D.t[k],tous=me[1].split(' ').length>1?"<div class='tous'>Ce texte, à toutes ses places : "+refs(me[1])+"</div>":"";
@@ -135,8 +135,9 @@ def construire(occ: list[tuple[int, str]], r, rows: list[dict], structures: list
             paires_formule[F] += 1
             continue
         ca, cb = (z.strip() for z in x["couleurs"].split("|", 1))
-        paires[x["a"]].append([x["b"], ca, cb, x["porte"], x["marque"], x["id"]])
-        paires[x["b"]].append([x["a"], cb, ca, x["porte"], x["marque"], x["id"]])
+        j = [1] if x.get("jugee") else []                    # M-135
+        paires[x["a"]].append([x["b"], ca, cb, x["porte"], x["marque"], x["id"], *j])
+        paires[x["b"]].append([x["a"], cb, ca, x["porte"], x["marque"], x["id"], *j])
     for k in paires:
         paires[k].sort(key=lambda p: premiere.get(p[0], (999, 10 ** 9))[1])
     moules: dict[int, collections.Counter] = collections.defaultdict(collections.Counter)   # M-113
@@ -280,7 +281,7 @@ def page_entree(d: str, r, rows: list[dict], comptes: dict[int, dict], reg: dict
     mot = "segment" if d == "souple" else "verset"
     corps = f"""{CSS_REG}
 <h1>Les paires <span class='small'>({NOMS_D[d]})</span></h1>
-<p>Toutes les paires de la porte ({nb(len(rows))}), décrites une à une, sans classe ni seuil.{_phrase_formules(d, pf)} Elles sont rangées par
+<p>{_phrase_sorties(len(rows), reg.get("sortent"))}{_phrase_formules(d, pf)} Elles sont rangées par
 sourate, dans l'ordre du texte : chaque {mot} du Coran est à sa place ; un texte est décrit à sa première place, avec
 toutes ses paires, et chaque paire se lit sous ses deux textes. Les couleurs disent ce que le comparateur aligne.</p>
 {CL.LEGENDE}
@@ -301,6 +302,18 @@ document.getElementById('vab').onclick=go;document.getElementById('va').onkeydow
 décalé (M-94). Elles sont décrites comme les autres, à leur place ; elles ne construisent pas les familles (M-94 (1)).</p>
 {liste or "<p>Aucune.</p>"}"""
     return page(f"Les paires · registre ({NOMS_D[d]})", corps)
+
+
+def _phrase_sorties(n: int, sortent: dict | None) -> str:
+    """M-135 : ce que le registre ne montre plus, et où le lire."""
+    if not sortent:
+        return f"Toutes les paires de la porte ({nb(n)}), décrites une à une, sans classe ni seuil."
+    from .registre import PAGE
+    c = collections.Counter(PAGE[v] for v in sortent.values())
+    noms = (("formules_souple.html#paires", "Formules"), ("moules_mixtes.html", "Moules mixtes"), ("epars_tri.html", "Ce qui reste, ce qui sort"))
+    ou = ", ".join(f"{nb(c[f.split('#')[0]])} dans « <a href='{f}'>{t}</a> »" for f, t in noms)
+    return (f"{nb(n)} paires, décrites une à une, sans classe ni seuil. {nb(len(sortent))} autres paires, au lien trop mince, en sont "
+            f"sorties selon vos décisions (M-135) ; elles se lisent toujours : {ou}.")
 
 
 def _phrase_formules(d: str, pf) -> str:
@@ -355,13 +368,14 @@ formule <b>en noir</b>, le reste du texte en gris ; la référence mène à la p
 
 
 def ecrire(units, r, rows: list[dict], sorties, structures: list[dict] | None = None, formules_a_part: bool = False,
-           signaux: dict | None = None) -> dict:
+           signaux: dict | None = None, sortent: dict | None = None) -> dict:
     """Les pages du registre d'un découpage ; retourne les comptes par sourate. `structures` (M-113) : les structures de
     حروف, montrées par un renvoi vers leur moule. `formules_a_part` (M-115) : les paires « formule seule », montrées par un
     renvoi vers leur formule (page `formules_registre_<d>.html`)."""
     d = r.decoupage
     reg = construire(occurrences(units, r), r, rows, structures, formules_a_part)
     reg["signaux"] = signaux                                   # M-117 : {verset : [(autre verset, texte de verset)]}
+    reg["sortent"] = sortent                                   # M-135 : {numéro de la paire : où elle va}
     if formules_a_part:
         (sorties / f"formules_registre_{d}.html").write_text(page_formules(d, r, reg), encoding="utf-8")
     sourates = sorted(reg["par_sourate"])
