@@ -5254,3 +5254,23 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **Limites qui restent** : `ذَا` (accusatif de ذُو, 16 mots) a la même base que celui de `هَٰذَا` ; `مَا`, `لَا`, `مَن` ont une base par écriture, la nature les distingue dans les équations seulement ; `بَصْطَة` / `بَسْطَة` restent deux bases.
   Laissées différentes exprès : les terminaisons (`كَٰفِرُون` / `كَٰفِرِين`, `أَبُو` / `أَبَا`, les duels), `يَكُن` / `يَك`, `يَتَذَكَّر` / `يَذَّكَّر`. Ce sont des formes différentes dans le texte. Question M-134 (3).
 - **Vérification** : 49 fichiers de tests sur 49, 42 contrôles justes sur 42. Calcul entier sur a938abd (3 479 s) ; après la seconde correction (cd72764), les pages des mots épars et le dehors sont refaits, seuls touchés.
+
+### M-135 — Les trois sortes appliquées au registre ; la formule de deux mots corrigée ; le ف dans le moule ; `لِلَّذِين` reste une autre forme (2026-12-28)
+- **L'auteur** : d'accord pour `مَن … ٱللَّه` ; perplexe sur `ٱلَّذِين` / `لِلَّذِين`, puisque le mot est pris comme il est écrit ; le ف peut-il entrer comme un moule ? deux mots qui se répètent dans le même ordre ne sont-ils
+  pas une formule, et pourquoi donner alors une entrée à part à `فِى ٱلْأَرْض` ? Oui pour appliquer les trois sortes au registre.
+- **`مَن … ٱللَّه`** : « non », chacun des huit groupes à part (52 paires). Il ne reste aucune équation sans réponse.
+- **`ٱلَّذِين` / `لِلَّذِين` : pas de contradiction avec la règle (D-02).** Ce sont deux **formes** : le mot n'est ni coupé ni changé, et une formule, faite de mots identiques, ne les confond pas. Elles ont la même **base**, catégorie d'analyse
+  (M-102), comme `رَبّ` / `رَبّكَ`. Vérifié dans les paires de segments : 90 fois face à face, 90 fois « même base », jamais « identique ». C'est maintenant un test. M-134 disait « le même mot » : mal dit.
+  **Défaut trouvé en vérifiant** : le moule écrivait `▢لَذِين` au lieu de `▢ٱلَّذِين`. Corrigé.
+- **La formule** : l'auteur a raison. M-43 (2) disait « toute suite de deux mots » ; M-48 a ajouté que l'un des deux ne soit pas « surveillé » (présent dans 2 % des textes ou plus). Un mot plein très répandu tombait donc dehors :
+  `فِى ٱلْأَرْض`, et même `ٱلَّذِين ءَامَنُوا`. Corrigé (`formules.courte_mot_plein`) : deux mots dont **un mot plein**, même très fréquent, sont une formule courte ; la واو seule ne fait pas le second mot. 3 837 formules courtes → 4 104 en segments
+  (267 de plus) ; les formules de trois mots ou plus ne changent pas (5 127). Deux constantes (`مِن مَا`) n'en font toujours pas une : elles relèvent des structures de حروف.
+- **Donc pas d'entrée à part** : les petites formules vont dans « Formules », section « Les paires qui ne tiennent qu'à une formule » : 558 paires, 74 formules, chaque paire sous sa formule (`فِى ٱلْأَرْض` : 252).
+- **Le ف du moule** : `مَن … فَـ▢`‏. Règle de M-134, écrite avant le calcul : dans le même vide de l'équation, après `مَن`, `إِن`, `مَا`, `إِذَا`, `لَمَّا`, `أَمَّا`, un mot de chaque texte qui commence par un ف collé. Le ف est une constante de plus, le mot qu'il ouvre
+  est le vide. 81 paires ; page « Les moules », section 6. Il est écrit dans le moule et **ne décide de rien** : ni la sorte ni le tri n'en dépendent. 17 des 81 paires sont sorties après un « non » ou un « je ne sais pas » donné quand l'équation
+  ne montrait pas ce ف (8 sont de `مَن … ٱللَّه`) : elles sont réunies en tête de « Ce qui reste, ce qui sort ». Question M-135 (1).
+- **Le registre des segments** (`etude.registre`, après le tri) : 35 089 paires → **34 000**. Sortent 1 089 : 558 vers « Formules », 217 vers « Moules mixtes », 314 dans « Ce qui reste, ce qui sort » (173 « non », 119 à un seul mot commun, 22 « je ne sais pas »).
+  Une paire sortie garde son numéro et se lit dans sa page : un contrôle nouveau le vérifie pour chacune. 29 textes n'ont plus aucune paire. Les 27 paires gardées par un « oui » portent la marque « jugée par vous ».
+- **M-125 (3), réglée** : parmi les sept paires jugées autrefois à l'aveugle, 6:148 / 22:52 et 30:21 / 46:12 (un seul mot commun, « oui ») **restent**, marquées ; les cinq autres sont des formules et vont dans « Formules ».
+- **Ce qui n'a pas changé** : le registre des versets (le tri porte sur les segments) ; les tables de la porte ; la typologie et les familles. 148 des paires sorties y construisent encore des familles : à refaire quand l'analyse commencera, avec les parties communes.
+- **Vérification** : calcul entier sur a8f23a0 (3 442 s) ; 43 contrôles justes sur 43 (le nouveau : « aucune paire perdue », 1 089 sur 1 089) ; 50 fichiers de tests sur 50.
