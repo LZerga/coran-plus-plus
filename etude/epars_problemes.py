@@ -534,7 +534,7 @@ def main() -> None:
         formules = {tuple(x["formule"].split()) for x in csv.DictReader(g)}
     s["typologie"] = lien_typologie(ps, lignes)
     s["genres"] = dict(collections.Counter(p.genre for p in ps if p.genre))
-    tri = TR.trier(ps, T, par)
+    tri = TR.trier(ps, T, par, RV.jugements())
     s["tri"] = dict(collections.Counter(tri.values()))
     fo = {p.id: formule_de(p, T, formules) for p in ps if tri[p.id] in TR.FORMULES}
     if not all(fo.values()):

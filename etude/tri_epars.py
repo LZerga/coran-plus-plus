@@ -59,14 +59,15 @@ def moins_repandu(cle: tuple, f) -> int:
     return min(f(c) for c in cle if c[1] in ("mot", "racine"))
 
 
-def trier(ps: list, T: dict, par: dict) -> dict[str, str]:
-    """{numéro de la paire : son sort}. Chaque paire éparse en a un, et un seul."""
+def trier(ps: list, T: dict, par: dict, anciens: dict | None = None) -> dict[str, str]:
+    """{numéro de la paire : son sort}. Chaque paire éparse en a un, et un seul. `anciens` : ses jugements à l'aveugle (M-31 à M-92) ; une paire
+    qui n'a qu'un mot commun reste s'il a dit oui (M-125 (3), M-135)."""
     av, f, out = avis(), repandus(T), {}
     for p in ps:
         if p.sorte == EP.COLLE:
             s = FORMULE
         elif p.sorte == EP.SEUL:
-            s = UN_SEUL
+            s = JUGEE if (anciens or {}).get(frozenset((p.a, p.b))) == "oui" else UN_SEUL
         elif p.sorte == EP.SANS:
             s = MIXTE
         elif p.genre == EP.G_RACINE:

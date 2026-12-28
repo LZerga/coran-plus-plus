@@ -79,3 +79,10 @@ def test_la_paire_signalee_par_l_auteur():
     assert a.base == b.base and EP.poids(a, b, cx) == EP.P_CONST_BASE
     c, d = mot("2:25", "لهم"), mot("2:25", "به")                         # لَه n'est toujours pas بِه
     assert EP.poids(c, d, cx) == 0
+
+
+def test_un_ancien_oui_garde_la_paire(monkeypatch):
+    """M-135 : 30:21 / 46:12 et 6:148 / 22:52, un seul mot commun, jugées « oui » à l'aveugle : elles restent."""
+    monkeypatch.setattr(TR, "avis", dict)
+    ps = [_p("1", EP.SEUL), _p("2", EP.SEUL, a="c", b="d"), _p("3", EP.SEUL, a="e", b="f")]
+    assert list(TR.trier(ps, {}, {"repandu_max": 110}, {frozenset("ab"): "oui", frozenset("cd"): "non"}).values()) == [TR.JUGEE, TR.UN_SEUL, TR.UN_SEUL]

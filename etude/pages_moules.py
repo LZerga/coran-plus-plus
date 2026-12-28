@@ -466,7 +466,7 @@ Les paires qui n'ont que des <bdi>حروف</bdi> identiques, sans rien d'autre, 
 
 TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, un ordre inverse, ou une équation que vous avez acceptée (M-130)",
        TR.RARE: "tout est séparé, mais un des mots pleins se trouve dans peu de textes du Coran",
-       TR.JUGEE: "tout est séparé, avec des mots très répandus : vous avez dit oui, ou coché ces groupes",
+       TR.JUGEE: "tout est séparé, avec des mots très répandus, ou un seul mot commun : vous avez dit oui, ou coché ces groupes",
        TR.FORMULE: "un mot plein et ce qui le touche, rien d'autre : " + AR("فِى ٱلْأَرْض"),
        TR.FORMULE_R: "la même chose, et une racine commune en plus, notée seulement : " + AR("[كون] … فِى ٱلْأَرْض"),
        TR.UN_SEUL: "une erreur du calcul des mots communs (M-124)",
