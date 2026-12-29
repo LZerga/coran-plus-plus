@@ -88,3 +88,17 @@ def test_couleurs_de_la_page_a_juger(o):
     h = PD.page_juger(o)
     bloc = next(b for b in h.split("<div class='juge'") if "#v30'>9:30" in b and "#v4'>33:4" in b)
     assert bloc.count("class='cr'") == 4 and "class='f'" not in bloc
+
+
+def test_les_reponses_du_dehors():
+    """M-138 : 124 réponses gardées ; 86:8 (« j'hésite pour la 3 ») reste dehors ; un « non » ne donne aucune paire."""
+    import collections
+    import json
+
+    from etude import portes as PO
+    J = json.loads(PO.JUGEMENTS.read_text(encoding="utf-8"))
+    assert collections.Counter(x["v"] for x in J) == {"oui": 116, "incertain": 6, "non": 2}
+    assert not any(x["paires"] for x in J if x["v"] != "oui")
+    P = PO.jugees()
+    assert len(P) == 475 and all(len(p) == 2 for p in P)
+    assert not any("رَجْعه لَقَادِر" in t for p in P for t in p) and sum(p["v"] == "incertain" for x in J for p in x["paires"]) == 4

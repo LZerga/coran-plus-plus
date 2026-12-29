@@ -164,6 +164,10 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
                     perdues.append(f"{nom} n° {c['num']} : {c.get('refs_a', '')} / {c.get('refs_b', '')}")
         out.append(controle("paires jugées toujours présentes", "chaque paire d'une validation est une paire d'aujourd'hui (ou une structure de حروف, M-113)",
                             not perdues, f"{len(perdues)} paire(s) jugée(s) absente(s) des paires actuelles", perdues))
+        voulues = PO.jugees()
+        manquent = [" / ".join(sorted(p)) for p in voulues if _cle(*p) not in sd]
+        out.append(controle("paires que vous avez fait entrer", "chaque « oui » du dehors est une paire d'aujourd'hui (M-138)", not manquent,
+                            f"{len(voulues)} paires acceptées, {len(manquent)} absente(s)", manquent))
     return out
 
 

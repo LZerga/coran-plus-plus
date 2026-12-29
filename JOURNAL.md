@@ -5322,3 +5322,20 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
      (116 « oui », 6 « incertain », 2 « non ») ; aucune n'est perdue. Rien n'est appliqué avant son signe. Au moment d'appliquer, relire aussi ces quatre réponses : la porte leur a donné des paires, pas forcément avec les textes montrés.
 - **Reposées plus clairement dans A_TRANCHER** : M-125 (4), M-117 (5), M-98 (2), avec un exemple chacune ; les questions et les défauts ne changent pas.
 - **Reste incertain** : les seuils de la porte sont gardés « faute de mieux » (accord de l'auteur) ; les 181 paires courtes entrées n'ont pas été relues une à une.
+
+### M-138 — Le dehors entre, l'ordre inverse par couple de mots, l'alignement de la porte (2026-12-29)
+Écrit avant le calcul entier ; les comptes annoncés viennent d'une mesure sur les tables de M-137.
+- **M-98 (2), tranchée** : la porte garde son alignement. Rien à changer.
+- **M-129 (1), tranchée : « tu peux les appliquer ».** 124 réponses : 116 « oui », 6 « incertain », 2 « non », gardées avec leurs commentaires dans `jugements_dehors.json`, attachées aux textes.
+  1. Un « oui » fait une paire de chaque texte du dehors avec chaque texte montré sous sa question (la règle écrite sur la page) : 475 paires, 175 textes du dehors sur 2 835. Deux textes déjà au registre ne sont pas mis en paire
+     entre eux : la page ne le disait pas (question M-138 (2)).
+  2. Commentaire « la 1-2-, j'hésite pour la 3 » (`إِنّكَ عَلَى ▢ ▢`‏) : les 4 paires de 86:8 restent dehors, « incertain ». Les autres commentaires ne retirent aucun texte.
+  3. Ces paires ont leur propre entrée, « jugée » (`portes.JUGEE`), ajoutées à la fin : aucun numéro ne change. Le tri des mots épars ne les sort pas. Une structure de حروف que l'auteur a acceptée devient une paire.
+  4. Elles ne construisent pas les familles : un moule ou un petit segment relie des textes qui n'ont que lui en commun, comme les textes courts (M-117 (5)). Les parties communes les réunissent.
+- **M-125 (4), tranchée en partie, par couple de mots** (`jugements_inverses.json`) : `ٱلسَّمَٰوَٰت` ⇄ `ٱلْأَرْض`, oui, 51 paires restent ; `ٱللَّه` ⇄ `ٱلْأَرْض`, non, 87 paires sortent et se lisent dans « Ce qui reste, ce qui sort ». Le couple est
+  l'ensemble exact des mots pleins communs. Les autres (162 couples, 286 paires) : page « Ordre inverse : à juger » (`inverses_juger.html`), elles restent en attendant. Un « oui » déjà donné à une paire précise passe avant.
+  Les versets suivent, comme en M-137 : mêmes couples, même protection.
+- **M-117 (5)** : l'auteur hésite (« est-ce que ta proposition ne fait pas manquer des familles ? est-ce qu'il y a possibilité de faire des familles différentes ? »). Mesuré, rien n'est changé :
+  1. 516 paires « court face à long » pourraient construire. Si oui : 799 → 773 familles, la plus grande 1 404 → 1 685 textes. Si non : **162 textes** ne sont dans aucune famille (85 courts, 84 longs, dont certains les deux à la fois). Son doute est fondé.
+  2. Mais les **parties communes** réunissent déjà les deux textes de ces paires, 764 fois sur 764 : `إِلَيه تُرْجَعُون` y a 9 textes, `صِرَٰط مُسْتَقِيم` 11. Ce sont des familles d'une autre sorte : autour d'une partie commune, où un texte peut être dans plusieurs.
+  3. Proposition : deux sortes de familles, sans les mêler. Question M-117 (5) récrite.

@@ -26,18 +26,22 @@ sur deux cases voisines restent deux zones.
 from __future__ import annotations
 
 import collections
+import json
 import random
 from dataclasses import dataclass, field
 
 import numpy as np
 
 from . import pairs as P
+from .chemins import ETUDE_DIR
 from .recensement import Recensement, niveau, nom_op
 
 DISPOSITIONS = ("groupés dans les deux", "dispersés dans un seul", "dispersés dans les deux")
 TRANCHES = [(4, 4), (5, 5), (6, 6), (7, 10), (11, 10_000), (2, 3)]   # longueur du plus court texte (2–3 : M-46)
 NOMS_TRANCHES = ["4", "5", "6", "7–10", "11 +", "2–3"]
-PORTES = ("1", "2", "1+2", "3", "bases", "racines")          # M-117 : la porte « courte » est fondue dans la porte 2
+JUGEMENTS = ETUDE_DIR / "jugements_dehors.json"
+JUGEE = "jugée"                        # M-138 : une paire que l'auteur a fait entrer lui-même (`jugements_dehors.json`)
+PORTES = ("1", "2", "1+2", "3", "bases", "racines", JUGEE)          # M-117 : la porte « courte » est fondue dans la porte 2
 ECHELLE = ("bases", "racines")          # M-46 : leurs paires vont dans la vue « variation »
 
 
@@ -572,10 +576,33 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
     return out
 
 
+def jugees() -> set[frozenset]:
+    """M-138 : les paires de segments acceptées par l'auteur parmi ce qui restait dehors."""
+    return {frozenset((p["a"], p["b"])) for x in json.loads(JUGEMENTS.read_text(encoding="utf-8")) for p in x["paires"] if p["v"] == "oui"}
+
+
+def ajouter_jugees(r: Recensement, fiches: list[Fiche], paires: set[frozenset], Q: set[str], params: dict) -> list[Fiche]:
+    """Les paires que la porte n'a pas, à la fin : aucun numéro ne change. Une structure de حروف acceptée devient une paire. Un texte absent
+    (recensement d'une partie du Coran) est passé ; sur tout le Coran, `audit` vérifie qu'aucune ne manque."""
+    idx = {" ".join(t.forms): k for k, t in enumerate(r.textes)}
+    ks = {tuple(sorted(idx[t] for t in p)) for p in paires if all(t in idx for t in p)}
+    out = [f for f in fiches if not (f.structure and (f.a, f.b) in ks)]
+    ks -= {(f.a, f.b) for f in out}
+    E = [t.seg.els for t in r.textes]
+    F = [[e.form for e in x] for x in E]
+    for a, b in sorted(ks):
+        f = fiche(E, F, a, b, JUGEE, False, 0, Q, params)
+        f.relue = False
+        out.append(f)
+    return out
+
+
 def ouvrir(r: Recensement, params: dict, sourates: set[int] | None = None) -> Portes:
     Q = surveilles(r.textes, params, sourates)
     Qs = {nom: surveilles_ecriture(r.textes, params, nom, sourates) for nom in params["porte"].get("echelle") or []}
     fiches = _ouvrir([t.seg.els for t in r.textes], Q, params, Qs)
+    if params["porte"].get("jugees") and r.decoupage == "souple":
+        fiches = ajouter_jugees(r, fiches, jugees(), Q, params)
     for f in fiches:
         ta, tb = r.textes[f.a], r.textes[f.b]
         f.poids = len(ta.suras) * len(tb.suras)
@@ -600,7 +627,7 @@ def vue_familles(fiches: list[Fiche], params: dict) -> list[Fiche]:
     """M-46 : les paires qui construisent les familles, le réseau, les cadres des règles et les classes : la vue
     « variation » sans les paires « bases » et « racines » (des ponts entre familles, montrés à part), sauf si
     `porte.familles_echelle` le demande."""
-    v = vue(fiches, "variation", params)
+    v = [f for f in vue(fiches, "variation", params) if f.porte != JUGEE]      # M-138 : des ponts
     if not params["porte"].get("familles_porte3"):                 # M-50 : la porte 3 reste un pont, montré à part
         v = [f for f in v if f.porte != "3"]
     if not params["porte"].get("familles_court_long"):             # M-117 : un texte court et un long : un pont

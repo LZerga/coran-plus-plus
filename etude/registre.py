@@ -11,11 +11,12 @@ import sys
 
 from . import description as DS
 from . import pages_registre as PRE
+from . import portes as PO
 from . import tri_epars as TR
 from .chemins import ETUDE_DIR, SORTIES
 
 PAGE = {TR.FORMULE: "formules_souple.html", TR.FORMULE_R: "formules_souple.html", TR.UN_SEUL: "epars_tri.html", TR.SAIT_PAS: "epars_tri.html",
-        TR.NON: "epars_tri.html", TR.MIXTE: "moules_mixtes.html"}
+        TR.NON: "epars_tri.html", TR.INV_NON: "epars_tri.html", TR.INV_SAIT_PAS: "epars_tri.html", TR.MIXTE: "moules_mixtes.html"}
 PAGES = {"souple": PAGE, "aya": dict.fromkeys(PAGE, "versets_tri.html")}      # M-137
 
 
@@ -31,7 +32,7 @@ def partager(rows: list[dict], tri: dict[str, str]) -> tuple[list[dict], dict[st
     if inconnus:
         raise ValueError(f"registre : le tri parle de paires qui n'existent pas : {sorted(inconnus)[:5]}")
     sortent = {k: v for k, v in tri.items() if v not in TR.RESTENT}
-    return [x | {"jugee": tri.get(x["id"]) == TR.JUGEE} for x in rows if x["id"] not in sortent], sortent
+    return [x | {"jugee": tri.get(x["id"]) in (TR.JUGEE, TR.INV_OUI, TR.DEHORS) or x.get("porte") == PO.JUGEE} for x in rows if x["id"] not in sortent], sortent
 
 
 def signaux(idx: dict[str, int]) -> dict[str, list]:

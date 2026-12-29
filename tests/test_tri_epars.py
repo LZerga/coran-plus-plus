@@ -41,7 +41,18 @@ def test_chaque_sorte_a_son_sort(monkeypatch):
     ps = [_p("1", EP.DEUX), _p("2", EP.COLLE), _p("3", EP.SEUL), _p("4", EP.SANS), _p("5", EP.RACINE, EP.G_RACINE), _p("6", EP.MOULE, S, fr), _p("7", EP.MOULE, S, fr, "c", "d"),
           _p("8", EP.MOULE, S, fr, "e", "f"), _p("9", EP.MOULE, S, fr, "g", "h"), _p("10", EP.RACINE, S, ra), _p("11", EP.INVERSE), _p("12", EP.MOULE, EP.G_MOULE)]
     assert list(TR.trier(ps, {}, {"repandu_max": 110}).values()) == [TR.RESTE, TR.FORMULE, TR.UN_SEUL, TR.MIXTE, TR.FORMULE_R, TR.NON, TR.JUGEE, TR.SAIT_PAS, TR.ATTEND, TR.RARE,
-                                                                   TR.RESTE, TR.RESTE]
+                                                                   TR.INV_ATTEND, TR.RESTE]
+
+
+def test_l_ordre_inverse_par_couple_de_mots(monkeypatch):
+    """M-138 : la réponse vaut pour l'ensemble exact des mots communs ; un « oui » déjà donné à la paire passe avant ; une paire entrée du dehors reste."""
+    assert TR.inverses() == {("أرض", "سمو"): "oui", ("أرض", "أله"): "non"}
+    ps = [_p(str(n), EP.INVERSE, a=a, b=b) for n, (a, b) in enumerate(("ab", "cd", "ef", "gh"))] + [_p("4", EP.COLLE, a="i", b="j"), _p("5", EP.SANS, a="k", b="l")]
+    for p, c in zip(ps, (("أرض", "سمو"), ("أرض", "أله"), ("أرض", "أله", "سمو"), ("أرض", "أله"))):
+        p.croises = c
+    monkeypatch.setattr(TR, "avis", dict)
+    monkeypatch.setattr(TR.PO, "jugees", lambda: {frozenset("ij"), frozenset("kl")})
+    assert list(TR.trier(ps, {}, {"repandu_max": 110}, {frozenset("gh"): "oui"}).values()) == [TR.INV_OUI, TR.INV_NON, TR.INV_ATTEND, TR.INV_OUI, TR.DEHORS, TR.DEHORS]
 
 
 def test_les_groupes_les_plus_lies_d_abord():
@@ -59,7 +70,7 @@ def test_chaque_paire_une_seule_fois():
     if not L or "tri" not in L[0]:
         pytest.skip("tri pas encore calculé")
     assert len({x["id"] for x in L}) == len(L) and {x["tri"] for x in L} <= set(TR.SORTS)
-    assert all((x["sorte"] == EP.COLLE) == (x["tri"] == TR.FORMULE) for x in L)
+    assert all((x["sorte"] == EP.COLLE) == (x["tri"] == TR.FORMULE) for x in L if x["tri"] != TR.DEHORS)
 
 
 def test_la_paire_signalee_par_l_auteur():

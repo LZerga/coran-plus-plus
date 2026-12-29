@@ -16,16 +16,22 @@ import csv
 import json
 
 from . import epars_problemes as EP
+from . import portes as PO
 from .chemins import ETUDE_DIR, SORTIES
 
 JUGEMENTS = ETUDE_DIR / "jugements_equations.json"
+INVERSES = ETUDE_DIR / "jugements_inverses.json"
 SEGMENT = "reste : deux segments de ces versets font déjà une paire"      # M-137 : les versets seulement
 RESTE, RARE, JUGEE = "reste : sans question", "reste : un mot peu répandu", "reste : jugée par vous"
 FORMULE, FORMULE_R = "va à « Formules » : la formule seule", "va à « Formules » : avec une racine en plus"
 UN_SEUL, SAIT_PAS, NON = "liste à part : un seul mot commun", "liste à part : « je ne sais pas »", "sort : « non »"
 MIXTE, ATTEND = "moules mixtes : la page déjà prévue", "attend votre réponse"
-FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, SEGMENT, ATTEND)      # sans réponse, une paire reste
-SORTS = (RESTE, RARE, JUGEE, SEGMENT, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, MIXTE, ATTEND)
+INV_OUI, INV_ATTEND = "reste : ordre inverse, vous avez dit oui", "reste : ordre inverse, attend votre réponse"            # M-138
+INV_NON, INV_SAIT_PAS = "sort : ordre inverse, « non »", "liste à part : ordre inverse, « je ne sais pas »"
+DEHORS = "reste : vous l'avez fait entrer"
+FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_ATTEND, DEHORS, ATTEND)      # sans réponse, une paire reste
+SORTS = (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_ATTEND, DEHORS, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, INV_NON, INV_SAIT_PAS, MIXTE, ATTEND)
+SELON_INV = {"oui": INV_OUI, "non": INV_NON, "incertain": INV_SAIT_PAS}
 SELON = {"oui": JUGEE, "non": NON, "incertain": SAIT_PAS}
 
 
@@ -39,6 +45,11 @@ def avis() -> dict[frozenset, dict]:
                 raise ValueError(f"tri_epars : deux réponses pour une paire, {p['refs']}")
             out[k] = {"v": p["v"], "equation": x["equation"], "commentaire": x["commentaire"]}
     return out
+
+
+def inverses() -> dict[tuple, str]:
+    """M-138 : {les mots pleins communs, par leur racine : la réponse}."""
+    return {tuple(sorted(x["racines"])): x["v"] for x in json.loads(INVERSES.read_text(encoding="utf-8"))}
 
 
 def lire(sorties=SORTIES, d: str = "souple") -> dict[str, str]:
@@ -63,9 +74,13 @@ def moins_repandu(cle: tuple, f) -> int:
 def trier(ps: list, T: dict, par: dict, anciens: dict | None = None) -> dict[str, str]:
     """{numéro de la paire : son sort}. Chaque paire éparse en a un, et un seul. `anciens` : ses jugements à l'aveugle (M-31 à M-92) ; une paire
     qui n'a qu'un mot commun reste s'il a dit oui (M-125 (3), M-135)."""
-    av, f, out = avis(), repandus(T), {}
+    av, inv, entrees, f, out = avis(), inverses(), PO.jugees(), repandus(T), {}
     for p in ps:
-        if p.sorte == EP.COLLE:
+        if frozenset((p.a, p.b)) in entrees:
+            s = DEHORS
+        elif p.sorte == EP.INVERSE:
+            s = INV_OUI if (anciens or {}).get(frozenset((p.a, p.b))) == "oui" else SELON_INV.get(inv.get(p.croises, ""), INV_ATTEND)
+        elif p.sorte == EP.COLLE:
             s = FORMULE
         elif p.sorte == EP.SEUL:
             s = JUGEE if (anciens or {}).get(frozenset((p.a, p.b))) == "oui" else UN_SEUL

@@ -98,7 +98,7 @@ def test_fiches_completes_et_rien_rejete(souple, portes):
         assert f.porte in PO.PORTES
         assert f.lecture or f.porte != "3" or (f.zones <= PARAMS["porte"]["porte3_zones_max"]
                                   and f.degre >= PARAMS["vues"]["variation_degre_min"])
-        assert f.niveau in "AB" or (f.niveau == "C" and f.court)
+        assert f.niveau in "AB" or (f.niveau == "C" and (f.court or f.porte == PO.JUGEE))      # M-138
         c = f.composition                                                     # M-46
         assert c["identiques"] + c["base"] + c["racine"] <= min(len(souple_forms(f.a)), len(souple_forms(f.b)))
         lmax = max(len(souple_forms(f.a)), len(souple_forms(f.b)))
@@ -206,3 +206,17 @@ def test_m126_la_base_commune_ne_fait_rien_sortir(souple, portes, a, b):
 def test_m126_entree_par_la_base_commune(souple, portes):
     assert any(f.commune for f in _fiches_entre(souple, portes, "23:35", "27:67"))      # إِذَا / أَءِذَا
     assert all(f.porte in PO.ECHELLE for f in portes.fiches if f.commune)
+
+
+def test_m138_les_paires_du_dehors(souple, portes):
+    """Elles entrent à la fin, sans numéro déplacé, ne construisent pas les familles, et ne sont pas des structures."""
+    n = [k for k, f in enumerate(portes.fiches) if f.porte == PO.JUGEE]
+    if not PARAMS["porte"].get("jugees"):
+        pytest.skip("pas de paires jugées")
+    assert n and n == list(range(n[0], len(portes.fiches)))
+    couples = {frozenset((f.a, f.b)) for f in portes.fiches}
+    assert len(couples) == len(portes.fiches)
+    assert not {frozenset((f.a, f.b)) for f in portes.structures} & couples
+    assert not any(f.porte == PO.JUGEE for f in PO.vue_familles(portes.fiches, PARAMS))
+    txt = {frozenset((" ".join(souple.textes[f.a].forms), " ".join(souple.textes[f.b].forms))) for f in portes.fiches}
+    assert PO.jugees() <= txt

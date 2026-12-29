@@ -22,6 +22,7 @@ PORTES = [   # (porte, ce qu'elle demande) : portes.py, M-16, M-20, M-46
           "identiques (M-20)"),
     ("bases", "l'échelle : les mots alignés identiques ou de même base font la moitié du plus long texte (M-46)"),
     ("racines", "l'échelle : en comptant aussi les mots de même racine (M-46)"),
+    ("jugée", "aucune porte : vous les avez trouvées متشابهات dans ce qui restait dehors (M-129, M-138)"),
 ]
 NOMS_D = {"souple": "segments souples", "aya": "versets"}
 

@@ -37,6 +37,8 @@ porte:                        # lot 1 bis : quelles paires on examine (M-13 à M
   structures_a_part: true     # M-113 : une paire sans aucun mot plein commun quitte les paires (structure de حروف)
   familles_huruf: relue       # M-111 (réponse C, décision de l'auteur) : construisent les familles les paires qui passent la
                               #   porte relue sans les حروف ; false : l'ancienne porte seule (A) ; true : toutes (B)
+  jugees: true                # M-138 : les paires du dehors que l'auteur a acceptées (`jugements_dehors.json`) entrent ; elles ne
+                              #   construisent pas les familles
   familles_porte3: true       # M-50 (décision du 2026-11-30) : les paires de la porte 3 passées dans « variation » construisent aussi les familles
 
 vues:                         # tris de la table des fiches (M-16) ; seuils d'affichage
