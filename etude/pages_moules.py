@@ -300,7 +300,7 @@ def page_rangees(ps, noms, T, cx, s) -> str:
     corps = f"""{STYLE}{CSS}{CSS_GROUPE}<style>.eq{{margin:4px 0;border-top:1px solid var(--line)}}.eq>summary{{padding:6px 0;cursor:pointer}}</style>
 <h1>Mots épars : les paires acceptées, rangées</h1>
 <p>Vous avez accepté ces {nb(len(v))} paires ({nb(len(eq))} équations) comme <bdi>متشابهات</bdi> (M-130) : {nb(ge[EP.G_COLLE])} où {EP.G_COLLE}
-({AR("لَو … مَا فَعَلُوه")}), {nb(ge[EP.G_MOULE])} avec {EP.G_MOULE} ({AR("ذَٰلِك بِأَنّهم … ٱللَّه")}).</p>
+({AR("لَو … مَا فَعَلُوه")}), {nb(ge[EP.G_MOULE])} avec {EP.G_MOULE} ({AR("ذَٰلِك بِأَنّهم … ٱللَّه")} ; {AR(f"مَن … {EP.FA} … نَفْسه")}).</p>
 <p>Chaque équation a un seul mot plein et un seul moule. Il y a donc <b>deux chemins vers les mêmes paires</b> :</p>
 <ul><li><a href='#mots'><b>par le mot plein</b></a> : tous les moules où entre {AR("ٱلْأَرْض")} ;</li>
 <li><a href='#moules'><b>par le moule</b></a> : tous les mots pleins qui remplissent {AR("مَا … مِن ▢")}.</li></ul>
@@ -409,7 +409,8 @@ def section_fa(ps, noms, T, cx) -> str:
     return f"""<h2 id='fa'>6. Le <bdi>ف</bdi> du moule : <bdi class='ar-i'>مَن … {EP.FA}</bdi></h2>
 <p>Votre remarque (M-133, M-135) : après {AR("مَن")}, {AR("إِن")}, {AR("مَا")}, {AR("إِذَا")}, {AR("لَمَّا")}, {AR("أَمَّا")}, les deux textes ont parfois, au même endroit, un mot
 qui commence par un {AR("ف")} collé. Ce {AR("ف")} est une constante de plus ; le mot qu'il ouvre est le vide. {nb(len(v))} paires l'ont.
-Il fait partie du moule écrit, mais ne décide pas à lui seul si deux textes vont ensemble.</p>
+Avec le mot qui l'annonce, il fait un moule qui tient seul. Quand un mot plein commun s'y ajoute, la paire est <a href='epars_rangees.html'>acceptée</a>
+(votre décision, M-136).</p>
 {LEGENDE}{blocs}"""
 
 
@@ -476,16 +477,6 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, un ordre inverse, ou 
        TR.ATTEND: "la même sorte, sans réponse de vous"}
 
 
-def revoir(ps, noms, T, cx, s) -> str:
-    """M-135 : les paires jugées sans que l'équation montre leur ف."""
-    v = [p for p in ps if p.fa and s["tri"][p.id] in (TR.NON, TR.SAIT_PAS)]
-    if not v:
-        return ""
-    return (f"<h2 id='fa'>Avec un {AR('ف')} : à revoir si vous le voulez ({_s(len(v), 'paire')})</h2><p>Vous avez répondu « non » ou « je ne sais pas » à ces paires quand "
-            f"l'équation ne montrait pas leur {AR('ف')}. Elles sont sorties ; dites-moi celles qui doivent revenir.</p><div class='deux'>"
-            + "".join(_moule_dit(p, noms) + montrer(p, T, cx) + "</div>" for p in v) + "</div>")
-
-
 def ecrire_section_formules(ps, T, cx, fo: dict, fichier) -> None:
     """M-135 : dans « Formules », les paires qui ne tiennent qu'à une formule, sous leur formule."""
     from .pages_formules import PAIRES
@@ -521,7 +512,6 @@ def page_tri(ps, noms, T, cx, s) -> str:
 Aucune paire n'est perdue : les formules se lisent dans « <a href='formules_souple.html#paires'>Formules</a> », les moules mixtes dans <a href='moules_mixtes.html'>leur page</a>, les autres ici.</p>
 <div class='wrap'><table><tr><th>où va la paire</th><th class='n'>paires</th></tr>{lig}</table></div>
 <p>{nb(restent)} paires restent dans le registre, {nb(len(ps) - restent)} en sont sorties.</p>
-{revoir(ps, noms, T, cx, s)}
 {LEGENDE}
 <p><input id='q' placeholder='chercher une équation' dir='rtl'> <span id='nq' class='small'></span></p>
 {blocs}

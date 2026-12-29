@@ -16,7 +16,8 @@ def test_les_reponses_gardees():
     av = TR.avis()
     assert len(av) == sum(len(x["paires"]) for x in J) == 292
     man = next(x for x in J if T.skeleton(x["equation"]) == T.skeleton("مَن … ٱللَّه"))          # M-135 : chacun des huit groupes à part
-    assert man["reponse"] == "non" and len(man["paires"]) == 52 and all(p["v"] == "non" for p in man["paires"])
+    assert man["reponse"] == "non" and len(man["paires"]) == 52 and all(p["v"] == ("oui" if "revu" in p else "non") for p in man["paires"])
+    assert sum("revu" in p for x in J for p in x["paires"]) == 17                                 # M-136 : revenues avec leur ف
 
 
 def test_une_partie_seulement():
@@ -25,7 +26,7 @@ def test_une_partie_seulement():
     coches = set(" ".join(x["groupes_coches"]).split())
     for p in x["paires"]:
         r = {":".join(z.split(":")[:2]) for z in p["refs"]}
-        assert (p["v"] == "oui") == (r <= coches), p["refs"]
+        assert "revu" in p or (p["v"] == "oui") == (r <= coches), p["refs"]
 
 
 def _p(id_, sorte, genre="", cle=(), a="a", b="b"):

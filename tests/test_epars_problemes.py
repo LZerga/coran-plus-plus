@@ -193,9 +193,11 @@ def test_le_fa_du_moule():
         A, B = _t(1, a), _t(2, b)
         cx = EP.Contexte({}, {r: ("فَ",) for r in fa})
         eq = EP.equation(A, B, cx)
-        p = EP.Paire("S1", "a", "b", eq, EP.MOULE, True, EP.ecrire_cle(A, B, eq, cx))
-        p.petits, p.fa = tuple((A[i].forme, 0) for i, *_ in eq), EP.fa_du_moule(A, B, eq, cx)
-        return EP.ecrire_moule(p, {c: collections.Counter({c[0]: 1}) for c in p.cle if c[0] != "…"})
+        p = EP.Paire("S1", "a", "b", eq, EP.MOULE, True, EP.avec_fa(EP.ecrire_cle(A, B, eq, cx), EP.fa_du_moule(A, B, eq, cx)))
+        p.petits = tuple((A[i].forme, 0) for i, *_ in eq)
+        noms = {c: collections.Counter({c[0]: 1}) for c in p.cle if c[1]}
+        assert EP.ecrire_moule(p, noms) == EP.nom(p.cle, noms)
+        return EP.nom(p.cle, noms)
     assert paire("مَن x:a y:b r:z", "مَن v:c t:d r:z", {"1:1:3", "2:1:3"}) == f"مَن … {EP.FA} … z"
     assert paire("مَن r:z y:b", "مَن r:z t:d", {"1:1:3", "2:1:3"}) == f"مَن z … {EP.FA}"
     assert paire("مَن x:a y:b r:z", "مَن v:c t:d r:z", {"1:1:3"}) == "مَن … z"                  # un seul des deux textes

@@ -15,7 +15,8 @@ reste dans le registre ; `registre` l'applique (M-135).
 - **Le petit vide** (M-127) : un mot du moule reste fixe par sa base ; ce qui change à son bord (une lettre collée avant, un pronom ou
   une terminaison après) est un petit vide, écrit du côté où il est : ▢ٱللَّه, قَبْلـ▢. Il répond aussi à « où est le vide ».
 - **Le ف du moule** (M-135) : après مَن, إِن, مَا…, un mot qui commence par un ف collé dans les deux textes, dans le même vide : le moule s'écrit
-  مَن … فَـ▢. Le ف est une constante de plus ; il se voit, et ne décide pas si deux textes vont ensemble.
+  مَن … فَـ▢. Le ف est une constante de plus, et une partie de l'équation. M-136 (l'auteur) : avec son ouvrant, il fait un moule qui tient seul ;
+  une équation où tout était séparé, le mot plein à part, est donc du deuxième genre, accepté.
 
 `python -m etude.epars_problemes` : `tables/epars_equations.csv` (une paire par ligne), `tables/epars_problemes.json`, pages
 `epars_problemes.html`, `epars_tri.html`, `epars_juger.html`, `epars_rangees.html`, `moules.html`, `moules_mixtes.html` (`pages_moules`)."""
@@ -240,7 +241,7 @@ def force_du_lien(A, B, eq) -> tuple:
 def liens_proches(textes: list[str], cle: tuple, T: dict, forts: set, cx: Contexte) -> dict:
     """M-131 : les liens forts entre ces textes qui disent **plus que l'équation** `cle` : la leur est plus longue, ou tient deux mots pleins.
     وَمَن أَصْدَق مِن ٱللَّه / وَمَن يُضْلِل ٱللَّه فَمَا لَه مِن : rien de plus que مَن … ٱللَّه."""
-    n, out = sum(c[0] != "…" for c in cle), {}
+    n, out = sum(bool(c[1]) for c in cle), {}
     for k, a in enumerate(textes):
         for b in textes[k + 1:]:
             if frozenset((a, b)) in forts:
@@ -353,6 +354,15 @@ def fa_du_moule(A, B, eq: list, cx: Contexte) -> tuple:
     return tuple(out)
 
 
+def avec_fa(cle: tuple, fa: tuple) -> tuple:
+    """L'équation avec les ف du moule, à leur place : مَن … ٱللَّه devient مَن … فَـ▢ … ٱللَّه."""
+    places, out, n = {x[0] for x in fa}, [], 0
+    for c in cle:
+        out += [("…", ""), (FA, ""), ("…", "")] if not c[1] and n in places else [c]
+        n += bool(c[1])
+    return tuple(out) + ((("…", ""), (FA, "")) if n in places else ())
+
+
 def cote(p: Paire) -> str:
     """Le côté des petits vides de la paire, tous ses mots ensemble."""
     c = {k for _, k in p.petits}
@@ -361,17 +371,14 @@ def cote(p: Paire) -> str:
 
 def ecrire_moule(p: Paire, noms: dict) -> str:
     """L'équation de la paire avec ses petits vides."""
-    q, fa = iter(p.petits), {x[0] for x in p.fa}
-    out, n = [], 0
+    q = iter(p.petits)
+    out = []
     for c in p.cle:
-        if c[0] == "…":
-            out += ["…", FA, "…"] if n in fa else ["…"]
+        if not c[1]:
+            out.append(c[0])
         else:
             t, k = next(q)
-            n += 1
             out.append(t if k else nom((c,), noms))
-    if n in fa:
-        out += ["…", FA]
     return " ".join(out) or "rien"
 
 
@@ -428,6 +435,9 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
             p.genre = genre_de(A, B, eq) if p.sorte in (MOULE, RACINE) else ""
             if p.genre == G_COLLE and len(moule_seul(p.cle)) <= 2:
                 p.genre = G_RACINE
+            if p.genre == G_SEPARE and p.fa:
+                p.genre = G_MOULE
+            p.cle = avec_fa(p.cle, p.fa)
             if p.sorte == INVERSE:
                 com = communs(A, B, cx)
                 p.croises = tuple(sorted(com))
@@ -436,13 +446,13 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
                         if mot_plein(m, cx) and nom_plein(m) in com:
                             noms[nom_plein(m), "commun"][m.forme] += 1
             out.append(p)
-            for (i, j, _), c in zip(eq, (c for c in p.cle if c[0] != "…")):
+            for (i, j, _), c in zip(eq, (c for c in p.cle if c[1])):
                 noms[c].update((A[i].forme, B[j].forme))
     return out, noms
 
 
 def nom(cle: tuple, noms: dict) -> str:
-    return " ".join(c[0] if c[0] in "…▢" else f"[{c[0]}]" if c[1] == "racine" else noms[c].most_common(1)[0][0] for c in cle) or "rien"
+    return " ".join(c[0] if not c[1] else f"[{c[0]}]" if c[1] == "racine" else noms[c].most_common(1)[0][0] for c in cle) or "rien"
 
 
 def nom_inverse(p: Paire, noms: dict) -> str:

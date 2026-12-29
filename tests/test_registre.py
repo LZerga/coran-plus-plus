@@ -56,3 +56,15 @@ def test_les_paires_sorties():
     F = {x["formule"] for x in RE.lire("formules_souple.csv")}
     assert all((x["tri"] in TR.FORMULES) == bool(x["formule"]) for x in L) and {x["formule"] for x in L if x["formule"]} <= F
     assert not [x["moule"] for x in L if "▢لَذ" in x["moule"]]                # ▢ٱلَّذِين, et non ▢لَذِين
+
+
+def test_les_paires_du_fa_sont_revenues():
+    """M-136 : مَن … فَـ▢ … نَفْسه : un moule qui tient seul, un mot plein commun ; accepté, donc dans le registre."""
+    from etude import epars_problemes as EP
+    f = SORTIES / "tables" / "epars_equations.csv"
+    L = [x for x in RE.lire(f.name) if EP.FA in x["equation"]] if f.exists() else []
+    if not L:
+        pytest.skip("pas de table")
+    assert not [x["id"] for x in L if x["genre"] == EP.G_SEPARE]
+    assert {x["tri"] for x in L if x["genre"]} == {TR.RESTE}
+    assert all(EP.FA in x["moule_sans_mot"] for x in L if x["genre"])
