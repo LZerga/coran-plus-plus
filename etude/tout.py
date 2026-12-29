@@ -1,11 +1,13 @@
 """Le calcul entier (M-95) : une seule commande refait toute l'étude, dans l'ordre, depuis un code enregistré.
 
-    ../.venv/Scripts/python.exe -m etude.tout [--essai] [--ouvrir]
+    ../.venv/Scripts/python.exe -m etude.tout [--essai] [--reprendre] [--ouvrir]
 
 - refuse de partir si le code de l'étude (`etude/`, `parametres.yaml`) n'est pas enregistré dans git, sauf `--essai`
   (le calcul est alors marqué « essai » et ne peut pas servir à arrêter la description) ;
 - lance chaque étape dans un processus à part, dans l'ordre ci-dessous, et s'arrête à la première erreur ;
-- écrit `tables/calcul_entier.json` : le code, la date, chaque étape avec sa durée et son code de retour.
+- écrit `tables/calcul_entier.json` : le code, la date, chaque étape avec son code, sa durée et son code de retour ;
+- `--reprendre` (M-138) : après un arrêt, garde les étapes réussies et repart de celle qui a échoué. À n'employer que si la
+  correction ne touche pas les étapes gardées ; le code de chacune reste écrit.
 
 Ne sont pas refaits : les pages d'archives (essais rangés) et les résultats des anciennes validations (comptes rendus
 datés ; leurs clés et vos réponses ne changent pas). Les tirages à l'aveugle ne sont jamais refaits."""
@@ -84,7 +86,19 @@ def _etape(e) -> dict:
     print(f"— {nom} …", flush=True)
     p = subprocess.run([sys.executable, "-X", "utf8", *args], cwd=ETUDE_DIR)
     return {"nom": nom, "commande": "python " + " ".join(args), "secondes": round(time.time() - t, 1),
-            "code_retour": p.returncode}
+            "code_retour": p.returncode, "code": trace.code()}
+
+
+def reussies(ancien: dict) -> list[dict]:
+    """Les premières étapes réussies d'un calcul arrêté, dans l'ordre de `ETAPES`."""
+    if ancien.get("fini"):
+        raise SystemExit("arrêt : le dernier calcul est fini, rien à reprendre")
+    out = []
+    for e, x in zip(ETAPES, ancien["etapes"]):
+        if x["nom"] != e[0] or x["code_retour"]:
+            break
+        out.append({**x, "code": x.get("code") or ancien["code"]})
+    return out
 
 
 def code_enregistre() -> bool:
@@ -103,7 +117,12 @@ def main() -> None:
     journal = {"code": trace.code(), "date": datetime.date.today().isoformat(), "essai": essai, "etapes": []}
     fichier = SORTIES / "tables" / "calcul_entier.json"
     fichier.parent.mkdir(parents=True, exist_ok=True)
-    for groupe in _groupes(ETAPES):
+    faits = 0
+    if "--reprendre" in sys.argv:
+        gardees = reussies(json.loads(fichier.read_text(encoding="utf-8")))
+        journal["etapes"], faits = gardees, len(gardees)
+        print(f"reprise : {faits} étapes gardées", flush=True)
+    for groupe in _groupes(ETAPES[faits:]):
         with ThreadPoolExecutor(3) as pool:
             faites = list(pool.map(_etape, groupe))
         journal["etapes"].extend(faites)

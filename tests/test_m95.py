@@ -123,3 +123,17 @@ def test_les_pages_de_la_revue_ne_se_controlent_pas_elles_memes():
     noms = AU.pages_du_calcul()
     assert "controle_description.html" not in noms and "evaluation_description.html" not in noms
     assert "materiau.html" in noms and "registre_souple.html" in noms
+
+
+def test_la_reprise_garde_les_etapes_reussies():
+    """M-138 : on repart de la première étape qui a échoué, jamais après elle."""
+    import pytest
+
+    from etude import tout as TO
+    e = [{"nom": n, "code_retour": 0} for n, _ in TO.ETAPES[:4]]
+    assert [x["nom"] for x in TO.reussies({"code": "abc", "etapes": e})] == [n for n, _ in TO.ETAPES[:4]]
+    assert TO.reussies({"code": "abc", "etapes": e})[0]["code"] == "abc"
+    e[2]["code_retour"] = 1
+    assert len(TO.reussies({"code": "abc", "etapes": e})) == 2
+    with pytest.raises(SystemExit):
+        TO.reussies({"code": "abc", "etapes": e, "fini": True})

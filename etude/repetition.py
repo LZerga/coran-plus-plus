@@ -12,6 +12,7 @@ import time
 
 from . import variables as V
 from .chemins import ETUDE_DIR, SORTIES
+from .portes import JUGEE
 
 SANS = "sans répétition"
 RELATIONS = (V.RELATIONS[0], V.RELATIONS[1], V.RELATIONS[2], V.RELATIONS[3])
@@ -48,7 +49,8 @@ def verifier(rows: list[dict], lignes: list[dict]) -> int:
         with open(fiches, encoding="utf-8-sig", newline="") as f:
             nouvelles = {(y["texte_a"], y["texte_b"]) for y in csv.DictReader(f) 
                          if y.get("lecture") or y.get("court") == "True"        # M-117 : la porte « une zone » élargie
-                         or y.get("commune") == "True"}                         # M-126 : la base commune
+                         or y.get("commune") == "True"                          # M-126 : la base commune
+                         or y.get("porte") == JUGEE}                            # M-138 : les paires que l'auteur a fait entrer
     ecarts = 0
     for x, y in zip(rows, lignes):
         if (x["texte_a"], x["texte_b"]) in nouvelles:
