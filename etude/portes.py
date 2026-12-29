@@ -348,17 +348,37 @@ def porte_echelle(E, F, dans: set, Qs: dict, params: dict, communes: set | None 
     return out
 
 
-def porte_courte(E, F, Q: set[str], params: dict) -> dict[tuple[int, int], P.PairResult]:
+def mots_pleins(E) -> set[str]:
+    """Les formes à racine, ou nom propre dans l'annotation (la définition des mots épars, M-125 ; des formules, M-135)."""
+    from . import huruf as HU
+    pos = HU.contexte()[0]
+    return {e.form for x in E for e in x if e.root or pos.get(e.ref) == "PN"}
+
+
+def pleins_de_la_porte(E, params: dict) -> set[str]:
+    """M-137 : les mots pleins que la porte « une zone » lit dans une formule ; aucun si le paramètre est faux."""
+    return mots_pleins(E) if params["porte"].get("courte_mot_plein") else set()
+
+
+def tient_une_formule(FA, couples: dict[int, int], pleins: set[str]) -> bool:
+    """M-137 : deux mots identiques qui se suivent dans les deux textes, dont un mot plein, même très répandu (la formule de M-135) ;
+    la واو seule ne fait pas le second mot. `couples` : {place dans A : place dans B} des mots identiques."""
+    return any(couples.get(i + 1) == j + 1 and "و" not in (FA[i], FA[i + 1]) and (FA[i] in pleins or FA[i + 1] in pleins)
+               for i, j in couples.items())
+
+
+def porte_courte(E, F, Q: set[str], params: dict, pleins: set[str] | None = None) -> dict[tuple[int, int], P.PairResult]:
     """La porte « une zone » quand le plus court texte a 2 ou 3 cases (M-46, élargie par M-117) : une seule zone, au moins
     2 mots identiques dont un mot non surveillé, et la moitié du plus long texte identique (`degre_min` ; toujours vrai
-    pour deux textes courts : 2 mots sur 3)."""
+    pour deux textes courts : 2 mots sur 3). M-137 : ou deux mots qui se suivent dont un mot plein (`pleins`), même surveillé."""
+    pleins = pleins or set()
     nmin, smin = params["porte"]["porte2_court_min"], params["vues"]["variation_degre_min"]
     long_max = int((nmin - 1) / smin) if params["porte"].get("une_zone_long", True) else nmin - 1
     post = collections.defaultdict(set)
     for k, x in enumerate(F):
         if 2 <= len(x) <= long_max:
             for w in set(x):
-                if w not in Q:
+                if w not in Q or w in pleins:
                     post[w].add(k)
     cand = set()
     for ks in post.values():
@@ -367,9 +387,9 @@ def porte_courte(E, F, Q: set[str], params: dict) -> dict[tuple[int, int], P.Pai
     out = {}
     for a, b in sorted(cand):
         res = P.compare(E[a], E[b], None)
-        ident = [i for i, (_, c) in res.matches.items() if c == 0]
+        ident = {i: j for i, (j, c) in res.matches.items() if c == 0}
         if len(ident) >= 2 and len(ident) >= smin * max(len(F[a]), len(F[b])) \
-                and any(F[a][i] not in Q for i in ident) and len(zones(res)) == 1:
+                and (any(F[a][i] not in Q for i in ident) or tient_une_formule(F[a], ident, pleins)) and len(zones(res)) == 1:
             out[(a, b)] = res
     return out
 
@@ -516,7 +536,7 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
     dans = set(p1) | set(p2) | set(p3)
     communes: set[tuple[int, int]] = set()
     pe = porte_echelle(E, F, dans, Qs or {}, params, communes) if params["porte"].get("echelle") else {}
-    pc = porte_courte(E, F, Q, params) if params["porte"].get("courtes") else {}
+    pc = porte_courte(E, F, Q, params, pleins_de_la_porte(E, params)) if params["porte"].get("courtes") else {}
     out = []
     for k in sorted(set(p1) | set(p2) | set(p3)):
         if k in p1 or k in p2:

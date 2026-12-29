@@ -19,12 +19,13 @@ from . import epars_problemes as EP
 from .chemins import ETUDE_DIR, SORTIES
 
 JUGEMENTS = ETUDE_DIR / "jugements_equations.json"
+SEGMENT = "reste : deux segments de ces versets font déjà une paire"      # M-137 : les versets seulement
 RESTE, RARE, JUGEE = "reste : sans question", "reste : un mot peu répandu", "reste : jugée par vous"
 FORMULE, FORMULE_R = "va à « Formules » : la formule seule", "va à « Formules » : avec une racine en plus"
 UN_SEUL, SAIT_PAS, NON = "liste à part : un seul mot commun", "liste à part : « je ne sais pas »", "sort : « non »"
 MIXTE, ATTEND = "moules mixtes : la page déjà prévue", "attend votre réponse"
-FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, ATTEND)      # sans réponse, une paire reste
-SORTS = (RESTE, RARE, JUGEE, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, MIXTE, ATTEND)
+FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, SEGMENT, ATTEND)      # sans réponse, une paire reste
+SORTS = (RESTE, RARE, JUGEE, SEGMENT, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, MIXTE, ATTEND)
 SELON = {"oui": JUGEE, "non": NON, "incertain": SAIT_PAS}
 
 
@@ -40,9 +41,9 @@ def avis() -> dict[frozenset, dict]:
     return out
 
 
-def lire(sorties=SORTIES) -> dict[str, str]:
-    """{numéro de la paire : son sort}, relu dans `epars_equations.csv`. Les paires qui ne sont pas éparses n'y sont pas : elles restent."""
-    with open(sorties / "tables" / "epars_equations.csv", encoding="utf-8-sig", newline="") as g:
+def lire(sorties=SORTIES, d: str = "souple") -> dict[str, str]:
+    """{numéro de la paire : son sort}, relu dans `epars_equations.csv` (versets : `epars_versets.csv`). Les paires qui ne sont pas éparses n'y sont pas : elles restent."""
+    with open(sorties / "tables" / ("epars_equations.csv" if d == "souple" else "epars_versets.csv"), encoding="utf-8-sig", newline="") as g:
         return {x["id"]: x["tri"] for x in csv.DictReader(g)}
 
 

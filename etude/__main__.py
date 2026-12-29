@@ -38,7 +38,6 @@ from . import pages_parties as PPA
 from . import variations as V
 from . import recensement as R
 from . import description as DS
-from . import pages_registre as PRE
 from . import trace
 from .chemins import ETUDE_DIR, SORTIES
 
@@ -133,9 +132,7 @@ def main() -> None:
         desc[d] = DS.resume(lignes_d)
         struct_d = DS.structures(r, por[d].structures, params)                  # M-113 : les structures de حروف
         DS.ecrire_structures(struct_d, tables / f"structures_{d}.csv")
-        if d == "aya":                                                           # M-95 : le registre des versets, par sourate
-            PRE.ecrire(units, r, lignes_d, SORTIES, struct_d, bool(params["description"].get("formules_a_part")))   # M-115
-        # M-135 : le registre des segments attend le tri des mots épars (étape `registre`)
+        # M-135, M-137 : les registres attendent le tri des mots épars (étape `registre`)
         (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], params), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":

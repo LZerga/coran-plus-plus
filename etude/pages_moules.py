@@ -43,16 +43,16 @@ def _texte(W, places: dict, autre: dict, cx, com, fa=()) -> str:
     return " ".join(out)
 
 
-def _ref(W) -> str:
+def _ref(W, d: str = "souple") -> str:
     s, v = W[0].ref.split(":")[:2]
-    return f"<a href='registre_souple_{int(s):03d}.html#v{v}'>{s}:{v}</a>"
+    return f"<a href='registre_{d}_{int(s):03d}.html#v{v}'>{s}:{v}</a>"
 
 
-def montrer(p: EP.Paire, T: dict, cx) -> str:
+def montrer(p: EP.Paire, T: dict, cx, d: str = "souple") -> str:
     A, B, com = T[p.a][0], T[p.b][0], set(p.croises)
     ta = _texte(A, {i: w for i, _, w in p.eq}, {i: B[j].forme for i, j, _ in p.eq}, cx, com, {x[1] for x in p.fa})
     tb = _texte(B, {j: w for _, j, w in p.eq}, {j: A[i].forme for i, j, _ in p.eq}, cx, com, {x[2] for x in p.fa})
-    return (f"<div class='pr'><div class='ar'>{ta}</div><div class='ar'>{tb}</div><div class='small'>{_ref(A)} / {_ref(B)} · {E(p.id)}"
+    return (f"<div class='pr'><div class='ar'>{ta}</div><div class='ar'>{tb}</div><div class='small'>{_ref(A, d)} / {_ref(B, d)} · {E(p.id)}"
             f"{' · éloignée' if p.eloignee else ''}</div></div>")
 
 
@@ -69,12 +69,12 @@ def _s(n: int, mot: str) -> str:
     return f"{nb(n)} {mot}{'s' if n > 1 else ''}"
 
 
-def fiches(ps: list, noms, T, cx, cle=lambda p: p.cle, titre=None) -> str:
+def fiches(ps: list, noms, T, cx, cle=lambda p: p.cle, titre=None, d: str = "souple") -> str:
     out = []
     for k, v, m in par_equation(ps, cle):
         t = titre(v[0]) if titre else EP.nom(k, noms)
         out.append(f"<details class='fiche' data-t='{E(t)}'><summary>{_ar(t, 19)} <span class='small'>— {_s(m, 'texte')}, {_s(len(v), 'paire')}</span></summary>"
-                   f"<div class='corps deux'>{''.join(montrer(p, T, cx) for p in v)}</div></details>")
+                   f"<div class='corps deux'>{''.join(montrer(p, T, cx, d) for p in v)}</div></details>")
     return "".join(out)
 
 
@@ -468,6 +468,7 @@ Les paires qui n'ont que des <bdi>حروف</bdi> identiques, sans rien d'autre, 
 TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, un ordre inverse, ou une équation que vous avez acceptée (M-130)",
        TR.RARE: "tout est séparé, mais un des mots pleins se trouve dans peu de textes du Coran",
        TR.JUGEE: "tout est séparé, avec des mots très répandus, ou un seul mot commun : vous avez dit oui, ou coché ces groupes",
+       TR.SEGMENT: "un segment de chacun des deux versets : leur paire est dans le registre des segments (M-137)",
        TR.FORMULE: "un mot plein et ce qui le touche, rien d'autre : " + AR("فِى ٱلْأَرْض"),
        TR.FORMULE_R: "la même chose, et une racine commune en plus, notée seulement : " + AR("[كون] … فِى ٱلْأَرْض"),
        TR.UN_SEUL: "une erreur du calcul des mots communs (M-124)",

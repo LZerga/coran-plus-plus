@@ -67,7 +67,7 @@ def _mesure(a) -> tuple:
     Q = PO.surveilles(r.textes, params)
     if a:
         return a, len(Q), len(PO.porte1(F, Q, params))
-    S = {"1": set(PO.porte1(F, Q, params)), "2": set(PO.porte2(F, El, params)) | set(PO.porte_courte(El, F, Q, params)),
+    S = {"1": set(PO.porte1(F, Q, params)), "2": set(PO.porte2(F, El, params)) | set(PO.porte_courte(El, F, Q, params, PO.pleins_de_la_porte(El, params))),
          "3": set(PO.porte3(F, El, params))}
     return None, {n: len(v) for n, v in S.items()}, dict(collections.Counter(
         " + ".join(n for n in S if k in S[n]) for k in set().union(*S.values())))

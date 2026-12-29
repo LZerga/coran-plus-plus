@@ -29,6 +29,7 @@ porte:                        # lot 1 bis : quelles paires on examine (M-13 à M
   courtes: true               # M-46, M-117 : la porte 2 (« une zone ») prend aussi un texte de 2 ou 3 cases (2 mots identiques
                               #   dont un mot non surveillé, la moitié du plus long identique)
   une_zone_long: true         # M-117 : … face à un texte de 4 cases ou plus ; false : deux textes courts seulement (M-46)
+  courte_mot_plein: true      # M-137 : … ou deux mots identiques qui se suivent, dont un mot plein, même très répandu (إِنّ ٱللَّه)
   familles_court_long: false  # M-117 : une paire d'un texte court et d'un long ne construit pas les familles (un pont)
   familles_echelle: false     # M-46 : les paires « bases » et « racines » ne construisent pas les familles (des ponts)
   huruf: B                    # M-109 : la porte prend aussi les paires de la porte relue sans les حروف non ancrés (règle B) ;

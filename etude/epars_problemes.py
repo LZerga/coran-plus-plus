@@ -114,17 +114,27 @@ def equation(A: list[ME.Mot], B: list[ME.Mot], cx: Contexte) -> list[tuple[int, 
     (ٱللَّه … ٱللَّه) ne passe pas avant deux mots différents (ٱعْلَمُوا … ٱللَّه)."""
     eq = _suite(A, B, cx)
     f = pleins(A, eq)
-    return _suite(A, B, cx, next(iter(f))) if len(f) == 1 and deux_mots_dans_l_ordre(A, B, cx) else eq
+    if len(f) != 1 or not deux_mots_dans_l_ordre(A, B, cx):
+        return eq
+    out = _suite(A, B, cx, next(iter(f)))
+    if len(pleins(A, out)) < 2:                         # M-137 : dans un long verset, beaucoup de constantes pèsent plus qu'un mot plein affaibli
+        n = min(len(A), len(B)) + 1
+        petit = n * (P_CONST + P_CONTACT)               # plus que toutes les constantes ensemble
+        for x in sorted({identite(m) for m in A if mot_plein(m, cx)} & {identite(m) for m in B if mot_plein(m, cx)}, key=str):
+            essai = _suite(A, B, cx, x, petit, petit * (n + 1))
+            if len(pleins(A, essai)) >= 2:
+                return essai
+    return out
 
 
-def _suite(A, B, cx: Contexte, faible: tuple | None = None) -> list[tuple[int, int, int]]:
+def _suite(A, B, cx: Contexte, faible: tuple | None = None, p_faible: int = P_BASE // 100, p_mot: int = P_BASE) -> list[tuple[int, int, int]]:
     P = [[(0, None)] * (len(B) + 1) for _ in range(len(A) + 1)]
     M: dict = {}
     for i, x in enumerate(A):
         for j, y in enumerate(B):
             best, w = max(P[i][j + 1], P[i + 1][j], key=lambda z: z[0]), poids(x, y, cx)
             if w:
-                lourd = P_BASE // 100 if w >= P_BASE and identite(x) == faible else w
+                lourd = w if w < P_BASE else p_faible if identite(x) == faible else p_mot + w - P_BASE
                 av, colle = P[i][j], M.get((i - 1, j - 1))
                 if colle and colle[0] + P_CONTACT >= av[0]:
                     av = (colle[0] + P_CONTACT, colle[1])

@@ -1,7 +1,7 @@
 """M-135 : le registre des segments, une fois les paires éparses triées (`tri_epars`). Une paire qui sort garde son numéro et reste dans les
-tables de la porte ; elle se lit dans la page que donne `PAGE`. Le registre des versets ne change pas : le tri porte sur les segments.
+tables de la porte ; elle se lit dans la page que donne `PAGE`. M-137 : le registre des versets suit le même tri (`versets_tri`).
 
-`python -m etude.registre` : pages `registre_souple*.html`, depuis les tables (sans refaire la porte)."""
+`python -m etude.registre` : pages `registre_souple*.html` et `registre_aya*.html`, depuis les tables (sans refaire la porte)."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from .chemins import ETUDE_DIR, SORTIES
 
 PAGE = {TR.FORMULE: "formules_souple.html", TR.FORMULE_R: "formules_souple.html", TR.UN_SEUL: "epars_tri.html", TR.SAIT_PAS: "epars_tri.html",
         TR.NON: "epars_tri.html", TR.MIXTE: "moules_mixtes.html"}
+PAGES = {"souple": PAGE, "aya": dict.fromkeys(PAGE, "versets_tri.html")}      # M-137
 
 
 def lire(nom: str) -> list[dict]:
@@ -43,13 +44,14 @@ def signaux(idx: dict[str, int]) -> dict[str, list]:
     return out
 
 
-def ecrire(units, r, params: dict, sig: dict) -> dict:
+def ecrire(units, r, params: dict, sig: dict | None) -> dict:
+    d = r.decoupage
     idx = {" ".join(t.forms): k for k, t in enumerate(r.textes)}
 
     def avec_index(xs):
         return [x | {"a": idx[x["texte_a"]], "b": idx[x["texte_b"]]} for x in xs]
-    restent, sortent = partager(avec_index(lire("description_souple.csv")), TR.lire())
-    PRE.ecrire(units, r, restent, SORTIES, avec_index(lire("structures_souple.csv")), bool(params["description"].get("formules_a_part")), sig, sortent)
+    restent, sortent = partager(avec_index(lire(f"description_{d}.csv")), TR.lire(d=d))
+    PRE.ecrire(units, r, restent, SORTIES, avec_index(lire(f"structures_{d}.csv")), bool(params["description"].get("formules_a_part")), sig, sortent)
     return {"restent": len(restent), "sortent": dict(collections.Counter(sortent.values()))}
 
 
@@ -61,8 +63,10 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     params = yaml.safe_load((ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8"))
     units = C.load()
-    versets = {" ".join(t.forms): k for k, t in enumerate(R.recenser(units, "aya", params).textes)}
+    aya = R.recenser(units, "aya", params)
+    versets = {" ".join(t.forms): k for k, t in enumerate(aya.textes)}
     print(ecrire(units, R.recenser(units, "souple", params), params, signaux(versets)))
+    print(ecrire(units, aya, params, None))
 
 
 if __name__ == "__main__":

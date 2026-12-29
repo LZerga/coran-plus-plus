@@ -5299,3 +5299,15 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **L'ordre inverse** (M-125 (4)) : 424 paires, 164 couples de mots ; `ٱلْأَرْض` / `ٱللَّه` 87, `ٱلْأَرْض` / `ٱلسَّمَٰوَٰت` 51.
 - **Les seuils** (4 mots, 2 %, la moitié) restent « faute de mieux » (M-117, M-119) : rien de neuf ne permet d'en choisir d'autres.
 - **Vérification** : les étapes touchées refaites sur 5073310 (mots épars, registre) ; 50 fichiers de tests sur 50 ; 43 contrôles justes sur 43 (« aucune paire perdue » : 1 072 sur 1 072).
+
+### M-137 — Les trois propositions sur les portes, appliquées (2026-12-29, « oui, les trois »)
+- **M-131 (1), tranchée** : les 663 paires de la porte 3 au lien mince **restent** au registre. Rien à changer.
+- **M-136 (1), tranchée : la porte « une zone » lit une formule.** Quand le plus court texte a 2 ou 3 mots, il fallait 2 mots identiques dont un mot peu répandu. Suffisent maintenant aussi **deux mots identiques qui se suivent dans les
+  deux textes, dont un mot plein, même très répandu** : la formule de M-135 (la واو seule ne fait pas le second mot). Le reste de la porte ne change pas (une seule zone, la moitié du plus long texte). La règle vaut pour les deux lectures
+  de la porte (M-116 (1)) et pour les deux découpages. Paramètre `porte.courte_mot_plein`.
+  Mesuré avant le calcul entier : segments, 181 paires entrent, aucune ne sort. M-136 en annonçait 95 : cette mesure ne portait que sur la première lecture, la seconde (sans les حروف non ancrés) en ajoute 86. Versets : 13 entrent.
+- **M-136 (2), tranchée : le registre des versets est trié** comme celui des segments : mêmes sortes, mêmes seuils (`tri_epars`, sans changement).
+  1. Une petite formule, un moule sans mot plein, un seul mot commun : la paire sort du registre des versets et se lit dans une page à elle (« Versets : ce qui sort »).
+  2. Tout est séparé, mots répandus seulement : la paire **reste**, et l'auteur la voit d'abord (page « Versets à juger »), sauf si ses deux textes sont ceux d'une paire de segments qu'il a déjà jugée.
+  3. **Une protection de plus** : si un segment de l'un des deux versets et un segment de l'autre font une paire du registre des segments, la paire de versets reste. Règle ajoutée après avoir compté ces cas (48 qui sortiraient, 34 à juger).
+- **Une erreur trouvée par le contrôle** : dans un long verset, l'équation préférait beaucoup de constantes à un second mot plein. Corrigé (`epars_problemes.equation`) ; les segments n'étaient pas touchés, le contrôle y passait déjà.

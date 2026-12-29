@@ -281,7 +281,7 @@ def page_entree(d: str, r, rows: list[dict], comptes: dict[int, dict], reg: dict
     mot = "segment" if d == "souple" else "verset"
     corps = f"""{CSS_REG}
 <h1>Les paires <span class='small'>({NOMS_D[d]})</span></h1>
-<p>{_phrase_sorties(len(rows), reg.get("sortent"))}{_phrase_formules(d, pf)} Elles sont rangées par
+<p>{_phrase_sorties(len(rows), reg.get("sortent"), d)}{_phrase_formules(d, pf)} Elles sont rangées par
 sourate, dans l'ordre du texte : chaque {mot} du Coran est à sa place ; un texte est décrit à sa première place, avec
 toutes ses paires, et chaque paire se lit sous ses deux textes. Les couleurs disent ce que le comparateur aligne.</p>
 {CL.LEGENDE}
@@ -304,10 +304,13 @@ décalé (M-94). Elles sont décrites comme les autres, à leur place ; elles ne
     return page(f"Les paires · registre ({NOMS_D[d]})", corps)
 
 
-def _phrase_sorties(n: int, sortent: dict | None) -> str:
+def _phrase_sorties(n: int, sortent: dict | None, d: str = "souple") -> str:
     """M-135 : ce que le registre ne montre plus, et où le lire."""
     if not sortent:
         return f"Toutes les paires de la porte ({nb(n)}), décrites une à une, sans classe ni seuil."
+    if d == "aya":
+        return (f"{nb(n)} paires, décrites une à une, sans classe ni seuil. {nb(len(sortent))} autres paires, au lien trop mince, en sont "
+                f"sorties selon vos décisions (M-137) ; elles se lisent toujours dans « <a href='versets_tri.html'>Versets : ce qui sort</a> ».")
     from .registre import PAGE
     c = collections.Counter(PAGE[v] for v in sortent.values())
     noms = (("formules_souple.html#paires", "Formules"), ("moules_mixtes.html", "Moules mixtes"), ("epars_tri.html", "Ce qui reste, ce qui sort"))

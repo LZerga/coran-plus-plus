@@ -23,6 +23,7 @@ class Lecteur:
 
     def __init__(self, E, Q: set[str], Qs: dict, params: dict):
         self.params, self.E, self.Q, self.Qs = params, E, Q, Qs
+        self.pleins = PO.pleins_de_la_porte(E, params)
         self.F = [[e.form for e in x] for x in self.E]
         self.H = [HU.drapeaux(x) for x in self.E]
         self.Fs = [[f for f, h in zip(x, hs) if not h] for x, hs in zip(self.F, self.H)]
@@ -87,7 +88,8 @@ class Lecteur:
         # la porte « une zone » quand le plus court a 2 ou 3 mots (M-46, M-117) : la moitié du plus long identique
         if 2 <= court < pp["porte2_court_min"] and e0 >= 2 and e0 >= smin * lmax \
                 and (pp.get("une_zone_long", True) or lmax < pp["porte2_court_min"]) \
-                and any(m[x][1] == 0 and FA[x] not in self.Q and not ha[x] for x in garde) and len(z) <= 1:
+                and (any(m[x][1] == 0 and FA[x] not in self.Q and not ha[x] for x in garde)
+                     or PO.tient_une_formule(FA, {x: m[x][0] for x in garde if m[x][1] == 0}, self.pleins)) and len(z) <= 1:
             out.add("courte" if lmax < pp["porte2_court_min"] else "court_long")
         return out, True
 
@@ -120,7 +122,7 @@ class Lecteur:
         for k, x in enumerate(self.Fs):
             if 1 <= len(x) <= int((nmin - 1) / smin):
                 for w in set(x):
-                    if w not in self.Q:
+                    if w not in self.Q or w in self.pleins:
                         post[w].add(k)
         for ks in post.values():
             cand |= {(min(a, b), max(a, b)) for a in ks if len(self.Fs[a]) < nmin for b in ks if a != b}

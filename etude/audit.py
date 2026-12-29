@@ -233,8 +233,9 @@ def registre(d: str, desc: list[dict], n_textes: int, n_segments: int,
                         f"{_n(sum(1 for i in ids if vus[i] == 2))} paires sur {_n(len(ids))} lues deux fois, {_n(len(fo))} "
                         f"« formule seule » non lues, {_n(len(sortent))} sorties ; {len(mal)} écart(s)", mal))
     if sortent:
-        from .registre import PAGE
-        lues = {f: set(re.findall(r"\bS\d{5}\b", (SORTIES / f).read_text(encoding="utf-8"))) for f in set(PAGE.values())}
+        from .registre import PAGES
+        PAGE = PAGES[d]
+        lues = {f: set(re.findall(r"\b[SV]\d{5}\b", (SORTIES / f).read_text(encoding="utf-8"))) for f in set(PAGE.values())}
         perdues = [i for i, v in sortent.items() if i not in lues[PAGE[v]]]
         out.append(controle("aucune paire perdue", "chaque paire sortie du registre se lit dans la page où elle va (M-135)", not perdues,
                             f"{_n(len(sortent) - len(perdues))} paires sur {_n(len(sortent))} ; {len(perdues)} perdue(s)", perdues))
@@ -406,7 +407,7 @@ def main() -> None:
         c_reg, reg = registre(d, desc, len(r.textes), r.n_segments,                      # M-115
                               bool(params["description"].get("formules_a_part")),
                               {" ".join(t.forms): k for k, t in enumerate(r.textes)},
-                              {k: v for k, v in TR.lire().items() if v not in TR.RESTENT} if d == "souple" else None)   # M-135
+                              {k: v for k, v in TR.lire(d=d).items() if v not in TR.RESTENT})   # M-135
         res[d] = {"controles": ctl + [c_coul] + c_reg, "paires": len(desc), "alignement": alignement, "registre": reg,
                   "mots_seuls": mots_seuls(desc)}
         for c in res[d]["controles"]:

@@ -74,9 +74,8 @@ def waw_detachee(units) -> set[str]:
 
 def mots_pleins(r) -> set[str]:
     """M-135 : les formes à racine, ou nom propre dans l'annotation (la même définition que les mots épars, M-125)."""
-    from . import huruf as HU
-    pos = HU.contexte()[0]
-    return {e.form for t in r.textes for e in t.seg.els if e.root or pos.get(e.ref) == "PN"}
+    from . import portes as PO
+    return PO.mots_pleins([t.seg.els for t in r.textes])
 
 
 def formules(r, aj: dict, Q: set[str], occ_textes: dict[int, list[tuple[str, bool]]] | None = None,
