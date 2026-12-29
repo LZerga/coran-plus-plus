@@ -33,7 +33,7 @@ def e2(souple, vue_variation):
 def test_chiffres(e2, souple, vue_variation):
     """Lot 2 bis. (Lot 2, ancien recensement : 551 groupes, 598 noyaux, plus grand groupe 80 ; avant M-46 : 744, 920, 807 ; avant M-50 : 807, 984, 807 ; avant M-111 : 735, 1026, 1724.)"""
     s = G.resume(e2, souple, PARAMS["groupes"]["ecart_max"])
-    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (793, 1055, 1399)     # M-134 (avant : 794, 1056, 1397) : لِلَّذِين lu comme ٱلَّذِين relie deux textes de plus ; M-111 (réponse C) : les paires qui passent la porte relue sans حروف construisent les familles
+    assert (s["groupes"], s["noyaux"], s["plus_grand_groupe"]) == (799, 1067, 1404)     # M-137 (avant : 793, 1055, 1399) : 181 paires courtes entrées ; M-134 (avant : 794, 1056, 1397) : لِلَّذِين lu comme ٱلَّذِين relie deux textes de plus ; M-111 (réponse C) : les paires qui passent la porte relue sans حروف construisent les familles
     assert s["textes_groupes"] == len({x for f in vue_variation for x in (f.a, f.b)})
 
 

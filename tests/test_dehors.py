@@ -52,7 +52,7 @@ def test_le_meme_moule(o, r, autre):
 
 
 def test_tout_entier(o):
-    assert _lien(o, "79:44")[1].classe == 1                                           # إِلَى رَبّكَ مُنتَهَىٰهَا / 53:42
+    assert _lien(o, "36:68")[1].classe == 1                                           # أَفَلَا يَعْقِلُون / 5:103 (79:44 est entré par la porte, M-137)
     assert _lien(o, "36:1")[1].classe == 8                                            # يس
 
 

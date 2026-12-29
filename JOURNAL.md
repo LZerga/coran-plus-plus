@@ -5311,3 +5311,14 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   2. Tout est séparé, mots répandus seulement : la paire **reste**, et l'auteur la voit d'abord (page « Versets à juger »), sauf si ses deux textes sont ceux d'une paire de segments qu'il a déjà jugée.
   3. **Une protection de plus** : si un segment de l'un des deux versets et un segment de l'autre font une paire du registre des segments, la paire de versets reste. Règle ajoutée après avoir compté ces cas (48 qui sortiraient, 34 à juger).
 - **Une erreur trouvée par le contrôle** : dans un long verset, l'équation préférait beaucoup de constantes à un second mot plein. Corrigé (`epars_problemes.equation`) ; les segments n'étaient pas touchés, le contrôle y passait déjà.
+- **Fait M-137** (calcul entier du code e0e6a7e, 61 min ; contrôles : 44 sur 44 ; tests : 51 fichiers sur 51, après mise à jour de deux tests, voir 4) :
+  1. Segments : 35 270 paires (35 089 avant : 181 entrent, aucune ne sort) ; 34 198 au registre, 1 072 sorties, comme avant. Exemples entrés : 50:20 / 50:42, 2:102 / 9:81, 6:85 / 21:85.
+  2. Versets : 43 695 paires (43 682 avant : 13 entrent, aucune ne sort), dont 75:12 / 79:44 ; 42 698 au registre, 997 sorties : 476 formules, 125 formules avec une racine en plus, 298 moules mixtes, 85 à un seul mot commun, 8 « non » et
+     5 « je ne sais pas » déjà donnés sur les mêmes textes. 82 paires sont gardées par la protection, 28 par un mot peu répandu.
+  3. 362 paires attendent l'auteur (M-137 (1)). La part commune (éléments de l'équation / mots du plus long verset) y est faible : 0,27 au plus, médiane 0,08. La page montrait d'abord les paires qui ont le plus d'éléments communs, donc les
+     versets les plus longs ; elle montre maintenant d'abord la plus grande part commune. L'affichage seul change.
+  4. Deux tests lisaient des chiffres que la règle change, mis à jour : les familles (793, 1 055, 1 399 → 799, 1 067, 1 404, l'effet mesuré avant le calcul) et l'exemple du dehors (79:44, qui a maintenant des paires).
+  5. **Le dehors (M-129 (1))** : la page passe de 124 à 120 questions, parce que quatre textes sont entrés par la porte : 77:38, 79:44, 11:4, 7:89 (l'auteur leur avait répondu « oui »). Ses 124 réponses sont enregistrées
+     (116 « oui », 6 « incertain », 2 « non ») ; aucune n'est perdue. Rien n'est appliqué avant son signe. Au moment d'appliquer, relire aussi ces quatre réponses : la porte leur a donné des paires, pas forcément avec les textes montrés.
+- **Reposées plus clairement dans A_TRANCHER** : M-125 (4), M-117 (5), M-98 (2), avec un exemple chacune ; les questions et les défauts ne changent pas.
+- **Reste incertain** : les seuils de la porte sont gardés « faute de mieux » (accord de l'auteur) ; les 181 paires courtes entrées n'ont pas été relus un à un.

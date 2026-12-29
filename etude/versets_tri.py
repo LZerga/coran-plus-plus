@@ -87,9 +87,14 @@ def page_tri(ps, noms, T, cx, tri) -> str:
     return page("Versets : ce qui sort", corps)
 
 
+def part_commune(p) -> float:
+    """La part du plus long des deux versets que tient l'équation."""
+    return len(p.eq) / max(len(p.a.split()), len(p.b.split()))
+
+
 def page_juger(ps, noms, T, cx, tri, rep) -> str:
-    """Les paires où tout est séparé, sans réponse ou déjà jugées ici ; ce qui a le plus d'éléments communs d'abord."""
-    v = sorted((p for p in ps if tri[p.id] == TR.ATTEND or cle(p, T) in rep), key=lambda p: (-len(p.eq), str(p.cle), p.id))
+    """Les paires où tout est séparé, sans réponse ou déjà jugées ici ; la plus grande part commune d'abord."""
+    v = sorted((p for p in ps if tri[p.id] == TR.ATTEND or cle(p, T) in rep), key=lambda p: (-part_commune(p), str(p.cle), p.id))
     out = []
     for n, p in enumerate(v):
         t = EP.nom(p.cle, noms)
@@ -100,7 +105,7 @@ def page_juger(ps, noms, T, cx, tri, rep) -> str:
 <h1>Versets à juger</h1>
 <p>{nb(len(v))} paires de versets où <b>tout est séparé</b> : un seul mot plein commun, très répandu, et des constantes qui ne le touchent pas.
 Sans réponse, elles restent dans le registre.</p>
-<p>Une réponse par paire. Celles qui ont le plus d'éléments communs viennent d'abord : vous pouvez vous arrêter quand vous voulez.</p>
+<p>Une réponse par paire. Celles qui partagent la plus grande part de leur texte viennent d'abord : vous pouvez vous arrêter quand vous voulez.</p>
 {PM.LEGENDE}
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les paires jugées</label> · <span id='srv' class='small'></span></div>
 {''.join(out)}
