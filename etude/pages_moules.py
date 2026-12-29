@@ -481,7 +481,7 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, ou une équation que 
        TR.INV_ATTEND: "les autres couples de mots, <a href='inverses_juger.html'>à juger</a>",
        TR.INV_NON: "deux mots communs très répandus, dans l'ordre contraire, sans autre lien : " + AR("ٱللَّه") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138)",
        TR.INV_SAIT_PAS: "un ordre inverse, et vous avez répondu « je ne sais pas »",
-       TR.DEHORS: "aucune porte ne la prenait ; vous avez dit oui dans « Le dehors : à juger » (M-138)",
+       TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138, M-139)",
        TR.ATTEND: "la même sorte, sans réponse de vous"}
 
 

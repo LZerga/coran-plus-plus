@@ -5331,7 +5331,7 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
      entre eux : la page ne le disait pas (question M-138 (2)).
   2. Commentaire « la 1-2-, j'hésite pour la 3 » (`إِنّكَ عَلَى ▢ ▢`‏) : les 4 paires de 86:8 restent dehors, « incertain ». Les autres commentaires ne retirent aucun texte.
   3. Ces paires ont leur propre entrée, « jugée » (`portes.JUGEE`), ajoutées à la fin : aucun numéro ne change. Le tri des mots épars ne les sort pas. Une structure de حروف que l'auteur a acceptée devient une paire.
-  4. Elles ne construisent pas les familles : un moule ou un petit segment relie des textes qui n'ont que lui en commun, comme les textes courts (M-117 (5)). Les parties communes les réunissent.
+  4. Elles ne construisent pas les familles : un moule ou un petit segment relie des textes qui n'ont que lui en commun, comme les textes courts (M-117 (5)). Les parties communes en réunissent 391 sur 475 ; les 84 autres n'ont que des mots de même base (`فَٱفْعَلُوا` / `ٱفْعَل`), voir M-139.
 - **M-125 (4), tranchée en partie, par couple de mots** (`jugements_inverses.json`) : `ٱلسَّمَٰوَٰت` ⇄ `ٱلْأَرْض`, oui, 51 paires restent ; `ٱللَّه` ⇄ `ٱلْأَرْض`, non, 87 paires sortent et se lisent dans « Ce qui reste, ce qui sort ». Le couple est
   l'ensemble exact des mots pleins communs. Les autres (162 couples, 286 paires) : page « Ordre inverse : à juger » (`inverses_juger.html`), elles restent en attendant. Un « oui » déjà donné à une paire précise passe avant.
   Les versets suivent, comme en M-137 : mêmes couples, même protection.
@@ -5339,3 +5339,18 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   1. 516 paires « court face à long » pourraient construire. Si oui : 799 → 773 familles, la plus grande 1 404 → 1 685 textes. Si non : **162 textes** ne sont dans aucune famille (85 courts, 84 longs, dont certains les deux à la fois). Son doute est fondé.
   2. Mais les **parties communes** réunissent déjà les deux textes de ces paires, 764 fois sur 764 : `إِلَيه تُرْجَعُون` y a 9 textes, `صِرَٰط مُسْتَقِيم` 11. Ce sont des familles d'une autre sorte : autour d'une partie commune, où un texte peut être dans plusieurs.
   3. Proposition : deux sortes de familles, sans les mêler. Question M-117 (5) récrite.
+
+### M-139 — Deux sortes de familles, le même moule partout, d'autres متشابهات à juger (2026-12-29)
+- **M-117 (5), tranchée : « oui pourquoi pas deux familles ».** Deux sortes, jamais mêlées, à construire dans l'analyse :
+  1. **la famille par ressemblance** : celle d'aujourd'hui, en chaîne ; un texte est dans une seule. Un texte court face à un long ne la construit pas (`familles_court_long: false`) ;
+  2. **la famille autour d'un morceau commun** : tous les textes qui partagent le morceau ; un texte peut être dans plusieurs. Son point de départ est « Les parties communes ».
+- **Sa question : quel rapport avec les arbres ?** La seconde sorte de famille **est** un arbre (M-39, fondu dans M-60 et M-65) : le morceau commun est le tronc, les textes et les morceaux plus longs qui en partent sont les branches :
+  `صِرَٰط مُسْتَقِيم` → `إِلَى صِرَٰط مُسْتَقِيم` → `يَهْدِى مَن يَشَاء إِلَى صِرَٰط مُسْتَقِيم` ; et `عَلَى صِرَٰط مُسْتَقِيم`. Un texte court est un tronc quand il est tout entier le morceau commun : 90 des 405 textes courts face à un long.
+  Pour les 315 autres, le tronc est seulement une partie du texte court. À l'analyse, le tronc devra aussi accepter la même base : sinon 84 des paires entrées (M-138) n'ont pas de tronc.
+- **M-138 (2) : les paires de même moule entre deux textes du registre.** J'en avais annoncé 147, « du genre que vous venez d'accepter » : c'était inexact. 75 sont d'un moule accepté, 53 d'un moule jamais montré, **19 d'un moule qui a reçu « non »**
+  (`إِنّه لَا ▢ ▢`‏ 15, `إِنّه مِن ▢ ▢`‏ 4 ; le « non » venait peut-être du seul texte du dehors). Les 128 premières entrent (`jugements_moules.json`), comme en M-138 ; les 19 sont redemandées.
+- **Page « D'autres متشابهات : à juger »** (`dehors_autres.html`, réponses `validation_m139`) : le même moule (les 19, et les moules jamais montrés qui ont un texte dehors) ; la même suite de mots ; la même suite par les racines ; un segment tout entier dans
+  un autre, tous deux au registre. Pour cette dernière sorte, un seul mot plein et ses constantes est une formule (M-135) et n'est pas demandé : c'est ce qui fait passer de 597 paires à 78 questions. Les plus ressemblantes d'abord ; une question
+  est « forte » si la partie commune tient la moitié des mots pleins des deux côtés, les autres sont repliées. Rien n'entre avant l'accord de l'auteur.
+- **Un contrôle arrêté à tort** : le premier calcul de M-138 s'est arrêté à la répétition (92 paires « différentes » de l'essai M-79) ; toutes sont des paires entrées que l'essai ne connaissait pas, aucune des 35 270 autres ne diffère. Le contrôle les passe
+  maintenant. `etude.tout --reprendre` repart de l'étape arrêtée.

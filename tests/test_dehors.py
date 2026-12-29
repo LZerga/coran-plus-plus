@@ -15,8 +15,14 @@ def o():
 
 
 def _lien(o, r, debut="", d="souple"):
-    x = o["d"][d]
-    return next((x["L"][k], x["liens"][k]) for k in x["dehors"] if r in x["L"][k].refs and debut in x["L"][k].cle)
+    """Le lien du texte, comme s'il était dehors : beaucoup de ces exemples sont entrés dans le registre (M-137, M-138)."""
+    L = o["d"][d]["L"]
+    k = next(k for k, t in enumerate(L) if r in t.refs and debut in t.cle)
+    l, m = D.lier(L, [k], 0.02)[k], D.memes_moules(L, [k])
+    l.classe = D.classer(l, k in m)
+    if l.classe == 3:
+        l.autre = L[min(m[k], key=lambda j: (abs(j - k), j))].cle
+    return L[k], l
 
 
 def test_chaque_texte_une_fois(o):
@@ -85,9 +91,11 @@ def test_a_juger(o):
 
 def test_couleurs_de_la_page_a_juger(o):
     """9:30 / 33:4 : قَوْلهم / قَوْلكُم est de même base (orange), pas le même mot (bleu)."""
-    h = PD.page_juger(o)
-    bloc = next(b for b in h.split("<div class='juge'") if "#v30'>9:30" in b and "#v4'>33:4" in b)
-    assert bloc.count("class='cr'") == 4 and "class='f'" not in bloc
+    L = o["d"]["souple"]["L"]
+    a, b = (next(t for t in L if r in t.refs and "بِأَفْوَٰه" in t.cle) for r in ("9:30", "33:4"))
+    pl = {i: i for i in range(len(a.mots))}
+    h = PD._ligne(a, pl, PD.vis_a_vis(a, pl, [(b, pl)]), True)
+    assert "class='cr'" in h and "class='f'" not in h
 
 
 def test_les_reponses_du_dehors():
@@ -99,6 +107,37 @@ def test_les_reponses_du_dehors():
     J = json.loads(PO.JUGEMENTS.read_text(encoding="utf-8"))
     assert collections.Counter(x["v"] for x in J) == {"oui": 116, "incertain": 6, "non": 2}
     assert not any(x["paires"] for x in J if x["v"] != "oui")
-    P = PO.jugees()
-    assert len(P) == 475 and all(len(p) == 2 for p in P)
+    P = {frozenset((p["a"], p["b"])) for x in J for p in x["paires"] if p["v"] == "oui"}
+    assert len(P) == 475 and P <= PO.jugees() and all(len(p) == 2 for p in P)
     assert not any("رَجْعه لَقَادِر" in t for p in P for t in p) and sum(p["v"] == "incertain" for x in J for p in x["paires"]) == 4
+
+
+def test_les_moules_entre_textes_du_registre():
+    """M-139 : 128 paires, et aucune d'un moule qui a reçu « non » (إِنّه لَا ▢ ▢, إِنّه مِن ▢ ▢) ou « incertain »."""
+    import json
+
+    from etude import portes as PO
+    M, J = (json.loads(f.read_text(encoding="utf-8")) for f in (PO.MOULES, PO.JUGEMENTS))
+    non = {x["question"] for x in J if x["v"] != "oui"}
+    assert sum(len(x["paires"]) for x in M) == 128 and not non & {x["question"] for x in M}
+    assert len(PO.jugees()) == 475 + 128
+
+
+def test_les_autres_questions(o):
+    """Chaque texte du dehors des classes « même suite » et « par les racines » est dans une question ; rien de déjà en paire ; une formule n'est pas demandée."""
+    x = o["d"]["souple"]
+    qs, L = PD.questions(o), x["L"]
+    for sorte, classe in (("suite", 2), ("racines", 4)):
+        assert sorted(k for q in qs if q.sorte == sorte for k, _ in q.textes[:q.n]) == sorted(k for k in x["dehors"] if x["liens"][k].classe == classe)
+    cles = [(q.sorte, PD.signature(q.cle)) for q in qs]
+    assert len(set(cles)) == len(cles)
+    for q in qs:
+        cle = "rac" if q.sorte == "racines" else "base"
+        assert len(q.textes) >= 2 and 0 <= q.part <= 1
+        if q.sorte != "moule":
+            assert all(tuple(getattr(L[k], cle)[pl[z]] for z in range(len(q.cle))) == q.cle for k, pl in q.textes)
+        if q.sorte == "entier":
+            k = q.textes[0][0]
+            assert k not in x["liens"] and len({b for b, p in zip(L[k].base, L[k].plein) if p}) >= 2
+    h = PD.page_autres(o, qs)
+    assert h.count("class='juge'") == len(qs) and "validation_m139" in h

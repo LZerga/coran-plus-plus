@@ -253,6 +253,76 @@ def a_juger(x: dict) -> tuple[list, list]:
     return moules, entiers
 
 
+@dataclass
+class Question:
+    """M-139 : une question de la page « D'autres متشابهات » ; un « oui » vaut pour les textes montrés."""
+    sorte: str                                          # moule, suite, racines, entier
+    cle: tuple                                          # le moule, ou la suite, en clés
+    textes: list                                        # [(place du texte dans L, {n° de l'élément : sa place})] ; les textes de la question d'abord
+    n: int                                              # combien de textes sont « de la question » : chacun va avec tous les autres
+    part: float = 0.0                                   # ce que la suite tient du plus rempli des textes d'en face et de celui-ci
+
+
+def _part(L: list[Texte], k: int, places) -> float:
+    return sum(L[k].plein[i] for i in places) / max(1, sum(L[k].plein))
+
+
+def autres(x: dict, paires: set[frozenset], juges: dict[str, str], signer) -> list[Question]:
+    """Ce qui se ressemble encore sans être en paire : (moule) le même moule, jamais montré, ou dont le « non » portait sur un texte du dehors ;
+    (suite, racines) un texte du dehors et tous ceux qui ont la même suite ; (entier) un texte tout entier dans un autre, tous deux au registre :
+    un seul mot plein et ses constantes, c'est une formule (M-135), elle n'est pas demandée."""
+    L, li, hors = x["L"], x["liens"], set(x["dehors"])
+    libre = lambda a, b: frozenset((L[a].cle, L[b].cle)) not in paires                                    # noqa: E731
+    out, g = [], collections.defaultdict(list)
+    for k, t in enumerate(L):
+        m = moule(t)
+        if len(m) - m.count("▢") >= max(2, m.count("▢")) and "▢" in m:
+            g[m].append(k)
+    for m, ks in g.items():
+        v = juges.get("moule " + signer(m), "")
+        if v in ("oui", "incertain"):
+            continue
+        ks = [k for k in ks if not (v and k in hors)]
+        ks = [k for k in ks if any(j != k and libre(k, j) for j in ks)]
+        if ks:
+            ks.sort(key=lambda k: (k not in hors, k))
+            out.append(Question("moule", m, [(k, {i: i for i in range(len(m))}) for k in ks], len(ks), 1.0))
+    for sorte, classe, cle in (("suite", 2, "base"), ("racines", 4, "rac")):
+        idx, par = _suites(L, cle), collections.defaultdict(list)
+        for k in x["dehors"]:
+            if li[k].classe == classe:
+                par[tuple(getattr(L[k], cle)[i] for i in li[k].a)].append(k)
+        for s, ks in par.items():
+            ou = {j: {z: p + z for z in range(len(s))} for j, p in idx[s].items()}
+            face = [j for j in ou if j not in ks]
+            tenu = lambda k: _part(L, k, ou[k].values())                                                  # noqa: E731
+            face.sort(key=lambda j: (-tenu(j), j))
+            v = [(k, ou[k]) for k in ks] + [(j, ou[j]) for j in face]
+            if len(v) >= 2:
+                haut = sorted((tenu(k) for k, _ in v), reverse=True)
+                out.append(Question(sorte, s, v, len(ks), min(max(tenu(k) for k in ks), tenu(face[0]) if face else haut[1])))
+    idx = collections.defaultdict(list)
+    for k, t in enumerate(L):
+        if k not in hors and len({b for b, p in zip(t.base, t.plein) if p}) >= 2:
+            idx[tuple(t.base)].append(k)
+    par, longueurs = collections.defaultdict(dict), {len(b) for b in idx}
+    for j, t in enumerate(L):
+        if j in hors:
+            continue
+        for n in longueurs:
+            for i in range(len(t.base) - n + 1):
+                b = tuple(t.base[i:i + n])
+                if b in idx and any(k != j and libre(k, j) for k in idx[b]):
+                    par[b].setdefault(j, {z: i + z for z in range(n)})
+    for b, ou in par.items():
+        ks = [k for k in idx[b] if any(j != k and libre(k, j) for j in ou)]
+        face = sorted((j for j in ou if j not in ks and any(libre(k, j) for k in ks)), key=lambda j: (-_part(L, j, ou[j].values()), j))
+        if ks and (face or len(ks) > 1):
+            out.append(Question("entier", b, [(k, {z: z for z in range(len(b))}) for k in ks] + [(j, ou[j]) for j in face], len(ks),
+                                _part(L, face[0], ou[face[0]].values()) if face else 1.0))
+    return sorted(out, key=lambda q: (-q.part, -len(q.cle), q.textes[0][0]))
+
+
 def versets_dehors(T: dict[str, dict[str, Texte]], paires: dict[str, set]) -> tuple[list[str], int]:
     """Les versets entièrement dehors : ni le verset ni un de ses segments n'est dans une paire."""
     dedans, tous = set(), set()

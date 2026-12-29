@@ -40,6 +40,7 @@ DISPOSITIONS = ("groupés dans les deux", "dispersés dans un seul", "dispersés
 TRANCHES = [(4, 4), (5, 5), (6, 6), (7, 10), (11, 10_000), (2, 3)]   # longueur du plus court texte (2–3 : M-46)
 NOMS_TRANCHES = ["4", "5", "6", "7–10", "11 +", "2–3"]
 JUGEMENTS = ETUDE_DIR / "jugements_dehors.json"
+MOULES = ETUDE_DIR / "jugements_moules.json"      # M-139 : le même moule, deux textes déjà au registre, jamais mis en paire
 JUGEE = "jugée"                        # M-138 : une paire que l'auteur a fait entrer lui-même (`jugements_dehors.json`)
 PORTES = ("1", "2", "1+2", "3", "bases", "racines", JUGEE)          # M-117 : la porte « courte » est fondue dans la porte 2
 ECHELLE = ("bases", "racines")          # M-46 : leurs paires vont dans la vue « variation »
@@ -577,8 +578,8 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
 
 
 def jugees() -> set[frozenset]:
-    """M-138 : les paires de segments acceptées par l'auteur parmi ce qui restait dehors."""
-    return {frozenset((p["a"], p["b"])) for x in json.loads(JUGEMENTS.read_text(encoding="utf-8")) for p in x["paires"] if p["v"] == "oui"}
+    """M-138, M-139 : les paires de segments que l'auteur a fait entrer."""
+    return {frozenset((p["a"], p["b"])) for f in (JUGEMENTS, MOULES) for x in json.loads(f.read_text(encoding="utf-8")) for p in x["paires"] if p["v"] == "oui"}
 
 
 def ajouter_jugees(r: Recensement, fiches: list[Fiche], paires: set[frozenset], Q: set[str], params: dict) -> list[Fiche]:

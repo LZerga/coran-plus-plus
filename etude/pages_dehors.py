@@ -7,6 +7,7 @@ import csv
 import json
 
 from . import dehors as D
+from . import portes as PO
 from .chemins import SORTIES
 from .pages import E, nb, page
 from .pages_ensembles import STYLE, _ar, _pc
@@ -209,6 +210,62 @@ ceux qui sont montrés sous la même question ; « non » et « incertain » les
     return page("Ce qui reste dehors : à juger", corps)
 
 
+AUTRES = "validation_m139"
+FORT = 0.5                                              # la suite tient la moitié des mots pleins, des deux côtés
+SECTIONS = (("moule", "Le même moule", "Les mêmes constantes aux mêmes places. Deux de ces moules ont déjà reçu un « non », à cause d'un texte du dehors, qui n'est plus montré : "
+             "la question ne porte que sur les textes déjà au registre."),
+            ("suite", "La même suite de mots", "Un segment qui n'est dans aucune paire, et ceux qui ont la même suite de mots, à un pronom ou une lettre près."),
+            ("racines", "La même suite, par les racines", "La même chose, mais un mot au moins n'a en commun que sa racine."),
+            ("entier", "Un segment tout entier dans un autre", "Les deux textes sont déjà au registre, chacun dans d'autres paires, mais jamais l'un en face de l'autre. "
+             "Quand il n'y a qu'un mot plein et ses <bdi>حروف</bdi>, c'est une formule : elle n'est pas demandée."))
+
+
+def places_vues(L: list, q: D.Question, n: int) -> dict:
+    """Les mots de la suite dans le n-ième texte montré, chacun face au même élément du premier texte (ou du second, pour le premier)."""
+    k, pl = q.textes[n]
+    j, pj = q.textes[1 if n == 0 else 0]
+    return {i: (L[j].mots[pj[z]].forme, L[j].base[pj[z]]) for z, i in pl.items() if not L[k].plein[i] or L[k].rac[i] == L[j].rac[pj[z]]}
+
+
+def questions(o: dict) -> list[D.Question]:
+    csv.field_size_limit(10 ** 9)
+    with open(SORTIES / "tables" / "fiches_souple.csv", encoding="utf-8-sig", newline="") as f:
+        paires = {frozenset((x["texte_a"], x["texte_b"])) for x in csv.DictReader(f)}
+    juges = {x["question"]: x["v"] for x in json.loads(PO.JUGEMENTS.read_text(encoding="utf-8"))}
+    return D.autres(o["d"]["souple"], paires, juges, signature)
+
+
+def page_autres(o: dict, qs: list[D.Question]) -> str:
+    x = o["d"]["souple"]
+    L, hors = x["L"], set(x["dehors"])
+    blocs, n = [], 0
+    for s, titre, phrase in SECTIONS:
+        fort, faible = [], []
+        for q in (q for q in qs if q.sorte == s):
+            k0, p0 = q.textes[0]
+            t = " ".join("▢" if s == "moule" and L[k0].plein[i] else L[k0].mots[i].forme for i in sorted(p0.values()))
+            lg = [_ligne(L[k], (), places_vues(L, q, m), k in hors) for m, (k, _) in enumerate(q.textes)]
+            (fort if q.part >= FORT else faible).append(_question(f"{s} {signature(q.cle)}", t, f"{nb(len(q.textes))} textes", lg, f"a{n}"))
+            n += 1
+        if not fort and not faible:
+            continue
+        reste = (f"<details><summary>{nb(len(faible))} questions plus faibles : la partie commune tient moins de la moitié d'un des deux textes</summary>{''.join(faible)}</details>"
+                 if faible else "")
+        blocs.append(f"<h2 id='{s}'>{len(blocs) + 1}. {titre} : {nb(len(fort) + len(faible))} questions</h2><p>{phrase}</p>{''.join(fort)}{reste}")
+    forts = sum(q.part >= FORT for q in qs)
+    corps = f"""{STYLE}{CSS}<style>.lg{{padding:2px 0}}.lg .ar{{font-size:20px;line-height:1.8}}.juge{{padding:12px 0}}</style>
+<h1>D'autres <bdi>متشابهات</bdi> : à juger</h1>
+<p>Ce qui se ressemble encore, sans être en paire (M-139). Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b></p>
+<ul><li><b>oui</b> : le premier texte (et tous ceux qui sont marqués « dehors ») entre dans le registre, en face de chacun des autres ;</li><li><b>non</b>, <b>incertain</b> ou pas de réponse : rien n'entre.</li></ul>
+<p>{nb(len(qs))} questions, les plus ressemblantes d'abord dans chaque partie. {nb(forts)} sont montrées ; les plus faibles sont repliées à la fin de chaque partie : vous pouvez les laisser.
+Rien n'entre avant que vous me le disiez.</p>
+<p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> · <span class='k'>constante</span>. « dehors » : ce texte n'est dans aucune paire.</p>
+<div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>
+{''.join(blocs)}
+{SCRIPT_JUGER % (AUTRES, "questions jugées")}"""
+    return page("D'autres متشابهات : à juger", corps)
+
+
 def main() -> None:
     o = D.calculer()
     for d, x in o["d"].items():
@@ -228,4 +285,7 @@ def main() -> None:
     (SORTIES / "tables" / "dehors.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (SORTIES / "dehors.html").write_text(page_dehors(o), encoding="utf-8")
     (SORTIES / "dehors_juger.html").write_text(page_juger(o), encoding="utf-8")
+    qs = questions(o)
+    (SORTIES / "dehors_autres.html").write_text(page_autres(o, qs), encoding="utf-8")
+    print("autres :", dict(collections.Counter((q.sorte, q.part >= FORT) for q in qs)))
     print(json.dumps(res, ensure_ascii=False))
