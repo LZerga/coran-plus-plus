@@ -5274,3 +5274,28 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **M-125 (3), réglée** : parmi les sept paires jugées autrefois à l'aveugle, 6:148 / 22:52 et 30:21 / 46:12 (un seul mot commun, « oui ») **restent**, marquées ; les cinq autres sont des formules et vont dans « Formules ».
 - **Ce qui n'a pas changé** : le registre des versets (le tri porte sur les segments) ; les tables de la porte ; la typologie et les familles. 148 des paires sorties y construisent encore des familles : à refaire quand l'analyse commencera, avec les parties communes.
 - **Vérification** : calcul entier sur a8f23a0 (3 442 s) ; 43 contrôles justes sur 43 (le nouveau : « aucune paire perdue », 1 089 sur 1 089) ; 50 fichiers de tests sur 50.
+
+### M-136 — Le ف du moule fait tenir la paire : 17 paires reviennent ; ce qui reste à faire sur les portes (2026-12-29)
+- **L'auteur** a relu les 17 paires de M-135 (1) : elles peuvent revenir ; il hésite sur la place, et propose « moule mixte, avec le mot plein commun », parce que le ف est presque toujours collé à un حرف ou à un ضمير. Il demande ce qui reste à faire
+  sur les portes (tris, critères).
+- **Ce qui porte le ف** dans les 17 : un حرف ou un ضمير des deux côtés 13 fois (`فَقَد`, `فَإِنّ`, `فَمَا`, `فَهُو`…) ; un mot plein d'un côté 4 fois (`فَيَنتَقِم` 5:95, `فَحُكْمه` 42:10). Dans les 81 paires à ف, 41 fois seulement des deux côtés : la règle ne
+  dépend donc pas du mot qui porte le ف.
+- **La place** : pas « Moules mixtes », qui n'ont par définition aucun mot plein commun et sont hors du registre. L'auteur a déjà accepté (M-130) le genre qui dit ce qu'il décrit : « un moule de constantes, le mot plein à part ».
+  `مَن … فَـ▢`‏ est un moule de deux constantes, le mot plein commun (`نَفْسه`, `ٱللَّه`) est à part.
+- **Règle** : une équation « tout est séparé » qui a un ف de moule (règle de M-134, inchangée) passe dans ce genre. Ceci remplace « ne décide de rien » (M-135). Dit franchement : la règle vient de la relecture de ces paires, elle n'était pas
+  écrite avant. 22 paires changent de genre : les 17, et 5 qui restaient déjà.
+- **Résultat** : le registre des segments passe de 34 000 à **34 017** ; sortent 1 072 : 558 formules, 217 moules mixtes, 157 « non », 119 à un seul mot commun, 21 « je ne sais pas ». Aucune autre paire ne change de place.
+  Les 17 se lisent dans « Paires acceptées », par le mot plein et par le moule ; le moule y est écrit avec son ف.
+- **Les réponses de l'auteur** sur ces 17 paires sont passées à « oui » dans `jugements_equations.json`, avec la date et l'ancienne réponse gardée à côté (`revu`).
+
+**Le point sur les portes : mesures (rien n'est changé)**
+- **Le tri dépend aujourd'hui de la porte.** Il ne s'applique qu'aux 6 290 paires éparses. Des paires au lien aussi mince entrent par les autres portes et ne sont pas triées. M-131 (1) n'en comptait que dans la porte 3 (663) ; la porte 2 en a aussi, par
+  exemple 1 149 qui n'ont qu'une petite formule. **Mais les jugements déjà donnés ne vont pas dans le sens d'un tri** : pour les 663, 20 « oui », 1 « non », 15 « je ne sais pas ». Ces paires ont en plus, par la règle de la porte 3, la moitié de leurs mots
+  identiques. Proposition : elles restent.
+- **Un mot plein très répandu ne compte pas seul dans les portes** (11 mots : `ٱللَّه`, `قَال`, `ٱلْأَرْض`, `كَان`, `قُل`, `قَالُوا`, `ءَامَنُوا`, `يَوْم`, `كَانُوا`, `كُلّ`, `رَبّكَ`) : la faiblesse corrigée pour les formules en M-135. Mesuré sur la première
+  lecture de la porte seulement. Textes courts de la porte 2 : 242 paires entreraient, dont 134 n'ont que `و` et un mot (`و ٱللَّه` 125), 13 deux mots séparés, et **95 deux mots qui se suivent** (`لَو كَانُوا يَعْلَمُون` / `لَو كَانُوا يَفْقَهُون`, 2:102 / 9:81).
+  Porte 1 : 4 714 entreraient, et un échantillon de six ne montre que des mots communs dans des textes différents : non proposé. Question M-136 (1).
+- **Le registre des versets n'est pas trié** : sur 15 498 paires éparses de versets, 1 449 ont un lien mince (623 une petite formule, 317 un moule sans mot plein, 99 un seul mot, 410 tout séparé). Question M-136 (2).
+- **L'ordre inverse** (M-125 (4)) : 424 paires, 164 couples de mots ; `ٱلْأَرْض` / `ٱللَّه` 87, `ٱلْأَرْض` / `ٱلسَّمَٰوَٰت` 51.
+- **Les seuils** (4 mots, 2 %, la moitié) restent « faute de mieux » (M-117, M-119) : rien de neuf ne permet d'en choisir d'autres.
+- **Vérification** : les étapes touchées refaites sur 5073310 (mots épars, registre) ; 50 fichiers de tests sur 50 ; 43 contrôles justes sur 43 (« aucune paire perdue » : 1 072 sur 1 072).

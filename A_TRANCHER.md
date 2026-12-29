@@ -1,16 +1,17 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-28 (M-135).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-29 (M-136).
 
-## À trancher (15)
+## À trancher (16)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-135 (1) | **17 paires à revoir avec leur ف ?** Vous aviez répondu « non » ou « je ne sais pas » quand l’équation ne montrait pas le ف. Exemple : 17:97 / 42:46 (`مَن يَهْد ٱللَّه فَهُو` / `مَن يُضْلِل ٱللَّه فَمَا`). Elles sont en tête de « [Ce qui reste, ce qui sort](http://localhost:8765/epars_tri.html) ». Lesquelles reviennent ? | elles sont sorties |
 | M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Dans les deux cas, ce sont deux formes différentes. Sans urgence. | deux bases |
-| M-131 (1) | **663 paires de la porte 3, qui ne sont pas « éparses », ont un lien aussi mince** : 4:87 / 13:33 (`مَن … ٱللَّه`) ; 9:72 / 72:23 (`مِن ٱللَّه`). Leur appliquer la même règle qu'aux mots épars (M-133 (1)) ? | elles restent |
-| M-125 (4) | **Les 423 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin (`ٱللَّه` ⇄ `ٱلْأَرْض`, 87 paires). Je propose de juger aussi par couple de mots. | elles restent |
+| M-131 (1) | **Les 663 paires de la porte 3 au lien mince restent-elles ?** `و لَهم عَذَاب عَظِيم` / `و لَهم فِى ٱلْـَٔاخِرَة عَذَاب ٱلنَّار` (2:7 / 59:3). La moitié de leurs mots est identique, et vous en avez déjà jugé 36 : 20 « oui », 1 « non », 15 « je ne sais pas ». Je propose qu'elles restent. | elles restent |
+| M-136 (1) | **Faire entrer 95 paires courtes par la porte 2 ?** `لَو كَانُوا يَعْلَمُون` / `لَو كَانُوا يَفْقَهُون` (2:102 / 9:81) reste dehors, parce que `كَانُوا` est trop répandu pour compter. Je propose oui quand les deux mots se suivent ; non quand il n'y a que `و ٱللَّه` (125 paires). | elles restent dehors |
+| M-136 (2) | **Trier aussi le registre des versets ?** 1 449 paires de versets y ont un lien aussi mince que celles sorties des segments. Je propose oui, avec les mêmes sortes, sauf les 410 où « tout est séparé », à vous montrer d'abord. | rien n'est trié en versets |
+| M-125 (4) | **Les 424 paires aux mots en ordre inverse : que fait-on ?** Les échanges tout proches sont déjà gardés (petits blocs). Ici les deux mots sont plus loin : `ٱللَّه` ⇄ `ٱلْأَرْض` (87 paires), `ٱلْأَرْض` ⇄ `ٱلسَّمَٰوَٰت` (51). Je propose de juger par couple de mots. | elles restent |
 | M-129 (1) | **Le dehors à juger** (page « Le dehors : à juger ») : 122 questions. 41 moules (`إِنّ ▢ لَفِى ▢`‏) et 81 segments tout entiers dans un autre texte. Un « oui » fera entrer les textes montrés, quand vous me le direz. | rien n'entre dans le registre |
 | M-117 (5) | **Les paires d'un texte court et d'un long construisent-elles les familles ?** Si oui, la plus grande famille passe de 1 397 à 1 686 textes : un texte court relie des textes qui n'ont que lui en commun. | non : ce sont des ponts, comme les bases et les racines (M-46) |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
@@ -35,6 +36,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-28 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-136 (2026-12-29) : les 17 paires du ف reviennent** au registre (34 017 paires), dans « Paires acceptées » : `مَن … فَـ▢`‏ est un moule, le mot plein commun est à part. Le point sur les portes est mesuré.
 - **M-135 (2026-12-28) : les trois sortes appliquées au registre des segments** : 34 000 paires restent, 1 089 sortent et se lisent ailleurs (« Formules », « Moules mixtes », « Ce qui reste, ce qui sort »). `فِى ٱلْأَرْض` est une formule. Le ف est écrit dans le moule (`مَن … فَـ▢`‏). `مَن … ٱللَّه` : non.
 - **M-130 (2026-12-25) : 932 paires de mots épars acceptées**, rangées par mot plein et par moule (page « Paires acceptées ») ; il reste 139 équations à juger.
 - **M-128 (2026-12-25) : ce qui reste hors des portes**, compté et rangé : 2 883 segments, 1 340 versets entièrement dehors.
