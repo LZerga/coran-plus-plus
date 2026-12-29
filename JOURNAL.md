@@ -5354,3 +5354,6 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   est « forte » si la partie commune tient la moitié des mots pleins des deux côtés, les autres sont repliées. Rien n'entre avant l'accord de l'auteur.
 - **Un contrôle arrêté à tort** : le premier calcul de M-138 s'est arrêté à la répétition (92 paires « différentes » de l'essai M-79) ; toutes sont des paires entrées que l'essai ne connaissait pas, aucune des 35 270 autres ne diffère. Le contrôle les passe
   maintenant. `etude.tout --reprendre` repart de l'étape arrêtée.
+- **Fait (M-138 et M-139)** : calcul entier du code `03ec93d`, 45 contrôles justes sur 45. Segments : 35 873 paires, dont 603 que l'auteur a fait entrer (475 + 128) ; 34 714 au registre, 1 159 ailleurs. Versets : 43 695 paires ; 42 601 au registre,
+  1 094 ailleurs (93 sortent par `ٱللَّه` ⇄ `ٱلْأَرْض`). Dehors : 2 660 segments au lieu de 2 835, 1 254 versets entièrement dehors. À juger : 161 questions pour 285 paires (ordre inverse) ; 643 questions, dont 281 fortes (d'autres متشابهات).
+- **Second arrêt du calcul** : l'étape « couverture » ouvrait la porte sans dire quel découpage elle lisait ; elle le dit maintenant. Les 10 étapes gardées à la reprise ne dépendent pas de cette ligne.
