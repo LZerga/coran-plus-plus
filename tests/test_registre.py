@@ -68,3 +68,9 @@ def test_les_paires_du_fa_sont_revenues():
     assert not [x["id"] for x in L if x["genre"] == EP.G_SEPARE]
     assert {x["tri"] for x in L if x["genre"]} == {TR.RESTE}
     assert all(EP.FA in x["moule_sans_mot"] for x in L if x["genre"])
+
+
+def test_chaque_sorte_qui_sort_a_sa_page():
+    """M-140 : une sorte nouvelle sans page arrêtait le calcul au dernier contrôle."""
+    sortent = {s for s in TR.SORTS if s not in TR.RESTENT}
+    assert all(set(p) == sortent for p in RE.PAGES.values())
