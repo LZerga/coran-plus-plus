@@ -1,16 +1,14 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-29 (M-139).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-30 (M-140).
 
-## À trancher (12)
+## À trancher (10)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
 | M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Dans les deux cas, ce sont deux formes différentes. Sans urgence. | deux bases |
-| M-137 (1) | **362 paires de versets où tout est séparé : restent-elles ?** Un seul mot plein commun, très répandu, et des constantes qui ne le touchent pas. La plus ressemblante ne partage qu'un quart de son texte (2:42 / 16:74), la moitié en partagent moins de 8 %. Page « Versets à juger » : les plus ressemblantes d'abord. Vous en avez jugé 13 (5 « oui », 3 « non », 5 « incertain »). Pour les 349 autres, je propose qu'elles sortent, sauf celles que vous cocherez « oui ». | elles restent |
 | M-125 (4) | **Ordre inverse : le reste à juger, par mots.** `ٱلسَّمَٰوَٰت` ⇄ `ٱلْأَرْض` (oui) et `ٱللَّه` ⇄ `ٱلْأَرْض` (non) sont appliqués. Il reste 161 questions, pour 285 paires. Page « Ordre inverse : à juger » : les mots qui ont le plus de paires d'abord ; les 111 derniers n'en ont qu'une, vous pouvez les laisser. | elles restent |
-| M-139 (1) | **D'autres متشابهات : lesquelles entrent ?** Page « D'autres متشابهات : à juger » : 643 questions, dont 281 fortes, montrées d'abord ; les autres sont repliées, vous pouvez les laisser. Les 19 paires des moules `إِنّه لَا ▢ ▢`‏ et `إِنّه مِن ▢ ▢`‏ y sont redemandées, sans le texte du dehors qui avait peut-être causé votre « non ». | rien n'entre |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
 | M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
 | M-96 (1) | **Même base et même racine distinguées dans les couleurs ?** Orange : la même base (une lettre ou un pronom change : `رَبّكَ` / `رَبّكُم`) ; violet : la même racine (une autre صيغة : `ٱلسَّمَاء` / `ٱلسَّمَٰوَٰت`). En segments, 7 236 couples de même base et 6 995 de même racine. Page « Essai M-96 ». | appliqué : deux couleurs |
@@ -28,10 +26,11 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-29 (M-1
 2. Les cadres passés par les règles (remaniement 4).
 3. La forme « ouverture et mot décalé » (M-94 (2)), mesurée sur toutes les paires avec le squelette (M-66).
 4. Le volet des صيغ (M-86) : à chaque place de racine, quelle صيغة en face de quelle صيغة ; le pont avec votre étude des racines.
-5. **Deux sortes de familles, jamais mêlées** (M-117 (5), M-139) : par ressemblance (un texte dans une seule) ; en arbre, autour d'un morceau commun (un texte peut être dans plusieurs). Puis la typologie comme analyse des familles (M-76 (1)) : les formes des paires d'une famille et leurs enchaînements.
+5. **Deux sortes de familles, jamais mêlées** (M-117 (5), M-139) : par ressemblance (un texte dans une seule) ; en arbre, autour d'un morceau commun (un texte peut être dans plusieurs ; un texte tout entier dans un autre est un tronc, M-140). Le tronc doit accepter la même base : 820 paires n'ont pas de partie commune écrite pareil. Les paires d'une suite très répandue (`يَوْم ٱلْقِيَٰمَة`, `رَبّ ٱلْعَٰلَمِين`) iront aux formules. Puis la typologie comme analyse des familles (M-76 (1)) : les formes des paires d'une famille et leurs enchaînements.
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-140 (2026-12-30) : vos 317 « oui » appliqués** : 1 900 paires entrent (36 614 au registre des segments, 1 159 ailleurs). 349 paires de versets sortent (42 252 au registre, 1 443 ailleurs) ; un « oui » dans « Versets à juger » les fait revenir. La typologie a une cinquième question : l'un des textes est-il tout entier dans l'autre ? Facultatif : 311 questions faibles restent dans « D'autres متشابهات : à juger ».
 - **M-139 (2026-12-29) : deux sortes de familles ; le même moule partout.** 128 paires entrent entre deux textes déjà au registre. La famille autour d'un morceau commun est l'arbre de M-39.
 - **M-138 (2026-12-29) : vos réponses sur le dehors, appliquées** : 475 paires et 175 textes entrent. La porte garde son alignement. Au registre des segments : 34 714 paires, et 1 159 qui se lisent ailleurs ; à celui des versets : 42 601, et 1 094 ailleurs.
 - **M-137 (2026-12-29) : les trois propositions sur les portes.** Les 663 paires de la porte 3 restent ; 181 paires courtes entrent (34 198 paires au registre des segments) ; le registre des versets est trié : 42 698 paires restent, 997 se lisent dans « Versets : ce qui sort ».
