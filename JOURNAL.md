@@ -5321,4 +5321,4 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   5. **Le dehors (M-129 (1))** : la page passe de 124 à 120 questions, parce que quatre textes sont entrés par la porte : 77:38, 79:44, 11:4, 7:89 (l'auteur leur avait répondu « oui »). Ses 124 réponses sont enregistrées
      (116 « oui », 6 « incertain », 2 « non ») ; aucune n'est perdue. Rien n'est appliqué avant son signe. Au moment d'appliquer, relire aussi ces quatre réponses : la porte leur a donné des paires, pas forcément avec les textes montrés.
 - **Reposées plus clairement dans A_TRANCHER** : M-125 (4), M-117 (5), M-98 (2), avec un exemple chacune ; les questions et les défauts ne changent pas.
-- **Reste incertain** : les seuils de la porte sont gardés « faute de mieux » (accord de l'auteur) ; les 181 paires courtes entrées n'ont pas été relus un à un.
+- **Reste incertain** : les seuils de la porte sont gardés « faute de mieux » (accord de l'auteur) ; les 181 paires courtes entrées n'ont pas été relues une à une.
