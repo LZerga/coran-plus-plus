@@ -26,11 +26,12 @@ RESTE, RARE, JUGEE = "reste : sans question", "reste : un mot peu répandu", "re
 FORMULE, FORMULE_R = "va à « Formules » : la formule seule", "va à « Formules » : avec une racine en plus"
 UN_SEUL, SAIT_PAS, NON = "liste à part : un seul mot commun", "liste à part : « je ne sais pas »", "sort : « non »"
 MIXTE, ATTEND = "moules mixtes : la page déjà prévue", "attend votre réponse"
+SEPARE = "sort : tout est séparé, sans « oui » de vous"                    # M-140 : les versets seulement
 INV_OUI, INV_ATTEND = "reste : ordre inverse, vous avez dit oui", "reste : ordre inverse, attend votre réponse"            # M-138
 INV_NON, INV_SAIT_PAS = "sort : ordre inverse, « non »", "liste à part : ordre inverse, « je ne sais pas »"
 DEHORS = "reste : vous l'avez fait entrer"
 FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_ATTEND, DEHORS, ATTEND)      # sans réponse, une paire reste
-SORTS = (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_ATTEND, DEHORS, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, INV_NON, INV_SAIT_PAS, MIXTE, ATTEND)
+SORTS = (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_ATTEND, DEHORS, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, SEPARE, INV_NON, INV_SAIT_PAS, MIXTE, ATTEND)
 SELON_INV = {"oui": INV_OUI, "non": INV_NON, "incertain": INV_SAIT_PAS}
 SELON = {"oui": JUGEE, "non": NON, "incertain": SAIT_PAS}
 

@@ -232,7 +232,8 @@ def questions(o: dict) -> list[D.Question]:
     with open(SORTIES / "tables" / "fiches_souple.csv", encoding="utf-8-sig", newline="") as f:
         paires = {frozenset((x["texte_a"], x["texte_b"])) for x in csv.DictReader(f)}
     juges = {x["question"]: x["v"] for x in json.loads(PO.JUGEMENTS.read_text(encoding="utf-8"))}
-    return D.autres(o["d"]["souple"], paires, juges, signature)
+    faites = {x["question"] for x in json.loads(PO.AUTRES.read_text(encoding="utf-8"))}            # M-140 : déjà jugées, déjà appliquées
+    return [q for q in D.autres(o["d"]["souple"], paires, juges, signature) if f"{q.sorte} {signature(q.cle)}" not in faites]
 
 
 def page_autres(o: dict, qs: list[D.Question]) -> str:
@@ -253,11 +254,15 @@ def page_autres(o: dict, qs: list[D.Question]) -> str:
                  if faible else "")
         blocs.append(f"<h2 id='{s}'>{len(blocs) + 1}. {titre} : {nb(len(fort) + len(faible))} questions</h2><p>{phrase}</p>{''.join(fort)}{reste}")
     forts = sum(q.part >= FORT for q in qs)
+    faites = json.loads(PO.AUTRES.read_text(encoding="utf-8"))
+    bilan = (f"<p><b>Vos {nb(len(faites))} réponses sont appliquées (M-140)</b> : {nb(sum(len(x['paires']) for x in faites))} paires sont entrées dans le registre. "
+             f"Il ne reste que les questions les plus faibles : vous pouvez les laisser.</p>" if faites and not forts else "")
     corps = f"""{STYLE}{CSS}<style>.lg{{padding:2px 0}}.lg .ar{{font-size:20px;line-height:1.8}}.juge{{padding:12px 0}}</style>
 <h1>D'autres <bdi>متشابهات</bdi> : à juger</h1>
 <p>Ce qui se ressemble encore, sans être en paire (M-139). Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b></p>
 <ul><li><b>oui</b> : le premier texte (et tous ceux qui sont marqués « dehors ») entre dans le registre, en face de chacun des autres ;</li><li><b>non</b>, <b>incertain</b> ou pas de réponse : rien n'entre.</li></ul>
-<p>{nb(len(qs))} questions, les plus ressemblantes d'abord dans chaque partie. {nb(forts)} sont montrées ; les plus faibles sont repliées à la fin de chaque partie : vous pouvez les laisser.
+{bilan}
+<p>{nb(len(qs))} questions, les plus ressemblantes d'abord dans chaque partie. {f'{nb(forts)} sont montrées ; les' if forts else 'Les'} plus faibles sont repliées à la fin de chaque partie.
 Rien n'entre avant que vous me le disiez.</p>
 <p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> · <span class='k'>constante</span>. « dehors » : ce texte n'est dans aucune paire.</p>
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>

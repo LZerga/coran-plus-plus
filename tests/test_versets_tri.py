@@ -42,8 +42,21 @@ def test_la_protection_et_les_reponses(monkeypatch):
     assert frozenset(("2:1", "3:1")) in couples and frozenset(("2:1", "4:1")) not in couples
     monkeypatch.setattr(TR, "avis", dict)
     f = lambda rep: VT.trier(ps, T, {"repandu_max": 0}, couples, rep)                     # noqa: E731
-    assert f({}) == {"V1": TR.SEGMENT, "V2": TR.FORMULE, "V3": TR.ATTEND}
+    assert f({}) == {"V1": TR.SEGMENT, "V2": TR.FORMULE, "V3": TR.SEPARE}
     assert f({"3:1/4:1": "non"})["V3"] == TR.NON and f({"3:1/4:1": "oui"})["V3"] == TR.JUGEE
+
+
+def test_sans_oui_la_paire_sort():
+    """M-140 : les 349 paires sans réponse sortent ; ses 5 « oui » restent, même si la page n'a plus ses réponses."""
+    import json
+    J = {x["versets"]: x["v"] for x in json.loads(VT.JUGEMENTS.read_text(encoding="utf-8"))}
+    assert TR.SEPARE in TR.SORTS and TR.SEPARE not in TR.RESTENT and sorted(J.values()).count("oui") == 5
+    f = SORTIES / "tables" / "epars_versets.csv"
+    if not f.exists():
+        pytest.skip("pas de table")
+    tri = {f"{x['refs_a'].split()[0]}/{x['refs_b'].split()[0]}": x["tri"] for x in RE.lire(f.name)}
+    assert all((tri[k] in TR.RESTENT) == (v == "oui") for k, v in J.items())
+    assert TR.ATTEND not in tri.values() and list(tri.values()).count(TR.SEPARE) > 300
 
 
 def test_les_paires_de_versets_sorties():

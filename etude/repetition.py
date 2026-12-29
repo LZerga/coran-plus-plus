@@ -64,13 +64,13 @@ def verifier(rows: list[dict], lignes: list[dict]) -> int:
     return ecarts
 
 
-def ecrire_colonnes(chemin, lignes: list[dict]) -> None:
+def ecrire_colonnes(chemin, lignes: list[dict], colonnes: tuple = COLONNES) -> None:
     csv.field_size_limit(10 ** 9)
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         rd = csv.DictReader(f)
         champs, rows = list(rd.fieldnames), list(rd)
     assert len(rows) == len(lignes)
-    champs += [c for c in COLONNES if c not in champs]
+    champs += [c for c in colonnes if c not in champs]
     for x, y in zip(rows, lignes):
         x.update(y)
     with open(chemin, "w", encoding="utf-8-sig", newline="") as f:

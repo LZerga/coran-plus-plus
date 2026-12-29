@@ -47,6 +47,7 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
     """Les contrôles des données d'un découpage. `r` : le recensement ; `nb_versets` : sourate -> nombre de versets."""
     from . import couleurs as CL
     from . import description as DS
+    from . import entiers as EN
     from . import portes as PO
     out = []
     T = r.textes
@@ -149,6 +150,9 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
     out.append(controle("paires sans partie commune", "une paire sans partie commune n'a pas de suite identique (bleu)",
                         not bleu_vide, f"{len(bleu_vide)} paire(s) sans partie commune ont pourtant une suite identique",
                         [f"{x['refs_a']} / {x['refs_b']} : {x['texte_a']} / {x['texte_b']}" for x in bleu_vide]))
+    sans_ent = sum(1 for x in typo if x.get("entier") not in EN.ORDRE)
+    out.append(controle("un texte dans l'autre", "chaque paire dit si un de ses textes est tout entier dans l'autre (colonne `entier`)",
+                        sans_ent == 0, f"{sans_ent} paire(s) sans réponse"))
     sans_rep = sum(1 for x in typo if not x.get("repetition"))
     out.append(controle("répétition complète", "chaque paire a sa répétition (colonne `repetition` de la typologie)",
                         sans_rep == 0, f"{sans_rep} paire(s) sans répétition calculée"))
@@ -296,7 +300,7 @@ def mots_seuls(desc: list[dict]) -> dict:
 
 
 PERIMES = {   # textes dépassés par une décision (M-93) : (fichier, motif, ce qu'il contredit)
-    "plan.py (navigation)": ("etude/plan.py", "trois questions", "M-89 : quatre questions"),
+    "plan.py (navigation)": ("etude/plan.py", "trois questions", "M-89, M-140 : cinq questions"),
     "état de l'étude (méthode)": ("sorties/etat.html", "décrite par sa forme", "M-91 : la forme est dans l'analyse"),
     "état de l'étude (hasard)": ("sorties/etat.html", "Tout est comparé au hasard", "M-85 : le hasard est une marque"),
     "état de l'étude (à venir)": ("sorties/etat.html", "À venir (M-68)", "M-83, M-84 : faits"),

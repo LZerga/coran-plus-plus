@@ -2,7 +2,7 @@
 `tri_epars`). Deux différences :
 
 - **la protection** : une paire de versets reste si un segment de l'un et un segment de l'autre font une paire du registre des segments ;
-- **les réponses de l'auteur** se donnent paire par paire (page « Versets à juger ») ; sans réponse, une paire reste.
+- **les réponses de l'auteur** se donnent paire par paire (page « Versets à juger ») ; sans « oui », la paire sort (M-140).
 
 `python -m etude.versets_tri` : `tables/epars_versets.csv`, pages `versets_tri.html` et `versets_juger.html`."""
 
@@ -24,6 +24,7 @@ from .pages import E, nb, page
 from .pages_ensembles import CHERCHER, STYLE
 
 REPONSES = "validation_m137"
+JUGEMENTS = ETUDE_DIR / "jugements_versets.json"         # les réponses gardées ; celles de la page passent avant
 
 
 def _table(nom: str) -> list[dict]:
@@ -59,8 +60,8 @@ def trier(ps: list, T: dict, par: dict, couples: set, rep: dict, anciens: dict |
     out = TR.trier(ps, T, par, anciens)
     for p in ps:
         if out[p.id] == TR.ATTEND:
-            out[p.id] = TR.SELON.get(rep.get(cle(p, T), ""), TR.ATTEND)
-        if (out[p.id] not in TR.RESTENT or out[p.id] == TR.ATTEND) and any(
+            out[p.id] = TR.SELON.get(rep.get(cle(p, T), ""), TR.SEPARE)
+        if out[p.id] not in TR.RESTENT and any(
                 frozenset((verset(o[0].ref), verset(q[0].ref))) in couples for o in T[p.a] for q in T[p.b]):
             out[p.id] = TR.SEGMENT
     return out
@@ -93,8 +94,8 @@ def part_commune(p) -> float:
 
 
 def page_juger(ps, noms, T, cx, tri, rep) -> str:
-    """Les paires où tout est séparé, sans réponse ou déjà jugées ici ; la plus grande part commune d'abord."""
-    v = sorted((p for p in ps if tri[p.id] == TR.ATTEND or cle(p, T) in rep), key=lambda p: (-part_commune(p), str(p.cle), p.id))
+    """Les paires où tout est séparé, sorties sans réponse ou déjà jugées ici ; la plus grande part commune d'abord."""
+    v = sorted((p for p in ps if tri[p.id] == TR.SEPARE or cle(p, T) in rep), key=lambda p: (-part_commune(p), str(p.cle), p.id))
     out = []
     for n, p in enumerate(v):
         t = EP.nom(p.cle, noms)
@@ -104,7 +105,8 @@ def page_juger(ps, noms, T, cx, tri, rep) -> str:
     corps = f"""{STYLE}{PM.CSS}
 <h1>Versets à juger</h1>
 <p>{nb(len(v))} paires de versets où <b>tout est séparé</b> : un seul mot plein commun, très répandu, et des constantes qui ne le touchent pas.
-Sans réponse, elles restent dans le registre.</p>
+Votre décision : sans « oui », elles sortent du registre (M-140) et se lisent dans « <a href='versets_tri.html'>Versets : ce qui sort</a> ».
+Un « oui » fait revenir la paire.</p>
 <p>Une réponse par paire. Celles qui partagent la plus grande part de leur texte viennent d'abord : vous pouvez vous arrêter quand vous voulez.</p>
 {PM.LEGENDE}
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les paires jugées</label> · <span id='srv' class='small'></span></div>
@@ -122,7 +124,8 @@ def main() -> None:
     ps, noms = EP.ranger(gr, T, cx, par)
     EP.controler(ps, gr, T, cx)
     f = SORTIES / "tables" / f"{REPONSES}_reponses.json"
-    rep = {k: v["v"] for k, v in json.loads(f.read_text(encoding="utf-8")).items() if v and v.get("v")} if f.exists() else {}
+    rep = {x["versets"]: x["v"] for x in json.loads(JUGEMENTS.read_text(encoding="utf-8"))}
+    rep |= {k: v["v"] for k, v in json.loads(f.read_text(encoding="utf-8")).items() if v and v.get("v")} if f.exists() else {}
     tri = trier(ps, T, par, couples_de_versets(_table("description_souple"), TR.lire()), rep, RV.jugements())
     with open(SORTIES / "tables" / "epars_versets.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)

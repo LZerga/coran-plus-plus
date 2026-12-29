@@ -477,11 +477,12 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, ou une équation que 
        TR.SAIT_PAS: "tout est séparé, des mots très répandus, et vous avez répondu « je ne sais pas »",
        TR.NON: "tout est séparé, des mots très répandus, et vous avez dit non, ou pas coché ces groupes",
        TR.MIXTE: "aucun mot plein commun ; elles ont déjà <a href='moules_mixtes.html'>leur page</a> (M-125)",
+       TR.SEPARE: "un seul mot plein commun, très répandu, et des constantes qui ne le touchent pas ; un « oui » dans <a href='versets_juger.html'>Versets à juger</a> la fait revenir (M-140)",
        TR.INV_OUI: "deux mots communs qui échangent leur ordre : " + AR("ٱلسَّمَٰوَٰت") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138)",
        TR.INV_ATTEND: "les autres couples de mots, <a href='inverses_juger.html'>à juger</a>",
        TR.INV_NON: "deux mots communs très répandus, dans l'ordre contraire, sans autre lien : " + AR("ٱللَّه") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138)",
        TR.INV_SAIT_PAS: "un ordre inverse, et vous avez répondu « je ne sais pas »",
-       TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138, M-139)",
+       TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138 à M-140)",
        TR.ATTEND: "la même sorte, sans réponse de vous"}
 
 

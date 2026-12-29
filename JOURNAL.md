@@ -5357,3 +5357,19 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
 - **Fait (M-138 et M-139)** : calcul entier du code `03ec93d`, 45 contrôles justes sur 45. Segments : 35 873 paires, dont 603 que l'auteur a fait entrer (475 + 128) ; 34 714 au registre, 1 159 ailleurs. Versets : 43 695 paires ; 42 601 au registre,
   1 094 ailleurs (93 sortent par `ٱللَّه` ⇄ `ٱلْأَرْض`). Dehors : 2 660 segments au lieu de 2 835, 1 254 versets entièrement dehors. À juger : 161 questions pour 285 paires (ordre inverse) ; 643 questions, dont 281 fortes (d'autres متشابهات).
 - **Second arrêt du calcul** : l'étape « couverture » ouvrait la porte sans dire quel découpage elle lisait ; elle le dit maintenant. Les 10 étapes gardées à la reprise ne dépendent pas de cette ligne.
+
+### M-140 — D'autres متشابهات entrent, 349 paires de versets sortent, un texte dans l'autre (2026-12-30)
+Écrit avant le calcul entier ; les comptes annoncés viennent d'une mesure sur les tables de M-139.
+- **M-139 (1), tranchée : « c'est bon ».** 317 réponses, toutes « oui » (`jugements_autres.json`) : les 281 questions fortes et les 36 faibles de « Un segment tout entier dans un autre ». Les 326 autres faibles sont sans réponse : rien n'entre.
+  1. Un « oui » met chaque texte de la question en face de tous les autres textes montrés : 1 900 paires nouvelles (1 160 par la même suite, 373 par les racines, 337 tout entier dans un autre, 30 du même moule, dont les 19 qu'un « non » retenait).
+     48 autres étaient déjà au registre. 369 textes du dehors entrent. Aucune paire « incertaine » de M-138 n'est touchée.
+  2. Quand un segment s'écrit de deux façons (31 paires), la page parlait du « premier texte » seulement ; la seconde écriture suit la première, car c'est le même segment.
+  3. Même entrée « jugée », mêmes règles qu'en M-138 : à la fin, sans changer de numéro, et sans construire les familles par ressemblance.
+  4. À surveiller à l'analyse : trois questions font 397 paires, `يَوْم ٱلْقِيَٰمَة` (198), `رَبّ ٱلْعَٰلَمِين` (126), `عِند رَبّهم` (73). Deux mots qui se répètent dans le même ordre sont une formule (M-135) : elles iront naturellement aux formules.
+  5. Une paire (`قَالُوا لَا تَخَف` / 28:25) n'apparaît qu'après l'entrée de son premier texte ; elle ne lui a pas été montrée et n'entre pas.
+- **M-137 (1), tranchée : « pour les 349 oui qu'elles sortent ».** Sans « oui », une paire de versets où tout est séparé sort et se lit dans « Versets : ce qui sort ». Ses 13 réponses sont gardées dans `jugements_versets.json`. Un « oui » sur la page fait revenir
+  la paire. La protection (deux segments de ces versets font une paire) passe avant, comme en M-137.
+- **Sa question : « un segment dans un autre fait-il partie de la typologie ? sinon il faut l'ajouter ».** À moitié : la colonne `inclusion` des fiches ne voyait que les mots écrits pareil, et la typologie n'en disait rien. Ajouté, cinquième question de la typologie :
+  **l'un est-il tout entier dans l'autre ?** (`entiers.py`, colonne `entier`) : non ; tout entier, les mêmes mots ; tout entier, à la base près ; le même texte, à la base près. Les mots se suivent, dans le même ordre ; la واو seule ne compte pas.
+  C'est une propriété de la paire : elle ne change ni sa forme ni son type, et la vue des paires reste simple. À l'analyse, un tel texte est le tronc d'une famille en arbre (M-139).
+- **Son commentaire : « la racine ضرب aussi elle est commune »** (16:74 / 13:17). Juste : la page ne colorait que la suite qui avait fait trouver la question. Le registre, lui, colore tous les mots communs ; à vérifier après le calcul.

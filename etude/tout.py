@@ -29,6 +29,7 @@ ETAPES = [   # (nom, arguments de python)
     ("calcul principal : recensement, porte, description, registre, analyse", ["-m", "etude"]),
     ("sorte des mots de la partie commune (M-84)", ["-m", "etude.sortes"]),
     ("répétition (M-89)", ["-m", "etude.repetition"]),
+    ("un texte tout entier dans l'autre (M-140)", ["-m", "etude.entiers"]),
     ("seconde lecture (M-83)", ["-m", "etude.seconde_lecture"]),
     ("mot seul au milieu (M-87)", ["-m", "etude.structure"]),
     ("squelettes (M-66)", ["-m", "etude.squelettes"]),

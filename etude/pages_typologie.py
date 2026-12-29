@@ -9,6 +9,7 @@ import csv
 import random
 import statistics
 
+from . import entiers as EN
 from . import formes as FM
 from . import repetition as RP
 from . import tableau as TB
@@ -184,9 +185,10 @@ ou plus (formule). C'est la <b>colonne</b>. Le <b>type</b> de la paire est la ca
 <li><b>Les trous et leurs natures : que se passe-t-il là où les textes diffèrent ?</b> Trous : {E(x['trous'] or '—')} ;
 natures : {E(x['natures'] or '—')}.</li>
 <li><b>La répétition : qu'est-ce qui se répète dans chaque texte, et comment les deux textes se répondent ?</b>
-{_repetition_ligne(x)} (M-89, § 7).</li></ol>
-<p>Une paire s'écrit donc en une ligne : <b>forme · composition | trous et natures | répétition</b>. La part des mots identiques
-({100 * float(x['quantite']):.0f} % ici) n'est qu'une mesure, rangée à part (§ 10).</p>"""
+{_repetition_ligne(x)} (M-89, § 7).</li>
+<li><b>L'un est-il tout entier dans l'autre ?</b> « {E(x.get('entier') or 'non calculé')} » (M-140, § 8).</li></ol>
+<p>Une paire s'écrit donc en une ligne : <b>forme · composition | trous et natures | répétition | un texte dans l'autre</b>. La part des mots identiques
+({100 * float(x['quantite']):.0f} % ici) n'est qu'une mesure, rangée à part (§ 11).</p>"""
 
 
 def _variables(e: str) -> str:
@@ -257,6 +259,31 @@ prend la relation la plus marquée de ses unités. Votre exemple, 6:12 / 64:1 : 
 <p class='small'>L'essai (trois variantes, lecture texte par texte et par paire, vos jugements par relation) :
 <a href='variables_souple.html'>page d'essai de la répétition</a>, aux archives. Colonnes <code>repetition</code>,
 <code>repetition_a</code>, <code>repetition_b</code>, <code>repetition_legende</code> de <code>tables/typologie_{d}.csv</code>.</p>"""
+
+
+DEF_ENTIER = {
+    EN.NON: "chaque texte a des mots que l'autre n'a pas, ou les mots communs ne se suivent pas",
+    EN.MOTS: "tous les mots du court se suivent dans le long, écrits pareil",
+    EN.BASES: "la même chose, mais un mot au moins change d'un pronom ou d'une lettre collée",
+    EN.MEME: "les deux textes ont les mêmes mots, du début à la fin ; seul un pronom, une lettre collée ou une واو seule change"}
+
+
+def section_entier(rows: list[dict], d: str, rng: random.Random) -> str:
+    if not rows or "entier" not in rows[0]:
+        return "<p class='small'>Pas encore calculé (<code>python -m etude.entiers</code>).</p>"
+    fr = {c: collections.Counter(x["forme"] for x in rows if x["entier"] == c) for c in EN.ORDRE}
+    t = chaleur({c: dict(fr[c]) for c in EN.ORDRE}, list(FM.FORMES), "Un texte dans l'autre × forme (paires)", noms_cols={f: SCHEMA[f] for f in FM.FORMES})
+    defs = "".join(f"<dt>{E(c)} <span class='small'>— {_n(sum(fr[c].values()))} paires</span></dt><dd>{E(DEF_ENTIER[c])}.</dd>" for c in EN.ORDRE)
+    ex = "".join(f"<details class='fiche'><summary><b>{E(c)}</b> <span class='small'>— trois exemples</span></summary><div class='corps'>"
+                 f"{''.join(exemple(x, avec_type=False) for x in tirer([x for x in rows if x['entier'] == c], 3, rng))}</div></details>"
+                 for c in EN.ORDRE[1:] if fr[c])
+    return f"""<p>Votre demande (M-140) : dire quand <b>un texte est tout entier dans l'autre</b>, comme <bdi class='ar'>و حُور عِين</bdi> (56:22) dans
+<bdi class='ar'>كَذَٰلِك و زَوَّجْنَٰهم بِحُور عِين</bdi> (44:54). La واو seule ne compte pas. Quand les mots communs ne diffèrent que par une lettre ou un pronom, la
+forme (§ 3) ne le voit pas : elle ne lit que les mots écrits pareil. Dans l'analyse, un tel texte est le <b>tronc</b> d'une famille en arbre (M-139).</p>
+<dl class='defs'>{defs}</dl>
+{t}
+{ex}
+<p class='small'>Colonne <code>entier</code> de <code>tables/typologie_{d}.csv</code>.</p>"""
 
 
 def section_vues(o: dict | None) -> str:
@@ -420,18 +447,20 @@ def page_typologie_unique(rows: list[dict], d: str, o: dict | None = None) -> st
 <p>Toute paire de متشابهات (deux textes presque identiques) est décrite par <b>trois questions</b>, du plus large au plus
 fin : <b>où</b> est ce que les deux textes ont en commun (la forme), <b>de quoi</b> c'est fait (la composition), et
 <b>ce qui change</b> ailleurs (les trous et leurs natures) ; puis une <b>quatrième question</b> (M-89) : <b>ce qui se
-répète</b> dans chaque texte, et comment les deux textes se répondent (la répétition). Décision de l'auteur M-58 (2026-11-30). {_n(len(rows))}
+répète</b> dans chaque texte, et comment les deux textes se répondent (la répétition) ; et une <b>cinquième</b> (M-140) : <b>l'un est-il tout
+entier dans l'autre</b> ? Décision de l'auteur M-58 (2026-11-30). {_n(len(rows))}
 paires. Cette page réunit les trois anciennes entrées « Typologie », « Tableau général » et « Typologie en exemples »
 (M-74).</p>
 <div class='sommaire'><b>Sommaire</b><ol>
-<li><a href='#lire'>Lire une paire en quatre questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
+<li><a href='#lire'>Lire une paire en cinq questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
 <li><a href='#formes'>Les sept formes, avec des exemples</a></li><li><a href='#composition'>La composition</a></li>
 <li><a href='#trous'>Les trous</a></li><li><a href='#natures'>Les natures</a></li>
 <li><a href='#repetition'>La répétition</a></li>
+<li><a href='#entier'>Un texte dans l'autre</a></li>
 <li><a href='#parties'>Les parties communes</a></li><li><a href='#vues'>Les vues</a></li>
 <li><a href='#mesures'>Mesures annexes</a></li><li><a href='#limites'>Limites connues</a></li></ol></div>
 
-<h2 id='lire'>1. Lire une paire en quatre questions</h2>
+<h2 id='lire'>1. Lire une paire en cinq questions</h2>
 <p>Les mots communs sont en couleur ; les références ouvrent le verset. Exemple tiré au sort dans la plus grande
 case :</p>
 {LEGENDE}
@@ -483,18 +512,21 @@ changement (cliquez).</p>
 <h2 id='repetition'>7. La répétition</h2>
 {section_repetition(rows, d, rng)}
 
-<h2 id='parties'>8. Les parties communes</h2>
+<h2 id='entier'>8. Un texte tout entier dans l'autre</h2>
+{section_entier(rows, d, rng)}
+
+<h2 id='parties'>9. Les parties communes</h2>
 {section_parties(rows, d)}
 
-<h2 id='vues'>9. Les vues : ce qui est décidé, ce qui attend</h2>
+<h2 id='vues'>10. Les vues : ce qui est décidé, ce qui attend</h2>
 {section_vues(o)}
 
-<h2 id='mesures'>10. Mesures annexes</h2>
+<h2 id='mesures'>11. Mesures annexes</h2>
 <details><summary>La part des mots identiques (une mesure, plus une frontière entre types)</summary>{t_q}</details>
 <details><summary>D'où viennent les formes : l'ancien classement (A1 à A6, B, C, D ; colonne <code>type_ancien</code>)</summary>
 {t_anc}</details>
 
-<h2 id='limites'>11. Limites connues</h2>
+<h2 id='limites'>12. Limites connues</h2>
 <ul>
 <li>Pour une paire croisée, les trous ne se lisent pas : ses natures viennent des opérations du comparateur, qui compte un
 remplacement de plusieurs mots en ajouts et retraits.</li>

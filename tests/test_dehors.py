@@ -120,7 +120,9 @@ def test_les_moules_entre_textes_du_registre():
     M, J = (json.loads(f.read_text(encoding="utf-8")) for f in (PO.MOULES, PO.JUGEMENTS))
     non = {x["question"] for x in J if x["v"] != "oui"}
     assert sum(len(x["paires"]) for x in M) == 128 and not non & {x["question"] for x in M}
-    assert len(PO.jugees()) == 475 + 128
+    A = json.loads(PO.AUTRES.read_text(encoding="utf-8"))                                  # M-140 : ses 317 « oui »
+    assert len(A) == 317 and {x["v"] for x in A} == {"oui"} and all(x["paires"] for x in A)
+    assert sum(len(x["paires"]) for x in A) == 1900 and len(PO.jugees()) == 475 + 128 + 1900
 
 
 def test_les_autres_questions(o):
