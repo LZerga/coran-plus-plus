@@ -63,7 +63,7 @@ def communs_bruts(F, nmin: int) -> dict[tuple[int, int], int]:
 def couverture(units, d, params) -> dict:
     T = textes_de(units, d, params)
     F = [t.forms for t in T]
-    po = PO.ouvrir(SimpleNamespace(textes=T), params)
+    po = PO.ouvrir(SimpleNamespace(textes=T, decoupage=d), params)
     vue = {}
     for f in po.fiches:
         v = PO.nom_vue(f, params)
