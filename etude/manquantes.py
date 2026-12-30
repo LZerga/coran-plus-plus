@@ -206,13 +206,17 @@ def page_manquantes(L: list[D.Texte], ms: list[Manque], comptes: dict, versets: 
                 pp += len(v)
         titre, phrase = TITRES[s]
         resume.append((titre, s, (len(fort), pf, len(faible), pp)))
+        if not fort:                                    # M-142 : il juge les plus faibles à leur tour, rien n'est replié
+            fort, faible, titre_n = faible, [], f"{titre} <span class='small'>({nb(len(faible))} questions)</span>"
+        else:
+            titre_n = titre
         reste = f"<details><summary>{nb(len(faible))} questions plus faibles : moins de {'trois' if FORT[s] == 3 else 'quatre'} mots pleins différents</summary>{''.join(faible)}</details>" if faible else ""
-        blocs.append(f"<h2 id='{s}'>{len(blocs) + 1}. {titre}</h2><p>{phrase}</p>{''.join(fort)}{reste}")
+        blocs.append(f"<h2 id='{s}'>{len(blocs) + 1}. {titre_n}</h2><p>{phrase}</p>{''.join(fort)}{reste}")
     k = 0 if any(c[0] for _, _, c in resume) else 2          # M-142 : les fortes sont entrées, leurs deux colonnes seraient vides
-    tete = ("questions", "paires", "questions plus faibles", "paires")[k:]
+    tete = ("questions", "paires", "questions plus faibles" if not k else "questions", "paires")[k:]
     lignes = "".join(f"<tr><td><a href='#{s}'>{t}</a></td>{''.join(f'<td class=n>{nb(x)}</td>' for x in c[k:])}</tr>" for t, s, c in resume)
     corps = f"""{STYLE}{CSS}<style>.lg{{padding:2px 0}}.lg .ar{{font-size:20px;line-height:1.8}}.juge{{padding:12px 0}}</style>
-<h1>Ce que les portes manquent</h1>
+<h1>Ce que les portes manquent : à juger</h1>
 <p>Les portes comptent surtout les mots écrits pareil. Entre deux longs textes, une suite comme
 <span class='ar-i'>مَا بَيْن أَيْدِينَا و مَا خَلْفنَا</span> / <span class='ar-i'>مَا بَيْن أَيْدِيهم و مَا خَلْفهم</span> (19:64 / 21:28) ne passe donc pas.
 Ici, chaque segment du Coran a été comparé à tous les autres, sans les portes (M-141).</p>
@@ -233,7 +237,7 @@ def _entrees() -> str:
     """Ce que l'auteur a déjà fait entrer (M-142)."""
     J = [x for x in json.loads(PO.MANQUANTES.read_text(encoding="utf-8")) if x["v"] == "oui"]
     return (f"<p><b>Vous en avez fait entrer {nb(len(J))}</b> ({nb(sum(len(x['paires']) for x in J))} paires, M-142) : les plus ressemblantes. Elles sont dans "
-            f"<a href='registre_souple.html'>les paires</a>. La page montre ce qui reste dehors.</p>")
+            f"<a href='registre_souple.html'>les paires</a>. La page montre les autres, moins ressemblantes : à vous de les juger.</p>")
 
 
 def ecrire_table(L: list[D.Texte], ms: list[Manque], d: str) -> None:
