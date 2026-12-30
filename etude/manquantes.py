@@ -5,7 +5,7 @@ est rangée à son lien le plus fort :
 - `base` : au moins `SUITE` mots qui se suivent, les mêmes à la base près, dont deux mots pleins différents ;
 - `racines` : la même chose, un mot au moins n'ayant en commun que sa racine ;
 - `ordre` : au moins `ORDRE` mots pleins de même racine, dans le même ordre, qui font la moitié des mots pleins des deux textes, sans se suivre.
-La واو seule ne compte pas. Une suite de trois mots est une formule (M-43, M-135) : elle est comptée, non proposée.
+La واو seule ne compte pas. Une suite de trois mots est comptée, non proposée : le plus souvent une formule (M-43, M-135 ; question M-142 (1)).
 
 `python -m etude.manquantes` : `tables/manquantes_<d>.csv`, page `manquantes.html`. Ses « oui » sont dans `jugements_manquantes.json` (M-142) : ces
 paires sont au registre et ne reviennent plus ici. Rien d'autre n'entre."""
@@ -224,7 +224,7 @@ Ici, chaque segment du Coran a été comparé à tous les autres, sans les porte
 <div class='wrap'><table><tr><th>ce qui est commun</th>{''.join(f'<th class=n>{t}</th>' for t in tete)}</tr>{lignes}</table></div>
 <p>Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b> Vous pouvez cocher, ou me répondre d'un mot pour toute une partie.
 Rien n'entre avant que vous me le disiez.</p>
-<p class='small'>Non proposées : {nb(comptes['trois'][1])} paires qui n'ont qu'une suite de trois mots (la واو non comptée) et dont le reste diffère : ce sont des <a href='formules_souple.html'>formules</a>.
+<p class='small'>Non proposées : {nb(comptes['trois'][1])} paires qui n'ont qu'une suite de trois mots (la واو non comptée) et dont le reste diffère : la plupart ne tiennent qu'à une <a href='formules_souple.html'>formule</a> (question M-142 (1)).
 En versets : {nb(versets['manquent'])} paires manquent de la même façon, et rien ne les relie par leurs segments ; {nb(versets['apres'])} resteraient si tout ce qui est ici entrait.</p>
 <p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> · <span class='k'>constante</span>.</p>
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>

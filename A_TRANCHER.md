@@ -3,10 +3,13 @@
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
 réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-30 (M-142).
 
-## À trancher (9)
+## À trancher (12)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
+| M-141 (1) | **Les 217 ressemblances moins fortes : à juger, à votre demande.** Page « Ce que les portes manquent : à juger » : oui, non ou incertain pour chaque question (537 paires). Les 320 fortes sont entrées. | rien n'entre |
+| M-142 (1) | **Les 7 258 paires qui n'ont que trois mots de suite en commun.** 177 où ces trois mots font au moins la moitié du plus long texte (4:81 / 11:56) ; 295 qui ont au moins deux autres mots pleins communs, soit la moitié des mots pleins du plus court ; 6 786 presque rien d'autre (`مِن دُون ٱللَّه`). Ma proposition : une page à juger avec les 177, puis les 295 ; le reste demeure des formules. | rien n'entre |
+| M-142 (2) | **La partie commune : que faire des paires qui n'en ont pas ?** Elle ne prend que les mots écrits pareil : 919 paires de segments n'ont pas de tronc pour les arbres. A : ne rien changer. B : accepter la même base. C : un tronc à deux étages, la racine en haut (`[عذب] [ألم]`), chaque forme écrite en branche ; 868 des 919 ont alors un tronc. Ma proposition : C ; la lecture d'aujourd'hui est gardée, la vue des paires ne change pas. | rien n'est changé (A) |
 | M-141 (2) | **Les essais finis aux archives ?** Sept pages d'essais, déjà décidées, encombrent « Le matériau » et « Les paires » : essais M-96, M-98, M-104, M-108, M-116, M-119, et les listes M-106. Rien n'est supprimé, elles changent de place. | elles restent |
 | M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Dans les deux cas, ce sont deux formes différentes. Sans urgence. | deux bases |
 | M-125 (4) | **Ordre inverse : en instance, à votre demande.** Vos premières réponses sont gardées, rien n'est appliqué. Page « Ordre inverse : à juger ». Sans urgence. | elles restent |
