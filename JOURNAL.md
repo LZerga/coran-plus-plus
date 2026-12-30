@@ -5398,3 +5398,7 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
 - **M-125 (4) : en instance**, à sa demande. Ses premières réponses sont gardées, rien n'est appliqué.
 - **Phrases périmées corrigées** : la porte « courte » (fondue depuis M-117) dans quatre pages ; « ne passent par aucune porte » (cadres courts) ; un nombre écrit à la main (dégradé) ; « ni dans les parties communes » (mots épars : c'est faux pour 7 777 paires) ;
   l'essai M-108 comptait les paires jugées comme « sortantes » ; M-138 à M-140 cités là où ils manquaient.
+- **Deux pages d'archives datées** (`chiffres.html`, `2026-11-22_etat_des_lieux.html`) renvoyaient à la page « Porte » supprimée : leur lien mène maintenant à « Le matériau ». Rien d'autre n'y est changé.
+- **Fait** : calcul entier au code d00e7e8 (3 627 s, 35 étapes), 47 contrôles justes sur 47 ; 352 pages, aucun lien cassé ; 53 fichiers de tests verts sur 53. Après le calcul, une phrase corrigée dans la page « Couverture » : elle disait que les mots
+  de même base ou racine ne manquaient plus, ce que cette entrée contredit ; la page est refaite avec les mêmes nombres.
+- **Non vérifié** : chaque nombre de chaque page contre les tables, un par un ; les contrôles et les tests en couvrent une partie. La recherche dépend de ses seuils (quatre mots qui se suivent, ou quatre mots pleins séparés) : au-dessous, elle ne propose rien.

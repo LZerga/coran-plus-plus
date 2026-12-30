@@ -94,8 +94,9 @@ dans au moins une des {s['fiches']:,} paires.</p>
 n'étaient en paire que par elles sont comptés dans une autre catégorie ; {po['formule_seule']:,} paires ne partagent qu'une
 formule (M-115).</p>
 <h2>3. Les paires qui restent hors de la porte</h2>
-<p>Quatre façons connues de rester dehors ; il peut y en avoir d'autres. Les mots de même base ou de même racine n'en font
-plus partie : l'échelle les prend depuis M-46.</p>
+<p>Cinq façons connues de rester dehors ; il peut y en avoir d'autres. Quatre sont décrites ici. La cinquième est dans la page
+<a href='manquantes.html'>Ce que les portes manquent</a> : deux longs textes qui ont en commun une suite de mots de même base ou
+de même racine. L'échelle (M-46) ne prend ces mots que s'ils font la moitié du plus long texte (M-141).</p>
 <h3>(a) Un texte de 2 ou 3 cases et un texte bien plus long</h3>
 <p>La porte « une zone » prend un texte court quand la moitié du plus long est identique (M-117). <b>{cl['paires']:,}</b> paires à
 une zone, avec 2 mots identiques ou plus, restent en dessous. Elles sont toutes dans
