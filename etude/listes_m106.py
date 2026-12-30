@@ -99,7 +99,7 @@ def page_listes(L: dict) -> str:
 .cote{{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}}@media (max-width:900px){{.cote{{grid-template-columns:1fr}}}}</style>
 <h1>Listes M-106 : les paires et les حروف</h1>
 <p>Deux listes pour juger la règle des حروف (M-104). Un حرف : un mot sans racine et sans pronom collé, rangé parmi les
-particules (ni pronom, ni démonstratif, ni relatif, ni اسم شرط ou استفهام). Rien n'est appliqué.</p>
+particules (ni pronom, ni démonstratif, ni relatif, ni اسم شرط ou استفهام). Page faite avant la décision ; la règle retenue ensuite est dans M-108, M-109 et M-113.</p>
 {CL.LEGENDE}
 
 <h2>1. Les paires qui ne diffèrent que par des حروف</h2>

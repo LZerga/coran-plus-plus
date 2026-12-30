@@ -11,10 +11,12 @@ de la page (les couleurs de `tables/description_<d>.csv`). Présentation seuleme
 from __future__ import annotations
 
 import collections
+import functools
 import json
 
 from . import couleurs as CL
 from . import variations as V
+from .chemins import RAW
 from .pages import E, nb, page
 
 NOMS_D = {"souple": "segments souples", "aya": "versets"}
@@ -189,6 +191,23 @@ def meta(ref: str, refs: list[str]) -> str:
     return f"<span class='m'><span class='rf'>{E(ref)}</span>{ail}"
 
 
+ATTR, SUITE, SEUL = " title='{}'", " <bdi>{}</bdi>", "<bdi>{}</bdi>"      # au survol ; après le numéro ; dans sa case
+
+
+@functools.lru_cache(maxsize=1)
+def noms_sourates() -> dict[int, str]:
+    """{numéro : nom}, lu à chaque calcul dans le fichier KFGQPC du projet (M-96 (5)) ; vide s'il n'y est pas."""
+    p = RAW / "kfgqpc" / "hafs" / "hafsData_v18.json"
+    if not p.exists():
+        return {}
+    return {int(x["sora"]): x["sora_name_ar"].strip() for x in json.loads(p.read_text(encoding="utf-8"))}
+
+
+def nom(s: int, forme: str) -> str:
+    n = noms_sourates().get(s)
+    return forme.format(E(n)) if n else ""
+
+
 def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str, dict]:
     T, premiere, paires = r.textes, reg["premiere"], reg["paires"]
     moules = reg.get("moules", {})
@@ -236,13 +255,13 @@ def page_sourate(d: str, s: int, r, reg: dict, sourates: list[int]) -> tuple[str
                           f"<a href='{fichier(d, s0)}#t{k}' title='même texte, décrit à sa première place'>déjà donné "
                           f"({ou})</a></span><span class='ar'>{texte}</span></div>")
     i = sourates.index(s)
-    prec = f"<a href='{fichier(d, sourates[i - 1])}'>← sourate {sourates[i - 1]}</a>" if i else ""
-    suiv = f"<a href='{fichier(d, sourates[i + 1])}'>sourate {sourates[i + 1]} →</a>" if i + 1 < len(sourates) else ""
+    prec = f"<a href='{fichier(d, sourates[i - 1])}'{nom(sourates[i - 1], ATTR)}>← sourate {sourates[i - 1]}</a>" if i else ""
+    suiv = f"<a href='{fichier(d, sourates[i + 1])}'{nom(sourates[i + 1], ATTR)}>sourate {sourates[i + 1]} →</a>" if i + 1 < len(sourates) else ""
     donnees = {"th": CL.TITRE_H, "pre": f"registre_{d}_", "t": {str(k): v for k, v in donnees_t.items()},
                "p": {str(k): v for k, v in donnees_p.items()}}
     js = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     corps = f"""{CSS_REG}
-<h1>Les paires · sourate {s} <span class='small'>({NOMS_D[d]})</span></h1>
+<h1>Les paires · sourate {s}{nom(s, SUITE)} <span class='small'>({NOMS_D[d]})</span></h1>
 <div class='sour'>{prec}<a href='registre_{d}.html'>toutes les sourates</a>{suiv}
 <a href='{fichier(AUTRE[d], s)}'>la même sourate en {NOMS_D[AUTRE[d]]}</a></div>
 <p>{nb(c['segments'])} {'segments' if d == 'souple' else 'versets'}, dans l'ordre du texte ; {nb(c['textes_avec_paires'])}
@@ -262,12 +281,12 @@ def page_entree(d: str, r, rows: list[dict], comptes: dict[int, dict], reg: dict
     for x in comptes.values():
         tot.update(x)
     tuiles = "".join(
-        f"<a class='so' href='{fichier(d, s)}'><b>{s}</b><span>{nb(x.get('textes_avec_paires', 0))} textes en paire</span>"
+        f"<a class='so' href='{fichier(d, s)}'><b>{s}{nom(s, SUITE)}</b><span>{nb(x.get('textes_avec_paires', 0))} textes en paire</span>"
         f"<span>{nb(x.get('paires', 0))} paires</span>"
         + (f"<span class='a3'>{nb(x['a3'])} à vérifier (A3)</span>" if x.get("a3") else "") + "</a>"
         for s, x in sorted(comptes.items()))
     lignes = "".join(
-        f"<tr><td class='n'><a href='{fichier(d, s)}'>{s}</a></td><td class='n'>{nb(x.get('segments', 0))}</td>"
+        f"<tr><td class='n'><a href='{fichier(d, s)}'>{s}</a></td><td>{nom(s, SEUL)}</td><td class='n'>{nb(x.get('segments', 0))}</td>"
         f"<td class='n'>{nb(x.get('textes', 0))}</td><td class='n'>{nb(x.get('textes_avec_paires', 0))}</td>"
         f"<td class='n'>{nb(x.get('paires', 0))}</td><td class='n'>{nb(x.get('a3', 0)) if x.get('a3') else ''}</td></tr>"
         for s, x in sorted(comptes.items()))
@@ -294,7 +313,7 @@ document.getElementById('vab').onclick=go;document.getElementById('va').onkeydow
 <h2>Les sourates</h2>
 <div class='souras'>{tuiles}</div>
 <details><summary class='small'>Le tableau des sourates (avec les {mot}s et les textes à leur première place)</summary>
-<div class='wrap'><table><tr><th class='n'>sourate</th><th class='n'>{mot}s</th><th class='n'>textes à leur première place</th>
+<div class='wrap'><table><tr><th class='n'>sourate</th><th>nom</th><th class='n'>{mot}s</th><th class='n'>textes à leur première place</th>
 <th class='n'>dont en paire</th><th class='n'>paires</th><th class='n'>dont « à vérifier (A3) »</th></tr>{lignes}</table></div>
 </details>
 <h2>Les paires « à vérifier (A3) » ({nb(len(a3))})</h2>
@@ -310,7 +329,7 @@ def _phrase_sorties(n: int, sortent: dict | None, d: str = "souple") -> str:
         return f"Toutes les paires de la porte ({nb(n)}), décrites une à une, sans classe ni seuil."
     if d == "aya":
         return (f"{nb(n)} paires, décrites une à une, sans classe ni seuil. {nb(len(sortent))} autres paires, au lien trop mince, en sont "
-                f"sorties selon vos décisions (M-137) ; elles se lisent toujours dans « <a href='versets_tri.html'>Versets : ce qui sort</a> ».")
+                f"sorties selon vos décisions (M-137, M-140) ; elles se lisent toujours dans « <a href='versets_tri.html'>Versets : ce qui sort</a> ».")
     from .registre import PAGE
     c = collections.Counter(PAGE[v] for v in sortent.values())
     noms = (("formules_souple.html#paires", "Formules"), ("moules_mixtes.html", "Moules mixtes"), ("epars_tri.html", "Ce qui reste, ce qui sort"))

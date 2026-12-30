@@ -12,65 +12,6 @@ from .recensement import Recensement
 LIMITE_FORMULES = 3000      # la vue « formule » est longue : la page montre les premières, le CSV a tout
 
 
-def graphiques(portes: PO.Portes, params: dict) -> str:
-    """Les paires de la porte, par porte et par longueur du plus court texte ; et par part de mots identiques (M-96 :
-    sans le hasard)."""
-    c = PO._comptes(portes.fiches, params)
-    portes4 = (("1", "porte 1 seulement", "var(--s1)"), ("2", "porte 2 seulement", "var(--s3)"),
-               ("1+2", "portes 1 et 2", "var(--s4)"), ("3", "porte 3 seulement", "var(--s2)"))
-    ts = [t for t in range(len(PO.TRANCHES)) if any(c[("porte", p, t)] for p, _, _ in portes4)]   # sans tranche vide
-    series = [(nom, [c[("porte", p, t)] for t in ts], coul) for p, nom, coul in portes4]
-    out = [barres([PO.NOMS_TRANCHES[t] for t in ts], series,
-                  "Les paires, par porte et selon la longueur du plus court texte (mots)")]
-    out.append(barres(["< 25 %", "25–50 %", "50–75 %", "≥ 75 %"],
-                      [("paires", [c[("degre", k)] for k in range(4)], "var(--s1)")],
-                      "Les paires, selon la part des mots identiques du plus long texte"))
-    return "".join(out)
-
-
-def page_portes(r: Recensement, portes: PO.Portes, params: dict) -> str:
-    """La porte (M-16, M-20, M-46) : comment les paires sont trouvées ; présentation sans le hasard (M-96)."""
-    fs = portes.fiches
-    pp = params["porte"]
-    d = NOMS[r.decoupage]
-    suf = r.decoupage
-    v = params["vues"]
-    n = collections.Counter(f.porte for f in fs)
-    corps = f"""
-<h1>La porte <span class='small'>({d})</span></h1>
-<p>La porte dit quelles paires de textes sont décrites ; elle ne conclut rien. Une paire entre par l'une des portes
-ci-dessous, et chacune est décrite, sans seuil, dans <a href='registre_{suf}.html'>le registre des paires</a>.</p>
-<div class='wrap'><table>
-<tr><th>porte</th><th>ce qu'elle demande</th><th class='n'>paires</th></tr>
-<tr><td><b>1</b></td><td>au moins {pp['mots_comptes_min']} mots communs, où qu'ils soient ; les {nb(len(portes.surveilles))} mots
-surveillés (sans racine dans l'annotation, ou présents dans au moins {100 * pp['frequent']:.0f} % des textes) ne comptent
-que pris dans une suite commune d'au moins {pp['suite_min']} mots identiques</td><td class='n'>{nb(n['1'])}</td></tr>
-<tr><td><b>2</b> « une zone »</td><td>une seule zone de changement, tout le reste identique et à la même place (le plus court texte a au
-moins {pp['porte2_court_min']} mots, dont au moins {pp['porte2_identiques_min']} identiques) ; si le plus court n'a que 2 ou
-3 mots : au moins 2 identiques, dont un mot non surveillé, et la moitié du plus long ({nb(sum(f.court for f in fs))} paires, M-117)</td><td class='n'>{nb(n['2'])}</td></tr>
-<tr><td><b>1 et 2</b></td><td>les deux à la fois</td><td class='n'>{nb(n['1+2'])}</td></tr>
-<tr><td><b>3</b></td><td>seulement elle : au plus {pp.get('porte3_zones_max', 2)} zones de toute taille (un mot déplacé compte
-pour une zone), le reste identique, au moins {100 * v['variation_degre_min']:.0f} % de mots identiques</td>
-<td class='n'>{nb(n['3'])}</td></tr>
-<tr><td><b>bases</b></td><td>l'échelle (M-46) : les mots alignés identiques ou de même base (une lettre ou un pronom :
-<span class='ar-i'>غَفُور / غَفُورا</span>) font la moitié du plus long texte</td>
-<td class='n'>{nb(n['bases'])}</td></tr>
-<tr><td><b>racines</b></td><td>la même chose en comptant aussi les mots de même racine, autre base
-(<span class='ar-i'>يُجْزَوْن / تُجْزَوْن</span>)</td><td class='n'>{nb(n['racines'])}</td></tr>
-<tr><td></td><td><b>toutes les paires</b></td><td class='n'><b>{nb(len(fs))}</b></td></tr>
-</table></div>
-<p>La porte 2 a aussi été essayée avec deux zones d'un seul mot chacune ; cette variante n'est pas retenue (M-17). Les
-paires de la seule porte 3, hors des sous-types que vos jugements ont fait passer (M-50), portent dans le registre la marque
-« à vérifier (A3) » : une ouverture commune, puis un mot partagé décalé (M-94). Marques de la fiche :
-{nb(sum(f.par_suites_surveillees for f in fs))} paires entrées par des suites de mots surveillés seulement ;
-{nb(sum(f.inclusion for f in fs))} où le plus court texte est contenu en entier dans le long.</p>
-{graphiques(portes, params)}
-<p class='small'>Chaque fiche porte sa composition (mots alignés identiques, de même base, de même racine) : tableau complet
-dans <code>tables/fiches_{suf}.csv</code> ; tous les couples de mots alignés non identiques dans
-<code>tables/tachabuh_{suf}.csv</code>. Les vues (variation, partage) qui rangent ces paires sont dans l'analyse.</p>"""
-    return page(f"La porte — {d}", corps)
-
-
 SOUS_PARTAGE = {"formule_partagee": "Formule partagée", "partage_faible": "Partage faible"}   # M-48 bis
 
 
@@ -121,7 +62,7 @@ def page_vue(r: Recensement, portes: PO.Portes, nom: str, params: dict) -> str:
     s = 100 * params["vues"]["variation_degre_min"]
     p3 = ", ".join(params["vues"].get("porte3_variation") or [])
     expl = (f"Paires des portes 1 et 2 dont au moins {s:.0f} % des mots du plus long texte sont identiques (réglage d'affichage), "
-            f"les paires des portes « bases », « racines » et « courte » (M-46)"
+            f"les paires des portes « bases » et « racines » (M-46), et celles d'un texte de 2 ou 3 mots (M-117)"
             + (f", et les paires de la seule porte 3 de type {p3} (M-50, marque « porte 3 »)." if p3 else ".")
             if nom == "variation" else
             "Page rangée aux archives (M-95) : ces paires portent la marque « à vérifier (A3) » dans le registre des paires "

@@ -27,15 +27,28 @@ PORTES = [   # (porte, ce qu'elle demande) : portes.py, M-16, M-20, M-46
 NOMS_D = {"souple": "segments souples", "aya": "versets"}
 
 
-def _portes(sorties, d: str) -> collections.Counter:
-    p = sorties / "tables" / f"description_{d}.csv"
+def _lire(sorties, d: str) -> list[dict]:
+    p = sorties / "tables" / f"fiches_{d}.csv"
     if not p.exists():
-        p = sorties / "tables" / f"fiches_{d}.csv"
-    if not p.exists():
-        return collections.Counter()
+        return []
     csv.field_size_limit(10 ** 9)
     with open(p, encoding="utf-8-sig", newline="") as f:
-        return collections.Counter(x["porte"] for x in csv.DictReader(f))
+        return [{"porte": x["porte"], "a": len(x["texte_a"].split()), "b": len(x["texte_b"].split()), "degre": x.get("degre")} for x in csv.DictReader(f)]
+
+
+LONGUEURS = (("2 ou 3", 2, 3), ("4", 4, 4), ("5", 5, 5), ("6", 6, 6), ("7 à 10", 7, 10), ("11 et plus", 11, 10 ** 6))
+PARTS = (("moins d'un quart", 0, .25), ("d'un quart à la moitié", .25, .5), ("de la moitié aux trois quarts", .5, .75), ("trois quarts et plus", .75, 1.01))
+
+
+def _deux_tableaux(ps: dict[str, list[dict]]) -> str:
+    """Les paires selon la longueur du plus court texte, et selon la part de mots identiques (venus de la page « Porte », M-141)."""
+    def tab(titre, lignes, de):
+        lig = "".join(f"<tr><td>{E(n)}</td>" + "".join(f"<td class='n'>{nb(sum(de(x, a, b) for x in ps[d]))}</td>" for d in ("souple", "aya")) + "</tr>" for n, a, b in lignes)
+        return f"<div class='wrap'><table><tr><th>{titre}</th><th class='n'>segments</th><th class='n'>versets</th></tr>{lig}</table></div>"
+    if not any(ps.values()):
+        return ""
+    return (tab("mots du plus court texte", LONGUEURS, lambda x, a, b: a <= min(x["a"], x["b"]) <= b)
+            + tab("part de mots identiques, dans le plus long texte", PARTS, lambda x, a, b: a <= float(x["degre"] or 0) < b))
 
 
 def page_materiau(sorties) -> str:
@@ -45,7 +58,8 @@ def page_materiau(sorties) -> str:
     res = j.get("resultats") or {}
     s = trace.sources()
     t, a = s.get("texte", {}), s.get("annotation", {})
-    pt = {d: _portes(sorties, d) for d in ("souple", "aya")}
+    ps = {d: _lire(sorties, d) for d in ("souple", "aya")}
+    pt = {d: collections.Counter(x["porte"] for x in ps[d]) for d in ps}
     lignes_portes = "".join(
         f"<tr><td><b>{E(p)}</b></td><td>{E(txt)}</td><td class='n'>{nb(pt['souple'].get(p, 0))}</td>"
         f"<td class='n'>{nb(pt['aya'].get(p, 0))}</td></tr>" for p, txt in PORTES)
@@ -107,8 +121,9 @@ entière.</p>
 et 2 qui l'acceptent ; sinon par la porte 3 ; sinon par l'échelle (bases, puis racines).</p>
 <div class='wrap'><table><tr><th>porte</th><th>ce qu'elle demande</th><th class='n'>segments souples</th><th class='n'>versets</th></tr>
 {lignes_portes}{total}</table></div>
-<p class='small'>Le détail : <a href='portes_souple.html'>la porte</a>
-(<a href='portes_aya.html'>en versets</a>).</p>
+{_deux_tableaux(ps)}
+<p class='small'>Ce que les portes laissent : <a href='dehors.html'>ce qui reste dehors</a> ; ce qu'elles manquent entre deux textes déjà en paire :
+<a href='manquantes.html'>à juger</a>.</p>
 
 <h2>5. La couverture</h2>
 {couv}"""

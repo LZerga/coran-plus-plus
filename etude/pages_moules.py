@@ -455,7 +455,7 @@ def page_mixtes(ps, noms, T, cx, s) -> str:
     ordre = (EP.FAIT[2], EP.FAIT[1], EP.FAIT[0], EP.FAIT[7])
     blocs = "".join(f"<h2>{k}. {E(f[0].upper() + f[1:])} ({_s(len(g[f]), 'paire')})</h2>{fiches(g[f], noms, T, cx)}" for k, f in enumerate((f for f in ordre if g[f]), 1))
     n = sum(s["tri"][p.id] == TR.DEHORS for p in v)
-    dehors = f"{nb(n)} d'entre elles restent aussi dans le registre : vous les avez fait entrer du dehors (M-138).\n" if n else ""
+    dehors = f"{nb(n)} d'entre elles restent aussi dans le registre : vous les avez fait entrer (M-138 à M-140).\n" if n else ""
     corps = f"""{STYLE}{CSS}
 <h1>Moules mixtes : <bdi>حروف</bdi> et mots sans racine</h1>
 <p>Les {nb(len(v))} paires dont le moule n'a aucun mot plein : {AR("مَن … أُولَٰئِك هُم")}. Votre décision : une page séparée (M-125).

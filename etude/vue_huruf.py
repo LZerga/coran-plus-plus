@@ -234,7 +234,7 @@ def page_vue(hs: dict[str, HarfP], m: dict, noms: dict[str, str], n_paires: int)
     po = "".join(f"<tr><td>{EXPLIQUE[s]}</td>" + "".join(f"<td class='n'>{nb(m['ponts'][(s, p)])}</td>" for p in PONTS) + "</tr>" for s in SORTES)
     corps = f"""{STYLE}<style>.hr{{background:var(--s2);color:#fff;border-radius:4px;padding:0 3px}}</style>
 <h1>Les حروف dans les paires</h1>
-<p>Cette page ne regarde que les {nb(n_paires)} paires du registre (segments). Quand deux textes se ressemblent, un حرف peut rester,
+<p>Cette page ne regarde que les {nb(n_paires)} paires de segments, celles du registre et celles qui se lisent ailleurs. Quand deux textes se ressemblent, un حرف peut rester,
 changer, ou n'être que d'un côté. Pour un حرف pris en lui-même, dans tout le Coran : <a href='huruf_coran.html'>les حروف dans le
 Coran</a>. Les textes qui n'ont <b>que</b> des حروف en commun ne sont pas des paires : <a href='structures_huruf.html'>structures de
 حروف</a>. Rien n'est interprété : on relève et on compte.</p>

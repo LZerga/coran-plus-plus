@@ -64,11 +64,7 @@ def couverture(units, d, params) -> dict:
     T = textes_de(units, d, params)
     F = [t.forms for t in T]
     po = PO.ouvrir(SimpleNamespace(textes=T, decoupage=d), params)
-    vue = {}
-    for f in po.fiches:
-        v = PO.nom_vue(f, params)
-        for k in (f.a, f.b):
-            vue.setdefault(k, set()).add(v)
+    vue = {k for f in po.fiches for k in (f.a, f.b)}
     cle = {tuple(t.forms): t.k for t in T}
     segs = V.load_segments(units, d)
     nocc = collections.Counter(cle[tuple(e.form for e in s.els)] for s in segs)
@@ -82,7 +78,7 @@ def couverture(units, d, params) -> dict:
         elif nocc[k] >= 2:
             cat = "répété seulement"
         elif len(s.els) < params["niveaux"]["B"]:
-            cat = "trop court (moins de 4 cases)"
+            cat = "court et sans paire (moins de 4 cases)"
         else:
             cat = "rien"
         cases[cat] += len(s.els)
@@ -90,12 +86,10 @@ def couverture(units, d, params) -> dict:
             mots[cat].add(e.ref.rstrip("abcdefgh"))          # le mot du texte (« 1:5:3a » et « 1:5:3b » : un mot)
             versets[cat].add(e.ref.rsplit(":", 1)[0])
         par_sourate[int(s.label.split(":")[0])][cat] += len(s.els)
-        for v in vue.get(k, ()):
-            cases["vue " + v] += len(s.els)
     tous_mots = set().union(*mots.values())
     tous_versets = set().union(*versets.values())
     # un mot / un verset compte dans la meilleure catégorie qui le touche
-    ordre = ["en paire", "répété seulement", "trop court (moins de 4 cases)", "rien"]
+    ordre = ["en paire", "répété seulement", "court et sans paire (moins de 4 cases)", "rien"]
     vus_m, vus_v, mots_c, vers_c = set(), set(), {}, {}
     for c in ordre:
         mots_c[c] = len(mots[c] - vus_m)

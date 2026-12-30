@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .pages import E, page as _page
 
-CATS = [("en paire", "var(--s1)"), ("répété seulement", "var(--s3)"), ("trop court (moins de 4 cases)", "var(--s2)"),
+CATS = [("en paire", "var(--s1)"), ("répété seulement", "var(--s3)"), ("court et sans paire (moins de 4 cases)", "var(--s2)"),
         ("rien", "var(--grey)")]
 
 
@@ -72,8 +72,6 @@ def page(out: dict) -> str:
                     f"<td class='n'>{_pc(c['cases'].get(c_, 0), c['cases_total'])}</td>"
                     f"<td class='n'>{c['mots'].get(c_, 0):,}</td><td class='n'>{_pc(c['mots'].get(c_, 0), c['mots_total'])}</td>"
                     f"<td class='n'>{c['versets'].get(c_, 0):,}</td><td class='n'>{_pc(c['versets'].get(c_, 0), c['versets_total'])}</td></tr>")
-    vues = "".join(f"<li>vue « {E({'formule': 'partage'}.get(v, v))} » : {s['cases'].get('vue ' + v, 0):,} cases ({_pc(s['cases'].get('vue ' + v, 0), s['cases_total'])})</li>"
-                   for v in ("variation", "formule", "a_verifier"))
     c, sv, cl, po = so["coupure"], so["surveilles"], so["court_long"], so["porte"]
     corps = f"""
 <h1>Couverture du Coran et paires manquées (M-42)</h1>
@@ -88,7 +86,7 @@ références s'ouvrent sur le texte du verset (cliquer).</p>
 <div class='wrap'><table><tr><th>découpage</th><th>catégorie</th><th>cases</th><th>part</th><th>mots</th><th>part</th>
 <th>versets touchés</th><th>part</th></tr>{lig}</table></div>
 <p class='small'>Segments souples : {s['segments']:,} segments, {s['textes']:,} textes différents, {s['textes_en_paire']:,} textes
-dans au moins une des {s['fiches']:,} paires de la porte. Par vue (un segment peut être dans plusieurs) :</p><ul>{vues}</ul>
+dans au moins une des {s['fiches']:,} paires.</p>
 {_sourates(s['par_sourate'])}
 <h2>2. Ce que la porte a changé</h2>
 <p>Trois décisions pèsent sur ces chiffres : la relue sans les حروف libres a fait entrer {po['relue']:,} paires (M-109) ; les

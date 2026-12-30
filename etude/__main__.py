@@ -133,7 +133,6 @@ def main() -> None:
         struct_d = DS.structures(r, por[d].structures, params)                  # M-113 : les structures de حروف
         DS.ecrire_structures(struct_d, tables / f"structures_{d}.csv")
         # M-135, M-137 : les registres attendent le tri des mots épars (étape `registre`)
-        (SORTIES / f"portes_{d}.html").write_text(PP.page_portes(r, por[d], params), encoding="utf-8")
         for v in PO.VUES:
             if v != "formule":
                 (SORTIES / f"vue_{v}_{d}.html").write_text(PP.page_vue(r, por[d], v, params), encoding="utf-8")

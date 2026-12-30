@@ -5377,3 +5377,24 @@ graphique en colonnes dans les pages ; la page « Les formules du registre » n'
   registre, 1 443 ailleurs. Dehors : 2 291 segments (24 %) au lieu de 2 660. Un texte dans l'autre : 1 703 paires de segments (1 001 par les mêmes mots, 574 à la base près, 128 le même texte), 151 de versets.
 - **Constat pour l'analyse** : les paires sans partie commune passent de 318 à 820. La partie commune ne lit que les mots écrits pareil, et beaucoup de paires acceptées n'ont que la même base ou la même racine. Le tronc des familles en arbre devra les lire (M-139).
 - **Un arrêt au dernier contrôle** : la sorte « sort, sans oui » n'avait pas de page dans ce contrôle. Un test vérifie maintenant que chaque sorte qui sort a sa page.
+
+### M-141 — Revue avant l'analyse : ce que les portes manquent, pages en double, noms des sourates (2026-12-30)
+Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات possibles », un aperçu de ce qui reste dehors, revoir la logique des pages avant l'analyse, tout vérifier.
+- **Un trou trouvé dans les portes.** Jusqu'ici (M-128 à M-140), on cherchait seulement du côté des textes sans aucune paire, ou d'un texte tout entier dans un autre. Entre deux textes déjà au registre, une longue suite
+  dont un pronom change n'entre pas quand les textes sont longs, car les portes comptent surtout les mots écrits pareil : `مَا بَيْن أَيْدِينَا و مَا خَلْفنَا` / `مَا بَيْن أَيْدِيهم و مَا خَلْفهم` (19:64 / 21:28).
+- **La règle de recherche** (`manquantes.py`), chaque texte contre tous les autres, sans les portes. Dit honnêtement : elle a été fixée après avoir regardé une première mesure et des exemples. La واو seule ne compte pas.
+  1. `base` : au moins 4 mots qui se suivent, les mêmes à la base près, dont 2 mots pleins différents ;
+  2. `racines` : la même chose, un mot au moins n'ayant en commun que sa racine ;
+  3. `ordre` : au moins 4 mots pleins de même racine, dans le même ordre, la moitié des mots pleins des deux textes, sans se suivre.
+  Une suite de trois mots seulement est une formule (M-43, M-135) : comptée, non proposée.
+- **Mesuré** : 1 713 paires de segments manquent (488, 1 058, 167), pour 537 questions, dont 320 fortes (au moins 3 mots pleins différents dans la suite, 4 s'ils sont séparés ; 1 176 paires). En versets, 1 506 paires manquent sans lien par leurs segments ;
+  164 resteraient si tout entrait. Page « Ce que les portes manquent ». **Rien n'entre avant l'accord de l'auteur** (question M-141 (1)).
+- **Vérifié à part, sans le code du calcul** : le texte recomposé depuis l'inventaire est celui de Tanzil, lettre pour lettre, sur 6 236 versets (86 968 mots, les signes de récitation et les voyelles mis de côté) ; 10 515 segments, aucun à cheval sur deux versets ;
+  aucune paire en double, aucun texte en paire avec lui-même, aucune référence inconnue ; 353 pages, aucun lien cassé.
+- **M-96 (3), tranchée : « tu peux supprimer les pages en double ».** (a) la page « Porte » est supprimée ; ses deux graphiques étaient des colonnes, déjà retirées (M-118) : leurs nombres sont deux petits tableaux dans « Le matériau » ;
+  (b) la couverture n'a plus de lignes « par vue » ; (c) la revue M-93 est aux archives.
+- **M-96 (5), tranchée : « si ça n'encombre pas, oui ».** Le nom de la sourate est dans le titre de sa page, sur sa vignette, dans le tableau des sourates, et au survol des liens « sourate suivante » ; jamais dans les références ni dans les paires.
+  Lu à chaque calcul dans le fichier KFGQPC du projet (licence non déclarée, dite à l'auteur), jamais recopié dans le dépôt.
+- **M-125 (4) : en instance**, à sa demande. Ses premières réponses sont gardées, rien n'est appliqué.
+- **Phrases périmées corrigées** : la porte « courte » (fondue depuis M-117) dans quatre pages ; « ne passent par aucune porte » (cadres courts) ; un nombre écrit à la main (dégradé) ; « ni dans les parties communes » (mots épars : c'est faux pour 7 777 paires) ;
+  l'essai M-108 comptait les paires jugées comme « sortantes » ; M-138 à M-140 cités là où ils manquaient.

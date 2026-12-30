@@ -15,8 +15,8 @@ NOMS_FORMES = {"cadre x ▢ y": "le cadre", "chaîne x ▢ y ▢ z": "la chaîne
 SCHEMA = {"cadre x ▢ y": "x ▢ y", "chaîne x ▢ y ▢ z": "x ▢ y ▢ z", "début commun x ▢": "x ▢", "fin commune ▢ y": "▢ y",
           "milieu ▢ x ▢": "▢ x ▢", "croisée": "x … y croisés", "sans partie commune": "▢"}
 DEFINITIONS_VUES = {
-    TB.VUES[0]: "la partie commune fait au moins la moitié du plus long texte (et les paires des portes « bases », "
-                "« racines », « courte ») : un même texte qui varie ; ces paires construisent les familles",
+    TB.VUES[0]: "la partie commune fait au moins la moitié du plus long texte (et les paires des portes « bases » et "
+                "« racines », et des textes de 2 ou 3 mots) : un même texte qui varie ; ces paires construisent les familles",
     TB.VUES[1]: "moins de la moitié, mais une partie commune continue ou une formule (3 mots ou plus) : un passage partagé "
                 "par des textes différents",
     TB.VUES[2]: "moins de la moitié, en petits morceaux discontinus (جزء courts ou mots) : un partage faible",

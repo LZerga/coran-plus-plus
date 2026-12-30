@@ -135,9 +135,9 @@ def page_cadres_courts(r: Recensement, t4: RG.Etage4, params: dict) -> str:
         f"<td class='n'>{len(c.textes)}</td></tr>"
         for c in sorted(t4.cadres, key=lambda c: -len(c.textes)))
     avant = f"""
-<p>Lot 4 (M-26). Les textes de 3 mots ou moins ne passent par aucune porte ; leurs variations sont étudiées par des
+<p>Lot 4 (M-26). Les textes de 2 ou 3 mots n'ont pas assez de mots pour un long cadre ; leurs variations sont étudiées par des
 <b>cadres courts</b> : deux formes fixes dans l'ordre (venus des noyaux du lot 2 bis, et des paires de textes courts à une
-seule zone), cherchés dans tout le Coran. {s4['cadres_courts']} cadres courts ({E(str(s4['sources']))}). Tous sont lus comme au
+seule zone), cherchés dans tout le Coran. {s4['cadres_courts']} cadres courts ({E(' ; '.join(f'{v} des {k}' for k, v in s4['sources'].items()))}). Tous sont lus comme au
 lot 3.</p>{g}
 <details><summary class='small'>Les {s4['cadres_courts']} cadres courts et le nombre de textes qui les portent</summary>
 <div class='wrap'><table><tr><th>cadre</th><th>source</th><th class='n'>textes</th></tr>{rows}</table></div></details>"""

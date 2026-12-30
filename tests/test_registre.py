@@ -74,3 +74,14 @@ def test_chaque_sorte_qui_sort_a_sa_page():
     """M-140 : une sorte nouvelle sans page arrêtait le calcul au dernier contrôle."""
     sortent = {s for s in TR.SORTS if s not in TR.RESTENT}
     assert all(set(p) == sortent for p in RE.PAGES.values())
+
+
+def test_le_nom_de_la_sourate_est_dans_le_titre_pas_dans_les_references():
+    from etude import pages_registre as PRE
+    n = PRE.noms_sourates()
+    if not n:
+        import pytest
+        pytest.skip("fichier KFGQPC absent")
+    assert sorted(n) == list(range(1, 115)) and all(n.values())
+    assert PRE.nom(1, PRE.SEUL) == f"<bdi>{n[1]}</bdi>" and PRE.nom(200, PRE.SEUL) == ""
+    assert not any(x in PRE.meta("2:255", ["2:255"]) for x in n.values())

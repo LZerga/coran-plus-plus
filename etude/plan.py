@@ -26,13 +26,13 @@ ETAGES = [
      "pages": [
          ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
          ("composition.html", "Composition des mots", "chaque mot en trois cases (lettres collées avant, base, pronoms après) ; tous les schémas rencontrés, un segment mot par mot (M-99)", False),
-         ("portes_souple.html", "Porte", "comment les paires sont trouvées : les portes, leurs paires", True),
          ("revue_portes.html", "Revue critique de la porte", "où les portes se chevauchent, ce que « paire » réunit, les seuils fragiles, vos jugements par porte (M-117)", False),
          ("essai_m119.html", "Mots épars et pause", "les paires de mots communs épars : leurs mots sont-ils proches ? ce que la pause cache entre deux versets ; racines et حروف, tout le Coran ou les paires (M-119)", False),
          ("essai_m116.html", "Essai M-116", "vos questions sur les portes : les حروف à part, porte 2 et porte courte, le seuil de la porte 3, formes et racines, la couverture et les paires hors du tri ; mesuré avant la fusion des portes 2 et courte (M-117)", False),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False),
+         ("manquantes.html", "Ce que les portes manquent", "chaque segment comparé à tous les autres, sans les portes : les ressemblances qui ne sont pas en paire ; à juger (M-141)", False),
          ("dehors_juger.html", "Le dehors : à juger", "vos réponses sur les textes du dehors : le même moule, ou tout entier dans un autre texte (M-129)", False),
          ("dehors_autres.html", "D'autres متشابهات : à juger", "ce qui se ressemble encore sans être en paire : la même suite de mots, un texte tout entier dans un autre (M-139)", False)]},
     {"id": "segment", "niveau": "description", "nom": "Le segment seul",
@@ -114,7 +114,6 @@ ETAGES = [
      "pages": [
          ("validations.html", "Validations", "les pages à remplir et leurs résultats", False),
          ("controle_description.html", "Contrôles de la description", "la description arrêtée : tous les contrôles refaits, et chaque problème de la revue M-93 avec ce qui est fait (M-95)", False),
-         ("evaluation_description.html", "Revue de la description", "la revue M-93 telle qu'elle était : la logique maillon par maillon, les entrées, les données, les problèmes", False),
          ("validation_m92_resultats.html", "M-92", "les paires A3 : 18 incertains sur 20 ; toutes ont la même forme (une ouverture, puis un mot partagé décalé)", False),
          ("validation_m83_resultats.html", "M-83", "deux écritures de ce qui est commun : la lecture par racine choisie 38 fois sur 40", False),
          ("validation_m67_resultats.html", "M-67", "les décisions revues : le seuil de 3 mots, le squelette", False),
@@ -142,6 +141,7 @@ RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et 
     ("fiches_essai.html", "M-78, M-80", "l'essai des fiches en tableaux colorés (six exemples)", "toutes les fiches des parties communes (M-81)"),
     ("vue_a_verifier_souple.html", "M-50, M-91", "la vue « à vérifier » (paires de la seule porte 3 hors des sous-types passés dans « variation »)", "la marque « à vérifier (A3) » du registre (M-95)"),
     ("variables_souple.html", "M-71, M-79", "l'essai de la répétition à trois variantes, lu texte par texte et par paire, vos jugements par relation", "la quatrième question de la typologie (M-89)"),
+    ("evaluation_description.html", "M-93", "la revue de la description telle qu'elle était : la logique maillon par maillon, les données, les problèmes", "les contrôles de la description (M-95)"),
     ("surgeneration_souple.html", "M-29, M-96", "la surgénération : les règles apprises sur une moitié devinent-elles l'autre, comparées au hasard", "rien : rangée avec le hasard (M-96)"),
 ]
 

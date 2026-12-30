@@ -46,7 +46,7 @@ def mesurer(d: str, r, params: dict) -> dict:
     with open(SORTIES / "tables" / f"fiches_{d}.csv", encoding="utf-8-sig", newline="") as f, \
             open(struct if struct.exists() else SORTIES / "tables" / f"fiches_{d}.csv", encoding="utf-8-sig", newline="") as g:
         for x in list(csv.DictReader(f)) + (list(csv.DictReader(g)) if struct.exists() else []):
-            if x.get("lecture"):                       # M-109 : la relue est comparée à l'ancienne porte
+            if x.get("lecture") or x["porte"] == PO.JUGEE:      # M-109 : la relue est comparée à l'ancienne porte ; les paires jugées ne passent par aucune
                 continue
             i, j = sorted((idx[x["texte_a"]], idx[x["texte_b"]]))
             mat.add((i, j))

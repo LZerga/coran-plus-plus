@@ -313,7 +313,7 @@ partagent des mots ou des blocs (en dégradé) ? ». Chaque paire (segments soup
 vertical ;</li>
 <li>le <b>nombre de blocs communs</b> : un panneau pour 1 bloc (continue), 2 blocs, 3 blocs ou plus.</li></ol>
 <p>Les quatre vues proposées en M-59 sont tracées sur la carte. Rien ne change dans le calcul. Les paires de l'échelle
-(portes « bases », « racines », « courte » : {o['echelle']:,}) sont dans la vue 1 où qu'elles tombent ; la couleur des cases
+(portes « bases » et « racines », et les textes de 2 ou 3 mots : {o['echelle']:,}) sont dans la vue 1 où qu'elles tombent ; la couleur des cases
 les laisse de côté.</p>
 
 <h2>1. La carte</h2>
@@ -329,7 +329,7 @@ mêmes cases.</p>
 <li><b>Pas de vide aux frontières.</b> Le creux juste avant la moitié ({avant:,} paires entre 45 et 49 %, contre
 {avant2:,} entre 40 et 44 % et {apres:,} entre 50 et 54 %) vient du calcul, pas des paires : la part est un rapport de petits
 nombres, et aucune fraction dont le dénominateur fait 10 ou moins ne tombe entre 45 et 49 % (4/9 fait 44 %, 1/2 fait
-50 %). Une paire dont le plus long texte a 10 mots ou moins (10 240 paires) ne peut pas y tomber. Par tranches de 10 % (la
+50 %). Une paire dont le plus long texte a 10 mots ou moins ne peut pas y tomber. Par tranches de 10 % (la
 carte), les paires se suivent sans creux. Sur l'axe vertical aussi : les longueurs 2 et 3 sont toutes deux très peuplées.
 Les vues sont des <b>zones d'un même continu</b>, pas des groupes séparés.</li>
 <li><b>La moitié tombe sur la valeur la plus fréquente</b> : {moitie['paires']:,} paires ont exactement la moitié de leurs
