@@ -455,7 +455,7 @@ def page_mixtes(ps, noms, T, cx, s) -> str:
     ordre = (EP.FAIT[2], EP.FAIT[1], EP.FAIT[0], EP.FAIT[7])
     blocs = "".join(f"<h2>{k}. {E(f[0].upper() + f[1:])} ({_s(len(g[f]), 'paire')})</h2>{fiches(g[f], noms, T, cx)}" for k, f in enumerate((f for f in ordre if g[f]), 1))
     n = sum(s["tri"][p.id] == TR.DEHORS for p in v)
-    dehors = f"{nb(n)} d'entre elles restent aussi dans le registre : vous les avez fait entrer (M-138 à M-140).\n" if n else ""
+    dehors = f"{nb(n)} d'entre elles restent aussi dans le registre : vous les avez fait entrer (M-138 à M-142).\n" if n else ""
     corps = f"""{STYLE}{CSS}
 <h1>Moules mixtes : <bdi>حروف</bdi> et mots sans racine</h1>
 <p>Les {nb(len(v))} paires dont le moule n'a aucun mot plein : {AR("مَن … أُولَٰئِك هُم")}. Votre décision : une page séparée (M-125).
@@ -482,7 +482,7 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, ou une équation que 
        TR.INV_ATTEND: "les autres couples de mots, <a href='inverses_juger.html'>à juger</a>",
        TR.INV_NON: "deux mots communs très répandus, dans l'ordre contraire, sans autre lien : " + AR("ٱللَّه") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138)",
        TR.INV_SAIT_PAS: "un ordre inverse, et vous avez répondu « je ne sais pas »",
-       TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138 à M-140)",
+       TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138 à M-142)",
        TR.ATTEND: "la même sorte, sans réponse de vous"}
 
 

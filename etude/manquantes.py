@@ -7,7 +7,8 @@ est rangée à son lien le plus fort :
 - `ordre` : au moins `ORDRE` mots pleins de même racine, dans le même ordre, qui font la moitié des mots pleins des deux textes, sans se suivre.
 La واو seule ne compte pas. Une suite de trois mots est une formule (M-43, M-135) : elle est comptée, non proposée.
 
-`python -m etude.manquantes` : `tables/manquantes_<d>.csv`, page `manquantes.html`. Description : rien n'entre dans le registre."""
+`python -m etude.manquantes` : `tables/manquantes_<d>.csv`, page `manquantes.html`. Ses « oui » sont dans `jugements_manquantes.json` (M-142) : ces
+paires sont au registre et ne reviennent plus ici. Rien d'autre n'entre."""
 
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ import numpy as np
 
 from . import dehors as D
 from . import pages_dehors as PD
+from . import portes as PO
 from . import tri_epars as TR
 from . import versets_tri as VT
 from .chemins import SORTIES
@@ -203,15 +205,19 @@ def page_manquantes(L: list[D.Texte], ms: list[Manque], comptes: dict, versets: 
                 faible.append(h)
                 pp += len(v)
         titre, phrase = TITRES[s]
-        resume.append(f"<tr><td><a href='#{s}'>{titre}</a></td><td class='n'>{nb(len(fort))}</td><td class='n'>{nb(pf)}</td><td class='n'>{nb(len(faible))}</td><td class='n'>{nb(pp)}</td></tr>")
+        resume.append((titre, s, (len(fort), pf, len(faible), pp)))
         reste = f"<details><summary>{nb(len(faible))} questions plus faibles : moins de {'trois' if FORT[s] == 3 else 'quatre'} mots pleins différents</summary>{''.join(faible)}</details>" if faible else ""
         blocs.append(f"<h2 id='{s}'>{len(blocs) + 1}. {titre}</h2><p>{phrase}</p>{''.join(fort)}{reste}")
+    k = 0 if any(c[0] for _, _, c in resume) else 2          # M-142 : les fortes sont entrées, leurs deux colonnes seraient vides
+    tete = ("questions", "paires", "questions plus faibles", "paires")[k:]
+    lignes = "".join(f"<tr><td><a href='#{s}'>{t}</a></td>{''.join(f'<td class=n>{nb(x)}</td>' for x in c[k:])}</tr>" for t, s, c in resume)
     corps = f"""{STYLE}{CSS}<style>.lg{{padding:2px 0}}.lg .ar{{font-size:20px;line-height:1.8}}.juge{{padding:12px 0}}</style>
-<h1>Ce que les portes manquent : à juger</h1>
+<h1>Ce que les portes manquent</h1>
 <p>Les portes comptent surtout les mots écrits pareil. Entre deux longs textes, une suite comme
 <span class='ar-i'>مَا بَيْن أَيْدِينَا و مَا خَلْفنَا</span> / <span class='ar-i'>مَا بَيْن أَيْدِيهم و مَا خَلْفهم</span> (19:64 / 21:28) ne passe donc pas.
 Ici, chaque segment du Coran a été comparé à tous les autres, sans les portes (M-141).</p>
-<div class='wrap'><table><tr><th>ce qui est commun</th><th class='n'>questions</th><th class='n'>paires</th><th class='n'>questions plus faibles</th><th class='n'>paires</th></tr>{''.join(resume)}</table></div>
+{_entrees()}
+<div class='wrap'><table><tr><th>ce qui est commun</th>{''.join(f'<th class=n>{t}</th>' for t in tete)}</tr>{lignes}</table></div>
 <p>Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b> Vous pouvez cocher, ou me répondre d'un mot pour toute une partie.
 Rien n'entre avant que vous me le disiez.</p>
 <p class='small'>Non proposées : {nb(comptes['trois'][1])} paires qui n'ont qu'une suite de trois mots (la واو non comptée) et dont le reste diffère : ce sont des <a href='formules_souple.html'>formules</a>.
@@ -221,6 +227,13 @@ En versets : {nb(versets['manquent'])} paires manquent de la même façon, et ri
 {''.join(blocs)}
 {SCRIPT_JUGER % (REPONSES, "questions jugées")}"""
     return page("Ce que les portes manquent", corps)
+
+
+def _entrees() -> str:
+    """Ce que l'auteur a déjà fait entrer (M-142)."""
+    J = [x for x in json.loads(PO.MANQUANTES.read_text(encoding="utf-8")) if x["v"] == "oui"]
+    return (f"<p><b>Vous en avez fait entrer {nb(len(J))}</b> ({nb(sum(len(x['paires']) for x in J))} paires, M-142) : les plus ressemblantes. Elles sont dans "
+            f"<a href='registre_souple.html'>les paires</a>. La page montre ce qui reste dehors.</p>")
 
 
 def ecrire_table(L: list[D.Texte], ms: list[Manque], d: str) -> None:

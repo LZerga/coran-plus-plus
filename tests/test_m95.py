@@ -125,6 +125,12 @@ def test_les_pages_de_la_revue_ne_se_controlent_pas_elles_memes():
     assert "materiau.html" in noms and "registre_souple.html" in noms
 
 
+def test_les_etapes_en_fond_ne_dependent_que_du_calcul_principal():
+    """M-142 : elles partent dès la fin du calcul principal ; elles sont parmi les étapes indépendantes."""
+    from etude import tout as TO
+    assert TO.EN_FOND <= TO.ENSEMBLE and TO.EN_FOND <= {a[-1] for _, a in TO.ETAPES[1:]}
+
+
 def test_la_reprise_garde_les_etapes_reussies():
     """M-138 : on repart de la première étape qui a échoué, jamais après elle."""
     import pytest

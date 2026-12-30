@@ -1,13 +1,12 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-30 (M-141).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-30 (M-142).
 
-## À trancher (10)
+## À trancher (9)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-141 (1) | **Ce que les portes manquent : le faire entrer ?** Chaque segment comparé à tous les autres, sans les portes : 1 713 paires manquent, surtout entre deux longs textes (`مَا بَيْن أَيْدِينَا و مَا خَلْفنَا` / `مَا بَيْن أَيْدِيهم و مَا خَلْفهم`, 19:64 / 21:28). Page « Ce que les portes manquent » : trois parties. Vous pouvez répondre d'un mot par partie. Ma proposition : les 320 questions fortes entrent (1 176 paires), les 217 faibles restent dehors. | rien n'entre |
 | M-141 (2) | **Les essais finis aux archives ?** Sept pages d'essais, déjà décidées, encombrent « Le matériau » et « Les paires » : essais M-96, M-98, M-104, M-108, M-116, M-119, et les listes M-106. Rien n'est supprimé, elles changent de place. | elles restent |
 | M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Dans les deux cas, ce sont deux formes différentes. Sans urgence. | deux bases |
 | M-125 (4) | **Ordre inverse : en instance, à votre demande.** Vos premières réponses sont gardées, rien n'est appliqué. Page « Ordre inverse : à juger ». Sans urgence. | elles restent |

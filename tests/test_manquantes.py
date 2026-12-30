@@ -23,9 +23,11 @@ def trouve(a, b):
     return [x for x in lire("manquantes_souple") if a in x["refs_a"].split() and b in x["refs_b"].split()]
 
 
-def test_l_exemple_de_depart_est_trouve():
-    x, = trouve("19:64", "21:28")
-    assert x["sorte"] == "base" and len(x["commun_a"].split()) == 5
+def test_l_exemple_de_depart_est_entre():
+    """M-142 : ses 320 « oui » sont des paires ; il ne reste ici aucune question forte."""
+    x, = [x for x in lire("fiches_souple") if "19:64" in x["refs_a"].split() and "21:28" in x["refs_b"].split()]
+    assert x["porte"] == "jugée" and not trouve("19:64", "21:28")
+    assert all(int(x["mots_pleins"]) < M.FORT[x["sorte"]] for x in lire("manquantes_souple"))
 
 
 def test_aucune_paire_deja_faite_et_aucun_double():

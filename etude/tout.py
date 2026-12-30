@@ -70,6 +70,10 @@ ENSEMBLE = {"etude.calcul_couverture", "etude.dehors", "etude.composition", "etu
             "etude.essai_m108", "etude.essai_m119", "etude.mots_epars", "etude.manquantes"}      # epars_problemes à part : il relit et réécrit les tables de mots_epars ; registre lit son tri
 
 
+# M-142 : les deux plus longues ne lisent que les tables du calcul principal ; elles partent dès qu'il est fini, à côté des étapes qui se suivent
+EN_FOND = {"etude.calcul_couverture", "etude.essai_m108"}
+
+
 def _groupes(etapes) -> list[list]:
     """Les étapes dans l'ordre ; les voisines de `ENSEMBLE` forment un seul groupe."""
     out: list[list] = []
@@ -124,9 +128,12 @@ def main() -> None:
         gardees = reussies(json.loads(fichier.read_text(encoding="utf-8")))
         journal["etapes"], faits = gardees, len(gardees)
         print(f"reprise : {faits} étapes gardées", flush=True)
+    fond, partis = ThreadPoolExecutor(2), {}
     for groupe in _groupes(ETAPES[faits:]):
+        if groupe[0][0] != ETAPES[0][0] and not partis:
+            partis = {e[0]: fond.submit(_etape, e) for e in ETAPES[faits:] if e[1][-1] in EN_FOND}
         with ThreadPoolExecutor(3) as pool:
-            faites = list(pool.map(_etape, groupe))
+            faites = list(pool.map(lambda e: partis[e[0]].result() if e[0] in partis else _etape(e), groupe))
         journal["etapes"].extend(faites)
         fichier.write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
         for x in faites:

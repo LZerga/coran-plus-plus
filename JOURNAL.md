@@ -5402,3 +5402,13 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
 - **Fait** : calcul entier au code d00e7e8 (3 627 s, 35 étapes), 47 contrôles justes sur 47 ; 352 pages, aucun lien cassé ; 53 fichiers de tests verts sur 53. Après le calcul, une phrase corrigée dans la page « Couverture » : elle disait que les mots
   de même base ou racine ne manquaient plus, ce que cette entrée contredit ; la page est refaite avec les mêmes nombres.
 - **Non vérifié** : chaque nombre de chaque page contre les tables, un par un ; les contrôles et les tests en couvrent une partie. La recherche dépend de ses seuils (quatre mots qui se suivent, ou quatre mots pleins séparés) : au-dessous, elle ne propose rien.
+
+### M-142 — Les plus ressemblantes de ce que les portes manquent entrent (2026-12-30)
+Écrit avant le calcul entier.
+- **M-141 (1), tranchée : « Oui, les fortes ».** Les 320 questions fortes (90 par la même suite, 143 par les racines, 87 séparées) font entrer 1 176 paires de segments, gardées une par une dans `jugements_manquantes.json`. Les 217 plus faibles (537 paires) restent dehors, sur
+  la page « Ce que les portes manquent » ; il ne les a pas jugées.
+  1. Seules les paires comptées sur la page entrent. Aucune n'avait reçu un « non » ou un « incertain » dans ses réponses d'avant.
+  2. Même entrée « jugée », mêmes règles qu'en M-138 : à la fin, sans changer de numéro ; le tri des mots épars ne les sort pas ; elles ne construisent pas les familles par ressemblance.
+  3. En versets, rien n'est ajouté à la main. Une paire de versets déjà trouvée mais sortie peut revenir au registre, si deux de ses segments font maintenant une paire (la protection de M-137).
+  4. Attendu : les paires sans partie commune augmentent encore, car beaucoup n'ont que la même base ou la même racine (point 2 de la revue, pour l'analyse).
+- **Le calcul entier, plus court** : « couverture » et « essai M-108 » ne lisent que les tables du calcul principal ; elles partent dès qu'il est fini, à côté des étapes qui se suivent (`tout.EN_FOND`). Mêmes étapes, mêmes contrôles.
