@@ -1,13 +1,12 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-31 (M-145).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-31 (M-146).
 
-## À trancher (9)
+## À trancher (8)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-143 (1) | **Trois mots en commun : à juger, à votre demande.** Page « Trois mots en commun : à juger » : 277 questions, d'abord les 79 plus ressemblantes (177 paires), puis 198 qui ont aussi d'autres mots communs (295 paires). Les 6 786 autres paires restent des formules. | rien n'entre |
 | M-141 (2) | **Les essais finis aux archives ?** Sept pages d'essais, déjà décidées, encombrent « Le matériau » et « Les paires » : essais M-96, M-98, M-104, M-108, M-116, M-119, et les listes M-106. Rien n'est supprimé, elles changent de place. | elles restent |
 | M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Dans les deux cas, ce sont deux formes différentes. Sans urgence. | deux bases |
 | M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
@@ -29,6 +28,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-31 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-146 (2026-12-31) : les 472 paires de trois mots, rangées selon vos réponses.** 219 entrent au registre des segments (38 324 paires) : les trois mots font la moitié du texte, ou il y a une seconde partie commune. 253 se lisent dans « Formules », sous leur partie fixe. « Formules » est maintenant dans la description, à côté des paires.
 - **M-145 (2026-12-31) : l'ordre inverse, selon vos réponses.** 75 paires « incertain » et 119 « non » sortent du registre des segments ; les autres restent. Page « Ordre inverse ». Les troncs contenus l'un dans l'autre sont reliés, page « Troncs et branches ». L'inversion est une propriété de la paire : page « Les inversions », 740 paires rangées par échange.
 - **M-141 (2026-12-30) : la revue avant l'analyse.** Les données vérifiées à part (aucune erreur) ; un trou trouvé dans les portes (question M-141 (1)) ; les pages en double retirées ; le nom des sourates dans les titres et le tableau ; les phrases périmées corrigées.
 - **M-140 (2026-12-30) : vos 317 « oui » appliqués** : 1 900 paires entrent (36 614 au registre des segments, 1 159 ailleurs). 349 paires de versets sortent (42 252 au registre, 1 443 ailleurs) ; un « oui » dans « Versets à juger » les fait revenir. La typologie a une cinquième question : l'un des textes est-il tout entier dans l'autre ? Facultatif : 311 questions faibles restent dans « D'autres متشابهات : à juger ».

@@ -5489,3 +5489,5 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
 - **Le rangement** : « Formules » quitte « Les parties communes » (analyse) pour une entrée à elle dans la description, à côté des paires. Le registre part des deux textes ; « Formules » part de la suite de mots qui revient.
 - **Au calcul** : 472 paires de plus en segments (39 930), 219 au registre et 253 ailleurs ; aucun numéro d'avant ne change. Au tri des versets, seules les 219 protègent leurs versets (M-137).
 - **Gardé pour l'analyse** : ranger les textes d'un tronc de proche en proche (premier essai prévu sur `مِن دُون ٱللَّه`) ; « deux parties fixes » comme type possible de la typologie.
+- **Fait** : calcul entier au code `62c9d32` (3 138 s, 36 étapes), 47 contrôles justes sur 47 ; 355 pages, aucun lien cassé ; 56 fichiers de tests verts (364 tests). Segments : 39 930 paires, 38 324 au registre, 1 606 ailleurs (dont 811 dans « Formules »). Versets : 43 695, 41 952 et 1 743, inchangés.
+  Dehors : 2 203 segments au lieu de 2 222. Troncs montrés : 4 220. Il ne reste aucune paire de trois mots à juger ; les 6 786 autres ne tiennent qu'à trois mots.
