@@ -5429,3 +5429,10 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
   4. les parties communes d'aujourd'hui, mots écrits pareil seulement, gardent leur page et leurs tables ; le registre ne change pas. Les troncs emboîtés l'un dans l'autre ne sont pas encore reliés : c'est un travail de l'analyse.
 - **M-142 (1), tranchée : « d'accord aussi pour les 7258 paires de trois mots ».** Page « Trois mots en commun : à juger » : les 177 paires où la suite fait au moins la moitié du plus long texte, puis les 295 qui ont au moins deux autres mots pleins communs
   et la moitié des mots pleins du plus court. Les 6 786 autres restent hors du registre. Rien n'entre avant ses réponses (`validation_m143`).
+- **Fait, les troncs** (`troncs.py`, page « Troncs et branches », tables `troncs_souple.csv`, `troncs_aya.csv`). Segments : 38 898 paires sur 38 949 ont un tronc (38 030 avec les mots écrits pareil) ; 51 n'en ont pas. Versets : 43 694 sur 43 695.
+  11 912 troncs en segments, dont 3 599 d'un seul tenant. La page montre les 4 085 qui ont au moins deux mots (la واو seule ne compte pas, M-135), dont un à racine, et trois textes ; 2 273 ont plusieurs branches. `[عذب] [ألم]` : 62 textes, 4 branches.
+  Vérifié : chaque texte d'une paire porte bien le tronc d'un seul tenant de sa paire ; le tronc et ses deux écritures ont toujours le même nombre de mots.
+- **Limite, dite sur la page** : la racine réunit parfois des mots éloignés (`[أله]` : `ٱللَّه` et `ءَالِهَة` ; `[سمو]` : `ٱلسَّمَاء` et `مُسَمّى`). Les branches les gardent séparés ; à voir à l'analyse.
+- **Fait, les trois mots** (`manquantes_trois.html`) : 277 questions. 79 pour les 177 paires où la suite fait la moitié du texte. Pour les 295 autres, une question par suite réunissait jusqu'à 47 textes dont les autres mots communs différaient : il y a maintenant une question
+  par ensemble de mots communs (198), ces mots écrits après le signe +.
+- **Contrôles** : le calcul entier n'est pas refait, car les tables d'avant ne changent pas (la seconde lecture a trois colonnes de plus) ; les étapes touchées sont refaites, puis les 47 contrôles et tous les tests.
