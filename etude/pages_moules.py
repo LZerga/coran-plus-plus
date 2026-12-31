@@ -455,7 +455,7 @@ def page_mixtes(ps, noms, T, cx, s) -> str:
     ordre = (EP.FAIT[2], EP.FAIT[1], EP.FAIT[0], EP.FAIT[7])
     blocs = "".join(f"<h2>{k}. {E(f[0].upper() + f[1:])} ({_s(len(g[f]), 'paire')})</h2>{fiches(g[f], noms, T, cx)}" for k, f in enumerate((f for f in ordre if g[f]), 1))
     n = sum(s["tri"][p.id] == TR.DEHORS for p in v)
-    dehors = f"{nb(n)} d'entre elles restent aussi dans le registre : vous les avez fait entrer (M-138 à M-144).\n" if n else ""
+    dehors = f"{nb(n)} d'entre elles restent aussi dans le registre : vous les avez fait entrer (M-138 à M-146).\n" if n else ""
     corps = f"""{STYLE}{CSS}
 <h1>Moules mixtes : <bdi>حروف</bdi> et mots sans racine</h1>
 <p>Les {nb(len(v))} paires dont le moule n'a aucun mot plein : {AR("مَن … أُولَٰئِك هُم")}. Votre décision : une page séparée (M-125).
@@ -473,6 +473,7 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, ou une équation que 
        TR.SEGMENT: "un segment de chacun des deux versets : leur paire est dans le registre des segments (M-137)",
        TR.FORMULE: "un mot plein et ce qui le touche, rien d'autre : " + AR("فِى ٱلْأَرْض"),
        TR.FORMULE_R: "la même chose, et une racine commune en plus, notée seulement : " + AR("[كون] … فِى ٱلْأَرْض"),
+       TR.FORMULE_F: "trois mots de suite, et des mots dispersés : <a href='formules_souple.html#fixes'>sous leur partie fixe</a> (M-146)",
        TR.UN_SEUL: "une erreur du calcul des mots communs (M-124)",
        TR.SAIT_PAS: "tout est séparé, des mots très répandus, et vous avez répondu « je ne sais pas »",
        TR.NON: "tout est séparé, des mots très répandus, et vous avez dit non, ou pas coché ces groupes",
@@ -484,12 +485,12 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, ou une équation que 
        TR.INV_ATTEND: "d'autres couples de mots, sans réponse de vous",
        TR.INV_NON: "deux mots communs très répandus, dans l'ordre contraire, sans autre lien : " + AR("ٱللَّه") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138, M-145)",
        TR.INV_SAIT_PAS: "les mots communs sont loin les uns des autres : au moins deux mots entre eux dans l'un des textes (M-145)",
-       TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138 à M-144)",
+       TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138 à M-146)",
        TR.ATTEND: "la même sorte, sans réponse de vous"}
 
 
-def ecrire_section_formules(ps, T, cx, fo: dict, fichier) -> None:
-    """M-135 : dans « Formules », les paires qui ne tiennent qu'à une formule, sous leur formule."""
+def ecrire_section_formules(ps, T, cx, fo: dict, fichier, fixes: str = "") -> None:
+    """M-135 : dans « Formules », les paires qui ne tiennent qu'à une formule, sous leur formule ; `fixes` : celles de M-146."""
     from .pages_formules import PAIRES
     g = collections.defaultdict(list)
     for p in ps:
@@ -504,7 +505,7 @@ def ecrire_section_formules(ps, T, cx, fo: dict, fichier) -> None:
     avant, reste = h.split(PAIRES[0])
     corps = f"""{CSS}<h2 id='paires'>Les paires qui ne tiennent qu'à une formule ({nb(len(fo))})</h2>
 <p>Ces paires de segments n'ont en commun qu'une formule de deux ou trois mots, parfois avec une racine de plus. Elles sont sorties du registre (M-135) et se lisent ici, sous leur formule.</p>
-{LEGENDE}{fiches_}"""
+{LEGENDE}{fiches_}{fixes}"""
     fichier.write_text(avant + PAIRES[0] + corps + PAIRES[1] + reste.split(PAIRES[1])[1], encoding="utf-8")
 
 
@@ -516,7 +517,7 @@ def page_tri(ps, noms, T, cx, s) -> str:
     lig = "".join(f"<tr><td><b>{E(k)}</b><br><span class='small'>{TRI[k]}</span></td><td class='n'>{nb(len(d[k]))}</td></tr>" for k in TR.SORTS if d[k])
     restent = sum(len(d[k]) for k in TR.RESTENT)
     blocs = "".join(f"<h2 id='t{n}'>{E(k[0].upper() + k[1:])} ({_s(len(d[k]), 'paire')})</h2><p>{TRI[k][0].upper() + TRI[k][1:] if TRI[k][0] != '<' else TRI[k]}.</p>{fiches(d[k], noms, T, cx)}"
-                    for n, k in enumerate(k for k in TR.SORTS if k not in (TR.RESTE, TR.MIXTE, *TR.FORMULES) and d[k]))
+                    for n, k in enumerate(k for k in TR.SORTS if k not in (TR.RESTE, TR.MIXTE, TR.FORMULE_F, *TR.FORMULES) and d[k]))
     corps = f"""{STYLE}{CSS}
 <h1>Mots épars : ce qui reste, ce qui sort</h1>
 <p>Vos réponses, appliquées aux {nb(len(ps))} paires de mots épars. Le <a href='registre_souple.html'>registre</a> les suit (M-135).

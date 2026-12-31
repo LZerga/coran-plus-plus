@@ -5474,3 +5474,18 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
 - **M-145 (1), tranchée : « Oui, une propriété ».** Page « Les inversions » (`inversions.py`, table `inversions.csv`). Un échange est fait des deux parties qui changent de place, sans tenir compte de leur ordre ; un mot à racine est écrit par sa racine. Les 740 paires donnent 347 échanges,
   dont 138 dans plusieurs paires (les « 375 cas » ci-dessus ne comptaient que les mots marqués, tels qu'écrits). Le plus fréquent : `[فسد]` ⇄ `فِى [أرض]`, 27 paires. Deux parties : un mot à racine de chaque côté ; d'un côté, seulement des حروف, des pronoms ou des mots sans racine.
   Rien n'est ajouté au registre ni retiré. À l'analyse, l'inversion entre comme propriété de la paire.
+- **Fait** : calcul entier au code `eaa2068` (3 278 s, 36 étapes), 47 contrôles justes sur 47 ; 355 pages, aucun lien cassé ; 55 fichiers de tests verts (359 tests). Segments : 39 458 paires, 38 105 au registre, 1 353 ailleurs. Versets : 43 695, 41 952 et 1 743.
+
+### M-146 — Les paires de trois mots rangées ; « Formules » dans la description (2026-12-31)
+Écrit avant le calcul entier.
+- **M-143 (1), ses réponses** : 126 questions sur 277, toutes « oui », dont les 79 où les trois mots font la moitié du texte (177 paires). Mais ses remarques nuancent les autres : « il y a la partie fixe et le reste de proche en proche », « deux parties fixes », « plutôt dans la logique
+  de la formule », « presque deux parties communes », « par une partie commune seulement ». Il a demandé de finir les 151 questions restantes après en avoir parlé.
+- **La règle, acceptée (« oui dans formules »)** :
+  1. les trois mots font au moins la moitié du plus long texte : au registre (177 paires, toutes jugées par lui) ;
+  2. sinon, les deux textes ont une seconde partie commune, au moins deux mots voisins des deux côtés, l'un d'eux à racine (la واو seule ne compte pas) : au registre (42 paires, comme `ٱنصُرْنَا عَلَى ٱلْقَوْم` + `قَالُوا رَبّنَا`, 2:250 / 29:30) ;
+  3. sinon, une seule partie fixe et des mots dispersés : la paire se lit dans « Formules », sous sa partie fixe (253 paires). Elle garde un numéro et reste dans les tables de l'analyse, comme celles de M-135.
+- **Ce que la règle change à ses réponses, dit clairement** : 102 paires auxquelles il avait répondu « oui » vont dans « Formules » et non au registre ; c'est sa décision d'aujourd'hui. 182 paires n'ont pas eu de réponse de lui : elles sont notées « par la règle ». Tout est dans `jugements_trois.json`, avec ses 21 remarques.
+- **La règle a été trouvée en regardant ces paires** : elle les résume, elle ne les prouve pas. « Voisins » est lu dans l'alignement du registre (choix « proche », M-98).
+- **Le rangement** : « Formules » quitte « Les parties communes » (analyse) pour une entrée à elle dans la description, à côté des paires. Le registre part des deux textes ; « Formules » part de la suite de mots qui revient.
+- **Au calcul** : 472 paires de plus en segments (39 930), 219 au registre et 253 ailleurs ; aucun numéro d'avant ne change. Au tri des versets, seules les 219 protègent leurs versets (M-137).
+- **Gardé pour l'analyse** : ranger les textes d'un tronc de proche en proche (premier essai prévu sur `مِن دُون ٱللَّه`) ; « deux parties fixes » comme type possible de la typologie.

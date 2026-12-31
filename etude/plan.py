@@ -33,7 +33,7 @@ ETAGES = [
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False),
          ("manquantes.html", "Ce que les portes manquent", "chaque segment comparé à tous les autres, sans les portes : celles que vous avez acceptées sont entrées (M-142, M-144), les autres restent dehors (M-141)", False),
-         ("manquantes_trois.html", "Trois mots en commun : à juger", "les paires qui n'ont que trois mots de suite en commun : les plus ressemblantes, à juger (M-143)", False),
+         ("manquantes_trois.html", "Trois mots en commun", "les paires qui n'ont que trois mots de suite en commun : au registre ou dans « Formules », selon vos réponses (M-143, M-146)", False),
          ("dehors_juger.html", "Le dehors : à juger", "vos réponses sur les textes du dehors : le même moule, ou tout entier dans un autre texte (M-129)", False),
          ("dehors_autres.html", "D'autres متشابهات : à juger", "ce qui se ressemble encore sans être en paire : la même suite de mots, un texte tout entier dans un autre (M-139)", False)]},
     {"id": "segment", "niveau": "description", "nom": "Le segment seul",
@@ -50,6 +50,10 @@ ETAGES = [
          ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),
          ("essai_m104.html", "Essai M-104", "votre proposition : les حروف comptés seulement quand ils se répètent avec le mot ; mesure, rien de changé", False),
          ("essai_m98.html", "Essai M-98", "votre remarque : le mot de même racine pris loin de la partie commune ; avant et après, sur toutes les paires", False)]},
+    {"id": "formules", "niveau": "description", "nom": "Les formules",
+     "phrase": "À côté du registre (M-146) : les suites de mots qui reviennent, et les paires de textes qui n'ont en commun qu'une de ces suites.",
+     "pages": [
+         ("formules_souple.html", "Formules", "les paires qui ne tiennent qu'à une formule ou à une seule partie fixe (M-135, M-146) ; l'inventaire des suites de mots qui reviennent, une fiche par formule (M-48)", True)]},
     {"id": "epars", "niveau": "description", "nom": "Les mots épars",
      "phrase": "Les paires qui n'ont que des mots communs, sans suite de trois mots : décrites et rangées avant toute analyse ; lesquelles sont de vrais متشابهات (M-123 à M-125).",
      "pages": [
@@ -87,11 +91,10 @@ ETAGES = [
          ("sortes_souple.html", "Sorte des mots", "la partie commune sans racine, à racine ou mêlée ; vos jugements par sorte (M-84)", False),
          ("typologie_degrade.html", "Le dégradé des vues", "la carte continue des paires, les vues tracées dessus, vos jugements placés dessus (M-62)", False)]},
     {"id": "suites", "niveau": "analyse", "nom": "Les parties communes",
-     "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les formules, les أجزاء, les squelettes.",
+     "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les troncs, les أجزاء, les squelettes.",
      "pages": [
          ("parties_souple.html", "Parties communes", "une fiche par partie commune, en tableau coloré : ses textes, ce qui change autour, ses prolongements, ses familles (M-65, M-81)", True),
          ("troncs.html", "Troncs et branches", "la partie commune à deux étages : en haut la racine, en dessous chaque forme telle qu'elle est écrite (M-143)", False),
-         ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48) ; les paires qui ne tiennent qu'à une formule (M-135)", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris (M-66)", False)]},
     {"id": "familles", "niveau": "analyse", "nom": "Les familles",

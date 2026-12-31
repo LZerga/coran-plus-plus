@@ -540,7 +540,9 @@ def main() -> None:
     import yaml
 
     from . import pages_moules as PM
+    from . import description as DE
     from . import tri_epars as TR
+    from . import trois_mots as TM
     sys.stdout.reconfigure(encoding="utf-8")
     par = yaml.safe_load((ETUDE_DIR / "parametres.yaml").read_text(encoding="utf-8"))["epars"]
     gr, _, T, _ = ME.calculer()
@@ -574,7 +576,7 @@ def main() -> None:
     s["forts"], s["tri"] = forts, tri
     for nom_page, fonction in PM.PAGES.items():
         (SORTIES / nom_page).write_text(fonction(ps, noms, T, cx, s), encoding="utf-8")
-    PM.ecrire_section_formules(ps, T, cx, fo, SORTIES / "formules_souple.html")
+    PM.ecrire_section_formules(ps, T, cx, fo, SORTIES / "formules_souple.html", TM.section(DE.lire_paires("souple", avec_structures=False)))
     del s["forts"], s["tri"]
     print(json.dumps(s, ensure_ascii=False))
 

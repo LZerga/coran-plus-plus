@@ -8,6 +8,9 @@ from .pages import E, NOMS, barres, page
 N_FICHES, N_COURTES = 400, 120
 PAIRES = ("<!-- paires -->", "<!-- /paires -->")          # M-135 : les paires d'une seule formule, écrites par `epars_problemes`
 
+LIENS = """<p>À côté du <a href='registre_souple.html'>registre</a>, qui part de deux textes, cette page part de la suite de mots qui revient (M-146). On y lit aussi
+<a href='#paires'>les paires qui ne tiennent qu'à une formule</a> et <a href='#fixes'>celles que tient une seule partie fixe de trois mots</a>, à la fin de la page.</p>"""
+
 
 def _mots(c, n: int = 8) -> str:
     return " · ".join(f"<bdi class='ar' style='font-size:16px'>{E(w)}</bdi> <span class='small'>{v}</span>"
@@ -61,6 +64,7 @@ d'au moins 3 mots répété tel quel. Une suite de 2 mots dont l'un au moins est
 est une <b>formule courte</b>, gardée et marquée (M-48, M-135). Une formule est <b>entière</b> là où elle fait tout le segment, <b>partagée</b> là où elle
 est prise dans un texte plus long. La vue de paires qui s'appelait « formule » s'appelle désormais « partage ».
 Description seulement : aucun test, aucune interprétation.</p>
+{LIENS if decoupage == 'souple' else ''}
 <p><b>{s['formules']:,}</b> formules de 3 mots ou plus, dont {s['dans_2_sourates_ou_plus']:,} dans au moins deux sourates ;
 {s['seulement_entieres']:,} ne sont jamais prises dans un texte plus long (répétitions seules), {s['seulement_partagees']:,}
 ne font jamais tout un segment. <b>{s['courtes']:,}</b> formules courtes. {s['occurrences']:,} occurrences des formules de

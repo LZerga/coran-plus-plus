@@ -332,10 +332,10 @@ def _phrase_sorties(n: int, sortent: dict | None, d: str = "souple") -> str:
                 f"sorties selon vos décisions (M-137, M-140) ; elles se lisent toujours dans « <a href='versets_tri.html'>Versets : ce qui sort</a> ».")
     from .registre import PAGE
     c = collections.Counter(PAGE[v] for v in sortent.values())
-    noms = (("formules_souple.html#paires", "Formules"), ("moules_mixtes.html", "Moules mixtes"), ("epars_tri.html", "Ce qui reste, ce qui sort"))
+    noms = (("formules_souple.html#paires", "Formules"), ("moules_mixtes.html", "Moules mixtes"), ("epars_tri.html", "Ce qui reste, ce qui sort"), ("inverses_juger.html", "Ordre inverse"))
     ou = ", ".join(f"{nb(c[f.split('#')[0]])} dans « <a href='{f}'>{t}</a> »" for f, t in noms)
     return (f"{nb(n)} paires, décrites une à une, sans classe ni seuil. {nb(len(sortent))} autres paires, au lien trop mince, en sont "
-            f"sorties selon vos décisions (M-135) ; elles se lisent toujours : {ou}.")
+            f"sorties selon vos décisions (M-135 à M-146) ; elles se lisent toujours : {ou}.")
 
 
 def _phrase_formules(d: str, pf) -> str:

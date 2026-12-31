@@ -63,15 +63,8 @@ def test_la_page_pose_chaque_question_une_fois():
     assert paires == len(lire("manquantes_souple"))
 
 
-def test_les_trois_cas_des_trois_mots():
-    """M-143 : la page pose une question par suite et par cas ; une paire du registre n'y est jamais ; les nombres sont ceux annoncés."""
+def test_les_trois_mots_sont_tous_ranges():
+    """M-143, M-146 : il ne reste aucune paire « moitie » ou « autres » hors des paires ; les nombres sont ceux annoncés."""
     import json
-    import re
     c = json.loads((TABLES / "manquantes.json").read_text(encoding="utf-8"))["souple"]["comptes"]
-    v = lire("manquantes_trois")
-    assert sum(c["cas"].values()) == c["trois"][1] and len(v) == c["cas"]["moitie"] + c["cas"]["autres"]
-    deja = {frozenset((x["texte_a"], x["texte_b"])) for n in ("fiches_souple", "structures_souple", "manquantes_souple") for x in lire(n)}
-    assert not {frozenset((x["texte_a"], x["texte_b"])) for x in v} & deja
-    h = (SORTIES / "manquantes_trois.html").read_text(encoding="utf-8")
-    k = re.findall(r"data-k='([^']*)'", h)
-    assert k and len(k) == len(set(k)) and M.REPONSES_TROIS in h and {z.split()[0] for z in k} == {"moitie", "autres"}
+    assert sum(c["cas"].values()) == c["trois"][1] and c["cas"]["moitie"] == c["cas"]["autres"] == 0 and not lire("manquantes_trois")
