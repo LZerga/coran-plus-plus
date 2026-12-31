@@ -58,7 +58,7 @@ def test_la_page_pose_chaque_question_une_fois():
     h = (SORTIES / "manquantes.html").read_text(encoding="utf-8")
     k = re.findall(r"data-k='([^']*)'", h)
     assert k and len(k) == len(set(k)) and M.REPONSES in h
-    assert {z.split()[0] for z in k} == set(M.SORTES)
+    assert {z.split()[0] for z in k} <= set(M.SORTES)
     paires = sum(int(n.replace("\u202f", "").replace("\xa0", "").replace(" ", "")) for n in re.findall(r"textes, ([\d\s]+) paires?</span>", h))
     assert paires == len(lire("manquantes_souple"))
 

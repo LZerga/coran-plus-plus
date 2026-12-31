@@ -5436,3 +5436,15 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
 - **Fait, les trois mots** (`manquantes_trois.html`) : 277 questions. 79 pour les 177 paires où la suite fait la moitié du texte. Pour les 295 autres, une question par suite réunissait jusqu'à 47 textes dont les autres mots communs différaient : il y a maintenant une question
   par ensemble de mots communs (198), ces mots écrits après le signe +.
 - **Contrôles** : le calcul entier n'est pas refait, car les tables d'avant ne changent pas (la seconde lecture a trois colonnes de plus) ; les étapes touchées sont refaites, puis les 47 contrôles et tous les tests.
+
+### M-144 — Les 217 questions jugées une par une (2026-12-31)
+Écrit avant le calcul entier.
+- **M-141 (1), tranchée : « c'est bon pour les 217 questions ».** 204 « oui », 12 « incertain », 1 « non », gardées avec leurs commentaires dans `jugements_manquantes.json`. Les « oui » font entrer 509 paires de segments ; les 28 paires des 13 autres questions restent dehors, sur la page.
+  Mêmes règles qu'en M-142. Total des paires que l'auteur a fait entrer : 4 188.
+- **Par sorte** : même suite, 79 « oui » sur 79 ; par les racines, 107 sur 107 ; mots séparés, 18 sur 31. Ses doutes sont tous dans les mots séparés.
+- **Ses commentaires** :
+  1. `قَالُوا يَٰمُوسَى …` (7:115, 10:80, 20:65, 26:43), « la 1 et la 3 sont claires, la 2 et la 4 aussi, mais les 4 ensemble ? » : 7:115 / 20:65 et 10:80 / 26:43 sont déjà des paires du registre ; les quatre paires qui restent dehors sont celles d'un groupe à l'autre. De même
+     « 1 et 2 se ressemblent plus » : 2:231 / 2:244 est déjà une paire. Rien à changer.
+  2. 12:67 / 12:68, « il y a aussi أغني / يغني » : la page ne colorait que la suite ; le registre colore tous les mots communs.
+  3. `مِن قَبْل أَن يَأْتِى`, « des mots se répètent dans quelques-uns, يوم, عذاب ; qu'est-ce qu'on peut faire ? » : le tronc à deux étages les a déjà : `مِن [قبل] أَن [أتي]` (9 textes), puis `… [يوم] لَا` (2:254, 14:31, 30:43, 42:47) et `… [عذب]` (39:54, 39:55, 71:1). Ce sont des troncs plus longs, contenus dans le premier ;
+     il manque le lien de l'un à l'autre. Question M-144 (1).

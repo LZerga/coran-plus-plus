@@ -1,13 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-31 (M-143).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-31 (M-144).
 
 ## À trancher (11)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-141 (1) | **Les 217 ressemblances moins fortes : à juger, à votre demande.** Page « Ce que les portes manquent : à juger » : oui, non ou incertain pour chaque question (537 paires). Les 320 fortes sont entrées. | rien n'entre |
+| M-144 (1) | **Relier les troncs contenus l'un dans l'autre ?** Votre remarque sur `مِن قَبْل أَن يَأْتِى` (`يَوْم` et `عَذَاب` reviennent dans quelques textes) : le tronc `مِن [قبل] أَن [أتي]` réunit 9 textes ; deux troncs plus longs en partent, avec `[يوم]` (4 textes) et `[عذب]` (3). Ma proposition : les montrer sous le premier, comme des branches plus grosses. | ils sont séparés sur la page |
 | M-143 (1) | **Trois mots en commun : à juger, à votre demande.** Page « Trois mots en commun : à juger » : 277 questions, d'abord les 79 plus ressemblantes (177 paires), puis 198 qui ont aussi d'autres mots communs (295 paires). Les 6 786 autres paires restent des formules. | rien n'entre |
 | M-141 (2) | **Les essais finis aux archives ?** Sept pages d'essais, déjà décidées, encombrent « Le matériau » et « Les paires » : essais M-96, M-98, M-104, M-108, M-116, M-119, et les listes M-106. Rien n'est supprimé, elles changent de place. | elles restent |
 | M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Dans les deux cas, ce sont deux formes différentes. Sans urgence. | deux bases |

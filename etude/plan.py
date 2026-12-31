@@ -32,7 +32,7 @@ ETAGES = [
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False),
-         ("manquantes.html", "Ce que les portes manquent", "chaque segment comparé à tous les autres, sans les portes : les plus ressemblantes sont entrées (M-142), les autres sont à juger (M-141)", False),
+         ("manquantes.html", "Ce que les portes manquent", "chaque segment comparé à tous les autres, sans les portes : celles que vous avez acceptées sont entrées (M-142, M-144), les autres restent dehors (M-141)", False),
          ("manquantes_trois.html", "Trois mots en commun : à juger", "les paires qui n'ont que trois mots de suite en commun : les plus ressemblantes, à juger (M-143)", False),
          ("dehors_juger.html", "Le dehors : à juger", "vos réponses sur les textes du dehors : le même moule, ou tout entier dans un autre texte (M-129)", False),
          ("dehors_autres.html", "D'autres متشابهات : à juger", "ce qui se ressemble encore sans être en paire : la même suite de mots, un texte tout entier dans un autre (M-139)", False)]},

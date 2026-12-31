@@ -7,7 +7,7 @@ est rangée à son lien le plus fort :
 - `ordre` : au moins `ORDRE` mots pleins de même racine, dans le même ordre, qui font la moitié des mots pleins des deux textes, sans se suivre.
 La واو seule ne compte pas. Une suite de trois mots est comptée, non proposée : le plus souvent une formule (M-43, M-135 ; M-143).
 
-`python -m etude.manquantes` : `tables/manquantes_<d>.csv`, page `manquantes.html`. Ses « oui » sont dans `jugements_manquantes.json` (M-142) : ces
+`python -m etude.manquantes` : `tables/manquantes_<d>.csv`, page `manquantes.html`. Ses réponses sont dans `jugements_manquantes.json` (M-142, M-144) ; ses « oui » : ces
 paires sont au registre et ne reviennent plus ici. Rien d'autre n'entre.
 
 M-143 : les couples de trois mots, en trois cas (`cas_de_trois`). `moitie` : la suite fait au moins la moitié du plus long texte ; `autres` : au moins
@@ -220,6 +220,8 @@ def page_manquantes(L: list[D.Texte], ms: list[Manque], comptes: dict, versets: 
     blocs, n, resume = [], 0, []
     qs = questions(L, ms)
     for s in SORTES:
+        if not qs[s]:                                   # M-144 : tout ce qui était de cette sorte est entré
+            continue
         fort, faible, pf, pp = [], [], 0, 0
         for cle, v in qs[s]:
             m = v[0]
@@ -309,8 +311,8 @@ Rien n'entre avant que vous me le disiez.</p>
 def _entrees() -> str:
     """Ce que l'auteur a déjà fait entrer (M-142)."""
     J = [x for x in json.loads(PO.MANQUANTES.read_text(encoding="utf-8")) if x["v"] == "oui"]
-    return (f"<p><b>Vous en avez fait entrer {nb(len(J))}</b> ({nb(sum(len(x['paires']) for x in J))} paires, M-142) : les plus ressemblantes. Elles sont dans "
-            f"<a href='registre_souple.html'>les paires</a>. La page montre les autres, moins ressemblantes : à vous de les juger.</p>")
+    return (f"<p><b>Vous en avez fait entrer {nb(len(J))}</b> ({nb(sum(len(x['paires']) for x in J))} paires, M-142 et M-144). Elles sont dans "
+            f"<a href='registre_souple.html'>les paires</a>. La page montre les autres : celles où vous avez répondu « incertain » ou « non ». Elles restent dehors ; vous pouvez changer d'avis.</p>")
 
 
 def ecrire_table(L: list[D.Texte], ms: list[Manque], d: str) -> None:
