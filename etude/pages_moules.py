@@ -549,6 +549,7 @@ def page_inverses(ps, noms, T, cx, s) -> str:
 <div class='wrap'><table><tr><th>où va la paire</th><th class='n'>paires</th></tr>{lig}</table></div>
 <p>Pour vos « je ne sais pas », la distance décide : la paire reste quand deux de ses mots communs se touchent ou n'ont qu'un mot entre eux, dans les deux textes. Cette règle a été trouvée en regardant vos réponses :
 elle les résume, elle ne les prouve pas. Une paire sortie peut revenir si vous le dites.</p>
+<p>Quand les deux mots sont <b>voisins</b>, l'échange se lit sur la page <a href='inversions.html'>Les inversions</a>.</p>
 {LEGENDE}
 <p><input id='q' placeholder='chercher un mot' dir='rtl'> <span id='nq' class='small'></span></p>
 {blocs}

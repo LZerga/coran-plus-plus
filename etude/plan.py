@@ -44,6 +44,7 @@ ETAGES = [
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "les paires, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) » ; où lire celles qui en sont sorties (M-135)", True),
+         ("inversions.html", "Les inversions", "les paires où deux voisins échangent leur place, réunies par échange : une propriété de la paire, pas une famille (M-145)", False),
          ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
          ("essai_m108.html", "Essai M-108", "la porte relue avec la règle des حروف : les paires qui restent, sortent, entrent ; rien de changé", False),
          ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),

@@ -137,14 +137,13 @@ def _existe(els: list[P.El], m1: list, m2: list) -> bool:
     return False
 
 
-def echanges(A: list[P.El], B: list[P.El], blocs, couples, sorte: dict[int, str]) -> tuple[set[int], set[int]]:
-    """La règle `voisins` (M-96 (2)) : les places de A et de B marquées « ordre inverse ».
+def unites_echangees(A: list[P.El], B: list[P.El], blocs, couples, sorte: dict[int, str]) -> list[tuple]:
+    """La règle `voisins` (M-96 (2)) : [(unité, sa voisine)], dans l'ordre de A ; une unité : (ses places dans A, ses places dans B, son motif).
 
     Les unités : chaque suite de mots identiques (sans ses واو de bord), chaque mot seul partagé (sauf la واو), chaque
     couple de même base ou de même racine. Deux unités voisines dans A (rien entre elles, ou une seule واو), voisines
     dans l'ordre inverse dans B, et jamais dans l'ordre de l'un dans l'autre (le motif est lu par forme, par base pour un
-    couple de même base, par racine pour un couple de même racine) : la plus courte est marquée, les deux si elles ont
-    la même longueur."""
+    couple de même base, par racine pour un couple de même racine)."""
     fa, fb = [e.form for e in A], [e.form for e in B]
     us = []                                          # (places dans A, places dans B, motif)
     for i, j, n in blocs:
@@ -161,17 +160,25 @@ def echanges(A: list[P.El], B: list[P.El], blocs, couples, sorte: dict[int, str]
         elif c == 3:
             us.append(([i], [j], [("r", A[i].root)]))
     us.sort(key=lambda u: u[0][0])
-    inv_a: set[int] = set()
-    inv_b: set[int] = set()
+    out = []
     for p, u in enumerate(us):
         for q, v in enumerate(us):
             if p == q or not _voisins(u[0], v[0], fa) or not _voisins(v[1], u[1], fb):
                 continue
             if _existe(A, v[2], u[2]) or _existe(B, u[2], v[2]):
                 continue
-            for w in ([u] if len(u[0]) < len(v[0]) else [v] if len(v[0]) < len(u[0]) else [u, v]):
-                inv_a.update(w[0])
-                inv_b.update(w[1])
+            out.append((u, v))
+    return out
+
+
+def echanges(A: list[P.El], B: list[P.El], blocs, couples, sorte: dict[int, str]) -> tuple[set[int], set[int]]:
+    """Les places de A et de B marquées « ordre inverse » : la plus courte des deux unités, les deux si elles ont la même longueur."""
+    inv_a: set[int] = set()
+    inv_b: set[int] = set()
+    for u, v in unites_echangees(A, B, blocs, couples, sorte):
+        for w in ([u] if len(u[0]) < len(v[0]) else [v] if len(v[0]) < len(u[0]) else [u, v]):
+            inv_a.update(w[0])
+            inv_b.update(w[1])
     return inv_a, inv_b
 
 
