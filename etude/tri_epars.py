@@ -28,11 +28,13 @@ UN_SEUL, SAIT_PAS, NON = "liste à part : un seul mot commun", "liste à part : 
 MIXTE, ATTEND = "moules mixtes : la page déjà prévue", "attend votre réponse"
 SEPARE = "sort : tout est séparé, sans « oui » de vous"                    # M-140 : les versets seulement
 INV_OUI, INV_ATTEND = "reste : ordre inverse, vous avez dit oui", "reste : ordre inverse, attend votre réponse"            # M-138
-INV_NON, INV_SAIT_PAS = "sort : ordre inverse, « non »", "liste à part : ordre inverse, « je ne sais pas »"
+INV_NON, INV_SAIT_PAS = "sort : ordre inverse, « non »", "sort : ordre inverse, « je ne sais pas », mots éloignés"
+INV_PROCHE, INV_DROIT = "reste : ordre inverse, « je ne sais pas », mots proches", "reste : les mots sont en fait dans le même ordre"          # M-145
+PROCHE = 2                                                                 # M-145 : deux mots voisins, ou un seul mot entre eux (la واو seule ne compte pas)
 DEHORS = "reste : vous l'avez fait entrer"
-FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_ATTEND, DEHORS, ATTEND)      # sans réponse, une paire reste
-SORTS = (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_ATTEND, DEHORS, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, SEPARE, INV_NON, INV_SAIT_PAS, MIXTE, ATTEND)
-SELON_INV = {"oui": INV_OUI, "non": INV_NON, "incertain": INV_SAIT_PAS}
+FORMULES, RESTENT = (FORMULE, FORMULE_R), (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_PROCHE, INV_DROIT, INV_ATTEND, DEHORS, ATTEND)      # sans réponse, une paire reste
+SORTS = (RESTE, RARE, JUGEE, SEGMENT, INV_OUI, INV_PROCHE, INV_DROIT, INV_ATTEND, DEHORS, FORMULE, FORMULE_R, UN_SEUL, SAIT_PAS, NON, SEPARE, INV_NON, INV_SAIT_PAS, MIXTE, ATTEND)
+SELON_INV = {"oui": INV_OUI, "non": INV_NON}
 SELON = {"oui": JUGEE, "non": NON, "incertain": SAIT_PAS}
 
 
@@ -49,8 +51,28 @@ def avis() -> dict[frozenset, dict]:
 
 
 def inverses() -> dict[tuple, str]:
-    """M-138 : {les mots pleins communs, par leur racine : la réponse}."""
+    """M-138, M-145 : {les mots pleins communs, par leur racine : la réponse}."""
     return {tuple(sorted(x["racines"])): x["v"] for x in json.loads(INVERSES.read_text(encoding="utf-8"))}
+
+
+def ecarts(W: list, mots: tuple) -> dict[tuple, int]:
+    """{(l'un, l'autre) : la plus petite distance quand l'un vient avant l'autre}, sans compter la واو seule."""
+    v = [(i, EP.nom_plein(m)) for i, m in enumerate(m for m in W if m.forme != "و") if EP.nom_plein(m) in mots]
+    out: dict[tuple, int] = {}
+    for i, a in v:
+        for j, b in v:
+            if i < j and a != b:
+                out[a, b] = min(out.get((a, b), j - i), j - i)
+    return out
+
+
+def sans_avis(p: EP.Paire, T: dict) -> str:
+    """M-145 : la paire dont l'auteur a répondu « je ne sais pas ». Elle reste si deux de ses mots communs sont proches dans les deux textes, ou si
+    aucun couple de mots ne change d'ordre ; sinon elle sort."""
+    a, b = ecarts(T[p.a][0], p.croises), ecarts(T[p.b][0], p.croises)
+    if not any((y, x) in b for x, y in a):
+        return INV_DROIT
+    return INV_PROCHE if max(min(a.values()), min(b.values())) <= PROCHE else INV_SAIT_PAS
 
 
 def lire(sorties=SORTIES, d: str = "souple") -> dict[str, str]:
@@ -80,7 +102,8 @@ def trier(ps: list, T: dict, par: dict, anciens: dict | None = None) -> dict[str
         if frozenset((p.a, p.b)) in entrees:
             s = DEHORS
         elif p.sorte == EP.INVERSE:
-            s = INV_OUI if (anciens or {}).get(frozenset((p.a, p.b))) == "oui" else SELON_INV.get(inv.get(p.croises, ""), INV_ATTEND)
+            v = "oui" if (anciens or {}).get(frozenset((p.a, p.b))) == "oui" else inv.get(p.croises, "")
+            s = sans_avis(p, T) if v == "incertain" else SELON_INV.get(v, INV_ATTEND)
         elif p.sorte == EP.COLLE:
             s = FORMULE
         elif p.sorte == EP.SEUL:

@@ -88,7 +88,7 @@ QUOI = {
     EP.DEUX: ("au moins deux mots pleins différents, dans le même ordre", "restent"),
     EP.MOULE: ("un mot plein, et une constante au moins qui ne le touche pas", ACCEPTEES),
     EP.RACINE: ("un mot plein sûr ; l'autre n'est parent que par la racine", ACCEPTEES),
-    EP.INVERSE: ("deux mots communs, l'un avant l'autre ici, après là", "<a href='inverses_juger.html'>jugées par couple de mots</a> (M-138)"),
+    EP.INVERSE: ("deux mots communs, l'un avant l'autre ici, après là", "<a href='inverses_juger.html'>jugées par couple de mots</a> (M-138, M-145)"),
     EP.SANS: ("des constantes, sans mot plein sûr", "<a href='moules_mixtes.html'>page à part</a>"),
     EP.COLLE: ("un mot plein et les <bdi>حروف</bdi> qui le touchent, rien d'autre", "<a href='formules_souple.html#paires'>Formules</a> (M-135)"),
     EP.SEUL: ("un seul mot, ou une seule constante, même répétée", "erreurs : liste à part (section 2)"),
@@ -478,10 +478,12 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, ou une équation que 
        TR.NON: "tout est séparé, des mots très répandus, et vous avez dit non, ou pas coché ces groupes",
        TR.MIXTE: "aucun mot plein commun ; elles ont déjà <a href='moules_mixtes.html'>leur page</a> (M-125)",
        TR.SEPARE: "un seul mot plein commun, très répandu, et des constantes qui ne le touchent pas ; un « oui » dans <a href='versets_juger.html'>Versets à juger</a> la fait revenir (M-140)",
-       TR.INV_OUI: "deux mots communs qui échangent leur ordre : " + AR("ٱلسَّمَٰوَٰت") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138)",
-       TR.INV_ATTEND: "les autres couples de mots, <a href='inverses_juger.html'>à juger</a>",
-       TR.INV_NON: "deux mots communs très répandus, dans l'ordre contraire, sans autre lien : " + AR("ٱللَّه") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138)",
-       TR.INV_SAIT_PAS: "un ordre inverse, et vous avez répondu « je ne sais pas »",
+       TR.INV_OUI: "deux mots communs qui échangent leur ordre : " + AR("ٱلسَّمَٰوَٰت") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138, M-145)",
+       TR.INV_PROCHE: "deux des mots communs se touchent, ou n'ont qu'un mot entre eux, dans les deux textes (M-145)",
+       TR.INV_DROIT: "rangées ici à tort : aucun couple de mots ne change d'ordre (M-145)",
+       TR.INV_ATTEND: "d'autres couples de mots, sans réponse de vous",
+       TR.INV_NON: "deux mots communs très répandus, dans l'ordre contraire, sans autre lien : " + AR("ٱللَّه") + " ⇄ " + AR("ٱلْأَرْض") + " (M-138, M-145)",
+       TR.INV_SAIT_PAS: "les mots communs sont loin les uns des autres : au moins deux mots entre eux dans l'un des textes (M-145)",
        TR.DEHORS: "aucune porte ne la prenait ; vous l'avez acceptée (M-138 à M-144)",
        TR.ATTEND: "la même sorte, sans réponse de vous"}
 
@@ -514,7 +516,7 @@ def page_tri(ps, noms, T, cx, s) -> str:
     lig = "".join(f"<tr><td><b>{E(k)}</b><br><span class='small'>{TRI[k]}</span></td><td class='n'>{nb(len(d[k]))}</td></tr>" for k in TR.SORTS if d[k])
     restent = sum(len(d[k]) for k in TR.RESTENT)
     blocs = "".join(f"<h2 id='t{n}'>{E(k[0].upper() + k[1:])} ({_s(len(d[k]), 'paire')})</h2><p>{TRI[k][0].upper() + TRI[k][1:] if TRI[k][0] != '<' else TRI[k]}.</p>{fiches(d[k], noms, T, cx)}"
-                    for n, k in enumerate(k for k in TR.SORTS if k not in (TR.RESTE, TR.INV_ATTEND, TR.MIXTE, *TR.FORMULES) and d[k]))
+                    for n, k in enumerate(k for k in TR.SORTS if k not in (TR.RESTE, TR.MIXTE, *TR.FORMULES) and d[k]))
     corps = f"""{STYLE}{CSS}
 <h1>Mots épars : ce qui reste, ce qui sort</h1>
 <p>Vos réponses, appliquées aux {nb(len(ps))} paires de mots épars. Le <a href='registre_souple.html'>registre</a> les suit (M-135).
@@ -529,37 +531,30 @@ Aucune paire n'est perdue : les formules se lisent dans « <a href='formules_sou
     return page("Mots épars : ce qui reste, ce qui sort", corps)
 
 
-INVERSES = "validation_m138"
-
-
 def page_inverses(ps, noms, T, cx, s) -> str:
-    """M-138 : l'ordre inverse, jugé par couple de mots ; les couples déjà tranchés n'y sont plus."""
-    v = [p for p in ps if s["tri"][p.id] == TR.INV_ATTEND]
-    g = par_equation(v, lambda p: p.croises)
-    g.sort(key=lambda z: (-len(z[1]), z[0]))
-    out = []
-    for n, (k, q, _) in enumerate(g):
-        t = EP.nom_inverse(q[0], noms)
-        choix = "".join(f"<label><input type='radio' name='q{n}' value='{x}'> {y}</label>" for x, y in (("oui", "oui"), ("non", "non"), ("incertain", "je ne sais pas")))
-        vues, plus = q[:4], q[4:]
-        reste = f"<details><summary class='small'>les {nb(len(plus))} autres paires</summary>{''.join(montrer(p, T, cx) for p in plus)}</details>" if plus else ""
-        out.append(f"<div class='juge' data-k='{E(' '.join(k))}' data-t='{E(t)}'><div>{_ar(t, 22)} <span class='small'>— {_s(len(q), 'paire')}</span></div>"
-                   f"{''.join(montrer(p, T, cx) for p in vues)}{reste}<div class='rep'><b>Une seule réponse pour ces mots : <bdi>متشابهات</bdi> ?</b> {choix}"
-                   f"<input class='com' placeholder='commentaire (facultatif)'></div></div>")
-    seuls = sum(len(q) == 1 for _, q, _ in g)
+    """M-138, M-145 : l'ordre inverse, rangé selon les réponses de l'auteur."""
+    d = collections.defaultdict(list)
+    for p in ps:
+        if p.sorte == EP.INVERSE and s["tri"][p.id] != TR.DEHORS:
+            d[s["tri"][p.id]].append(p)
+    v = [k for k in TR.SORTS if d[k]]
+    lig = "".join(f"<tr><td><a href='#i{n}'>{E(k)}</a><br><span class='small'>{TRI[k]}</span></td><td class='n'>{nb(len(d[k]))}</td></tr>" for n, k in enumerate(v))
+    blocs = "".join(f"<h2 id='i{n}'>{E(k[0].upper() + k[1:])} ({_s(len(d[k]), 'paire')})</h2>{fiches(d[k], noms, T, cx, lambda p: p.croises, lambda p: EP.nom_inverse(p, noms))}"
+                    for n, k in enumerate(v))
+    restent = sum(len(d[k]) for k in TR.RESTENT)
     corps = f"""{STYLE}{CSS}
-<h1>Ordre inverse : à juger</h1>
-<p>Dans chaque paire, les deux textes ont les mêmes mots, mais <b>dans l'ordre contraire</b> et loin l'un de l'autre. Vous jugez les <b>mots</b>, une seule fois
-pour toutes leurs paires : {nb(len(g))} questions, {nb(len(v))} paires.</p>
-<ul><li><b>oui</b> : ces paires restent dans le registre ;</li><li><b>non</b> : elles en sortent et se lisent dans « Ce qui reste, ce qui sort ».</li></ul>
-<p>Déjà décidé : oui pour {AR("ٱلسَّمَٰوَٰت")} ⇄ {AR("ٱلْأَرْض")}, non pour {AR("ٱللَّه")} ⇄ {AR("ٱلْأَرْض")}.
-Les mots qui ont le plus de paires viennent d'abord ; les {nb(seuls)} derniers n'en ont qu'une. Sans réponse, tout reste : vous pouvez vous arrêter quand vous voulez.
-Rien ne change avant que vous me le disiez.</p>
+<h1>Ordre inverse : ce qui reste, ce qui sort</h1>
+<p>Les deux textes ont les mêmes mots, mais l'un avant l'autre ici, après là, sans être voisins. Vous avez jugé chaque ensemble de mots une fois (M-145).
+{nb(restent)} paires restent dans <a href='registre_souple.html'>le registre</a>, {nb(sum(map(len, d.values())) - restent)} en sont sorties et se lisent ici, toutes.</p>
+<div class='wrap'><table><tr><th>où va la paire</th><th class='n'>paires</th></tr>{lig}</table></div>
+<p>Pour vos « je ne sais pas », la distance décide : la paire reste quand deux de ses mots communs se touchent ou n'ont qu'un mot entre eux, dans les deux textes. Cette règle a été trouvée en regardant vos réponses :
+elle les résume, elle ne les prouve pas. Une paire sortie peut revenir si vous le dites.</p>
 {LEGENDE}
-<div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>
-{''.join(out)}
-{SCRIPT_JUGER % (INVERSES, "questions jugées")}"""
-    return page("Ordre inverse : à juger", corps)
+<p><input id='q' placeholder='chercher un mot' dir='rtl'> <span id='nq' class='small'></span></p>
+{blocs}
+<p class='small'>Vos réponses et vos commentaires : <code>jugements_inverses.json</code>. Table : <code>tables/epars_equations.csv</code>, colonne <code>tri</code>.</p>
+{CHERCHER}"""
+    return page("Ordre inverse", corps)
 
 
 PAGES = {"epars_problemes.html": page_problemes, "epars_tri.html": page_tri, "epars_juger.html": page_juger, "epars_rangees.html": page_rangees, "moules.html": page_moules, "moules_mixtes.html": page_mixtes, "inverses_juger.html": page_inverses}

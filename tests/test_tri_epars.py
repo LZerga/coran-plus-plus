@@ -46,13 +46,24 @@ def test_chaque_sorte_a_son_sort(monkeypatch):
 
 def test_l_ordre_inverse_par_couple_de_mots(monkeypatch):
     """M-138 : la réponse vaut pour l'ensemble exact des mots communs ; un « oui » déjà donné à la paire passe avant ; une paire entrée du dehors reste."""
-    assert TR.inverses() == {("أرض", "سمو"): "oui", ("أرض", "أله"): "non"}
+    inv = TR.inverses()
+    assert (inv["أرض", "سمو"], inv["أرض", "أله"], inv[("أله",)]) == ("oui", "non", "oui") and collections.Counter(inv.values()) == {"oui": 43, "incertain": 85, "non": 35}
+    monkeypatch.setattr(TR, "inverses", lambda: {("أرض", "سمو"): "oui", ("أرض", "أله"): "non"})
     ps = [_p(str(n), EP.INVERSE, a=a, b=b) for n, (a, b) in enumerate(("ab", "cd", "ef", "gh"))] + [_p("4", EP.COLLE, a="i", b="j"), _p("5", EP.SANS, a="k", b="l")]
     for p, c in zip(ps, (("أرض", "سمو"), ("أرض", "أله"), ("أرض", "أله", "سمو"), ("أرض", "أله"))):
         p.croises = c
     monkeypatch.setattr(TR, "avis", dict)
     monkeypatch.setattr(TR.PO, "jugees", lambda: {frozenset("ij"), frozenset("kl")})
     assert list(TR.trier(ps, {}, {"repandu_max": 110}, {frozenset("gh"): "oui"}).values()) == [TR.INV_OUI, TR.INV_NON, TR.INV_ATTEND, TR.INV_OUI, TR.DEHORS, TR.DEHORS]
+
+
+def test_je_ne_sais_pas_la_distance_decide():
+    """M-145 : deux mots communs proches dans les deux textes, la paire reste ; loin, elle sort ; dans le même ordre, elle reste. La واو seule ne compte pas."""
+    from types import SimpleNamespace as N
+    T_ = {t: [[N(forme=m, racine=m if m in "ABC" else "", base=m) for m in t.split()]] for t in ("A x B", "B و y و A", "B x y A", "A x y z B", "A B")}
+    sort = lambda a, b: TR.sans_avis(N(a=a, b=b, croises=("A", "B")), T_)  # noqa: E731
+    assert sort("A x B", "B و y و A") == TR.INV_PROCHE and sort("A x B", "B x y A") == TR.INV_SAIT_PAS and sort("A x y z B", "A B") == TR.INV_DROIT
+    assert TR.INV_PROCHE in TR.RESTENT and TR.INV_DROIT in TR.RESTENT and TR.INV_SAIT_PAS not in TR.RESTENT
 
 
 def test_les_groupes_les_plus_lies_d_abord():

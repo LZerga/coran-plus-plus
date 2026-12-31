@@ -16,7 +16,7 @@ from . import tri_epars as TR
 from .chemins import ETUDE_DIR, SORTIES
 
 PAGE = {TR.FORMULE: "formules_souple.html", TR.FORMULE_R: "formules_souple.html", TR.UN_SEUL: "epars_tri.html", TR.SAIT_PAS: "epars_tri.html",
-        TR.NON: "epars_tri.html", TR.SEPARE: "epars_tri.html", TR.INV_NON: "epars_tri.html", TR.INV_SAIT_PAS: "epars_tri.html", TR.MIXTE: "moules_mixtes.html"}
+        TR.NON: "epars_tri.html", TR.SEPARE: "epars_tri.html", TR.INV_NON: "inverses_juger.html", TR.INV_SAIT_PAS: "inverses_juger.html", TR.MIXTE: "moules_mixtes.html"}
 PAGES = {"souple": PAGE, "aya": dict.fromkeys(PAGE, "versets_tri.html")}      # M-137
 
 

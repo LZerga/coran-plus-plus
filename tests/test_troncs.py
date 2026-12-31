@@ -47,6 +47,41 @@ def test_la_waw_seule_ne_fait_pas_le_second_mot():
     assert not T.montre(T.Tronc(f"{T.WAW} [A]", textes=dict.fromkeys("xyz", "a")))
 
 
+def _A(*cles, croise=()):
+    return {k: T.Tronc(k, textes={f"{k}{n}": k for n in "xyz"}, croisees=int(k in croise)) for k in cles}
+
+
+def test_un_tronc_contenu_dans_un_autre():
+    A = _A("[A] [B]", "[A] [B] c", "[A] [B] c [D]", "[D] … [A] [B]", "[A] x [B]")
+    T.emboiter(A)
+    assert (A["[A] [B]"].sous, A["[A] [B] c"].sous, A["[A] [B] c [D]"].sous, A["[D] … [A] [B]"].sous, A["[A] x [B]"].sous) == ("", "[A] [B]", "[A] [B] c", "[A] [B]", "")
+    assert set(A["[A] [B]"].longs) == {"[A] [B] c", "[D] … [A] [B]"} and len(A["[A] [B]"].textes) == 12
+    assert set(A["[A] [B]"].textes.values()) == {"[A] [B]"}                                  # chaque texte garde la seule suite du tronc court
+
+
+def test_les_morceaux_dans_l_ordre():
+    M = lambda k: [tuple(m.split()) for m in k.split(T.SEP)]  # noqa: E731
+    assert T.places(M("a … c"), M("a b c")) == (0, 2) and T.places(M("a … c"), M("c … a")) is None
+    assert T.places(M("a b"), M("a … b")) is None                                            # d'un seul tenant : dans un seul morceau
+    A = _A("[A] … [C]", "[A] b [C]", croise=("[A] b [C]",))
+    T.emboiter(A)
+    assert not A["[A] b [C]"].sous                                                           # croisé : ses textes n'ont pas tous cet ordre
+
+
+def test_la_waw_seule_ne_fait_pas_un_etage():
+    A = _A("[A] [B]", "و … [A] [B]", "[C] و … [A] [B]")
+    T.emboiter(A)
+    assert A["و … [A] [B]"].fondu and A["[A] [B]"].longs == ["[C] و … [A] [B]"] and A["[C] و … [A] [B]"].sous == "[A] [B]"
+
+
+@pytest.mark.skipif(not (TABLES / "troncs_souple.csv").exists(), reason="calcul à faire")
+def test_l_exemple_de_l_auteur():
+    v = {x["tronc"]: x for x in lire("troncs_souple")}
+    ex = next(k for k in v if k.endswith("[قبل] أَن [أتي]") and "…" not in k and len(k.split()) == 4)
+    assert sum(x["sous"] == ex and x["fondu"] == "False" for x in v.values()) >= 2
+    assert all(int(x["textes"]) <= int(v[x["sous"]]["textes"]) for x in v.values() if x["sous"])
+
+
 @pytest.mark.skipif(not (TABLES / "troncs_souple.csv").exists(), reason="calcul à faire")
 @pytest.mark.parametrize("d", T.DECOUPAGES)
 def test_chaque_paire_a_son_tronc(d):

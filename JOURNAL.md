@@ -5448,3 +5448,26 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
   2. 12:67 / 12:68, « il y a aussi أغني / يغني » : la page ne colorait que la suite ; le registre colore tous les mots communs.
   3. `مِن قَبْل أَن يَأْتِى`, « des mots se répètent dans quelques-uns, يوم, عذاب ; qu'est-ce qu'on peut faire ? » : le tronc à deux étages les a déjà : `مِن [قبل] أَن [أتي]` (9 textes), puis `… [يوم] لَا` (2:254, 14:31, 30:43, 42:47) et `… [عذب]` (39:54, 39:55, 71:1). Ce sont des troncs plus longs, contenus dans le premier ;
      il manque le lien de l'un à l'autre. Question M-144 (1).
+- **Fait** : calcul entier au code `12e57bb` (3 294 s, 35 étapes), 47 contrôles justes sur 47 ; 354 pages, aucun lien cassé ; 54 fichiers de tests verts (350 tests). Segments : 39 458 paires, 38 299 au registre, 1 159 ailleurs. Versets : 43 695 et 42 252, inchangés.
+  Dehors : 2 222 segments au lieu de 2 250. Troncs : 4 152 montrés.
+
+### M-145 — Les troncs contenus l'un dans l'autre ; l'ordre inverse jugé (2026-12-31)
+Écrit après des essais à part, avant le calcul entier.
+- **M-144 (1), tranchée : « oui, relie les troncs contenus les uns dans les autres ».**
+  1. Un tronc est contenu dans un autre si chacun de ses morceaux d'un seul tenant se trouve d'un seul tenant dans un morceau de l'autre, dans le même ordre. Le plus long est placé sous le plus long de ceux qu'il contient ; les autres sont nommés (« contient aussi »).
+  2. Un texte autour d'un tronc est aussi autour de celui qui est contenu dedans.
+  3. La واو seule ne fait pas un étage (M-135) : un tronc qui n'ajoute qu'elle est fondu avec l'autre. Un tronc croisé (ses textes n'ont pas tous le même ordre) ne va que sous un tronc d'un seul tenant.
+  4. Mesuré en segments : 4 152 troncs montrés, dont 1 329 ouvrent la liste, 2 142 sont placés sous un autre et 681 sont fondus. `مِن [قبل] أَن [أتي]` (9 textes) a sous lui `… [يوم] لَا` (4) et `… [عذب]` (3).
+- **M-125 (4), tranchée : « je suis d'accord pour tes propositions 1, 2, 3 ».** Ses 161 réponses (41 « oui », 86 « incertain », 34 « non », 285 paires de segments) sont gardées avec leurs commentaires dans `jugements_inverses.json`.
+  1. « oui » : les 64 paires restent. « non » : les 119 paires sortent.
+  2. « incertain » : la distance décide. La paire reste (18) si, dans les deux textes, deux des mots communs se touchent ou n'ont qu'un mot entre eux (la واو seule ne compte pas) ; sinon elle sort.
+  3. Les 5 paires de `لَا إِلَٰه إِلَّا هُو` / `مَا مِن إِلَٰه إِلَّا ٱللَّه` restent.
+  4. Les paires sorties se lisent sur la page « Ordre inverse ».
+- **Deux corrections, trouvées en l'écrivant.**
+  (a) La distance annoncée à l'auteur était dite « entre les deux mots inversés ». Elle était mesurée entre deux mots communs quelconques ; avec trois mots communs ou plus, ce ne sont pas toujours ceux qui s'inversent. Entre les mots qui s'inversent vraiment, sont proches :
+  20 « oui » sur 64, 5 « incertain » sur 102, 14 « non » sur 119. La tendance reste, plus faible. Des 18 paires gardées, 5 seulement ont une vraie inversion proche ; les 13 autres sont gardées quand même, comme il l'a accepté.
+  (b) Quatre des 79 paires qui devaient sortir (7:188 / 36:54, 10:49 / 36:54, 13:22 / 13:25, 17:59 / 17:94) ont leurs mots dans le même ordre : l'équation choisie laissait de côté un mot de même racine. Elles étaient sur la page par erreur ; elles restent. Il en sort donc 75.
+- **La règle a été trouvée en regardant ses réponses** : elle les résume, elle ne les prouve pas.
+- **En versets**, le même tri que pour les segments (M-137), avec la même protection. Mesuré avant le calcul, sur 1 042 paires sans réponse : 227 sortent (171 « non », 56 « incertain » éloignés), 218 restent par une règle, et 597, d'autres ensembles de mots, restent sans réponse.
+- **L'inversion, propriété ou famille ? (question M-145 (1)).** Il hésite et demande un avis. Mesuré : 740 paires de segments ont deux voisins qui échangent leur place (M-96 (2)) ; dans 605 d'entre elles, les deux textes partagent aussi une suite d'au moins deux mots
+  (par la racine, la واو seule ne compte pas). Les mots marqués font 375 cas différents ; 241 n'ont qu'une paire. Avis donné : une propriété de la paire, et une page qui réunit les 740 paires par échange.

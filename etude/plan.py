@@ -56,7 +56,7 @@ ETAGES = [
          ("epars_tri.html", "Ce qui reste, ce qui sort", "vos réponses appliquées, paire par paire : ce qui reste dans le registre, ce qui en est sorti et où le lire (M-134, M-135)", False),
          ("epars_juger.html", "Équations à juger", "vos réponses, là où le lien est mince : ces groupes vont-ils ensemble ? (M-125, M-131)", False),
          ("versets_tri.html", "Versets : ce qui sort", "le même tri pour les paires de versets : celles qui sortent du registre des versets, toutes, en couleur (M-137)", False),
-         ("inverses_juger.html", "Ordre inverse : à juger", "les mêmes mots dans l'ordre contraire, jugés une fois par couple de mots (M-138)", False),
+         ("inverses_juger.html", "Ordre inverse", "les mêmes mots dans l'ordre contraire : ce qui reste, ce qui sort, selon vos réponses (M-138, M-145)", False),
          ("versets_juger.html", "Versets à juger", "les paires de versets où tout est séparé, une par une : vont-ils ensemble ? (M-137)", False),
          ("epars_rangees.html", "Paires acceptées", "les paires à un mot plein que vous avez acceptées : par le mot plein, et par le moule (M-130)", False),
          ("moules.html", "Les moules", "leur typologie : de quoi le moule est fait, comment il se tient, où est le vide (M-125)", False),
