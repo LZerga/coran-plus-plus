@@ -33,6 +33,7 @@ ETAGES = [
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False),
          ("manquantes.html", "Ce que les portes manquent", "chaque segment comparé à tous les autres, sans les portes : les plus ressemblantes sont entrées (M-142), les autres sont à juger (M-141)", False),
+         ("manquantes_trois.html", "Trois mots en commun : à juger", "les paires qui n'ont que trois mots de suite en commun : les plus ressemblantes, à juger (M-143)", False),
          ("dehors_juger.html", "Le dehors : à juger", "vos réponses sur les textes du dehors : le même moule, ou tout entier dans un autre texte (M-129)", False),
          ("dehors_autres.html", "D'autres متشابهات : à juger", "ce qui se ressemble encore sans être en paire : la même suite de mots, un texte tout entier dans un autre (M-139)", False)]},
     {"id": "segment", "niveau": "description", "nom": "Le segment seul",
@@ -88,6 +89,7 @@ ETAGES = [
      "phrase": "Ce qui revient à l'identique : les parties communes des paires (une fiche chacune), les formules, les أجزاء, les squelettes.",
      "pages": [
          ("parties_souple.html", "Parties communes", "une fiche par partie commune, en tableau coloré : ses textes, ce qui change autour, ses prolongements, ses familles (M-65, M-81)", True),
+         ("troncs.html", "Troncs et branches", "la partie commune à deux étages : en haut la racine, en dessous chaque forme telle qu'elle est écrite (M-143)", False),
          ("formules_souple.html", "Formules", "l'inventaire des suites de mots qui reviennent : une fiche par formule (M-48) ; les paires qui ne tiennent qu'à une formule (M-135)", True),
          ("ajza_souple.html", "أجزاء et cadres", "les أجزاء fermés et les cadres « x … y » à trou", True),
          ("squelettes_souple.html", "Squelettes", "tous les mots identiques dans le même ordre, petits mots isolés compris (M-66)", False)]},

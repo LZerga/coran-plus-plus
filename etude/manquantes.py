@@ -5,10 +5,14 @@ est rangée à son lien le plus fort :
 - `base` : au moins `SUITE` mots qui se suivent, les mêmes à la base près, dont deux mots pleins différents ;
 - `racines` : la même chose, un mot au moins n'ayant en commun que sa racine ;
 - `ordre` : au moins `ORDRE` mots pleins de même racine, dans le même ordre, qui font la moitié des mots pleins des deux textes, sans se suivre.
-La واو seule ne compte pas. Une suite de trois mots est comptée, non proposée : le plus souvent une formule (M-43, M-135 ; question M-142 (1)).
+La واو seule ne compte pas. Une suite de trois mots est comptée, non proposée : le plus souvent une formule (M-43, M-135 ; M-143).
 
 `python -m etude.manquantes` : `tables/manquantes_<d>.csv`, page `manquantes.html`. Ses « oui » sont dans `jugements_manquantes.json` (M-142) : ces
-paires sont au registre et ne reviennent plus ici. Rien d'autre n'entre."""
+paires sont au registre et ne reviennent plus ici. Rien d'autre n'entre.
+
+M-143 : les couples de trois mots, en trois cas (`cas_de_trois`). `moitie` : la suite fait au moins la moitié du plus long texte ; `autres` : au moins
+deux autres mots pleins communs, et la moitié des mots pleins du plus court ; sinon, rien d'autre qu'une formule. Les deux premiers sont à juger,
+page `manquantes_trois.html`."""
 
 from __future__ import annotations
 
@@ -34,6 +38,8 @@ from .pages_moules import CSS, SCRIPT_JUGER
 SUITE, ORDRE, MOITIE = 4, 4, 0.5
 SORTES = ("base", "racines", "ordre")
 REPONSES = "validation_m141"
+CAS = ("moitie", "autres", "formule")
+REPONSES_TROIS = "validation_m143"
 
 
 @dataclass
@@ -115,8 +121,9 @@ def alignes(x: list, y: list) -> list[tuple[int, int]]:
     return out
 
 
-def chercher(L: list[D.Texte], paires: set[tuple[int, int]]) -> tuple[list[Manque], dict]:
-    """(les couples manquants, chacun à son lien le plus fort ; les comptes : combien de couples ont une telle suite, combien manquent)."""
+def chercher(L: list[D.Texte], paires: set[tuple[int, int]]) -> tuple[list[Manque], dict, list[Manque]]:
+    """(les couples manquants, chacun à son lien le plus fort ; les comptes : combien de couples ont une telle suite, combien manquent ; les couples
+    de trois mots, rangés par cas)."""
     out, vu, comptes = [], set(paires), {}
     trois = meme_suite(L, "base", 3)
     for sorte, cle in (("base", "base"), ("racines", "rac")):
@@ -130,8 +137,30 @@ def chercher(L: list[D.Texte], paires: set[tuple[int, int]]) -> tuple[list[Manqu
             vu.add((a, b))
     ordre = dans_l_ordre(L, vu)
     comptes["ordre"] = (None, len(ordre))
-    comptes["trois"] = (len(trois), len(trois - vu - {(m.a, m.b) for m in ordre}))      # sans les couples déjà proposés plus haut
-    return out + ordre, comptes
+    reste = trois - vu - {(m.a, m.b) for m in ordre}                                  # sans les couples déjà proposés plus haut
+    comptes["trois"] = (len(trois), len(reste))
+    t = [cas_de_trois(L, a, b) for a, b in sorted(reste)]
+    comptes["cas"] = {c: sum(m.sorte == c for m in t) for c in CAS}
+    return out + ordre, comptes, t
+
+
+def cas_de_trois(L: list[D.Texte], a: int, b: int) -> Manque:
+    """M-143 : le couple et son cas. Pour `autres`, les autres mots pleins communs sont aussi dans ses places, pour être vus en couleur."""
+    x, y = L[a], L[b]
+    n, i, j = suite_commune(x, y, "base")
+    pa, pb = tuple(range(i, i + n)), tuple(range(j, j + n))
+    cle = tuple(x.base[i:i + n])
+    if n >= MOITIE * max(len(x.mots), len(y.mots)):
+        return Manque(a, b, "moitie", cle, pa, pb)
+    R = [{t.rac[k] for k in range(len(t.rac)) if t.plein[k]} for t in (x, y)]
+    dans = {x.rac[k] for k in pa if x.plein[k]}
+    if len((R[0] & R[1]) - dans) < 2 or len(R[0] & R[1]) < MOITIE * min(map(len, R)):
+        return Manque(a, b, "formule", cle, pa, pb)
+    autres = sorted((R[0] & R[1]) - dans, key=str)
+    for r in autres:
+        pa += (next(k for k in range(len(x.rac)) if x.plein[k] and x.rac[k] == r),)
+        pb += (next(k for k in range(len(y.rac)) if y.plein[k] and y.rac[k] == r),)
+    return Manque(a, b, "autres", (*cle, None, *autres), pa, pb)      # une question par ensemble de mots communs, pas par suite seule
 
 
 def _premiere(x: D.Texte, y: D.Texte, cle: str) -> tuple[int, int, int]:
@@ -224,13 +253,57 @@ Ici, chaque segment du Coran a été comparé à tous les autres, sans les porte
 <div class='wrap'><table><tr><th>ce qui est commun</th>{''.join(f'<th class=n>{t}</th>' for t in tete)}</tr>{lignes}</table></div>
 <p>Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b> Vous pouvez cocher, ou me répondre d'un mot pour toute une partie.
 Rien n'entre avant que vous me le disiez.</p>
-<p class='small'>Non proposées : {nb(comptes['trois'][1])} paires qui n'ont qu'une suite de trois mots (la واو non comptée) et dont le reste diffère : la plupart ne tiennent qu'à une <a href='formules_souple.html'>formule</a> (question M-142 (1)).
+<p class='small'>Non proposées : {nb(comptes['trois'][1])} paires qui n'ont qu'une suite de trois mots (la واو non comptée) et dont le reste diffère : les plus ressemblantes sont <a href='manquantes_trois.html'>à juger</a>, les autres ne tiennent qu'à une <a href='formules_souple.html'>formule</a> (M-143).
 En versets : {nb(versets['manquent'])} paires manquent de la même façon, et rien ne les relie par leurs segments ; {nb(versets['apres'])} resteraient si tout ce qui est ici entrait.</p>
 <p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> · <span class='k'>constante</span>.</p>
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>
 {''.join(blocs)}
 {SCRIPT_JUGER % (REPONSES, "questions jugées")}"""
     return page("Ce que les portes manquent", corps)
+
+
+TITRES_TROIS = {"moitie": ("Les trois mots font la moitié du texte, ou plus", "La suite commune tient au moins la moitié du plus long des deux textes."),
+                "autres": ("Trois mots de suite, et d'autres mots communs", "En plus de la suite, au moins deux autres mots pleins sont communs, ailleurs dans le texte. Ils sont écrits après le signe +, et en couleur aussi. Une question par ensemble de mots communs.")}
+
+
+def _suite(cle: tuple) -> tuple:
+    return cle[:cle.index(None)] if None in cle else cle
+
+
+def page_trois(L: list[D.Texte], ts: list[Manque], comptes: dict) -> str:
+    """M-143 : les deux premiers cas, une question par suite."""
+    blocs, resume, n = [], [], 0
+    for cas, (titre, phrase) in TITRES_TROIS.items():
+        g = collections.defaultdict(list)
+        for m in ts:
+            if m.sorte == cas:
+                g[m.cle].append(m)
+        qs = []
+        par_suite = collections.Counter()
+        for cle, v in g.items():
+            par_suite[_suite(cle)] += len(v)
+        for cle, v in sorted(g.items(), key=lambda z: (-par_suite[_suite(z[0])], str(_suite(z[0])), -len(z[1]), str(z[0]))):
+            m, lg, c = v[0], _lignes(L, v), _suite(cle)
+            f = [L[m.a].mots[i].forme for i in m.pa]
+            t = " ".join(f[:len(c)]) + "".join(f" + {w}" for w in f[len(c):])
+            sig = PD.signature(c) + "".join(f" +{r[-1]}" for r in cle[len(c) + 1:])
+            qs.append(PD._question(f"{cas} {sig}", t, f"{nb(len(lg))} textes, {nb(len(v))} paire{'s' if len(v) > 1 else ''}", lg, f"t{n}"))
+            n += 1
+        resume.append(f"<tr><td><a href='#{cas}'>{titre}</a></td><td class='n'>{nb(len(g))}</td><td class='n'>{nb(comptes['cas'][cas])}</td></tr>")
+        blocs.append(f"<h2 id='{cas}'>{len(blocs) + 1}. {titre} <span class='small'>({nb(len(g))} questions)</span></h2><p>{phrase}</p>{''.join(qs)}")
+    corps = f"""{STYLE}{CSS}<style>.lg{{padding:2px 0}}.lg .ar{{font-size:20px;line-height:1.8}}.juge{{padding:12px 0}}</style>
+<h1>Trois mots en commun : à juger</h1>
+<p>{nb(comptes['trois'][1])} paires de segments ont trois mots qui se suivent en commun, à un pronom ou une lettre près (la <bdi>واو</bdi> non comptée), et ne sont pas
+dans <a href='registre_souple.html'>les paires</a>. Voici les plus ressemblantes. Pour les {nb(comptes['cas']['formule'])} autres, il n'y a presque rien d'autre que ces
+trois mots, comme <span class='ar-i'>مِن دُون ٱللَّه</span> : elles restent hors des paires, comme des <a href='formules_souple.html'>formules</a> (M-143).</p>
+<div class='wrap'><table><tr><th>ce qui est commun</th><th class='n'>questions</th><th class='n'>paires</th></tr>{''.join(resume)}</table></div>
+<p>Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b> Vous pouvez cocher, ou me répondre d'un mot pour toute une partie.
+Rien n'entre avant que vous me le disiez.</p>
+<p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> · <span class='k'>constante</span>.</p>
+<div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>
+{''.join(blocs)}
+{SCRIPT_JUGER % (REPONSES_TROIS, "questions jugées")}"""
+    return page("Trois mots en commun : à juger", corps)
 
 
 def _entrees() -> str:
@@ -259,8 +332,8 @@ def calculer() -> dict:
     o = {}
     for d in ("souple", "aya"):
         L = list(D.textes(inv, d, cx).values())
-        ms, comptes = chercher(L, lire_paires(d, L))
-        o[d] = {"L": L, "ms": ms, "comptes": comptes}
+        ms, comptes, trois = chercher(L, lire_paires(d, L))
+        o[d] = {"L": L, "ms": ms, "comptes": comptes, "trois": trois}
     L, ms = o["souple"]["L"], o["souple"]["ms"]
     deja = VT.couples_de_versets(VT._table("description_souple"), TR.lire())
     apres = deja | {frozenset((x, y)) for m in ms for x in L[m.a].refs for y in L[m.b].refs}
@@ -276,6 +349,8 @@ def main() -> None:
         ecrire_table(o[d]["L"], o[d]["ms"], d)
     x = o["souple"]
     (SORTIES / "manquantes.html").write_text(page_manquantes(x["L"], x["ms"], x["comptes"], o["versets"]), encoding="utf-8")
+    (SORTIES / "manquantes_trois.html").write_text(page_trois(x["L"], x["trois"], x["comptes"]), encoding="utf-8")
+    ecrire_table(x["L"], [m for m in x["trois"] if m.sorte != "formule"], "trois")
     res = {**{d: {"paires": dict(collections.Counter(m.sorte for m in o[d]["ms"])), "comptes": o[d]["comptes"]} for d in ("souple", "aya")}, "versets": o["versets"]}
     (SORTIES / "tables" / "manquantes.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False))

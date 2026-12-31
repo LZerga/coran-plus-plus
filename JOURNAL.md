@@ -5419,3 +5419,13 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
   la moitié du plus long texte (`تَوَكَّل عَلَى ٱللَّه`, 4:81 / 11:56) ; 295 qui ont au moins deux autres mots pleins communs, la moitié au moins de ceux du plus court ; 6 786 presque rien d'autre. Ces seuils ont été choisis en regardant les paires. Question M-142 (1).
 - **Les paires sans partie commune : 919** (820 avant, dont 609 jugées, 156 par les racines, 55 par les bases). La seconde lecture (M-83, par la racine) donne une partie commune à 868 ; elle change aussi celle de 8 291 autres paires (compté sur les 37 773 d'avant).
   L'auteur l'avait préférée 38 fois sur 40 (M-86), jugement non aveugle sur ce point. Les autres n'ont en commun que des حروف, des pronoms ou de petits mots. Trois solutions lui sont proposées ; question M-142 (2).
+
+### M-143 — Le tronc à deux étages ; les paires de trois mots à juger (2026-12-31)
+Écrit avant le calcul.
+- **M-142 (2), tranchée : « ok pour la C, deux étages ».** Pour chaque paire, la partie commune se lit comme dans la seconde lecture (M-83 : les mots identiques, et les mots alignés de même racine d'un même trou). Puis :
+  1. **étage du haut, le tronc** : chaque mot à racine s'écrit par sa racine, `[عذب] [ألم]`, qu'il soit identique ou non dans la paire ; un mot sans racine s'écrit tel quel. Sans cela, `عَذَاب أَلِيم` / `عَذَاب أَلِيم` et `عَذَاب أَلِيم` / `عَذَابا أَلِيما` auraient deux troncs ;
+  2. **étage du bas, les branches** : la suite telle qu'elle est écrite dans chaque texte. Deux formes différentes sont deux branches : la règle de l'auteur (le mot tel qu'écrit) est gardée ;
+  3. autour d'un tronc d'un seul tenant se réunissent **tous** les textes qui le portent (M-139 : un texte peut être dans plusieurs arbres) ; autour d'un tronc en plusieurs morceaux, les textes de ses paires ;
+  4. les parties communes d'aujourd'hui, mots écrits pareil seulement, gardent leur page et leurs tables ; le registre ne change pas. Les troncs emboîtés l'un dans l'autre ne sont pas encore reliés : c'est un travail de l'analyse.
+- **M-142 (1), tranchée : « d'accord aussi pour les 7258 paires de trois mots ».** Page « Trois mots en commun : à juger » : les 177 paires où la suite fait au moins la moitié du plus long texte, puis les 295 qui ont au moins deux autres mots pleins communs
+  et la moitié des mots pleins du plus court. Les 6 786 autres restent hors du registre. Rien n'entre avant ses réponses (`validation_m143`).

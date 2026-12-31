@@ -37,6 +37,19 @@ def ecriture(A: list[P.El], res: P.PairResult, f: FM.Forme) -> str:
     return min(SEP.join(blocs), SEP.join(ordre_b))
 
 
+def etages(A: list[P.El], B: list[P.El], res: P.PairResult, f: FM.Forme) -> tuple[str, str, str]:
+    """M-143 : (le tronc, la suite écrite dans A, la suite écrite dans B). Dans le tronc, tout mot à racine est écrit par sa racine. Forme croisée :
+    le plus petit des deux ordres du tronc, le même pour les trois."""
+    if not f.blocs:
+        return "", "", ""
+    v = [(" ".join(f"[{A[k].root}]" if A[k].root else A[k].form for k in range(i, i + n)), j,
+          " ".join(A[k].form for k in range(i, i + n)), " ".join(B[res.matches[k][0]].form for k in range(i, i + n))) for i, j, n in f.blocs]
+    ordre_b = sorted(v, key=lambda x: x[1])
+    if not f.parallele and SEP.join(x[0] for x in ordre_b) < SEP.join(x[0] for x in v):
+        v = ordre_b
+    return SEP.join(x[0] for x in v), SEP.join(x[2] for x in v), SEP.join(x[3] for x in v)
+
+
 def formes_des_places(A: list[P.El], B: list[P.El], res: P.PairResult, f: FM.Forme) -> list[tuple[str, str, str]]:
     """M-88 : la racine et les deux formes de chaque place de racine, dans l'ordre où `ecriture` écrit les crochets."""
     if not f.blocs:
@@ -68,7 +81,7 @@ def lire_paire(A: list[P.El], B: list[P.El], Q: set[str]) -> dict:
     return {"forme_1": f1.forme, "composition_1": f1.composition, "partie_1": CO.contenu(A, f1),
             "forme_2": f2.forme, "composition_2": f2.composition, "partie_2": ecriture(A, res, f2),
             "places": places, "meme_base_sans_racine": sans_racine, "hors_trou": hors_trou,
-            "formes_places": formes_des_places(A, B, res, f2)}
+            "formes_places": formes_des_places(A, B, res, f2), "etages": etages(A, B, res, f2)}
 
 
 def numeroter(lignes: list[dict], k: str) -> dict[tuple[str, str], set]:
@@ -235,11 +248,11 @@ def ecrire_table(lignes: list[dict], T, chemin) -> None:
     with open(chemin, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["refs_a", "refs_b", "forme_1", "composition_1", "partie_1", "forme_2", "composition_2", "partie_2",
-                    "places_de_racine", "meme_base_sans_racine", "texte_a", "texte_b"])
+                    "places_de_racine", "meme_base_sans_racine", "texte_a", "texte_b", "tronc", "ecrit_a", "ecrit_b"])
         for x in lignes:
             w.writerow([", ".join(T[x["a"]].refs), ", ".join(T[x["b"]].refs), x["forme_1"], x["composition_1"],
                         x["partie_1"], x["forme_2"], x["composition_2"], x["partie_2"], " ".join(x["places"]),
-                        x["meme_base_sans_racine"], " ".join(T[x["a"]].forms), " ".join(T[x["b"]].forms)])
+                        x["meme_base_sans_racine"], " ".join(T[x["a"]].forms), " ".join(T[x["b"]].forms), *x["etages"]])
 
 
 def main() -> None:
