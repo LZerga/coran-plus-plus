@@ -12,10 +12,10 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
-from .. import __version__, comparison, pairs, root_identity, sheet
+from .. import __version__, comparison, pairs, reading_checks, root_cases, root_identity, sheet
 from ..config import default_pause, load_config, pause_choices, with_pause
 from ..families import forms_for
 from ..labels import t
@@ -26,6 +26,27 @@ from .markdown import to_html
 
 PAGE = Path(__file__).parent / "index.html"
 PAUSE_LABELS = {"strict": "waqf-strict", "souple": "waqf-souple", "verset": "aya"}
+
+
+def _case_summaries(connection: sqlite3.Connection, root: str | None = None, form: str | None = None) -> list[dict]:
+    """Cases of divergent roots that a root or a form touches (Q46), as the page shows them."""
+    found = root_cases.cases_for_root(connection, root) if root else root_cases.cases_for_form(connection, form)
+    arbitrations = root_cases.load_arbitrations()
+    summaries = []
+    for case in found:
+        entry = arbitrations.get(case.key)
+        summaries.append({
+            "id": case.id,
+            "label": case.label,
+            "origin": case.qac_roots or root_cases.NO_ROOT,
+            "corrected": case.alt_roots or root_cases.NO_ROOT,
+            "words": len(case.word_ids),
+            "forms": [f for f, _ in case.forms[:3]],
+            "choice": entry["choix"] if entry else None,
+            "author": entry["auteur"] if entry else None,
+            "date": entry["date"] if entry else None,
+        })
+    return summaries
 
 
 def _with_grid(page: str, found) -> str:
@@ -83,7 +104,8 @@ def create_app(db_path: Path, studies_path: Path | None = None) -> FastAPI:
             if found is None:
                 raise HTTPException(404, t("no_root"))
             forms = [{"form": f.form, "occurrences": f.occurrences, "ayas": f.ayas} for f in forms_of_root(connection, root)]
-            return {"root": found.root, "html": to_html(root_identity.render(found, meta)), "forms": forms}
+            return {"root": found.root, "html": to_html(root_identity.render(found, meta)), "forms": forms,
+                    "cases": _case_summaries(connection, root=found.root)}
         finally:
             connection.close()
 
@@ -103,7 +125,59 @@ def create_app(db_path: Path, studies_path: Path | None = None) -> FastAPI:
                 "form": form,
                 "candidates": [{"form": f, "occurrences": n} for f, n in candidates.items()],
                 "html": _with_grid(to_html(sheet.render(found, meta, config, detail=detail)), found),
+                "cases": _case_summaries(connection, form=form),
+                "variants": reading_checks.summaries(connection, set(found.words)),
             }
+        finally:
+            connection.close()
+
+    @app.get("/api/cas")
+    def cas(id: str, racine: str | None = None) -> dict:
+        """A case of divergent roots in full: what each choice gives, the witnesses of لسان العرب."""
+        connection, meta = connect()
+        try:
+            case = root_cases.find(connection, id)
+            if case is None:
+                raise HTTPException(404, f"{t('rc_title')} : {id} ?")
+            summary = next(s for s in _case_summaries(connection, form=case.forms[0][0]) if s["id"] == case.id) if case.forms else {}
+            return {"case": summary, "html": to_html(root_cases.render(connection, case, meta, racine or None, commands=False))}
+        finally:
+            connection.close()
+
+    @app.post("/api/arbitrage")
+    def arbitrage(body: dict = Body(...)) -> dict:
+        """The author decides a case: written to data/arbitrages_racines.yaml, then applied to the database."""
+        if not db_path.is_file():
+            raise HTTPException(503, t("no_database"))
+        connection = sqlite3.connect(db_path)  # the only place where the page writes
+        try:
+            case = root_cases.find(connection, str(body.get("cas", "")))
+            if case is None:
+                raise HTTPException(404, f"{t('rc_title')} : {body.get('cas')} ?")
+            try:
+                entry = root_cases.save_arbitration(case, str(body.get("choix", "")), str(body.get("auteur", "")),
+                                                    str(body.get("justification", "")), str(body.get("reference", "")))
+            except ValueError as error:
+                raise HTTPException(400, str(error)) from None
+            report = root_cases.apply(connection, load_config()["roots"]["default"])
+            return {"entry": entry, "report": report}
+        finally:
+            connection.close()
+
+    @app.post("/api/classement")
+    def classement(body: dict = Body(...)) -> dict:
+        """The author classes a type of difference between riwayat: written to data/classement_variantes.yaml (Q47)."""
+        connection, _ = connect()
+        try:
+            variant = reading_checks.find(connection, str(body.get("type", "")))
+            if variant is None:
+                raise HTTPException(404, f"{t('rv_type')} : {body.get('type')} ?")
+            try:
+                entry = reading_checks.save_class(variant, str(body.get("classe", "")), str(body.get("auteur", "")),
+                                                  str(body.get("justification", "")), str(body.get("reference", "")))
+            except ValueError as error:
+                raise HTTPException(400, str(error)) from None
+            return {"entry": entry}
         finally:
             connection.close()
 
@@ -149,7 +223,15 @@ def create_app(db_path: Path, studies_path: Path | None = None) -> FastAPI:
         target = (studies / chemin).resolve()
         if studies not in target.parents or target.suffix != ".md" or not target.is_file():
             raise HTTPException(404, t("no_study"))
-        return {"path": target.relative_to(studies).as_posix(), "html": to_html(target.read_text(encoding="utf-8"))}
+        path = target.relative_to(studies).as_posix()
+        root, cases = path.split("/")[0], []
+        if db_path.is_file():  # cases of divergent roots that the root of this study touches (Q46)
+            connection, _ = connect()
+            try:
+                cases = _case_summaries(connection, root=root)
+            finally:
+                connection.close()
+        return {"path": path, "root": root, "cases": cases, "html": to_html(target.read_text(encoding="utf-8"))}
 
     @app.get("/api/paire")
     def paire(a: str, b: str, pivot: str) -> dict:

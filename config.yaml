@@ -70,3 +70,7 @@ statistics:             # (Q10) ; contrôle aléatoire, refait sur les cases au 
   controls: [corpus, sura]
   alpha: 0.05           # seuil, appliqué après correction pour tests multiples
   min_cooccurrence: 3   # en dessous, trop rare pour conclure. Décision de l'utilisateur (2026-10-19)   (Q39)
+
+roots:                  # Q46 : racines sur lesquelles le corpus d'origine et sa version corrigée divergent
+  # Les décisions de l'auteur, cas par cas, sont dans data/arbitrages_racines.yaml.
+  default: origine      # cas non tranché : origine (corpus QAC) | corrigee (version corrigée)

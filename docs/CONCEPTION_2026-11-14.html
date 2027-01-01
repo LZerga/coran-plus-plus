@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Conception du projet Coran++</title><style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1a1a1a; line-height: 1.45; }
+h1 { font-size: 19pt; margin: 0 0 3mm 0; }
+h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm 0; padding: 1.5mm 3mm; background: #eef2f7; border-left: 4px solid #3b5b8c; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm 0; color: #3b5b8c; break-after: avoid; }
+p { margin: 0 0 2.2mm 0; }
+blockquote { border-left: 3px solid #3b5b8c; margin: 2mm 0 3mm 0; padding: 1.5mm 4mm; background: #f7f9fc; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm 0; break-inside: auto; font-size: 9.6pt; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid #c9cfd8; padding: 1.3mm 2mm; vertical-align: top; text-align: left; }
+th { background: #f5f6f8; font-weight: 600; }
+td:first-child, th:first-child { white-space: nowrap; }
+.ar { font-family: "Traditional Arabic", "Arabic Typesetting", "Segoe UI", serif; font-size: 13pt; direction: rtl; unicode-bidi: isolate; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f3f3f3; padding: 0 1px; }
+hr { border: 0; border-top: 1px solid #ccc; margin: 5mm 0; }
+li { margin-bottom: 1mm; }
+</style></head><body>
+<h1>Conception du projet Coran++ (reformulation, 2026-11-14)</h1>
+<p>Rédigée par Claude Code à la demande de l'auteur, après lecture du document de recherche, de
+la spécification, des décisions D-01 à D-25, des questions Q1 à Q66, du rapport v2, du journal
+de l'étude des <span class="ar">المتشابهات</span> (M-01 à M-09, lots 0 à 2 faits) et des discussions reproduites par
+l'auteur (« avis sur une idée de projet », « commence », « approche IA », « variations minimales »).</p>
+<p>Ce document ne remplace ni <code>SPEC.md</code> ni <code>DECISIONS.md</code>, qui restent les textes de la conception.
+Il propose ; vous tranchez. Ce que vous validez pourra ensuite être reporté dans ces fichiers,
+à votre demande.</p>
+<p><strong>Lisez la partie 0. Le reste est le détail, à consulter section par section.</strong></p>
+<hr />
+<h2>0. Une page</h2>
+<p><strong>Le projet en six phrases.</strong> Le Coran est un texte clos, très répétitif, qui porte sa propre
+division en segments (<span class="ar">مقاطع</span>). La grammaire arabe dit ce qui est permis ; à chaque endroit où elle
+laisse plusieurs options, le texte en prend une. Le projet décrit ces choix, sans les interpréter :
+quel mot, quelle forme, quelle place, quelle clôture, et dans quel domaine chaque régularité
+vaut. Les passages presque identiques (<span class="ar">المتشابهات</span>) sont l'instrument principal, parce qu'une
+variation minimale est un choix observé toutes choses égales par ailleurs. La racine est l'objet
+second : ses formes réalisées, ses préférences, son champ d'association, ce qu'une transformation
+de forme déplace. La tradition du <span class="ar">متشابه اللفظي</span> est l'interlocuteur : on mesure ce qu'elle a vu.</p>
+<p><strong>Les cinq décisions de conception que je propose.</strong></p>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Décision</th>
+<th>Remplace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1</td>
+<td>Une question centrale : <em>les choix du texte là où la langue laisse le choix</em>. Tout résultat s'y rattache ou est marqué « exploration ».</td>
+<td>23 sections sans question commune</td>
+</tr>
+<tr>
+<td>C-2</td>
+<td>Une unité de résultat : la <strong>fiche de règle</strong> (cadre, case, remplissages, co-variations, invariants, domaine, support, contrôle, réfutation, tradition, références).</td>
+<td>« <span class="ar">مثبت إحصائيا</span> » comme résultat</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>Un cadre théorique en quatre pièces : analyse distributionnelle (langue de la méthode), analyse formelle de concepts (forme des règles), mesure en bits (liberté d'une case), statistique de cadre à remplissage (contrôle). Théorie des catégories et grammaire générative : écartées, avec les raisons en §3.</td>
+<td>une pile de théories sans rôle assigné</td>
+</tr>
+<tr>
+<td>C-4</td>
+<td>Une ligne de code vivante (<code>mutashabihat/</code>), la v2 gelée comme rapport de référence, <code>src/</code> en consultation.</td>
+<td>trois codes</td>
+</tr>
+<tr>
+<td>C-5</td>
+<td>Une règle de validation unique : seuils fixés sur une moitié des sourates, règles confirmées sur l'autre ; un échantillon de paires classé à la main par vous, à l'aveugle.</td>
+<td>contrôles section par section</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ce qui est déjà acquis.</strong> Le socle (texte, cases, racines, trois découpages), la typologie
+(E, O, R), les familles au seuil du hasard, le recensement des variations (lots 1 et 2), une
+quinzaine de résultats de la v2 à reprendre comme explorations, la confrontation avec la tradition.</p>
+<p><strong>Ce qui manque.</strong> Les règles elles-mêmes (lot 3), leur validation croisée, le retour aux racines,
+et un texte qui tienne en vingt pages.</p>
+<p><strong>Les décisions qui vous attendent</strong> sont en §9 ; la première est M-08 (noyaux).</p>
+<hr />
+<h2>1. Le projet reformulé</h2>
+<h3>1.1 L'objet</h3>
+<p>Un corpus clos : 77 881 mots dans 6 236 versets (Hafs, Tanzil 1.1), 87 416 cases après mise
+à part de la <span class="ar">واو</span>, 10 515 segments souples, 9 567 textes de segment distincts. Un corpus où
+499 textes reviennent à l'identique et où 2 113 paires de textes ne diffèrent que par une ou
+deux opérations. Un corpus qui porte sa propre division (pauses, versets) et qu'une tradition
+savante a déjà comparé à lui-même pendant dix siècles.</p>
+<h3>1.2 La question</h3>
+<p>Votre document pose la question par une image : une machine programmée avec les règles qui ont
+produit le texte, qui « choisit ce <span class="ar">جذر</span> et pas celui-là, cette <span class="ar">صيغة</span> et pas une autre, ce mot au
+singulier par nécessité, celui-là au pluriel ». La formulation opératoire est :</p>
+<blockquote>
+<p><strong>Là où la grammaire arabe laisse le choix, le texte choisit-il toujours pareil, et qu'est-ce
+qui décide du choix ?</strong></p>
+</blockquote>
+<p>Un <em>point de choix</em> est un cadre où le texte a réalisé au moins deux options. On ne parle jamais
+d'une option que le texte n'a pas écrite, sauf au niveau 0 (formes possibles non employées), où
+les dictionnaires classiques sont les témoins et où le statut reste « possible », jamais « choix ».</p>
+<h3>1.3 La posture</h3>
+<ul>
+<li><strong>Description, jamais interprétation</strong> (règle 5). Le programme dit ce qui est ; vous dites ce
+  que cela veut dire, dans un texte à vous, séparé, où chaque phrase renvoie à une fiche.</li>
+<li><strong>Catégories issues du texte, pas plaquées</strong> (règle 4). La grammaire n'entre pas dans la
+  construction (segments, paires, familles, matrices). Elle entre dans l'analyse comme source
+  citée, pour deux usages : écarter les cas où la langue impose l'option, et nommer après coup
+  ce que les données ont regroupé.</li>
+<li><strong>Dans le Coran</strong> (votre décision, Q44). Aucun résultat n'est dit « propre au Coran ». Le
+  projet décrit le texte comparé à lui-même.</li>
+<li><strong>Traçable et réfutable</strong>. Chaque chiffre a ses références ; chaque règle dit ce qui la
+  réfuterait (un verset du domaine avec l'autre option), et cela se vérifie d'un coup dans un
+  corpus clos.</li>
+</ul>
+<h3>1.4 Les unités, du plus petit au plus grand</h3>
+<table>
+<thead>
+<tr>
+<th>Unité</th>
+<th>Définition</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Case</strong></td>
+<td>Un mot tel qu'écrit, pronoms et lettres collés compris ; la <span class="ar">واو</span> collée en tête est une case à part (D-02). <span class="ar">الشكل</span> intérieur dans la forme, voyelle finale à part (D-03, D-04).</td>
+<td>acquis</td>
+</tr>
+<tr>
+<td><strong>Segment (<span class="ar">مقطع</span>)</strong></td>
+<td>Suite de cases entre deux pauses (souple : <span class="ar">م، قلى، ج، صلى</span>, fin de verset ; D-01). Unité de la tradition de lecture, assumée comme telle.</td>
+<td>acquis</td>
+</tr>
+<tr>
+<td><strong>Verset</strong></td>
+<td>Second découpage, plus ancien, moins éditorial.</td>
+<td>acquis</td>
+</tr>
+<tr>
+<td><strong>Paire minimale</strong></td>
+<td>Deux textes distincts qui diffèrent par 1 ou 2 opérations (O1 à O5), avec au moins 60 % de cases communes ou inclusion (M-01, M-07). Niveaux A ≥ 5 cases, B = 4, C ≤ 3 (M-03).</td>
+<td>acquis (lot 1)</td>
+</tr>
+<tr>
+<td><strong>Groupe, noyau</strong></td>
+<td>Textes reliés de proche en proche ; noyau = sous-ensemble alignable autour d'un centre (M-08, ouverte).</td>
+<td>acquis (lot 2), M-08 à trancher</td>
+</tr>
+<tr>
+<td><strong>Cadre (<span class="ar">قالب</span>)</strong></td>
+<td>Les cases fixes d'un noyau, dans l'ordre, cherchées dans tout le Coran.</td>
+<td>acquis (lot 2)</td>
+</tr>
+<tr>
+<td><strong>Point de choix</strong></td>
+<td>Une case d'un cadre où le texte a réalisé au moins deux remplissages.</td>
+<td><strong>notion nouvelle, à valider</strong></td>
+</tr>
+<tr>
+<td><strong>Règle</strong></td>
+<td>Dans un domaine (le cadre), une relation entre remplissages qui n'a pas d'exception, ou dont les exceptions sont nommées.</td>
+<td><strong>notion nouvelle, à valider</strong></td>
+</tr>
+<tr>
+<td><strong>Racine</strong></td>
+<td>Ensemble de ses formes réalisées ; ses points de choix sont les cadres où ses formes alternent.</td>
+<td>acquis (niveau 0 et 5)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.5 Les trois couches (inchangées, DIMENSIONS.md)</h3>
+<p><span class="ar">وصف</span> (observé) → <span class="ar">تصنيف وتمثيل</span> (décrit) → <span class="ar">تحليل</span> (comparé au hasard). La statistique est un
+garde-fou de la troisième couche, pas le juge de l'ensemble.</p>
+<hr />
+<h2>2. Objectifs</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Objectif</th>
+<th>Critère de réussite</th>
+<th>Où il en est</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O1</strong></td>
+<td>Le catalogue des règles de variation : pour chaque cadre, ses points de choix et ce qui décide de chaque remplissage.</td>
+<td>Fiches de règle pour tous les cadres de niveau A, confirmées sur l'autre moitié des sourates.</td>
+<td>lots 1 et 2 faits ; lot 3 à faire</td>
+</tr>
+<tr>
+<td><strong>O2</strong></td>
+<td>Les ensembles fermés que le texte définit (paradigmes) et leur comparaison avec les classes de la grammaire.</td>
+<td>Liste des classes de substitution avec leur domaine ; accord / désaccord avec les étiquettes du corpus mesuré.</td>
+<td>ébauché (v2 §6, §10)</td>
+</tr>
+<tr>
+<td><strong>O3</strong></td>
+<td>L'identité de chaque racine : formes réalisées et possibles, préférences de forme, champ d'association, sens de l'attirance, points de choix qu'elle traverse.</td>
+<td>Fiche de racine pour 20 racines de tailles variées ; comparaison des profils.</td>
+<td>niveau 0 fait ; v2 §7, §20 ; à reprendre</td>
+</tr>
+<tr>
+<td><strong>O4</strong></td>
+<td>Transformation de la forme ↔ transformation du contexte (idée finale du document).</td>
+<td>Mesure sur les 20 racines ; ce qui est général, ce qui est propre à la racine.</td>
+<td>v2 §8, §16 ; à reprendre</td>
+</tr>
+<tr>
+<td><strong>O5</strong></td>
+<td>La confrontation avec <span class="ar">الإسكافي ، الكرماني ، ابن الزبير</span> : ce que la tradition a vu, ce qu'elle a laissé.</td>
+<td>Texte de dix pages en arabe, chaque affirmation liée à une table.</td>
+<td>v2 §12, §13 ; à refaire sur le catalogue</td>
+</tr>
+<tr>
+<td><strong>O6</strong></td>
+<td>La méthode comme livrable : reproductible depuis les fichiers bruts, documentée, applicable par un autre chercheur.</td>
+<td>Une commande refait tout ; un article de méthode ; une archive datée.</td>
+<td>socle fait ; article à écrire</td>
+</tr>
+</tbody>
+</table>
+<p>O1 est le cœur. O2 et O3 en découlent. O4 et O5 sont les suites. O6 traverse tout.</p>
+<hr />
+<h2>3. Le cadre théorique : qui sert à quoi</h2>
+<p>Vous êtes perdu dans la pile de théories, et c'est normal : elles ont été nommées sans qu'on
+dise ce que chacune fait. Voici le tri. Une théorie peut être une <strong>langue</strong> (notation), un
+<strong>outil</strong> (elle calcule quelque chose), une <strong>lecture</strong> (elle situe le travail), ou rien.</p>
+<table>
+<thead>
+<tr>
+<th>Théorie</th>
+<th>En une phrase</th>
+<th>Ce qu'elle donne au projet</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ensembles et relations</strong></td>
+<td>Objets, appartenance, relations.</td>
+<td>La notation de base : racine = ensemble de formes, segment = suite de cases, compagnons = relation.</td>
+<td><strong>langue</strong>, déjà utilisée</td>
+</tr>
+<tr>
+<td><strong>Analyse distributionnelle</strong> (Saussure : axes paradigmatique et syntagmatique ; Harris : <em>Methods in Structural Linguistics</em>, 1951, et « Co-occurrence and Transformation », 1957)</td>
+<td>Une classe se définit par ce qui peut se substituer dans le même environnement, sans recours au sens ni aux catégories héritées.</td>
+<td>C'est la théorie que vous appliquez déjà sans la nommer : cadre = environnement, remplissages = classe de substitution, <span class="ar">تطابق</span> / <span class="ar">تشابه</span> = axes syntagmatique et paradigmatique. Harris cherchait exactement vos « transformations » comme relations entre phrases qui partagent leurs restrictions de co-occurrence.</td>
+<td><strong>lecture principale</strong> ; donne au projet sa place dans l'histoire des méthodes</td>
+</tr>
+<tr>
+<td><strong>Analyse formelle de concepts</strong> (Ganter et Wille, 1999 ; base d'implications de Duquenne et Guigues, 1986)</td>
+<td>Une table objets × attributs donne un treillis de concepts (ensembles fermés) et la liste minimale des implications « si A alors B ».</td>
+<td>Pour chaque cadre : lignes = occurrences, attributs = remplissage de chaque case. Les concepts sont vos ensembles fermés ; la base d'implications est votre <span class="ar">نظرية القيود</span> sous sa forme exacte ; les exclusions en sortent aussi. Le projet l'a déjà ébauchée (analyse de concepts, 2026-10-20).</td>
+<td><strong>outil principal du lot 3</strong></td>
+</tr>
+<tr>
+<td><strong>Théorie de l'information</strong> (Shannon)</td>
+<td>L'incertitude d'un choix se mesure en bits ; ce qu'une variable explique d'une autre aussi.</td>
+<td>La <em>liberté</em> d'une case = son entropie rapportée au maximum ; une colonne fixe a 0 bit, une alternance peu, une case libre beaucoup. « Ce qui décide » = la part de cette liberté expliquée par une autre case, la clôture, la sourate. Déjà utilisée pour la clôture (v2 §17). Remplace le seuil arbitraire de 75 %.</td>
+<td><strong>outil de mesure</strong>, à généraliser</td>
+</tr>
+<tr>
+<td><strong>Statistique de cadre à remplissage</strong> (analyse collostructionnelle, Stefanowitsch et Gries, 2003 ; collexèmes distinctifs, 2004)</td>
+<td>Mesure l'attirance entre un cadre et ses remplissages, et entre deux options d'une alternance et leurs contextes, par test exact et correction.</td>
+<td>C'est, à la lettre, ce que le lot 3 doit faire pour <span class="ar">آية</span> / <span class="ar">آيات</span>. Formules prêtes, bien étudiées, applicables sans aucune catégorie sémantique.</td>
+<td><strong>outil de contrôle</strong></td>
+</tr>
+<tr>
+<td><strong>Théorie orale-formulaire</strong> (Parry, Lord ; Bannister, <em>An Oral-Formulaic Study of the Qur'an</em>, 2014)</td>
+<td>Une formule est un groupe de mots employé régulièrement dans les mêmes conditions ; un système formulaire est un cadre à cases.</td>
+<td>Vos cadres sont des systèmes formulaires ; vos résultats sur la clôture et la rime en sont la version mesurée. Donne la littérature comparée et le vocabulaire pour O5.</td>
+<td><strong>lecture</strong>, pour situer O1 et la clôture</td>
+</tr>
+<tr>
+<td><strong>Graphes</strong></td>
+<td>Nœuds et liens ; composantes, hiérarchies, cycles.</td>
+<td>Groupes et noyaux (lot 2), hiérarchie d'ordre des racines (v2 §15), réseaux d'association.</td>
+<td><strong>outil</strong>, déjà utilisé</td>
+</tr>
+<tr>
+<td><strong>Logique du premier ordre</strong> (Frege, Russell)</td>
+<td>Quantificateurs et prédicats.</td>
+<td>Une notation pour écrire une règle : pour toute occurrence x du cadre D, remplissage(x, case 3) = <span class="ar">آيات</span> ⇒ remplissage(x, clôture) = <span class="ar">لِقَوْم يُؤْمِنُون</span>. Rien de plus.</td>
+<td><strong>langue</strong>, sans investissement</td>
+</tr>
+<tr>
+<td><strong>Grammaire générative</strong> (Chomsky)</td>
+<td>Décrit la compétence d'une langue : un système fini qui engendre une infinité de phrases, par catégories hiérarchiques.</td>
+<td>Objet inverse du vôtre : vous décrivez les choix d'un texte fini, pas la capacité d'une langue. Les catégories sont celles que votre document refuse comme point de départ. À garder d'elle : le <strong>test de surgénération</strong> (une description est adéquate si elle n'engendre que ce qui est attesté), formulé dans une discussion de 2026 et perdu depuis.</td>
+<td><strong>écarter la théorie, garder le test</strong></td>
+</tr>
+<tr>
+<td><strong>Théorie des catégories</strong> (citée dans le document)</td>
+<td>Objets et morphismes, composition, foncteurs.</td>
+<td>Ce que vous en attendez (les transformations entre segments comme flèches, leur composition) a sa version calculable : les opérations O1 à O5 comme flèches, la transformation comme opérateur (v2 §16), où la composition a été testée et n'a pas tenu. La formalisation complète (Lambek, Coecke) demande un appareil sans rapport avec la taille du problème.</td>
+<td><strong>écarter pour l'instant</strong> ; métaphore utile, rien à coder</td>
+</tr>
+<tr>
+<td><strong>Théorie des contraintes</strong> (<span class="ar">نظرية القيود</span>, votre terme)</td>
+<td>Les liens « qui ne peuvent être qu'ainsi ».</td>
+<td>Recouverte par les implications et exclusions de l'analyse de concepts. Si deux règles entrent en conflit (formule contre rime à la clôture), la <strong>théorie de l'optimalité</strong> (Prince et Smolensky, 1993 : contraintes classées, violables) donne un cadre pour dire laquelle l'emporte.</td>
+<td><strong>outil</strong> via l'analyse de concepts ; optimalité en piste (§8)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Décision proposée (C-3).</strong> Le projet se dit en analyse distributionnelle, écrit ses règles en
+analyse formelle de concepts, mesure la liberté en bits, contrôle par statistique de cadre à
+remplissage, et se situe par rapport à la théorie orale-formulaire et à la tradition du <span class="ar">متشابه</span>.
+Le reste est notation ou écarté. Cette phrase suffit à un lecteur pour comprendre où vous êtes.</p>
+<p><strong>Pourquoi ce tri est fidèle au document.</strong> Le document refuse les catégories abstraites posées
+avant l'observation et demande des « <span class="ar">قواعد الاحتمال المتحقق</span> », des règles de ce qui se réalise.
+L'analyse distributionnelle est la seule tradition linguistique qui ait fait exactement cela.
+L'analyse de concepts est la seule mathématique qui produise des règles « si… alors » sans
+modèle préalable. La mesure en bits est la seule qui dise « combien de choix reste » sans dire
+pourquoi. Les trois respectent la règle 5.</p>
+<hr />
+<h2>4. La démarche méthodologique complète</h2>
+<p>Chaque étape dit ce qu'elle prend, ce qu'elle produit, et comment elle se contrôle.</p>
+<h3>Étape 1 — Le socle (fait)</h3>
+<p>Texte Tanzil, annotation du corpus de Leeds pour les racines (29 cas divergents en attente, Q46),
+cases, trois découpages. Contrôle : texte reconstruit égal au texte brut ; <span class="ar">يقدر</span> dans 12 versets.</p>
+<h3>Étape 2 — Les points de choix (lots 1 et 2, faits)</h3>
+<p>Paires minimales → groupes → noyaux → cadres cherchés dans tout le Coran. Contrôle : texte aux
+mots mélangés (1 % des paires A, 9 % des B, plus que le réel en C : le seuil A / B / C tient).
+Sortie : 533 cadres de 3 cases et plus (souple), 184 (verset).</p>
+<h3>Étape 3 — La table de contexte de chaque cadre (lot 3, à faire)</h3>
+<p>Pour un cadre : une ligne par occurrence (un texte compte une fois par sourate, M-04), une
+colonne par case, plus trois colonnes de contexte : clôture du segment, rime de la sourate,
+sourate. C'est la <strong>table objets × attributs</strong> de l'analyse de concepts.</p>
+<h3>Étape 4 — Sortes de cases, mesurées en bits (lot 3)</h3>
+<p>Pour chaque case : liberté = H / log₂(n). Fixe : 0. Alternance : 2 ou 3 remplissages et liberté
+sous un seuil fixé sur la moitié A des sourates. Facultatif : présent / absent. Libre : au-dessus.
+Remplace le 75 % de D-09 par une mesure continue, et D-09 peut être close.</p>
+<h3>Étape 5 — Les règles (lot 3)</h3>
+<p>Base d'implications et exclusions de la table (analyse de concepts). Pour chaque implication :
+support, test exact (hypergéométrique), correction sur <strong>tout le catalogue</strong> (pas par cadre),
+confirmation sur la moitié B des sourates, domaine (le cadre), exceptions nommées, et la part de
+liberté de la case expliquée par chaque source (autre case, clôture, rime, sourate). Filtre
+« la grammaire décide » : si l'annotation montre que la langue impose l'option (<span class="ar">قديرا</span> après <span class="ar">كان</span>),
+la règle est marquée <span class="ar">مفسر نحويا</span> et sort du compte des choix. Sortie : <strong>fiches de règle</strong>.</p>
+<h3>Étape 6 — Les classes de substitution (O2)</h3>
+<p>Deux remplissages forment une classe s'ils se remplacent dans des cadres par ailleurs identiques
+plus souvent que leurs fréquences ne le prévoient (v2 §6, à refaire sur le catalogue). Les classes
+sont comparées aux étiquettes du corpus (indice de Rand) : là où elles coïncident, la grammaire
+suffit ; là où elles divergent, le texte range autrement.</p>
+<h3>Étape 7 — Le test de surgénération (nouveau)</h3>
+<p>Les règles d'un cadre définissent les combinaisons de remplissages permises. On compte : (a) la
+part des textes attestés qu'elles acceptent (couverture) ; (b) le nombre de combinaisons qu'elles
+permettent et que le texte n'écrit pas (surgénération). Puis en aveugle : on cache un dixième des
+sourates, on apprend les règles sur le reste, on prédit les remplissages des textes cachés. Le
+taux d'erreur est la liberté irréductible du texte. C'est la machine de votre document, rendue
+mesurable : ce qu'elle devine, et ce qu'elle ne devine pas.</p>
+<h3>Étape 8 — Les cadres courts et les répétitions (lot 4)</h3>
+<p>Niveau C : la répétition du cadre comparée au hasard, et les formules de deux ou trois cases.</p>
+<h3>Étape 9 — Les racines (O3, O4)</h3>
+<p>Pour 20 racines : formes réalisées et possibles (niveau 0), préférences de forme (v2 §20),
+champ d'association et sens de l'attirance ΔP (v2 §7), points de choix traversés (quels cadres,
+quelles formes y alternent), transformation de forme ↔ déplacement du contexte (v2 §8, §16).
+Deux racines sont analysées à la main par vous <strong>avant</strong> de regarder l'outil.</p>
+<h3>Étape 10 — La tradition (O5)</h3>
+<p>Sur le catalogue : chaque règle est traitée ou non par chacun des trois auteurs ; par type
+d'opération, de cadre, de place ; ce qu'ils ont vu que l'outil manque, et l'inverse.</p>
+<h3>Étape 11 — Validation humaine (nouveau)</h3>
+<p>Un échantillon de 100 paires classé par vous en <span class="ar">تطابق</span> / <span class="ar">تشابه</span> / <span class="ar">اختلاف</span>, à l'aveugle, puis
+l'accord avec l'outil (kappa de Cohen). Personne n'a encore vérifié que la typologie automatique
+coïncide avec le jugement humain hors de <span class="ar">يقدر</span>.</p>
+<h3>Étape 12 — Écriture</h3>
+<p>Vingt pages : la question, la méthode, cinq résultats, la tradition, les limites. Chaque chiffre
+renvoie à une table ; une figure par résultat.</p>
+<h3>Les contrôles, du plus faible au plus fort</h3>
+<ol>
+<li>Mots mélangés dans tout le texte : règle les seuils, n'établit rien.</li>
+<li>Mélange à l'intérieur de la sourate, longueurs gardées.</li>
+<li>Clôtures ou remplissages échangés entre occurrences du même cadre : le contrôle d'une règle.</li>
+<li>Texte coupé en tronçons arbitraires : pour tout ce qui touche aux bords.</li>
+<li>Moitié A / moitié B des sourates : la confirmation.</li>
+<li>Sourates cachées : la prédiction.
+Une fiche dit toujours lequel elle a passé.</li>
+</ol>
+<hr />
+<h2>5. Erreurs commises et corrections</h2>
+<table>
+<thead>
+<tr>
+<th>Erreur</th>
+<th>Où</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valider la méthode sur l'exemple qui a servi à l'écrire (<span class="ar">يقدر</span>).</td>
+<td>SPEC §2.11, v2 §3</td>
+<td>Deux racines analysées à la main avant l'outil ; échantillon de 100 paires classé à l'aveugle.</td>
+</tr>
+<tr>
+<td>Seuil des familles choisi à la main : une famille géante.</td>
+<td>v1, Q36, Q43</td>
+<td>Faite (seuil tiré du hasard, regroupement en moyenne).</td>
+</tr>
+<tr>
+<td>Le contrôle aléatoire traité comme juge : « <span class="ar">مثبت</span> » partout.</td>
+<td>rapport v2</td>
+<td>Description d'abord (domaine, exceptions) ; contrôle comme garde-fou ; deux lignes lisibles au lieu d'un statut.</td>
+</tr>
+<tr>
+<td>Une vingtaine d'explorations sans question commune.</td>
+<td>v2 §5 à §20</td>
+<td>Règle d'admission (C-1) ; les résultats de la v2 deviennent des explorations rattachées à O1 à O4 ou laissées.</td>
+</tr>
+<tr>
+<td>Trois codes vivants.</td>
+<td>src, v2, mutashabihat</td>
+<td>C-4.</td>
+</tr>
+<tr>
+<td>Lecture globale de l'annotation (préposition lue comme pluriel) : un résultat faux publié puis retiré.</td>
+<td>Q59</td>
+<td>Faite ; règle écrite : ne jamais balayer <code>ann_feats</code> entier.</td>
+</tr>
+<tr>
+<td>Compter chaque occurrence : un refrain fabrique une règle (<span class="ar">آية</span> / <span class="ar">آيات</span> suivrait la sourate).</td>
+<td>M-04</td>
+<td>Faite : un texte par sourate.</td>
+</tr>
+<tr>
+<td>Segments courts pris comme variations : autant au hasard que dans le réel.</td>
+<td>M-03</td>
+<td>Faite : niveaux A / B / C.</td>
+</tr>
+<tr>
+<td>Sortes de colonnes à seuil arbitraire (75 %).</td>
+<td>D-09, M-09</td>
+<td>Mesure en bits (étape 4).</td>
+</tr>
+<tr>
+<td>Trois idées de la première discussion perdues en route : changement lié / indépendant, test de surgénération, sens de l'attirance.</td>
+<td>discussions de 2026</td>
+<td>Reprises : étape 5 (co-variation = changement lié), étape 7, étape 9 (ΔP).</td>
+</tr>
+<tr>
+<td>Grammaire d'abord exclue, puis nécessaire (négation, <span class="ar">تعدية</span>), sans place fixée.</td>
+<td>Q44, v2</td>
+<td>Place fixée : jamais dans la construction ; dans l'analyse pour écarter « la langue décide » et nommer après coup.</td>
+</tr>
+<tr>
+<td>Marques de pause prises pour données, non pour choix éditoriaux.</td>
+<td>D-01</td>
+<td>Testées (v2 §19) ; chaque règle calculée sous trois découpages ; limite écrite.</td>
+</tr>
+<tr>
+<td>Documentation plus longue que ce que l'auteur peut lire.</td>
+<td>2 100 lignes</td>
+<td>A_TRANCHER d'une page (fait) ; fiche de règle d'une page (à faire) ; bulletin d'une page par lot.</td>
+</tr>
+<tr>
+<td>Le découpage des grands groupes suit les paires, pas le cadre : un noyau de « <span class="ar">لَا يُحِبّ</span> » avale « <span class="ar">لَا يُخْلِف</span> ».</td>
+<td>M-08</td>
+<td>Voir §9 : noyaux définis comme concepts (ensembles fermés texte × cases fixes), qui se recouvrent, avec la règle « un texte compte une fois par test ».</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Ce à quoi il n'a pas été pensé</h2>
+<ul>
+<li><strong>Le point de choix, le cadre, le noyau, la règle sont des notions nouvelles</strong> au sens de la
+  règle 4. Deux sont déjà dans le code (M-08, M-09). Elles doivent être validées par vous et
+  écrites dans <code>DECISIONS.md</code> ; sinon le projet contredit sa propre règle.</li>
+<li><strong>La validation humaine</strong> de la typologie n'a jamais été faite hors de <span class="ar">يقدر</span> (étape 11).</li>
+<li><strong>Le test de surgénération</strong> (étape 7) est le seul critère de falsification que le projet ait
+  formulé, et il n'est codé nulle part.</li>
+<li><strong>La liberté comme mesure</strong> : le projet dit « fixe / variable » ; il n'a pas de nombre pour
+  « combien de choix reste ». La carte des cases libres du Coran n'existe pas (§8, piste 1).</li>
+<li><strong>Les registres internes</strong> : sourates longues et courtes, versets courts et longs (v2 §17
+  montre deux régimes de clôture). Une règle qui tient dans tous les registres ressemble à la
+  langue ; une règle qui change ressemble au texte. Indice, pas preuve, mais le seul disponible
+  à l'intérieur du Coran.</li>
+<li><strong>Trois témoins pour les racines</strong> : le corpus de Leeds, MASAQ, et QUL (Tarteel, via
+  al-Bāḥith) pour les 29 cas divergents. Source et licence à noter avant usage.</li>
+<li><strong>La position dans la sourate</strong> (ouverture, clôture de sourate) comme contexte d'une règle.</li>
+<li><strong>Le rasm</strong> : le squelette sans <span class="ar">الشكل</span> existe comme niveau de normalisation ; il n'a pas été
+  utilisé pour demander si les variations suivent la lettre de la rime.</li>
+<li><strong>La publication</strong> : archive datée (dépôt, DOI), licences respectées (CC BY-NC pour MASAQ et
+  OpenITI : usage non commercial), revues possibles (Journal of Qur'anic Studies ; Digital
+  Scholarship in the Humanities pour la méthode). À vérifier le moment venu.</li>
+<li><strong>Le texte d'interprétation à vous</strong> : prévu par le SPEC (étape 9, « note humaine »), jamais
+  commencé. C'est là que « <span class="ar">تكون هذه القواعد أساسا لفهم الدلالة</span> » a sa place.</li>
+</ul>
+<hr />
+<h2>7. Plan de travail</h2>
+<table>
+<thead>
+<tr>
+<th>Lot</th>
+<th>Contenu</th>
+<th>Livrable</th>
+<th>Dépend de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 bis</strong></td>
+<td>Fixer le cadre : but (§1) en tête de <code>mutashabihat/README.md</code> ; v2 étiquetée « référence » ; <code>src/</code> en consultation ; notions nouvelles validées ; moitiés A / B tirées (graine dans <code>parametres.yaml</code>) ; M-08 tranchée.</td>
+<td>une page</td>
+<td>vos décisions §9</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Tables de contexte, liberté en bits, règles (analyse de concepts), filtre « la grammaire décide », confirmation sur B.</td>
+<td>fiches de règle ; bulletin d'une page</td>
+<td>0 bis</td>
+</tr>
+<tr>
+<td><strong>3 bis</strong></td>
+<td>Validation humaine : 100 paires à l'aveugle ; deux racines à la main.</td>
+<td>kappa ; deux analyses manuelles</td>
+<td>vous</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Cadres courts et répétitions.</td>
+<td>catalogue des formules courtes</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Classes de substitution (O2) ; test de surgénération (étape 7).</td>
+<td>classes avec domaine ; couverture / surgénération / erreur en aveugle</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Tradition sur le catalogue (O5).</td>
+<td>dix pages en arabe</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>Racines (O3, O4) : 20 racines.</td>
+<td>fiches de racine ; comparaison des profils</td>
+<td>3, 3 bis</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>Écriture.</td>
+<td>vingt pages, une figure par résultat</td>
+<td>tout</td>
+</tr>
+</tbody>
+</table>
+<p>Hors plan tant que vous le décidez : riwāyāt (Q47, D-12), racines divergentes (Q46), toute
+comparaison hors du Coran (Q44).</p>
+<p>Rythme observé : un lot par jour ou deux quand les décisions sont prises. Le goulot n'est pas le
+code, ce sont vos décisions et vos lectures. D'où les bulletins d'une page.</p>
+<hr />
+<h2>8. Pistes de recherche qui enrichiraient le projet</h2>
+<p>Toutes à l'intérieur du Coran ; toutes descriptives.</p>
+<ol>
+<li><strong>La carte de la liberté.</strong> Pour chaque case de chaque cadre, sa liberté en bits ; pour chaque
+   sourate, la liberté moyenne de ses clôtures. Où le texte est rigide, où il est libre. Une
+   figure, pas un tableau.</li>
+<li><strong>La clôture : formule ou rime, laquelle l'emporte ?</strong> Quand les deux prédisent des mots
+   différents, lequel le texte écrit-il, et dans quelles sourates ? Cadre : contraintes classées
+   (optimalité). Données déjà là (v2 §17, §18).</li>
+<li><strong>Les classes du texte contre les classes de la grammaire.</strong> Les paradigmes tirés des
+   substitutions (<span class="ar">قدير ، شهيد ، وكيل</span> / <span class="ar">عليم ، بصير ، خبير</span>) comparés aux classes reçues ; les cas où
+   le texte range autrement sont les plus intéressants.</li>
+<li><strong>L'ordre comme hiérarchie.</strong> Les 486 couples ordonnés forment presque un ordre total des
+   racines. Le dessiner, voir quelles racines passent tôt, lesquelles tard, et si la hiérarchie
+   tient d'un registre à l'autre.</li>
+<li><strong>Ce qui n'arrive jamais.</strong> Les exclusions (48 couples) et les interdits de forme (119)
+   comme catalogue à part : le négatif du texte.</li>
+<li><strong>La machine en aveugle</strong> (étape 7). Un petit programme qui, pour un cadre et son contexte,
+   propose le remplissage ; son taux d'erreur par sourate et par type de case. C'est la mesure
+   la plus directe de la question du document.</li>
+<li><strong>Les récits racontés plusieurs fois.</strong> Les 281 passages parallèles : où la variation se
+   loge dans un récit, et si elle suit la clôture de verset comme dans les formules.</li>
+<li><strong>La tradition comme donnée historique.</strong> Les trois auteurs se recoupent peu (98 paires sur
+   1 208 chez les trois). Ce que chacun voit dit quelque chose de sa méthode ; une description de
+   leurs catalogues, sans jugement.</li>
+<li><strong>Le registre et la règle.</strong> Chaque règle recalculée par registre (longueur des versets,
+   groupes de sourates). Une table : règles stables partout, règles qui changent.</li>
+<li><strong>Le rasm et la rime.</strong> Les variations de clôture suivent-elles la dernière lettre écrite, la
+    dernière lettre prononcée, ou les deux ? Le squelette sans <span class="ar">الشكل</span> est déjà disponible.</li>
+<li><strong>Le voisin immédiat.</strong> La v2 trouve que l'unité juste avant décide le plus de la clôture
+    (2,2 bits sur 7). Étendre à toute case : la dépendance au voisin de gauche et de droite,
+    case par case, comme signature du texte.</li>
+<li><strong>Plus tard, les riwāyāt</strong> : quelles règles survivent aux 311 types d'écarts de lettres.</li>
+</ol>
+<hr />
+<h2>9. Décisions qui vous attendent</h2>
+<ol>
+<li><strong>Le but</strong> (§1.2) : accepté, corrigé, ou refusé.</li>
+<li><strong>Les notions nouvelles</strong> : point de choix, cadre, noyau, règle, liberté. À admettre ou non
+   au titre de la règle 4.</li>
+<li><strong>M-08</strong>, avec ma recommandation : des noyaux définis comme <strong>concepts</strong> de la table texte ×
+   cases fixes (ensembles fermés), qui peuvent se recouvrir ; un texte compte une fois par test.
+   Raison : le noyau orange de l'exemple (<code><span class="ar">ٱللَّه لَا يُحِبّ</span></code> avec <code><span class="ar">لَا يُخْلِف</span></code>) vient du fait que
+   le découpage suit les paires ; un concept suit le cadre le plus long commun, et c'est le cadre
+   qu'on veut. L'analyse de concepts le calcule directement et sert ensuite au lot 3.</li>
+<li><strong>La validation croisée</strong> : moitiés A / B des sourates, et un dixième caché pour la prédiction.</li>
+<li><strong>La mesure en bits</strong> à la place du 75 % (D-09 close).</li>
+<li><strong>La validation humaine</strong> : 100 paires à l'aveugle ; les deux racines que vous analyserez à la
+   main.</li>
+<li><strong>C-4</strong> : v2 gelée, <code>src/</code> en consultation, <code>mutashabihat/</code> seule ligne vivante.</li>
+<li>Les six questions restantes de <code>A_TRANCHER.md</code> (D-06, D-10, D-13, D-15, Q33 ; D-09 close par
+   le point 5) : trancher ou accepter le défaut.</li>
+</ol>
+<h2>10. Ce que ce document n'a pas fait</h2>
+<p>Aucun calcul relancé ; les chiffres sont ceux des journaux (M-06 à M-09, rapport v2). Les
+références bibliographiques sont des pistes de lecture, à vérifier avant d'être citées. Rien
+n'a été modifié dans le code ni dans les fichiers de pilotage.</p>
+</body></html>

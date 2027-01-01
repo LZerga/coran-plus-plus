@@ -17,12 +17,14 @@ if not defined UV (
   exit /b 1
 )
 
-rem Si l'interface tourne deja, on ouvre seulement le navigateur.
+rem Si une interface Coran++ tourne deja, on l'arrete pour la relancer : elle peut dater
+rem d'avant une mise a jour du code (par exemple celle du demarrage automatique).
+rem Seuls les processus "quran_harness web" sont arretes, jamais un autre programme.
 curl -s -o NUL http://127.0.0.1:8000/api/meta
 if not errorlevel 1 (
-  echo L'interface tourne deja : ouverture du navigateur.
-  start "" http://127.0.0.1:8000
-  exit /b 0
+  echo Une interface tourne deja : arret, puis relance avec le code actuel.
+  powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'quran_harness web' -and $_.ProcessId -ne $PID } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+  timeout /t 2 >nul
 )
 
 if not exist "data\processed\quran.db" (

@@ -40,6 +40,9 @@ class Companion:
 class Sheet:
     profile: "profile_module.Profile"
     findings: dict[str, list] | None = None  # kind -> findings of validation.py; None when the controls were not run
+    readings: tuple[str, ...] = ()  # Markdown lines: differences of the riwayat in its segments (Q47)
+    n_riwayat: int = 0  # riwayat compared with the base text
+    words: frozenset[int] = frozenset()  # ids of the words of its segments
 
     @property
     def form(self) -> str:
@@ -131,10 +134,15 @@ def build(connection: sqlite3.Connection, form: str, scheme: str, config: dict, 
     from . import profile as profile_module
     from . import validation
 
+    from . import reading_checks
+
     found = profile_module.build(connection, form, scheme, config)
+    words = reading_checks.word_ids(connection, (cell.word_ref for row in found.rows for cell in row.cells))
+    readings = tuple(reading_checks.section(connection, words))
+    n = len(reading_checks.riwayat(connection))
     if not with_stats:
-        return Sheet(found)
-    return Sheet(found, validate(connection, [found], scheme, config)[form])
+        return Sheet(found, None, readings, n, frozenset(words))
+    return Sheet(found, validate(connection, [found], scheme, config)[form], readings, n, frozenset(words))
 
 
 def validate(connection: sqlite3.Connection, profiles: list, scheme: str, config: dict) -> dict[str, dict[str, list]]:
@@ -153,9 +161,49 @@ def validate(connection: sqlite3.Connection, profiles: list, scheme: str, config
     associations = validation.associations(data, requests, settings)
     found = {}
     for p in profiles:
-        constraints = [f for m in p.matrices for f in validation.constraints(p.analysis, m, settings)]
-        found[p.form] = {validation.ASSOCIATION: associations.get(p.form, []), validation.CONSTRAINT: constraints}
+        constraints = [(m, f) for m in p.matrices for f in validation.constraints(p.analysis, m, settings)]
+        found[p.form] = {
+            validation.ASSOCIATION: _check_associations(connection, p, associations.get(p.form, [])),
+            validation.CONSTRAINT: _check_constraints(connection, p, constraints),
+        }
     return found
+
+
+def _check_associations(connection: sqlite3.Connection, p, findings: list) -> list:
+    """Each association with the riwayat that change the words it rests on (SPEC §2.9)."""
+    from dataclasses import replace
+
+    from . import reading_checks
+
+    if not reading_checks.riwayat(connection):
+        return findings
+    classes = reading_checks.load_classes()
+    checked = []
+    for f in findings:
+        refs = []
+        for row in p.analysis.rows:
+            hits = [cell.word_ref for k, cell in enumerate(row.cells) if k != row.pivot and cell.form == f.what]
+            if hits:
+                refs += [row.cells[row.pivot].word_ref, *hits]
+        words = reading_checks.word_ids(connection, refs)
+        checked.append(replace(f, touched=reading_checks.touched_by(connection, words, classes)))
+    return checked
+
+
+def _check_constraints(connection: sqlite3.Connection, p, constraints: list) -> list:
+    """A constraint rests on the rows of its matrix: all their words are checked (a prudent bound)."""
+    from dataclasses import replace
+
+    from . import reading_checks
+
+    if not reading_checks.riwayat(connection):
+        return [f for _, f in constraints]
+    classes = reading_checks.load_classes()
+    checked = []
+    for m, f in constraints:
+        refs = [cell.word_ref for i in m.rows for cell in p.analysis.rows[i].cells]
+        checked.append(replace(f, touched=reading_checks.touched_by(connection, reading_checks.word_ids(connection, refs), classes)))
+    return checked
 
 
 # --- Rendering (Markdown, Arabic) ---------------------------------------------------
@@ -170,13 +218,19 @@ def _refs(refs: list[str], limit: int = 12) -> str:
     return shown if len(refs) <= limit else f"{shown}، … (+{len(refs) - limit})"
 
 
-def findings_table(findings: list, with_expected: bool = True) -> list[str]:
+def findings_table(findings: list, with_expected: bool = True, n_riwayat: int = 0) -> list[str]:
+    checked = n_riwayat and any(getattr(f, "touched", None) is not None for f in findings)
     head = [t("form"), t("status"), t("support")] + ([t("expected")] if with_expected else []) + [t("q_value")]
+    head += [t("riwayat_column")] if checked else []
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for f in findings:
-        cells = [f.what + (f" ({t(f.detail)})" if f.kind == "constraint" else ""), t(f.status), str(f.support)]
+        status = t("robust") if getattr(f, "robust", False) else t(f.status)
+        cells = [f.what + (f" ({t(f.detail)})" if f.kind == "constraint" else ""), status, str(f.support)]
         cells += [f"{f.expected:.2f}"] if with_expected and f.expected is not None else ([""] if with_expected else [])
         cells += [f"{f.q_value:.3f}"]
+        if checked:
+            touched = getattr(f, "touched", None)
+            cells += ["" if touched is None else t("rv_all", n=n_riwayat) if not touched else t("rv_touched", names="، ".join(touched))]
         lines.append("| " + " | ".join(cells) + " |")
     return lines
 
@@ -257,7 +311,7 @@ def render(sheet: Sheet, meta: dict[str, str], config: dict, detail: bool = Fals
     # --- ج. التحليل ---------------------------------------------------------------------
     lines += ["", f"## {t('analyse_section')}", ""]
     if sheet.findings is None:
-        lines.append(t("stats_not_run"))
+        lines += [t("stats_not_run"), "", *sheet.readings]
         return "\n".join(lines) + "\n"
     s = config["statistics"]
     lines += [t("stats_rule", n=s["permutations"], seed=s["seed"], alpha=s["alpha"]), ""]
@@ -267,5 +321,6 @@ def render(sheet: Sheet, meta: dict[str, str], config: dict, detail: bool = Fals
         lines += [f"### {title}", "", t("established_count", n=len(established), m=len(found) - len(established)), ""]
         shown = found if detail else established
         if shown:
-            lines += [*findings_table(shown, with_expected=kind == "association"), ""]
+            lines += [*findings_table(shown, with_expected=kind == "association", n_riwayat=sheet.n_riwayat), ""]
+    lines += list(sheet.readings)
     return "\n".join(lines) + "\n"

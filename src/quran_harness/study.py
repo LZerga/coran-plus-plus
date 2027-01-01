@@ -29,7 +29,7 @@ from pathlib import Path
 
 import yaml
 
-from . import __version__, comparison, concepts, families, frames, matrix, root_identity, sheet, validation
+from . import __version__, comparison, reading_checks, root_cases, concepts, families, frames, matrix, root_identity, sheet, validation
 from . import profile as profiles
 from .labels import meta_line, t
 from .segmentation import selected_scheme
@@ -50,7 +50,7 @@ class StudySettings:
 
 
 def settings_hash(config: dict) -> str:
-    text = json.dumps(config, sort_keys=True, ensure_ascii=False) + __version__
+    text = json.dumps(config, sort_keys=True, ensure_ascii=False) + __version__ + root_cases.digest() + reading_checks.digest()
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 
 
@@ -187,6 +187,7 @@ def run(connection: sqlite3.Connection, root: str, config: dict, out_root: Path,
     informative = _informative_dimensions([built[f] for f in forms if len(built[f].rows) >= 3])
     report = _report(found, forms, built, findings, pair_rows, root_families, informative, meta, config, scheme, with_stats,
                      root_frames, root_concepts, context)
+    report = "\n".join(root_cases.notice(connection, root=found.root)) + report  # divergent roots (Q46)
     report += _file_list(folder, forms, built)
     (folder / "01_القوالب.md").write_text(frames.render(root_frames, meta, detail=True), encoding="utf-8")
     from . import visuals

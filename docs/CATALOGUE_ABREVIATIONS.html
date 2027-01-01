@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Catalogue des abréviations</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1a1a1a; line-height: 1.4; }
+  h1 { font-size: 19pt; margin: 0 0 2mm 0; }
+  .sub { color: #555; margin: 0 0 5mm 0; }
+  h2 { font-size: 13pt; margin: 6mm 0 2mm 0; padding: 1.5mm 3mm; background: #eef2f7; border-left: 4px solid #3b5b8c; break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #c9cfd8; padding: 1.4mm 2.2mm; vertical-align: top; text-align: left; }
+  th { background: #f5f6f8; font-weight: 600; font-size: 9.5pt; }
+  td.code { width: 19%; font-weight: 700; white-space: nowrap; }
+  td.ex { width: 30%; }
+  .ar { font-family: "Traditional Arabic", "Arabic Typesetting", "Segoe UI", serif; font-size: 13pt; direction: rtl; unicode-bidi: isolate; }
+  .note { font-size: 9.5pt; color: #444; margin: 1mm 0 2mm 0; }
+  .warn { border: 1px solid #d9a441; background: #fdf6e8; padding: 2mm 3mm; margin: 2mm 0 3mm 0; font-size: 10pt; }
+  .box { border: 1px solid #3b5b8c; padding: 2.5mm 3.5mm; margin-bottom: 3mm; }
+  .box b { color: #3b5b8c; }
+  .foot { margin-top: 6mm; font-size: 9pt; color: #666; border-top: 1px solid #ccc; padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<h1>Catalogue des abréviations</h1>
+<p class="sub">Les codes, sigles et numéros que l'on trouve dans A_TRANCHER, QUESTIONS, DECISIONS, SPEC et dans les rapports.
+Mis à jour le 2026-11-13. Le sens de chaque code vient du SPEC (§ indiqué) ou de DECISIONS.</p>
+
+<div class="box">
+<b>Les plus fréquents, en une ligne chacun</b><br>
+<b>E0 à E4</b> : comment deux mots se ressemblent (identiques → racine différente).<br>
+<b>O1 à O5</b> : ce qui change d'un segment à l'autre (ajout, remplacement, inversion…).<br>
+<b>R1, R2, R3</b> : le type de la paire de segments : R1 = <span class="ar">تطابق</span> ; R2 = <span class="ar">تشابه</span> ; R3 = <span class="ar">اختلاف</span>.<br>
+<b>D-06, D-09…</b> : une décision de méthode (fichier DECISIONS). <b>Q33, Q41…</b> : une question de développement (fichier QUESTIONS).
+</div>
+
+<h2>1. Numéros des questions et des renvois</h2>
+<table>
+<tr><th>Abréviation</th><th>Sens</th><th>Exemple</th></tr>
+<tr><td class="code">D-01 … D-25</td><td>Décision de méthode, venue de la conception. Fichier <i>DECISIONS.md</i>. Elle l'emporte sur une question Q.</td><td class="ex">D-04 : la voyelle finale est à part.</td></tr>
+<tr><td class="code">Q1 … Q66</td><td>Question ou constat né du code. Fichier <i>QUESTIONS.md</i> (index) ; le détail ancien est dans <i>docs/archives</i>.</td><td class="ex">Q41 : synthèse sans plafond.</td></tr>
+<tr><td class="code">§2.3</td><td>Paragraphe du fichier SPEC.md (la spécification).</td><td class="ex">§2.3 = niveau 1, comparaison de deux segments.</td></tr>
+<tr><td class="code">C01 … C29</td><td>Cas de racine divergente : le corpus d'origine et sa version corrigée ne donnent pas la même racine (Q46).</td><td class="ex">C01 = <span class="ar">ٱلنَّاس</span>, racine <span class="ar">نوس</span> ou <span class="ar">أنس</span>.</td></tr>
+<tr><td class="code">34:36:5</td><td>Référence : sourate : verset : mot. « 16:75 mots 4-9 » = mots 4 à 9 du verset 16:75.</td><td class="ex">45:3 = sourate 45, verset 3.</td></tr>
+</table>
+
+<h2>2. Codes E — relation entre deux mots (SPEC §2.2)</h2>
+<table>
+<tr><th>Code</th><th>Sens</th><th>Exemple du document</th></tr>
+<tr><td class="code">E0</td><td>Forme identique.</td><td class="ex"><span class="ar">يقدر = يقدر</span></td></tr>
+<tr><td class="code">E1</td><td>Même base, une lettre ou un pronom ajouté ou retiré.</td><td class="ex"><span class="ar">على ~ عليه</span></td></tr>
+<tr><td class="code">E2</td><td>Même base, pronom changé.</td><td class="ex"><span class="ar">ربي ~ ربك</span></td></tr>
+<tr><td class="code">E3</td><td>Même racine, forme différente.</td><td class="ex"><span class="ar">يشاء ~ شيء</span> ، <span class="ar">الغيب ~ الغيوب</span></td></tr>
+<tr><td class="code">E4</td><td>Racine différente.</td><td class="ex"><span class="ar">الله ~ ربك</span></td></tr>
+<tr><td class="code">Ø</td><td>Absent : le mot n'a pas de correspondant dans l'autre segment.</td><td class="ex"><span class="ar">من عباده</span> / Ø</td></tr>
+</table>
+<p class="note">Ce sont des étiquettes pour compter et filtrer, pas des notes. « E0 &gt; E1 &gt; E2 &gt; E3 » (D-06) veut dire : E0 est plus proche que E1, E1 plus proche que E2, etc.</p>
+
+<h2>3. Codes O — opérations entre deux segments (SPEC §2.3)</h2>
+<table>
+<tr><th>Code</th><th>Sens</th><th>Exemple du document</th></tr>
+<tr><td class="code">O1</td><td>Ajout ou retrait d'un mot ou d'un bloc.</td><td class="ex"><span class="ar">من عباده</span> / Ø</td></tr>
+<tr><td class="code">O2</td><td>Remplacement d'un mot par un autre. Il est suivi du code E qui dit quelle sorte de remplacement.</td><td class="ex"><span class="ar">ربي → ربك</span></td></tr>
+<tr><td class="code">O2-E1 … O2-E4</td><td>Remplacement, avec sa sorte : O2-E2 = pronom changé ; O2-E3 = autre forme de la même racine ; O2-E4 = autre racine.</td><td class="ex"><span class="ar">ربي → ربك</span> = O2-E2</td></tr>
+<tr><td class="code">O3</td><td>Inversion (<span class="ar">تقديم وتأخير</span>) : les mêmes éléments dans un autre ordre.</td><td class="ex"><span class="ar">مما كسبوا على شيء / على شيء مما كسبوا</span></td></tr>
+<tr><td class="code">O4</td><td>Séparation : des mots collés d'un côté, séparés de l'autre par un mot inséré.</td><td class="ex">un bloc coupé par un mot ajouté</td></tr>
+<tr><td class="code">O5</td><td>Déplacement de la forme étudiée (début, milieu ou fin du segment).</td><td class="ex"><span class="ar">لا يقدر على شيء / ما يشاء ويقدر</span></td></tr>
+</table>
+
+<h2>4. Codes R — type d'une paire de segments (SPEC §2.3)</h2>
+<table>
+<tr><th>Code</th><th>Sens</th><th>Règle</th></tr>
+<tr><td class="code">R1</td><td><span class="ar">تطابق</span></td><td>Totale : segments égaux. Partielle : au moins un bloc identique de 2 mots ou plus.</td></tr>
+<tr><td class="code">R2</td><td><span class="ar">تشابه</span></td><td>Au moins 2 éléments communs (E0 à E3), en plus de la forme étudiée, avec au moins une opération.</td></tr>
+<tr><td class="code">R3</td><td><span class="ar">اختلاف</span></td><td>Aucun élément commun (E0 à E3), en plus de la forme étudiée.</td></tr>
+</table>
+
+<h2>5. Statuts d'un résultat (SPEC §2.9)</h2>
+<table>
+<tr><th>Français</th><th>Dans les rapports</th><th>Sens</th></tr>
+<tr><td class="code">Observé</td><td><span class="ar">ملاحظ</span></td><td>Visible dans les données, sans plus.</td></tr>
+<tr><td class="code">Décrit</td><td><span class="ar">موصوف</span></td><td>Nommé par la typologie (codes E, O, R).</td></tr>
+<tr><td class="code">Établi</td><td><span class="ar">مثبت إحصائيا</span></td><td>Décrit, et plus fréquent que dans le texte mélangé au hasard (contrôle aléatoire).</td></tr>
+<tr><td class="code">Robuste</td><td><span class="ar">ثابت في كل الروايات</span></td><td>Établi, et présent dans toutes les lectures. Aucun résultat n'a ce statut tant que les riwāyāt sont reportées (Q47).</td></tr>
+</table>
+
+<h2>6. Niveaux, étapes, lots, blocs : mêmes lettres, sens différents</h2>
+<div class="warn">Attention : les lettres A, B, C, D servent à quatre choses différentes. Le contexte dit laquelle.</div>
+<table>
+<tr><th>Abréviation</th><th>Sens</th></tr>
+<tr><td class="code">Niveau 0</td><td>Identité de la racine : formes employées dans le Coran par rapport aux formes possibles en arabe (§2.0).</td></tr>
+<tr><td class="code">Niveaux 1 à 5</td><td>1 : comparer deux segments ; 2 : familles ; 3 : matrice d'une famille ; 4 : entre familles ; 5 : toutes les formes d'une racine, puis leur comparaison.</td></tr>
+<tr><td class="code">Étapes 1 à 9, 3b, 6b</td><td>Étapes de travail du SPEC (§5). 3b = identité de la racine ; 6b = toutes les formes, puis leur comparaison.</td></tr>
+<tr><td class="code">Lots A à H</td><td>Ordre de travail de l'adaptation du code (docs/PLAN_ADAPTATION.md). Ex. : lot E = statistique (« المرحلة E » dans l'interface).</td></tr>
+<tr><td class="code">Blocs A, B, C, D de la fiche</td><td>Parties de la fiche d'une forme : A = carte d'identité ; B = compagnons ; C = familles, gabarits, matrices, usages isolés ; D = lectures.</td></tr>
+<tr><td class="code">Niveaux A, B, C<br>(étude des <span class="ar">المتشابهات</span>)</td><td>Longueur des segments comparés (Q65) : A = 5 cases et plus ; B = 4 cases ; C = 3 cases et moins (étude à part, par cadres).</td></tr>
+</table>
+
+<h2>7. Découpage du texte</h2>
+<table>
+<tr><th>Abréviation</th><th>Sens</th></tr>
+<tr><td class="code">souple</td><td>Découpage retenu (D-01) : un segment se termine aux marques <span class="ar">م</span>, <span class="ar">قلى</span>, <span class="ar">ج</span>, <span class="ar">صلى</span> et en fin de verset.</td></tr>
+<tr><td class="code">strict</td><td>Découpage gardé pour comparer : seulement <span class="ar">م</span>, <span class="ar">قلى</span> et la fin de verset.</td></tr>
+<tr><td class="code">case</td><td>Une case de la matrice = un mot tel qu'écrit. La <span class="ar">و</span> collée compte pour une case à part (D-02).</td></tr>
+<tr><td class="code">pivot</td><td>La forme étudiée, autour de laquelle on aligne les segments.</td></tr>
+</table>
+
+<h2>8. Statistique</h2>
+<table>
+<tr><th>Abréviation</th><th>Sens</th></tr>
+<tr><td class="code">contrôle aléatoire</td><td>On mélange les mots au hasard (permutation), on recompte, et on compare au texte réel. Un résultat n'est « établi » que s'il dépasse nettement le hasard.</td></tr>
+<tr><td class="code">p</td><td>Probabilité d'obtenir un résultat au moins aussi fort par hasard. Petite p = résultat solide. Ex. p = 0,005 : 5 chances sur 1 000.</td></tr>
+<tr><td class="code">p &lt; 0,001</td><td>Le hasard n'a jamais atteint ce résultat dans les tirages faits. On n'écrit jamais p = 0.</td></tr>
+<tr><td class="code">BH</td><td>Correction de Benjamini-Hochberg : quand on fait beaucoup de tests, elle relève la barre pour éviter les faux résultats.</td></tr>
+<tr><td class="code">Fisher</td><td>Test de Fisher : test exact pour un petit tableau (ex. 6 sur 6 contre 4 sur 4).</td></tr>
+<tr><td class="code">PMI</td><td>Information mutuelle ponctuelle : mesure combien deux mots vont ensemble plus souvent que le hasard.</td></tr>
+<tr><td class="code">log-likelihood</td><td>Rapport de vraisemblance : autre mesure de l'association de deux mots, plus sûre pour les mots rares.</td></tr>
+</table>
+
+<h2>9. Sources des données (data/SOURCES.md)</h2>
+<table>
+<tr><th>Sigle</th><th>Sens</th></tr>
+<tr><td class="code">Tanzil</td><td>Texte coranique (mushaf Hafs) avec ses marques de pause.</td></tr>
+<tr><td class="code">QAC</td><td>Quranic Arabic Corpus : l'annotation mot par mot (racines, lettres collées).</td></tr>
+<tr><td class="code">MASAQ</td><td>Autre annotation du Coran, utilisée pour contrôler les lettres collées.</td></tr>
+<tr><td class="code">KFGQPC</td><td>Complexe du roi Fahd pour l'impression du Coran (<span class="ar">مجمع الملك فهد</span>) : source des 8 riwāyāt.</td></tr>
+<tr><td class="code">OpenITI</td><td>Open Islamicate Texts Initiative : textes arabes anciens (dictionnaires, ouvrages sur les <span class="ar">المتشابهات</span>).</td></tr>
+<tr><td class="code">CC BY, CC BY-NC-SA</td><td>Licences. BY = citer l'auteur ; NC = pas d'usage commercial ; SA = partager sous la même licence.</td></tr>
+<tr><td class="code">DOI</td><td>Identifiant permanent d'une publication ou d'un jeu de données.</td></tr>
+<tr><td class="code">SHA-256</td><td>Empreinte d'un fichier : prouve qu'il n'a pas changé depuis son téléchargement.</td></tr>
+</table>
+
+<h2>10. Versions et termes techniques</h2>
+<table>
+<tr><th>Abréviation</th><th>Sens</th></tr>
+<tr><td class="code">v1</td><td>Premier programme (dossier src/quran_harness), celui de l'interface.</td></tr>
+<tr><td class="code">v2</td><td>Programme reconstruit (dossier v2/coranpp2), sur délégation, le 2026-10-27.</td></tr>
+<tr><td class="code">SPEC</td><td>La spécification de la méthode (SPEC.md).</td></tr>
+<tr><td class="code">MVP</td><td>Première version utilisable (étapes 1 à 5).</td></tr>
+<tr><td class="code">IA</td><td>Intelligence artificielle (étape 9, aide facultative).</td></tr>
+<tr><td class="code">CSV, JSON</td><td>Formats de fichiers de données (tableaux, listes).</td></tr>
+</table>
+
+<p class="foot">Une abréviation manque ? Signalez-la dans la conversation ; elle sera ajoutée ici.
+Source modifiable : docs/CATALOGUE_ABREVIATIONS.html.</p>
+
+</body>
+</html>

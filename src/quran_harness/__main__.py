@@ -206,7 +206,78 @@ def _identite(args: argparse.Namespace) -> int:
     if found is None:
         print(t("no_root"))
         return 1
-    _write(root_identity.render(found, meta), args.sortie)
+    from . import root_cases
+
+    _write("\n".join(root_cases.notice(connection, root=found.root)) + root_identity.render(found, meta), args.sortie)
+    return 0
+
+
+def _racines_divergentes(args: argparse.Namespace) -> int:
+    from . import root_cases
+
+    connection, meta = _open_database()
+    _write(root_cases.render_list(connection, meta, args.racine), args.sortie)
+    return 0
+
+
+def _cas_racine(args: argparse.Namespace) -> int:
+    from . import root_cases
+
+    connection, meta = _open_database()
+    case = root_cases.find(connection, args.cas)
+    if case is None:
+        print(f"Cas inconnu : {args.cas}. Liste : python -m quran_harness racines-divergentes")
+        return 1
+    _write(root_cases.render(connection, case, meta, args.racine), args.sortie)
+    return 0
+
+
+def _arbitrer(args: argparse.Namespace) -> int:
+    from . import root_cases
+    from .labels import t
+
+    connection, meta = _open_database()
+    case = root_cases.find(connection, args.cas)
+    if case is None:
+        print(f"Cas inconnu : {args.cas}. Liste : python -m quran_harness racines-divergentes")
+        return 1
+    entry = root_cases.save_arbitration(case, args.choix, args.auteur, args.justification, args.reference)
+    report = root_cases.apply(connection, load_config()["roots"]["default"])
+    print(f"{case.id} : {case.label} → {entry['choix']} ({entry['auteur']}, {entry['date']})")
+    print(t("rc_saved", path=root_cases.ARBITRATIONS_PATH))
+    _print_report(report)
+    print("Les études déjà faites gardent leurs résultats ; une nouvelle étude prend la décision en compte.")
+    return 0
+
+
+def _ecarts(args: argparse.Namespace) -> int:
+    from . import reading_checks
+    from .labels import meta_line
+
+    connection, meta = _open_database()
+    if args.forme:
+        query = "SELECT word_id FROM units WHERE form = ? OR skeleton = ? OR spelling = ?"
+        words = {i for (i,) in connection.execute(query, (args.forme,) * 3)}
+    else:
+        words = {i for (i,) in connection.execute("SELECT id FROM words")}
+    lines = [meta_line(meta), "", *reading_checks.section(connection, words, detail=True)]
+    _write("\n".join(lines), args.sortie)
+    return 0
+
+
+def _classer(args: argparse.Namespace) -> int:
+    from . import reading_checks
+    from .labels import t
+
+    connection, _ = _open_database()
+    variant = reading_checks.find(connection, args.type)
+    if variant is None:
+        print(f"Type d'écart inconnu : {args.type}. Liste : python -m quran_harness ecarts")
+        return 1
+    entry = reading_checks.save_class(variant, args.classe, args.auteur, args.justification, args.reference)
+    print(f"{variant.id} : {variant.label} → {entry['classe']} ({entry['auteur']}, {entry['date']})")
+    print(t("rv_saved", path=reading_checks.CLASSES_PATH))
+    print("Les fiches et études refaites ensuite en tiennent compte.")
     return 0
 
 
@@ -267,7 +338,9 @@ def _fiche_new(args: argparse.Namespace) -> int:
         others = "، ".join(f"{f} ({n})" for f, n in list(candidates.items())[1:])
         print(t("retained", typed=args.forme, form=form, n=candidates[form], others=others) + "\n")
     found = sheet.build(connection, form, selected_scheme(config), config, with_stats=args.stats)
-    _write(sheet.render(found, meta, config, detail=args.detail), args.sortie)
+    from . import root_cases
+
+    _write("\n".join(root_cases.notice(connection, form=form)) + sheet.render(found, meta, config, detail=args.detail), args.sortie)
     return 0
 
 
@@ -447,6 +520,38 @@ def main(argv: list[str] | None = None) -> int:
     p_identite.add_argument("racine")
     p_identite.add_argument("--sortie", help="fichier où écrire le résultat (UTF-8)")
     p_identite.set_defaults(func=_identite)
+
+    p_divergentes = sub.add_parser("racines-divergentes", help="cas où le corpus d'origine et sa version corrigée donnent une autre racine (Q46)")
+    p_divergentes.add_argument("--racine", help="seulement les cas qui touchent cette racine")
+    p_divergentes.add_argument("--sortie", help="fichier où écrire le résultat (UTF-8)")
+    p_divergentes.set_defaults(func=_racines_divergentes)
+
+    p_cas = sub.add_parser("cas-racine", help="un cas de racine divergente : les deux racines, ce que change chaque choix, لسان العرب")
+    p_cas.add_argument("cas", help="identifiant du cas (C01) ou son libellé (نوس → أنس)")
+    p_cas.add_argument("--racine", help="ne comparer que les formes de cette racine")
+    p_cas.add_argument("--sortie", help="fichier où écrire le résultat (UTF-8)")
+    p_cas.set_defaults(func=_cas_racine)
+
+    p_arbitrer = sub.add_parser("arbitrer", help="trancher un cas de racine divergente (décision de l'auteur)")
+    p_arbitrer.add_argument("cas", help="identifiant du cas (C01) ou son libellé")
+    p_arbitrer.add_argument("choix", choices=["origine", "corrigee"], help="origine : corpus QAC ; corrigee : version corrigée")
+    p_arbitrer.add_argument("--auteur", required=True)
+    p_arbitrer.add_argument("--justification", default="")
+    p_arbitrer.add_argument("--reference", default="", help="par exemple : لسان العرب، مادة نوس")
+    p_arbitrer.set_defaults(func=_arbitrer)
+
+    p_ecarts = sub.add_parser("ecarts", help="écarts des riwāyāt (lettres), par type, avec leur classement (Q47)")
+    p_ecarts.add_argument("--forme", help="seulement les écarts dans les mots de cette forme")
+    p_ecarts.add_argument("--sortie", help="fichier où écrire le résultat (UTF-8)")
+    p_ecarts.set_defaults(func=_ecarts)
+
+    p_classer = sub.add_parser("classer", help="classer un type d'écart : lecture (compte) ou prononciation (mis à part)")
+    p_classer.add_argument("type", help="identifiant du type d'écart (V001)")
+    p_classer.add_argument("classe", choices=["lecture", "prononciation"])
+    p_classer.add_argument("--auteur", required=True)
+    p_classer.add_argument("--justification", default="")
+    p_classer.add_argument("--reference", default="")
+    p_classer.set_defaults(func=_classer)
 
     p_paire = sub.add_parser("paire", help="niveau 1 : comparer deux passages autour d'une forme de référence")
     p_paire.add_argument("a", help="sourate:verset:début-fin (positions des mots), par exemple 34:36:1-8")

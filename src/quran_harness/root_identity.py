@@ -202,8 +202,9 @@ def identity(connection: sqlite3.Connection, root: str) -> Identity | None:
                           AND p.seg_no > s.seg_no),
                   EXISTS (SELECT 1 FROM word_segments p WHERE p.word_id = u.word_id AND p.tag = 'EMPH' AND p.kind = 'suffix')
            FROM units u JOIN word_segments s ON s.word_id = u.word_id
+           JOIN stem_roots r ON r.word_id = s.word_id AND r.seg_no = s.seg_no
            JOIN words w ON w.id = u.word_id
-           WHERE u.part != 1 AND u.aya > 0 AND s.kind = 'stem' AND s.root = ? ORDER BY u.id, s.seg_no""",
+           WHERE u.part != 1 AND u.aya > 0 AND s.kind = 'stem' AND r.root = ? ORDER BY u.id, s.seg_no""",
         (root,),
     ).fetchall()
     if not rows:

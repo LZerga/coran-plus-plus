@@ -58,6 +58,14 @@ class Finding:
     q_value: float  # corrected (associations) or equal to p
     status: str  # established | observed
     refs: tuple[str, ...] = ()
+    # Riwayat in which a counted difference changes a word the result rests on (reading_checks.py);
+    # None when the riwayat were not checked.
+    touched: tuple[str, ...] | None = None
+
+    @property
+    def robust(self) -> bool:
+        """Established, and the same in every riwaya compared (SPEC §2.9)."""
+        return self.status == ESTABLISHED and self.touched == ()
 
 
 # --- The cells as a corpus ----------------------------------------------------------------

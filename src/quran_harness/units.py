@@ -21,7 +21,7 @@ import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import alt_roots
+from . import alt_roots, root_cases
 from .config import load_config
 from .index import ALEF, ALEF_WASLA, _word_forms, search_key
 from .ingest import DB_PATH
@@ -58,11 +58,12 @@ CREATE INDEX units_by_form ON units (form);
 CREATE INDEX units_by_skeleton ON units (skeleton);
 CREATE INDEX units_by_spelling ON units (spelling);
 
--- One row per cell and per root it carries. A detached waw carries none.
+-- One row per cell and per root it carries. A detached waw carries none. The roots are
+-- those of stem_roots: the corpus, except the cases the author decided otherwise (Q46).
 CREATE VIEW unit_roots AS
-SELECT DISTINCT u.id AS unit_id, s.root
-FROM units u JOIN word_segments s ON s.word_id = u.word_id
-WHERE u.part != 1 AND s.kind = 'stem' AND s.root IS NOT NULL;
+SELECT DISTINCT u.id AS unit_id, r.root
+FROM units u JOIN stem_roots r ON r.word_id = u.word_id
+WHERE u.part != 1;
 
 -- A cell belongs to the segment of its word.
 CREATE VIEW segment_units AS
@@ -190,6 +191,7 @@ def build(db_path: Path = DB_PATH, config: dict | None = None) -> dict[str, int]
             raise ValueError(f"{broken} mot(s) ne sont pas redonnés par leurs cases")
         connection.execute("INSERT OR REPLACE INTO meta VALUES ('form_settings', ?)", (repr(sorted(vars(settings).items())),))
         connection.commit()
+        arbitrated = root_cases.apply(connection, (config or load_config())["roots"]["default"])
         distinct = connection.execute("SELECT count(DISTINCT form), count(DISTINCT skeleton) FROM units WHERE aya > 0").fetchone()
     finally:
         connection.close()
@@ -198,6 +200,7 @@ def build(db_path: Path = DB_PATH, config: dict | None = None) -> dict[str, int]
         "واو de conjonction mises à part": detached,
         "formes distinctes (الشكل intérieur, sans voyelle finale)": distinct[0],
         "squelettes distincts": distinct[1],
+        **arbitrated,
     }
 
 

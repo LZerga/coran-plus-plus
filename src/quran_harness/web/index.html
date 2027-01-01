@@ -18,6 +18,23 @@
     }
   }
   * { box-sizing: border-box; }
+  .case-banner { border: 1px solid var(--warn); border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; background: var(--panel); }
+  .case-banner h3 { margin: 0 0 6px; color: var(--warn); font-size: 18px; }
+  .case-banner ul { margin: 0; padding-inline-start: 18px; }
+  .case-banner li { margin: 4px 0; }
+  .case-banner button { font: inherit; font-size: 15px; padding: 2px 10px; margin-inline-start: 8px; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .case-view { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+  .case-decide { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 10px 0 4px; }
+  .case-decide input { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  .case-decide button.choose { font: inherit; font-weight: 700; padding: 6px 14px; border: none; border-radius: 6px;
+    background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  .variant-classify { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 8px 0 16px; padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .variant-classify input { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  td button.classify { font: inherit; font-size: 14px; padding: 1px 8px; margin: 2px 4px 2px 0; border: 1px solid var(--accent);
+    border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  td button.classify.current { background: var(--accent); color: var(--accent-ink); }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font: 17px/1.7 "Amiri", "Scheherazade New", "Traditional Arabic", "Segoe UI", "Tahoma", sans-serif; }
   header, main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
@@ -211,11 +228,137 @@ function attachPairCells() {
   }
 }
 
+// Roots on which the two annotations disagree (Q46): shown as soon as a root or a form touches one.
+// The author opens the case, sees what each choice gives, and decides on the spot.
+let lastQuery = null;
+
+function showCases(cases, root) {
+  if (!cases || !cases.length) return;
+  const banner = document.createElement("section");
+  banner.className = "case-banner";
+  const title = document.createElement("h3");
+  title.textContent = `تنبيه : ${cases.length} حالة جذر مختلف فيه بين المدونة الأصلية ونسختها المصححة`;
+  banner.append(title);
+  const list = document.createElement("ul");
+  for (const c of cases) {
+    const item = document.createElement("li");
+    const state = c.choice ? `حُسم : ${c.choice === "origine" ? "جذر المدونة الأصلية " + c.origin : "جذر النسخة المصححة " + c.corrected} (${c.author}، ${c.date})`
+                           : "لم يُحسم بعد : يُعمل بجذر المدونة الأصلية";
+    item.textContent = `${c.id} : ${c.label} — ${c.words} كلمة (${c.forms.join("، ")}) — ${state}`;
+    const open = document.createElement("button");
+    open.type = "button";
+    open.textContent = "عرض الاحتمالين والحسم";
+    open.addEventListener("click", () => openCase(c.id, root, banner));
+    item.append(open);
+    list.append(item);
+  }
+  banner.append(list);
+  $("#result").prepend(banner);
+}
+
+async function openCase(id, root, banner) {
+  let view = $(".case-view", banner);
+  if (!view) { view = document.createElement("div"); view.className = "case-view"; banner.append(view); }
+  view.innerHTML = "<p class='legend'>…</p>";
+  const params = { id };
+  if (root) params.racine = root;
+  const response = await fetch("/api/cas?" + new URLSearchParams(params));
+  const body = await response.json();
+  if (!response.ok) { view.innerHTML = ""; notice(body.detail, true); return; }
+  view.innerHTML = body.html;
+  const c = body.case;
+  const decide = document.createElement("div");
+  decide.className = "case-decide";
+  decide.innerHTML = `<label>الاسم <input name="auteur" required></label>
+    <label>التعليل <input name="justification" size="30"></label>
+    <label>المرجع <input name="reference" size="24" placeholder="لسان العرب، مادة …"></label>`;
+  for (const [choice, label] of [["origine", "إبقاء جذر المدونة الأصلية " + c.origin], ["corrigee", "اعتماد جذر النسخة المصححة " + c.corrected]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choose";
+    button.textContent = label;
+    button.addEventListener("click", () => decideCase(id, choice, decide));
+    decide.append(button);
+  }
+  // The choice comes first, right under the title of the case: the tables and the witness follow.
+  const heading = $("h2", view);
+  if (heading) heading.after(decide); else view.prepend(decide);
+  view.scrollIntoView({ block: "start" });
+}
+
+async function decideCase(id, choice, box) {
+  const field = (name) => $(`input[name=${name}]`, box).value.trim();
+  if (!field("auteur")) { notice("الاسم مطلوب لتسجيل الحكم", true); return; }
+  const response = await fetch("/api/arbitrage", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ cas: id, choix: choice, auteur: field("auteur"), justification: field("justification"), reference: field("reference") }),
+  });
+  const body = await response.json();
+  if (!response.ok) { notice(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail), true); return; }
+  if (lastQuery) {
+    notice(`حُفظ الحكم في الحالة ${id} (data/arbitrages_racines.yaml) وطُبق. أعيد الحساب.`);
+    lastQuery.requestSubmit();
+  } else {
+    notice(`حُفظ الحكم في الحالة ${id} (data/arbitrages_racines.yaml) وطُبق. هذه الدراسة محفوظة قبله : أعد الدراسة ليؤخذ الحكم بالحسبان.`);
+  }
+}
+
+// Differences of the riwayat in the segments of a form (Q47). The author classes each type on the spot:
+// a reading (another word, it counts against robustness) or a pronunciation (the same word, kept apart).
+function attachVariantButtons(variants) {
+  if (!variants || !variants.length) return;
+  const byId = new Map(variants.map((v) => [v.id, v]));
+  const rows = [...document.querySelectorAll("#result td:first-child")].filter((cell) => byId.has(cell.textContent.trim()));
+  if (!rows.length) return;
+  const hint = [...document.querySelectorAll("#result p")].find((p) => p.textContent.includes("quran_harness classer"));
+  const box = document.createElement("div");
+  box.className = "variant-classify";
+  let saved = "";
+  try { saved = localStorage.getItem("auteur") || ""; } catch (e) { /* storage blocked: the field stays empty */ }
+  box.innerHTML = `<span>للتصنيف :</span>
+    <label>الاسم <input name="auteur" required></label>
+    <label>التعليل <input name="justification" size="28"></label>
+    <label>المرجع <input name="reference" size="22"></label>`;
+  $("input[name=auteur]", box).value = saved;
+  if (hint) hint.remove();
+  rows[0].closest("table").before(box);  // the name first, then the buttons of each type
+  for (const cell of rows) {
+    const v = byId.get(cell.textContent.trim());
+    const target = cell.parentElement.lastElementChild;
+    target.append(document.createElement("br"));
+    for (const [choice, label] of [["lecture", "قراءة"], ["prononciation", "نطق"]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "classify" + (v.class === choice ? " current" : "");
+      button.textContent = label;
+      button.title = choice === "lecture" ? "لفظ آخر : يُعد في الحكم بالثبات" : "اللفظ نفسه منطوقا بغير هذا : لا يُعد";
+      button.addEventListener("click", () => classifyVariant(v.id, choice, box));
+      target.append(button);
+    }
+  }
+}
+
+async function classifyVariant(id, choice, box) {
+  const field = (name) => $(`input[name=${name}]`, box).value.trim();
+  if (!field("auteur")) { notice("الاسم مطلوب لتسجيل التصنيف", true); $("input[name=auteur]", box).focus(); return; }
+  try { localStorage.setItem("auteur", field("auteur")); } catch (e) { /* not kept: no harm */ }
+  const response = await fetch("/api/classement", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type: id, classe: choice, auteur: field("auteur"), justification: field("justification"), reference: field("reference") }),
+  });
+  const body = await response.json();
+  if (!response.ok) { notice(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail), true); return; }
+  notice(`حُفظ تصنيف ${id} (data/classement_variantes.yaml). أعيد الحساب.`);
+  if (lastQuery) lastQuery.requestSubmit();
+}
+
 forms.racine.addEventListener("submit", async (event) => {
   event.preventDefault();
   const body = await ask("/api/racine", { q: forms.racine.q.value }, $("button.go", forms.racine));
   if (!body) return;
   display(body.html);
+  lastQuery = forms.racine;
+  showCases(body.cases, body.root);
   formButtons(body.forms, "صيغ الجذر في القرآن (اضغط لفتح البطاقة) :");
 });
 
@@ -226,6 +369,9 @@ forms.fiche.addEventListener("submit", async (event) => {
                          $("button.go", f));
   if (!body) return;
   display(body.html);
+  lastQuery = forms.fiche;
+  showCases(body.cases, null);
+  attachVariantButtons(body.variants);
   attachPairCells();
   const others = body.candidates.filter((c) => c.form !== body.form);
   formButtons(others, others.length ? "الكتابة تشمل صيغا أخرى أيضا :" : "");
@@ -267,6 +413,8 @@ async function openStudyFile(path) {
   if (!body) return;
   $("#forms").innerHTML = "";
   display(body.html);
+  lastQuery = null;  // a study is a saved report: a decision applies to the next study, not to this one
+  showCases(body.cases, body.root);
   const dir = body.path.split("/").slice(0, -1).join("/");
   for (const link of document.querySelectorAll("#result a[data-file]")) {
     link.addEventListener("click", (event) => {
