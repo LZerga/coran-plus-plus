@@ -30,7 +30,7 @@ def _isoles(f: FM.Forme) -> set[tuple[int, int]]:
 
 
 def lire_paire(A: list[P.El], B: list[P.El], Q: set[str]) -> dict:
-    res = P.compare(A, B)
+    res = P.aligner(A, B)
     f1 = FM.forme(A, B, Q, res, sans_isoles=True)
     f3 = FM.forme(A, B, Q, res, sans_isoles=True, regle="sans_racine")
     ecarts = [(A[i + k].form, A[i + k].root or "", B[j + k].root or "") for i, j, n in f1.blocs for k in range(n)
@@ -140,7 +140,7 @@ def controle_isoles(lignes: list[dict], T, Q: set[str], graine: int = GRAINE, ti
     pop = []
     for x in lignes:
         A, B = T[x["a"]].seg.els, T[x["b"]].seg.els
-        res = P.compare(A, B)
+        res = P.aligner(A, B)
         f1 = FM.forme(A, B, Q, res, sans_isoles=True)
         dans = {k for i, _, n in f1.blocs if n > 1 for k in range(i, i + n)}
         ws = sorted({A[i].form for i in range(len(A)) if i not in dans and A[i].form in frequents}

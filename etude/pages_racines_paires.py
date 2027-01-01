@@ -46,7 +46,7 @@ def page_racines_paires(rs: dict[str, RP.RacineP], s: dict) -> str:
 <h1>Les racines dans les paires : quelle صيغة en face de quelle autre</h1>
 <p>Cette page ne regarde que les paires (segments souples). Quand deux textes se ressemblent, un mot peut avoir en face de lui
 une autre <bdi>صيغة</bdi> de sa racine : c'est un <b>face-à-face</b>. Il est lu sur les couleurs du registre : orange, la même
-base (une lettre ou un pronom change) ; violet, une autre base de la même racine. Pour une racine prise en elle-même, dans
+base (une lettre, un pronom ou une terminaison change) ; violet, une autre base de la même racine. Pour une racine prise en elle-même, dans
 tout le Coran : <a href='ensembles.html'>les racines dans le Coran</a>.</p>
 <p><b>Deux comptes.</b> Les <b>paires</b> disent combien de fois on rencontre le face-à-face ; un passage qui revient souvent y
 pèse beaucoup. Les <b>endroits</b> disent combien de mots différents du Coran s'y trouvent. Les dix racines aux paires les plus

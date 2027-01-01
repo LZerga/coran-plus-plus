@@ -118,7 +118,7 @@ def paires_courtes(T, Q: set[str]) -> dict:
     cand = {(a, b) for ks in post.values() for a in ks for b in ks if a < b}
     une_zone, par_base = [], 0
     for a, b in cand:
-        res = P.compare(T[a].seg.els, T[b].seg.els, None)
+        res = P.aligner(T[a].seg.els, T[b].seg.els)
         k = collections.Counter(c for _, c in res.matches.values())
         if k[0] >= 2 and len(PO.zones(res)) == 1:
             une_zone.append((a, b))
@@ -154,7 +154,7 @@ def sondes(units, cs: dict, ca: dict, params) -> dict:
             post[w].add(k)
     deux = []
     for a, b in sorted({(a, b) for ks in post.values() for a in ks for b in ks if a < b} - tout):
-        res = P.compare(T[a].seg.els, T[b].seg.els, None)
+        res = P.aligner(T[a].seg.els, T[b].seg.els)
         if sum(c == 0 for _, c in res.matches.values()) >= 2 and len(PO.zones(res)) == 1:
             deux.append((a, b))
     out["courts"] = {"textes": cs["textes_courts"], "occurrences": cs["occurrences_courts"], "paires": len(deux),

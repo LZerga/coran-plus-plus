@@ -28,8 +28,8 @@ def ordre_inverse(params: dict) -> str:
 
 
 def alignement(params: dict) -> str:
-    """Le choix des mots seuls dans l'alignement de la description (M-98) : `proche` par défaut, `ordre_a` (avant)."""
-    return (params.get("description") or {}).get("alignement", "proche")
+    """Le choix des mots seuls dans l'alignement de la description (M-148) : `colle` (M-148), `proche` (M-98), `ordre_a` (avant)."""
+    return (params.get("description") or {}).get("alignement", P.LECTURE)
 
 
 def huruf(params: dict) -> str | None:

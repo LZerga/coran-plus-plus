@@ -1,11 +1,11 @@
 """Les mots communs d'une paire, en couleur : la description d'une paire (M-88 ; règle de M-95, décisions M-93 (2), (3) ;
 M-96 : même base et même racine distinguées, l'ordre inverse lu entre voisins).
 
-Lu sur le seul alignement du comparateur (`pairs.compare`, mots seuls choisis « au plus proche », M-98), sans forme, sans
+Lu sur le seul alignement du comparateur (`pairs.compare`, le mot collé à la partie commune d'abord, M-148, puis « au plus proche », M-98), sans forme, sans
 trou, sans seuil :
 - `b` : mot identique aligné dans une suite d'au moins deux mots identiques alignés qui se suivent des deux côtés ;
 - `s` : mot identique aligné seul (« mot seul partagé ») ; `w` : la même chose pour la واو ;
-- `r` : couple aligné de même base (codes 1, 2 du comparateur : une lettre ou un pronom change) ou de même racine
+- `r` : couple aligné de même base (codes 1, 2 du comparateur : une lettre, un pronom ou une terminaison change) ou de même racine
   (code 3 : une autre base), où qu'il soit ; deux couleurs (M-96 (1)) ;
 - `.` : le reste (sans couleur) ;
 - `h` (M-108, règle des حروف, paramètre `description.huruf`) : un حرف qui n'est pas commun (non ancré : en plus,
@@ -49,10 +49,10 @@ _JETON = re.compile(r"^([bswr])(\d+)(?:=(\d))?(?::([^+]*))?((?:\+[a-z]+)*)$")
 
 def codes(A: list[P.El], B: list[P.El], Q: set[str] | None = None,
           res: P.PairResult | None = None, ordre: str = "voisins",
-          alignement: str = "proche", huruf: str | None = None) -> tuple[list[str], list[str]]:
+          alignement: str = P.LECTURE, huruf: str | None = None) -> tuple[list[str], list[str]]:
     """Les jetons des mots de A et de B (`Q` n'est plus lu : la règle ne dépend d'aucune liste de mots) ; `ordre` : la
     règle de la marque « ordre inverse » (`voisins`, M-96 (2) ; `places_uniques`, M-95) ; `alignement` : le choix des mots
-    seuls (`proche`, M-98 ; `ordre_a`, l'ancienne lecture de gauche à droite)."""
+    seuls (`colle`, M-148 ; `proche`, M-98 ; `ordre_a`, l'ancienne lecture de gauche à droite)."""
     res = res or P.compare(A, B, choix=alignement)
     sorte: dict[int, str] = {}
     blocs = FM._blocs(res)
@@ -209,7 +209,7 @@ def sorte(tok: str) -> str:
 
 def titre_r(c: int | None, r: str | None) -> str:
     if c in (1, 2):
-        quoi = "même base (une lettre ou un pronom change)" if c == 1 else "même base (le pronom change)"
+        quoi = "même base (une lettre, un pronom ou une terminaison change)" if c == 1 else "même base (le pronom change)"
         return f"{quoi}, racine {r}" if r else quoi
     return f"même racine {r} (une autre base)" if r else "même racine (une autre base)"
 
@@ -243,7 +243,7 @@ LEGENDE = ("<div class='legende'><span class='cb'>identiques, en suite</span><sp
            "<span class='aide'>au survol : le vis-à-vis, la racine, « place non unique »</span></div>")
 LEGENDE_LONGUE = ("<p class='small'>Les couleurs (M-95, M-96) : <b>bleu</b>, des mots identiques qui se suivent dans les "
                   "deux textes ; <b>vert</b>, un mot identique seul (la واو seule est seulement soulignée) ; <b>orange</b>, la "
-                  "même base, الجذع (une lettre ou un pronom change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>violet</b>, la "
+                  "même base, الجذع (une lettre, un pronom ou une terminaison change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>, <span class='ar-i'>كَافِر / كَٰفِرِين</span>) ; <b>violet</b>, la "
                   "même racine (une autre base : <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>) ; sans couleur, ce qui "
                   "diffère ; en <b>gris pointillé</b>, un حرف qui ne se répète pas avec un mot commun : il appartient à la vue des حروف "
                   "(M-108). ⇄ <b>ordre inverse</b> : deux voisins (mots ou suites, rien entre eux ou une و) qui échangent "

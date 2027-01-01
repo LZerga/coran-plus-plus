@@ -66,7 +66,7 @@ def calculer(sorties=SORTIES) -> tuple[dict, dict]:
     for x in rows:
         a, b = idx[x["texte_a"]], idx[x["texte_b"]]
         A, B = T[a].seg.els, T[b].seg.els
-        res = FM.P.compare(A, B)
+        res = FM.P.aligner(A, B)
         f, g = FM.forme(A, B, Q, res), FM.forme(A, B, Q, res, sans_isoles=True)
         paires.append({"type": x.get("type_ancien") or x["type"], "a": a, "b": b, "f": f, "g": g, "x": x, **dims(f, g)})
     out: dict = {"paires": len(paires)}
@@ -126,7 +126,7 @@ def calculer(sorties=SORTIES) -> tuple[dict, dict]:
             if a is None or b is None:
                 continue
             A, B = T[a].seg.els, T[b].seg.els
-            res = FM.P.compare(A, B)
+            res = FM.P.aligner(A, B)
             f, g = FM.forme(A, B, Q, res), FM.forme(A, B, Q, res, sans_isoles=True)
             jug.append({"validation": nom, "reponse": rep_.get(int(c["num"]), ""), **dims(f, g)})
     vals = {"forme": FM.FORMES, "continuite": FM.CONTINUITE, "plus_long": FM.TAILLES, "bords": FM.BORDS,

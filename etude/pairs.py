@@ -5,7 +5,7 @@ E0 same form · E1 same base, letter or pronoun added/removed · E2 same base, p
 changed · E3 same root, other base · E4 otherwise (only used for replacements).
 
 Alignment (in this order): the pivot (if any) · E0 blocks of ≥ 2 units, longest first,
-wherever they are · single elements by decreasing proximity E0, E1, E2, E3, preferring
+wherever they are · with "colle" (M-148) the couple glued to a common part, same form, base or root · single elements by decreasing proximity E0, E1, E2, E3, preferring
 the partner that keeps the word order · E4 replacement when exactly one unit is left on
 each side between the same two anchors (Q29).
 """
@@ -14,10 +14,14 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import json
 import re
 from dataclasses import dataclass, field
 
 from . import text as T
+from .chemins import ETUDE_DIR
+
+TERMINAISONS = ETUDE_DIR / "terminaisons.json"          # M-148 : écrit par `terminaisons`
 
 CODE_W = {0: 1.0, 1: 0.75, 2: 0.75, 3: 0.5}
 
@@ -65,7 +69,7 @@ NOMS_COMME_UN_VERBE = _ordre({("صَدَقَة", "صدق"), ("مَرَّة", "م
 
 
 @functools.lru_cache(maxsize=None)
-def base_commune(form: str, base: str, root: str | None) -> str:
+def base_ecrite(form: str, base: str, root: str | None) -> str:
     """M-126, complétée par M-134 : la base sans ce qui ne tient qu'à l'écriture ou à la découpe.
     - La hamza change de chaise selon ce qui suit (أَوْلِيَاء, أَوْلِيَاؤهم, شُرَكَٰؤُا) ou ce qui précède (ءَايَٰت, بِـَٔايَٰت ; إِذَا, أَءِذَا).
     - ى s'écrit ي devant une terminaison (وَلِىّ, وَلِيّا) ; ۧ est un ي ; le petit alif est un alif (كِتَٰب, كِتَاب ; صَلَوٰة, صَلَاتهم).
@@ -73,7 +77,7 @@ def base_commune(form: str, base: str, root: str | None) -> str:
     - ة s'écrit ت devant un pronom, et parfois sans lui (رَحْمَة, رَحْمَته, رَحْمَت) : la même base, écrite avec ت.
     - Le ا muet après و tombe (يَدْعُوا, يَدْعُوه).
     - La dernière lettre de la racine, fondue dans le pronom, est rendue : ءَامَنَّا = ءَامَن + نا ; كُنَّا = كُن + نا ; مِتُّم = مِت + تم.
-    Restent différents : les terminaisons (كَٰفِرُون, كَٰفِرِين ; أَبُو, أَبَا), les mots raccourcis (يَكُن, يَك) et ذَٰلِك, هَٰذَا."""
+    Restent différents : les terminaisons أَبُو, أَبَا, les mots raccourcis (يَكُن, يَك) et ذَٰلِك, هَٰذَا."""
     r = root or ""
     if r == "أله" and form.endswith(LLAH):
         return "\u0671\u0644" + LLAH
@@ -113,6 +117,26 @@ def base_commune(form: str, base: str, root: str | None) -> str:
     return UN_PAR_UN.get((b, r), b)
 
 
+@functools.lru_cache(maxsize=1)
+def _terminaisons() -> dict[tuple[str, str], tuple[str, str]]:
+    """{(base, racine) : (la base sans sa terminaison, la terminaison)} (M-148)."""
+    if not TERMINAISONS.exists():
+        return {}
+    return {(x["base"], x["racine"]): (x["reste"], x["fin"]) for x in json.loads(TERMINAISONS.read_text(encoding="utf-8"))}
+
+
+@functools.lru_cache(maxsize=None)
+def base_commune(form: str, base: str, root: str | None) -> str:
+    """La base du mot : sans ce qui ne tient qu'à l'écriture (`base_ecrite`, M-126, M-134), ni la terminaison du pluriel en ون / ين ou du duel (M-148)."""
+    b = base_ecrite(form, base, root)
+    return _terminaisons().get((b, root or ""), (b, ""))[0]
+
+
+def terminaison(form: str, base: str, root: str | None) -> str:
+    """ون, ين, ان… si le mot en porte une (M-148), sinon rien."""
+    return _terminaisons().get((base_ecrite(form, base, root), root or ""), ("", ""))[1]
+
+
 def els_from(df) -> list[El]:
     out = []
     for r in df.itertuples(index=False):
@@ -120,6 +144,11 @@ def els_from(df) -> list[El]:
         b = base_commune(r.form, r.base, root)
         out.append(El(r.form, b, root, r.kind, bool(r.has_pron), bool(r.has_prefix), r.ref, "" if b == r.base else r.base))
     return out
+
+
+def fin(e: El) -> str:
+    """La terminaison du mot (M-148) : كَٰفِرِين → ين ; rien s'il n'en a pas."""
+    return terminaison(e.form, e.ecrite or e.base, e.root)
 
 
 def annotes(els: list[El]) -> list[El] | None:
@@ -245,7 +274,8 @@ def _lis_keep(pairs: list[tuple[int, int]]) -> set[tuple[int, int]]:
     return keep
 
 
-CHOIX = ("ordre_a", "proche")      # M-98
+CHOIX = ("ordre_a", "proche", "colle")      # M-98, M-148
+LECTURE = "colle"                  # M-148 : la règle unique de la description et de l'analyse ; les portes gardent « ordre_a »
 
 
 def _in_order(pairs: list[tuple[int, int]], cost) -> list[tuple[int, int]]:
@@ -327,6 +357,49 @@ def _singles_proche(A, B, matches, used_a, used_b) -> None:
             cand = [(a, b) for a, b in cand if a != i and b != j]
 
 
+def _suites(matches: dict) -> list[tuple[int, int, int]]:
+    """Les couples alignés qui se suivent dans les deux textes : (i, j, longueur)."""
+    out: list[tuple[int, int, int]] = []
+    for i in sorted(matches):
+        j = matches[i][0]
+        if out and out[-1][0] + out[-1][2] == i and out[-1][1] + out[-1][2] == j:
+            out[-1] = (out[-1][0], out[-1][1], out[-1][2] + 1)
+        else:
+            out.append((i, j, 1))
+    return out
+
+
+def _colle(A, B, matches, used_a, used_b) -> None:
+    """M-148 (la structure avant l'élément, décision de l'auteur) : le couple collé à une partie commune (le mot juste avant, ou juste après, dans
+    les deux textes) est pris avant tout mot seul, même identique, qui est ailleurs, s'il est identique, de même base ou de même racine. La partie
+    commune a au moins un mot plein. Le plus proche d'abord (E0, E1, E2, E3), puis la partie la plus longue ; et de proche en proche."""
+    bl = [b for b in _suites(matches) if any(A[k].content for k in range(b[0], b[0] + b[2]))]
+    bl.sort(key=lambda b: (-b[2], b[0], b[1]))
+    bord = {}
+    for k, (i, j, n) in enumerate(bl):
+        bord[(k, -1)], bord[(k, 1)] = (i - 1, j - 1), (i + n, j + n)
+    while True:
+        cand = []
+        for (k, s), (i, j) in bord.items():
+            if 0 <= i < len(A) and 0 <= j < len(B) and i not in used_a and j not in used_b:
+                c = code(A[i], B[j])
+                if c < 4:
+                    cand.append((c, -bl[k][2], k, s))
+        if not cand:
+            return
+        c, _, k, s = min(cand)
+        i, j = bord[(k, s)]
+        matches[i] = (j, c)
+        used_a.add(i)
+        used_b.add(j)
+        bord[(k, s)] = (i + s, j + s)
+
+
+def aligner(A: list[El], B: list[El]) -> PairResult:
+    """L'alignement de la description et de toute l'analyse (M-148)."""
+    return compare(A, B, choix=LECTURE)
+
+
 def compare(A: list[El], B: list[El], pivot: tuple[int, int] | None = None, choix: str = "ordre_a") -> PairResult:
     used_a, used_b = set(), set()
     matches: dict[int, tuple[int, int]] = {}
@@ -343,10 +416,12 @@ def compare(A: list[El], B: list[El], pivot: tuple[int, int] | None = None, choi
     if pivot:
         used_a.add(pivot[0])
         used_b.add(pivot[1])
-    if choix == "proche":
+    if choix == "colle":
+        _colle(A, B, matches, used_a, used_b)
+    if choix != "ordre_a":
         _singles_proche(A, B, matches, used_a, used_b)
     # single elements by decreasing proximity (A read left to right: "ordre_a")
-    for target in ((0, 1, 2, 3) if choix != "proche" else ()):
+    for target in ((0, 1, 2, 3) if choix == "ordre_a" else ()):
         for i in range(len(A)):
             if i in used_a:
                 continue

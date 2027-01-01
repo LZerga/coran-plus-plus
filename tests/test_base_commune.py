@@ -1,5 +1,7 @@
 """M-126 : la base commune, lue sur les vrais mots du corpus (l'ordre des signes y est celui du corpus)."""
 
+import json
+
 import pytest
 
 from etude import composition as CO
@@ -71,7 +73,10 @@ def test_m134_aucun_autre_mot_reuni(mots):
         r = r if isinstance(r, str) else None
         lemmes.setdefault((P.base_commune(f, x, r), r), {}).setdefault(x, set()).add(le)
     mauvais = {k for k, v in lemmes.items() if len(v) > 1 and any(not (v[a] & set().union(*(v[c] for c in v if c != a))) for a in v)}
-    assert {k[1] for k in mauvais} <= {"فأي", "وقي", "حسر"}, mauvais
+    assert {k[1] for k in mauvais if k[0] not in {x["reste"] for x in json.loads(P.TERMINAISONS.read_text(encoding="utf-8"))}} <= {"فأي", "وقي", "حسر"}, mauvais
+    # M-148 : avec les terminaisons, l'annotation donne parfois deux lemmes au même mot (مُهْتَدي, مُهْتَد ; ظالِم, ظالِمِي) ; relus un par un le 2027-01-01
+    relus = {"هدي", "ظلم", "بني", "لقي", "جمع", "أنث", "عدو", "حضر", "ولي", "علو", "أبو", "حسن", "هلك", "فري", "ردد", "بدو", "فتي", "بقي", "صلي"}
+    assert {k[1] for k in mauvais} <= {"فأي", "وقي", "حسر"} | relus, mauvais
 
 
 def test_m134_la_lettre_fondue_dans_le_pronom():

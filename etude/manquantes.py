@@ -272,8 +272,8 @@ def _entrees() -> str:
             f"<a href='registre_souple.html'>les paires</a>. La page montre les autres : celles où vous avez répondu « incertain » ou « non ». Elles restent dehors ; vous pouvez changer d'avis.</p>")
 
 
-def ecrire_table(L: list[D.Texte], ms: list[Manque], d: str) -> None:
-    with open(SORTIES / "tables" / f"manquantes_{d}.csv", "w", encoding="utf-8-sig", newline="") as g:
+def ecrire_table(L: list[D.Texte], ms: list[Manque], d: str, nom: str = "manquantes") -> None:
+    with open(SORTIES / "tables" / f"{nom}_{d}.csv", "w", encoding="utf-8-sig", newline="") as g:
         w = csv.writer(g)
         w.writerow(["sorte", "mots_pleins", "refs_a", "refs_b", "commun_a", "commun_b", "texte_a", "texte_b"])
         for m in ms:

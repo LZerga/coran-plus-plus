@@ -69,7 +69,7 @@ def formes_des_places(A: list[P.El], B: list[P.El], res: P.PairResult, f: FM.For
 def lire_paire(A: list[P.El], B: list[P.El], Q: set[str]) -> dict:
     """Les deux lectures d'une paire, et les couples de même racine (entrés dans la forme) ou de même base sans racine
     (restés dans le trou)."""
-    res = P.compare(A, B)
+    res = P.aligner(A, B)
     f1 = FM.forme(A, B, Q, res, sans_isoles=True)
     # un couple تشابه est dans un même trou (M-58) ; un mot de même racine aligné hors de son trou est un déplacement
     dans_trou = {(i, j) for t in f1.trous_lus for i, j, nat in t.couples if nat in FM.TACHABUH}

@@ -94,7 +94,7 @@ def scan(segs: list[Seg], max_ops: int = 2, min_share: float = 0.6):
             continue
         if abs(len(A) - len(B)) > max_ops * 3:
             continue
-        res = P.compare(A, B, None)
+        res = P.aligner(A, B)
         if n_ops(res) > max_ops:
             continue
         if res.common < max(2, min_share * max(len(A), len(B))):

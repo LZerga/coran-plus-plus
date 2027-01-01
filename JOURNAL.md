@@ -5509,3 +5509,25 @@ Demande de l'auteur : « assure-moi qu'il n'y a plus d'autres متشابهات p
   - Conséquence : si ون / ين s'enlèvent, `كَافِر` a lui aussi la même base. Question M-134 (3), reformulée.
   - Mesuré, couples aujourd'hui « même racine » qui passeraient à « même base » : ون / ين, 26 (16 avait été dit à l'auteur : les mots avec une lettre collée avaient été oubliés) ; avec le singulier et le duel, environ 103 en tout ; avec le féminin en ات, environ 290 de plus.
   - À ne pas toucher : `شَيَٰطِين`, `مَسَٰكِين`, `قُرُون`, où ين / ون sont dans le mot (pluriel brisé).
+
+### M-148 — La structure avant l'élément ; une seule base au singulier, au pluriel et au duel ; le X du segment seul ; la dernière recherche (2027-01-01)
+Les règles 1 et 2 ont été choisies après des essais sur les paires ; elles sont écrites avant le calcul entier.
+- **M-147 (1), tranchée : une seule règle pour l'analyse aussi, avec sa réserve : « prioriser le mot de même racine collé à la partie commune (la structure passe avant l'élément) ».** Mon avis demandé : il a raison. Essayé sur les 39 930 paires de segments :
+  1. *la règle* : les suites de mots identiques d'abord ; puis, à chaque bord d'une partie commune, le couple qui la touche dans les deux textes s'il est identique, de même base ou de même racine (le plus proche d'abord), et de proche en proche ; puis seulement les mots seuls, le plus près (M-98) ;
+  2. la partie commune doit avoir au moins un mot plein : `و مَا` n'attire rien. Même idée que M-104 et M-113. C'est ma précision, non la sienne ;
+  3. 219 paires changent, dont 113 sur un mot plein ; le nombre de mots face à face reste le même (141 identiques de moins, 76 de même base et 65 de même racine de plus). En échangeant les deux textes, 391 paires changent, contre 414 avant ;
+  4. nettement mieux : 22:70 / 28:78 `أَلَم تَعْلَم أَنّ ٱللَّه` / `أَوَلَم يَعْلَم أَنّ ٱللَّه` ; 2:190 / 9:111 `قَٰتِلُوا فِى سَبِيل ٱللَّه` / `يُقَٰتِلُون فِى سَبِيل ٱللَّه`. Discutable : 16:27 / 47:16, où `قَال` prend `قَالُوا`, collé, et laisse un `قَال` plus loin ;
+  5. dans le premier recensement (deux changements au plus), 3 paires sortent et 1 entre : leurs mots sont les mêmes, le compte des changements non (9:55 / 9:85 : `فَلَا` est maintenant en face de `لَا`). Elles restent au registre ;
+  6. cette règle sert partout (`pairs.LECTURE`) : registre, typologie, parties communes, troncs, familles, règles. Les portes gardent leur lecture (M-138), pour que rien ne sorte.
+- **M-99 (1), tranchée : « ok ».** La coupe reste comme elle est.
+- **M-134 (3), tranchée : « oui, une seule base ».** Singulier, pluriel en ون / ين, duel.
+  1. Une fin n'est enlevée que si l'annotation dit le mot pluriel masculin ou duel et que ce qui reste est son singulier. `شَيَٰطِين`, `مَسَٰكِين`, `قُرُون`, `سِنِين` ne bougent pas. Table relue mot à mot, suivie par git : `terminaisons.json` (620 bases, 2 464 mots).
+  2. Le ي du singulier est rendu : `مُهْتَدُون`, `مُهْتَدٍ` et `مُهْتَدِى` ont la même base. Les mots irréguliers sont traités un par un (`أَبَوَيْه` / `أَب`, `ٱلْأَعْلَوْن` / `ٱلْأَعْلَى`, `مُلَٰقُوا` / `مُلَٰقِيه`…).
+  3. Un contrôle qui existait (M-134 : deux mots réunis doivent avoir le même lemme) a montré cinq fausses réunions d'un nom et d'un verbe : `كَفَّيْه` / `كَفَّ`, `صَدَفَيْن` / `صَدَفَ`, `مَرَّتَيْن` / `فَمَرَّت`, `بَنُون` / `بَنَوْا`, `عَمُون` / `عَمِى`. Corrigées avant le calcul.
+  4. Aux portes : 8 paires entrent en segments, 2 en versets ; aucune ne sort.
+  5. Laissés : le féminin en ات (environ 290 couples) ; `هَاد` / `هَادِى`, le même phénomène au singulier seul.
+- **Le X du segment seul : il a raison.** X y marquait ce qui revient tel quel, donc ce qui est fixe. Maintenant une lettre est ce qui varie ; ce qui est fixe (les حروف, les mots qui reviennent) est écrit en toutes lettres. 64:1 : `X مَا فِى Y و مَا فِى Z`. Une racine qui revient sous une autre forme garde sa lettre : X, X′.
+  La typologie a le même défaut : `x ▢ y`, où x et y sont les parties communes ; et la répétition (M-89), où X est ce qui se répète. Question M-148 (1), rien de changé.
+- **La revue des portes, de la typologie et de la suite.** Voir « Fait ».
+- **La dernière recherche.** Les portes et M-141 cherchent des mots presque pareils, ou la même suite. Restaient des textes courts qui ont les mêmes racines sous d'autres formes ou dans un autre ordre. Règle dans `dernieres.py` : trois racines communes qui font les trois quarts du plus long, quatre qui en font 60 %, ou deux racines rares.
+  Il en reste : 65 questions fortes en segments (118 paires), 3 en versets ; et 270 plus faibles (أله, علم, قول…). Page « La dernière recherche : à juger ». Rien n'entre avant sa réponse.

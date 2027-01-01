@@ -75,7 +75,7 @@ def remplacements(r, classes, Q: set[str]) -> list[Remplacement]:
     out = []
     for c in classes:
         A, B = E[c.a], E[c.b]
-        res = P.compare(A, B)
+        res = P.aligner(A, B)
         f = FM.forme(A, B, Q, res, sans_isoles=True)
         vue = TB.vue({"composition": f.composition, "quantite": f.quantite, "trous": f.sorte_trous,
                       "marques": " | ".join(c.marques)})

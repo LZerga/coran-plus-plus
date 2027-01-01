@@ -59,7 +59,7 @@ def nature_mots(a: P.El, b: P.El) -> str:
     if P.meme_base(a, b):
         from . import text as T
         ca, cb = (_coupe().get(a.ref), _coupe().get(b.ref)) if a.ref and b.ref else (None, None)
-        if ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]):
+        if ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]) and not (P.fin(a) or P.fin(b)):
             return NATURES_MOTS[1]
         return NATURES_MOTS[0]
     if a.root and a.root == b.root:
@@ -325,7 +325,7 @@ def forme(A: list[P.El], B: list[P.El], Q: set[str], res: P.PairResult | None = 
     compte comme un mot à racine. Avec un ensemble de couples (i, j), seuls ceux-là (les couples d'un même trou). `regle` (M-84) : « surveilles » (un petit mot est un mot surveillé, Q) ou
     « sans_racine » (un petit mot est un mot sans racine dans l'annotation) ; « structure » (M-87, règle (c)) : aucun mot
     seul ne compte au milieu, quel qu'il soit."""
-    res = res or P.compare(A, B)
+    res = res or P.aligner(A, B)
     if isinstance(racines, (set, frozenset)):            # M-83 : seulement ces couples (ceux d'un même trou)
         garder = lambda i, j, c: (i, j) in racines and meme_racine(A, B, i, j, c)  # noqa: E731
     else:

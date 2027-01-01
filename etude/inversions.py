@@ -38,7 +38,7 @@ class Echange:
         return self.noms.most_common(1)[0][0]
 
 
-def unites(A: list[P.El], B: list[P.El], ca: list[str], alignement: str = "proche") -> list[tuple]:
+def unites(A: list[P.El], B: list[P.El], ca: list[str], alignement: str = P.LECTURE) -> list[tuple]:
     """Les échanges d'une paire dont la marque est restée dans la description : la règle des حروف (M-108) en efface."""
     res = P.compare(A, B, choix=alignement)
     blocs = FM._blocs(res)
@@ -57,7 +57,7 @@ def ecrire_unite(A: list[P.El], places: list[int], cle: bool) -> str:
     return " ".join(f"[{A[i].root}]" if A[i].root else A[i].base if cle else A[i].form for i in places)
 
 
-def ranger(rows: list[dict], textes: dict[str, list[P.El]], alignement: str = "proche") -> list[Echange]:
+def ranger(rows: list[dict], textes: dict[str, list[P.El]], alignement: str = P.LECTURE) -> list[Echange]:
     """Les échanges, celui qui a le plus de paires d'abord."""
     g: dict[tuple, Echange] = {}
     for x in rows:

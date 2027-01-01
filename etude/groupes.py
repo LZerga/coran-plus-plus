@@ -107,7 +107,7 @@ def aligner(els: list[list[P.El]], centre: int) -> list[Colonne]:
     for r, row in enumerate(els):
         if r == centre:
             continue
-        res = P.compare(row, ce, None)
+        res = P.aligner(row, ce)
         keep = sorted(P._lis_keep([(i, j) for i, (j, _) in res.matches.items()]))
         for i, j in keep:
             cols[j].cells[r] = i
@@ -176,7 +176,7 @@ def centre_matrice(r: Recensement, lignes: list[int]) -> int:
     autres a beaucoup de voisins mais aligne mal les clôtures."""
     def score(k):
         a = r.textes[k].seg.els
-        return (sum(P.compare(a, r.textes[j].seg.els, None).common for j in lignes if j != k), len(a), -k)
+        return (sum(P.aligner(a, r.textes[j].seg.els).common for j in lignes if j != k), len(a), -k)
     return max(lignes, key=score)
 
 

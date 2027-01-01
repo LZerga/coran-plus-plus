@@ -13,25 +13,29 @@ def _t(*ws):
     return out
 
 
-def test_64_1_x_devant_les_deux_termes():
-    """يُسَبِّح لِلَّه مَا فِى ٱلسَّمَٰوَٰت و مَا فِى ٱلْأَرْض : X = مَا فِى (مَا ici compté terme)."""
-    els = _t("يسبح", "لله", "ما", "فِى", "السموت", "و", "ما", "فِى", "الارض")
+def test_64_1_la_lettre_est_ce_qui_varie():
+    """M-148 : يُسَبِّح لِلَّه مَا فِى ٱلسَّمَٰوَٰت و مَا فِى ٱلْأَرْض : مَا فِى revient, il est fixe ; X, Y, Z varient (مَا ici compté terme)."""
+    els = _t("يسبح", "لله", "ما", "فِى", "سموت", "و", "ما", "فِى", "ارض")
     h = [e.form in ("و", "فِى") for e in els]
     f = SS.lire(els, h)
-    assert f["x"] == [("ما فِى", 2)]
-    assert f["formule_a"] == "يسبح لله X السموت و X الارض"
+    assert f["revient"] == [("ما فِى", 2)]
+    assert f["formule_ac"] == f["formule_a"] == "X ما فِى Y و ما فِى Z"
     assert f["moule"] == "[·] فِى [·] و [·] فِى [·]"
 
 
-def test_moule_repete_n_est_pas_un_x():
+def test_moule_repete_reste_ecrit():
     els = _t("و", "لَا", "Wa", "و", "لَا", "Wb")
-    h = [e.form in ("و", "لَا") for e in els]
-    f = SS.lire(els, h)
-    assert f["x"] == [] and f["moule_repete"] == [("و لَا", 2)]
+    f = SS.lire(els, [e.form in ("و", "لَا") for e in els])
+    assert f["revient"] == [] and f["moule_repete"] == [("و لَا", 2)] and f["formule_ac"] == "و لَا X و لَا Y"
 
 
-def test_racine_sous_une_autre_forme():
+def test_racine_sous_une_autre_forme_garde_sa_lettre():
     els = [P.El("ءامنوا", "ءامنوا", "امن", "root", False, False, "a"), P.El("و", "و", None, "harf", False, False, "b"),
            P.El("المؤمنين", "المؤمنين", "امن", "root", False, False, "c")]
     f = SS.lire(els, [False, True, False])
-    assert f["x"] == [] and f["racines"] == {"امن": 2} and f["formule_ac"] == "⟨امن⟩ و ⟨امن⟩"
+    assert f["revient"] == [] and f["racines"] == {"امن": 2}
+    assert f["formule_ac"] == "X و X′" and f["formule_a"] == "X و Y"
+
+
+def test_lettres_au_dela_de_onze():
+    assert [SS.lettre(n) for n in (0, 10, 11)] == ["X", "T", "X2"]

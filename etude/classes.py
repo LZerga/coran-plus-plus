@@ -56,7 +56,7 @@ def remplacements(r: Recensement, fiches) -> list[tuple[int, int, str, str]]:
     for f in fiches:
         if f.zones != 1:
             continue
-        res = P.compare(r.textes[f.a].seg.els, r.textes[f.b].seg.els, None)
+        res = P.aligner(r.textes[f.a].seg.els, r.textes[f.b].seg.els)
         if len(res.ops) != 1 or res.ops[0].kind != "O2" or len(res.ops[0].a) != 1 or len(res.ops[0].b) != 1:
             continue
         wa, wb = r.textes[f.a].forms[res.ops[0].a[0]], r.textes[f.b].forms[res.ops[0].b[0]]

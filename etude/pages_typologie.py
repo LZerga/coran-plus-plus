@@ -264,8 +264,8 @@ prend la relation la plus marquée de ses unités. Votre exemple, 6:12 / 64:1 : 
 DEF_ENTIER = {
     EN.NON: "chaque texte a des mots que l'autre n'a pas, ou les mots communs ne se suivent pas",
     EN.MOTS: "tous les mots du court se suivent dans le long, écrits pareil",
-    EN.BASES: "la même chose, mais un mot au moins change d'un pronom ou d'une lettre collée",
-    EN.MEME: "les deux textes ont les mêmes mots, du début à la fin ; seul un pronom, une lettre collée ou une واو seule change"}
+    EN.BASES: "la même chose, mais un mot au moins change d'un pronom, d'une lettre collée ou d'une terminaison",
+    EN.MEME: "les deux textes ont les mêmes mots, du début à la fin ; seul un pronom, une lettre collée, une terminaison ou une واو seule change"}
 
 
 def section_entier(rows: list[dict], d: str, rng: random.Random) -> str:
@@ -278,7 +278,7 @@ def section_entier(rows: list[dict], d: str, rng: random.Random) -> str:
                  f"{''.join(exemple(x, avec_type=False) for x in tirer([x for x in rows if x['entier'] == c], 3, rng))}</div></details>"
                  for c in EN.ORDRE[1:] if fr[c])
     return f"""<p>Votre demande (M-140) : dire quand <b>un texte est tout entier dans l'autre</b>, comme <bdi class='ar'>و حُور عِين</bdi> (56:22) dans
-<bdi class='ar'>كَذَٰلِك و زَوَّجْنَٰهم بِحُور عِين</bdi> (44:54). La واو seule ne compte pas. Quand les mots communs ne diffèrent que par une lettre ou un pronom, la
+<bdi class='ar'>كَذَٰلِك و زَوَّجْنَٰهم بِحُور عِين</bdi> (44:54). La واو seule ne compte pas. Quand les mots communs ne diffèrent que par une lettre, un pronom ou une terminaison, la
 forme (§ 3) ne le voit pas : elle ne lit que les mots écrits pareil. Dans l'analyse, un tel texte est le <b>tronc</b> d'une famille en arbre (M-139).</p>
 <dl class='defs'>{defs}</dl>
 {t}
@@ -444,12 +444,12 @@ def page_typologie_unique(rows: list[dict], d: str, o: dict | None = None) -> st
     corps = f"""
 {CSS}
 <h1>La typologie des متشابهات — {NOMS[d]}</h1>
-<p>Toute paire de متشابهات (deux textes presque identiques) est décrite par <b>trois questions</b>, du plus large au plus
+<p>Toute paire de متشابهات (deux textes qui se ressemblent) est décrite par <b>trois questions</b>, du plus large au plus
 fin : <b>où</b> est ce que les deux textes ont en commun (la forme), <b>de quoi</b> c'est fait (la composition), et
 <b>ce qui change</b> ailleurs (les trous et leurs natures) ; puis une <b>quatrième question</b> (M-89) : <b>ce qui se
 répète</b> dans chaque texte, et comment les deux textes se répondent (la répétition) ; et une <b>cinquième</b> (M-140) : <b>l'un est-il tout
 entier dans l'autre</b> ? Décision de l'auteur M-58 (2026-11-30). {_n(len(rows))}
-paires. Cette page réunit les trois anciennes entrées « Typologie », « Tableau général » et « Typologie en exemples »
+paires : toutes celles des portes, y compris celles qui se lisent maintenant ailleurs que dans le registre (<a href='epars_tri.html'>ce qui sort</a>). Cette page réunit les trois anciennes entrées « Typologie », « Tableau général » et « Typologie en exemples »
 (M-74).</p>
 <div class='sommaire'><b>Sommaire</b><ol>
 <li><a href='#lire'>Lire une paire en cinq questions</a></li><li><a href='#tableau'>Le tableau général</a></li>
@@ -504,7 +504,7 @@ commune, d'un seul tenant) ou <b>discontinue</b> (plusieurs morceaux) ; et la ta
 <p>La nature dit <b>ce qui change</b> dans un trou, mot par mot, avec les seules notions du document (forme, base,
 racine). Cinq catégories, treize natures. Pour deux mots face à face (تشابه, اختلاف), la nature est la relation de leurs
 bases, comme dans la <a href='typologie_mots.html'>typologie des mots</a> (M-103, M-105) ; ce qui change avant et après la
-base (une lettre collée, un pronom) est détaillé là-bas, case par case. Sous chaque nature, une paire qui n'a que ce
+base (une lettre collée, un pronom, une terminaison) est détaillé là-bas, case par case. Sous chaque nature, une paire qui n'a que ce
 changement (cliquez).</p>
 {blocs}
 {t_nat}

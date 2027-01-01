@@ -33,13 +33,14 @@ ETAGES = [
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False),
          ("manquantes.html", "Ce que les portes manquent", "chaque segment comparé à tous les autres, sans les portes : celles que vous avez acceptées sont entrées (M-142, M-144), les autres restent dehors (M-141)", False),
+         ("dernieres.html", "La dernière recherche : à juger", "les textes courts qui ont les mêmes racines sous d'autres formes ou dans un autre ordre (M-148)", False),
          ("manquantes_trois.html", "Trois mots en commun", "les paires qui n'ont que trois mots de suite en commun : au registre ou dans « Formules », selon vos réponses (M-143, M-146)", False),
          ("dehors_juger.html", "Le dehors : à juger", "vos réponses sur les textes du dehors : le même moule, ou tout entier dans un autre texte (M-129)", False),
          ("dehors_autres.html", "D'autres متشابهات : à juger", "ce qui se ressemble encore sans être en paire : la même suite de mots, un texte tout entier dans un autre (M-139)", False)]},
     {"id": "segment", "niveau": "description", "nom": "Le segment seul",
      "phrase": "Le segment, unité de l'étude, regardé seul avant toute comparaison et écrit comme une formule : ses constantes (حروف), son moule, ce qui revient (M-111, M-114).",
      "pages": [
-         ("segment_seul.html", "Le segment seul", "chaque segment écrit comme une formule : constantes (حروف), moule, X qui revient, racine qui revient sous une autre forme (lecture a + c)", False)]},
+         ("segment_seul.html", "Le segment seul", "chaque segment écrit comme une formule : ce qui est fixe en toutes lettres (حروف, mots qui reviennent), ce qui varie par une lettre (X, Y, Z)", False)]},
     {"id": "paires", "niveau": "description", "nom": "Les paires",
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
@@ -226,8 +227,8 @@ def _segment() -> str:
     if not p.exists():
         return "—"
     s = json.loads(p.read_text(encoding="utf-8")).get("souple") or {}
-    return (f"{_n(s.get('textes'))} segments distincts ; {_n(s.get('avec_x', 0) + s.get('avec_racine_sans_x', 0))} avec quelque chose "
-            f"qui revient (un X ou une racine) ; {_n(s.get('moules_differents'))} moules")
+    return (f"{_n(s.get('textes'))} segments distincts ; {_n(s.get('avec_repete', 0) + s.get('racine_seule', 0))} avec quelque chose "
+            f"qui revient (des mots tels quels, ou une racine) ; {_n(s.get('moules_differents'))} moules")
 
 
 def chiffres_etages(j: dict) -> dict[str, str]:

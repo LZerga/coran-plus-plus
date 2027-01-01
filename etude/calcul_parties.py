@@ -38,7 +38,7 @@ def classes_de_la_table(r, rows: list[dict], Q: set[str]) -> tuple[list[SimpleNa
     for x in rows:
         a, b = idx[x["texte_a"]], idx[x["texte_b"]]
         A, B = T[a].seg.els, T[b].seg.els
-        f = FM.forme(A, B, Q, P.compare(A, B), sans_isoles=True)
+        f = FM.forme(A, B, Q, P.aligner(A, B), sans_isoles=True)
         ecarts += f.forme != x["forme"]
         out.append(SimpleNamespace(a=a, b=b, forme=f.forme, composition=f.composition, partie=CO.contenu(A, f),
                                    blocs=list(f.blocs), groupe="", groupe_paires=0, groupe_textes=0,

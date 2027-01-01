@@ -195,7 +195,8 @@ seul, en trois cases, d'après le découpage de l'annotation (celui qui donne d�
 <span class='kav'>les lettres collées avant</span> (ف، ب، ل، ك، س، أ, l'article ٱل…), <b>la base (الجذع)</b>,
 <span class='kap'>les pronoms collés après</span> (avec les terminaisons du verbe, comme l'annotation : M-99, votre
 décision), et <span class='kau'>les autres lettres collées après</span> que l'annotation sépare (le نّ de
-<span class='ar-i'>لَتَجِدَنَّهم</span>, le لِ ك de <span class='ar-i'>ذَٰلِك</span>). La واو de conjonction est un mot à part (D-02). Aucun mot n'est comparé à un autre.</p>
+<span class='ar-i'>لَتَجِدَنَّهم</span>, le لِ ك de <span class='ar-i'>ذَٰلِك</span>). La واو de conjonction est un mot à part (D-02). Aucun mot n'est comparé à un autre. La terminaison du pluriel (ون, ين) et du duel
+est lue ici avec la base, comme dans l'annotation ; quand deux mots sont comparés, elle est mise à part (M-148).</p>
 
 <h2>1. Les schémas : tous les cas rencontrés</h2>
 <p>{nb(total)} mots (sans la basmala écrite avant les sourates). Un schéma compte les pièces de l'annotation :

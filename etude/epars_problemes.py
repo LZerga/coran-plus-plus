@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from . import composition as CO
 from . import huruf as HU
 from . import mots_epars as ME
+from . import pairs as P
 from . import revue_portes as RV
 from .chemins import ETUDE_DIR, SORTIES
 
@@ -326,18 +327,20 @@ def petit_vide(x: ME.Mot, y: ME.Mot, cx: Contexte) -> tuple[str, int]:
     a, b = cx.coupe.get(x.ref), cx.coupe.get(y.ref)
     if x.forme == y.forme or not a or not b or x.base != y.base:
         return x.forme, 0
-    av, ap = a[0] != b[0], a[2] != b[2]
+    fa, fb = (P.terminaison(m.forme, c[1], m.racine or None) for m, c in ((x, a), (y, b)))      # M-148
+    base = x.base if fa != fb else P.base_ecrite(x.forme, a[1], x.racine or None)
+    av, ap = a[0] != b[0], a[2] != b[2] or fa != fb
     if not (av or ap):
         return x.forme, 0                               # l'écriture seule (شَىْء / شَيْـٔا)
     k = 0
     while k < min(len(a[0]), len(b[0])) and a[0][-1 - k] == b[0][-1 - k]:
         k += 1
     if T_ALLADHI.match(x.base) or (x.racine == "أله" and x.base[:1] == "\u0671"):     # لِلَّه / ٱللَّه, لِلَّذِين / ٱلَّذِين : le ٱ n'est pas écrit après لِ
-        noyau, k = x.base, 0
+        noyau, k = base, 0
     elif not ap or k:                                   # la fin (أُولَٰئِك) ou le début (بِـَٔايَٰت) est écrit : la hamza y garde sa chaise
-        noyau = a[1] if k else next((c for c in (a[1], b[1]) if c[:1] not in "\u0640ئؤ"), x.base)
+        noyau = base if fa != fb else a[1] if k else next((c for c in (a[1], b[1]) if c[:1] not in "\u0640ئؤ"), base)
     else:
-        noyau = x.base
+        noyau = base
     mot = "".join(a[0][len(a[0]) - k:]) + noyau
     lettres = re.sub("[^\u0621-\u063a\u0641-\u064a\u0671]", "", mot)
     fin = ("" if not lettres or lettres[-1] in NE_LIE_PAS else "\u0640") + "▢" if ap else "".join(a[2])

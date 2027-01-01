@@ -7,7 +7,9 @@ description:                  # la description des paires (M-95, M-96)
   huruf: B                    # M-108 : un حرف ne compte (couleur) que s'il se répète avec un mot commun (identique, même base
                               # ou même racine) ; les autres vont à la vue des حروف (gris) ; « aucun » : l'ancienne lecture
   formules_a_part: false      # M-115, M-119 : false, le registre montre toutes les paires une à une ; true, l'essai (b) de M-112
-  alignement: proche          # M-98 : chaque mot seul prend le couple le mieux placé (près de la partie commune) ;
+  alignement: colle           # M-148 : la règle unique de la description et de l'analyse (`pairs.LECTURE`) : le mot collé à la partie commune
+                              # (identique, même base, même racine) avant l'identique éloigné ; puis « proche » (M-98) :
+                              # chaque mot seul prend le couple le mieux placé (près de la partie commune) ;
                               # « ordre_a » : l'ancienne lecture de A de gauche à droite (la porte la garde)
 
 variation:

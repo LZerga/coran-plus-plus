@@ -36,7 +36,7 @@ def mots_seuls(A: list[P.El], B: list[P.El], res: P.PairResult) -> list[tuple[in
 
 
 def lire_paire(A: list[P.El], B: list[P.El], Q: set[str]) -> dict:
-    res = P.compare(A, B)
+    res = P.aligner(A, B)
     y: dict = {}
     for k, regle in REGLES.items():
         f = FM.forme(A, B, Q, res, sans_isoles=True, regle=regle)

@@ -54,7 +54,7 @@ def ecrire(A, la: int, lb: int, blocs: list[tuple[int, int, int]]) -> str:
 
 def squelette(A, B, Q: set[str], res=None) -> Squel:
     from . import pairs as P
-    res = res or P.compare(A, B)
+    res = res or P.aligner(A, B)
     plein = FM.forme(A, B, Q, res, sans_isoles=False)
     part = FM.forme(A, B, Q, res, sans_isoles=True)
     partie = CO.contenu(A, part)
@@ -241,7 +241,7 @@ def calculer(r, Q: set[str], rows: list[dict]) -> tuple[list[tuple[int, int]], l
         a, b = idx[x["texte_a"]], idx[x["texte_b"]]
         A, B = T[a].seg.els, T[b].seg.els
         paires.append((a, b))
-        sq.append(squelette(A, B, Q, P.compare(A, B)))
+        sq.append(squelette(A, B, Q, P.aligner(A, B)))
     groupes = grouper(paires, sq)
     cherches = [g for g in groupes.values() if g.nb_blocs >= MIN_BLOCS and len(g.paires) >= MIN_PAIRES]
     chercher(cherches, [list(t.forms) for t in T], [t.n_occ for t in T])

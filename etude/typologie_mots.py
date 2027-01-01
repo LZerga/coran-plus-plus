@@ -75,9 +75,9 @@ def type_couple(a: P.El, b: P.El, ca: dict | None, cb: dict | None) -> dict:
         return {"base": "même صيغة", "avant": "", "apres": ""}
     (av_a, ap_a), (av_b, ap_b) = _cases(ca), _cases(cb)
     rb = relation_base(a, b)
-    if rb == FM.NATURES_MOTS[0] and ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]):
+    if rb == FM.NATURES_MOTS[0] and ca and cb and T.skeleton(ca["base"]) != T.skeleton(cb["base"]) and not (P.fin(a) or P.fin(b)):
         rb = FM.NATURES_MOTS[1]     # l'alif du تنوين (عَذَاب / عَذَابا) ; ى écrit ي devant un pronom (فِى / فِيهَا)
-    return {"base": rb, "avant": case(av_a, av_b), "apres": case(ap_a, ap_b)}
+    return {"base": rb, "avant": case(av_a, av_b), "apres": case(P.fin(a) + ap_a, P.fin(b) + ap_b)}     # M-148 : ون, ين, ان après la base
 
 
 def couples(A, B, res: P.PairResult) -> list[tuple[int, int, int]]:

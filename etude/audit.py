@@ -16,6 +16,7 @@ import re
 import sys
 import time
 
+from . import pairs as P
 from .chemins import ETUDE_DIR, SORTIES
 
 TABLES = SORTIES / "tables"
@@ -175,12 +176,11 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
     return out
 
 
-def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: str = "proche",
+def couleurs_refaites(r, desc: list[dict], ordre: str = "voisins", alignement: str = P.LECTURE,
                       huruf: str | None = None) -> tuple[dict, dict]:
     """M-95, M-96 : les couleurs de chaque paire refaites depuis le comparateur, comparées à la table ; et ce que montre
     l'alignement (couples de même base en orange, de même racine en violet)."""
     from . import couleurs as CL
-    from . import pairs as P
     idx = {" ".join(t.forms): t for t in r.textes}
     ecarts, c = [], collections.Counter()
     for x in desc:

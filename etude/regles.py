@@ -334,7 +334,7 @@ def _sur_represente(lignes: list[Ligne], x: str, y: str, ab: tuple[str, str]) ->
 def cadre_de_fleche(A, B) -> Cadre | None:
     """Le cadre d'une paire à une seule zone : ses mots identiques (E0) dans l'ordre du premier texte ; l'écart à la
     place de la zone est la plus longue des deux zones (M-23)."""
-    res = P.compare(A, B, None)
+    res = P.aligner(A, B)
     paires = sorted((i, j) for i, (j, c) in res.matches.items() if c == 0)
     if not paires:
         return None
@@ -658,7 +658,7 @@ def cadres_courts(r: Recensement, e: Etage2) -> list[tuple[Cadre, str]]:
         A, B = r.textes[i].seg.els, r.textes[j].seg.els
         if len(set(r.textes[i].forms) & set(r.textes[j].forms)) < 2:
             continue
-        res = P.compare(A, B, None)
+        res = P.aligner(A, B)
         if not res.ops or len(PO.zones(res)) != 1:
             continue
         cad = cadre_de_fleche(A, B)

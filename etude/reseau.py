@@ -107,7 +107,7 @@ class Fleche:
 
 
 def fleche(E, F, t: int, u: int) -> Fleche | None:
-    res = P.compare(E[t], E[u], None)
+    res = P.aligner(E[t], E[u])
     z = PO.zones(res)
     if len(z) != 1 or any(o.kind not in ("O1", "O2") for o in res.ops):
         return None

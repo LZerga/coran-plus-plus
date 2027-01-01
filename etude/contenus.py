@@ -107,7 +107,7 @@ def contenus_des_paires(rows: list[dict]) -> tuple[list[tuple[str, bool]], int]:
     out, ecarts = [], 0
     for x in rows:
         A, B = T[idx[x["texte_a"]]].seg.els, T[idx[x["texte_b"]]].seg.els
-        f = FM.forme(A, B, Q, P.compare(A, B), sans_isoles=True)
+        f = FM.forme(A, B, Q, P.aligner(A, B), sans_isoles=True)
         ecarts += f.forme != x["forme"]
         out.append((contenu(A, f), f.ancres > 0))
     return out, ecarts

@@ -69,7 +69,7 @@ def mesurer(rows: list[dict]) -> int:
     ecarts = 0
     for x in rows:
         A, B = T[idx[x["texte_a"]]].seg.els, T[idx[x["texte_b"]]].seg.els
-        f = FM.forme(A, B, Q, P.compare(A, B), sans_isoles=True)
+        f = FM.forme(A, B, Q, P.aligner(A, B), sans_isoles=True)
         ecarts += f.forme != x["forme"]
         x["blocs"] = len(f.blocs)
         x["plus_long"] = max((n for _, _, n in f.blocs), default=0)

@@ -135,7 +135,7 @@ def troncs(res: P.PairResult) -> tuple[list[list[int]], bool]:
 def forme(A: list[P.El], B: list[P.El], ignorer: set[str] | None = None) -> tuple[str, int]:
     """La forme d'arbre de la paire, et le nombre de mots dans les troncs. `ignorer` : un mot identique isolé (tronc
     d'un seul mot) qui appartient à cet ensemble ne compte pas comme tronc (variante : les mots surveillés)."""
-    runs, ordre = troncs(P.compare(A, B, None))
+    runs, ordre = troncs(P.aligner(A, B))
     if ignorer:
         runs = [r for r in runs if not (r[2] == 1 and A[r[0]].form in ignorer)]
         ordre = all(b[1] > a[1] for a, b in zip(runs, runs[1:]))
