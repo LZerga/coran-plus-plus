@@ -48,6 +48,9 @@ enregistré dans git, et il note chaque étape dans `sorties/tables/calcul_entie
 ../.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests
 ```
 
+## À la fin de chaque lot
+`../.venv/Scripts/python.exe -m etude.envoi` recopie les réponses de l'auteur dans `reponses/` et dit ce qui manque sur GitHub (M-150).
+
 ## Historique
 Les lots 0 à 7 (recensement, porte, familles, règles, catalogue, surgénération, classes) et tout ce qui a suivi (la
 typologie par la forme, les formules, les parties communes, les ensembles des صيغ, les validations) sont décrits pas à

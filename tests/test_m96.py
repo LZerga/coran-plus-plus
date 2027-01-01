@@ -60,7 +60,7 @@ def test_waw_seule_n_est_pas_une_unite():
 def test_legende_et_navigation():
     assert "class='cq'" in CL.LEGENDE and "ordre inverse" in CL.LEGENDE
     noms = [n for e in plan.ETAGES for _, n, d, _ in e["pages"]]
-    assert "Surgénération" not in noms and "Essai M-96" in noms
+    assert "Surgénération" not in noms and "Essai M-96" not in noms
     assert not any("hasard" in d for e in plan.ETAGES for _, _, d, _ in e["pages"])
     assert not any("hasard" in t for _, _, t in plan.NIVEAUX)
 
