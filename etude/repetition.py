@@ -13,6 +13,7 @@ import time
 from . import variables as V
 from .chemins import ETUDE_DIR, SORTIES
 from .portes import JUGEE
+from .terminaisons import squelette
 
 SANS = "sans répétition"
 RELATIONS = (V.RELATIONS[0], V.RELATIONS[1], V.RELATIONS[2], V.RELATIONS[3])
@@ -36,7 +37,12 @@ def lire(r, rows: list[dict]) -> list[dict]:
     return out
 
 
-def verifier(rows: list[dict], lignes: list[dict]) -> int:
+def coupes(units) -> set[str]:
+    """M-152 : les mots dont la base est maintenant la préposition (لَهم, بِه) : l'essai M-79 les lisait autrement."""
+    return set(units.loc[units["has_pron"] & units["base"].map(squelette).isin(("ل", "ب")), "form"])
+
+
+def verifier(rows: list[dict], lignes: list[dict], coupes: set[str] = frozenset()) -> int:
     """Les écarts avec l'essai M-79 (segments) ; sans la table de l'essai (aux archives), rien n'est comparé."""
     if not (SORTIES / "tables" / "variables_paires_souple.csv").exists():
         print("table de l'essai M-79 absente : la répétition n'est pas comparée à l'essai")
@@ -57,7 +63,8 @@ def verifier(rows: list[dict], lignes: list[dict]) -> int:
             continue
         z = ref.get((x["texte_a"], x["texte_b"]))
         if z is None:                    # l'essai ne garde que les paires qui ont une unité dans une variante
-            ecarts += y["repetition"] != SANS
+            par_la_coupe = all(coupes & set(x[c].split()) for c in ("texte_a", "texte_b"))      # M-152 : entrée par la coupe de لَهم, inconnue de l'essai
+            ecarts += y["repetition"] != SANS and not par_la_coupe
             continue
         c = SANS if z["classe_c"] == "sans unité" else z["classe_c"]
         ecarts += c != y["repetition"] or z["ecriture_a_c"] != y["repetition_a"] or z["ecriture_b_c"] != y["repetition_b"]
@@ -98,7 +105,7 @@ def main() -> None:
             rows = list(csv.DictReader(f))
         lignes = lire(r, rows)
         if d == "souple":
-            e = verifier(rows, lignes)
+            e = verifier(rows, lignes, coupes(units))
             if e:
                 raise SystemExit(f"arrêt : {e} paires diffèrent de l'essai M-79")
         ecrire_colonnes(p, lignes)

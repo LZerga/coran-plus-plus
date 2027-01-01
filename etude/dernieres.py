@@ -27,6 +27,7 @@ from . import cas_limites as CA
 from . import dehors as D
 from . import manquantes as MQ
 from . import pages_dehors as PD
+from . import portes as PO
 from . import tri_epars as TR
 from . import versets_tri as VT
 from .chemins import ETUDE_DIR, SORTIES
@@ -115,6 +116,8 @@ def calculer() -> dict:
             S = o["souple"]
             liees = VT.couples_de_versets(VT._table("description_souple"), TR.lire())
             liees |= {frozenset((x, y)) for m in S["ms"] for x in S["L"][m.a].refs for y in S["L"][m.b].refs}
+            de = {t.cle: t.refs for t in S["L"]}              # M-152 : les segments déjà rangés relient aussi leurs versets
+            liees |= {frozenset((x, y)) for p in PO.derniers("souple") + PO.restes("souple") for x in de.get(p["a"], ()) for y in de.get(p["b"], ())}
             ms = MQ.couverts(L, ms, liees)
         o[d] = {"L": L, "ms": ms, "q": questions(L, ms, rep)}
     return o

@@ -115,3 +115,13 @@ def test_la_regle_des_deux_mots_voisins():
 
 def test_le_catalogue_par_lettres():
     assert CO.par_lettres([("ٱلْ", 5), ("ٱل", 7), ("بِ", 3)]) == [("ٱل", 12, 2), ("بِ", 3, 1)]
+
+
+def test_la_repetition_connait_la_coupe():
+    """Le contrôle contre l'essai M-79 ne passe que sur une paire que l'essai n'a pas vue et dont les deux textes ont une préposition coupée."""
+    from etude import repetition as RP
+    from etude import terminaisons as T
+    u = C.load()
+    c = RP.coupes(u)
+    assert {P._ordre(x) for x in ("لَهم", "لَكُم", "لَه")} <= {P._ordre(x) for x in c}
+    assert u["form"].isin(c).sum() >= 1700 and not any(T.squelette(x) in ("هم", "عليهم", "الله") for x in c)
