@@ -39,3 +39,11 @@ def test_racine_sous_une_autre_forme_garde_sa_lettre():
 
 def test_lettres_au_dela_de_onze():
     assert [SS.lettre(n) for n in (0, 10, 11)] == ["X", "T", "X2"]
+
+
+def test_la_formule_se_lit_de_droite_a_gauche():
+    """Un seul bloc, que `pages.isoler` ne coupe pas ; le signe ′ reste contre sa lettre."""
+    from etude import pages, segment_seul as S
+    h = S.de_droite_a_gauche("X مَا فِى Y و X′")
+    assert h == "<bdi class='ar-i' dir='rtl'>X مَا فِى Y و X′\u200e</bdi>"
+    assert pages.isoler(f"<div>formule : {h}</div>") == f"<div>formule : {h}</div>"

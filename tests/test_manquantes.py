@@ -63,8 +63,13 @@ def test_la_page_pose_chaque_question_une_fois():
     assert paires == len(lire("manquantes_souple"))
 
 
+# M-148 : la base commune de مُخْلِصا et مُخْلِصِين fait paraître une paire de plus ; elle attend la réponse de l'auteur
+EN_ATTENTE = {("39:14", "98:5")}
+
+
 def test_les_trois_mots_sont_tous_ranges():
-    """M-143, M-146 : il ne reste aucune paire « moitie » ou « autres » hors des paires ; les nombres sont ceux annoncés."""
+    """M-143, M-146 : hors des paires, il ne reste « moitie » ou « autres » que ce qui attend l'auteur ; les nombres sont ceux annoncés."""
     import json
     c = json.loads((TABLES / "manquantes.json").read_text(encoding="utf-8"))["souple"]["comptes"]
-    assert sum(c["cas"].values()) == c["trois"][1] and c["cas"]["moitie"] == c["cas"]["autres"] == 0 and not lire("manquantes_trois")
+    assert sum(c["cas"].values()) == c["trois"][1] and c["cas"]["moitie"] + c["cas"]["autres"] == len(EN_ATTENTE)
+    assert {(x["refs_a"], x["refs_b"]) for x in lire("manquantes_trois")} == EN_ATTENTE

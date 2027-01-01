@@ -125,7 +125,7 @@ def html(els, h: list[bool], f: dict) -> str:
                 cls.append("kr")
                 tt.append(f"racine {f['_r'][k]} qui revient")
             if k in f["_r"] or f["_l"].get(k - 1) != f["_l"][k]:
-                w = f"<sup class='kl'>{f['_l'][k]}</sup>{w}"
+                w = f"<sup class='kl' dir='ltr'>{f['_l'][k]}</sup>{w}"
         a = f" class='{' '.join(cls)}'" if cls else ""
         t = f" title='{E(' · '.join(tt))}'" if tt else ""
         out.append(f"<span{a}{t}>{w}</span>")
@@ -169,6 +169,13 @@ def mesurer(d: str, r) -> tuple[dict, list]:
     return m, lignes
 
 
+def de_droite_a_gauche(formule: str) -> str:
+    """La formule à l'écran, dans le sens de l'arabe : X à droite, comme le premier mot du texte. Un seul bloc `<bdi>` : sans
+    lui, `pages.isoler` coupe l'arabe en morceaux et le navigateur range tout de gauche à droite. La marque U+200E garde le
+    signe ′ contre sa lettre."""
+    return "<bdi class='ar-i' dir='rtl'>" + "".join(c + "\u200e" if c in SIGNES[1:] else c for c in E(formule)) + "</bdi>"
+
+
 def _fiche(t, h, f) -> str:
     leg = " ; ".join(f"<span class='ar-i'>{E(u)}</span> ({k} fois{', au contact' if f['contact'][n] else ''})"
                      for n, (u, k) in enumerate(f["revient"]))
@@ -178,7 +185,7 @@ def _fiche(t, h, f) -> str:
                                   f"moule répété : {mr}" if mr else "") if x)
     return (f"<div class='sg'><div class='ar'>{html(t.seg.els, h, f)}</div>"
             f"<div class='fo'>moule : <span class='ar-i' dir='rtl'>{E(f['moule'])}</span></div>"
-            f"<div class='fo'>formule : <span class='ar-i' dir='rtl'>{E(f['formule_ac'])}</span></div>"
+            f"<div class='fo'>formule : {de_droite_a_gauche(f['formule_ac'])}</div>"
             + f"<div class='pm'>{E(' '.join(t.refs[:6]))}{' …' if len(t.refs) > 6 else ''}"
             + (f"<br>{det}" if det else "") + "</div></div>")
 

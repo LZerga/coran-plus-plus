@@ -1,22 +1,22 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-147).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-149).
 
 ## À trancher (5)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
 | M-141 (2) | **Les essais finis aux archives ?** Sept pages d'essais, déjà décidées, encombrent « Le matériau » et « Les paires » : essais M-96, M-98, M-104, M-108, M-116, M-119, et les listes M-106. Rien n'est supprimé, elles changent de place. | elles restent |
-| M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` ont la même base (votre avis, confirmé par les livres). Et `كَافِر` ?** ون et ين sont des ajouts au singulier : si on les enlève, il reste `كَافِر`. Proposé : singulier, pluriel en ون / ين et duel, une seule base ; environ 103 couples passent du violet à l'orange. Le féminin en ات à part. | deux bases, en attendant |
-| M-99 (1) | **La coupe de `يَٰأَيُّهَا` et de `هَٰذَا` : la garder ?** Le mot reste entier et n'est jamais compté en morceaux ; la coupe sert à trouver sa base et à lire son bord. 3 couples de mots seulement en dépendent. | gardée |
-| M-147 (1) | **Une seule façon de mettre les mots face à face, pour l'analyse aussi ?** La description utilise votre règle (le mot le plus près de la partie commune) ; la typologie et les troncs utilisent encore l'ancienne. 1 698 paires diffèrent. Les portes ne changeraient pas. | deux façons, en attendant |
+| M-148 (1) | **La dernière recherche : à juger.** Il restait des متشابهات : des textes courts qui ont les mêmes racines sous d'autres formes ou dans un autre ordre (`و إِذَا ٱلْقُبُور بُعْثِرَت` / `إِذَا بُعْثِر مَا فِى ٱلْقُبُور`, 82:4 / 100:9). 68 questions nettes, sur la page « La dernière recherche : à juger » ; 270 plus faibles, repliées, sans urgence. Une de plus, trouvée grâce à la base unique : 39:14 `أَعْبُد مُخْلِصا لَه دِينى` / 98:5 `لِيَعْبُدُوا ٱللَّه مُخْلِصِين لَه ٱلدِّين` ; je propose oui. | rien n'entre |
+| M-148 (2) | **Le même X dans la typologie ?** Elle écrit `x ▢ y`, où x et y sont ce qui ne change **pas** : le même défaut que dans « Le segment seul ». Proposé : les parties communes s'appellent A, B, C et ce qui change X (`A X B` pour le cadre, `A X` quand la fin change). La page de la répétition suivrait. | `x ▢ y` reste |
+| M-148 (3) | **L'analyse sur les seules paires du registre ?** La typologie, les parties communes et les familles comptent encore toutes les paires des portes, même celles que vous avez fait sortir du registre (formules, moules mixtes, mots trop éloignés : environ 1 600 en segments). Proposé : oui, l'analyse ne lit que le registre. | toutes les paires |
 | M-95 (1) | **Votre relecture de la description** (le matériau, les paires, les racines), maintenant sans hasard et redessinée. Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
 
 ## Reste à faire, dans l'ordre
 
 **L'analyse et la synthèse, après votre relecture (M-91)** :
-0. **La pause** (M-119 (2)) : laissée pour après par l'auteur (2026-12-23) ; 386 paires de versets ; la rappeler après les mots épars.
+0. **La pause** (tranchée, M-149) : dans l'analyse des versets, une remarque « la partie commune traverse une pause » (378 paires) ; rien d'autre ne change.
 1. Appliquer les décisions déjà prises pour l'analyse, au calcul entier : la règle (c) de la forme (M-87), les vues de M-59 (1) et « partage » d'un seul tenant (M-68 (1)), les familles sur la vue 1 (M-59 (2)), sans les paires « à vérifier (A3) » (M-94 (1)).
 2. Les cadres passés par les règles (remaniement 4).
 3. La forme « ouverture et mot décalé » (M-94 (2)), mesurée sur toutes les paires avec le squelette (M-66).
@@ -25,6 +25,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-148 (2027-01-01) : la structure avant l'élément, une seule base, le X.** Le mot collé à la partie commune passe avant le mot identique éloigné ; cette règle sert maintenant partout dans l'analyse. `كَافِر`, `كَٰفِرُون`, `كَٰفِرِين` et le duel ont une seule base. Dans « Le segment seul », X est ce qui varie : `X مَا فِى Y و مَا فِى Z` (64:1).
 - **M-147 (2027-01-01) : les petits réglages.** Deux couleurs, l'ordre inverse entre voisins et le mot le plus proche : gardés. « Place non unique » se voit au survol seulement.
 - **M-146 (2026-12-31) : les 472 paires de trois mots, rangées selon vos réponses.** 219 entrent au registre des segments (38 324 paires) : les trois mots font la moitié du texte, ou il y a une seconde partie commune. 253 se lisent dans « Formules », sous leur partie fixe. « Formules » est maintenant dans la description, à côté des paires.
 - **M-145 (2026-12-31) : l'ordre inverse, selon vos réponses.** 75 paires « incertain » et 119 « non » sortent du registre des segments ; les autres restent. Page « Ordre inverse ». Les troncs contenus l'un dans l'autre sont reliés, page « Troncs et branches ». L'inversion est une propriété de la paire : page « Les inversions », 740 paires rangées par échange.

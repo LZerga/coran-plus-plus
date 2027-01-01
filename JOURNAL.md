@@ -5532,3 +5532,15 @@ Les règles 1 et 2 ont été choisies après des essais sur les paires ; elles s
 - **La revue des portes, de la typologie et de la suite.** Voir « Fait ».
 - **La dernière recherche.** Les portes et M-141 cherchent des mots presque pareils, ou la même suite. Restaient des textes courts qui ont les mêmes racines sous d'autres formes ou dans un autre ordre. Règle dans `dernieres.py` : trois racines communes qui font les trois quarts du plus long, quatre qui en font 60 %, ou deux racines rares.
   Il en reste : 65 questions fortes en segments (118 paires), 3 en versets ; et 270 plus faibles (أله, علم, قول…). Page « La dernière recherche : à juger ». Rien n'entre avant sa réponse.
+- **Fait** (calcul entier, code `62de525`, 3 319 s, 37 étapes ; 47 contrôles justes sur 47 ; aucun lien cassé) :
+  1. *les portes* : 39 938 paires de segments (+8, aucune ne sort), 43 697 de versets (+2, aucune ne sort). Après le tri : 38 332 et 41 956 au registre ; 1 606 et 1 741 ailleurs ;
+  2. *la revue* : quatre phrases dépassées corrigées (la revue des portes, la page du matériau, la typologie, l'état de l'étude, dont le tableau des décisions s'arrêtait à M-98) ;
+  3. *à décider* : la typologie, les parties communes et les familles comptent encore les paires sorties du registre (question M-148 (3)) ;
+  4. *la dernière recherche* : 65 questions nettes en segments (118 paires), 3 en versets ; 270 plus faibles (707 paires) ;
+  5. *un défaut trouvé en relisant la page du segment seul* : la formule se rangeait à l'écran de gauche à droite (X à gauche), à l'inverse du verset. Corrigée : X est à droite, comme le premier mot. Page refaite seule, après le calcul ;
+  6. *les tests* : 57 fichiers ; un seul échec, et il montre une paire nouvelle : 39:14 `قُل ٱللَّه أَعْبُد مُخْلِصا لَه دِينى` / 98:5 `لِيَعْبُدُوا ٱللَّه مُخْلِصِين لَه ٱلدِّين`. La base commune de `مُخْلِصا` et `مُخْلِصِين` lui donne trois mots de suite et deux autres mots pleins communs. Elle n'entre pas avant la réponse de l'auteur (M-148 (1)) ; le test la nomme.
+
+### M-149 — La pause : une remarque dans l'analyse des versets (2027-01-01, décision de l'auteur « Oui, une remarque » ; ferme M-119 (2))
+- Une suite commune de 3 mots ou plus passe par-dessus une pause dans 378 paires de versets (code `62c9d32` ; 386 avant les derniers tris) : 87 suites différentes, 6 mots au plus, surtout des raccords (`ٱللَّه إِنّ ٱللَّه`, 64 fois). Toutes sont déjà au registre des versets : aucune n'est perdue.
+- Décision : ni les portes ni les segments ne changent ; pas de famille à part. À l'analyse des versets, la paire porte la remarque « la partie commune traverse une pause », une propriété, comme l'ordre inverse (M-145). La vue des paires reste simple.
+- À faire à l'étape de l'analyse ; rien n'est encore écrit dans le programme.
