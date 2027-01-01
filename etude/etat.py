@@ -192,17 +192,14 @@ def _chiffres(sorties: Path) -> list[tuple[str, str]]:
 
 
 def tri_des_pages() -> str:
-    from . import plan
+    from . import archives, plan
     lig = ""
     for f, m, raison in EN_ATTENTE:
         lig += (f"<tr><td><a href='{f}'>{E(f)}</a></td><td>{E(m)}</td><td>exploratoire, en attente</td>"
                 f"<td>{E(raison)}</td></tr>")
-    for f, m, d, r in plan.RANGEES:
-        lig += (f"<tr><td><a href='{f}'>{E(f)}</a></td><td>{E(m)}</td><td>rangée aux archives</td>"
-                f"<td>{E(d)} ; repris par {E(r)}</td></tr>")
     principales = sum(len(e["pages"]) for e in plan.ETAGES if e["id"] not in ("validations", "archives"))
     return (f"<p>{principales} pages restent sur le chemin de lecture (étages de la navigation). "
-            f"{len(plan.RANGEES)} pages exploratoires sont rangées aux archives (leur travail est repris ailleurs) ; "
+            f"{len(archives.PAGES)} pages d'essais ou remplacées sont aux <a href='archives.html'>archives</a>, rangées par sujet ; "
             f"{len(EN_ATTENTE)} attendent une décision. Toutes restent consultables.</p>"
             f"<div class='wrap'><table><tr><th>page</th><th>journal</th><th>état</th><th>pourquoi, et la suite</th></tr>"
             f"{lig}</table></div>")

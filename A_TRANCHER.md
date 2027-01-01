@@ -1,14 +1,13 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-149).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-150).
 
-## À trancher (5)
+## À trancher (4)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-141 (2) | **Les essais finis aux archives ?** Sept pages d'essais, déjà décidées, encombrent « Le matériau » et « Les paires » : essais M-96, M-98, M-104, M-108, M-116, M-119, et les listes M-106. Rien n'est supprimé, elles changent de place. | elles restent |
-| M-148 (1) | **La dernière recherche : à juger.** Il restait des متشابهات : des textes courts qui ont les mêmes racines sous d'autres formes ou dans un autre ordre (`و إِذَا ٱلْقُبُور بُعْثِرَت` / `إِذَا بُعْثِر مَا فِى ٱلْقُبُور`, 82:4 / 100:9). 68 questions nettes, sur la page « La dernière recherche : à juger » ; 270 plus faibles, repliées, sans urgence. Une de plus, trouvée grâce à la base unique : 39:14 `أَعْبُد مُخْلِصا لَه دِينى` / 98:5 `لِيَعْبُدُوا ٱللَّه مُخْلِصِين لَه ٱلدِّين` ; je propose oui. | rien n'entre |
+| M-150 (1) | **Les 68 questions, à discuter.** Je propose trois sortes de liens : la même phrase dite autrement (au registre) ; seulement deux mots qui se suivent (« Formules ») ; les mêmes racines dans deux phrases différentes (à part, pour l'étude des racines : votre « combinatoire »). Les 68 donneraient 47, 3 et 18. | rien n'entre |
 | M-148 (2) | **Le même X dans la typologie ?** Elle écrit `x ▢ y`, où x et y sont ce qui ne change **pas** : le même défaut que dans « Le segment seul ». Proposé : les parties communes s'appellent A, B, C et ce qui change X (`A X B` pour le cadre, `A X` quand la fin change). La page de la répétition suivrait. | `x ▢ y` reste |
 | M-148 (3) | **L'analyse sur les seules paires du registre ?** La typologie, les parties communes et les familles comptent encore toutes les paires des portes, même celles que vous avez fait sortir du registre (formules, moules mixtes, mots trop éloignés : environ 1 600 en segments). Proposé : oui, l'analyse ne lit que le registre. | toutes les paires |
 | M-95 (1) | **Votre relecture de la description** (le matériau, les paires, les racines), maintenant sans hasard et redessinée. Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
@@ -25,6 +24,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-150 (2027-01-01) : GitHub et les archives.** Tout est envoyé, et vos réponses brutes y sont maintenant aussi. Les sept essais sont aux archives, rangées en cinq sujets. La paire 39:14 / 98:5 entrera au prochain calcul.
 - **M-148 (2027-01-01) : la structure avant l'élément, une seule base, le X.** Le mot collé à la partie commune passe avant le mot identique éloigné ; cette règle sert maintenant partout dans l'analyse. `كَافِر`, `كَٰفِرُون`, `كَٰفِرِين` et le duel ont une seule base. Dans « Le segment seul », X est ce qui varie : `X مَا فِى Y و مَا فِى Z` (64:1).
 - **M-147 (2027-01-01) : les petits réglages.** Deux couleurs, l'ordre inverse entre voisins et le mot le plus proche : gardés. « Place non unique » se voit au survol seulement.
 - **M-146 (2026-12-31) : les 472 paires de trois mots, rangées selon vos réponses.** 219 entrent au registre des segments (38 324 paires) : les trois mots font la moitié du texte, ou il y a une seconde partie commune. 253 se lisent dans « Formules », sous leur partie fixe. « Formules » est maintenant dans la description, à côté des paires.

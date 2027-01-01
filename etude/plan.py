@@ -6,6 +6,8 @@ import html
 import json
 import re
 
+from . import archives as AR
+
 E = html.escape
 
 # étage -> pages, dans l'ordre de lecture ; (fichier, nom court, à quoi elle sert, existe aussi en versets)
@@ -17,7 +19,7 @@ NIVEAUX = [   # M-73, M-91, M-93 (1) : décrire d'abord, analyser ensuite ; le c
      "Ce qui range ou regroupe les paires (la typologie, les vues, les parties communes, les familles) pour en tirer des "
      "régularités, par la seule logique interne du texte (M-96). Deux chemins : celui des familles, celui des parties communes."),
     ("controle", "Contrôle", "Vos jugements à l'aveugle, et la revue de la description."),
-    ("archives", "Archives", "Les premiers essais et les pages remplacées."),
+    ("archives", "Archives", "Les essais finis et les pages remplacées, rangés par sujet."),
 ]
 
 ETAGES = [
@@ -27,8 +29,6 @@ ETAGES = [
          ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
          ("composition.html", "Composition des mots", "chaque mot en trois cases (lettres collées avant, base, pronoms après) ; tous les schémas rencontrés, un segment mot par mot (M-99)", False),
          ("revue_portes.html", "Revue critique de la porte", "où les portes se chevauchent, ce que « paire » réunit, les seuils fragiles, vos jugements par porte (M-117)", False),
-         ("essai_m119.html", "Mots épars et pause", "les paires de mots communs épars : leurs mots sont-ils proches ? ce que la pause cache entre deux versets ; racines et حروف, tout le Coran ou les paires (M-119)", False),
-         ("essai_m116.html", "Essai M-116", "vos questions sur les portes : les حروف à part, porte 2 et porte courte, le seuil de la porte 3, formes et racines, la couverture et les paires hors du tri ; mesuré avant la fusion des portes 2 et courte (M-117)", False),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False),
@@ -45,12 +45,7 @@ ETAGES = [
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "les paires, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) » ; où lire celles qui en sont sorties (M-135)", True),
-         ("inversions.html", "Les inversions", "les paires où deux voisins échangent leur place, réunies par échange : une propriété de la paire, pas une famille (M-145)", False),
-         ("essai_m96.html", "Essai M-96", "vos deux questions : la base et la racine distinguées ; l'ordre inverse, cinq règles comparées, avec des exemples", False),
-         ("essai_m108.html", "Essai M-108", "la porte relue avec la règle des حروف : les paires qui restent, sortent, entrent ; rien de changé", False),
-         ("listes_m106.html", "Listes M-106", "les paires qui ne diffèrent que par des حروف ; les paires qui n'ont en commun que des حروف (toutes, en couleur)", False),
-         ("essai_m104.html", "Essai M-104", "votre proposition : les حروف comptés seulement quand ils se répètent avec le mot ; mesure, rien de changé", False),
-         ("essai_m98.html", "Essai M-98", "votre remarque : le mot de même racine pris loin de la partie commune ; avant et après, sur toutes les paires", False)]},
+         ("inversions.html", "Les inversions", "les paires où deux voisins échangent leur place, réunies par échange : une propriété de la paire, pas une famille (M-145)", False)]},
     {"id": "formules", "niveau": "description", "nom": "Les formules",
      "phrase": "À côté du registre (M-146) : les suites de mots qui reviennent, et les paires de textes qui n'ont en commun qu'une de ces suites.",
      "pages": [
@@ -130,41 +125,10 @@ ETAGES = [
          ("validation_m47_resultats.html", "M-47", "les portes « bases », « racines », « courte »", False),
          ("validation_resultats.html", "M-31", "les trois vues de la porte", False)]},
     {"id": "archives", "niveau": "archives", "nom": "Archives",
-     "phrase": "Les premiers essais et les chiffres détaillés, gardés hors du chemin de lecture.",
+     "phrase": "Les essais finis et les pages remplacées, gardés hors du chemin de lecture.",
      "pages": [
-         ("archives.html", "Archives", "la liste des pages anciennes", False),
-         ("chiffres.html", "Tous les chiffres", "le premier recensement (lots 1 et 2) et les résumés de chaque calcul", False),
-         ("paires_souple.html", "Ancien recensement", "les paires du lot 1, avant la porte (caduc)", True)]},
+         ("archives.html", "Archives", "les essais finis et les pages remplacées, rangés par sujet, avec ce que chacun a donné (M-150)", False)]},
 ]
-
-RANGEES = [   # pages exploratoires rangées par le tri du 2026-12-04 (M-70) et par M-74 : (fichier, journal, objet, repris par)
-    ("typologie_revue.html", "M-57", "revoir la typologie : la forme de ce que les paires partagent", "la typologie M-58"),
-    ("typologie_contenus.html", "M-60", "forme et contenu : les paires réunies par partie commune identique", "les fiches des parties communes (M-64, M-65)"),
-    ("portes_elargies.html", "M-45", "les portes par bases et par racines (essai)", "l'échelle des portes (M-46)"),
-    ("arbres_souple.html", "M-39", "les arbres des suites qui partent d'un mot ou d'une formule", "M-49 et les prolongements des fiches (M-65)"),
-    ("lecture_arbres_souple.html", "M-41", "trois arbres lus pas à pas", "M-49 et les prolongements des fiches (M-65)"),
-    ("typologie_tableau.html", "M-59", "le tableau général de la typologie, sa lecture, les vues proposées", "la page unique de la typologie (M-74)"),
-    ("typologie_exemples.html", "M-55", "la typologie en exemples", "la page unique de la typologie (M-74)"),
-    ("fiches_essai.html", "M-78, M-80", "l'essai des fiches en tableaux colorés (six exemples)", "toutes les fiches des parties communes (M-81)"),
-    ("vue_a_verifier_souple.html", "M-50, M-91", "la vue « à vérifier » (paires de la seule porte 3 hors des sous-types passés dans « variation »)", "la marque « à vérifier (A3) » du registre (M-95)"),
-    ("variables_souple.html", "M-71, M-79", "l'essai de la répétition à trois variantes, lu texte par texte et par paire, vos jugements par relation", "la quatrième question de la typologie (M-89)"),
-    ("evaluation_description.html", "M-93", "la revue de la description telle qu'elle était : la logique maillon par maillon, les données, les problèmes", "les contrôles de la description (M-95)"),
-    ("surgeneration_souple.html", "M-29, M-96", "la surgénération : les règles apprises sur une moitié devinent-elles l'autre, comparées au hasard", "rien : rangée avec le hasard (M-96)"),
-]
-
-ARCHIVES = [   # pages datées des premiers essais
-    ("2026-11-13_exemple_inna_fi_dhalika.html", "M-04", "exemple travaillé : le cadre إِنّ فِى ذَٰلِك لَـ…"),
-    ("2026-11-14_exemple_noyaux.html", "M-08", "découper une famille trop étendue en noyaux"),
-    ("2026-11-15_M-11_zones.html", "M-11", "compter les zones de changement au lieu des opérations"),
-    ("2026-11-15_mesure_carres.html", "M-10", "mesure des carrés du réseau"),
-    ("2026-11-16_M-13_sac.html", "M-13", "le sac de mots : partage, ordre, dispersion"),
-    ("2026-11-16_M-14_structure.html", "M-14", "mots fréquents comptés dans une structure commune"),
-    ("2026-11-16_M-15_portes.html", "M-15", "la seconde porte"),
-    ("2026-11-17_M-19_suites.html", "M-19", "suite « ancrée ou de 3 mots »"),
-    ("2026-11-17_M-20_porte3.html", "M-20", "la porte 3, par la structure"),
-    ("2026-11-22_etat_des_lieux.html", "M-38", "état des lieux du 22 novembre"),
-]
-
 
 def _carte() -> dict:
     """fichier (version segments) -> (id d'étage, nom de l'étage, nom de la page, description, a des versets)"""
@@ -187,6 +151,8 @@ NAV_JS = """<script>(function(){
 var f=(location.pathname.split('/').pop()||'index.html'),fs=f.replace('_aya.html','_souple.html'),nav=document.currentScript.parentNode;
 var rm=f.match(/^registre_(souple|aya)_(\\d+)\\.html$/);if(rm)fs='registre_souple.html';
 var a=nav.querySelector(".sous a[href='"+fs+"']");
+if(!a&&%ANCIENNES%.indexOf(f)>=0){nav.querySelector(".et a[data-e='archives']").classList.add('on');
+ nav.querySelector('.fil').textContent="Archives › page ancienne : ses chiffres ne sont plus ceux d'aujourd'hui";return}
 if(!a){var e0=nav.querySelector(".et a[href='"+f+"']");if(e0)e0.classList.add('on');return}
 var s=a.parentNode;s.classList.add('on');a.classList.add('on');
 var e=nav.querySelector(".et a[data-e='"+s.dataset.e+"']");if(e)e.classList.add('on');
@@ -195,7 +161,7 @@ fil.textContent=t;
 if(a.dataset.v){var aya=rm?rm[1]==='aya':f.indexOf('_aya.html')>0,l=document.createElement('a');
  l.href=rm?'registre_'+(aya?'souple':'aya')+'_'+rm[2]+'.html':(aya?fs:fs.replace('_souple.html','_aya.html'));l.textContent=aya?'voir en segments souples':'voir en versets';
  fil.appendChild(document.createTextNode(aya?' (en versets) · ':' (en segments souples) · '));fil.appendChild(l)}
-})();</script>"""
+})();</script>""".replace("%ANCIENNES%", json.dumps(AR.FICHIERS))
 
 
 NIV_COURT = {"description": "décrire", "analyse": "analyser", "controle": "contrôle", "archives": ""}
@@ -256,7 +222,7 @@ def chiffres_etages(j: dict) -> dict[str, str]:
         "cases": (f"{_n((ca.get('cadre') or {}).get('cases'))} cases de cadres, "
                   f"{_n((ca.get('formule') or {}).get('cases'))} autour des formules" if ca else "—"),
         "validations": "huit validations faites : M-31, M-47, M-48 bis, M-50, M-63, M-67, M-83, M-92 ; la revue de la description",
-        "archives": "rien n'est perdu : tout reste consultable",
+        "archives": f"{len(AR.PAGES)} pages, en {len(AR.SUJETS)} sujets ; rien n'est perdu",
     }
 
 
@@ -307,33 +273,12 @@ sans recalcul : <code>ouvrir_pages.bat</code>.</p>"""
     return page("Étude des المتشابهات", corps)
 
 
-def page_archives() -> str:
-    from .pages import page
-    lignes = "".join(f"<tr><td>{E(m)}</td><td><a href='{f}'>{E(f)}</a></td><td>{E(d)}</td></tr>" for f, m, d in ARCHIVES)
-    rangees = "".join(f"<tr><td>{E(m)}</td><td><a href='{f}'>{E(f)}</a></td><td>{E(d)}</td><td>{E(r)}</td></tr>"
-                      for f, m, d, r in RANGEES)
-    corps = f"""
-<h1>Archives</h1>
-<p>Pages des premiers essais et chiffres détaillés. Elles restent justes pour le moment où elles ont été faites, mais
-le chemin de lecture passe par l'accueil.</p>
-<ul><li><a href='chiffres.html'><b>Tous les chiffres</b></a> : le premier recensement (lots 1 et 2) et les résumés de
-chaque calcul (l'ancien accueil).</li>
-<li><a href='paires_souple.html'><b>Ancien recensement</b></a> (<a href='paires_aya.html'>versets</a>) : les paires du
-lot 1, avant la porte (caduc depuis M-16).</li></ul>
-<h2>Pages exploratoires rangées (tri du 2026-12-04, M-70)</h2>
-<p>Leur travail est repris ailleurs ; elles restent justes pour le moment où elles ont été faites.</p>
-<div class='wrap'><table><tr><th>journal</th><th>page</th><th>objet</th><th>repris par</th></tr>{rangees}</table></div>
-<h2>Essais datés</h2>
-<div class='wrap'><table><tr><th>journal</th><th>page</th><th>objet</th></tr>{lignes}</table></div>"""
-    return page("Archives", corps)
-
-
 def ecrire(sorties) -> None:
     """Accueil (si le journal du calcul existe) et archives, sans recalcul."""
     jf = sorties / "journal_calcul.json"
     if jf.exists():
         (sorties / "index.html").write_text(page_carte(json.loads(jf.read_text(encoding="utf-8"))), encoding="utf-8")
-    (sorties / "archives.html").write_text(page_archives(), encoding="utf-8")
+    (sorties / "archives.html").write_text(AR.page_archives(), encoding="utf-8")
     from . import pages_materiau                                # M-95 : la page du matériau, lue dans les tables
     pages_materiau.ecrire(sorties)
     from . import etat

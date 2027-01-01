@@ -40,10 +40,6 @@ ETAPES = [   # (nom, arguments de python)
     ("couverture (M-42)", ["-m", "etude.calcul_couverture"]),
     ("ce qui reste hors des portes (M-128)", ["-m", "etude.dehors"]),
     ("composition des mots (M-99)", ["-m", "etude.composition"]),
-    ("essai M-96 : base et racine, ordre inverse", ["-m", "etude.essai_m96"]),
-    ("essai M-98 : le mot pris loin de la partie commune", ["-m", "etude.essai_m98"]),
-    ("essai M-104 : les حروف ancrés", ["-m", "etude.essai_m104"]),
-    ("listes M-106 : les paires et les حروف", ["-m", "etude.listes_m106"]),
     ("structures de حروف (M-107)", ["-m", "etude.structures_huruf"]),
     ("familles avant / après les حروف (M-111)", ["-m", "etude.familles_huruf"]),
     ("le segment seul (M-111)", ["-m", "etude.segment_seul"]),
@@ -57,8 +53,6 @@ ETAPES = [   # (nom, arguments de python)
     ("les troncs à deux étages (M-143)", ["-m", "etude.troncs"]),
     ("les حروف dans le Coran (M-122)", ["-m", "etude.huruf_coran"]),
     ("les حروف dans les paires (M-108, M-122)", ["-m", "etude.vue_huruf"]),
-    ("essai M-108 : la porte relue", ["-m", "etude.essai_m108"]),
-    ("mots épars, pause, portée (M-119)", ["-m", "etude.essai_m119"]),
     ("revue critique de la porte (M-117)", ["-m", "etude.revue_portes"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
     ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
@@ -68,13 +62,13 @@ ETAPES = [   # (nom, arguments de python)
 
 
 # M-117 : ces étapes lisent les tables du calcul principal et n'écrivent que leurs propres fichiers ; elles vont trois à la fois
-ENSEMBLE = {"etude.calcul_couverture", "etude.dehors", "etude.composition", "etude.essai_m96", "etude.essai_m98", "etude.essai_m104",
-            "etude.listes_m106", "etude.structures_huruf", "etude.familles_huruf", "etude.segment_seul", "etude.huruf_coran", "etude.vue_huruf",
-            "etude.essai_m108", "etude.essai_m119", "etude.mots_epars", "etude.manquantes", "etude.dernieres", "etude.troncs", "etude.inversions"}      # epars_problemes à part : il relit et réécrit les tables de mots_epars ; registre lit son tri
+ENSEMBLE = {"etude.calcul_couverture", "etude.dehors", "etude.composition",
+            "etude.structures_huruf", "etude.familles_huruf", "etude.segment_seul", "etude.huruf_coran", "etude.vue_huruf",
+            "etude.mots_epars", "etude.manquantes", "etude.dernieres", "etude.troncs", "etude.inversions"}      # epars_problemes à part : il relit et réécrit les tables de mots_epars ; registre lit son tri
 
 
 # M-142 : les deux plus longues ne lisent que les tables du calcul principal ; elles partent dès qu'il est fini, à côté des étapes qui se suivent
-EN_FOND = {"etude.calcul_couverture", "etude.essai_m108"}
+EN_FOND = {"etude.calcul_couverture"}
 
 
 def _groupes(etapes) -> list[list]:
