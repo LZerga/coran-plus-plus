@@ -53,7 +53,7 @@ def test_l_ordre_inverse_par_couple_de_mots(monkeypatch):
     for p, c in zip(ps, (("أرض", "سمو"), ("أرض", "أله"), ("أرض", "أله", "سمو"), ("أرض", "أله"))):
         p.croises = c
     monkeypatch.setattr(TR, "avis", dict)
-    monkeypatch.setattr(TR.PO, "jugees", lambda: {frozenset("ij"), frozenset("kl")})
+    monkeypatch.setattr(TR.PO, "jugees", lambda d="souple": {frozenset("ij"), frozenset("kl")})
     assert list(TR.trier(ps, {}, {"repandu_max": 110}, {frozenset("gh"): "oui"}).values()) == [TR.INV_OUI, TR.INV_NON, TR.INV_ATTEND, TR.INV_OUI, TR.DEHORS, TR.DEHORS]
 
 

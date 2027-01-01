@@ -1,18 +1,22 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-150).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-151).
 
-## À trancher (4)
+## À trancher (6)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-150 (1) | **Les 68 questions, à discuter.** Je propose trois sortes de liens : la même phrase dite autrement (au registre) ; seulement deux mots qui se suivent (« Formules ») ; les mêmes racines dans deux phrases différentes (à part, pour l'étude des racines : votre « combinatoire »). Les 68 donneraient 47, 3 et 18. | rien n'entre |
+| M-151 (1) | **La composition des mots : trois corrections.** (a) Couper `لَهم` comme `عَلَيهم` : base `لَ` + pronom. (b) Nommer « même verbe, autre personne » pour `يَعْلَمُون` / `تَعْلَمُون`, sans changer la base. (c) Lire `أَيُّهَا` sans racine, pour qu'il ne soit plus en face de `ءَايَة`. Proposé : oui aux trois. Page « Revue : le mot et le segment ». | rien ne change |
+| M-151 (2) | **L'intérieur de la base.** `أَلِيم` / `عَظِيم` : deux racines dans le même moule. Le décrire, seulement par l'écriture ? C'est proche du <bdi>وزن</bdi>, que votre règle 4 tient hors de l'analyse. Proposé : oui, dans la composition des mots seulement, comme une propriété. | non décrit |
+| M-151 (3) | **La formule du segment.** Une seule définition de ce qui est fixe, partout : les mots sans racine et les lettres collées (`بِـ`, `لِـ`, `فَـ`). Et montrer, sous chaque formule, les autres segments qui l'ont aussi : l'équation et ses solutions. Proposé : oui. | les <bdi>حروف</bdi> seuls sont fixes |
 | M-148 (2) | **Le même X dans la typologie ?** Elle écrit `x ▢ y`, où x et y sont ce qui ne change **pas** : le même défaut que dans « Le segment seul ». Proposé : les parties communes s'appellent A, B, C et ce qui change X (`A X B` pour le cadre, `A X` quand la fin change). La page de la répétition suivrait. | `x ▢ y` reste |
 | M-148 (3) | **L'analyse sur les seules paires du registre ?** La typologie, les parties communes et les familles comptent encore toutes les paires des portes, même celles que vous avez fait sortir du registre (formules, moules mixtes, mots trop éloignés : environ 1 600 en segments). Proposé : oui, l'analyse ne lit que le registre. | toutes les paires |
 | M-95 (1) | **Votre relecture de la description** (le matériau, les paires, les racines), maintenant sans hasard et redessinée. Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
 
 ## Reste à faire, dans l'ordre
+
+**D'abord, votre demande** : revoir la composition des mots et le segment seul (M-151 (1) à (3)). L'analyse attend.
 
 **L'analyse et la synthèse, après votre relecture (M-91)** :
 0. **La pause** (tranchée, M-149) : dans l'analyse des versets, une remarque « la partie commune traverse une pause » (378 paires) ; rien d'autre ne change.
@@ -24,6 +28,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-151 (2027-01-01) : trois sortes de liens.** 89 paires entrent au registre (87 de segments, 2 de versets), 9 se lisent dans « Formules ». Page « Les cas limites » : 18 cas, la limite du تشابه des structures, non des racines. Les 32 fichiers du dossier principal sont sur GitHub.
 - **M-150 (2027-01-01) : GitHub et les archives.** Tout est envoyé, et vos réponses brutes y sont maintenant aussi. Les sept essais sont aux archives, rangées en cinq sujets. La paire 39:14 / 98:5 entrera au prochain calcul.
 - **M-148 (2027-01-01) : la structure avant l'élément, une seule base, le X.** Le mot collé à la partie commune passe avant le mot identique éloigné ; cette règle sert maintenant partout dans l'analyse. `كَافِر`, `كَٰفِرُون`, `كَٰفِرِين` et le duel ont une seule base. Dans « Le segment seul », X est ce qui varie : `X مَا فِى Y و مَا فِى Z` (64:1).
 - **M-147 (2027-01-01) : les petits réglages.** Deux couleurs, l'ordre inverse entre voisins et le mot le plus proche : gardés. « Place non unique » se voit au survol seulement.
