@@ -29,6 +29,11 @@ def lire() -> list[dict]:
             for x in json.loads(PO.TROIS.read_text(encoding="utf-8")) for p in x["paires"]]
 
 
+def de_deux_mots() -> list[dict]:
+    """M-151 : les paires de la dernière recherche que tient une seule partie fixe de deux mots voisins."""
+    return [p | {"par": AUTEUR} for p in PO.derniers("souple") if p["va"] == "formule"]
+
+
 def cle_fixe(p: dict) -> str:
     """La partie fixe, à un pronom ou une lettre près : la question sans ses autres mots."""
     return p["question"].split(" ", 1)[1].split(" +")[0]
@@ -66,11 +71,13 @@ def par_textes(rows: list[dict]) -> dict[frozenset, dict]:
 
 def section(rows: list[dict]) -> str:
     """La section de « Formules ». `rows` : la table de la description des segments."""
-    v = [p for p in lire() if p["va"] == "formule"]
+    v, deux = [p for p in lire() if p["va"] == "formule"], de_deux_mots()
     return f"""{CSS}<h2 id='fixes'>Les paires tenues par une seule partie fixe de trois mots ({nb(len(v))})</h2>
 <p>Trois mots qui se suivent, et autour d'eux des mots communs dispersés, souvent très répandus. Votre décision (M-146) : elles se lisent ici, sous leur partie fixe, et non au registre.
 « Par la règle » : vous n'avez pas répondu à cette question ; elle suit votre décision. L'arbre de chaque partie fixe est dans <a href='troncs.html'>Troncs et branches</a>.</p>
-{CL.LEGENDE}{fiches(v, par_textes(rows))}"""
+{CL.LEGENDE}{fiches(v, par_textes(rows))}
+<h3 id='fixes2'>Une partie fixe de deux mots voisins ({nb(len(deux))})</h3>
+<p>Les mêmes racines ailleurs dans la phrase, mais deux mots seulement se suivent des deux côtés (M-135, M-151).</p>{fiches(deux, par_textes(rows))}"""
 
 
 def page_decisions(rows: list[dict]) -> str:

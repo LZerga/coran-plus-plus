@@ -80,6 +80,7 @@ DECISIONS = [
     ("M-146", "2026-12-31", "« Formules » est une entrée de la description, à côté des paires.", "appliquée"),
     ("M-148 (base)", "2027-01-01", "Le singulier, le pluriel en ون / ين et le duel ont une seule base (كَافِر, كَٰفِرُون, كَٰفِرِين) ; le pluriel brisé et le féminin en ات n'y sont pas.", "appliquée"),
     ("M-148 (X)", "2027-01-01", "Dans « Le segment seul », une lettre (X, Y, Z) est ce qui varie ; ce qui est fixe est écrit en toutes lettres.", "appliquée"),
+    ("M-151", "2027-01-01", "Trois sortes de liens : la même phrase dite autrement (registre) ; deux mots voisins seulement (« Formules ») ; les mêmes racines dans deux phrases différentes (« Les cas limites » : la limite du تشابه des structures, non des racines).", "appliquée"),
     ("M-139", "2026-12-29", "Deux sortes de familles, jamais mêlées : par ressemblance ; en arbre, autour d'un morceau commun.", "à l'étape de l'analyse"),
     ("M-127", "2026-12-25", "Une seule typologie : le moule y entrera.", "à l'étape de l'analyse"),
 ]

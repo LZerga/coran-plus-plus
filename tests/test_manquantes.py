@@ -63,8 +63,7 @@ def test_la_page_pose_chaque_question_une_fois():
     assert paires == len(lire("manquantes_souple"))
 
 
-# M-148 : la base commune de مُخْلِصا et مُخْلِصِين fait paraître une paire de plus ; elle attend la réponse de l'auteur
-EN_ATTENTE = {("39:14", "98:5")}
+EN_ATTENTE = set()          # M-151 : 39:14 / 98:5 (la base commune de مُخْلِصا et مُخْلِصِين, M-148) est entrée
 
 
 def test_les_trois_mots_sont_tous_ranges():

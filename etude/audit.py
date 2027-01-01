@@ -159,6 +159,11 @@ def verifier(d: str, r, nb_versets: dict[int, int], params: dict) -> list[dict]:
                         sans_rep == 0, f"{sans_rep} paire(s) sans répétition calculée"))
 
     # 9. les jugements : les paires jugées sont-elles encore des paires ?
+    if d == "aya":                                                             # M-151 : deux paires de versets
+        voulues = PO.jugees(d)
+        manquent = [" / ".join(sorted(p)) for p in voulues if _cle(*p) not in sd]
+        out.append(controle("paires de versets que vous avez fait entrer", "chaque « oui » de la dernière recherche est une paire d'aujourd'hui (M-151)", not manquent,
+                            f"{len(voulues)} paires acceptées, {len(manquent)} absente(s)", manquent))
     if d == "souple":
         perdues = []
         sst = {_cle(x["texte_a"], x["texte_b"]) for x in _lire(f"structures_{d}.csv")} \

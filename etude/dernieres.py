@@ -12,7 +12,7 @@ Une question par ensemble de racines communes. Elle est **forte** si deux au moi
 
 Ce que l'auteur a déjà jugé n'est pas reproposé. En versets : seulement les couples que rien ne relie par leurs segments. Rien n'entre avant sa réponse.
 
-`python -m etude.dernieres` : `tables/dernieres_<d>.csv`, `tables/dernieres.json`, page `dernieres.html`."""
+`python -m etude.dernieres` : `tables/dernieres_<d>.csv`, `tables/dernieres.json`, page `cas_limites.html` (M-151 : ses réponses sont appliquées, `jugements_derniers.json`)."""
 
 from __future__ import annotations
 
@@ -23,18 +23,16 @@ import sys
 import numpy as np
 import yaml
 
+from . import cas_limites as CA
 from . import dehors as D
 from . import manquantes as MQ
 from . import pages_dehors as PD
 from . import tri_epars as TR
 from . import versets_tri as VT
 from .chemins import ETUDE_DIR, SORTIES
-from .pages import nb, page
-from .pages_ensembles import STYLE
-from .pages_moules import CSS, SCRIPT_JUGER
+from .pages import nb
 
 RARE = 12
-REPONSES = "validation_m148"
 
 
 def racines(t: D.Texte) -> frozenset:
@@ -102,30 +100,6 @@ def _blocs(L, qs, d: str) -> str:
     return "".join(out)
 
 
-def page_dernieres(o: dict) -> str:
-    noms = {"souple": "segments", "aya": "versets"}
-    lig, blocs = [], []
-    for d, nom in noms.items():
-        L, (fort, faible) = o[d]["L"], o[d]["q"]
-        np_ = lambda q: sum(len(v) for _, v in q)  # noqa: E731
-        lig.append(f"<tr><td><a href='#{d}'>{nom}</a></td><td class='n'>{nb(len(fort))}</td><td class='n'>{nb(np_(fort))}</td><td class='n'>{nb(len(faible))}</td><td class='n'>{nb(np_(faible))}</td></tr>")
-        blocs.append(f"<h2 id='{d}'>{len(blocs) + 1}. Les {nom}</h2>{_blocs(L, fort, d + 'f')}"
-                     + (f"<details><summary>{nb(len(faible))} questions plus faibles : au plus une racine commune n'est pas très répandue</summary>{_blocs(L, faible, d + 'x')}</details>" if faible else ""))
-    corps = f"""{STYLE}{CSS}<style>.lg{{padding:2px 0}}.lg .ar{{font-size:20px;line-height:1.8}}.juge{{padding:12px 0}}</style>
-<h1>La dernière recherche : à juger</h1>
-<p>Des textes courts qui ont <b>les mêmes racines</b>, mais sous d'autres formes ou dans un autre ordre. Les portes ne les prennent pas : elles comptent les mots écrits presque pareil.
-Chaque texte du Coran a été comparé à tous les autres (M-148).</p>
-<div class='wrap'><table><tr><th></th><th class='n'>questions</th><th class='n'>paires</th><th class='n'>questions plus faibles</th><th class='n'>paires</th></tr>{''.join(lig)}</table></div>
-<p>Pour chaque question : <b>ces textes sont-ils de vrais <bdi>متشابهات</bdi> ?</b> Rien n'entre avant votre réponse. Les plus nettes sont en haut ; vous pouvez vous arrêter quand vous voulez.</p>
-<p class='small'>Proposé : trois racines communes ou plus qui font les trois quarts du texte le plus long, ou quatre qui en font 60 %, ou deux racines rares. En versets, seulement ceux que rien ne relie par leurs segments.
-Ce que vous avez déjà jugé ailleurs n'est pas repris. En dessous de ces seuils, il reste des ressemblances plus lâches, non proposées.</p>
-<p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span>.</p>
-<div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>
-{''.join(blocs)}
-{SCRIPT_JUGER % (REPONSES, "questions jugées")}"""
-    return page("La dernière recherche", corps)
-
-
 def calculer() -> dict:
     from . import epars_problemes as EP
     from . import inventaire as IN
@@ -154,7 +128,7 @@ def main() -> None:
     for d, x in o.items():
         MQ.ecrire_table(x["L"], x["ms"], d, "dernieres")
     (SORTIES / "tables" / "dernieres.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    (SORTIES / "dernieres.html").write_text(page_dernieres(o), encoding="utf-8")
+    (SORTIES / "cas_limites.html").write_text(CA.page_limites(o, racines, _places, _blocs), encoding="utf-8")
     print(res)
 
 

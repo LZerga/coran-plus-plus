@@ -24,7 +24,7 @@ INVERSES = ETUDE_DIR / "jugements_inverses.json"
 SEGMENT = "reste : deux segments de ces versets font déjà une paire"      # M-137 : les versets seulement
 RESTE, RARE, JUGEE = "reste : sans question", "reste : un mot peu répandu", "reste : jugée par vous"
 FORMULE, FORMULE_R = "va à « Formules » : la formule seule", "va à « Formules » : avec une racine en plus"
-FORMULE_F = "va à « Formules » : une seule partie fixe de trois mots"      # M-146 : jugée ou finie par la règle (`trois_mots`)
+FORMULE_F = "va à « Formules » : une seule partie fixe"      # M-146, M-151 : trois mots, ou deux mots voisins (`trois_mots`)
 UN_SEUL, SAIT_PAS, NON = "liste à part : un seul mot commun", "liste à part : « je ne sais pas »", "sort : « non »"
 MIXTE, ATTEND = "moules mixtes : la page déjà prévue", "attend votre réponse"
 SEPARE = "sort : tout est séparé, sans « oui » de vous"                    # M-140 : les versets seulement
@@ -78,7 +78,7 @@ def sans_avis(p: EP.Paire, T: dict) -> str:
 
 def lire(sorties=SORTIES, d: str = "souple") -> dict[str, str]:
     """{numéro de la paire : son sort}, relu dans `epars_equations.csv` (versets : `epars_versets.csv`). Les paires qui ne sont pas éparses n'y sont pas : elles
-    restent, sauf celles qu'une seule partie fixe tient (M-146), ajoutées ici depuis la description des segments."""
+    restent, sauf celles qu'une seule partie fixe tient (M-146, M-151), ajoutées ici depuis la description des segments."""
     with open(sorties / "tables" / ("epars_equations.csv" if d == "souple" else "epars_versets.csv"), encoding="utf-8-sig", newline="") as g:
         out = {x["id"]: x["tri"] for x in csv.DictReader(g)}
     f = sorties / "tables" / "description_souple.csv"
@@ -102,10 +102,10 @@ def moins_repandu(cle: tuple, f) -> int:
     return min(f(c) for c in cle if c[1] in ("mot", "racine"))
 
 
-def trier(ps: list, T: dict, par: dict, anciens: dict | None = None) -> dict[str, str]:
+def trier(ps: list, T: dict, par: dict, anciens: dict | None = None, d: str = "souple") -> dict[str, str]:
     """{numéro de la paire : son sort}. Chaque paire éparse en a un, et un seul. `anciens` : ses jugements à l'aveugle (M-31 à M-92) ; une paire
     qui n'a qu'un mot commun reste s'il a dit oui (M-125 (3), M-135)."""
-    av, inv, entrees, fixes, f, out = avis(), inverses(), PO.jugees(), PO.par_formule(), repandus(T), {}
+    av, inv, entrees, fixes, f, out = avis(), inverses(), PO.jugees(d), PO.par_formule() if d == "souple" else set(), repandus(T), {}
     for p in ps:
         if frozenset((p.a, p.b)) in fixes:
             s = FORMULE_F

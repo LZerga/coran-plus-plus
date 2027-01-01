@@ -157,7 +157,7 @@ garde qu'un nom : une paire des portes 1 et 3 est notée « 1 ». L'échelle, el
         f"{100 * x['frequence']:.0f} % → {nb(x['paires'])} paires" for x in freq)}.</p>
 <h2>5. Ce que l'on ne sait pas</h2>
 <p>Les paires jugées ici avaient toutes passé une porte : elles disent ce que les portes prennent à tort. Ce qu'elles <b>manquent</b> a été cherché ensuite, sans les portes :
-<a href='dehors.html'>ce qui reste dehors</a> (M-128), <a href='manquantes.html'>la même suite de mots</a> (M-141), <a href='dernieres.html'>les mêmes racines</a> (M-148). Et parmi les paires jugées, {nb(sum(st.values()))} sont aujourd'hui des structures de حروف, sorties des
+<a href='dehors.html'>ce qui reste dehors</a> (M-128), <a href='manquantes.html'>la même suite de mots</a> (M-141), <a href='cas_limites.html'>les mêmes racines</a> (M-148, M-151). Et parmi les paires jugées, {nb(sum(st.values()))} sont aujourd'hui des structures de حروف, sorties des
 paires (M-113) : {st['oui']} « oui », {st['incertain']} « incertain », {st['non']} « non ».</p>
 {_tj("vos jugements par porte", dict(sorted(j["portes"].items())))}
 <p class='small'>Table : <code>tables/revue_portes.json</code>.</p>"""

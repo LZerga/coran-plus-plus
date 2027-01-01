@@ -123,7 +123,7 @@ et 2 qui l'acceptent ; sinon par la porte 3 ; sinon par l'échelle (bases, puis 
 {lignes_portes}{total}</table></div>
 {_deux_tableaux(ps)}
 <p class='small'>Ce que les portes laissent : <a href='dehors.html'>ce qui reste dehors</a> ; ce qu'elles manquent, et que vous avez en partie
-fait entrer : <a href='manquantes.html'>la même suite de mots</a>, <a href='dernieres.html'>les mêmes racines</a> (M-148).</p>
+fait entrer : <a href='manquantes.html'>la même suite de mots</a>, <a href='cas_limites.html'>les mêmes racines</a> (M-148, M-151).</p>
 <p class='small'>Après les portes, un tri (M-135 à M-146) : une paire qui ne tient qu'à une formule, à un moule de حروف ou à des mots trop éloignés quitte le registre et se lit dans
 <a href='formules_souple.html'>Formules</a>, <a href='moules_mixtes.html'>Moules mixtes</a>, <a href='inverses_juger.html'>Ordre inverse</a> ou <a href='epars_tri.html'>Ce qui reste, ce qui sort</a>. Rien n'est perdu.</p>
 

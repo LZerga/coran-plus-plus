@@ -5557,3 +5557,15 @@ Les règles 1 et 2 ont été choisies après des essais sur les paires ; elles s
   4. Proposé, rien d'appliqué : trois sortes de liens. (a) la même phrase dite autrement : متشابه, au registre ; (b) seulement deux mots qui se suivent : « Formules », règle de M-135 ; (c) les mêmes racines, deux phrases : ni l'un ni l'autre, gardées à part pour l'étude des racines, ce qu'il appelle « la combinatoire ». (c) serait une notion nouvelle : à lui de la valider.
   5. Avec cela, les 68 donnent : 47 au registre (dont 2 questions où seule une partie des textes va ensemble), 3 dans « Formules », 18 en (c). À discuter avec lui : 14:22 / 7:194, 11:17 / 22:72, 16:87 / 33:44, 17:95 / 25:7, et six « incertain » que je vois oui.
 - **Fait** : 58 fichiers de tests ; un seul échec, dans `test_m96` (il attendait l'essai M-96 dans la navigation), mis à jour. 47 contrôles justes sur 47.
+
+### M-151 — Trois sortes de liens ; les cas limites ; revue du mot et du segment (2027-01-01 ; règles écrites avant le calcul)
+- **M-150 (1), tranchée : « je suis d'accord avec ton analyse : oui, trois sortes ».** (a) la même phrase dite autrement : registre ; (b) une seule partie fixe de deux mots voisins : « Formules » ; (c) les mêmes racines dans deux phrases différentes.
+- **(c) est une limite, selon ses mots** : « la limite des تشابهات des structures et pas des racines ». Une page « Les cas limites » la montre au lecteur ; elle pourra servir à l'étude des racines.
+- **Ce qui est appliqué** (`jugements_derniers.json`, une ligne par question, paire par paire ; sa réponse brute reste écrite à côté) :
+  1. au registre : 47 questions, dont deux en partie (4:58 et 4:134 ensemble, sans 11:20 ; 7:70 avec les autres, sans 46:16), et la paire 39:14 / 98:5 ;
+  2. dans « Formules » : `ٱلْحَيَوٰة ٱلدُّنْيَا` … `ٱلْـَٔاخِرَة` ; `ءَال لُوط` ; `دَعَا` … `ٱسْتَجَاب` (7:194 / 14:22) ;
+     et deux cas que j'avais mis à tort dans les limites : 3:185 / 31:33 (`ٱلْحَيَوٰة ٱلدُّنْيَا`) et 26:22 / 43:59 (`بَنِى إِسْرَٰءِيل`). Ils ont deux mots voisins de même base des deux côtés ; la règle (b) qu'il a acceptée les met ici. Vu en relisant la page ; un test l'empêche désormais ;
+  3. cas limites : 16 questions, et ce qui reste des deux questions partagées. Aucun n'a deux mots pleins voisins de même base des deux côtés.
+  4. Deux paires sont des versets (15:31 / 20:116, 20:7 / 67:13) : elles entrent au registre des versets, le premier cas de ce genre.
+- **Les 270 questions plus faibles** ne sont pas lues une à une : on s'arrête là. Elles sont au bas de la page des cas limites, où l'auteur peut encore en sauver une. La page « La dernière recherche : à juger » n'a plus d'objet et disparaît.
+- **La revue du mot et du segment** (sa demande : « revoir profondément », « je ne sais pas trop ce que je veux voir ») : page « Revue : le mot et le segment ». Elle mesure et propose ; elle ne change aucun calcul.

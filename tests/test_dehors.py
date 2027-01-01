@@ -123,7 +123,7 @@ def test_les_moules_entre_textes_du_registre():
     assert sum(len(x["paires"]) for x in M) == 128 and not non & {x["question"] for x in M}
     A = json.loads(PO.AUTRES.read_text(encoding="utf-8"))                                  # M-140 : ses 317 « oui »
     assert len(A) == 317 and {x["v"] for x in A} == {"oui"} and all(x["paires"] for x in A)
-    assert sum(len(x["paires"]) for x in A) == 1900 and len(PO.jugees()) == 475 + 128 + 1900 + 1176 + 509 + 472
+    assert sum(len(x["paires"]) for x in A) == 1900 and len(PO.jugees()) == 475 + 128 + 1900 + 1176 + 509 + 472 + 96      # M-151 : la dernière recherche
     B = json.loads(PO.MANQUANTES.read_text(encoding="utf-8"))                              # M-142 : les 320 questions fortes ; M-144 : les 217 autres, une par une
     assert collections.Counter(x["v"] for x in B) == {"oui": 320 + 204, "incertain": 12, "non": 1}
     assert sum(len(x["paires"]) for x in B if x["v"] == "oui") == 1176 + 509 and all(p["v"] == x["v"] for x in B for p in x["paires"])

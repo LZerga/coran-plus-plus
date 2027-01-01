@@ -31,16 +31,17 @@ def test_la_partie_fixe_est_dans_un_des_textes():
 
 def test_par_formule_est_dans_les_paires_entrees():
     f = PO.par_formule()
-    assert len(f) == 253 and f < PO.jugees() and TR.FORMULE_F not in TR.RESTENT and RE.PAGE[TR.FORMULE_F] == "formules_souple.html"
+    assert len(f) == 253 + 9 and f < PO.jugees()          # M-151 : neuf de deux mots voisins
+    assert TR.FORMULE_F not in TR.RESTENT and RE.PAGE[TR.FORMULE_F] == "formules_souple.html"
 
 
 def test_chaque_paire_sur_une_seule_page():
     rows = []
-    for n, p in enumerate(TM.lire(), 1):
+    for n, p in enumerate(TM.lire() + TM.de_deux_mots(), 1):
         rows.append({"id": f"S{n:05d}", "texte_a": p["a"], "texte_b": p["b"], "refs_a": "1:1", "refs_b": "1:2",
                      "couleurs": " ".join("." for _ in p["a"].split()) + " | " + " ".join("." for _ in p["b"].split())})
     s, h = (re.findall(r"\bS\d{5}\b", x) for x in (TM.section(rows), TM.page_decisions(rows)))
-    assert len(s) == len(set(s)) == 253 and len(h) == len(set(h)) == 219 and not set(s) & set(h)
+    assert len(s) == len(set(s)) == 253 + 9 and len(h) == len(set(h)) == 219 and not set(s) & set(h)
 
 
 def test_dans_les_tables():

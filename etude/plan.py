@@ -28,12 +28,12 @@ ETAGES = [
      "pages": [
          ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
          ("composition.html", "Composition des mots", "chaque mot en trois cases (lettres collées avant, base, pronoms après) ; tous les schémas rencontrés, un segment mot par mot (M-99)", False),
+         ("revue_mot_segment.html", "Revue : le mot et le segment", "ce que vaut la composition des mots, ce que vaut la formule du segment, et ce qui pourrait changer (M-151)", False),
          ("revue_portes.html", "Revue critique de la porte", "où les portes se chevauchent, ce que « paire » réunit, les seuils fragiles, vos jugements par porte (M-117)", False),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
          ("dehors.html", "Ce qui reste dehors", "les segments et les versets qu'aucune porte ne prend : combien, et leur lien le plus fort avec le reste du Coran (M-128)", False),
          ("manquantes.html", "Ce que les portes manquent", "chaque segment comparé à tous les autres, sans les portes : celles que vous avez acceptées sont entrées (M-142, M-144), les autres restent dehors (M-141)", False),
-         ("dernieres.html", "La dernière recherche : à juger", "les textes courts qui ont les mêmes racines sous d'autres formes ou dans un autre ordre (M-148)", False),
          ("manquantes_trois.html", "Trois mots en commun", "les paires qui n'ont que trois mots de suite en commun : au registre ou dans « Formules », selon vos réponses (M-143, M-146)", False),
          ("dehors_juger.html", "Le dehors : à juger", "vos réponses sur les textes du dehors : le même moule, ou tout entier dans un autre texte (M-129)", False),
          ("dehors_autres.html", "D'autres متشابهات : à juger", "ce qui se ressemble encore sans être en paire : la même suite de mots, un texte tout entier dans un autre (M-139)", False)]},
@@ -45,6 +45,7 @@ ETAGES = [
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "les paires, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) » ; où lire celles qui en sont sorties (M-135)", True),
+         ("cas_limites.html", "Les cas limites", "les mêmes racines, mais deux phrases différentes : où s'arrête le تشابه des structures (M-151)", False),
          ("inversions.html", "Les inversions", "les paires où deux voisins échangent leur place, réunies par échange : une propriété de la paire, pas une famille (M-145)", False)]},
     {"id": "formules", "niveau": "description", "nom": "Les formules",
      "phrase": "À côté du registre (M-146) : les suites de mots qui reviennent, et les paires de textes qui n'ont en commun qu'une de ces suites.",

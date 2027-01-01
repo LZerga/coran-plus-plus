@@ -473,7 +473,7 @@ TRI = {TR.RESTE: "deux mots pleins ou plus, un petit bloc, ou une équation que 
        TR.SEGMENT: "un segment de chacun des deux versets : leur paire est dans le registre des segments (M-137)",
        TR.FORMULE: "un mot plein et ce qui le touche, rien d'autre : " + AR("فِى ٱلْأَرْض"),
        TR.FORMULE_R: "la même chose, et une racine commune en plus, notée seulement : " + AR("[كون] … فِى ٱلْأَرْض"),
-       TR.FORMULE_F: "trois mots de suite, et des mots dispersés : <a href='formules_souple.html#fixes'>sous leur partie fixe</a> (M-146)",
+       TR.FORMULE_F: "deux ou trois mots de suite, et des mots dispersés : <a href='formules_souple.html#fixes'>sous leur partie fixe</a> (M-146, M-151)",
        TR.UN_SEUL: "une erreur du calcul des mots communs (M-124)",
        TR.SAIT_PAS: "tout est séparé, des mots très répandus, et vous avez répondu « je ne sais pas »",
        TR.NON: "tout est séparé, des mots très répandus, et vous avez dit non, ou pas coché ces groupes",

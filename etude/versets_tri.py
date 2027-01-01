@@ -57,7 +57,7 @@ def cle(p: EP.Paire, T: dict) -> str:
 
 
 def trier(ps: list, T: dict, par: dict, couples: set, rep: dict, anciens: dict | None = None) -> dict[str, str]:
-    out = TR.trier(ps, T, par, anciens)
+    out = TR.trier(ps, T, par, anciens, "aya")
     for p in ps:
         if out[p.id] == TR.ATTEND:
             out[p.id] = TR.SELON.get(rep.get(cle(p, T), ""), TR.SEPARE)

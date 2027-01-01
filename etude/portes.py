@@ -44,6 +44,7 @@ MOULES = ETUDE_DIR / "jugements_moules.json"      # M-139 : le même moule, deux
 AUTRES = ETUDE_DIR / "jugements_autres.json"      # M-140 : ses « oui » de la page « D'autres متشابهات »
 MANQUANTES = ETUDE_DIR / "jugements_manquantes.json"      # M-142, M-144 : ses réponses de la page « Ce que les portes manquent »
 TROIS = ETUDE_DIR / "jugements_trois.json"                # M-146 : les paires de trois mots, au registre ou dans « Formules »
+DERNIERS = ETUDE_DIR / "jugements_derniers.json"          # M-151 : ses réponses de la dernière recherche : registre, « Formules » ou cas limite ; segments et versets
 JUGEE = "jugée"                        # M-138 : une paire que l'auteur a fait entrer lui-même (`jugements_dehors.json`)
 PORTES = ("1", "2", "1+2", "3", "bases", "racines", JUGEE)          # M-117 : la porte « courte » est fondue dans la porte 2
 ECHELLE = ("bases", "racines")          # M-46 : leurs paires vont dans la vue « variation »
@@ -580,14 +581,22 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
     return out
 
 
-def jugees() -> set[frozenset]:
-    """M-138 à M-146 : les paires de segments que l'auteur a fait entrer."""
-    return {frozenset((p["a"], p["b"])) for f in (JUGEMENTS, MOULES, AUTRES, MANQUANTES, TROIS) for x in json.loads(f.read_text(encoding="utf-8")) for p in x["paires"] if p["v"] == "oui"}
+def derniers(d: str | None = None) -> list[dict]:
+    """M-151 : [une ligne par paire de la dernière recherche, avec sa question], d'un découpage ou des deux."""
+    return [p | {"question": x["question"], "decoupage": x["decoupage"], "reponse": x["reponse"]}
+            for x in json.loads(DERNIERS.read_text(encoding="utf-8")) if d in (None, x["decoupage"]) for p in x["paires"]]
+
+
+def jugees(d: str = "souple") -> set[frozenset]:
+    """M-138 à M-151 : les paires que l'auteur a fait entrer ; en versets, seulement par la dernière recherche."""
+    fichiers = (JUGEMENTS, MOULES, AUTRES, MANQUANTES, TROIS) if d == "souple" else ()
+    return ({frozenset((p["a"], p["b"])) for f in fichiers for x in json.loads(f.read_text(encoding="utf-8")) for p in x["paires"] if p["v"] == "oui"}
+            | {frozenset((p["a"], p["b"])) for p in derniers(d) if p["v"] == "oui"})
 
 
 def par_formule() -> set[frozenset]:
-    """M-146 : celles de `jugees` qu'une seule partie fixe tient ; elles se lisent dans « Formules », pas au registre."""
-    return {frozenset((p["a"], p["b"])) for x in json.loads(TROIS.read_text(encoding="utf-8")) for p in x["paires"] if p["va"] == "formule"}
+    """M-146, M-151 : celles de `jugees` qu'une seule partie fixe tient ; elles se lisent dans « Formules », pas au registre."""
+    return {frozenset((p["a"], p["b"])) for p in [p for x in json.loads(TROIS.read_text(encoding="utf-8")) for p in x["paires"]] + derniers("souple") if p["va"] == "formule"}
 
 
 def ajouter_jugees(r: Recensement, fiches: list[Fiche], paires: set[frozenset], Q: set[str], params: dict) -> list[Fiche]:
@@ -610,8 +619,8 @@ def ouvrir(r: Recensement, params: dict, sourates: set[int] | None = None) -> Po
     Q = surveilles(r.textes, params, sourates)
     Qs = {nom: surveilles_ecriture(r.textes, params, nom, sourates) for nom in params["porte"].get("echelle") or []}
     fiches = _ouvrir([t.seg.els for t in r.textes], Q, params, Qs)
-    if params["porte"].get("jugees") and r.decoupage == "souple":
-        fiches = ajouter_jugees(r, fiches, jugees(), Q, params)
+    if params["porte"].get("jugees") and r.decoupage in ("souple", "aya"):
+        fiches = ajouter_jugees(r, fiches, jugees(r.decoupage), Q, params)
     for f in fiches:
         ta, tb = r.textes[f.a], r.textes[f.b]
         f.poids = len(ta.suras) * len(tb.suras)
