@@ -80,6 +80,13 @@ def test_la_structure_avant_l_element():
     assert {i: j for j, (i, _) in P.aligner(B, A).matches.items()} == {0: 0, 1: 1, 2: 2}
 
 
+def test_le_bord_du_texte_est_aussi_de_la_structure(units):
+    """18:67 / 18:72 : les deux قَال ouvrent les deux textes ; أَقُل, collé à إِنّكَ لَن تَسْتَطِيع, ne prend pas leur place."""
+    A, B = (P.els_from(units[units["ref"].str.startswith(r + ":")]) for r in ("18:67", "18:72"))
+    m = P.aligner(A, B).matches
+    assert A[0].form == B[0].form and m[0] == (0, 0) and m[1] == (3, 0) and len(m) == len(A)
+
+
 def test_une_partie_sans_mot_plein_n_attire_pas():
     A = [el("تعلم", "تعلم", "علم"), el("ما"), el("لا")]
     B = [el("يعلم", "يعلم", "علم"), el("ما"), el("لا"), el("قد"), el("تعلم", "تعلم", "علم")]

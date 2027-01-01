@@ -370,9 +370,15 @@ def _suites(matches: dict) -> list[tuple[int, int, int]]:
 
 
 def _colle(A, B, matches, used_a, used_b) -> None:
-    """M-148 (la structure avant l'élément, décision de l'auteur) : le couple collé à une partie commune (le mot juste avant, ou juste après, dans
+    """M-148 (la structure avant l'élément, décision de l'auteur). Le bord du texte d'abord : le même mot plein qui ouvre les deux textes, ou qui les
+    ferme, reste en face de lui-même (`قَال إِنّكَ` / `قَال أَلَم أَقُل إِنّكَ`). Puis le couple collé à une partie commune (le mot juste avant, ou juste après, dans
     les deux textes) est pris avant tout mot seul, même identique, qui est ailleurs, s'il est identique, de même base ou de même racine. La partie
     commune a au moins un mot plein. Le plus proche d'abord (E0, E1, E2, E3), puis la partie la plus longue ; et de proche en proche."""
+    for i, j in ((0, 0), (len(A) - 1, len(B) - 1)):
+        if i not in used_a and j not in used_b and A[i].content and A[i].form == B[j].form:
+            matches[i] = (j, 0)
+            used_a.add(i)
+            used_b.add(j)
     bl = [b for b in _suites(matches) if any(A[k].content for k in range(b[0], b[0] + b[2]))]
     bl.sort(key=lambda b: (-b[2], b[0], b[1]))
     bord = {}
