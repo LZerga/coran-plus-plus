@@ -32,7 +32,7 @@ def test_les_decisions():
 
 def test_ce_qui_entre_et_ce_qui_reste_dehors():
     lim = {d: {frozenset((p["a"], p["b"])) for p in PO.derniers(d) if p["va"] == "limite"} for d in ("souple", "aya")}
-    assert len(PO.jugees("aya")) == 2 and all(not lim[d] & PO.jugees(d) for d in lim)
+    assert len(PO.jugees("aya")) == 3 and all(not lim[d] & PO.jugees(d) for d in lim)
     assert PO.par_formule() <= PO.jugees()
 
 

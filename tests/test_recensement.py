@@ -28,8 +28,8 @@ def test_niveaux():
 
 def test_chiffres_souple(souple):
     res = R.resume(souple)
-    assert res["paires"] == {"A": 1503, "B": 609}          # M-148 : 9:55 / 9:85 face à face autrement (فَلَا / لَا), deux changements de plus comptés ; M-134 : 10:63 / 12:57 (ٱلَّذِين / لِلَّذِين ءَامَنُوا و كَانُوا يَتَّقُون)
-    assert res["inclusions"] == {"A": 70, "B": 111}     # M-134 : la même paire, 10:63 tout entier dans 12:57
+    assert res["paires"] == {"A": 1508, "B": 610}          # M-152 (avant : 1503, 609) : لَهم / لَكُم ont la même base, 7 paires entrent, 1 sort (2:107 / 9:74) ; M-148 : 9:55 / 9:85 face à face autrement (فَلَا / لَا), deux changements de plus comptés ; M-134 : 10:63 / 12:57 (ٱلَّذِين / لِلَّذِين ءَامَنُوا و كَانُوا يَتَّقُون)
+    assert res["inclusions"] == {"A": 71, "B": 112}     # M-152 : 37:30 tout entier dans 14:22, 22:9 dans 2:114 ; M-134 : la même paire, 10:63 tout entier dans 12:57
     assert res["paires_c"] == 146
     assert (res["refrains"], res["formules"]) == (77, 422)
 
@@ -75,7 +75,7 @@ def test_exemple_aya_ayat(souple):
 
 def test_verset(units):
     v = R.recenser(units, "aya", PARAMS)
-    assert R.resume(v)["paires"] == {"A": 278, "B": 76}             # M-134 : 10:63 / 12:57
+    assert R.resume(v)["paires"] == {"A": 282, "B": 76}             # M-152 (avant : 278) ; M-134 : 10:63 / 12:57
 
 
 def test_inclusions(souple):
@@ -93,4 +93,4 @@ def test_inclusions(souple):
 
 def test_sans_inclusions(units):
     p = dict(PARAMS, variation=dict(PARAMS["variation"], inclusions=False))
-    assert R.resume(R.recenser(units, "souple", p))["paires"] == {"A": 1433, "B": 498}
+    assert R.resume(R.recenser(units, "souple", p))["paires"] == {"A": 1437, "B": 498}

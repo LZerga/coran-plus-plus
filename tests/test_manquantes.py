@@ -59,7 +59,7 @@ def test_la_page_pose_chaque_question_une_fois():
     k = re.findall(r"data-k='([^']*)'", h)
     assert k and len(k) == len(set(k)) and M.REPONSES in h
     assert {z.split()[0] for z in k} <= set(M.SORTES)
-    paires = sum(int(n.replace("\u202f", "").replace("\xa0", "").replace(" ", "")) for n in re.findall(r"textes, ([\d\s]+) paires?</span>", h))
+    paires = sum(int(n.replace("\u202f", "").replace("\xa0", "").replace(" ", "")) for n in re.findall(r"textes, ([\d\s]+) paires?</span>", h.split("id='coupe'")[0]))      # M-152 : la dernière partie montre des paires déjà entrées
     assert paires == len(lire("manquantes_souple"))
 
 

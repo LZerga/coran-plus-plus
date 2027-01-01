@@ -5609,3 +5609,18 @@ Les règles 1 et 2 ont été choisies après des essais sur les paires ; elles s
 La page « Revue : le mot et le segment » est aux archives.
 
 **Un contrôle arrêté à tort.** Le calcul s'est arrêté à la répétition : 39 paires « différentes » de l'essai M-79. Je les ai lues : toutes sont entrées par la nouvelle coupe, l'essai ne les a donc jamais vues ; aucune paire qu'il connaissait ne change. Le contrôle passe maintenant une paire seulement si l'essai ne la connaît pas **et** si ses deux textes ont une préposition coupée. Le calcul a repris à cette étape.
+
+**Calcul entier** (c829370) : 48 contrôles justes sur 48. Registre des segments : 38 577 paires ; 1 772 se lisent ailleurs, dont 976 dans « Formules ».
+- **Les versets** : 41 paires restaient sans lien par leurs segments (30 questions). 38 vont aux cas limites ; 3 sont mises à part pour l'avis de l'auteur : 7:149 / 11:47, 16:3 / 20:4, 16:70 / 30:54. « À la frontière » compte donc 22 questions, 50 paires ; les autres cas limites, 506 paires.
+- La recherche des versets ne comptait plus les segments déjà rangés comme un lien ; corrigé avant ce compte.
+- La coupe laisse une seule paire sans réponse dans « Équations à juger » : 42:16 / 60:4. Le lien est très mince ; elle reste au registre en attendant.
+- **Les tests** : cinq fichiers avaient des chiffres fixés avant la coupe. L'ancienne coupe a été rejouée et comparée paire par paire : toutes les différences viennent d'elle. Variations des segments 2 112 → 2 118 : sept entrent (2:114 / 22:9, 10:27 / 40:33, 14:22 / 37:30, 7:106 / 26:31, et 98:7 avec 19:96, 31:8 et 41:8), une sort (2:107 / 9:74). En versets, 354 → 358.
+
+### M-153 — Discussion : simplifier l'ensemble (2027-01-01)
+Questions de l'auteur : une typologie des segments seuls ? les familles et l'« analyse » ne sont-elles pas de la description ? les mots épars à réorganiser ; l'ensemble est trop complexe, même pour lui.
+Proposé, **rien n'est appliqué** :
+1. Le segment seul en trois questions : combien de places varient et où ; ce qui revient ; le moule est-il partagé. Mesuré sur 9 567 segments (la واو du début non comptée) : rien de fixe 400 ; une place 1 236 (fin 1 120, milieu 82, début 34) ; deux 2 701 ; trois 1 818 ; quatre ou plus 3 394 ; tout fixe 18. Quelque chose revient dans 2 725. Avec quatre places ou plus, 100 seulement partagent leur moule.
+2. Trois niveaux au lieu de deux : décrire (on le vérifie dans les textes), ranger (une règle choisie regroupe), chercher des régularités (une affirmation sur tout le Coran, qu'un contre-exemple dément). La matrice décrit ; l'appartenance à la famille range.
+3. Supprimer l'entrée « Les mots épars » : dix pages deviennent deux, « Les moules » et « Ce qui est sorti ».
+4. Un site de lecture d'environ huit entrées et un atelier ; neuf mots voisins (moule, cadre, gabarit, matrice, squelette, équation, formule, tronc, partie commune) ramenés à quatre ; un exemple suivi du début à la fin ; une lecture par quelqu'un d'autre.
+Prochaine étape, s'il est d'accord : le plan et le lexique sur une seule page, à corriger par lui, avant de toucher au site.

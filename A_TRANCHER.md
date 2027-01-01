@@ -1,13 +1,14 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-152).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-153).
 
-## À trancher (4)
+## À trancher (5)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
-| M-152 (1) | **À la frontière : vrais متشابهات ou cas limites ?** 19 questions (47 paires), page « Les cas limites », partie 1. Par exemple `إِنّ ٱللَّه كَان …` / `و كَان ٱللَّه …` (23 paires), ou 7:34 / 71:4. Proposé : oui à toutes, sauf 18:98 / 25:16 et 3:68 / 47:11, où les deux phrases sont différentes. | elles restent des cas limites |
+| M-153 (1) | **Simplifier l'ensemble.** Un site de lecture d'environ huit entrées, et un atelier pour les essais et les pages à juger ; quatre mots au lieu de neuf (partie commune, formule, moule, famille) ; plus d'entrée « Mots épars » ; trois niveaux : décrire, ranger, chercher des régularités. Proposé : je vous écris d'abord le plan et le lexique sur une seule page, que vous corrigez. | le site reste comme il est |
+| M-152 (1) | **À la frontière : vrais متشابهات ou cas limites ?** 22 questions (50 paires), page « Les cas limites », partie 1. Par exemple `إِنّ ٱللَّه كَان …` / `و كَان ٱللَّه …` (23 paires), ou 7:34 / 71:4. Proposé : oui à toutes, sauf 18:98 / 25:16 et 3:68 / 47:11, où les deux phrases sont différentes. | elles restent des cas limites |
 | M-148 (2) | **Le même X dans la typologie ?** Elle écrit `x ▢ y`, où x et y sont ce qui ne change **pas** : le même défaut que dans « Le segment seul ». Proposé : les parties communes s'appellent A, B, C et ce qui change X (`A X B` pour le cadre, `A X` quand la fin change). La page de la répétition suivrait. | `x ▢ y` reste |
 | M-148 (3) | **L'analyse sur les seules paires du registre ?** La typologie, les parties communes et les familles comptent encore toutes les paires des portes, même celles que vous avez fait sortir du registre (formules, moules mixtes, mots trop éloignés : environ 1 600 en segments). Proposé : oui, l'analyse ne lit que le registre. | toutes les paires |
 | M-95 (1) | **Votre relecture de la description** (le matériau, les paires, les racines), maintenant sans hasard et redessinée. Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
