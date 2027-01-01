@@ -172,8 +172,9 @@ def mesurer(d: str, r) -> tuple[dict, list]:
 def de_droite_a_gauche(formule: str) -> str:
     """La formule à l'écran, dans le sens de l'arabe : X à droite, comme le premier mot du texte. Un seul bloc `<bdi>` : sans
     lui, `pages.isoler` coupe l'arabe en morceaux et le navigateur range tout de gauche à droite. La marque U+200E garde le
-    signe ′ contre sa lettre."""
-    return "<bdi class='ar-i' dir='rtl'>" + "".join(c + "\u200e" if c in SIGNES[1:] else c for c in E(formule)) + "</bdi>"
+    signe ′ contre sa lettre ; U+200F, après chaque lettre, garde le sens quand deux lettres se suivent."""
+    return "<bdi class='ar-i' dir='rtl'>" + " ".join(u + ("\u200e" if u[-1] in SIGNES[1:] else "") + "\u200f" if u[0].isascii() and u[0].isalpha() else E(u)
+                                                      for u in formule.split(" ")) + "</bdi>"
 
 
 def _fiche(t, h, f) -> str:
