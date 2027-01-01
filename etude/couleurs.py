@@ -13,7 +13,7 @@ trou, sans seuil :
   n'est ni commun ni une différence, et garde un repère (gris, pointillé).
 
 Chaque mot coloré porte la place de son vis-à-vis dans l'autre texte, et des marques :
-- `+nu` « place non unique » : mot seul partagé dont la forme revient dans l'un des deux textes ;
+- `+nu` « place non unique » (visible au survol seulement, M-96 (4)) : mot seul partagé dont la forme revient dans l'un des deux textes ;
 - `+x` « ordre inverse » (M-96 (2), règle `voisins`) : deux unités voisines (deux mots, un mot et une suite, deux suites,
   un couple de même base ou racine ; rien entre elles, ou une seule واو) qui échangent leur place d'un texte à l'autre,
   et jamais dans l'ordre de l'un dans l'autre ; la واو seule n'est pas une unité (elle relie), une suite est lue sans
@@ -239,15 +239,15 @@ TITRE_H = "حرف de la vue des حروف : il ne se répète pas avec un mot com
 LEGENDE = ("<div class='legende'><span class='cb'>identiques, en suite</span><span class='cs'>mot seul partagé</span>"
            "<span><span class='cw'>و</span> la واو seule</span><span class='cr'>même base (الجذع)</span>"
            "<span class='cq'>même racine</span><span><span class='chf'>حرف</span> vue des حروف</span><span class='sep'></span>"
-           "<span><span class='cs inv'>ordre inverse</span></span><span><span class='cs nu'>place non unique</span></span>"
-           "<span class='aide'>au survol : le vis-à-vis et la racine</span></div>")
+           "<span><span class='cs inv'>ordre inverse</span></span>"
+           "<span class='aide'>au survol : le vis-à-vis, la racine, « place non unique »</span></div>")
 LEGENDE_LONGUE = ("<p class='small'>Les couleurs (M-95, M-96) : <b>bleu</b>, des mots identiques qui se suivent dans les "
                   "deux textes ; <b>vert</b>, un mot identique seul (la واو seule est seulement soulignée) ; <b>orange</b>, la "
                   "même base, الجذع (une lettre ou un pronom change : <span class='ar-i'>رَبّكَ / رَبّكُم</span>) ; <b>violet</b>, la "
                   "même racine (une autre base : <span class='ar-i'>ٱلسَّمَاء / ٱلسَّمَٰوَٰت</span>) ; sans couleur, ce qui "
                   "diffère ; en <b>gris pointillé</b>, un حرف qui ne se répète pas avec un mot commun : il appartient à la vue des حروف "
                   "(M-108). ⇄ <b>ordre inverse</b> : deux voisins (mots ou suites, rien entre eux ou une و) qui échangent "
-                  "leur place d'un texte à l'autre. Un trait pointillé : <b>place non unique</b> (le mot revient dans l'un "
+                  "leur place d'un texte à l'autre. Au survol seulement, un trait pointillé : <b>place non unique</b> (le mot revient dans l'un "
                   "des textes ; sa place est le choix du comparateur). Au survol d'un mot coloré, son vis-à-vis s'éclaire "
                   "dans l'autre texte.</p>")
 

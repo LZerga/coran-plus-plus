@@ -1,19 +1,16 @@
 # A_TRANCHER.md — Étude des المتشابهات : ce qui attend votre décision
 
 Le seul fichier à lire pour cette étude. Répondez dans la conversation ; Claude Code reporte la
-réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-31 (M-146).
+réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2027-01-01 (M-147).
 
-## À trancher (8)
+## À trancher (5)
 
 | N° | Question | Défaut appliqué en attendant |
 |---|---|---|
 | M-141 (2) | **Les essais finis aux archives ?** Sept pages d'essais, déjà décidées, encombrent « Le matériau » et « Les paires » : essais M-96, M-98, M-104, M-108, M-116, M-119, et les listes M-106. Rien n'est supprimé, elles changent de place. | elles restent |
-| M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` : la même base ?** Aujourd'hui, seulement la même racine : la terminaison change. Dans les deux cas, ce sont deux formes différentes. Sans urgence. | deux bases |
-| M-99 (1) | **Ce que l'annotation colle à la base : le garder tel quel ?** Le يَٰ de `يَٰأَيُّهَا` (360 mots) et le هَٰ de `هَٰذَا` (305) comptent comme lettres collées avant ; le لِ ك de `ذَٰلِك` et le نّ de `لَتَجِدَنَّهم` comme « autre lettre après ». Page « Composition des mots ». | gardé tel que l'annotation le coupe |
-| M-98 (1) | **Le mot de même racine pris au plus près de la partie commune (votre remarque sur 2:62 / 3:114) : la nouvelle règle vous convient ?** Entre deux parties déjà alignées, le plus grand nombre de couples dans l'ordre ; à nombre égal, ceux qui sont le plus près de la partie commune. `ءَامَن` (collé à `بِٱللَّه و ٱلْيَوْم ٱلْـَٔاخِر`) prend `يُؤْمِنُون`, et non plus `ءَامَنُوا`. Le nombre de mots en couleur ne change dans aucune paire ; seules les places changent : 3 443 paires de segments sur 29 443 (surtout des و), dont 572 pour un couple de même base ou de même racine. Page « Essai M-98 », avant et après. | appliquée à la description (paramètre `alignement: proche`) |
-| M-96 (1) | **Même base et même racine distinguées dans les couleurs ?** Orange : la même base (une lettre ou un pronom change : `رَبّكَ` / `رَبّكُم`) ; violet : la même racine (une autre صيغة : `ٱلسَّمَاء` / `ٱلسَّمَٰوَٰت`). En segments, 7 236 couples de même base et 6 995 de même racine. Page « Essai M-96 ». | appliqué : deux couleurs |
-| M-96 (2) | **L'ordre inverse : « deux voisins qui échangent leur place » ?** Deux mots, un mot et une suite, deux suites, ou un couple de même base ou racine ; rien entre eux, ou une seule واو ; jamais quand l'ordre de l'un se lit aussi dans l'autre. Elle trouve ce que l'ancienne règle oubliait (`ٱلْكِتَٰب و قُرْءَان` / `ٱلْقُرْءَان و كِتَاب`, 15:1 / 27:1 ; `يَغْفِر لِمَن يَشَاء و يُعَذِّب مَن يَشَاء` et son inverse, 3:129 / 5:40) et laisse les mots éloignés qui se croisent sans lien entre eux. Page « Essai M-96 », avec des exemples gagnés et perdus. | appliquée (paramètre `ordre_inverse: voisins`) ; l'ancienne règle reste possible |
-| M-96 (4) | **La marque « place non unique » : visible ou au survol seulement ?** Elle touche la moitié des mots seuls partagés, surtout des و ; elle est maintenant un trait pointillé léger (au lieu d'un cadre). | visible, en trait pointillé |
+| M-134 (3) | **`كَٰفِرُون` et `كَٰفِرِين` ont la même base (votre avis, confirmé par les livres). Et `كَافِر` ?** ون et ين sont des ajouts au singulier : si on les enlève, il reste `كَافِر`. Proposé : singulier, pluriel en ون / ين et duel, une seule base ; environ 103 couples passent du violet à l'orange. Le féminin en ات à part. | deux bases, en attendant |
+| M-99 (1) | **La coupe de `يَٰأَيُّهَا` et de `هَٰذَا` : la garder ?** Le mot reste entier et n'est jamais compté en morceaux ; la coupe sert à trouver sa base et à lire son bord. 3 couples de mots seulement en dépendent. | gardée |
+| M-147 (1) | **Une seule façon de mettre les mots face à face, pour l'analyse aussi ?** La description utilise votre règle (le mot le plus près de la partie commune) ; la typologie et les troncs utilisent encore l'ancienne. 1 698 paires diffèrent. Les portes ne changeraient pas. | deux façons, en attendant |
 | M-95 (1) | **Votre relecture de la description** (le matériau, les paires, les racines), maintenant sans hasard et redessinée. Une remarque avant de passer à l'analyse ? | rien de l'analyse n'est commencé |
 
 ## Reste à faire, dans l'ordre
@@ -28,6 +25,7 @@ réponse dans `JOURNAL.md` et retire la question. Mis à jour le 2026-12-31 (M-1
 6. Plus tard : rapprocher les mots qui ne changent que peu (`فَأَقِيمُوا` / `أَقِيمُوا`), et revoir à ce moment le nom de ce changement.
 
 ## Fait
+- **M-147 (2027-01-01) : les petits réglages.** Deux couleurs, l'ordre inverse entre voisins et le mot le plus proche : gardés. « Place non unique » se voit au survol seulement.
 - **M-146 (2026-12-31) : les 472 paires de trois mots, rangées selon vos réponses.** 219 entrent au registre des segments (38 324 paires) : les trois mots font la moitié du texte, ou il y a une seconde partie commune. 253 se lisent dans « Formules », sous leur partie fixe. « Formules » est maintenant dans la description, à côté des paires.
 - **M-145 (2026-12-31) : l'ordre inverse, selon vos réponses.** 75 paires « incertain » et 119 « non » sortent du registre des segments ; les autres restent. Page « Ordre inverse ». Les troncs contenus l'un dans l'autre sont reliés, page « Troncs et branches ». L'inversion est une propriété de la paire : page « Les inversions », 740 paires rangées par échange.
 - **M-141 (2026-12-30) : la revue avant l'analyse.** Les données vérifiées à part (aucune erreur) ; un trou trouvé dans les portes (question M-141 (1)) ; les pages en double retirées ; le nom des sourates dans les titres et le tableau ; les phrases périmées corrigées.

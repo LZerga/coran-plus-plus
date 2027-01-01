@@ -143,3 +143,9 @@ def test_la_reprise_garde_les_etapes_reussies():
     assert len(TO.reussies({"code": "abc", "etapes": e})) == 2
     with pytest.raises(SystemExit):
         TO.reussies({"code": "abc", "etapes": e, "fini": True})
+
+
+def test_place_non_unique_au_survol_seulement():
+    """M-96 (4) : le trait pointillé ne se voit qu'au survol ; la légende le dit."""
+    assert ".nu:hover{" in pages.CSS and ".nu{" not in pages.CSS
+    assert "class='cs nu'" not in CL.LEGENDE and "« place non unique »" in CL.LEGENDE
