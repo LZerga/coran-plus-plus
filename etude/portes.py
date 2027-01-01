@@ -45,6 +45,7 @@ AUTRES = ETUDE_DIR / "jugements_autres.json"      # M-140 : ses « oui » de la 
 MANQUANTES = ETUDE_DIR / "jugements_manquantes.json"      # M-142, M-144 : ses réponses de la page « Ce que les portes manquent »
 TROIS = ETUDE_DIR / "jugements_trois.json"                # M-146 : les paires de trois mots, au registre ou dans « Formules »
 DERNIERS = ETUDE_DIR / "jugements_derniers.json"          # M-151 : ses réponses de la dernière recherche : registre, « Formules » ou cas limite ; segments et versets
+RESTES = ETUDE_DIR / "jugements_restes.json"              # M-152 : les questions que l'auteur n'a pas lues, rangées par la règle de M-151 : « Formules » ou cas limite
 JUGEE = "jugée"                        # M-138 : une paire que l'auteur a fait entrer lui-même (`jugements_dehors.json`)
 PORTES = ("1", "2", "1+2", "3", "bases", "racines", JUGEE)          # M-117 : la porte « courte » est fondue dans la porte 2
 ECHELLE = ("bases", "racines")          # M-46 : leurs paires vont dans la vue « variation »
@@ -581,22 +582,28 @@ def _ouvrir(E, Q: set[str], params: dict, Qs: dict | None = None) -> list[Fiche]
     return out
 
 
-def derniers(d: str | None = None) -> list[dict]:
+def derniers(d: str | None = None, fichier=None) -> list[dict]:
     """M-151 : [une ligne par paire de la dernière recherche, avec sa question], d'un découpage ou des deux."""
-    return [p | {"question": x["question"], "decoupage": x["decoupage"], "reponse": x["reponse"]}
-            for x in json.loads(DERNIERS.read_text(encoding="utf-8")) if d in (None, x["decoupage"]) for p in x["paires"]]
+    return [p | {"question": x["question"], "titre": x["titre"], "decoupage": x["decoupage"], "reponse": x["reponse"]}
+            for x in json.loads((fichier or DERNIERS).read_text(encoding="utf-8")) if d in (None, x["decoupage"]) for p in x["paires"]]
+
+
+def restes(d: str | None = None) -> list[dict]:
+    """M-152 : les mêmes lignes, pour ce que ses règles ont rangé sans lui. Le premier mot de la question dit d'où vient la paire : « deux » (deux mots voisins :
+    « Formules »), « coupe » (une suite que la coupe de لَهم a fait voir), « garde » (une vraie paire que l'ancienne coupe seule tenait), « proche » ou le découpage (cas limites)."""
+    return derniers(d, RESTES)
 
 
 def jugees(d: str = "souple") -> set[frozenset]:
     """M-138 à M-151 : les paires que l'auteur a fait entrer ; en versets, seulement par la dernière recherche."""
     fichiers = (JUGEMENTS, MOULES, AUTRES, MANQUANTES, TROIS) if d == "souple" else ()
     return ({frozenset((p["a"], p["b"])) for f in fichiers for x in json.loads(f.read_text(encoding="utf-8")) for p in x["paires"] if p["v"] == "oui"}
-            | {frozenset((p["a"], p["b"])) for p in derniers(d) if p["v"] == "oui"})
+            | {frozenset((p["a"], p["b"])) for p in derniers(d) + restes(d) if p["v"] == "oui"})
 
 
 def par_formule() -> set[frozenset]:
-    """M-146, M-151 : celles de `jugees` qu'une seule partie fixe tient ; elles se lisent dans « Formules », pas au registre."""
-    return {frozenset((p["a"], p["b"])) for p in [p for x in json.loads(TROIS.read_text(encoding="utf-8")) for p in x["paires"]] + derniers("souple") if p["va"] == "formule"}
+    """M-146, M-151, M-152 : celles de `jugees` qu'une seule partie fixe tient ; elles se lisent dans « Formules », pas au registre."""
+    return {frozenset((p["a"], p["b"])) for p in [p for x in json.loads(TROIS.read_text(encoding="utf-8")) for p in x["paires"]] + derniers("souple") + restes("souple") if p["va"] == "formule"}
 
 
 def ajouter_jugees(r: Recensement, fiches: list[Fiche], paires: set[frozenset], Q: set[str], params: dict) -> list[Fiche]:

@@ -3,7 +3,7 @@ l'ensemble de ses صيغ, la base (الجذع) une catégorie d'analyse ; les tr
 
 1. Le mot seul : racine (à racine, nom propre, sans racine), schéma (M-99), répété tel quel dans son segment ou non.
 2. Deux mots face à face (couples alignés de la description, alignement M-98 ; et « un mot pour un mot » du comparateur) :
-   même صيغة ; sinon la case base (même base ; même base écrite autrement : l'alif du تنوين ; même racine, autre base ; autre racine ; à racine / sans racine ; deux sans
+   même صيغة ; sinon la case base (même base ; même base écrite autrement : l'alif du تنوين ; même verbe, autre personne (M-152) ; même racine, autre base ; autre racine ; à racine / sans racine ; deux sans
    racine), et les cases avant et après (même ; autre ; d'un seul côté ; rien), comparées par leurs lettres.
 3. Un mot sans vis-à-vis : les relations de place de la typologie (M-58), reprises de sa table.
 
@@ -29,7 +29,7 @@ from .pages import E, barres, nb, page
 
 GRAINE = 103
 N_EX = 4
-BASES = FM.NATURES_MOTS                      # M-105 : les mêmes six relations que la typologie des paires
+BASES = FM.NATURES_MOTS                      # M-105, M-152 : les mêmes sept relations que la typologie des paires
 CASES = ("même", "autre", "d'un seul côté", "rien")
 GROUPES_PLACE = ("ajout ou retrait", "remplacement de plusieurs mots", "déplacement")
 
@@ -52,9 +52,9 @@ def relation_base(a: P.El, b: P.El) -> str:
     if P.meme_base(a, b):
         return FM.NATURES_MOTS[0]
     if a.root and a.root == b.root:
-        return FM.NATURES_MOTS[2]
+        return FM.NATURES_MOTS[2] if FM.meme_verbe(a, b) else FM.NATURES_MOTS[3]
     ra, rb = a.kind == "root", b.kind == "root"
-    return FM.NATURES_MOTS[3] if ra and rb else FM.NATURES_MOTS[4] if ra or rb else FM.NATURES_MOTS[5]
+    return FM.NATURES_MOTS[4] if ra and rb else FM.NATURES_MOTS[5] if ra or rb else FM.NATURES_MOTS[6]
 
 
 def nature_m58(A, B, o) -> str:
@@ -186,7 +186,7 @@ def page_typo(un: dict, m: dict, lx: dict, ex: dict) -> str:
     t1b = "".join(f"<tr><td>{E(sc)}</td>" + "".join(f"<td class='n'>{nb(sch[sc].get(n, 0))}</td>"
                                                     for n in ("à racine", "nom propre", "sans racine")) + "</tr>" for sc in ordre)
     rep = dict(un["repetition"])
-    courts = ["même base", "écrite autrement", "même racine", "deux à racine", "racine / sans", "deux sans racine"]
+    courts = ["même base", "écrite autrement", "même verbe", "même racine", "deux à racine", "racine / sans", "deux sans racine"]
     g0 = barres(courts, [("segments souples", [s.get(k, 0) for k in BASES], "var(--s1)"),
                          ("versets", [v.get(k, 0) for k in BASES], "var(--grey)")],
                 "Deux صيغ différentes face à face : la case base")
@@ -243,7 +243,8 @@ tels quels dans leur segment, {nb(rep.get('une seule fois', 0))} n'y sont qu'une
 sinon, la base, puis ce qui est avant et après. Les cases sont comparées par leurs lettres. « Même base, écrite
 autrement » : la base est la même, mais ses lettres changent, sans lettre collée ni pronom de plus : l'alif du تنوين
 (<span class='ar-i'>عَذَاب / عَذَابا</span>), ou le ى écrit ي devant un pronom (<span class='ar-i'>فِى / فِيهَا</span>,
-<span class='ar-i'>عَلَى / عَلَيكُم</span>).</p>
+<span class='ar-i'>عَلَى / عَلَيكُم</span>). « Même verbe, autre personne » (M-152) : <span class='ar-i'>يَعْلَمُون / تَعْلَمُون</span>, le même verbe à
+l'inaccompli, où seule change la lettre du début (<span class='ar-i'>ي، ت، ن، أ</span>).</p>
 {g0}
 <h3>Avant et après, pour chaque relation de base (segments)</h3>
 {''.join(grilles)}

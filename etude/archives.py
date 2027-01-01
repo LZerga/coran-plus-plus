@@ -44,7 +44,9 @@ SUJETS = [
     ("ensemble", "L'étude vue d'ensemble", "Des bilans datés.", [
         ("2026-11-22_etat_des_lieux.html", "M-38", "2026-11-22", "État des lieux de novembre", "la carte de l'étude et ce qui restait à faire", "l'état de l'étude, tenu à jour", "etat.html"),
         ("chiffres.html", "lots 1 et 2", "2026-12-14", "Tous les chiffres", "le premier recensement et les résumés de chaque calcul", "l'état de l'étude et la page du matériau", "etat.html"),
-        ("evaluation_description.html", "M-93", "2026-12-14", "La revue de la description", "sa logique maillon par maillon, et les problèmes trouvés", "les contrôles de la description (M-95)", "controle_description.html")]),
+        ("evaluation_description.html", "M-93", "2026-12-14", "La revue de la description", "sa logique maillon par maillon, et les problèmes trouvés", "les contrôles de la description (M-95)", "controle_description.html"),
+        ("revue_mot_segment.html", "M-151", "2027-01-01", "La revue du mot et du segment", "ce que vaut la composition des mots, ce que vaut la formule du segment ; les mots de même moule (أَلِيم / عَظِيم)",
+         "لَهم coupé comme عَلَيهم ; « même verbe, autre personne » ; une seule définition de ce qui est fixe (M-152)", "segment_seul.html")]),
 ]
 
 EN_VERSETS = {"paires_souple.html", "vue_a_verifier_souple.html", "surgeneration_souple.html"}      # ces pages existent aussi en versets

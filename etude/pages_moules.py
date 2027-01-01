@@ -267,14 +267,14 @@ def page_rangees(ps, noms, T, cx, s) -> str:
     mots, moules = collections.defaultdict(list), collections.defaultdict(list)
     for x in eq:
         mots[EP.mot_du_moule(x[0])].append(x)
-        moules[EP.moule_seul(x[0])].append(x)
+        moules[EP.moule_de(*x[:2])].append(x)
     textes = lambda z: len({t for _, q, _ in z for p in q for t in (p.a, p.b)})                      # noqa: E731
     ordre = lambda z: (-textes(z[1]), -len(z[1]), str(z[0]))                                         # noqa: E731
     un, deux = [], []
     for n, (mot, z) in enumerate(sorted(mots.items(), key=ordre)):
         lig, par_m = [], collections.defaultdict(list)
         for x in z:
-            par_m[EP.moule_seul(x[0])].append(x)
+            par_m[EP.moule_de(*x[:2])].append(x)
         for cle, q, m in (x for _, y in sorted(par_m.items(), key=ordre) for x in y):
             t, pr = EP.nom(cle, noms), precision(cle, cles, noms)
             lig.append(f"<details class='eq' id='{anc[cle]}'><summary>{_ar(t, 19)} <span class='small'>— {_s(m, 'texte')}{' ; ' + pr if pr else ''}</span></summary>"
@@ -282,7 +282,7 @@ def page_rangees(ps, noms, T, cx, s) -> str:
                        f"<div class='rep'><input class='com' placeholder='commentaire (facultatif)'></div></div></details>")
         nm = EP.nom((mot,), noms)
         un.append(f"<details class='fiche' id='m{n}' data-t='{E(nm)}'><summary>{_ar(nm, 21)} <span class='small'>— {_s(textes(z), 'texte')}, "
-                  f"{_s(len(z), 'équation')}, {_s(len({EP.moule_seul(k) for k, *_ in z}), 'moule')}</span></summary><div class='corps'>{''.join(lig)}</div></details>")
+                  f"{_s(len(z), 'équation')}, {_s(len({EP.moule_de(k, q) for k, q, _ in z}), 'moule')}</span></summary><div class='corps'>{''.join(lig)}</div></details>")
     plusieurs = [x for x in sorted(moules.items(), key=ordre) if len({EP.mot_du_moule(k) for k, *_ in x[1]}) > 1]
     seuls = [x for x in sorted(moules.items(), key=ordre) if x not in plusieurs]
     cm = list(moules)
@@ -311,7 +311,7 @@ def page_rangees(ps, noms, T, cx, s) -> str:
 <p><input id='q' placeholder='chercher un mot' dir='rtl'> <span id='nq' class='small'></span></p>
 {''.join(un)}
 <h2 id='moules'>2. Par le moule : {nb(len(moules))} moules</h2>
-<p>{AR("▢")} est la place du mot plein. Une racine commune qui s'ajoute n'est pas comptée dans le moule. Un clic sur un mot ouvre son équation.</p>
+<p>{AR("▢")} est la place du mot plein ; une lettre collée avant lui s'écrit si tous les textes de l'équation l'ont, {AR("بِـ▢")} (M-152). Une racine commune qui s'ajoute n'est pas comptée dans le moule. Un clic sur un mot ouvre son équation.</p>
 <h3>{nb(len(plusieurs))} moules remplis par plusieurs mots</h3>
 <div class='wrap'><table>{tete}{''.join(ligne(*x) for x in plusieurs)}</table></div>
 <details><summary>{nb(len(seuls))} moules avec un seul mot plein</summary><div class='corps wrap'><table>{tete}{''.join(ligne(*x) for x in seuls)}</table></div></details>
@@ -338,8 +338,8 @@ typologie : c'est la même, lue plus finement là où elle voit mal, dans les mo
 du vide, les deux disent la même chose dans {nb(ty["accord"])} paires ({_pc(ty["accord"] / n)}). Les écarts les plus fréquents :</p>
 <div class='wrap'><table><tr><th>La typologie</th><th>le moule</th><th class='n'>paires</th></tr>{lig}</table></div>
 <p><b>Votre décision (M-127) : une seule typologie.</b> À l'analyse, le moule entrera dans La typologie, comme lecture des mots épars.</p>
-<p>« <a href='segment_seul.html'>Le segment seul</a> » emploie aussi le mot moule, pour autre chose : ce qui se répète <b>à l'intérieur d'un seul
-texte</b>. Ici, le moule est ce que <b>deux textes</b> ont en commun.</p>"""
+<p>« <a href='segment_seul.html'>Le segment seul</a> » a la même définition de ce qui est fixe (M-152) : les mots sans racine, sauf les noms propres, et les lettres collées avant un
+mot plein. Là, le moule est celui d'<b>un seul texte</b> ; ici, il est ce que <b>deux textes</b> ont en commun, avec leur mot plein commun s'ils en ont un.</p>"""
 
 
 def page_moules(ps, noms, T, cx, s) -> str:

@@ -20,7 +20,7 @@ def test_64_1_la_lettre_est_ce_qui_varie():
     f = SS.lire(els, h)
     assert f["revient"] == [("ما فِى", 2)]
     assert f["formule_ac"] == f["formule_a"] == "X ما فِى Y و ما فِى Z"
-    assert f["moule"] == "[·] فِى [·] و [·] فِى [·]"
+    assert f["moule"] == "▢ فِى ▢ و ▢ فِى ▢"
 
 
 def test_moule_repete_reste_ecrit():

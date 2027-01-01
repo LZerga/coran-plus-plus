@@ -114,7 +114,7 @@ Ce qu'il devient quand deux textes se ressemblent (il reste, il change, il s'ajo
 <li><b>Les voisins</b> sont pris dans le même segment : rien ne passe par-dessus une pause. « La racine avant, après » est la plus
 proche, en sautant les mots sans racine.</li>
 <li><b>Plus loin dans le segment</b> : les autres حروف qui viennent après lui sans le toucher (<bdi class='ar-i'>مَا … إِلَّا</bdi>). Le nombre
-est celui des places de ce حرف que l'autre suit. Le segment entier, écrit avec ses حروف seuls, est dans <a href='segment_seul.html'>le segment seul</a>.</li></ul>
+est celui des places de ce حرف que l'autre suit. Le segment entier, écrit avec ce qu'il a de fixe, est dans <a href='segment_seul.html'>le segment seul</a>.</li></ul>
 <h2>Les fiches, une par حرف</h2>
 <p class='small'>Par nombre de places. Table : <code>tables/huruf_coran.csv</code>, sur l'inventaire <code>tables/inventaire_mots.csv</code>.</p>
 <p><input id='q' placeholder='chercher un حرف' dir='rtl'> <span id='nq' class='small'></span></p>

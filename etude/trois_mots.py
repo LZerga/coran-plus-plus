@@ -30,8 +30,8 @@ def lire() -> list[dict]:
 
 
 def de_deux_mots() -> list[dict]:
-    """M-151 : les paires de la dernière recherche que tient une seule partie fixe de deux mots voisins."""
-    return [p | {"par": AUTEUR} for p in PO.derniers("souple") if p["va"] == "formule"]
+    """M-151, M-152 : les paires de la dernière recherche que tient une seule partie fixe de deux mots voisins : lues par l'auteur, ou rangées par sa règle."""
+    return [p | {"par": n} for n, v in ((AUTEUR, PO.derniers("souple")), ("la règle", PO.restes("souple"))) for p in v if p["va"] == "formule"]
 
 
 def cle_fixe(p: dict) -> str:
@@ -77,7 +77,7 @@ def section(rows: list[dict]) -> str:
 « Par la règle » : vous n'avez pas répondu à cette question ; elle suit votre décision. L'arbre de chaque partie fixe est dans <a href='troncs.html'>Troncs et branches</a>.</p>
 {CL.LEGENDE}{fiches(v, par_textes(rows))}
 <h3 id='fixes2'>Une partie fixe de deux mots voisins ({nb(len(deux))})</h3>
-<p>Les mêmes racines ailleurs dans la phrase, mais deux mots seulement se suivent des deux côtés (M-135, M-151).</p>{fiches(deux, par_textes(rows))}"""
+<p>Les mêmes racines ailleurs dans la phrase, mais deux mots seulement se suivent des deux côtés (M-135, M-151, M-152).</p>{fiches(deux, par_textes(rows))}"""
 
 
 def page_decisions(rows: list[dict]) -> str:

@@ -54,7 +54,6 @@ ETAPES = [   # (nom, arguments de python)
     ("les حروف dans le Coran (M-122)", ["-m", "etude.huruf_coran"]),
     ("les حروف dans les paires (M-108, M-122)", ["-m", "etude.vue_huruf"]),
     ("revue critique de la porte (M-117)", ["-m", "etude.revue_portes"]),
-    ("revue du mot et du segment (M-151)", ["-m", "etude.revue_mot_segment"]),
     ("résultats de M-83", ["-m", "etude.validation", "lire83"]),
     ("résultats de M-92", ["-m", "etude.validation", "lire92"]),
     ("revue de la description (M-93, M-95)", ["-m", "etude.audit"]),

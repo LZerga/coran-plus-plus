@@ -28,7 +28,6 @@ ETAGES = [
      "pages": [
          ("materiau.html", "Le matériau", "la source, la forme, les découpages, les textes, la porte, la couverture, en une page (M-93 (1))", False),
          ("composition.html", "Composition des mots", "chaque mot en trois cases (lettres collées avant, base, pronoms après) ; tous les schémas rencontrés, un segment mot par mot (M-99)", False),
-         ("revue_mot_segment.html", "Revue : le mot et le segment", "ce que vaut la composition des mots, ce que vaut la formule du segment, et ce qui pourrait changer (M-151)", False),
          ("revue_portes.html", "Revue critique de la porte", "où les portes se chevauchent, ce que « paire » réunit, les seuils fragiles, vos jugements par porte (M-117)", False),
          ("repetitions.html", "Répétitions", "les textes répétés tels quels : refrains et formules entières", False),
          ("couverture.html", "Couverture", "la part du Coran touchée par les paires, et les paires qu'on peut manquer", False),
@@ -38,14 +37,14 @@ ETAGES = [
          ("dehors_juger.html", "Le dehors : à juger", "vos réponses sur les textes du dehors : le même moule, ou tout entier dans un autre texte (M-129)", False),
          ("dehors_autres.html", "D'autres متشابهات : à juger", "ce qui se ressemble encore sans être en paire : la même suite de mots, un texte tout entier dans un autre (M-139)", False)]},
     {"id": "segment", "niveau": "description", "nom": "Le segment seul",
-     "phrase": "Le segment, unité de l'étude, regardé seul avant toute comparaison et écrit comme une formule : ses constantes (حروف), son moule, ce qui revient (M-111, M-114).",
+     "phrase": "Le segment, unité de l'étude, regardé seul avant toute comparaison et écrit comme une formule : ce qui y est fixe, son moule, ce qui revient (M-111, M-114, M-152).",
      "pages": [
-         ("segment_seul.html", "Le segment seul", "chaque segment écrit comme une formule : ce qui est fixe en toutes lettres (حروف, mots qui reviennent), ce qui varie par une lettre (X, Y, Z)", False)]},
+         ("segment_seul.html", "Le segment seul", "chaque segment écrit comme une formule : ce qui est fixe en toutes lettres (mots sans racine, lettres collées, mots qui reviennent), ce qui varie par une lettre (X, Y, Z) ; les segments de même moule", False)]},
     {"id": "paires", "niveau": "description", "nom": "Les paires",
      "phrase": "Le registre complet : chaque texte à sa place, sourate par sourate, avec toutes ses paires en couleur (ce qui est commun, ce qui diffère), sans classe (M-93 (1), M-95).",
      "pages": [
          ("registre_souple.html", "Registre", "les paires, par sourate, dans l'ordre du texte ; les paires « à vérifier (A3) » ; où lire celles qui en sont sorties (M-135)", True),
-         ("cas_limites.html", "Les cas limites", "les mêmes racines, mais deux phrases différentes : où s'arrête le تشابه des structures (M-151)", False),
+         ("cas_limites.html", "Les cas limites", "les mêmes racines, mais deux phrases différentes : où s'arrête le تشابه des structures, racine par racine (M-151, M-152)", False),
          ("inversions.html", "Les inversions", "les paires où deux voisins échangent leur place, réunies par échange : une propriété de la paire, pas une famille (M-145)", False)]},
     {"id": "formules", "niveau": "description", "nom": "Les formules",
      "phrase": "À côté du registre (M-146) : les suites de mots qui reviennent, et les paires de textes qui n'ont en commun qu'une de ces suites.",

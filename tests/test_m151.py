@@ -1,4 +1,4 @@
-"""M-151 : trois sortes de liens, les cas limites, la revue du mot et du segment."""
+"""M-151 : trois sortes de liens, les cas limites."""
 
 import collections
 import csv
@@ -9,7 +9,6 @@ import pytest
 
 from etude import cas_limites as CA
 from etude import portes as PO
-from etude import revue_mot_segment as RM
 from etude import tri_epars as TR
 from etude.chemins import SORTIES
 
@@ -64,7 +63,8 @@ def test_la_page_des_cas_limites():
     assert h.count("class='cas'") == 18 and "hasard" not in h and CA.REPONSES in h
     k = re.findall(r"data-k='([^']*)'", h)
     c = json.loads((TABLES / "dernieres.json").read_text(encoding="utf-8"))
-    assert len(k) == len(set(k)) == c["souple"]["faibles"] + c["aya"]["faibles"] and not c["souple"]["fortes"] and not c["aya"]["fortes"]
+    assert len(k) == len(set(k)) == len({(p["decoupage"], p["question"]) for p in PO.restes() if p["va"] == "limite"})      # M-152 : toutes rangées
+    assert not any(c[d][z] for d in c for z in ("fortes", "faibles"))
 
 
 @pytest.mark.skipif(not (TABLES / "fiches_aya.csv").exists(), reason="calcul à faire")
@@ -78,22 +78,3 @@ def test_les_paires_dans_les_tables():
                 assert i is None, p["refs"]
             else:
                 assert (tri.get(i, TR.RESTE) in TR.RESTENT) == (p["va"] == "registre"), (i, p["refs"])
-
-
-@pytest.mark.parametrize("base, racine, moule", [("عَظِيم", "عظم", "1َ2ِي3"), ("أَلِيم", "ألم", "1َ2ِي3"), ("قَال", "قول", None)])
-def test_le_moule_du_mot(base, racine, moule):
-    assert RM.moule_du_mot(base, racine) == moule
-
-
-def test_la_lettre_de_personne():
-    assert RM.personne("يَعْلَم", "تَعْلَم") and not RM.personne("يَعْلَم", "يَعْمَل") and not RM.personne("عَلِم", "يَعْلَم")
-
-
-@pytest.mark.skipif(not (TABLES / "revue_mot_segment.json").exists(), reason="calcul à faire")
-def test_la_revue_compte_tout():
-    s = json.loads((TABLES / "revue_mot_segment.json").read_text(encoding="utf-8"))
-    c = s["couples"]
-    assert sum(s["ou"].values()) == c["tous"] and c["moule_meme"] + c["moule_autre"] + c["moule_illisible"] == c[RM.DEUX]
-    assert len({len(v) for _, v in s["equation"]["solutions"]}) == 1 and s["equation"]["formule"].split().count(RM.TROU) == len(s["equation"]["solutions"][0][1])
-    h = (SORTIES / "revue_mot_segment.html").read_text(encoding="utf-8")
-    assert "hasard" not in h

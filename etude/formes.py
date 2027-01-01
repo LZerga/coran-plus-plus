@@ -11,10 +11,12 @@ mot pour un mot, plusieurs mots ; ses natures en cinq groupes (`NATURES`, `GROUP
 M-105 (décision de l'auteur) : les natures « un mot pour un mot » sont les six relations de la case base de la typologie
 des mots (M-103) : même base ; même base, écrite autrement ; même racine, autre base (تشابه) ; autre racine ; un mot à
 racine et un sans racine ; deux mots sans racine (اختلاف). Le détail avant / après : `typologie_mots`.
+M-152 : une septième, prise dans « même racine, autre base » : même verbe, autre personne (يَعْلَمُون / تَعْلَمُون). La base n'y change pas de règle.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from . import pairs as P
@@ -26,7 +28,7 @@ TROUS = ("vide d'un côté (ajout ou retrait)", "un mot pour un mot", "inégal o
 FORMES = ("cadre x ▢ y", "chaîne x ▢ y ▢ z", "début commun x ▢", "fin commune ▢ y", "milieu ▢ x ▢", "croisée",
           "sans partie commune")
 NATURES_MOTS = (                                     # M-105 : la case base de la typologie des mots (M-103)
-    "même base", "même base, écrite autrement", "même racine, autre base",
+    "même base", "même base, écrite autrement", "même verbe, autre personne", "même racine, autre base",
     "autre racine : deux mots à racine", "autre racine : un mot à racine, un mot sans racine", "deux mots sans racine")
 AJOUT = ("ajout ou retrait d'un mot sans racine", "ajout ou retrait d'un mot à racine", "ajout ou retrait de plusieurs mots")
 REMPLACEMENT = ("un mot contre plusieurs", "plusieurs mots contre plusieurs")
@@ -38,11 +40,14 @@ NOMS_TAILLES = {"mot": "mot", "جزء de 2": "جزء court", "جزء de 3 +": "f
 COMPOSITIONS = tuple(f"{c} · {t}" for c in ("continue", "discontinue") for t in ("formule", "جزء court", "mot"))
 TROU_SORTES = ("vide d'un côté", "un mot pour un mot", "plusieurs mots", "déplacement seulement")
 NATURES = NATURES_MOTS + AJOUT + REMPLACEMENT + DEPLACEMENT
-TACHABUH, IKHTILAF = NATURES_MOTS[:3], NATURES_MOTS[3:]
+TACHABUH, IKHTILAF = NATURES_MOTS[:4], NATURES_MOTS[4:]
 GROUPES_NATURES = (("تشابه", TACHABUH), ("اختلاف", IKHTILAF), ("ajout ou retrait", AJOUT),
                    ("remplacement de plusieurs mots", REMPLACEMENT), ("déplacement", DEPLACEMENT))
 
 _COUPE: dict | None = None
+_INACCOMPLIS: frozenset | None = None
+PERSONNES = frozenset("يتنأ")                         # les lettres du début de l'inaccompli
+HAMZA_MADD = re.compile("^ء\u064eا")
 
 
 def _coupe() -> dict:
@@ -54,6 +59,25 @@ def _coupe() -> dict:
     return _COUPE
 
 
+def _inaccomplis() -> frozenset:
+    """Les places des verbes à l'inaccompli (IMPF dans l'annotation), lues une fois."""
+    global _INACCOMPLIS
+    if _INACCOMPLIS is None:
+        from . import corpus as C
+        u = C.load()
+        _INACCOMPLIS = frozenset(r for r, f in zip(u["ref"], u["ann_feats"].fillna("")) if "IMPF" in f.split("|"))
+    return _INACCOMPLIS
+
+
+def meme_verbe(a: P.El, b: P.El) -> bool:
+    """M-152 : deux inaccomplis de même racine, dont les bases ne diffèrent que par la lettre du début (يَعْلَم / تَعْلَم / نَعْلَم / أَعْلَم).
+    Les signes comptent : يَعْلَم / تُعَلِّم ne sont pas le même verbe."""
+    if not a.root or a.root != b.root or not (a.ref and b.ref):
+        return False
+    x, y = (HAMZA_MADD.sub("أَأْ", e.base) for e in (a, b))               # ءَاتِى = أَ + أْتِى : la personne y est fondue dans la hamza
+    return x[:1] != y[:1] and x[1:] == y[1:] and {x[:1], y[:1]} <= PERSONNES and {a.ref, b.ref} <= _inaccomplis()
+
+
 def nature_mots(a: P.El, b: P.El) -> str:
     """M-105 : la relation de deux mots face à face, case base (M-103)."""
     if P.meme_base(a, b):
@@ -63,9 +87,9 @@ def nature_mots(a: P.El, b: P.El) -> str:
             return NATURES_MOTS[1]
         return NATURES_MOTS[0]
     if a.root and a.root == b.root:
-        return NATURES_MOTS[2]
+        return NATURES_MOTS[2] if meme_verbe(a, b) else NATURES_MOTS[3]
     ra, rb = a.kind == "root", b.kind == "root"
-    return NATURES_MOTS[3] if ra and rb else NATURES_MOTS[4] if ra or rb else NATURES_MOTS[5]
+    return NATURES_MOTS[4] if ra and rb else NATURES_MOTS[5] if ra or rb else NATURES_MOTS[6]
 
 
 @dataclass

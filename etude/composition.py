@@ -33,7 +33,7 @@ N_SEG = 12
 def _parts(pieces) -> list[tuple[str, str]]:
     """(rôle, lettres écrites) de chaque pièce, comme `corpus._form_of` les écrit : `avant`, `base`, `pronom`, `autre`."""
     out = []
-    last = len(pieces) - 1
+    last, k = len(pieces) - 1, C.particule(pieces)
     for i, (raw, seg) in enumerate(pieces):
         t = T.level1(raw)
         pron = seg.pos == "PRON" and (seg.is_suffix or (i > 0 and pieces[i - 1][1].pos == "P"))
@@ -48,7 +48,7 @@ def _parts(pieces) -> list[tuple[str, str]]:
             t = T.harmonic_he(t)
         if i == last and not (pron and T.skeleton(t) in C.KEEP_VOWEL_PRON):
             t, _ = T.strip_final(t)
-        role = "avant" if seg.is_prefix else "pronom" if pron else "autre" if seg.is_suffix else "base"
+        role = "base" if i == k else "avant" if seg.is_prefix else "pronom" if pron else "autre" if seg.is_suffix else "base"
         out.append((role, t))
     return out
 
@@ -156,6 +156,15 @@ def _mot(r: dict) -> str:
     return f"<span class='mot' title='{E(r['schema'])} · {E(r['ref'])}'>{av}<span class='kba'>{E(r['base'])}</span>{ap}</span>"
 
 
+def par_lettres(v: list) -> list[tuple[str, int, int]]:
+    """M-152 : [(l'écriture la plus fréquente, nombre de mots, nombre d'écritures)] : ٱلْ, ٱل et ٱلَّ sont un seul article."""
+    from .terminaisons import squelette
+    g = collections.defaultdict(list)
+    for x, n in v:
+        g[" ".join(squelette(z) for z in x.split())].append((x, n))
+    return sorted(((max(z, key=lambda y: y[1])[0], sum(n for _, n in z), len(z)) for z in g.values()), key=lambda y: (-y[1], y[0]))
+
+
 def page_composition(m: dict, segs: list[list[dict]], ecarts: list[str]) -> str:
     sch = m["schemas"]
     total = m["mots"]
@@ -167,7 +176,7 @@ def page_composition(m: dict, segs: list[list[dict]], ecarts: list[str]) -> str:
                 "Les schémas des mots (les plus fréquents)")
 
     def liste(cle: str, k: int = 40) -> str:
-        return " · ".join(f"<span class='ar-i'>{E(x)}</span> <span class='small'>{nb(n)}</span>" for x, n in m[cle][:k])
+        return " · ".join(f"<span class='ar-i'>{E(x)}</span> <span class='small'>{nb(n)}</span>" for x, n, _ in par_lettres(m[cle])[:k])
     s, v = m["souple"], m["aya"]
     g2 = barres([f"{k}" for k, _ in s["nombre_de_schemas"]],
                 [("segments souples", [n for _, n in s["nombre_de_schemas"]], "var(--s1)")],
@@ -195,7 +204,8 @@ seul, en trois cases, d'après le découpage de l'annotation (celui qui donne d�
 <span class='kav'>les lettres collées avant</span> (ف، ب، ل، ك، س، أ, l'article ٱل…), <b>la base (الجذع)</b>,
 <span class='kap'>les pronoms collés après</span> (avec les terminaisons du verbe, comme l'annotation : M-99, votre
 décision), et <span class='kau'>les autres lettres collées après</span> que l'annotation sépare (le نّ de
-<span class='ar-i'>لَتَجِدَنَّهم</span>, le لِ ك de <span class='ar-i'>ذَٰلِك</span>). La واو de conjonction est un mot à part (D-02). Aucun mot n'est comparé à un autre. La terminaison du pluriel (ون, ين) et du duel
+<span class='ar-i'>لَتَجِدَنَّهم</span>, le لِ ك de <span class='ar-i'>ذَٰلِك</span>). Quand une préposition collée porte un pronom, elle est la base :
+<span class='ar-i'>لَهم</span> = <span class='ar-i'>لَ</span> + <span class='ar-i'>هم</span>, comme <span class='ar-i'>عَلَيهم</span> = <span class='ar-i'>عَلَي</span> + <span class='ar-i'>هم</span> (M-152). La واو de conjonction est un mot à part (D-02). Aucun mot n'est comparé à un autre. La terminaison du pluriel (ون, ين) et du duel
 est lue ici avec la base, comme dans l'annotation ; quand deux mots sont comparés, elle est mise à part (M-148).</p>
 
 <h2>1. Les schémas : tous les cas rencontrés</h2>
@@ -207,14 +217,15 @@ pas fixée à l'avance : c'est celle que donne le texte.</p>
 {g1}
 
 <h2>2. Ce qui se colle avant la base</h2>
-<p>Toutes les suites de lettres collées avant, avec leur nombre de mots ({nb(len(m['avant']))} suites différentes) :</p>
+<p>Toutes les suites de lettres collées avant, avec leur nombre de mots ({nb(len(par_lettres(m['avant'])))} suites différentes) ;
+les écritures d'une même suite sont réunies (<span class='ar-i'>ٱلْ</span>, <span class='ar-i'>ٱل</span>, <span class='ar-i'>ٱلَّ</span> : un seul article, M-152) :</p>
 <p>{liste('avant', 60)}</p>
 
 <h2>3. Ce qui se colle après la base</h2>
-<p>Les pronoms collés après ({nb(len(m['apres']))} suites différentes ; deux pronoms sont écrits séparés par une espace) :</p>
+<p>Les pronoms collés après ({nb(len(par_lettres(m['apres'])))} suites différentes ; deux pronoms sont écrits séparés par une espace) :</p>
 <p>{liste('apres', 60)}</p>
 <p>Autres lettres collées après, que l'annotation sépare de la base sans en faire un pronom
-({nb(len(m['autre']))} suites) : {liste('autre', 20) or 'aucune'}.</p>
+({nb(len(par_lettres(m['autre'])))} suites) : {liste('autre', 20) or 'aucune'}.</p>
 
 <h2>4. Un segment, mot par mot</h2>
 <p>Segments souples : {nb(s['segments'])} ; versets : {nb(v['segments'])}. Combien de schémas différents dans un segment,

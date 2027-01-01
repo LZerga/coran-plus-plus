@@ -1,7 +1,8 @@
 """M-124, M-125 : ranger les paires de mots épars, et montrer celles qui posent problème. Description. Le tri (`tri_epars`) dit ce qui
 reste dans le registre ; `registre` l'applique (M-135).
 
-- **Mot plein** : un mot à racine, ou un nom propre. Tout le reste (les حروف, ٱلَّذِين, مَن, هُم…) est une **constante**.
+- **Mot plein** : un mot à racine, ou un nom propre. Tout le reste (les حروف, ٱلَّذِين, مَن, هُم…) est une **constante** ; les lettres collées
+  avant un mot plein aussi (M-152, `fixe` : la même définition que « Le segment seul »).
 - **Le même mot** (M-125) : même base et même racine, à l'écriture près (`pairs.base_commune`, M-126). Une constante :
   même base, même nature (مَا حرف n'est pas مَا اسم), et la même lettre de sens collée avant (بِه n'est pas لَه).
 - **L'équation commune** : la plus longue suite d'éléments dans le même ordre dans les deux textes, **d'abord ce qui est collé** ; puis un
@@ -31,6 +32,7 @@ import sys
 from dataclasses import dataclass, field
 
 from . import composition as CO
+from . import fixe as FX
 from . import huruf as HU
 from . import mots_epars as ME
 from . import pairs as P
@@ -76,14 +78,11 @@ def lettres_de_sens(m: ME.Mot, cx: Contexte) -> tuple:
     M-134 : ٱلَّذِين reste le même mot après ces lettres (لِلَّذِين كَفَرُوا / ٱلَّذِين كَفَرُوا), comme un mot plein : la lettre est son petit vide."""
     if T_ALLADHI.match(m.base):
         return ()
-    out = [x for x in cx.avant.get(m.ref, ()) if x[:1] in "بك" or x == "لِ"]
-    if cx.pos.get(m.ref) == "PRON" and re.match("(أَ|فَ|أَوَ)?لَ(ه|كُ|كَ|نَا|هُم)", m.forme) and not re.search("لَه(ُو|ِى|ُم)", m.forme):
-        out.append("لِ")                                                # لَه, لَهم, لَكُم : la لِ devant un pronom s'écrit لَ
-    return tuple(out)
+    return tuple(x for x in cx.avant.get(m.ref, ()) if x[:1] in "بك" or x == "لِ")
 
 
 def mot_plein(m: ME.Mot, cx: Contexte) -> bool:
-    return m.sorte == "racine" or cx.pos.get(m.ref) == "PN"
+    return not FX.mot_fixe(m.sorte == "racine", cx.pos.get(m.ref) == "PN")
 
 
 def identite(m: ME.Mot) -> tuple:
@@ -180,6 +179,7 @@ class Paire:
     genre: str = ""                                     # M-130 : MOULE et RACINE seulement
     croises: tuple = ()                                 # INVERSE : les mots communs que l'ordre écarte
     fa: tuple = ()                                      # M-135 : les ف du moule, voir `fa_du_moule`
+    colle: tuple = ()                                   # M-152 : les lettres collées avant le mot plein, dans A et dans B
 
 
 def nom_plein(m: ME.Mot) -> str:
@@ -283,11 +283,12 @@ def mot_du_moule(cle: tuple) -> tuple:
     return next(c for c in cle if c[1] == "mot")
 
 
-def moule_seul(cle: tuple) -> tuple:
-    """L'équation sans ses racines, le mot plein remplacé par ▢ : ce que des mots pleins différents partagent."""
+def moule_seul(cle: tuple, colle: str = "") -> tuple:
+    """L'équation sans ses racines, le mot plein remplacé par ▢ : ce que des mots pleins différents partagent. `colle` : les lettres fixes
+    que toutes ses paires ont devant ce mot (M-152) : مِن … بِـ▢."""
     out: list[tuple] = []
     for c in cle:
-        c = ("▢", "") if c[1] == "mot" else ("…", "") if c[1] == "racine" else c
+        c = ((FX.ecrire(colle) if colle else "") + "▢", "") if c[1] == "mot" else ("…", "") if c[1] == "racine" else c
         if c != ("…", "") or (out and out[-1] != c):
             out.append(c)
     return tuple(out[:-1] if out and out[-1] == ("…", "") else out)
@@ -420,6 +421,18 @@ def densite(A, eq: list) -> float:
     return min(len(e) / (e[-1][z] - e[0][z] + 1) for z in (0, 1))
 
 
+def moule_de(cle: tuple, ps: list[Paire]) -> tuple:
+    """Le moule d'une équation et de ses paires : une lettre n'y est fixe que si tous ses textes l'ont."""
+    cotes = [c for p in ps for c in p.colle]
+    commun = tuple(cotes[0]) if cotes else ()
+    for c in cotes[1:]:
+        k = 0
+        while k < min(len(commun), len(c)) and commun[-1 - k] == c[-1 - k]:
+            k += 1
+        commun = commun[len(commun) - k:]
+    return moule_seul(cle, FX.lettres(commun))
+
+
 def ecrire_cle(A, B, eq, cx: Contexte) -> tuple:
     """L'équation, en clés : (nom, sorte) et « … » entre deux blocs."""
     out = []
@@ -444,6 +457,7 @@ def ranger(gr: dict, T: dict, cx: Contexte, par: dict) -> tuple[list[Paire], dic
                       ecrire_cle(A, B, eq, cx), typer(A, B, eq, cx))
             p.petits = tuple(petit_vide(A[i], B[j], cx) if w != P_RACINE else ("", 0) for i, j, w in eq)
             p.fa = fa_du_moule(A, B, eq, cx)
+            p.colle = next(((cx.avant.get(A[i].ref, ()), cx.avant.get(B[j].ref, ())) for i, j, w in eq if w >= P_BASE), ())
             p.eloignee = p.sorte == DEUX and densite(A, eq) < par["densite_min"]
             p.genre = genre_de(A, B, eq) if p.sorte in (MOULE, RACINE) else ""
             if p.genre == G_COLLE and len(moule_seul(p.cle)) <= 2:
@@ -573,7 +587,7 @@ def main() -> None:
         for p in sorted(ps, key=lambda p: p.id):
             r = [" ".join(o[0].ref.rsplit(":", 1)[0] for o in T[t]) for t in (p.a, p.b)]
             w.writerow([p.id, p.sorte, place(p), nom(p.cle, noms), nom_inverse(p, noms), *p.type[:2], *p.type[2], cote(p), ecrire_moule(p, noms), p.genre,
-                        *((nom((mot_du_moule(p.cle),), noms), nom(moule_seul(p.cle), noms)) if p.genre else ("", "")), p.eloignee,
+                        *((nom((mot_du_moule(p.cle),), noms), nom(moule_de(p.cle, [p]), noms)) if p.genre else ("", "")), p.eloignee,
                         rep.get(signature(p.cle), "") if p.genre else "", tri[p.id], fo.get(p.id, ""), *r, p.a, p.b])
     (SORTIES / "tables" / "epars_problemes.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     s["forts"], s["tri"] = forts, tri

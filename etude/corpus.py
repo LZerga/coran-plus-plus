@@ -223,6 +223,12 @@ def _form_of(pieces: list[tuple[str, MorphSeg]]) -> tuple[str, str]:
     return T.drop_liaison("".join(out)), removed
 
 
+def particule(pieces: list[tuple[str, MorphSeg]]) -> int | None:
+    """M-152 : la place de la préposition qui porte un pronom : لَهم = لَ + هم, بِه = بِ + ه, coupés comme عَلَيهم = عَلَي + هم. L'annotation
+    y met la lettre en préfixe et le pronom en base ; ici la lettre est la base. Le pronom indépendant reste une base (فَهُم, لَهُو)."""
+    return next((i - 1 for i in range(1, len(pieces)) if pieces[i][1].pos == "PRON" and not pieces[i][1].is_suffix and pieces[i - 1][1].pos == "P"), None)
+
+
 HARF_POS = {"P", "CONJ", "REM", "CIRC", "SUP", "COM", "DET", "NEG", "PRO", "INTG", "COND", "EMPH", "SUB",
             "RES", "CERT", "VOC", "FUT", "PREV", "EXP", "RET", "ANS", "INC", "SUR", "AMD", "EXL", "EXH",
             "CAUS", "AVR", "INT", "EQ", "IMPN", "RSLT", "SUP", "ACC", "PRP", "LOC", "T", "DEM", "REL",
@@ -259,7 +265,8 @@ def _unit_row(w: Word, ref: str, part: int, raw: str, pieces, basmala: bool = Fa
         form, removed = _form_of(pieces)
     else:
         form, removed = T.strip_final(T.drop_liaison(T.level1(raw)))
-    stems = [(r, g) for r, g in pieces if not g.is_prefix and not g.is_suffix]
+    k = particule(pieces)
+    stems = [(r, g) for r, g in pieces if not g.is_prefix and not g.is_suffix] if k is None else [pieces[k]]
     root = next((g.root for _, g in stems if g.root), None)
     stem_raw = "".join(r for r, _ in stems) or raw
     stem_pos = stems[0][1].pos if stems else (pieces[0][1].pos if pieces else "")
@@ -272,14 +279,14 @@ def _unit_row(w: Word, ref: str, part: int, raw: str, pieces, basmala: bool = Fa
     else:
         kind = "harf"  # particles, pronouns, demonstratives, relatives… (حروف وضمائر)
     feats = [f for _, g in pieces for f in g.feats]
-    pron_suffixes = [g.feats[-1] for _, g in pieces if g.is_suffix and g.pos == "PRON"]
+    pron_suffixes = [g.feats[-1] for i, (_, g) in enumerate(pieces) if g.pos == "PRON" and (g.is_suffix or i - 1 == k)]
     return {
         "ref": ref, "sura": w.sura, "aya": w.aya, "word": w.pos, "part": part,
         "raw": raw, "form": form, "removed": removed,
         "base": T.base_key(stem_raw), "skel": T.skeleton(raw),
         "root": root, "kind": kind, "basmala": basmala,
         "pause": w.pause if part != 1 else None,
-        "has_prefix": any(g.is_prefix for _, g in pieces) if part != 1 else False,
+        "has_prefix": any(g.is_prefix for i, (_, g) in enumerate(pieces) if i != k) if part != 1 else False,
         "has_pron": bool(pron_suffixes),
         # analysis layer only (cited source: Quranic Arabic Corpus annotation)
         "ann_tag": stem_tag, "ann_pos": stem_pos, "ann_feats": "|".join(feats),

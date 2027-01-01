@@ -114,4 +114,4 @@ def test_la_derniere_recherche_ne_repete_rien():
     csv.field_size_limit(10 ** 9)
     lire = lambda n: [frozenset((x["texte_a"], x["texte_b"])) for x in csv.DictReader(open(SORTIES / "tables" / f"{n}.csv", encoding="utf-8-sig", newline=""))]  # noqa: E731,SIM115
     v = lire("dernieres_souple")
-    assert v and len(v) == len(set(v)) and not set(v) & set(lire("fiches_souple")) and not set(v) & DR.deja_jugees()
+    assert len(v) == len(set(v)) and not set(v) & set(lire("fiches_souple")) and not set(v) & DR.deja_jugees()

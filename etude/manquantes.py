@@ -25,6 +25,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from . import couleurs as CL
 from . import dehors as D
 from . import description as DE
 from . import pages_dehors as PD
@@ -217,7 +218,7 @@ def _lignes(L: list[D.Texte], v: list[Manque]) -> list[str]:
     return [PD._ligne(L[k], *vu[k], False) for k in sorted(vu, key=lambda k: tuple(map(int, L[k].refs[0].split(":"))))]
 
 
-def page_manquantes(L: list[D.Texte], ms: list[Manque], comptes: dict, versets: dict) -> str:
+def page_manquantes(L: list[D.Texte], ms: list[Manque], comptes: dict, versets: dict, rows: list[dict]) -> str:
     blocs, n, resume = [], 0, []
     qs = questions(L, ms)
     for s in SORTES:
@@ -261,8 +262,18 @@ En versets : {nb(versets['manquent'])} paires manquent de la même façon, et ri
 <p class='small'>Dans les textes : <span class='f'>même mot</span> · <span class='cr'>même base</span> · <span class='cq'>même racine seulement</span> · <span class='k'>constante</span>.</p>
 <div class='barre'><b id='cnt'></b> · <label><input type='checkbox' id='reste'> cacher les questions jugées</label> · <span id='srv' class='small'></span></div>
 {''.join(blocs)}
+{_coupe(rows)}
 {SCRIPT_JUGER % (REPONSES, "questions jugées")}"""
     return page("Ce que les portes manquent", corps)
+
+
+def _coupe(rows: list[dict]) -> str:
+    """M-152 : les suites que la coupe de لَهم a fait voir, entrées par la règle de M-142. `rows` : la table de la description."""
+    v = [p | {"fixe": p["titre"], "par": "la règle"} for p in PO.restes("souple") if p["question"].startswith("coupe ")]
+    return f"""{TM.CSS}<h2 id='coupe'>Ce que la nouvelle coupe de <bdi>لَهم</bdi> a fait voir ({nb(len(v))} paires)</h2>
+<p>Avant M-152, <bdi>لَكُم</bdi> et <bdi>لَهم</bdi> étaient deux mots de bases différentes, et ils coupaient ces suites en deux. Vous avez accepté toutes les paires de cette sorte (M-142, M-144, M-146) :
+celles-ci sont entrées par la même règle. Dites-moi si l'une d'elles ne vous convient pas.</p>
+{CL.LEGENDE}{TM.fiches(v, TM.par_textes(rows))}"""
 
 
 def _entrees() -> str:
@@ -307,8 +318,9 @@ def main() -> None:
     for d in ("souple", "aya"):
         ecrire_table(o[d]["L"], o[d]["ms"], d)
     x = o["souple"]
-    (SORTIES / "manquantes.html").write_text(page_manquantes(x["L"], x["ms"], x["comptes"], o["versets"]), encoding="utf-8")
-    (SORTIES / "manquantes_trois.html").write_text(TM.page_decisions(DE.lire_paires("souple", avec_structures=False)), encoding="utf-8")
+    rows = DE.lire_paires("souple", avec_structures=False)
+    (SORTIES / "manquantes.html").write_text(page_manquantes(x["L"], x["ms"], x["comptes"], o["versets"], rows), encoding="utf-8")
+    (SORTIES / "manquantes_trois.html").write_text(TM.page_decisions(rows), encoding="utf-8")
     ecrire_table(x["L"], [m for m in x["trois"] if m.sorte != "formule"], "trois")
     res = {**{d: {"paires": dict(collections.Counter(m.sorte for m in o[d]["ms"])), "comptes": o[d]["comptes"]} for d in ("souple", "aya")}, "versets": o["versets"]}
     (SORTIES / "tables" / "manquantes.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
